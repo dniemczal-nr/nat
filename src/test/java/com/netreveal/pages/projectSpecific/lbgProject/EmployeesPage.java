@@ -16,7 +16,7 @@ public class EmployeesPage extends CommonNetRevealPage<HomePage> {
 		public static WebElement buttonSearch;
 
 		@FindBy(id = "clear_spanicon")
-		public static WebElement button_Clear;
+		public static WebElement buttonClear;
 
 		//table
 		@FindBy(xpath = "//td[contains(@class,'SELECT_EMPLOYEE')]/a")

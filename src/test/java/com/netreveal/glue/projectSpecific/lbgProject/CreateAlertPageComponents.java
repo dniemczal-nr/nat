@@ -148,7 +148,7 @@ public class CreateAlertPageComponents extends Common {
         Element.click(AllAlertsPage.imgButtonContentDropdown, "Contents");
         Element.click(AllAlertsPage.listDropdownAttachedFiles, "Attached Files");
         Element.click(AllAlertsPage.linkAttachedFiles, "Attached Files");
-        Element.verifyText(AllCasesPage.link_Document_Name, "Document Name", "Test.txt");
+        Element.verifyText(AllCasesPage.linkDocumentName, "Document Name", "Test.txt");
     }
 
     @When("^ChangeReportingSortCode \"([^\\\"]*)\"$")
@@ -184,7 +184,7 @@ public class CreateAlertPageComponents extends Common {
 
             String assignedTo = Element.getText(AllAlertsPage.labelAssignedTo);
             System.out.println("Assigned To:" + assignedTo);
-            Element.click(AllAlertsPage.button_Assign, "Assign");
+            Element.click(AllAlertsPage.buttonAssign, "Assign");
             Element.select(AllAlertsPage.dropdownReason, "Reason", "Alert to be Assigned");
             Element.enterText(AllAlertsPage.textAreaComment, "Comment", "Assigning this alert to another user");
             Element.click(AllAlertsPage.buttonSave, "Save");
@@ -239,7 +239,7 @@ public class CreateAlertPageComponents extends Common {
             }
         } else if (Constants.currentUserRole.equals("InvestigatorL1UK")
                 || Constants.currentUserRole.equals("InvestigatorL2UK")) {
-            if (!Element.IsDisplayed(AllAlertsPage.button_Assign)) {
+            if (!Element.IsDisplayed(AllAlertsPage.buttonAssign)) {
                 Allure.step("Validate Assign button from Key Actions: Assign button not shown to the user"); // modified
                                                                                                                         // by
                                                                                                                         // BAE
@@ -277,7 +277,7 @@ public class CreateAlertPageComponents extends Common {
 //		L2  user added  by Muthu on 10/08/23
         if (Constants.currentUserRole.equals("SupervisorUK") || Constants.currentUserRole.equals("FrontLineManagerUK")
                 || Constants.currentUserRole.equals("TeamManagerUK") || Constants.currentUserRole.equals("InvestigatorL2UK")|| Constants.currentUserRole.equals("")) {
-            Element.click(AllAlertsPage.button_Assign, "Assign");
+            Element.click(AllAlertsPage.buttonAssign, "Assign");
             Element.enterText(AllAlertsPage.textAreaComment, "Comment", "Test");
             Element.click(AllAlertsPage.buttonSave, "Save");
             Element.enterText(AllAlertsPage.inputUserName, "User Name", Name);
@@ -285,7 +285,7 @@ public class CreateAlertPageComponents extends Common {
             String username = AssignedTo;
             Element.click(AllAlertsPage.linkUserNameSearchResult, "User name:" + username);
         } else {
-            if (!Element.IsDisplayed(AllAlertsPage.button_Assign)) {
+            if (!Element.IsDisplayed(AllAlertsPage.buttonAssign)) {
 
                 Allure.step("Validate Assign button\", \"Assign Button not shown to the user");
                 // CRAFT_Report.LogInfo("Validate Assign button", "Assign Button not shown to
@@ -321,11 +321,11 @@ public class CreateAlertPageComponents extends Common {
         Constants.alertAction = "Request Close";
         Element.enterText(AllAlertsPage.inputUserName, "User Name", AssignedTo);
         if (Groups.equals("")) {
-            Element.selectByIndex(CreateAlertPage.dropdown_group_ID, "Group", 1);
+            Element.selectByIndex(CreateAlertPage.dropdownGroupId, "Group", 1);
         } else {
-            Element.select(CreateAlertPage.dropdown_group_ID, "Group", Groups);
+            Element.select(CreateAlertPage.dropdownGroupId, "Group", Groups);
         }
-        Element.click(CreateAlertPage.button_Search, "Search");
+        Element.click(CreateAlertPage.buttonSearch, "Search");
         Element.click(AllAlertsPage.table_cell_UserName, "UserName");
         Element.enterText(AllAlertsPage.textAreaComment, "Comment",
                 "Alert Already Investigated.So I am closing this Alert");
@@ -476,7 +476,7 @@ public class CreateAlertPageComponents extends Common {
     public void QuickCreateAlertFromHomePage() {
         Element.MouseOverForMenu(CreateAlertPage.buttonQuickCreateAlertHomePage, "Quick Create Alert Icon");
         Element.click(CreateAlertPage.btn_QuickCreateManualSARAlert, "Quick Create Alert");
-        String caseType = Element.getText(CreateCasePage.label_type_subType);
+        String caseType = Element.getText(CreateCasePage.labelTypeSubType);
         if (caseType.equals("AML - Manual SAR")) {
 
             Allure.step("The Alert has been created successfully");
@@ -595,8 +595,8 @@ public class CreateAlertPageComponents extends Common {
         Element.check(AllCasesPage.imgButtonSubjectsDropdown, "Subject");
         Element.click(AllCasesPage.link_CounterParties, "CounterParty Tab");
         Element.click(AllCasesPage.linkcase_counterparty, "link Arrow");
-        Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        Element.enterText(AssociatedPartiesPage.Type_counterpartyName, "Counter Party Name", CounterPartyName);
+        Element.click(AssociatedPartiesPage.buttonClear, "Clear");
+        Element.enterText(AssociatedPartiesPage.typeCounterpartyName, "Counter Party Name", CounterPartyName);
         Element.click(AssociatedPartiesPage.buttonSearch, "Search");
         Element.click(CounterPartiesPage.table_column_checkBox, "First CounterParty");
         Element.click(CounterPartiesPage.img_linkToCurrentAlert, "link to current Alert");

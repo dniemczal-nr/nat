@@ -59,7 +59,7 @@ public void verify_available(String arg1, String arg2) throws Throwable {
 public void verify_the_status_codes_and(String arg1, String arg2, String arg3, String arg4) throws Throwable {
     Element.click(WorkFlowConfigurator.tab_statusCode, "StatusCode");
     WebDriverWait wait = new WebDriverWait(driver, (60));
-    wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(WorkFlowConfigurator.table_statusCodes_code));
+    wait.until(ExpectedConditions.visibilityOfAllElements(WorkFlowConfigurator.table_statusCodes_code));
     List<WebElement> statusCode = Element.GetListOfAllElements(WorkFlowConfigurator.table_statusCodes_code);
     String expected[] = { arg1, arg2, arg3, arg4 };
     int count = 0;

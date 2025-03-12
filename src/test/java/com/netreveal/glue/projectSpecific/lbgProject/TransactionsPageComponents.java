@@ -105,8 +105,8 @@ public class TransactionsPageComponents extends Common {
 	@When("^SearchTransactionByAccountID \"([^\\\"]*)\"$")
 	public void SearchTransactionByAccountID(String AccountNumber) {
 		Element.waitFor(2000);
-		   if (Element.IsDisplayed(TransactionsPage.ViewCBTransaction_DD)) {
-				Element.click(TransactionsPage.ViewCBTransaction_DD, "TransactionID Dropdown");
+		   if (Element.IsDisplayed(TransactionsPage.viewCbTransactionDropdown)) {
+				Element.click(TransactionsPage.viewCbTransactionDropdown, "TransactionID Dropdown");
 				Element.waitFor(1000);
 				Element.click(TransactionsPage.SelectTransaction, "Select Transaction");
 		   }
@@ -480,7 +480,7 @@ public class TransactionsPageComponents extends Common {
 
 	@When("^SelectThreeTransaction$")
 	public void SelectThreeTransaction() {
-		List<WebElement> transaction_checkbox_list = Element.GetListOfAllElements(CustomersPage.table_column_checkBox);
+		List<WebElement> transaction_checkbox_list = Element.GetListOfAllElements(CustomersPage.tableColumnCheckBox);
 		List<WebElement> transaction_id_list = Element.GetListOfAllElements(TransactionsPage.tableCellTransactionId);
 		Constants.transactions = "";
 		for (int i = 0; i < 3; i++) {
@@ -498,7 +498,7 @@ public class TransactionsPageComponents extends Common {
 	@When("^SelectOneTranscation$")
 	public void SelectOneTranscation() {
 		Element.waitFor(5000);
-		List<WebElement> transaction_checkbox_list = Element.GetListOfAllElements(CustomersPage.table_column_checkBox);
+		List<WebElement> transaction_checkbox_list = Element.GetListOfAllElements(CustomersPage.tableColumnCheckBox);
 		List<WebElement> transaction_id_list = Element.GetListOfAllElements(TransactionsPage.tableCellTransactionId);
 		Constants.transactions = "";
 		for (int i = 0; i < 1; i++) {
@@ -557,10 +557,10 @@ public class TransactionsPageComponents extends Common {
 		if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
 				|| Constants.currentUserRole.equals("SupervisorUK")
 				|| Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
-			Element.click(TransactionsPage.imgbutton_Link_to_currentcase, "Link to current case");
+			Element.click(TransactionsPage.imgButtonLinkToCurrentCase, "Link to current case");
 			Element.verifyText(AllCasesPage.labelSuccessMessage, "Success Message", SuccessMessage);
 		} else {
-			if (!Element.IsDisplayed(TransactionsPage.imgbutton_Link_to_currentcase)) {
+			if (!Element.IsDisplayed(TransactionsPage.imgButtonLinkToCurrentCase)) {
 
 				Allure.step("Current case icon is not shown");
 				// CRAFT_Report.LogInfo("Verify the Current case icon", "Current case icon is
@@ -578,7 +578,7 @@ public class TransactionsPageComponents extends Common {
 	@When("^LinkTransactionToCurrentCase Other User$")
 	public void LinkTransactionToCurrentCase_Other_User() throws InterruptedException {
 		{
-			if (!Element.IsDisplayed(TransactionsPage.imgbutton_Link_to_currentcase)) {
+			if (!Element.IsDisplayed(TransactionsPage.imgButtonLinkToCurrentCase)) {
 
 				Allure.step("Current case icon is not shown");
 				// CRAFT_Report.LogInfo("Verify the Current case icon", "Current case icon is
@@ -704,7 +704,7 @@ public class TransactionsPageComponents extends Common {
 			((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
 
 			Element.click(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
-			Element.click(AllCasesPage.listdropdown_Transactions, "Transactions form Entities list");
+			Element.click(AllCasesPage.listDropdownTransactions, "Transactions form Entities list");
 
 			List<WebElement> transactionIds = Element.GetListOfAllElements(TransactionsPage.tableCellTransactionId);
 			int i = 0;
@@ -922,8 +922,8 @@ public class TransactionsPageComponents extends Common {
 	public void verify_CBTransaction_option_is_present_in_Entities() throws Throwable {
 		Element.scrolldown();
 		Element.scrolldown();
-		if (Element.IsDisplayed(AllCasesPage.table_colum_Case_ID)) {
-			Element.click(AllCasesPage.table_colum_Case_ID, "caseId");
+		if (Element.IsDisplayed(AllCasesPage.tableColumnCaseId)) {
+			Element.click(AllCasesPage.tableColumnCaseId, "caseId");
 		} else {
 			Element.click(AllAlertsPage.tableCellAlertId, "AlertId");
 		}
@@ -996,10 +996,10 @@ public class TransactionsPageComponents extends Common {
 		// Element.click(AllCasesPage.imgbutton_Entities_Dropdown, "Entities");
 		// //commented by BAE
 		Element.javaScriptClick(AllCasesPage.imgButtonEntitiesDropdown, "Entities"); // added by BAE
-		Element.click(AllCasesPage.listdropdown_Transactions, "Transactions form Entities list");
-		Element.verifyText(AllCasesPage.link_Assemble_and_Case_Info, "Assemble and View Case Information",
+		Element.click(AllCasesPage.listDropdownTransactions, "Transactions form Entities list");
+		Element.verifyText(AllCasesPage.linkAssembleAndCaseInfo, "Assemble and View Case Information",
 				"Assemble and View Case Information");
-		Element.click(AllCasesPage.imgbutton_Link_TransactionToCase, "Link Transaction to the case");
+		Element.click(AllCasesPage.imgButtonLinkTransactionToCase, "Link Transaction to the case");
 		Element.click(TransactionsPage.buttonClear, "Clear");
 		Element.enterText(TransactionsPage.input_Origination_To_Date, "Origination_To_Date","21/07/2023" );
 		Element.enterText(TransactionsPage.input_Transaction_To_Date, "Transaction_To_Date","21/07/2023" );
@@ -1029,7 +1029,7 @@ public class TransactionsPageComponents extends Common {
 			System.out.println("I value is " + i);
 		}
 		if (AlertorCase.equalsIgnoreCase("case")) {
-			Element.click(TransactionsPage.imgbutton_Link_to_currentcase, "Link to current case");
+			Element.click(TransactionsPage.imgButtonLinkToCurrentCase, "Link to current case");
 		} else {
 			Element.click(TransactionsPage.imgButtonLinkToCurrentAlert, "Link to current Alert");
 		}
@@ -1042,10 +1042,10 @@ public class TransactionsPageComponents extends Common {
 		for (int i = 1; i < num + 1; i++) {
 			Element.click(By.xpath("(//div[@id='LBG_DISC_API_AutoMainPartyTrans']//a)[" + i + "]"), "Edit3B");
 			Element.enterText(AllDisclosuresPage.input_Original_Amount, "Amount", "10000");
-			Element.select(AllDisclosuresPage.dropdown_Origination_Currency, "Currency	", "Euro");
-			Element.select(AllDisclosuresPage.dropdown_Transaction_Type, "Type", "Unknown");
-			Element.select(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "DebitCredit", "Debit");
-			Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Other", 1);
+			Element.select(AllDisclosuresPage.dropdownOriginationCurrency, "Currency	", "Euro");
+			Element.select(AllDisclosuresPage.dropdownTransactionType, "Type", "Unknown");
+			Element.select(AllDisclosuresPage.dropdownCreditDebitCode, "DebitCredit", "Debit");
+			Element.selectByIndex(AllDisclosuresPage.dropdownOtherPartySubject, "Other", 1);
 			Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
 
 		}
@@ -1056,10 +1056,10 @@ public class TransactionsPageComponents extends Common {
 		// Element.click(AllCasesPage.imgbutton_Entities_Dropdown, "Entities");
 		// //commented by BAE
 		Element.javaScriptClick(AllCasesPage.imgButtonEntitiesDropdown, "Entities"); // added by BAE
-		Element.click(AllCasesPage.listdropdown_Transactions, "Transactions form Entities list");
+		Element.click(AllCasesPage.listDropdownTransactions, "Transactions form Entities list");
 //		Element.verifyText(AllCasesPage.link_Assemble_and_Case_Info, "Assemble and View Case Information",
 //				"Assemble and View Case Information");
-		Element.click(AllCasesPage.imgbutton_Link_TransactionToCase, "Link Transaction to the case");
+		Element.click(AllCasesPage.imgButtonLinkTransactionToCase, "Link Transaction to the case");
 		Element.click(TransactionsPage.buttonClear, "Clear");
 		if (TransactionOrCBTransaction.equalsIgnoreCase("Transaction")) {
 			Element.click(TransactionsPage.Button_Select_view, "View");
@@ -1079,11 +1079,11 @@ public class TransactionsPageComponents extends Common {
 		Element.click(TransactionsPage.buttonClear, "Clear");
 		Element.enterText(By.xpath("//input[contains(@name,'TXN_NUM')]"), "ID", ID);
 		Element.click(TransactionsPage.buttonSearch, "Search");
-		if (Constants.Type.equals("")) {
+		if (Constants.type.equals("")) {
 
 			String TransactionType = Element.getText(TransactionsPage.table_cell_Transaction_Type);
-			Constants.Type = TransactionType;
-			System.out.println("Transaction Type " + Constants.Type + "==" + TransactionType);
+			Constants.type = TransactionType;
+			System.out.println("Transaction Type " + Constants.type + "==" + TransactionType);
 		}
 //		 Element.click(TransactionsPage.checkbox_transaction, "Select Transaction");
 		// //commented by BAE
@@ -1094,13 +1094,13 @@ public class TransactionsPageComponents extends Common {
    public void searchTransactionWithDateRegionSubinstrument() {
 	   Element.waitFor(2000);
 	   Element.click(TransactionsPage.buttonClear, "Clear Button");
-	   if (Element.IsDisplayed(TransactionsPage.ViewCBTransaction_DD)) {
-			Element.click(TransactionsPage.ViewCBTransaction_DD, "TransactionID Dropdown");
+	   if (Element.IsDisplayed(TransactionsPage.viewCbTransactionDropdown)) {
+			Element.click(TransactionsPage.viewCbTransactionDropdown, "TransactionID Dropdown");
 			Element.waitFor(1000);			
 			Element.click(TransactionsPage.selectTrx, "TransactionID");
 	   }
-	   if (Element.IsDisplayed(TransactionsPage.Transaction_DD)) {
-			Element.click(TransactionsPage.Transaction_DD, "TransactionID Dropdown");
+	   if (Element.IsDisplayed(TransactionsPage.transactiondropdown)) {
+			Element.click(TransactionsPage.transactiondropdown, "TransactionID Dropdown");
 			Element.waitFor(1000);
 			Element.click(TransactionsPage.selectTrx, "TransactionID");			
 	   }
@@ -1126,13 +1126,13 @@ public class TransactionsPageComponents extends Common {
    public void searchCBTransactionWithDateCurrency() {
 	   Element.waitFor(2000);
 	   Element.click(TransactionsPage.buttonClear, "Clear Button");
-	   if (Element.IsDisplayed(TransactionsPage.Transaction_DD)) {
-			Element.click(TransactionsPage.Transaction_DD, "TransactionID Dropdown");
+	   if (Element.IsDisplayed(TransactionsPage.transactiondropdown)) {
+			Element.click(TransactionsPage.transactiondropdown, "TransactionID Dropdown");
 			Element.waitFor(1000);
 			Element.javaScriptClick(TransactionsPage.selectCBTrx, "CB TransactionID");
 	   }
-	   if (Element.IsDisplayed(TransactionsPage.ViewCBTransaction_DD)) {
-			Element.click(TransactionsPage.ViewCBTransaction_DD, "TransactionID Dropdown");
+	   if (Element.IsDisplayed(TransactionsPage.viewCbTransactionDropdown)) {
+			Element.click(TransactionsPage.viewCbTransactionDropdown, "TransactionID Dropdown");
 			Element.waitFor(1000);
 			Element.javaScriptClick(TransactionsPage.selectCBTrx, "CB TransactionID");
 	   }

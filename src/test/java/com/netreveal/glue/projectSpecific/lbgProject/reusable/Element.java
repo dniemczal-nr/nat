@@ -66,6 +66,20 @@ public class Element extends Common {
         return text;
     }
 
+    public static String getText(By by) {
+        WebElement ele = driver.findElement(by);
+        String text;
+        try {
+            text = ele.getText().trim();
+        } catch (Exception e) {
+            WebDriverWait wait = new WebDriverWait(driver, (30));
+            wait.ignoring(StaleElementReferenceException.class).ignoring(NoSuchElementException.class)
+                    .withMessage("Text is not found....");
+            text = wait.until(ExpectedConditions.visibilityOf(ele)).getText().trim();
+        }
+        return text;
+    }
+
     public static String getTextByValue(WebElement element) {
         int attempts = 0;
         String text = "";
@@ -175,15 +189,24 @@ public class Element extends Common {
                 waits.waitForMilliseconds(2000);
             }
             attempts++;
-
         }
-        if (found) {
-            // CRAFT_Report.LogInfo("Click on "+label, "Successfully clicked on "+label,
-            // Status.PASS);
-        } else {
-            // CRAFT_Report.LogInfo("Click on"+label, "Failed to click on "+label,
-            // Status.FAIL);
-//			fail("Failed to click on "+label);
+        Element.waitFor(2000);
+    }
+
+    public static void click(By by, String label) {
+        boolean found = false;
+        int attempts = 0;
+        while (attempts < 2) {
+            try {
+                waits.waitForElementToBeClickableAndClick(by);
+                found = true;
+                break;
+            } catch (StaleElementReferenceException e) {
+                // TODO: handle exception
+            } catch (Exception e) {
+                waits.waitForMilliseconds(2000);
+            }
+            attempts++;
         }
         Element.waitFor(2000);
     }
@@ -194,10 +217,6 @@ public class Element extends Common {
 
         while (attempts < 2) {
             try {
-
-                // driver.findElement(by).click();;
-
-//				WebElement element = driver.findElement(by);
                 JavascriptExecutor executor = (JavascriptExecutor) driver;
                 executor.executeScript("arguments[0].click();", element);
 
@@ -210,14 +229,6 @@ public class Element extends Common {
                 waitFor(2000);
             }
             attempts++;
-
-        }
-        if (found) {
-            // CRAFT_Report.LogInfo("Click on "+label, "Successfully clicked on "+label,
-            // Status.PASS);
-        } else {
-            // CRAFT_Report.LogInfo("Click on"+label, "Failed to click on "+label,
-            // Status.FAIL);
         }
         Element.waitFor(1000);
     }
@@ -228,6 +239,14 @@ public class Element extends Common {
                 .ignoring(StaleElementReferenceException.class)
                 .withMessage("List of WebElement is not getting...." + by);
         return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(by));
+    }
+
+    public static List<WebElement> GetListOfAllElements(WebElement webElement) {
+        WebDriverWait wait = new WebDriverWait(driver, (20));
+        wait.ignoring(NoSuchElementException.class).ignoring(ElementNotInteractableException.class)
+                .ignoring(StaleElementReferenceException.class)
+                .withMessage("List of WebElement is not getting...." + webElement);
+        return wait.until(ExpectedConditions.visibilityOfAllElements(webElement));
     }
 
     public static void clickWebElement(WebElement webelement, String label) {
@@ -487,6 +506,19 @@ public class Element extends Common {
                     .ignoring(ElementNotInteractableException.class)
                     .withMessage("Element not found...." + element);
             WebElement until = wait.until(ExpectedConditions.visibilityOf(element));
+            return until.isDisplayed();
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
+
+    public static boolean IsDisplayed(By by) {
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, 5);
+            wait.ignoring(NoSuchElementException.class)
+                    .ignoring(ElementNotInteractableException.class)
+                    .withMessage("Element not found...." + by);
+            WebElement until = wait.until(ExpectedConditions.visibilityOf(driver.findElement(by)));
             return until.isDisplayed();
         } catch (TimeoutException e) {
             return false;

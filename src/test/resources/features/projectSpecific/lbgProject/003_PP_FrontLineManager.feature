@@ -70,9 +70,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    And SelectThreeAssociatedPartyFromSearchResult
-    Then LinkAssociatedPartyToCurrentAlert "<SuccessMessage>"
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    And Select three associated parties from search result
+    Then Link associated party to current Alert "<SuccessMessage>"
     And Verify linked associated party from Alert
     And Logout
 
@@ -283,7 +283,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    When LinkToNewCase"<SuccessMessage>"
+    When Link to new case "<SuccessMessage>"
     And Navigate to Alert details
     Then Verify whether "Linked: Key Actions" is present
     Then Unlink Alert from case
@@ -324,9 +324,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 024_FLM_Case_Link Customer to New Case
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then LinkCustomerToCase "<CustomerID>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Link customer to case "<CustomerID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -337,9 +337,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 025_FLM_Case_Link Account to New Case
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then LinkAccountsToCase "<AccountNumber>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Link accounts to case "<AccountNumber>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -350,9 +350,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 026_FLM_Case_Link Employee to New Case
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Link employee to case "<EmployeeID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -366,12 +366,12 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
-    Then LinkAssociatedPartyToCase "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    Then Link associated party to case "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -385,7 +385,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
     Then SelectThreeCustomerFromSearchResult
     And LinkCustomersToNewCase "<SuccessMessage>"
-    And ValidateCustomerDetailsInCase
+    And Validate customer details in case
     And Logout
 
     Examples: 
@@ -396,11 +396,11 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 029_FLM_Case_Link Associated Partie(s) to New Case (mass action)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    Then SelectThreeAssociatedPartyFromSearchResult
-    And LinkAssociatedPartyToNewCase "<CaseType>","<Consent>"
-    And ValidateAssociatedPartyInCase
-    And UnLinkAssociatedPartyFromCase
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    Then Select three associated parties from search result
+    And Link associated party to new case "<CaseType>","<Consent>"
+    And Validate associated party in case
+    And Unlink associated party from case
     And Logout
 
     Examples: 
@@ -414,7 +414,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And Search Account by Branch Name "<BranchName>"
     And Select three accounts from search result
     Then Link accounts to new case "<SuccessMessage>"
-    And ValidateAccountDetailsInCase
+    And Validate account details in case
     And Logout
 
     Examples: 
@@ -425,13 +425,13 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 031_FLM_Case_Link Customer(s) to Current Case (mass action)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And NavigateToBackOfficeAndSubjectsAndCustomers
     And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
     And SelectThreeCustomerFromSearchResult
     Then LinkCustomersToCurrentCase "<SuccessMessage>"
-    And ValidateCustomerDetailsInCase
+    And Validate customer details in case
     And Logout
 
     Examples: 
@@ -442,8 +442,8 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 032_FLM_Case_Link Account(s) to Current Case
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And NavigateToBackOfficeAndAccounts
     And Search Account by Customer Name "<CUSTOMER NAME>"
     And OpenCustomer
@@ -458,8 +458,8 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 033_FLM_Case_Link Account(s) to Current Case (mass action)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And NavigateToBackOfficeAndAccounts
     And Search Account by Branch Name "<BranchName>"
     Then Select three accounts from search result
@@ -477,17 +477,17 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    And SelectThreeAssociatedPartyFromSearchResult
-    Then LinkAssociatedPartyToCurrentCase "<SuccessMessage>"
-    And ValidateAssociatedPartyInCase
-    And UnLinkAssociatedPartyFromCase
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    And Select three associated parties from search result
+    Then Link associated party to current case "<SuccessMessage>"
+    And Validate associated party in case
+    And Unlink associated party from case
     And Logout
 
     Examples: 
@@ -501,7 +501,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
     And SelectThreeCustomerFromSearchResult
     Then LinkCustomersToExistingCase "<SuccessMessage>"
-    And ValidateCustomerDetailsInCase
+    And Validate customer details in case
     And Logout
 
     Examples: 
@@ -515,7 +515,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And Search Account by Branch Name "<BranchName>"
     And Select three accounts from search result
     Then Link accounts to existing case "<SuccessMessage>"
-    And ValidateAccountDetailsInCase
+    And Validate account details in case
     And Logout
 
     Examples: 
@@ -526,11 +526,11 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 037_FLM_Case_Link Associated Partie(s) to Existing Case (mass action)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    And SelectThreeAssociatedPartyFromSearchResult
-    Then LinkAssociatedPartyToExistingCase "<SuccessMessage>"
-    And ValidateAssociatedPartyInCase
-    And UnLinkAssociatedPartyFromCase
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    And Select three associated parties from search result
+    Then Link associated party to existing case "<SuccessMessage>"
+    And Validate associated party in case
+    And Unlink associated party from case
     And Logout
 
     Examples: 
@@ -541,9 +541,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 038_FLM_Case_Unlink Customer
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then UnLinkCustomerFromCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Unlink customer from case
     And Logout
 
     Examples: 
@@ -557,13 +557,13 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
-    And LinkAccountsToCase "<AccountNumber>","<SuccessMessage>"
-    Then UnLinkAccountsFromCase
+    And Link accounts to case "<AccountNumber>","<SuccessMessage>"
+    Then Unlink accounts from case
     And Logout    
         
         
@@ -579,13 +579,13 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
-    And LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"       
-    Then UnLinkEmployeeFromCase
+    And Link employee to case "<EmployeeID>","<SuccessMessage>"
+    Then UnLink employee from case
     And Logout
 
     Examples: 
@@ -599,17 +599,17 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    And SelectThreeAssociatedPartyFromSearchResult
-    Then LinkAssociatedPartyToCurrentCase "<SuccessMessage>"
-    And ValidateAssociatedPartyInCase
-    And UnLinkAssociatedPartyFromCase
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    And Select three associated parties from search result
+    Then Link associated party to current case "<SuccessMessage>"
+    And Validate associated party in case
+    And Unlink associated party from case
     And Logout
 
     Examples: 
@@ -623,16 +623,16 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    And SelectThreeAssociatedPartyFromSearchResult
-    Then LinkAssociatedPartyToCurrentCase "<SuccessMessage>"    
-    And ChangeRelationshipTypeOfAssociatedParty
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    And Select three associated parties from search result
+    Then Link associated party to current case "<SuccessMessage>"
+    And Change relationship type of associated party
     And Logout
 
     Examples: 
@@ -643,11 +643,11 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 043_FLM_Case_Change Relationship Type of linked Customer
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then UnLinkCustomerFromCase
-    And LinkCustomerToCase "<CustomerID>","<SuccessMessage>"
-    And ChangeRelationshipTypeOfCustomer
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Unlink customer from case
+    And Link customer to case "<CustomerID>","<SuccessMessage>"
+    And Change relationship type of customer
     And Logout
 
     Examples: 
@@ -661,13 +661,13 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
-    And LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"
-    And ChangeRelationshipTypeOfEmployee    
+    And Link employee to case "<EmployeeID>","<SuccessMessage>"
+    And Change relationship type of employee
     And Logout
 
     Examples: 
@@ -678,9 +678,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 045_FLM_Case_Add Note
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then AddNoteAndVerify "<AddNoteText>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Add note and verify "<AddNoteText>"
     And Logout
 
     Examples: 
@@ -691,12 +691,12 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 046_FLM_Case_Link to another Case (single action)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    Then SelectOneCase
-    And LinkSelectedCaseToCurrentCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    Then Select one case
+    And Link selected case to current case
     And Logout
 
     Examples: 
@@ -707,12 +707,12 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 047_FLM_Case_Link to another Case (Mass action)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    Then SelectThreeCase
-    And LinkSelectedCaseToCurrentCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    Then Select three cases
+    And Link selected case to current case
     And Logout
 
     Examples: 
@@ -723,13 +723,13 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 048_FLM_Case_Unlink Case from another Case
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    Then SelectThreeCase
-    And LinkSelectedCaseToCurrentCase
-    And UnlinkCaseFromCurrentCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    Then Select three cases
+    And Link selected case to current case
+    And Unlink case from current case
     And Logout
 
     Examples: 
@@ -740,9 +740,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 049_FLM_Case_Add Associated Party
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then AddAssociatedPartyToCase "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Add associated party to case "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
     And Logout
 
     Examples: 
@@ -765,9 +765,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 051_FLM_Case_Move to pending
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then MoveCaseToPendingState
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Move case to Pending state
     And Logout
 
     Examples: 
@@ -778,10 +778,10 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 052_FLM_Case_Info Received
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then MoveCaseToPendingState
-    And MoveCaseToPendingToUnderInvestigationStateUsingInfoReceived
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Move case to Pending state
+    And Move case from Pending to Under Investigation state using Info Received
     And Logout
 
     Examples: 
@@ -793,7 +793,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
-    Then LinkTransactionsToCase "<TransactionID>","<SuccessMessage>"
+    Then Link transactions to case "<TransactionID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -808,7 +808,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And SelectThreeTransaction
     Then LinkTransactionsoNewCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
-    And VerifyLinkedTransactionFromCase
+    And Verify linked transaction from case
     And Logout
 
     Examples: 
@@ -824,7 +824,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
     And SelectThreeTransaction
     Then LinkTransactionToCurrentCase "<SuccessMessage>"
-    And VerifyLinkedTransactionFromCase
+    And Verify linked transaction from case
     And Logout
 
     Examples: 
@@ -838,7 +838,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
     And SelectThreeTransaction
     Then LinkTransactionsoExistingCase "<SuccessMessage>"
-    And VerifyLinkedTransactionFromCase
+    And Verify linked transaction from case
     And Logout
 
     Examples: 
@@ -850,8 +850,8 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
-    And LinkTransactionsToCase "<TransactionID>","<SuccessMessage>"
-    Then UnLinkTransactionFromCase "<TransactionID>"
+    And Link transactions to case "<TransactionID>","<SuccessMessage>"
+    Then Unlink transaction from case "<TransactionID>"
     And Logout
 
     Examples: 
@@ -865,13 +865,13 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
 		And NavigateToContentsAttachedFiles
-    Then AddDocumentToCase   
+    Then Add document to case
     And Logout
 
     Examples: 
@@ -882,9 +882,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 059_FLM_Case_Remove Document
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And NavigateToContentsAttachedFiles
-    Then RemoveDocumentFromCase
+    Then Remove document from case
     And Logout
 
     Examples: 
@@ -898,10 +898,10 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When Click key action "Request Close"
     And Select group and matching user "<Group>","<MatchingUser>"
@@ -909,19 +909,19 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And Logout
     Given User logs into Netreveal Application"<UserName2>"
     When NavigateToGroupWorkAndAllCases
-    And SeachByCaseIDandVerify ""
-    And OpenCase
+    And Search by case ID and verify ""
+    And Open case
     And Click key action "Close"
-    And Fill the mandatory action comment fields and click on save "Investigation Complete", "Close", ""
+    And Fill mandatory action comment fields and click on save "Investigation Complete", "Close", ""
     When Click key action "Customer Management not Reviewed"
-    And Fill the mandatory action comment fields and click on save "Customer review not completed - referred to other Business Unit", "Customer Management not Reviewed", ""
+    And Fill mandatory action comment fields and click on save "Customer review not completed - referred to other Business Unit", "Customer Management not Reviewed", ""
     Then Verify whether "Closed: Key Actions" is present
     And Logout
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachByCaseIDandVerify ""
-    And OpenCase    
-    Then ReopenCase "<CaseReopenReason>","<SuccessMessage>"
+    And Search by case ID and verify ""
+    And Open case    
+    Then Reopen case "<CaseReopenReason>","<SuccessMessage>"
     And Logout
     
     Examples: 
@@ -936,15 +936,15 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
-		And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+		And Close case "<CaseClosing_Reason>","<SuccessMessage>"
 		When Click key action "Customer Management not Reviewed"
-    And Fill the mandatory action comment fields and click on save "Customer review not completed - referred to other Business Unit", "Customer Management not Reviewed", ""
-    And ReopenCase "<CaseReopenReason>","<SuccessMessage>"
+    And Fill mandatory action comment fields and click on save "Customer review not completed - referred to other Business Unit", "Customer Management not Reviewed", ""
+    And Reopen case "<CaseReopenReason>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -971,8 +971,8 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And VerifyCaseCreation
-    And LinkCustomerToCase "<CustomerID>","<SuccessMessage>"
-    Then CreateDisclosure "<DisclosureSubjectName>"
+    And Link customer to case "<CustomerID>","<SuccessMessage>"
+    Then Create disclosure "<DisclosureSubjectName>"
     And Logout
 
     Examples: 
@@ -983,13 +983,13 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 064_FLM_Disclosure_Edit
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify "<CaseID>"
+    And Search case by case ID and verify "<CaseID>"
     And NavigateToContentsDisclosures
-    Then ValidateReportingSource "<Bank_Sort_Code>"
-    And ValidateSubjectDetails "<SuccessMessage>"
-    And ValidateSubjectsAddressDetails "<SuccessMessage>"
-    And ValidateSubjectsOtherInformation "<SuccessMessage>"
-    And ValidateSubjectsReportingDetailsAndReason "<SuccessMessage>"
+    Then Validate reporting source "<Bank_Sort_Code>"
+    And Validate subject details "<SuccessMessage>"
+    And Validate subject address details "<SuccessMessage>"
+    And Validate subject other information "<SuccessMessage>"
+    And Validate subject reporting details and reason "<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -1000,7 +1000,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 065_FLM_Disclosure_Rework
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndDisclosurePendingForApproval
-    Then ReworkDisclosureAndValidateStatus "<SuccessMessage>"
+    Then Rework disclosure and validate status "<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -1011,7 +1011,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 066_FLM_Disclosure_Reject
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndDisclosurePendingForApproval
-    Then RejectDisclosureAndValidateStatus "<SuccessMessage>"
+    Then Reject disclosure and validate status "<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -1024,15 +1024,15 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And VerifyCaseCreation
-    And LinkCustomerToCase "<CustomerID>","<SuccessMessage>"
-    And CreateDisclosure "<DisclosureSubjectName>"
-    Then ValidateReportingSource "<Bank_Sort_Code>"
-    And ValidateSubjectDetails "<SuccessMessage>"
-    And ValidateSubjectsAddressDetails "<SuccessMessage>"
-    And ValidateSubjectsOtherInformation "<SuccessMessage>"
-    And ValidateSubjectsReportingDetailsAndReason "<SuccessMessage>"
-    And SendDisclosureForApproval "<SuccessMessage>"
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And Link customer to case "<CustomerID>","<SuccessMessage>"
+    And Create disclosure "<DisclosureSubjectName>"
+    Then Validate reporting source "<Bank_Sort_Code>"
+    And Validate subject details "<SuccessMessage>"
+    And Validate subject address details "<SuccessMessage>"
+    And Validate subject other information "<SuccessMessage>"
+    And Validate subject reporting details and reason "<SuccessMessage>"
+    And Send disclosure for approval "<SuccessMessage>"
+    And Approve disclosure and validate status "<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -1059,18 +1059,18 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated  
     And Click key action "Link to Existing Case"    
-    And SeachByCaseIDandVerify ""
-    And OpenExistingCaseToLink
-    And Fill the mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
+    And Search by case ID and verify ""
+    And Open existing case to link
+    And Fill mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
     And Validate linked Alerts from case
     Then Logout    
 
@@ -1085,18 +1085,18 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated  
     And Click key action "Link to Existing Case"    
-    And SeachByCaseIDandVerify ""
-    And OpenExistingCaseToLink
-    And Fill the mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
+    And Search by case ID and verify ""
+    And Open existing case to link
+    And Fill mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
     And Validate linked Alerts from case
     And Unlink Alert from current Alert
     Then Logout    
@@ -1172,7 +1172,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And Search Alert by Alert ID ""
     And Open Alert
     And Click key action "Close as Non Suspicious"
-    And Fill the mandatory action comment fields and click on save "Already Investigated", "Close as Non Suspicious", ""
+    And Fill mandatory action comment fields and click on save "Already Investigated", "Close as Non Suspicious", ""
     And Navigate to Alert details
     Then Verify whether "Closed Non Suspicious: Key Actions" is present
     And Logout
@@ -1182,12 +1182,12 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And Search Alert by Alert ID ""
     And Open Alert
     And Click key action "QA Review"
-    And Fill the mandatory action comment fields and click on save "Selected for QA Review", "QA Review", ""
+    And Fill mandatory action comment fields and click on save "Selected for QA Review", "QA Review", ""
     And Navigate to Alert details
     Then Verify whether "Alert QA: Key Actions" is present
     And Verify whether "Close" is present
     When Click key action "Reopen"
-    And Fill the mandatory action comment fields and click on save "Additional Information Received", "Reopen", ""
+    And Fill mandatory action comment fields and click on save "Additional Information Received", "Reopen", ""
     Then Verify whether "Triage: Key Actions" is present
     Then Logout
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
@@ -1214,7 +1214,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And Search Alert by created between date "<CreatedBetween>"
     And Select three Alerts "<AlertID>"
     And AssignMyAlerts "<Name>","<AssignedTo>"
-    And Fill the mandatory action comment fields and click on save "Alert to be Assigned", "Assign (Mass Action)", ""
+    And Fill mandatory action comment fields and click on save "Alert to be Assigned", "Assign (Mass Action)", ""
     And ValidateAssignedAlerts "<Name>"
    Then Logout
 
@@ -1283,18 +1283,18 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated  
     And Click key action "Link to Existing Case"    
-    And SeachByCaseIDandVerify ""
-    And OpenExistingCaseToLink
-    And Fill the mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
+    And Search by case ID and verify ""
+    And Open existing case to link
+    And Fill mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
     And Validate linked Alerts from case
     Then Logout    
 
@@ -1310,18 +1310,18 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated  
     And Click key action "Link to Existing Case"    
-    And SeachByCaseIDandVerify ""
-    And OpenExistingCaseToLink
-    And Fill the mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
+    And Search by case ID and verify ""
+    And Open existing case to link
+    And Fill mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
     And Validate linked Alerts from case
     And Unlink Alert from current Alert
     Then Logout    
@@ -1337,18 +1337,18 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated  
     And Click key action "Link to Existing Case"    
-    And SeachByCaseIDandVerify ""
-    And OpenExistingCaseToLink
-    And Fill the mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
+    And Search by case ID and verify ""
+    And Open existing case to link
+    And Fill mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
     And Validate linked Alerts from case
     And Unlink Alert from current Alert
     Then Logout    
@@ -1367,10 +1367,10 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present   
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by Alert ID ""
@@ -1393,16 +1393,16 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present   
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by Alert ID ""
     And Open Alert
     And Click key action "Link to Current Case"
-    And Fill the mandatory action comment fields and click on save "To Be Investigated", "Link to Current Case", ""    
+    And Fill mandatory action comment fields and click on save "To Be Investigated", "Link to Current Case", ""    
     And Validate linked Alerts from case
     And Unlink Alert from current Alert
     Then Logout
@@ -1437,10 +1437,10 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present   
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by Alert ID ""
@@ -1459,7 +1459,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    When LinkToNewCase"<SuccessMessage>"
+    When Link to new case "<SuccessMessage>"
     And Navigate to Alert details
     Then Verify whether "Linked: Key Actions" is present
     Then Unlink Alert from case
@@ -1520,8 +1520,8 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 091_Case_Search_View Previous State
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    Then VerifyPriviousStatus "<PreviousStatus>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    Then Verify previous status "<PreviousStatus>"
     And Logout
 
     Examples: 
@@ -1556,10 +1556,10 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 094_Change Snooze_State - Pending to Under Investigation
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And MoveCaseToPendingState
-    Then MoveCaseToPendingToUnderInvestigationStateUsingInfoReceived
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Move case to Pending state
+    Then Move case from Pending to Under Investigation state using Info Received
     And Logout
 
     Examples: 
@@ -1601,7 +1601,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And NavigateToAlertContentsEmail
-    Then SendEmail
+    Then Send email
     And Logout
 
     Examples: 
@@ -1614,7 +1614,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     Then Search Alert by active status "<CreatedBetween>"
     When Select three Alerts "<AlertID>"
-    Then SendEmailMassAction
+    Then Send email mass action
     And Logout
 
     Examples: 
@@ -1643,14 +1643,14 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And LinkTheCreatedAssociatedPartyToCase
-    And Create Disclosure
+    And Link created associated party to case
+    And Create disclosure
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""    
-    Then DeleteDisclosureAndVerify "<SuccessMessage>"
+    And Search disclosure by disclosure ID ""
+    Then Delete disclosure and verify "<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -1661,8 +1661,8 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 101_FLM_ALM Case_Edit Case
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     Then UpdateCaseDetails
     And Logout
 
@@ -1674,8 +1674,8 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 102_FLM_Disclosure_Rework Disclosure
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureStatus "<DisclosureStatus>","<CreatedFrom>"
-    Then ReworkDiscloureandChangeStep1 "<SuccessMessage>"
+    And Search disclosure by disclosure status "<DisclosureStatus>","<CreatedFrom>"
+    Then Rework disclosure and change step 1 "<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -1686,8 +1686,8 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 103_FLM_Preview disclosure
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureStatus "<DisclosureStatus>","<CreatedFrom>"
-    Then PreviewDisclosure "<SuccessMessage>"
+    And Search disclosure by disclosure status "<DisclosureStatus>","<CreatedFrom>"
+    Then Preview disclosure "<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -1698,9 +1698,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 104_Frontline Manager_Change Case type_sub-type
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    Then OpenCase
-    And ChangeCaseTypeAndSubType
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    Then Open case
+    And Change case type and subtype
     And Logout
 
     Examples: 
@@ -1814,7 +1814,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And NavigateToContentsEmail
-    Then SendEmail
+    Then Send email
     And Logout
 
     Examples: 
@@ -1858,8 +1858,8 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
-    And LinkAssociatedPartyToCaseViaTreeView "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
-    Then ValidateAssociatedPartyInCase
+    And Link associated party to case via tree view "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    Then Validate associated party in case
     And Logout
 
     Examples: 
@@ -1883,9 +1883,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 117_FLM_Alert_Link a Customer (Single Action)(Customer Summary Screen)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then LinkCustomerToCase "<CustomerID>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Link customer to case "<CustomerID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -1896,10 +1896,10 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 118_FLM_Link Associated Party To New Case (Single Action)(Associated party Summary Screen)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchByAssociatedPartyNameAndVerify "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
-    And OpenAssociatedParty
-    And LinkAssociatedPartyToNewCase "<CaseType>","<Consent>"
-    Then ValidateAssociatedPartyInCase
+    And Search by associated party name and verify "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    And Open associated party
+    And Link associated party to new case "<CaseType>","<Consent>"
+    Then Validate associated party in case
     And Logout
 
     Examples: 
@@ -1910,9 +1910,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 119_FLM_Cases_Send Email (Mass Action)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByStatusAndDescription "<CreatedBetween>","<CaseStatus>"
-    And SelectThreeCase
-    Then SendEmailMassAction
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Select three cases
+    Then Send email mass action
     And Logout
 
     Examples: 
@@ -1923,10 +1923,10 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 120_FLM_Cases_Link a Customer (Single Action)_Via Tree View
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then LinkCustomerToCaseViaTreeView "<CustomerID>","<SuccessMessage>"
-    And ValidateCustomerDetailsInCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Link customer to case via tree view "<CustomerID>","<SuccessMessage>"
+    And Validate customer details in case
     And Logout
 
     Examples: 
@@ -1937,9 +1937,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 121_FLM_Cases_Close (Case QA to Closed)_Negative Script
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Close case "<CaseClosing_Reason>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -1950,9 +1950,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 122_FLM_Cases_QA Review_Negative Script
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then CaseQAReview
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Case QA Review
     And Logout
 
     # Case QA Review Button should not be available for FLM user
@@ -1967,7 +1967,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And Search Account by Customer ID "<CUSTOMER ID>"
     And Open Account
     Then Create Case from account details
-    And ValidateAccountDetailsInCase
+    And Validate account details in case
     And Logout
 
     Examples: 
@@ -2002,7 +2002,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And Search Alert by Alert ID ""
     And Open Alert
     And Click key action "Close as Non Suspicious"
-    And Fill the mandatory action comment fields and click on save "Already Investigated", "Close as Non Suspicious", ""
+    And Fill mandatory action comment fields and click on save "Already Investigated", "Close as Non Suspicious", ""
     And Navigate to Alert details
     Then Verify whether "Closed Non Suspicious: Key Actions" is present
     And Logout
@@ -2012,7 +2012,7 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     And Search Alert by Alert ID ""
     And Open Alert
     And Click key action "QA Review"
-    And Fill the mandatory action comment fields and click on save "Selected for QA Review", "QA Review", ""
+    And Fill mandatory action comment fields and click on save "Selected for QA Review", "QA Review", ""
     And Navigate to Alert details
     Then Verify whether "Alert QA: Key Actions" is present
     #Then Logout
@@ -2033,9 +2033,9 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
   Scenario Outline: 126_FLM_Alert_Link Associated Party to New Alert (Associated party Summary Screen)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchByAssociatedPartyNameAndVerify "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
-    And OpenAssociatedParty
-    And CreateAlertAssociatedPartyDetails
+    And Search by associated party name and verify "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    And Open associated party
+    And Create Alert associated party details
     Then Verify linked associated party from Alert
     And Logout
 
@@ -2077,13 +2077,13 @@ Feature: Validate the navigations of Netreveal application (Tech Ops Manager)
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
       When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And SearchAssociatedPartyByTaxNumber ""
-    And OpenAssociatedParty
+    And Search associated party by tax number ""
+    And Open associated party
     #When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    #And SearchByAssociatedPartyNameAndVerify "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
-    #And OpenAssociatedParty
-    And CreateCaseAssociatedPartyDetails
-    Then ValidateAssociatedPartyInCase
+    #And Search by associated party name and verify "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    #And Open associated party
+    And Create case associated party details
+    Then Validate associated party in case
     And Logout
 
     Examples: 

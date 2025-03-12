@@ -35,13 +35,13 @@ public class CreateCasePageComponents extends Common {
 
             Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", CASE_NAME);
             Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", CASE_DESCRIPTION);
-            Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
+            Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", TypeSubType);
             Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization Unit", ORGANIZATION_UNIT);
             Element.click(CreateCasePage.buttonContinue, "Click Continue");
 
             // Element.select(CreateCasePage.ddn_consent, "Consent Type", consent);
             Element.click(CreateCasePage.buttonSave, "Click Save");
-            String header_text = Element.getText(CreateCasePage.header_text);
+            String header_text = Element.getText(CreateCasePage.headerText);
             String[] s2 = header_text.split(":");
             Constants.caseId = s2[2].replace(" ", "");
             System.out.println(Constants.caseId);
@@ -65,18 +65,18 @@ public class CreateCasePageComponents extends Common {
         Element.enterText(CreateCasePage.input_case_name1, "Case Name", case_name);
         Element.enterText(CreateCasePage.textAreaCaseDescription1, "Case Discription", case_description);
         Element.enterText(CreateCasePage.input_Alternative_Identifier, "Alternate ID", alertnamte_id);
-        Element.enterText(CreateCasePage.input_Due_Date, "Due Date", due_date);
+        Element.enterText(CreateCasePage.inputDueDate, "Due Date", due_date);
 //		Element.select(CreateCasePage.dropdown_CASE_RISK, "Case Risk", risk);
         Element.select(CreateCasePage.dropdown_Category, "Category", category);
         Element.select(CreateCasePage.dropdown_Sub_Category, "Sub Category", sub_category);
         Element.select(CreateCasePage.dropdown_orgnization_unit, "Org unit", org_unit);
         Element.select(CreateCasePage.updatedCaseType, "Type", type);
-        Element.click(CreateCasePage.button_Update_Case_Details, "Update Case Details");
+        Element.click(CreateCasePage.buttonUpdateCaseDetails, "Update Case Details");
 
         String updated_case_name = Element.getTextByValue(CreateCasePage.input_case_name1);
         String updated_case_description = Element.getText(CreateCasePage.textAreaCaseDescription1);
         String updated_alertname_id = Element.getTextByValue(CreateCasePage.input_Alternative_Identifier);
-        String updated_due_date = Element.getTextByValue(CreateCasePage.input_Due_Date);
+        String updated_due_date = Element.getTextByValue(CreateCasePage.inputDueDate);
 
         // String
         // updated_Risk=Element.getSelectedDropdownValue(CreateCasePage.dropdown_CASE_RISK);
@@ -112,14 +112,14 @@ public class CreateCasePageComponents extends Common {
     public void VerifyCaseCreation() {
         Element.verifyText(CreateCasePage.labelSuccessMessage, "Verify Caee creation",
                 "CFG-20009 - Workflow action completed.");
-        String header_text = Element.getText(CreateCasePage.header_text);
+        String header_text = Element.getText(CreateCasePage.headerText);
         String[] s1 = header_text.split(":");
         Constants.caseId = s1[2].replace(" ", "");
     }
 
     @When("^NavigateToContentsDisclosures$")
     public void NavigateToContentsDisclosures() {
-        Element.click(AllCasesPage.table_colum_Case_ID, "Case ID");
+        Element.click(AllCasesPage.tableColumnCaseId, "Case ID");
         /*
          * Actions action=new Actions(driver); WebElement
          * collapsible_btn=driver.findElement(AllCasesPage.imgbutton_Content_Dropdown);
@@ -127,7 +127,7 @@ public class CreateCasePageComponents extends Common {
          */
         // Element.click(AllCasesPage.imgbutton_Content_Dropdown, "Contents");
         // //commented by BAE
-        Element.javaScriptClick(AllCasesPage.imgbutton_Content_Dropdown, "Contents"); // added by BAE
+        Element.javaScriptClick(AllCasesPage.imgButtonContentDropdown, "Contents"); // added by BAE
         // Element.click(AllCasesPage.listdropdown_Disclosure, "Disclosure form Content
         // list");
         if(Element.IsDisplayed(AllCasesPage.link_EditDisclosure)) {
@@ -146,8 +146,8 @@ public class CreateCasePageComponents extends Common {
     @When("^NavigateToContentsAttachedFiles$")
     public static void NavigateToContentsAttachedFiles() {
         Element.scrolldown();
-        Element.click(AllCasesPage.table_colum_Case_ID, "Case ID");
-        Element.click(AllCasesPage.imgbutton_Content_Dropdown, "Content");
+        Element.click(AllCasesPage.tableColumnCaseId, "Case ID");
+        Element.click(AllCasesPage.imgButtonContentDropdown, "Content");
         // Element.click(AllCasesPage.listdropdown_Attached_Files, "Attached Files form
         // Content list");
         Element.click(AllCasesPage.link_Attached_Files_Tab, "Attached Files Tab");
@@ -161,7 +161,7 @@ public class CreateCasePageComponents extends Common {
          * action.moveToElement(collapsible_btn).build().perform();
          */
         Element.MouseOver(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
-        Element.click(AllCasesPage.listdropdown_Accounts, "Accounts form Entities list");
+        Element.click(AllCasesPage.listDropdownAccounts, "Accounts form Entities list");
     }
 
     @When("^NavigateToEntityTransactions$")
@@ -172,18 +172,18 @@ public class CreateCasePageComponents extends Common {
          * action.moveToElement(collapsible_btn).build().perform();
          */
         Element.MouseOver(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
-        Element.click(AllCasesPage.listdropdown_Transactions, "Transactions form Entities list");
+        Element.click(AllCasesPage.listDropdownTransactions, "Transactions form Entities list");
     }
 
     @When("^NavigateToContentsDisclosuresAndValidateTableColumns$")
     public void NavigateToContentsDisclosuresAndValidateTableColumns() {
-        Element.click(AllCasesPage.table_colum_Case_ID, "Case ID");
+        Element.click(AllCasesPage.tableColumnCaseId, "Case ID");
         /*
          * Actions action=new Actions(driver); WebElement
          * collapsible_btn=driver.findElement(AllCasesPage.imgbutton_Content_Dropdown);
          * action.moveToElement(collapsible_btn).build().perform();
          */
-        Element.MouseOver(AllCasesPage.imgbutton_Content_Dropdown, "Contents");
+        Element.MouseOver(AllCasesPage.imgButtonContentDropdown, "Contents");
         Element.click(AllCasesPage.listdropdown_Disclosure, "Disclosure form Content list");
         Element.verifyText(AllCasesPage.table_header_Disclosure_ID, "Disclosure ID", "Disclosure ID");
         Element.verifyText(AllCasesPage.table_header_Disclosure_DateCreated, "Date Created", "Date Created");
@@ -212,7 +212,7 @@ public class CreateCasePageComponents extends Common {
     public void QuickCreateCaseFromHomePage() {
         Element.MouseOverForMenu(CreateCasePage.btn_QuickCreateCaseHomePage, "Quick Create Case Icon");
         Element.javaScriptClick(CreateCasePage.btn_QuickCreateManualSARCase, "Quick Create Case"); // modified by BAE
-        String caseType = Element.getText(CreateCasePage.label_type_subType);
+        String caseType = Element.getText(CreateCasePage.labelTypeSubType);
         if (caseType.equals("AML - Manual SAR")) {
 
             Allure.step("The Case has been created successfully");
@@ -233,7 +233,7 @@ public class CreateCasePageComponents extends Common {
 //		Element.click(AllCasesPage.table_colum_Case_ID, "Case ID");
         // Element.click(AllCasesPage.imgbutton_Content_Dropdown, "Content");
         // //commented by BAE
-        Element.javaScriptClick(AllCasesPage.imgbutton_Content_Dropdown, "Content"); // added by BAE
+        Element.javaScriptClick(AllCasesPage.imgButtonContentDropdown, "Content"); // added by BAE
         Element.click(AllCasesPage.listdropdown_Email, "Email from Content List");
         Element.click(AllCasesPage.link_Email_Tab, "Email Tab");
     }
@@ -245,7 +245,7 @@ public class CreateCasePageComponents extends Common {
             String SuccessMessage) {
         Element.enterText(CreateCasePage.inputCaseName, "Enter Case Name", CASE_NAME);
         Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", CASE_DESCRIPTION);
-        Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
+        Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", TypeSubType);
         Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization Unit", ORGANIZATION_UNIT);
         Element.enterText(CreateCasePage.input_Alternative_Identifier, "Alternative Identifier", AlternativeIdentifier);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
@@ -255,7 +255,7 @@ public class CreateCasePageComponents extends Common {
         Element.select(CreateCasePage.dropdown_Bureau, "Bureau", Bureau);
         Element.click(CreateCasePage.buttonSave, "Click Save");
 
-        String header_text = Element.getText(CreateCasePage.header_text);
+        String header_text = Element.getText(CreateCasePage.headerText);
         String[] s2 = header_text.split(":");
         Constants.caseId = s2[2].replace(" ", "");
         Element.verifyText(CreateCasePage.labelSuccessMessage, "Verify Success Message", SuccessMessage);
@@ -268,14 +268,14 @@ public class CreateCasePageComponents extends Common {
     public void create_case_and(String TypeSubType, String Consent) throws Throwable {
         Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", "Test");
         Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", "Automation case");
-        Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
+        Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", TypeSubType);
         // Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization
         // Unit", ORGANIZATION_UNIT);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
 
-        Element.select(CreateCasePage.ddn_consent, "Consent Type", Consent);
+        Element.select(CreateCasePage.dropdownConsent, "Consent Type", Consent);
         Element.click(CreateCasePage.buttonSave, "Click Save");
-        String header_text = Element.getText(CreateCasePage.header_text);
+        String header_text = Element.getText(CreateCasePage.headerText);
         String[] s2 = header_text.split(":");
         Constants.caseId = s2[2].replace(" ", "");
 
@@ -286,19 +286,19 @@ public class CreateCasePageComponents extends Common {
         Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         Element.click(AllCasesPage.link_CounterParties, "Other counter Parties");
         Element.click(AllCasesPage.linkcase_counterparty, "Linkcase counterParty");
-        Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        Element.enterText(AssociatedPartiesPage.Type_counterpartyName, "Counter Party Name", CounterPartyName);
+        Element.click(AssociatedPartiesPage.buttonClear, "Clear");
+        Element.enterText(AssociatedPartiesPage.typeCounterpartyName, "Counter Party Name", CounterPartyName);
         Element.click(AssociatedPartiesPage.buttonSearch, "Search");
-        String text = Element.getText(AssociatedPartiesPage.select_Table_counter_1);
-        Element.click(AssociatedPartiesPage.select_Table_counter_1, "Associated_PartyName");
-        if (Constants.MainSubject.equals("")) {
+        String text = Element.getText(AssociatedPartiesPage.selectTableCounter1);
+        Element.click(AssociatedPartiesPage.selectTableCounter1, "Associated_PartyName");
+        if (Constants.mainSubject.equals("")) {
             System.out.println(text);
             if (text.contains("Select")) {
-                Constants.MainSubject = text.split(":")[1];
-                System.out.println(Constants.MainSubject);
+                Constants.mainSubject = text.split(":")[1];
+                System.out.println(Constants.mainSubject);
 
             } else {
-                Constants.MainSubject = text;
+                Constants.mainSubject = text;
             }
         }
         Thread.sleep(10000);
@@ -309,11 +309,11 @@ public class CreateCasePageComponents extends Common {
         Element.javaScriptClick(CreateCasePage.img_CreateCaseOnCustomer, "Case");
         Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", "Test");
         Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", "Automation case");
-        Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
+        Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", TypeSubType);
 //	Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization Unit", ORGANIZATION_UNIT);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
 
-        Element.select(CreateCasePage.ddn_consent, "Consent Type", Consent);
+        Element.select(CreateCasePage.dropdownConsent, "Consent Type", Consent);
         Element.click(CreateCasePage.buttonSave, "Click Save");
 
     }
@@ -332,9 +332,9 @@ public class CreateCasePageComponents extends Common {
         Constants.CounterParties = Element.getText(CounterPartiesPage.tablecell_Name);
         Element.click(CounterPartiesPage.img_createCaseOnAssociatedCP, "create new Case");
         Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", "Link CP to New Case");
-        Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
+        Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", TypeSubType);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
-        Element.select(CreateCasePage.ddn_consent, "Consent Type", consent);
+        Element.select(CreateCasePage.dropdownConsent, "Consent Type", consent);
 
         Element.click(CreateCasePage.buttonSave, "Click Save");
 
@@ -402,7 +402,7 @@ public class CreateCasePageComponents extends Common {
         Element.waitFor(1000);
         Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", CASE_NAME);
         Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", CASE_DESCRIPTION);
-        Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
+        Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", TypeSubType);
         Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization Unit", ORGANIZATION_UNIT);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.waitFor(1000);
@@ -428,12 +428,12 @@ public class CreateCasePageComponents extends Common {
         } else {
             Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", CASE_NAME);
             Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", CASE_DESCRIPTION);
-            Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
+            Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", TypeSubType);
             Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization Unit", ORGANIZATION_UNIT);
             Element.click(CreateCasePage.buttonContinue, "Click Continue");
-             Element.select(CreateCasePage.ddn_consent, "Consent Type", "Consent");
+             Element.select(CreateCasePage.dropdownConsent, "Consent Type", "Consent");
             Element.click(CreateCasePage.buttonSave, "Click Save");
-            String header_text = Element.getText(CreateCasePage.header_text);
+            String header_text = Element.getText(CreateCasePage.headerText);
             String[] s2 = header_text.split(":");
             Constants.caseId = s2[2].replace(" ", "");
             System.out.println("CaseID: "+ Constants.caseId);
@@ -463,7 +463,7 @@ public class CreateCasePageComponents extends Common {
             String ORGANIZATION_UNIT, String TypeSubType) throws InterruptedException {
             Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", CASE_NAME);
             Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", CASE_DESCRIPTION);
-            Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
+            Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", TypeSubType);
             Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization Unit", ORGANIZATION_UNIT);
             Element.click(CreateCasePage.buttonContinue, "Click Continue");
             Element.click(CreateCasePage.buttonSave, "Click Save");

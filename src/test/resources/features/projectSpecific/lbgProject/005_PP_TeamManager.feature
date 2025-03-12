@@ -17,8 +17,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 002_Team Manager_Case_Add Note
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Add note and verify "<AddNoteText>"
     And Logout
 
     Examples: 
@@ -42,9 +42,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 004_Team Manager_Case_Remove Document
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify "<CaseID>"
+    And Search case by case ID and verify "<CaseID>"
     And NavigateToContentsAttachedFiles
-    Then RemoveDocumentFromCase
+    Then Remove document from case
     And Logout
 
     Examples: 
@@ -81,9 +81,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 007_Team Manager_Case_Reopen
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then ReopenCase "<CaseReopenReason>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Reopen case "<CaseReopenReason>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -94,9 +94,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 008_Team Manager_Cases_Add Document
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And NavigateToContentsAttachedFiles
-    Then AddDocumentToCase
+    Then Add document to case
     And Logout
 
     Examples: 
@@ -108,13 +108,13 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
-    And RequestCloseCase "<Name>","<Groups>"
+    And Request Close case "<Name>","<Groups>"
     And Logout
     And User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -125,9 +125,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 010_Team Manager_Case_Close
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Close case "<CaseClosing_Reason>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -138,9 +138,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 011_Team Manager_Case_Reopen(Case QA)
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And ReopenCase Other User
+    Then Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Reopen case other user
     And Logout
 
     Examples: 
@@ -151,15 +151,15 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 012_Team Manager_Case_Information Received
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And MoveCaseToPendingState
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Move case to Pending state
     And Logout
     Then User logs into Netreveal Application PP TeamMangerUKUserName
     And NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And MoveCaseToPendingToUnderInvestigationStateUsingInfoReceived
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Move case from Pending to Under Investigation state using Info Received
     And Logout
 
     Examples: 
@@ -170,9 +170,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 013_Team Manager_Case_Move To Pending
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And MoveCaseToPendingState Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Move case to Pending state other user
     And Logout
 
     Examples: 
@@ -224,7 +224,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by active status "<CreatedBetween>"
     And Select three Alerts "<AlertID>"
-    And SendEmailMassAction
+    And Send email mass action
     And Logout
 
     Examples: 
@@ -332,9 +332,9 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    And SelectThreeAssociatedPartyFromSearchResult
-    And LinkAssociatedPartyToCurrentAlert "<SuccessMessage>"
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    And Select three associated parties from search result
+    And Link associated party to current Alert "<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -474,9 +474,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 036_Team Manager_Cases_Change Case Type_Sub-Type
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And ChangeCaseTypeAndSubType
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Change case type and subtype
     And Logout
 
     Examples: 
@@ -487,9 +487,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 037_Team Manager_Cases_Add Associated Party
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And AddAssociatedPartyToCase Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Add associated party to case other user
     And Logout
 
     Examples: 
@@ -500,9 +500,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 038_Team Manager_Case_ Link to Another Case_Single Action
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And LinkCaseFromRelatedCasesTab
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Link case from related cases tab
     And Logout
 
     Examples: 
@@ -513,9 +513,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 039_Team Manager_Cases_Link Customer (Single Action)
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And LinkCustomerToCase "<CustomerID>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Link customer to case "<CustomerID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -526,9 +526,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 040_Team Manager_Case_ Link to Another Case_Mass Action
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And SelectThreeCase
-    And LinkSelectedCaseToCurrentCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Select three cases
+    And Link selected case to current case
     And Logout
 
     Examples: 
@@ -576,10 +576,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 044_Team Manager_Case_ Negative_Send Email
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And NavigateToContentsEmail
-    And SendEmail
+    And Send email
     And Logout
 
     Examples: 
@@ -603,9 +603,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 046_Team Manager_Case_ Change Relationship_Associated Party
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCreatedBetweenAndVerify "<CreatedBetween>"
-    And OpenCase
-    And ChangeRelationshipTypeOfAssociatedParty Other User
+    And Search case by created between and verify "<CreatedBetween>"
+    And Open case
+    And Change relationship type of associated party other user
     And Logout
 
     Examples: 
@@ -616,9 +616,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 047_Team Manager_Case_ Change Relationship_Customer
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify "<CaseID>"
-    And OpenCase
-    And ChangeRelationshipTypeOfCustomer Other User
+    And Search case by case ID and verify "<CaseID>"
+    And Open case
+    And Change relationship type of customer other user
     And Logout
 
     Examples: 
@@ -629,9 +629,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 048_Team Manager_Cases_Link Account to New Case (Single Action)
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And LinkAccountsToCase "<AccountNumber>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Link accounts to case "<AccountNumber>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -642,9 +642,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 049_Team Manager_Case_ Change Relationship_Employee
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify "<CaseID>"
-    And OpenCase
-    And ChangeRelationshipTypeOfEmployee Other User
+    And Search case by case ID and verify "<CaseID>"
+    And Open case
+    And Change relationship type of employee other user
     And Logout
 
     Examples: 
@@ -701,9 +701,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 054_Team Manager_Cases_Link Employee to New Case (Single Action)
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Link employee to case "<EmployeeID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -754,8 +754,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 058_Team Manager_Case_Add Note_Inactive
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Add note and verify "<AddNoteText>"
     And Logout
 
     Examples: 
@@ -766,8 +766,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 059_Team Manager_Case_Add Note_Inactive
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Add note and verify "<AddNoteText>"
     And Logout
 
     Examples: 
@@ -778,11 +778,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 060_Team Manager_Assign Cases(Mass Action)
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByAssignedToAndVerify "<AssignedTo>"
-    And FilterCaseByCaseStatus "<CaseStatus>"
-    Then SelectThreeCase
-    And AssignCaseMassAction "<Name>"
-    And VerifyAssignCase "<Name>"
+    And Search case by assigned to and verify "<AssignedTo>"
+    And Filter case by case status "<CaseStatus>"
+    Then Select three cases
+    And Assign case mass action "<Name>"
+    And Verify assign case "<Name>"
     And Logout
 
     Examples: 
@@ -793,12 +793,12 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 061_Team Manager_Assign Case
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByAssignedToAndVerify "<AssignedTo>"
-    And FilterCaseByCaseStatus "<CaseStatus>"
-    And OpenCase
-    Then AssignCase "<Name>"
+    And Search case by assigned to and verify "<AssignedTo>"
+    And Filter case by case status "<CaseStatus>"
+    And Open case
+    Then Assign case "<Name>"
     And NavigateToGroupWorkAndAllCases
-    And VerifyAssignCase "<Name>"
+    And Verify assign case "<Name>"
     And Logout
 
     Examples: 

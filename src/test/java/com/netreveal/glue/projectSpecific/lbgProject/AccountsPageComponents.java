@@ -148,7 +148,7 @@ public class AccountsPageComponents extends Common {
             Element.waitFor(1000);
         }
         Element.scrolldown();
-        Reusable.VerifySerachResultsInTableIgnoreCase(AccountsPage.tableCellAccountType, accountType, "Account Type",
+        Reusable.verifySearchResultsInTableIgnoreCase(AccountsPage.tableCellAccountType, accountType, "Account Type",
                 "Accounts");
     }
 
@@ -480,7 +480,7 @@ public class AccountsPageComponents extends Common {
             Element.waitFor(1000);
         }
         Element.scrolldown();
-        Reusable.VerifySerachResultsInTableIgnoreCase(AccountsPage.tableCellAccountType, accountType, "Account Type",
+        Reusable.verifySearchResultsInTableIgnoreCase(AccountsPage.tableCellAccountType, accountType, "Account Type",
                 "Accounts");
         if (Element.IsDisplayed(CustomersPage.errorText)) {
             fail("Error message displayed for the counterparty search");

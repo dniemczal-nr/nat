@@ -114,15 +114,15 @@ Feature: Validate the navigations of Netreveal application
     And Search Customer by"<CustomerName>","<CustomerType>"
     And Delete existing data
     When link a New Case"<CaseType>","<CASE_DESCRIPTION>","<Consent>"
-    When Create Disclosure
-    And ValidateReportingSource "<Bank_Sort_Code>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    When Validate Reporting Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And Verify Disclosure Status"<DisclosureStatus>"
-    And verify "Submit Disclosure" is present & after submit "Pending Submission" action is present
+    When Create disclosure
+    And Validate reporting source "<Bank_Sort_Code>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    When Validate reporting details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Verify disclosure status "<DisclosureStatus>"
+    And Verify "Submit Disclosure" is present and after submit "Pending Submission" action is present
 
     Examples: 
       | DisclosureStatus | ParameterValue | CustomerType | CustomerName | SuccessMessage                         | Bank_Sort_Code | RequestDefence | CaseType         | CASE_DESCRIPTION | Consent |
@@ -139,42 +139,42 @@ Feature: Validate the navigations of Netreveal application
     And Search Customer by"<CustomerName>","<CustomerType>"
     And Delete existing data
     When link a New Case"<CaseType>","<CASE_DESCRIPTION>","<Consent>"
-    When Create Disclosure
-    And ValidateReportingSource "<Bank_Sort_Code>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    When Validate Reporting Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And Verify Disclosure Status"<DisclosureStatus>"
-    And verify Manually Submit File link  is present & it prompt to Manually submit file wizard screen
+    When Create disclosure
+    And Validate reporting source "<Bank_Sort_Code>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    When Validate reporting details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Verify disclosure status "<DisclosureStatus>"
+    And Verify manually submit file link  is present and it prompts to manually submit file wizard screen
     When NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
+    And Search disclosure
     Then Verify the Case Audit Details"Manually Submit File","Disclosure "," to be processed via SAR Online.","Disclosure in Progress","Disclosure in Progress","Manual Disclosure Filing Required","L2 Investigator UK"
-    And Export to csv "Audit_Log.csv" and verify"Manually Submit File","Disclosure "," to be processed via SAR Online.","Disclosure in Progress","Disclosure in Progress","Manual Disclosure Filing Required","L2 Investigator UK" values
-    And Verify Disclosure Audit Details"Manually Submit File","Disclosure "," to be processed via SAR Online.","Approved","Portal Submission Required","Manual Disclosure Filing Required","L2 Investigator UK"
-    And Export to csv "Audit_Log.csv" and verify Disclosure "Manually Submit File","Disclosure "," to be processed via SAR Online.","Approved","Portal Submission Required","Manual Disclosure Filing Required","L2 Investigator UK" values
-    And Verify "<DisclosureStatus1>" in Search Disclosure Page
-    And Export to csv "Matching_Disclosures.csv" & verify "<DisclosureStatus1>"
+    And Export to csv "Audit_Log.csv" and verify "Manually Submit File","Disclosure "," to be processed via SAR Online.","Disclosure in Progress","Disclosure in Progress","Manual Disclosure Filing Required","L2 Investigator UK" values
+    And Verify disclosure audit details "Manually Submit File","Disclosure "," to be processed via SAR Online.","Approved","Portal Submission Required","Manual Disclosure Filing Required","L2 Investigator UK"
+    And Export to csv "Audit_Log.csv" and verify disclosure "Manually Submit File","Disclosure "," to be processed via SAR Online.","Approved","Portal Submission Required","Manual Disclosure Filing Required","L2 Investigator UK" values
+    And Verify "<DisclosureStatus1>" in search disclosure page
+    And Export to csv "Matching_Disclosures.csv" and verify "<DisclosureStatus1>"
     And Logout
     Given User logs into Netreveal Application PP AdminUserName
     When NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
+    And Search disclosure
     And Navigate to Update SAR ID and validate all the fields in the wizard
     And Fill any values and cancel & verify still SAR ID link is available
     And Verify error msg for invalid SAR ID
     And verify Entered "<SAR ID>" is displayed in  table URN/SAR ID Coloumn "<Comment>"
-    And Verify Disclosure Status"<DisclosureStatus2>"
+    And Verify disclosure status "<DisclosureStatus2>"
     And Logout
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
+    And Search disclosure
     Then Verify the Case Audit Details"Update SAR ID","Disclosure "," SAR ID updated. User Comment: abcdefg","Disclosure in Progress","Reported and Closed","Manual Disclosure Filing","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify"Update SAR ID","Disclosure "," SAR ID updated. User Comment: abcdefg","Disclosure in Progress","Reported and Closed","Manual Disclosure Filing","Admin UK" values
-    And Verify Disclosure Audit Details"Update SAR ID","Disclosure "," SAR ID updated. User Comment: abcdefg","Portal Submission Required","Reported and Closed","Manual Disclosure Filing","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify Disclosure "Update SAR ID","Disclosure "," SAR ID updated. User Comment: abcdefg","Portal Submission Required","Reported and Closed","Manual Disclosure Filing","Admin UK" values
+    And Export to csv "Audit_Log.csv" and verify "Update SAR ID","Disclosure "," SAR ID updated. User Comment: abcdefg","Disclosure in Progress","Reported and Closed","Manual Disclosure Filing","Admin UK" values
+    And Verify disclosure audit details "Update SAR ID","Disclosure "," SAR ID updated. User Comment: abcdefg","Portal Submission Required","Reported and Closed","Manual Disclosure Filing","Admin UK"
+    And Export to csv "Audit_Log.csv" and verify disclosure "Update SAR ID","Disclosure "," SAR ID updated. User Comment: abcdefg","Portal Submission Required","Reported and Closed","Manual Disclosure Filing","Admin UK" values
 
-    Examples: 
+    Examples:
       | Comment | SAR ID | DisclosureStatus2   | DisclosureStatus1          | DisclosureStatus | ParameterValue | CustomerType | CustomerName | SuccessMessage                         | Bank_Sort_Code | RequestDefence | CaseType         | CASE_DESCRIPTION | Consent |
       | abcdefg | 123456 | Reported and Closed | Portal Submission Required | Approved         | Manual         | Personal     | UT_CUS_022%  | CFG-20009 - Workflow action completed. |         111111 |                | AML - Manual SAR | Test             |         |
 
@@ -191,14 +191,14 @@ Feature: Validate the navigations of Netreveal application
     And Verify cancel button action
     When Save the action wizard screen"<comment>"
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
-    Then Verify "<DisclosureStatus>" in Search Disclosure Page
+    And Search disclosure
+    Then Verify "<DisclosureStatus>" in search disclosure page
     And Verify the Case Audit Details"Send For Rework","Disclosure "," sent for rework. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Rework Required","Admin UK"
     # And Export to csv "Audit_Log.csv" and verify"Send For Rework","Disclosure "," sent for rework. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Rework Required","Admin UK" values
-    And Verify Disclosure Audit Details"Send For Rework","Disclosure "," sent for rework. User Comment: Test Automation","NCA Rejected","Rework Required","Rework Required","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify Disclosure "Send For Rework","Disclosure "," sent for rework. User Comment: Test Automation","NCA Rejected","Rework Required","Rework Required","Admin UK" values
+    And Verify disclosure audit details "Send For Rework","Disclosure "," sent for rework. User Comment: Test Automation","NCA Rejected","Rework Required","Rework Required","Admin UK"
+    And Export to csv "Audit_Log.csv" and verify disclosure "Send For Rework","Disclosure "," sent for rework. User Comment: Test Automation","NCA Rejected","Rework Required","Rework Required","Admin UK" values
 
-    Examples: 
+    Examples:
       | comment         | DisclosureStatus | SuccessMessage                         |
       | Test Automation | Rework Required  | CFG-20009 - Workflow action completed. |
 
@@ -214,15 +214,15 @@ Feature: Validate the navigations of Netreveal application
     And Verify error msg for invalid SAR ID
     And Verify SAR ID is truncated to 12 digit
     And verify Entered "<SAR ID>" is displayed in  table URN/SAR ID Coloumn "<Comment>"
-    And Verify Disclosure Status"<DisclosureStatus>"
+    And Verify disclosure status "<DisclosureStatus>"
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
+    And Search disclosure
     And Verify the Case Audit Details"Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Disclosure in Progress","Reported and Closed","SAR ID Received","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify"Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Disclosure in Progress","Reported and Closed","SAR ID Received","Admin UK" values
-    And Verify Disclosure Audit Details"Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Technical Status Request Failure","Reported and Closed","SAR ID Received","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify Disclosure "Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Technical Status Request Failure","Reported and Closed","SAR ID Received","Admin UK" values
+    And Export to csv "Audit_Log.csv" and verify "Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Disclosure in Progress","Reported and Closed","SAR ID Received","Admin UK" values
+    And Verify disclosure audit details "Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Technical Status Request Failure","Reported and Closed","SAR ID Received","Admin UK"
+    And Export to csv "Audit_Log.csv" and verify disclosure "Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Technical Status Request Failure","Reported and Closed","SAR ID Received","Admin UK" values
 
-    Examples: 
+    Examples:
       | Comment         | DisclosureStatus    | SuccessMessage                         | SAR ID |
       | Test Automation | Reported and Closed | CFG-20009 - Workflow action completed. | 123456 |
 
@@ -241,13 +241,13 @@ Feature: Validate the navigations of Netreveal application
     And Resubmit the Disclosure"<comment>","<No>"
     Then Verify noted disclosure is not displayed in the Screen
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
+    And Search disclosure
     And Verify the Case Audit Details"Mass Resubmit Disclosure","Disclosure "," is ready for resubmission to NCA. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Disclosure Resubmitted","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify"Mass Resubmit Disclosure","Disclosure "," is ready for resubmission to NCA. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Disclosure Resubmitted","Admin UK" values
-    And Verify Disclosure Audit Details"Mass Resubmit Disclosure","Disclosure "," is ready for resubmission to NCA. User Comment: Test Automation","Technical Submission Failure","Pending Submission","Disclosure Resubmitted","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify Disclosure "Mass Resubmit Disclosure","Disclosure "," is ready for resubmission to NCA. User Comment: Test Automation","Technical Submission Failure","Pending Submission","Disclosure Resubmitted","Admin UK" values
+    And Export to csv "Audit_Log.csv" and verify "Mass Resubmit Disclosure","Disclosure "," is ready for resubmission to NCA. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Disclosure Resubmitted","Admin UK" values
+    And Verify disclosure audit details "Mass Resubmit Disclosure","Disclosure "," is ready for resubmission to NCA. User Comment: Test Automation","Technical Submission Failure","Pending Submission","Disclosure Resubmitted","Admin UK"
+    And Export to csv "Audit_Log.csv" and verify disclosure "Mass Resubmit Disclosure","Disclosure "," is ready for resubmission to NCA. User Comment: Test Automation","Technical Submission Failure","Pending Submission","Disclosure Resubmitted","Admin UK" values
 
-    Examples: 
+    Examples:
       | comment         | No |
       | Test Automation |  1 |
 
@@ -265,14 +265,14 @@ Feature: Validate the navigations of Netreveal application
     And Search Customer by"<CustomerName>","<CustomerType>"
     And Delete existing data
     And link a New Case"<CaseType>","<CASE_DESCRIPTION>","<Consent>"
-    And Create Disclosure
-    And ValidateReportingSource "<Bank_Sort_Code>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    When Validate Reporting Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Create disclosure
+    And Validate reporting source "<Bank_Sort_Code>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    When Validate reporting details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When Navigate to Administration Syatem SystemParameters
@@ -280,7 +280,7 @@ Feature: Validate the navigations of Netreveal application
     And Update the parameter "<value1>"
     And Logout
 
-    Examples: 
+    Examples:
       | Consent | CASE_DESCRIPTION            | CaseType   | Parameter                  | value | value1      | CustomerName    | CustomerType | Bank_Sort_Code | KnownLEAInterest | LEAInterestLocation | RequestDefence | SuccessMessage                         |
       |         | Automation Case Discription | Manual SAR | LBG_NCA_API_OrganizationId | LBG   | Lloyds Bank | UT_CUS_005_NAME | Personal     |         111111 | No               |                     |                | CFG-20009 - Workflow action completed. |
 
@@ -300,14 +300,14 @@ Feature: Validate the navigations of Netreveal application
     When select the disclosure & submit ResumeNCAStatusRequest"<comment>","<No>"
     Then Verify noted disclosure is not displayed in the Screen
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
-    And Verify Disclosure Status"<DisclosureStatus>"
+    And Search disclosure
+    And Verify disclosure status "<DisclosureStatus>"
     And Verify the Case Audit Details"Resume NCA Status Requests (Mass)","Disclosure "," NCA submission status requests resumed. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Resume NCA Status Requests","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify"Resume NCA Status Requests (Mass)","Disclosure "," NCA submission status requests resumed. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Resume NCA Status Requests","Admin UK" values
-    And Verify Disclosure Audit Details"Resume NCA Status Requests (Mass)","Disclosure "," NCA submission status requests resumed. User Comment: Test Automation","Technical Status Request Failure","Submitted","Resume NCA Status Requests","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify Disclosure "Resume NCA Status Requests (Mass)","Disclosure "," NCA submission status requests resumed. User Comment: Test Automation","Technical Status Request Failure","Submitted","Resume NCA Status Requests","Admin UK" values
+    And Export to csv "Audit_Log.csv" and verify "Resume NCA Status Requests (Mass)","Disclosure "," NCA submission status requests resumed. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Resume NCA Status Requests","Admin UK" values
+    And Verify disclosure audit details "Resume NCA Status Requests (Mass)","Disclosure "," NCA submission status requests resumed. User Comment: Test Automation","Technical Status Request Failure","Submitted","Resume NCA Status Requests","Admin UK"
+    And Export to csv "Audit_Log.csv" and verify disclosure "Resume NCA Status Requests (Mass)","Disclosure "," NCA submission status requests resumed. User Comment: Test Automation","Technical Status Request Failure","Submitted","Resume NCA Status Requests","Admin UK" values
 
-    Examples: 
+    Examples:
       | comment         | DisclosureStatus |
       | Test Automation | Submitted        |
 
@@ -323,15 +323,15 @@ Feature: Validate the navigations of Netreveal application
     And Verify error msg for invalid SAR ID
     And Verify SAR ID is truncated to 12 digit
     And verify Entered "<SAR_ID>" is displayed in  table URN/SAR ID Coloumn "<Comment>"
-    And Verify Disclosure Status"<DisclosureStatus>"
+    And Verify disclosure status "<DisclosureStatus>"
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
+    And Search disclosure
     And Verify the Case Audit Details"Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Disclosure in Progress","Reported and Closed","SAR ID Received","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify"Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Disclosure in Progress","Reported and Closed","SAR ID Received","Admin UK" values
-    And Verify Disclosure Audit Details"Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","NCA Rejected","Reported and Closed","SAR ID Received","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify Disclosure "Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","NCA Rejected","Reported and Closed","SAR ID Received","Admin UK" values
+    And Export to csv "Audit_Log.csv" and verify "Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Disclosure in Progress","Reported and Closed","SAR ID Received","Admin UK" values
+    And Verify disclosure audit details "Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","NCA Rejected","Reported and Closed","SAR ID Received","Admin UK"
+    And Export to csv "Audit_Log.csv" and verify disclosure "Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","NCA Rejected","Reported and Closed","SAR ID Received","Admin UK" values
 
-    Examples: 
+    Examples:
       | Comment         | DisclosureStatus    | SAR_ID |
       | Test Automation | Reported and Closed | 123456 |
 
@@ -347,15 +347,15 @@ Feature: Validate the navigations of Netreveal application
     And Verify error msg for invalid SAR ID
     And Verify SAR ID is truncated to 12 digit
     And verify Entered "<SAR_ID>" is displayed in  table URN/SAR ID Coloumn "<Comment>"
-    And Verify Disclosure Status"<DisclosureStatus>"
+    And Verify disclosure status "<DisclosureStatus>"
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
+    And Search disclosure
     And Verify the Case Audit Details"Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Disclosure in Progress","Reported and Closed","SAR ID Received","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify"Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Disclosure in Progress","Reported and Closed","SAR ID Received","Admin UK" values
-    And Verify Disclosure Audit Details"Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Technical Submission Failure","Reported and Closed","SAR ID Received","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify Disclosure "Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Technical Submission Failure","Reported and Closed","SAR ID Received","Admin UK" values
+    And Export to csv "Audit_Log.csv" and verify "Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Disclosure in Progress","Reported and Closed","SAR ID Received","Admin UK" values
+    And Verify disclosure audit details "Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Technical Submission Failure","Reported and Closed","SAR ID Received","Admin UK"
+    And Export to csv "Audit_Log.csv" and verify disclosure "Update SAR ID","Disclosure "," SAR ID updated. User Comment: Test Automation","Technical Submission Failure","Reported and Closed","SAR ID Received","Admin UK" values
 
-    Examples: 
+    Examples:
       | Comment         | DisclosureStatus    | SAR_ID |
       | Test Automation | Reported and Closed | 123456 |
 
@@ -374,13 +374,13 @@ Feature: Validate the navigations of Netreveal application
     And update the FailureReason"<comment>"
     Then Verify noted disclosure is not displayed in the Screen
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
+    And Search disclosure
     And Verify the Case Audit Details"Update Failure Reason","Disclosure "," submission rejected. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Submission update requested via direct NCA communication","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify"Update Failure Reason","Disclosure "," submission rejected. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Submission update requested via direct NCA communication","Admin UK" values
-    And Verify Disclosure Audit Details"Update Failure Reason","Disclosure "," submission rejected. User Comment: Test Automation","Technical Status Request Failure","NCA Rejected","Submission update requested via direct NCA communication","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify Disclosure "Update Failure Reason","Disclosure "," submission rejected. User Comment: Test Automation","Technical Status Request Failure","NCA Rejected","Submission update requested via direct NCA communication","Admin UK" values
+    And Export to csv "Audit_Log.csv" and verify "Update Failure Reason","Disclosure "," submission rejected. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Submission update requested via direct NCA communication","Admin UK" values
+    And Verify disclosure audit details "Update Failure Reason","Disclosure "," submission rejected. User Comment: Test Automation","Technical Status Request Failure","NCA Rejected","Submission update requested via direct NCA communication","Admin UK"
+    And Export to csv "Audit_Log.csv" and verify disclosure "Update Failure Reason","Disclosure "," submission rejected. User Comment: Test Automation","Technical Status Request Failure","NCA Rejected","Submission update requested via direct NCA communication","Admin UK" values
 
-    Examples: 
+    Examples:
       | comment         |
       | Test Automation |
 
@@ -389,34 +389,34 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC003-Manually add the SAR ID from submitted status
     Given User logs into Netreveal Application PP AdminUserName
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureStatus "<Status>","<CreatedBetween>"
+    And Search disclosure by disclosure status "<Status>","<CreatedBetween>"
     Then Verify EndRequestStatus hyperlink is present
     And Verify "Action","Reason","Comment" field is present & "End Request Status Update","End Request Status Update" value is present
     And Verify the Warnning msg "Once this action is completed it will only be possible to finalise the details (SAR ID) of this Disclosure Manually" is displayed
     And Verify comment field is a mandatory
     And Verify cancel button action
     When Save the action wizard screen"<Comment>"
-    And Search Disclosure
-    And Verify Disclosure Status"<DisclosureStatus>"
+    And Search disclosure
+    And Verify disclosure status "<DisclosureStatus>"
     And Verify the Case Audit Details"End Request Status Update","Disclosure ","  End Request Status Update. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","End Request Status Update","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify"End Request Status Update","Disclosure ","  End Request Status Update. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","End Request Status Update","Admin UK" values
-    And Verify Disclosure Audit Details"End Request Status Update","Disclosure ","  End Request Status Update. User Comment: Test Automation","Submitted","Manual Submission Intervention","End Request Status Update","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify Disclosure "End Request Status Update","Disclosure ","  End Request Status Update. User Comment: Test Automation","Submitted","Manual Submission Intervention","End Request Status Update","Admin UK" values
+    And Export to csv "Audit_Log.csv" and verify "End Request Status Update","Disclosure ","  End Request Status Update. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","End Request Status Update","Admin UK" values
+    And Verify disclosure audit details "End Request Status Update","Disclosure ","  End Request Status Update. User Comment: Test Automation","Submitted","Manual Submission Intervention","End Request Status Update","Admin UK"
+    And Export to csv "Audit_Log.csv" and verify disclosure "End Request Status Update","Disclosure ","  End Request Status Update. User Comment: Test Automation","Submitted","Manual Submission Intervention","End Request Status Update","Admin UK" values
     And Verify Update SAR ID is Displayed
     And Navigate to Update SAR ID and validate all the fields in the wizard
     And Fill any values and cancel & verify still SAR ID link is available
     And Verify error msg for invalid SAR ID
     And Verify SAR ID is truncated to 12 digit
     And verify Entered "<SAR_ID>" is displayed in  table URN/SAR ID Coloumn "<Comment>"
-    And Verify Disclosure Status"<DisclosureStatus1>"
+    And Verify disclosure status "<DisclosureStatus1>"
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
+    And Search disclosure
     And Verify the Case Audit Details"Update SAR ID","Disclosure "," SAR ID Updated. User Comment: Test Automation","Disclosure in Progress","Reported and Closed","SAR ID Updated","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify"Update SAR ID","Disclosure "," SAR ID Updated. User Comment: Test Automation","Disclosure in Progress","Reported and Closed","SAR ID Updated","Admin UK" values
-    And Verify Disclosure Audit Details"Update SAR ID","Disclosure "," SAR ID Updated. User Comment: Test Automation","Manual Submission Intervention","Reported and Closed","SAR ID Updated","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify Disclosure "Update SAR ID","Disclosure "," SAR ID Updated. User Comment: Test Automation","Manual Submission Intervention","Reported and Closed","SAR ID Updated","Admin UK" values
+    And Export to csv "Audit_Log.csv" and verify "Update SAR ID","Disclosure "," SAR ID Updated. User Comment: Test Automation","Disclosure in Progress","Reported and Closed","SAR ID Updated","Admin UK" values
+    And Verify disclosure audit details "Update SAR ID","Disclosure "," SAR ID Updated. User Comment: Test Automation","Manual Submission Intervention","Reported and Closed","SAR ID Updated","Admin UK"
+    And Export to csv "Audit_Log.csv" and verify disclosure "Update SAR ID","Disclosure "," SAR ID Updated. User Comment: Test Automation","Manual Submission Intervention","Reported and Closed","SAR ID Updated","Admin UK" values
 
-    Examples: 
+    Examples:
       | Comment         | DisclosureStatus               | SAR_ID | Status    | DisclosureStatus1   |CreatedBetween|
       | Test Automation | Manual Submission Intervention | 123456 | Submitted | Reported and Closed |01/02/2023|
 
@@ -439,55 +439,55 @@ Feature: Validate the navigations of Netreveal application
     And Search Customer by"<CustomerName>","<CustomerType>"
     And Delete existing data
     When link a New Case"<CaseType1>","<CASE_DESCRIPTION>","<Consent1>"
-    When Create Disclosure
-    And ValidateReportingSource "<Bank_Sort_Code>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"<RequestDefence1>"
-    And Validate Defence Request Details"DAML"
+    When Create disclosure
+    And Validate reporting source "<Bank_Sort_Code>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "<RequestDefence1>"
+    And Validate defence request details "DAML"
     And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then Verify Disclosure Status"<DisclosureStatus>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify disclosure status "<DisclosureStatus>"
     When Update "<SARID>"
-    Then Verify Disclosure Status"<DisclosureStatus1>"
+    Then Verify disclosure status "<DisclosureStatus1>"
     When Logout
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToBackOfficeAndSubjectsAndCustomers
     And Search Customer by"<CustomerName>","<CustomerType>"
     And Delete existing data
     When link a New Case"<CaseType>","<CASE_DESCRIPTION>","<Consent>"
-    When Create Disclosure
-    And ValidateReportingSource "<Bank_Sort_Code>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then Verify Disclosure Status"<DisclosureStatus>"
+    When Create disclosure
+    And Validate reporting source "<Bank_Sort_Code>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify disclosure status "<DisclosureStatus>"
     When Update "<SARID>"
-    Then Verify Disclosure Status"<DisclosureStatus1>"
+    Then Verify disclosure status "<DisclosureStatus1>"
     When Logout
     Given User logs into Netreveal Application CBL2User
     When NavigateToBackOfficeAndSubjectsAndCustomers
     And Search Customer by"<CustomerName>","<CustomerType>"
     And Delete existing data
     When link a New Case"<CaseType1>","<CASE_DESCRIPTION>","<Consent>"
-    When Create Disclosure
-    And ValidateReportingSource "<Bank_Sort_Code>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then Verify Disclosure Status"<DisclosureStatus>"
+    When Create disclosure
+    And Validate reporting source "<Bank_Sort_Code>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify disclosure status "<DisclosureStatus>"
     When Update "<SARID>"
-    Then Verify Disclosure Status"<DisclosureStatus1>"
+    Then Verify disclosure status "<DisclosureStatus1>"
 
-    Examples: 
+    Examples:
       | SARID  | RequestDefence1 | Consent1 | CaseType1                   | DisclosureStatus1   | DisclosureStatus           | CustomerName    | CustomerType | RequestDefence | KnownLEAInterest | LEAInterestLocation | CaseType   | CASE_DESCRIPTION            | Consent | SuccessMessage                         | Bank_Sort_Code |
       | 123456 | DAML            | Consent  | AML - Correspondent Banking | Reported and Closed | Portal Submission Required | UT_CUS_004_NAME | Personal     |                | No               |                     | Manual SAR | Automation Case Discription |         | CFG-20009 - Workflow action completed. |         111111 |
 
@@ -499,51 +499,51 @@ Feature: Validate the navigations of Netreveal application
     Then Verify TechnicalSubmissionFailure tab is present
     When Resubmit the Disclosure"<comment>","<No>"
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
-    Then Verify "<DisclosureStatus>" in Search Disclosure Page
+    And Search disclosure
+    Then Verify "<DisclosureStatus>" in search disclosure page
     When Navigate To GroupWork and NCADisclosureManagement
     Then Verify TechnicalSubmissionFailure tab is present
     When Update "<SARID>"
-    And Verify Disclosure Status"<DisclosureStatus1>"
+    And Verify disclosure status "<DisclosureStatus1>"
     When Navigate To GroupWork and NCADisclosureManagement
     Then Verify Technical Status Request Failure tab is present
     When select the disclosure & submit ResumeNCAStatusRequest"<comment>","<No>"
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
-    Then Verify "<DisclosureStatus2>" in Search Disclosure Page
+    And Search disclosure
+    Then Verify "<DisclosureStatus2>" in search disclosure page
     When Navigate To GroupWork and NCADisclosureManagement
     Then Verify Technical Status Request Failure tab is present
     When Update "<SARID>"
-    And Verify Disclosure Status"<DisclosureStatus1>"
+    And Verify disclosure status "<DisclosureStatus1>"
     When Navigate To GroupWork and NCADisclosureManagement
     Then Verify Technical Status Request Failure tab is present
     When select disclosure and click UpdateFailureReason
     And update the FailureReason"<comment>"
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
-    Then Verify "<DisclosureStatus3>" in Search Disclosure Page
+    And Search disclosure
+    Then Verify "<DisclosureStatus3>" in search disclosure page
     When Navigate To GroupWork and NCADisclosureManagement
     Then Verify NCA Rejected tab is present
     When Save the action wizard screen"<comment>"
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
-    Then Verify "<DisclosureStatus4>" in Search Disclosure Page
+    And Search disclosure
+    Then Verify "<DisclosureStatus4>" in search disclosure page
     When Navigate To GroupWork and NCADisclosureManagement
     Then Verify NCA Rejected tab is present
     When Update "<SARID>"
-    And Verify Disclosure Status"<DisclosureStatus1>"
+    And Verify disclosure status "<DisclosureStatus1>"
     And NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureStatus "<DisclosureStatus2>","<CreatedBetween>"
+    And Search disclosure by disclosure status "<DisclosureStatus2>","<CreatedBetween>"
     Then Verify EndRequestStatus hyperlink is present
     When Save the action wizard screen"<comment>"
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
-    Then Verify "<DisclosureStatus5>" in Search Disclosure Page
-    And SearchDisclosureByDisclosureStatus "<DisclosureStatus5>","<CreatedBetween>"
+    And Search disclosure
+    Then Verify "<DisclosureStatus5>" in search disclosure page
+    And Search disclosure by disclosure status "<DisclosureStatus5>","<CreatedBetween>"
     When Update "<SARID>"
-    And Verify Disclosure Status"<DisclosureStatus1>"
+    And Verify disclosure status "<DisclosureStatus1>"
 
-    Examples: 
+    Examples:
       |CreatedBetween| comment         | No | DisclosureStatus   | SARID  | DisclosureStatus1   | DisclosureStatus2 | DisclosureStatus3 | DisclosureStatus4 | DisclosureStatus5              |
       |              | Test Automation |  1 | Pending Submission | 123456 | Reported and Closed | Submitted         | NCA Rejected      | Rework Required   | Manual Submission Intervention |
 
@@ -560,19 +560,19 @@ Feature: Validate the navigations of Netreveal application
     And Verify cancel button action
     When Save the action wizard screen"<Comment>"
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
-    Then Verify "<DisclosureStatus>" in Search Disclosure Page
+    And Search disclosure
+    Then Verify "<DisclosureStatus>" in search disclosure page
     And Verify the Case Audit Details"Send for Rework","Disclosure "," Rework Required. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Technical Submission Failure - Rework Required","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify"Send for Rework","Disclosure "," Rework Required. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Technical Submission Failure - Rework Required","Admin UK" values
-    And Verify Disclosure Audit Details"Send for Rework","Disclosure "," Rework Required. User Comment: Test Automation","Technical Submission Failure","Rework Required","Technical Submission Failure - Rework Required","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify Disclosure "Send for Rework","Disclosure "," Rework Required. User Comment: Test Automation","Technical Submission Failure","Rework Required","Technical Submission Failure - Rework Required","Admin UK" values
+    And Export to csv "Audit_Log.csv" and verify "Send for Rework","Disclosure "," Rework Required. User Comment: Test Automation","Disclosure in Progress","Disclosure in Progress","Technical Submission Failure - Rework Required","Admin UK" values
+    And Verify disclosure audit details "Send for Rework","Disclosure "," Rework Required. User Comment: Test Automation","Technical Submission Failure","Rework Required","Technical Submission Failure - Rework Required","Admin UK"
+    And Export to csv "Audit_Log.csv" and verify disclosure "Send for Rework","Disclosure "," Rework Required. User Comment: Test Automation","Technical Submission Failure","Rework Required","Technical Submission Failure - Rework Required","Admin UK" values
 
-    Examples: 
+    Examples:
       | Comment         | DisclosureStatus |
       | Test Automation | Rework Required  |
 
   #----------------------->Author Prasanth  BAE
-  @LBGAML-22420  @LBGAML-25583 
+  @LBGAML-22420  @LBGAML-25583
   Scenario Outline: TC002-NCA Workflow - Consent Integration with the Send for Rework actions
     Given User logs into Netreveal Application PP AdminUserName
     When Navigate To GroupWork and NCADisclosureManagement
@@ -585,12 +585,12 @@ Feature: Validate the navigations of Netreveal application
     And Verify cancel button action
     When Save the action wizard screen"<Comment>"
     And NavigateToGroupWorkAndAllDisclosures
-    And Search Disclosure
-    Then Verify "<DisclosureStatus>" in Search Disclosure Page
+    And Search disclosure
+    Then Verify "<DisclosureStatus>" in search disclosure page
     And Verify the Case Audit Details"Send For Rework","Disclosure "," Rework Required. User Comment: Test Automation","DAML Requested","Disclosure in Progress","Rework Required","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify"Send For Rework","Disclosure "," Rework Required. User Comment: Test Automation","DAML Requested","Disclosure in Progress","Rework Required","Admin UK" values
-    And Verify Disclosure Audit Details"Send For Rework","Disclosure "," sent for rework. User Comment: Test Automation","NCA Rejected","Rework Required","Rework Required","Admin UK"
-    And Export to csv "Audit_Log.csv" and verify Disclosure "Send For Rework","Disclosure "," sent for rework. User Comment: Test Automation","NCA Rejected","Rework Required","Rework Required","Admin UK" values
+    And Export to csv "Audit_Log.csv" and verify "Send For Rework","Disclosure "," Rework Required. User Comment: Test Automation","DAML Requested","Disclosure in Progress","Rework Required","Admin UK" values
+    And Verify disclosure audit details "Send For Rework","Disclosure "," sent for rework. User Comment: Test Automation","NCA Rejected","Rework Required","Rework Required","Admin UK"
+    And Export to csv "Audit_Log.csv" and verify disclosure "Send For Rework","Disclosure "," sent for rework. User Comment: Test Automation","NCA Rejected","Rework Required","Rework Required","Admin UK" values
 
     Examples: 
       | Comment         | DisclosureStatus | Consents |
@@ -699,7 +699,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: Admin user has missing  CB transactions link under Entities_3_Case
     Given User logs into Netreveal Application"<username>"
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And verify CBTransaction option is present in Entities
     And verify CBTransaction is present
     And Logout

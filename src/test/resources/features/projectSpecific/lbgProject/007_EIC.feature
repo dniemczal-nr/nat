@@ -7,27 +7,27 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And UpdateFMBookEntity
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     Then Verify consent "<Consent>" and assigned to "<user>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
     And Delete existing data after link
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"<RequestDefence>"
-    When Validate Defence Request Details"<RequestDefence>"
-    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then Verify Disclosure Status"Submitted"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "<RequestDefence>"
+    When Validate defence request details "<RequestDefence>"
+    And Add 1 new "Criminal/TerroristProperty" data and select "Account" dropdown field
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify disclosure status "Submitted"
     And Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Verify case status "DAML Awaiting Decision"
     And Logout
@@ -36,9 +36,9 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by Alert ID " "
     And verify Status"Linked"
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCaseConsent
-    And ConsentAssumed
+    And Search case by case ID and verify ""
+    And Open case consent
+    And Consent assumed
     Then Verify case status "DAML Granted - Reported and Closed"
 
     Examples: 
@@ -52,26 +52,26 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And UpdateFMBookEntity
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     Then Verify consent "<Consent>" and assigned to "<user>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"<RequestDefence>"
-    When Validate Defence Request Details"<RequestDefence>"
-    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then Verify Disclosure Status"Submitted"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "<RequestDefence>"
+    When Validate defence request details "<RequestDefence>"
+    And Add 1 new "Criminal/TerroristProperty" data and select "Account" dropdown field
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify disclosure status "Submitted"
     And Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Verify case status "DAML Awaiting Decision"
     And Logout
@@ -80,9 +80,9 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCaseConsent
-    And ConsentGranted
+    And Search case by case ID and verify ""
+    And Open case consent
+    And Consent granted
     Then Verify case status "DAML Granted - Reported and Closed"
 
     Examples: 
@@ -96,29 +96,29 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And UpdateFMBookEntity
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     Then Verify consent "<Consent>" and assigned to "<user>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"<RequestDefence>"
-    When Validate Defence Request Details"<RequestDefence>"
-    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then Verify Disclosure Status"Submitted"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "<RequestDefence>"
+    When Validate defence request details "<RequestDefence>"
+    And Add 1 new "Criminal/TerroristProperty" data and select "Account" dropdown field
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify disclosure status "Submitted"
     And Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Verify case status "DAML Awaiting Decision"
-    And ConsentRefused
+    And Consent refused
     Then Verify case status "DAML in Moratorium"
     And Logout
     Given User logs into Netreveal Application"<UserName>"
@@ -126,9 +126,9 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCaseConsent
-    And ConsentAssumed
+    And Search case by case ID and verify ""
+    And Open case consent
+    And Consent assumed
     Then Verify case status "DAML Granted - Reported and Closed"
 
     Examples: 
@@ -142,30 +142,30 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And UpdateFMBookEntity
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     Then Verify consent "<Consent>" and assigned to "<user>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
     And Delete existing data after link
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"<RequestDefence>"
-    When Validate Defence Request Details"<RequestDefence>"
-    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then Verify Disclosure Status"Submitted"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "<RequestDefence>"
+    When Validate defence request details "<RequestDefence>"
+    And Add 1 new "Criminal/TerroristProperty" data and select "Account" dropdown field
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify disclosure status "Submitted"
     And Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Verify case status "DAML Awaiting Decision"
-    And ConsentRefused
+    And Consent refused
     Then Verify case status "DAML in Moratorium"
     And Logout
     Given User logs into Netreveal Application"<UserName>"
@@ -173,9 +173,9 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCaseConsent
-    And ConsentGranted
+    And Search case by case ID and verify ""
+    And Open case consent
+    And Consent granted
     Then Verify case status "DAML Granted - Reported and Closed"
 
     Examples: 
@@ -189,29 +189,29 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And UpdateFMBookEntity
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     Then Verify consent "<Consent>" and assigned to "<user>"
-    And LinkAssociatedPartyToCase "<Name>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"<RequestDefence>"
-    When Validate Defence Request Details"<RequestDefence>"
-    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then Verify Disclosure Status"Submitted"
+    And Link associated party to case "<Name>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "<RequestDefence>"
+    When Validate defence request details "<RequestDefence>"
+    And Add 1 new "Criminal/TerroristProperty" data and select "Account" dropdown field
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify disclosure status "Submitted"
     And Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Verify case status "DAML Awaiting Decision"
-    And ConsentRefused
+    And Consent refused
     Then Verify case status "DAML in Moratorium"
     And Logout
     Given User logs into Netreveal Application"<UserName>"
@@ -219,9 +219,9 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCaseConsent
-    And OrderReceived
+    And Search case by case ID and verify ""
+    And Open case consent
+    And Order received
     Then Verify case status "Order Received - Reported and Closed"
 
     Examples: 
@@ -235,22 +235,22 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And UpdateFMBookEntity
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
-    And RequestCloseCase "<Name>","<Groups>"
-    And VerifyAssignedTo "<Name1>"
+    And Link to new case "<SuccessMessage>"
+    And Request Close case "<Name>","<Groups>"
+    And Verify assigned to "<Name1>"
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
     And Logout
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCase
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Search case by case ID and verify ""
+    And Open case
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
-    And Verify the Case Audit Details"Close","","","<Name1>","Close Requested","AML Decision Complete - Closed","Investigation Complete"
+    And Verify Case Audit Log "Close","","","<Name1>","Close Requested","AML Decision Complete - Closed","Investigation Complete"
 
     Examples: 
       | Name | Groups                      | Name1          | CustomerType | CustomerName    | CustomerID1    | CreatedBetween | AlertTypeOrSubType      | AlertOrgUnit   | AlertId | ReportingSortCode | SuccessMessage                         |
@@ -263,7 +263,7 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And UpdateFMBookEntity
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     And Close Alert
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by Alert ID "<AlertId>"
@@ -271,13 +271,13 @@ Feature: Validate the navigations of Netreveal application
     And Logout
     Given User logs into Netreveal Application"TeamManagerUK"
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCase
+    And Search case by case ID and verify ""
+    And Open case
     #And ReopenCase "Test","<SuccessMessage>"
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
-    And Verify the Case Audit Details"Close","","","","Closed","Under Investigation",""
+    And Verify Case Audit Log "Close","","","","Closed","Under Investigation",""
 
     Examples: 
       | Alert_Description | Name | Groups                      | Name1          | CustomerType | CustomerName    | CustomerID1    | CreatedBetween | AlertTypeOrSubType      | AlertOrgUnit   | AlertId | ReportingSortCode | SuccessMessage                         |
@@ -296,15 +296,15 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
   Scenario: MVP - Inactive Status Granted_2_Home Page > My Open Cases
     Given User logs into Netreveal Application PP L2UKUser
-    When MyOpenCases Status "DAML Granted - Reported and Closed - No Exits"
-    And MyOpenCases Status "DAML Granted - Reported and Closed - Exits"
-    And MyOpenCases Status "Customer Management Decisioning � DAML Granted"
-    And MyOpenCases Status "Closed - No Exits"
-    And MyOpenCases Status "Closed - Exits"
-    And MyOpenCases Status "Reported and Closed - No Exits"
-    And MyOpenCases Status "Reported and Closed - Exits"
-    And MyOpenCases Status "Customer Management Decisioning - Not Reported"
-    And MyOpenCases Status "Customer Management Decisioning - Reported"
+    When My Open Cases status "DAML Granted - Reported and Closed - No Exits"
+    And My Open Cases status "DAML Granted - Reported and Closed - Exits"
+    And My Open Cases status "Customer Management Decisioning � DAML Granted"
+    And My Open Cases status "Closed - No Exits"
+    And My Open Cases status "Closed - Exits"
+    And My Open Cases status "Reported and Closed - No Exits"
+    And My Open Cases status "Reported and Closed - Exits"
+    And My Open Cases status "Customer Management Decisioning - Not Reported"
+    And My Open Cases status "Customer Management Decisioning - Reported"
 
   @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
   Scenario Outline: MVP - Inactive Status Granted_1_Home Page > My Open Alerts
@@ -327,15 +327,15 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToBackOfficeAndSubjectsAndCustomers
     And SearchCustomer"<CustomerID>","<CustomerType>"
-    Then MyOpenCases Status "DAML Granted - Reported and Closed - No Exits"
-    And MyOpenCases Status "DAML Granted - Reported and Closed - Exits"
-    And MyOpenCases Status "Customer Management Decisioning � DAML Granted"
-    And MyOpenCases Status "Closed - No Exits"
-    And MyOpenCases Status "Closed - Exits"
-    And MyOpenCases Status "Reported and Closed - No Exits"
-    And MyOpenCases Status "Reported and Closed - Exits"
-    And MyOpenCases Status "Customer Management Decisioning - Not Reported"
-    And MyOpenCases Status "Customer Management Decisioning - Reported"
+    Then My Open Cases status "DAML Granted - Reported and Closed - No Exits"
+    And My Open Cases status "DAML Granted - Reported and Closed - Exits"
+    And My Open Cases status "Customer Management Decisioning � DAML Granted"
+    And My Open Cases status "Closed - No Exits"
+    And My Open Cases status "Closed - Exits"
+    And My Open Cases status "Reported and Closed - No Exits"
+    And My Open Cases status "Reported and Closed - Exits"
+    And My Open Cases status "Customer Management Decisioning - Not Reported"
+    And My Open Cases status "Customer Management Decisioning - Reported"
 
     Examples: 
       | CustomerID     | CustomerType |
@@ -356,15 +356,15 @@ Feature: Validate the navigations of Netreveal application
   Scenario: MVP - Inactive Status Granted_2_Home Page > My Open Cases
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToMyWorkAndMyCasesAndMyActiveCases
-    When MyOpenCases Status "DAML Granted - Reported and Closed - No Exits"
-    And MyOpenCases Status "DAML Granted - Reported and Closed - Exits"
-    And MyOpenCases Status "Customer Management Decisioning � DAML Granted"
-    And MyOpenCases Status "Closed - No Exits"
-    And MyOpenCases Status "Closed - Exits"
-    And MyOpenCases Status "Reported and Closed - No Exits"
-    And MyOpenCases Status "Reported and Closed - Exits"
-    And MyOpenCases Status "Customer Management Decisioning - Not Reported"
-    And MyOpenCases Status "Customer Management Decisioning - Reported"
+    When My Open Cases status "DAML Granted - Reported and Closed - No Exits"
+    And My Open Cases status "DAML Granted - Reported and Closed - Exits"
+    And My Open Cases status "Customer Management Decisioning � DAML Granted"
+    And My Open Cases status "Closed - No Exits"
+    And My Open Cases status "Closed - Exits"
+    And My Open Cases status "Reported and Closed - No Exits"
+    And My Open Cases status "Reported and Closed - Exits"
+    And My Open Cases status "Customer Management Decisioning - Not Reported"
+    And My Open Cases status "Customer Management Decisioning - Reported"
 
   @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
   Scenario: MVP - Inactive Status Granted_1_Home Page > My Open Alerts
@@ -382,16 +382,16 @@ Feature: Validate the navigations of Netreveal application
   Scenario: MVP - Inactive Status Granted_2_Home Page > My Open Cases
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    When MyOpenCases Status "DAML Granted - Reported and Closed - No Exits"
-    And MyOpenCases Status "DAML Granted - Reported and Closed - Exits"
-    And MyOpenCases Status "Customer Management Decisioning - DAML Granted"
-    And MyOpenCases Status "Closed - No Exits"
-    And MyOpenCases Status "Closed - Exits"
-    And MyOpenCases Status "Reported and Closed - No Exits"
-    And MyOpenCases Status "Reported and Closed - Exits"
-    And MyOpenCases Status "Customer Management Decisioning - Not Reported"
-    And MyOpenCases Status "Customer Management Decisioning - Reported"
-    Then verify MyOpenCases Status dropdown values
+    When My Open Cases status "DAML Granted - Reported and Closed - No Exits"
+    And My Open Cases status "DAML Granted - Reported and Closed - Exits"
+    And My Open Cases status "Customer Management Decisioning - DAML Granted"
+    And My Open Cases status "Closed - No Exits"
+    And My Open Cases status "Closed - Exits"
+    And My Open Cases status "Reported and Closed - No Exits"
+    And My Open Cases status "Reported and Closed - Exits"
+    And My Open Cases status "Customer Management Decisioning - Not Reported"
+    And My Open Cases status "Customer Management Decisioning - Reported"
+    Then Verify My Open Cases status dropdown values
 
   #@LBGAML-24125 @LBGAML-24828 @Sprint-108 @Regression
   Scenario Outline: MVP - Manage Customer Action_03_Closed_Customer Management Decisioning - Not Reported to Closed - No Exits
@@ -400,13 +400,13 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
-    And ManageCustomers
-    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And Link to new case "<SuccessMessage>"
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
+    And Manage customers
+    Then Verify case status "Customer Management Decisioning - Not Reported"
     And CustomerDecisionComplete(AllMaintained)
-    And Verify the Case Audit Details"Customer Decision Complete (All Maintained)","","Customer Decision Complete. User Comment: Testing Practice","L2 Investigator UK","Customer Management Decisioning - Not Reported","Closed - No Exits","Customer review complete"
-    And Verify the Alert Audit Details"Customer Decision Complete (All Maintained)","Customer Decision of Case Complete. User Comment: Testing Practice","L2 Investigator UK","Linked","Linked Closed - No Exits","Customer review complete"
+    And Verify Case Audit Log "Customer Decision Complete (All Maintained)","","Customer Decision Complete. User Comment: Testing Practice","L2 Investigator UK","Customer Management Decisioning - Not Reported","Closed - No Exits","Customer review complete"
+    And Verify Alert audit details "Customer Decision Complete (All Maintained)","Customer Decision of Case Complete. User Comment: Testing Practice","L2 Investigator UK","Linked","Linked Closed - No Exits","Customer review complete"
 
     Examples: 
       | AlertTypeOrSubType      | AlertDescription | AlertOrgUnit   | CaseClosing_Reason     | ReportingSortCode | SuccessMessage                         |
@@ -419,15 +419,15 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
-    When CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
-    And ManageCustomers
-    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And Link to new case "<SuccessMessage>"
+    When Close case "<CaseClosing_Reason>","<SuccessMessage>"
+    And Manage customers
+    Then Verify case status "Customer Management Decisioning - Not Reported"
     And verify Status"Linked"
     And CustomerDecisionComplete(Atlease 1 Exit)
-    Then verify Case status "Customer Management Decisioning - Not Reported Pending Exit"
-    And Verify the Case Audit Details"Customer Decision Complete (At Least 1 Exit)","","Customer Decision Complete. User Comment: Testing Practice","L2 Investigator UK","Customer Management Decisioning - Not Reported","Closed - Exits","Customer review complete"
-    And Verify the Alert Audit Details"Link to New Case","Customer Decision of Case Complete. User Comment: Testing Practice","L2 Investigator UK","To Be Investigated","Linked","To Be Investigated"
+    Then Verify case status "Customer Management Decisioning - Not Reported Pending Exit"
+    And Verify Case Audit Log "Customer Decision Complete (At Least 1 Exit)","","Customer Decision Complete. User Comment: Testing Practice","L2 Investigator UK","Customer Management Decisioning - Not Reported","Closed - Exits","Customer review complete"
+    And Verify Alert audit details "Link to New Case","Customer Decision of Case Complete. User Comment: Testing Practice","L2 Investigator UK","To Be Investigated","Linked","To Be Investigated"
 
     Examples: 
       | AlertDescription | CaseClosing_Reason     | AlertTypeOrSubType      | AlertId | ReportingSortCode | SuccessMessage                         |
@@ -440,38 +440,38 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    When Validate Reporting Details"Daml"
-    And validate Address Details
-    And Validate Other Informations
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate reporting details "Daml"
+    And Validate address details
+    And Validate other information
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID "<AlertId>"
+    And Search disclosure by disclosure ID "<AlertId>"
     When Update "<SARID>"
-    Then verify Case status "DAML Awaiting Decision"
+    Then Verify case status "DAML Awaiting Decision"
     And Logout
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachByCaseIDandVerify "<AlertId>"
-    And ConsentAssumed
-    Then verify Case status "AML Decision Complete - DAML Granted - Reported and Closed"
-    And ManageCustomers
-    Then verify Case status "Customer Management Decisioning - DAML Granted"
+    And Search by case ID and verify "<AlertId>"
+    And Consent assumed
+    Then Verify case status "AML Decision Complete - DAML Granted - Reported and Closed"
+    And Manage customers
+    Then Verify case status "Customer Management Decisioning - DAML Granted"
     And verify Status"Linked"
 
     #And CustomerDecisionComplete(No exits)
-    #Then verify Case status "DAML Granted - Reported and Closed - No Exits"
+    #Then Verify case status "DAML Granted - Reported and Closed - No Exits"
     #And verify Status"Linked DAML Reported - No Exits"
     #Then Verify the Case Audit"Customer Decision Complete (All Maintained)","Customer Decision Complete. User Comment:","Testing Practice","LBG Developer","Customer Management Decisioning - DAML Granted","DAML Granted - Reported and Closed - No Exits","Customer review complete"
-    #And Verify the Alert Audit Details"Customer Decision Complete (No Exit)","Customer Decision of Case Complete. User Comment: Testing Practice","LBG Developer","Linked","Linked DAML Reported - No Exits","Customer review complete"
+    #And Verify Alert audit details "Customer Decision Complete (No Exit)","Customer Decision of Case Complete. User Comment: Testing Practice","LBG Developer","Linked","Linked DAML Reported - No Exits","Customer review complete"
     Examples: 
       | Consent | AlertOrgUnit   | AlertDescription | SARID  | CustomerType | CustomerName    | AlertTypeOrSubType      | AlertId | ReportingSortCode | SuccessMessage                         |
       | Consent | United Kingdom | Testing Practice | 123213 | Personal     | AutomationTest2 | AML - Financial Markets |         |            111111 | CFG-20009 - Workflow action completed. |
@@ -483,37 +483,37 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    When Validate Reporting Details"DAML"
-    And validate Address Details
-    And Validate Other Informations
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate reporting details "DAML"
+    And Validate address details
+    And Validate other information
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
-    Then verify Case status "DAML Awaiting"
+    Then Verify case status "DAML Awaiting"
     And Logout
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachByCaseIDandVerify ""
-    And ConsentAssumed
-    Then verify Case status "DAML Granted - Reported and Closed"
-    And ManageCustomers
-    Then verify Case status "Customer Management Decisioning - DAML Granted"
+    And Search by case ID and verify ""
+    And Consent assumed
+    Then Verify case status "DAML Granted - Reported and Closed"
+    And Manage customers
+    Then Verify case status "Customer Management Decisioning - DAML Granted"
     And verify Status"Linked"
     And CustomerDecisionComplete(Atlease 1 Exit)
-    Then verify Case status "Customer Management Decisioning - DAML Granted Pending Exit"
+    Then Verify case status "Customer Management Decisioning - DAML Granted Pending Exit"
     And verify Status"Linked"
-    Then Verify the Case Audit"Customer Decision Complete (At Least 1 Exit)","Customer Decision Complete. User Comment:","Testing Practice","LBG Developer","Customer Management Decisioning - DAML Granted","Customer Management Decisioning - DAML Granted Pending Exit","Customer review complete � Exit"
-    And Verify the Alert Audit Details"Link to New Case","Change alert status to Linked","l2invconsents l2invconsents","To Be Investigated","Linked","To Be Investigated"
+    Then Verify Case Audit Log "Customer Decision Complete (At Least 1 Exit)","Customer Decision Complete. User Comment:","Testing Practice","LBG Developer","Customer Management Decisioning - DAML Granted","Customer Management Decisioning - DAML Granted Pending Exit","Customer review complete � Exit"
+    And Verify Alert audit details "Link to New Case","Change alert status to Linked","l2invconsents l2invconsents","To Be Investigated","Linked","To Be Investigated"
 
     Examples: 
       | Consent | CustomerType | AlertDescription | AlertOrgUnit   | CustomerName    | AlertTypeOrSubType      | SARID  | AlertId | ReportingSortCode | SuccessMessage                         |
@@ -526,34 +526,34 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     Then Verify consent "" and assigned to "<user1>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details""
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then Verify Disclosure Status"Submitted"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details ""
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify disclosure status "Submitted"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
-    Then Verify Disclosure Status"Reported and Closed"
+    Then Verify disclosure status "Reported and Closed"
     And Logout
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachByCaseIDandVerify ""
-    And OpenCase
-    And ManageCustomers
+    And Search by case ID and verify ""
+    And Open case
+    And Manage customers
     And Verify"<SuccessMessage>"is displayed
-    And Verify the Case Audit Details"Manage Customer(s)","SAR ID updated. User Comment","","L2 Investigator UK","Reported and Closed","Customer Management Decisioning","Other"
-    And Verify the Alert Audit Details"Link to New Case","","L2 Investigator UK","To Be Investigated","Linked","To Be Investigated"
+    And Verify Case Audit Log  Details"Manage Customer(s)","SAR ID updated. User Comment","","L2 Investigator UK","Reported and Closed","Customer Management Decisioning","Other"
+    And Verify Alert audit details "Link to New Case","","L2 Investigator UK","To Be Investigated","Linked","To Be Investigated"
 
     Examples: 
       | SARID  | CustomerType | CustomerName    | AlertTypeOrSubType      | AlertId | ReportingSortCode | SuccessMessage                         | AlertOrgUnit   |
@@ -566,8 +566,8 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by status "<CreatedBetween>","<Active>","Linked DAML Reported"
     #And SearchAlertByAlertID "A2303001380"
-    And OpenCaseConsent
-    And ManageCustomers
+    And Open case consent
+    And Manage customers
     Then Verify"<Message>"is displayed
 
     Examples: 
@@ -587,8 +587,8 @@ Feature: Validate the navigations of Netreveal application
     And Verify"<message>"is displayed
     When Update consent "Not a Consent"
     And CreateCase-ManageCustomers
-    And Verify the Case Audit"Create Case - Manage Customer","Case progressed to Customer Management.","","l2invconsents l2invconsents","<FromStatus>","<ToStatus>","<Reason>"
-    And Verify the Alert Audit Details"Create Case - Manage Customer","Change alert status to Linked","l2invconsents l2invconsents","To Be Investigated","Linked","Alert to progress directly to Customer Management"
+    And Verify Case Audit Log "Create Case - Manage Customer","Case progressed to Customer Management.","","l2invconsents l2invconsents","<FromStatus>","<ToStatus>","<Reason>"
+    And Verify Alert audit details "Create Case - Manage Customer","Change alert status to Linked","l2invconsents l2invconsents","To Be Investigated","Linked","Alert to progress directly to Customer Management"
 
     Examples: 
       | Consent | Reason                                            | ToStatus                                       | FromStatus                                     | message                                                                                          | CustomerName | AlertTypeOrSubType      | Alert_Description | AlertOrgUnit   | ReportingSortCode | SuccessMessage                         |
@@ -642,11 +642,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: As a MoSAIC user I want a new active status so that I can proceed from an AML decision to a Customer Relationship Decision
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachByCaseIDandVerify "<CaseId>"
-    And OpenCaseReadOnly
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
-    And ManageCustomers
-    And Verify the Case Audit"Manage Customer(s)","Case progressed to Customer Management."," User Comment: Automation Test","L2 Investigator UK","Closed","Customer Management Decisioning - Not Reported","Case to progress to Customer Management"
+    And Search by case ID and verify "<CaseId>"
+    And Open case read only
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
+    And Manage customers
+    And Verify Case Audit Log "Manage Customer(s)","Case progressed to Customer Management."," User Comment: Automation Test","L2 Investigator UK","Closed","Customer Management Decisioning - Not Reported","Case to progress to Customer Management"
     And Navigate to Current Alerts tab
     Then Verify Alert status "<Status>"
 
@@ -660,32 +660,32 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: DAML status No Exits-1
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchAssociatedParty "<CustomerName>","<CustomerType>"
+    And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
-    And LinkAssociatedPartyToNewCase "<CaseType>","<Consent>"
-    And Create Disclosure
-    And ValidateReportingSource "111111"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    When Validate Reporting Details""
-    And validate Address Details
-    And Validate Other Informations
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And Link associated party to new case "<CaseType>","<Consent>"
+    And Create disclosure
+    And Validate reporting source "111111"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate reporting details ""
+    And Validate address details
+    And Validate other information
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
     When Logout
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCase
+    And Search case by case ID and verify ""
+    And Open case
     When Update "<SARID>"
-    And ConsentAssumed
-    And ManageCustomers
+    And Consent assumed
+    And Manage customers
     And CustomerDecisionComplete(AllMaintained)
     And QA review
-    Then verify Case status "Case QA"
-    And Verify the Case Audit"QA Review","Select for QA Review","","QA UK","DAML Granted - Reported and Closed - No Exits","Case QA","Selected for QA Review"
-    When ReopenCase "<CaseReopenReason>","<SuccessMessage>"
-    Then verify Case status "DAML Granted - Reported and Closed - No Exits"
-    And Verify the Case Audit"QA Completed","Close Case "," Comments Entered: Automation Test","QA UK","Case QA","DAML Granted - Reported and Closed - No Exits","QA agree with decision"
+    Then Verify case status "Case QA"
+    And Verify Case Audit Log "QA Review","Select for QA Review","","QA UK","DAML Granted - Reported and Closed - No Exits","Case QA","Selected for QA Review"
+    When Reopen case "<CaseReopenReason>","<SuccessMessage>"
+    Then Verify case status "DAML Granted - Reported and Closed - No Exits"
+    And Verify Case Audit Log "QA Completed","Close Case "," Comments Entered: Automation Test","QA UK","Case QA","DAML Granted - Reported and Closed - No Exits","QA agree with decision"
     Then Verify error msg for QA Review
 
     Examples: 
@@ -698,36 +698,36 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: DAML status No Exits-2
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchAssociatedParty "<CustomerName>","<CustomerType>"
+    And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
-    And LinkAssociatedPartyToNewCase "<CaseType>","<Consent>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Defence Request Details"DAML"
-    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then Verify Disclosure Status"Submitted"
+    And Link associated party to new case "<CaseType>","<Consent>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate reporting details "<RequestDefence>"
+    And Validate defence request details "DAML"
+    And Add 1 new "Criminal/TerroristProperty" data and select "Account" dropdown field
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify disclosure status "Submitted"
     When Update "<SARID>"
-    Then verify Case status "DAML Requested"
-    When ConsentAssumed
-    Then verify Case status "DAML Granted - Reported And Closed"
-    When ManageCustomers
-    Then verify Case status "Customer Management Decisioning - DAML Granted"
+    Then Verify case status "DAML Requested"
+    When Consent assumed
+    Then Verify case status "DAML Granted - Reported And Closed"
+    When Manage customers
+    Then Verify case status "Customer Management Decisioning - DAML Granted"
     When CustomerDecisionComplete(AllMaintained)
-    Then verify Case status "DAML Granted - Reported and Closed - No Exits"
+    Then Verify case status "DAML Granted - Reported and Closed - No Exits"
     When Logout
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCaseReadOnly
+    And Search case by case ID and verify ""
+    And Open case read only
     And QA review
-    Then verify Case status "Case QA"
-    When ReopenCase "","<SuccessMessage>"
-    Then Verify the Case Audit"Re-Open","Additional Information Received From Business","","QA UK","Case QA","Under Investigation","Additional Information Received"
+    Then Verify case status "Case QA"
+    When Reopen case "","<SuccessMessage>"
+    Then Verify Case Audit Log "Re-Open","Additional Information Received From Business","","QA UK","Case QA","Under Investigation","Additional Information Received"
 
     Examples: 
       | SARID  | CustomerType | CustomerName | Consent | CaseType   | ReportingSortCode | SuccessMessage                         | RequestDefence |
@@ -740,39 +740,39 @@ Feature: Validate the navigations of Netreveal application
     User logs into Netreveal Application PP Consent L2UKUser
 
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchAssociatedParty "<CustomerName>","<CustomerType>"
+    And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
-    And LinkAssociatedPartyToNewCase "<CaseType>","<Consent>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Defence Request Details"DAML"
-    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then Verify Disclosure Status"Submitted"
+    And Link associated party to new case "<CaseType>","<Consent>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate reporting details "<RequestDefence>"
+    And Validate defence request details "DAML"
+    And Add 1 new "Criminal/TerroristProperty" data and select "Account" dropdown field
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify disclosure status "Submitted"
     When Update "<SARID>"
-    Then verify Case status "DAML Requested"
-    When ConsentAssumed
-    Then verify Case status "DAML Requested"
-    #When ManageCustomers
-    #Then verify Case status "Customer Management Decisioning - DAML Granted"
+    Then Verify case status "DAML Requested"
+    When Consent assumed
+    Then Verify case status "DAML Requested"
+    #When Manage customers
+    #Then Verify case status "Customer Management Decisioning - DAML Granted"
     #When CustomerDecisionComplete(Atlease 1 Exit)
-    #Then verify Case status "DAML Granted - Reported and Closed - Exits"
+    #Then Verify case status "DAML Granted - Reported and Closed - Exits"
     When Logout
     Given User logs into Netreveal Application"qauk"
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCaseReadOnly
+    And Search case by case ID and verify ""
+    And Open case read only
     And QA review
 
-    #Then verify Case status "Case QA"
-    #And Verify the Case Audit"QA Review","Select for QA Review","","QA UK","DAML Granted - Reported and Closed - Exits","Case QA","Selected for QA Review"
+    #Then Verify case status "Case QA"
+    #And Verify Case Audit Log "QA Review","Select for QA Review","","QA UK","DAML Granted - Reported and Closed - Exits","Case QA","Selected for QA Review"
     #When QACompleted
-    #Then verify Case status "DAML Granted - Reported and Closed - Exits"
-    #And Verify the Case Audit"QA Completed","Close Case "," Comments Entered: Automation Test","QA UK","Case QA","DAML Granted - Reported and Closed - Exits","QA agree with decision"
+    #Then Verify case status "DAML Granted - Reported and Closed - Exits"
+    #And Verify Case Audit Log "QA Completed","Close Case "," Comments Entered: Automation Test","QA UK","Case QA","DAML Granted - Reported and Closed - Exits","QA agree with decision"
     #Then Verify error msg for QA Review
     Examples: 
       | SARID  | CustomerType | CustomerName | Consent | CaseType   | ReportingSortCode | SuccessMessage                         | RequestDefence |
@@ -785,36 +785,36 @@ Feature: Validate the navigations of Netreveal application
     User logs into Netreveal Application PP Consent L2UKUser
 
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchAssociatedParty "<CustomerName>","<CustomerType>"
+    And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
-    And LinkAssociatedPartyToNewCase "<CaseType>","<Consent>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Defence Request Details"<RequestDefence>"
-    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then Verify Disclosure Status"Submitted"
+    And Link associated party to new case "<CaseType>","<Consent>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate reporting details "<RequestDefence>"
+    And Validate defence request details "<RequestDefence>"
+    And Add 1 new "Criminal/TerroristProperty" data and select "Account" dropdown field
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify disclosure status "Submitted"
     When Update "<SARID>"
-    Then verify Case status "DAML Awaiting Decision"
-    When ConsentAssumed
-    Then verify Case status "DAML Granted - Reported And Closed"
-    When ManageCustomers
-    Then verify Case status "Customer Management Decisioning - DAML Granted"
+    Then Verify case status "DAML Awaiting Decision"
+    When Consent assumed
+    Then Verify case status "DAML Granted - Reported And Closed"
+    When Manage customers
+    Then Verify case status "Customer Management Decisioning - DAML Granted"
     When CustomerDecisionComplete(Atlease 1 Exit)
-    Then verify Case status "DAML Granted - Reported and Closed - Exits"
+    Then Verify case status "DAML Granted - Reported and Closed - Exits"
     When Logout
     Given User logs into Netreveal Application"qauk"
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCaseReadOnly
+    And Search case by case ID and verify ""
+    And Open case read only
     And QA review
-    Then verify Case status "Case QA"
-    When ReopenCase "","<SuccessMessage>"
-    Then Verify the Case Audit"Re-Open","Additional Information Received From Business","","QA UK","Case QA","Under Investigation","Additional Information Received"
+    Then Verify case status "Case QA"
+    When Reopen case "","<SuccessMessage>"
+    Then Verify Case Audit Log "Re-Open","Additional Information Received From Business","","QA UK","Case QA","Under Investigation","Additional Information Received"
 
     Examples: 
       | SARID  | CustomerType | CustomerName | Consent | CaseType   | ReportingSortCode | SuccessMessage                         | RequestDefence |
@@ -916,10 +916,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: Differentiation of cases within workflow and Update to No Exits Action naming Convention-Case created from an Alert into the AML Decision workflow -1
     Given User logs into Netreveal Application lbgbasichybrid User
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<status>","<Active>"
-    And OpenCase
-    Then verify cancel in CustomerDecisionComplete(AllMaintained)
-    And verify reason "<reason>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<status>","<Active>"
+    And Open case
+    Then Verify cancel in Customer Decision Complete (All Maintained)
+    And Verify reason "<reason>"
     When CustomerDecisionComplete(AllMaintained)
 
     Examples: 
@@ -931,10 +931,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: Differentiation of cases within workflow and Update to No Exits Action naming Convention-Case created from an Alert into the AML Decision workflow -1
     Given User logs into Netreveal Application lbgbasichybrid User
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<status>","<Active>"
-    And OpenCaseConsent
-    Then verify cancel in CustomerDecisionComplete(AllMaintained)
-    And verify reason "<reason>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<status>","<Active>"
+    And Open case consent
+    Then Verify cancel in Customer Decision Complete (All Maintained)
+    And Verify reason "<reason>"
     When CustomerDecisionComplete(AllMaintained)
     And Logout
 
@@ -970,37 +970,37 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     Then Verify consent "<Consent>" and assigned to "<user>"
-    And LinkAssociatedPartyToCase "Test",""
+    And Link associated party to case "Test",""
     And Delete existing data after link
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"<RequestDefence>"
-    When Validate Defence Request Details""
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then Verify Disclosure Status"Submitted"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "<RequestDefence>"
+    When Validate defence request details ""
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify disclosure status "Submitted"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
-    Then verify Case status "AML Decision Complete - Reported and Closed"
-    And CustomerManagementNotReviewed
+    Then Verify case status "AML Decision Complete - Reported and Closed"
+    And Customer Management Not Reviewed
     And verify Status"Linked-Reported"
-    And Verify the Alert Audit Details"<Action>","Customer Management not reviewed. User Comment: Automation Test","LBG Developer","Linked","Linked-Reported","Customer review not completed"
+    And Verify Alert audit details "<Action>","Customer Management not reviewed. User Comment: Automation Test","LBG Developer","Linked","Linked-Reported","Customer review not completed"
     And Logout
 
     #Given User logs into Netreveal Application"QAUK"
     #When NavigateToGroupWorkAndAllCases
     #And SeachCaseByStatusAndVerify "","Linked"
     #And ReOpen Alert
-    #And Verify the Alert Audit Details"<Action>","Customer Management not reviewed. User Comment: Automation Test","","Linked","Linked Reported","Customer review not completed � referred to other Business Unit"
+    #And Verify Alert audit details "<Action>","Customer Management not reviewed. User Comment: Automation Test","","Linked","Linked Reported","Customer review not completed � referred to other Business Unit"
     Examples: 
       | AlertOrgUnit   | Alert_Description | Action                           | Consent | DisclosureStatus           | SARID  | CustomerType | CustomerName    | CustomerID1    | CreatedBetween | AlertTypeOrSubType      | AlertTypeOrSubType1         | AlertId | ReportingSortCode | SuccessMessage                         |
       | United Kingdom | Test              | Customer Management not Reviewed |         | Portal Submission Required | 112233 | Personal     | AutomationTest2 | UT_CUS_018_REF | 31/07/2016     | AML - Financial Markets | AML - Correspondent Banking |         |            111111 | CFG-20009 - Workflow action completed. |
@@ -1012,14 +1012,14 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<AlertName>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
-    And ManageCustomers
+    And Link to new case "<SuccessMessage>"
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
+    And Manage customers
     And Logout
     Given User logs into Netreveal Application lbgbasichybrid User
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     Then Search Alert by Alert ID "<AlertId>"
-    And OpenCase
+    And Open case
     And CustomerDecisionComplete(AllMaintained)
 
     Examples: 
@@ -1033,27 +1033,27 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Name>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    When Validate Reporting Details"<DAML>"
-    And validate Address Details
-    And Validate Other Informations
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate reporting details "<DAML>"
+    And Validate address details
+    And Validate other information
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "123123"
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And ConsentAssumed
-    #And ManageCustomers
+    And Search case by case ID and verify ""
+    And Consent assumed
+    #And Manage customers
     And Logout
 
     Examples: 
@@ -1066,18 +1066,18 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: Pending Sign off State - Customer Management Decisioning -Not Reported-2"Pending Sign Off"
     Given User logs into Netreveal Application lbgbasichybrid User
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<status>"
-    And OpenCase
-    Then verify "<Reason>" Reason is present
-    And verify PendingSignOff Cancel Button
-    When PendingSignOff
-    Then verify Case status "Pending Sign Off"
-    And Verify the Case Audit Details"Pending Sign Off","","","LBG Developer","<status>","Pending Sign Off","<Reason>"
-    Then verify "Sign Off Completed" Reason is present
-    And verify SignOffCompleted Cancel Button
-    When SignOffCompleted
-    Then verify Case status "<status>"
-    And Verify the Case Audit Details"Sign Off Completed","","","LBG Developer","Pending Sign Off","<status>","Sign Off Completed"
+    And Search case by status and verify "<CreatedBetween>","<status>"
+    And Open case
+    Then Verify "<Reason>" reason is present
+    And Verify Pending Sign Off cancel button
+    When Pending Sign Off
+    Then Verify case status "Pending Sign Off"
+    And Verify Case Audit Log  Details"Pending Sign Off","","","LBG Developer","<status>","Pending Sign Off","<Reason>"
+    Then Verify "Sign Off Completed" reason is present
+    And Verify Sign Off Completed cancel button
+    When Sign Off Completed
+    Then Verify case status "<status>"
+    And Verify Case Audit Log  Details"Sign Off Completed","","","LBG Developer","Pending Sign Off","<status>","Sign Off Completed"
     And Logout
 
     Examples: 
@@ -1090,18 +1090,18 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: Pending Sign off State - Customer Management Decisioning -Not Reported-2 "Pending Sign Off"
     Given User logs into Netreveal Application lbgbasichybrid User
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<status>"
-    And OpenCaseConsent
-    Then verify "<Reason>" Reason is present
-    And verify PendingSignOff Cancel Button
-    When PendingSignOff
-    Then verify Case status "<keyAction>"
-    And Verify the Case Audit Details"<keyAction>","","","LBG Developer","<status>","<keyAction>","<Reason>"
-    Then verify "Sign Off Completed" Reason is present
-    And verify SignOffCompleted Cancel Button
-    When SignOffCompleted
-    Then verify Case status "<status>"
-    And Verify the Case Audit"<keyAction1>","","","LBG Developer","<keyAction>","<status>","<keyAction1>"
+    And Search case by status and verify "<CreatedBetween>","<status>"
+    And Open case consent
+    Then Verify "<Reason>" reason is present
+    And Verify Pending Sign Off cancel button
+    When Pending Sign Off
+    Then Verify case status "<keyAction>"
+    And Verify Case Audit Log  Details"<keyAction>","","","LBG Developer","<status>","<keyAction>","<Reason>"
+    Then Verify "Sign Off Completed" reason is present
+    And Verify Sign Off Completed cancel button
+    When Sign Off Completed
+    Then Verify case status "<status>"
+    And Verify Case Audit Log "<keyAction1>","","","LBG Developer","<keyAction>","<status>","<keyAction1>"
 
     Examples: 
       | keyAction        | keyAction1         | status                                         | CreatedBetween | Reason                                           |
@@ -1114,32 +1114,32 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"DAML"
-    When Validate Defence Request Details"DAML"
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then verify Case status "DAML Requested"
+    And Link to new case "<SuccessMessage>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "DAML"
+    When Validate defence request details "DAML"
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
-    And ConsentAssumed
-    Then verify Case status "AML Decision Complete - DAML Granted - Reported and Closed"
-    And verify CustomerManagementNotReviewed button
-    And verify CustomerManagementNotReviewed dropdown values and cancel
-    When CustomerManagementNotReviewed
-    Then verify Case status "DAML Granted - Reported And Closed"
-    And Verify the Case Audit Details"<Action>","<Action>.User Comment:","Testing Practice","LBG Developer","AML Decision Complete - DAML Granted - Reported and Closed","DAML Granted - Reported and Closed","Customer review not completed"
-    And Verify the Alert Audit Details"<Action>","<Action>.User Comment:","LBG Developer","Linked","Linked DAML Reported","Customer review not completed"
+    And Consent assumed
+    Then Verify case status "AML Decision Complete - DAML Granted - Reported and Closed"
+    And Verify Customer Management Not Reviewed button
+    And Verify Customer Management Not Reviewed dropdown values and cancel
+    When Customer Management Not Reviewed
+    Then Verify case status "DAML Granted - Reported And Closed"
+    And Verify Case Audit Log  Details"<Action>","<Action>.User Comment:","Testing Practice","LBG Developer","AML Decision Complete - DAML Granted - Reported and Closed","DAML Granted - Reported and Closed","Customer review not completed"
+    And Verify Alert audit details "<Action>","<Action>.User Comment:","LBG Developer","Linked","Linked DAML Reported","Customer review not completed"
     And Logout
 
     Examples: 
@@ -1156,22 +1156,22 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
-    And ManageCustomers
-    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And Link to new case "<SuccessMessage>"
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
+    And Manage customers
+    Then Verify case status "Customer Management Decisioning - Not Reported"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCase
+    And Search case by case ID and verify ""
+    And Open case
     And CustomerDecisionComplete(Atlease 1 Exit)
-    Then verify Case status "Customer Management Decisioning - Not Reported Pending Exit"
-    And Verify the Case Audit"Customer Decision Complete (At Least 1 Exit)",""," ","LBG Developer","Customer Management Decisioning - Not Reported","Customer Management Decisioning - Not Reported Pending Exit","Customer review complete � Exit"
-    And verify ExitConfirmed dropdown values and cancel
-    And ExitConfirmed
-    Then verify Case status "Closed - Exits"
-    And Verify the Case Audit"Exit Confirmed","","","","Customer Management Decisioning - Not Reported Pending Exit","Closed - Exits","Other"
+    Then Verify case status "Customer Management Decisioning - Not Reported Pending Exit"
+    And Verify Case Audit Log "Customer Decision Complete (At Least 1 Exit)",""," ","LBG Developer","Customer Management Decisioning - Not Reported","Customer Management Decisioning - Not Reported Pending Exit","Customer review complete � Exit"
+    And Verify Exit Confirmed dropdown values and cancel
+    And Exit Confirmed
+    Then Verify case status "Closed - Exits"
+    And Verify Case Audit Log "Exit Confirmed","","","","Customer Management Decisioning - Not Reported Pending Exit","Closed - Exits","Other"
 
     Examples: 
       | CaseClosing_Reason     | Alert_Description | AlertOrgUnit   | AlertTypeOrSubType      | AlertId | ReportingSortCode | SuccessMessage                         |
@@ -1184,38 +1184,38 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     Then Verify consent "" and assigned to "<user>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    When Validate Reporting Details""
-    And validate Address Details
-    And Validate Other Informations
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate reporting details ""
+    And Validate address details
+    And Validate other information
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
-    Then verify Case status "AML Decision Complete - Reported and Closed"
+    Then Verify case status "AML Decision Complete - Reported and Closed"
     #And Logout
     #Given User logs into Netreveal Application PP L2UKUser
     #When NavigateToGroupWorkAndAllCases
-    #And SeachCaseByCaseIDandVerify ""
-    #And OpenCase
-    And ManageCustomers
-    Then verify Case status "Customer Management Decisioning - Reported"
+    #And Search case by case ID and verify ""
+    #And Open case
+    And Manage customers
+    Then Verify case status "Customer Management Decisioning - Reported"
     And CustomerDecisionComplete(Atlease 1 Exit)
-    Then verify Case status "Customer Management Decisioning - Reported Pending Exit"
-    And Verify the Case Audit"Customer Decision Complete (At Least 1 Exit)",""," ","","Customer Management Decisioning - Reported","Customer Management Decisioning - Reported Pending Exit",""
-    Then verify ExitConfirmed dropdown values and cancel
-    When ExitConfirmed
-    And Verify the Case Audit"Exit Confirmed",""," ","","Customer Management Decisioning - Reported Pending Exit","Reported and Closed - Exits",""
-    And Verify the Alert Audit Details"Exit Confirmed","","","Linked","Linked Reported - Exits",""
+    Then Verify case status "Customer Management Decisioning - Reported Pending Exit"
+    And Verify Case Audit Log "Customer Decision Complete (At Least 1 Exit)",""," ","","Customer Management Decisioning - Reported","Customer Management Decisioning - Reported Pending Exit",""
+    Then Verify Exit Confirmed dropdown values and cancel
+    When Exit Confirmed
+    And Verify Case Audit Log "Exit Confirmed",""," ","","Customer Management Decisioning - Reported Pending Exit","Reported and Closed - Exits",""
+    And Verify Alert audit details "Exit Confirmed","","","Linked","Linked Reported - Exits",""
 
     Examples: 
       | Alert_Description | SARID  | CustomerType | CustomerName    | Consent | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode | SuccessMessage                         | RequestDefence |
@@ -1228,40 +1228,40 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     Then Verify consent "<Consent>" and assigned to "<user>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    When Validate Reporting Details"<RequestDefence>"
-    And validate Address Details
-    And Validate Other Informations
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then verify Case status "DAML Requested"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate reporting details "<RequestDefence>"
+    And Validate address details
+    And Validate other information
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
-    And ConsentAssumed
-    Then verify Case status "AML Decision Complete - DAML Granted - Reported and Closed"
+    And Consent assumed
+    Then Verify case status "AML Decision Complete - DAML Granted - Reported and Closed"
     #And Logout
     #Given User logs into Netreveal Application PP Consent L2UKUser
     #When NavigateToGroupWorkAndAllCases
-    #And SeachCaseByCaseIDandVerify ""
-    #And OpenCaseConsent
-    And ManageCustomers
-    Then verify Case status "Customer Management Decisioning - DAML Granted"
+    #And Search case by case ID and verify ""
+    #And Open case consent
+    And Manage customers
+    Then Verify case status "Customer Management Decisioning - DAML Granted"
     And CustomerDecisionComplete(Atlease 1 Exit)
-    Then verify Case status "Customer Management Decisioning - DAML Granted Pending Exit"
-    And Verify the Case Audit"Customer Decision Complete (At Least 1 Exit)",""," ","","Customer Management Decisioning - DAML Granted","Customer Management Decisioning - DAML Granted Pending Exit","Customer review complete � Exit"
-    Then verify ExitConfirmed dropdown values and cancel
-    When ExitConfirmed
-    And Verify the Case Audit"Exit Confirmed",""," ","","Customer Management Decisioning - DAML Granted Pending Exit","DAML Granted - Reported and Closed - Exits",""
-    And Verify the Alert Audit Details"Exit Confirmed","","","Linked","Linked DAML Reported - Exits",""
+    Then Verify case status "Customer Management Decisioning - DAML Granted Pending Exit"
+    And Verify Case Audit Log "Customer Decision Complete (At Least 1 Exit)",""," ","","Customer Management Decisioning - DAML Granted","Customer Management Decisioning - DAML Granted Pending Exit","Customer review complete � Exit"
+    Then Verify Exit Confirmed dropdown values and cancel
+    When Exit Confirmed
+    And Verify Case Audit Log "Exit Confirmed",""," ","","Customer Management Decisioning - DAML Granted Pending Exit","DAML Granted - Reported and Closed - Exits",""
+    And Verify Alert audit details "Exit Confirmed","","","Linked","Linked DAML Reported - Exits",""
 
     Examples: 
       | CustomerName | SARID  | CustomerType | Alert_Description | AlertOrgUnit   | Consent | AlertTypeOrSubType | ReportingSortCode | SuccessMessage                         | RequestDefence |
@@ -1274,20 +1274,20 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
-    And ManageCustomers
-    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And Link to new case "<SuccessMessage>"
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
+    And Manage customers
+    Then Verify case status "Customer Management Decisioning - Not Reported"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCase
+    And Search case by case ID and verify ""
+    And Open case
     And CustomerDecisionComplete(Atlease 1 Exit)
-    Then verify Case status "Customer Management Decisioning - Not Reported Pending Exit"
-    And verify ExitNotConfirmed dropdown values and cancel
-    And ExitNotConfirmed
-    And Verify the Case Audit"Exit Not Confirmed",""," ","","Customer Management Decisioning - Not Reported Pending Exit","Customer Management Decisioning - Not Reported","Exit Not Confirmed - Returning to the Customer Management Decisioning status"
+    Then Verify case status "Customer Management Decisioning - Not Reported Pending Exit"
+    And Verify Exit Not Confirmed dropdown values and cancel
+    And Exit Not Confirmed
+    And Verify Case Audit Log "Exit Not Confirmed",""," ","","Customer Management Decisioning - Not Reported Pending Exit","Customer Management Decisioning - Not Reported","Exit Not Confirmed - Returning to the Customer Management Decisioning status"
 
     Examples: 
       | Alert_Description | AlertTypeOrSubType      | AlertOrgUnit   | CaseClosing_Reason     | ReportingSortCode | SuccessMessage                         |
@@ -1300,41 +1300,41 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     Then Verify consent "" and assigned to "<user>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    When Validate Reporting Details""
-    And validate Address Details
-    And Validate Other Informations
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate reporting details ""
+    And Validate address details
+    And Validate other information
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
-    Then verify Case status "AML Decision Complete - Reported and Closed"
+    Then Verify case status "AML Decision Complete - Reported and Closed"
     And Logout
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCase
-    And ManageCustomers
-    Then verify Case status "Customer Management Decisioning - Reported"
+    And Search case by case ID and verify ""
+    And Open case
+    And Manage customers
+    Then Verify case status "Customer Management Decisioning - Reported"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
-    And OpenCase
+    And Search disclosure by disclosure ID ""
+    And Open case
     And CustomerDecisionComplete(Atlease 1 Exit)
-    Then verify Case status "Customer Management Decisioning - Reported Pending Exit"
-    Then verify ExitNotConfirmed dropdown values and cancel
-    When ExitNotConfirmed
-    And Verify the Case Audit"Exit Not Confirmed",""," ","","Customer Management Decisioning - Reported Pending Exit","Customer Management Decisioning - Reported","Exit Not Confirmed - Returning to the Customer Management Decisioning status"
+    Then Verify case status "Customer Management Decisioning - Reported Pending Exit"
+    Then Verify Exit Not Confirmed dropdown values and cancel
+    When Exit Not Confirmed
+    And Verify Case Audit Log "Exit Not Confirmed",""," ","","Customer Management Decisioning - Reported Pending Exit","Customer Management Decisioning - Reported","Exit Not Confirmed - Returning to the Customer Management Decisioning status"
 
     Examples: 
       | Alert_Description | AlertTypeOrSubType      | AlertOrgUnit   | SARID  | CustomerType | CustomerName | Consent | ReportingSortCode | SuccessMessage                         | RequestDefence |
@@ -1347,42 +1347,42 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
     And ToBeInvestigated
     And UpdateFMBookEntity
-    And LinkToNewCase"<SuccessMessage>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    When Validate Reporting Details"<RequestDefence>"
-    And validate Address Details
-    And Validate Other Informations
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
-    Then verify Case status "DAML Requested"
+    And Link to new case "<SuccessMessage>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate reporting details "<RequestDefence>"
+    And Validate address details
+    And Validate other information
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
+    Then Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
-    Then verify Case status "DAML Awaiting Decision"
-    And ConsentAssumed
-    Then verify Case status "AML Decision Complete - DAML Granted - Reported and Closed"
+    Then Verify case status "DAML Awaiting Decision"
+    And Consent assumed
+    Then Verify case status "AML Decision Complete - DAML Granted - Reported and Closed"
     And Logout
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCaseConsent
-    And ManageCustomers
-    Then verify Case status "Customer Management Decisioning - DAML Granted"
+    And Search case by case ID and verify ""
+    And Open case consent
+    And Manage customers
+    Then Verify case status "Customer Management Decisioning - DAML Granted"
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
-    When OpenCase
+    And Search disclosure by disclosure ID ""
+    When Open case
     And CustomerDecisionComplete(Atlease 1 Exit)
-    Then verify Case status "Customer Management Decisioning - DAML Granted Pending Exit"
-    Then verify ExitNotConfirmed dropdown values and cancel
-    When ExitNotConfirmed
-    And Verify the Case Audit"Exit Not Confirmed",""," ","LBG Developer","Customer Management Decisioning - DAML Granted Pending Exit","Customer Management Decisioning - DAML Granted","Exit Not Confirmed - Returning to the Customer Management Decisioning status"
+    Then Verify case status "Customer Management Decisioning - DAML Granted Pending Exit"
+    Then Verify Exit Not Confirmed dropdown values and cancel
+    When Exit Not Confirmed
+    And Verify Case Audit Log "Exit Not Confirmed",""," ","LBG Developer","Customer Management Decisioning - DAML Granted Pending Exit","Customer Management Decisioning - DAML Granted","Exit Not Confirmed - Returning to the Customer Management Decisioning status"
 
     Examples: 
       | Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | SARID  | CustomerType | CustomerName | Consent | CaseType   | ReportingSortCode | SuccessMessage                         | RequestDefence |
@@ -1394,15 +1394,15 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
-    And CreateCase-ManageCustomers
-    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And CreateCase-Manage customers
+    Then Verify case status "Customer Management Decisioning - Not Reported"
     And Logout
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And CreateCase-ManageCustomers
-    Then verify Case status "Customer Management Decisioning - Not Reported"
+    Then Verify case status "Customer Management Decisioning - Not Reported"
     And Logout
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
@@ -1411,157 +1411,157 @@ Feature: Validate the navigations of Netreveal application
     Then Search Alert by Alert ID ""
     And Assign to me "<SuccessMessage>"
     And CreateCase-ManageCustomers
-    Then verify Case status "Customer Management Decisioning - Not Reported"
+    Then Verify case status "Customer Management Decisioning - Not Reported"
     And Logout
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
-    And RequestCloseCase "","GG_NetReveal_UK_Team_Leader"
+    And Link to new case "<SuccessMessage>"
+    And Request Close case "","GG_NetReveal_UK_Team_Leader"
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCase
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
-    And CustomerManagementNotReviewed
-    And verify Case status "Closed"
+    And Search case by case ID and verify ""
+    And Open case
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
+    And Customer Management Not Reviewed
+    And Verify case status "Closed"
     And Logout
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details""
-    When Validate Defence Request Details""
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details ""
+    When Validate defence request details ""
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
-    Then verify Case status "AML Decision Complete - Reported and Closed"
+    Then Verify case status "AML Decision Complete - Reported and Closed"
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCase
-    And CustomerManagementNotReviewed
-    Then verify Case status "Reported and Closed"
+    And Search case by case ID and verify ""
+    And Open case
+    And Customer Management Not Reviewed
+    Then Verify case status "Reported and Closed"
     And Logout
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"DAML"
-    When Validate Defence Request Details"DAML"
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "DAML"
+    When Validate defence request details "DAML"
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
-    Then verify Case status "DAML Awaiting Decision"
-    And ConsentGranted
-    Then verify Case status "AML Decision complete - DAML Granted - Reported and Closed"
+    Then Verify case status "DAML Awaiting Decision"
+    And Consent granted
+    Then Verify case status "AML Decision complete - DAML Granted - Reported and Closed"
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCaseConsent
-    And CustomerManagementNotReviewed
-    Then verify Case status "DAML Granted - Reported and Closed"
+    And Search case by case ID and verify ""
+    And Open case consent
+    And Customer Management Not Reviewed
+    Then Verify case status "DAML Granted - Reported and Closed"
     And Logout
     Given User logs into Netreveal Application CBL1CNL1User
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
-    And RequestCloseCase "","GG_NetReveal_UK_Team_Leader"
+    And Link to new case "<SuccessMessage>"
+    And Request Close case "","GG_NetReveal_UK_Team_Leader"
     And Logout
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCase
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
-    Then verify Case status "AML Decision Complete - Closed"
-    And ManageCustomers
-    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And Search case by case ID and verify ""
+    And Open case
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
+    Then Verify case status "AML Decision Complete - Closed"
+    And Manage customers
+    Then Verify case status "Customer Management Decisioning - Not Reported"
     And Logout
     Given User logs into Netreveal Application CBL2CNL1User
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details""
-    When Validate Defence Request Details""
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details ""
+    When Validate defence request details ""
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
-    Then verify Case status "AML Decision Complete - Reported and Closed"
+    Then Verify case status "AML Decision Complete - Reported and Closed"
     Given User logs into Netreveal Application CBL2CNL1User
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCase
-    And ManageCustomers
-    Then verify Case status "Customer Management Decisioning - Reported"
+    And Search case by case ID and verify ""
+    And Open case
+    And Manage customers
+    Then Verify case status "Customer Management Decisioning - Reported"
     And Logout
     Given User logs into Netreveal Application CBL2CNL2User
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"<RequestDefence>"
-    When Validate Defence Request Details"<RequestDefence>"
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "<RequestDefence>"
+    When Validate defence request details "<RequestDefence>"
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
-    Then verify Case status "DAML Awaiting Decision"
-    And ConsentGranted
-    Then verify Case status "AML Decision Complete - DAML Granted - Reported and Closed"
+    Then Verify case status "DAML Awaiting Decision"
+    And Consent granted
+    Then Verify case status "AML Decision Complete - DAML Granted - Reported and Closed"
     Given User logs into Netreveal Application CBL2CNL2User
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCaseConsent
-    And ManageCustomers
-    Then verify Case status "Customer Management Decisioning - DAML Granted"
+    And Search case by case ID and verify ""
+    And Open case consent
+    And Manage customers
+    Then Verify case status "Customer Management Decisioning - DAML Granted"
 
     Examples: 
       | SARID  | Alert_Description | AlertTypeOrSubType | AlertType1                  | CustomerType | CustomerName | Consent | CaseType   | ReportingSortCode | SuccessMessage                         | RequestDefence |
@@ -1572,7 +1572,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application"<username>"
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
-    Then verify CreateHRCMCase button is not present
+    Then Verify Create HRCM Case button is not present
 
     Examples: 
       | username               | CASE_NAME | CaseType   | ReportingSortCode | SuccessMessage                         | CASE_DESCRIPTION |
@@ -1600,9 +1600,9 @@ Feature: Validate the navigations of Netreveal application
     And Assign to me "<SuccessMessage>"
     Then Verify create case manage customer dropdown values in customer management category
     And CustomerCase-Management-ManageCustomer"<Category>",""
-    Then verify "<Errormessage>" is present
+    Then Verify "<Errormessage>" is present
     And CustomerCase-Management-ManageCustomer"","<Comment>"
-    Then verify "<Errormessage1>" is present
+    Then Verify "<Errormessage1>" is present
     And CustomerCase-Management-ManageCustomer"<Category>","<Comment>"
 
     Examples: 
@@ -1617,9 +1617,9 @@ Feature: Validate the navigations of Netreveal application
     And ToBeInvestigated
     Then Verify create case manage customer dropdown values in customer management category
     And CustomerCase-Management-ManageCustomer"<Category>",""
-    Then verify "<Errormessage>" is present
+    Then Verify "<Errormessage>" is present
     And CustomerCase-Management-ManageCustomer"","<Comment>"
-    Then verify "<Errormessage1>" is present
+    Then Verify "<Errormessage1>" is present
     And CustomerCase-Management-ManageCustomer"<Category>","<Comment>"
 
     Examples: 
@@ -1631,32 +1631,32 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"<RequestDefence>"
-    When Validate Defence Request Details"<RequestDefence>"
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "<RequestDefence>"
+    When Validate defence request details "<RequestDefence>"
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Logout
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCase
-    Then verify ManageCustomer(s) dropdown values in CustomerManagementCategory
+    And Search case by case ID and verify ""
+    And Open case
+    Then Verify Manage Customer(s) dropdown values in customer management category
     And ManageCustomer(s)"<Category>",""
-    Then verify "<Errormessage>" is present
+    Then Verify "<Errormessage>" is present
     And ManageCustomer(s)"","<Comment>"
-    Then verify "<Errormessage1>" is present
+    Then Verify "<Errormessage1>" is present
     And ManageCustomer(s)"<Category>","<Comment>"
 
     Examples: 
@@ -1668,12 +1668,12 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
-    Then verify ManageCustomer(s) dropdown values in CustomerManagementCategory
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
+    Then Verify Manage Customer(s) dropdown values in customer management category
     And ManageCustomer(s)"<category>",""
-    Then verify "<Errormessage>" is present
+    Then Verify "<Errormessage>" is present
     And ManageCustomer(s)"","<comment>"
-    Then verify "<Errormessage1>" is present
+    Then Verify "<Errormessage1>" is present
     And ManageCustomer(s)"<category>","<comment>"
 
     Examples: 
@@ -1686,34 +1686,34 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
-    And LinkAssociatedPartyToCase "<CustomerName>",""
-    And Create Disclosure
-    And ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And validate Address Details
-    And Validate Reporting Details"<RequestDefence>"
-    When Validate Defence Request Details"<RequestDefence>"
-    When Validate Reason
-    And Validate Other Informations
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
+    And Link associated party to case "<CustomerName>",""
+    And Create disclosure
+    And Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate address details
+    And Validate reporting details "<RequestDefence>"
+    When Validate defence request details "<RequestDefence>"
+    When Validate reason
+    And Validate other information
+    And Approve disclosure and validate status "<SuccessMessage>"
+    And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID ""
+    And Search disclosure by disclosure ID ""
     When Update "<SAR>"
     And Logout
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCaseConsent
-    And ConsentGranted
-    Then verify ManageCustomer(s) dropdown values in CustomerManagementCategory
+    And Search case by case ID and verify ""
+    And Open case consent
+    And Consent granted
+    Then Verify Manage Customer(s) dropdown values in customer management category
     And ManageCustomer(s)"<category>",""
-    Then verify "<Errormessage>" is present
+    Then Verify "<Errormessage>" is present
     And ManageCustomer(s)"","<comment>"
-    Then verify "<Errormessage1>" is present
+    Then Verify "<Errormessage1>" is present
     And ManageCustomer(s)"<category>","<comment>"
 
     Examples: 
@@ -1777,8 +1777,8 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToBackOfficeAndSubjectsAndCustomers
     And Search Customer by"<CustomerName>","<CustomerType>"
     And LinkCustomersToNewCaseForConsents "<Type>",""
-    Then CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
-    And verify Case status "Closed"
+    Then Close case "<CaseClosing_Reason>","<SuccessMessage>"
+    And Verify case status "Closed"
 
     Examples: 
       | CustomerName | CustomerID  | CustomerType | Type       | SuccessMessage                         | CaseClosing_Reason     |
@@ -1793,16 +1793,16 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And ToBeInvestigated
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "26/03/2023","<AlertTypeOrSubType>","<CaseStatus>","Active"
-    And OpenCase
-    Then verifyMessageIsDisplayedWhileLink FM Alert "<SuccessMessage>"
+    And Search case by type or subtype and status "26/03/2023","<AlertTypeOrSubType>","<CaseStatus>","Active"
+    And Open case
+    Then Verify message is displayed when linking FM Alert "<SuccessMessage>"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "26/03/2023","<AlertTypeOrSubType>","<CaseStatus>","Active"
-    And OpenCase
-    And verifyMessageIsDisplayedWhileLink FM Alert "<FMError>"
+    And Search case by type or subtype and status "26/03/2023","<AlertTypeOrSubType>","<CaseStatus>","Active"
+    And Open case
+    And Verify message is displayed when linking FM Alert "<FMError>"
     And Logout
 
     Examples: 
@@ -1833,12 +1833,12 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: Cases created on Associated Parties aren't available in Related Cases list
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchAssociatedParty "<CustomerName>","<CustomerType>"
-    And LinkAssociatedPartyToNewCase "<CaseType>","<Consent>"
+    And Search associated party "<CustomerName>","<CustomerType>"
+    And Link associated party to new case "<CaseType>","<Consent>"
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
-    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And LinkCaseFromRelatedCasesTab
+    And Link associated party to case "<CustomerName>","<CustomerType>"
+    And Link case from related cases tab
 
     #And Logout
     Examples: 
@@ -1896,15 +1896,15 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Close key action is not displayed
-    And RequestCloseCase "<Name>","<Groups>"
+    And Request Close case "<Name>","<Groups>"
     And Logout
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCase
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Search case by case ID and verify ""
+    And Open case
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
     Then Verify case status "<Status>"
-    And Verify the Case Audit Details"Close","","Testing Practice","<Name>","Close Requested","AML Decision Complete - Closed","Investigation Complete"
+    And Verify Case Audit Log "Close","","Testing Practice","<Name>","Close Requested","AML Decision Complete - Closed","Investigation Complete"
     And Logout
 
     Examples: 
@@ -1950,53 +1950,53 @@ Feature: Validate the navigations of Netreveal application
     #When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     #Then SearchAlertByAlertID ""
     #And Assign to me "<SuccessMessage>"
-    #And LinkToExistingCase"c%","AML - Financial Markets"
+    #And Link to existing case "c%","AML - Financial Markets"
     #And verify "<Errormessage>" is present
     #And Logout
     #User logs into Netreveal Application PP Consent L2UKUser
     #When NavigateToMyWorkAndMyAlertsAndCreateAlert
     #And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
     #And ToBeInvestigated
-    #And LinkToExistingCase"c%","AML - Financial Markets"
+    #And Link to existing case "c%","AML - Financial Markets"
     #And verify "<Errormessage>" is present
     #And Logout
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
     And Search status in active Alerts "To Be Investigated"
     And Open Alert
-    And LinkToNewCase"<Errormessage>"
-    And verify "<Errormessage>" is present
+    And Link to new case "<Errormessage>"
+    And Verify "<Errormessage>" is present
     When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
     And Search status in active Alerts "ToBeInvestigated"
     And Open Alert
-    And LinkToCurrentCase"<Errormessage>"
-    And verify "<Errormessage>" is present
+    And Link to current case "<Errormessage>"
+    And Verify "<Errormessage>" is present
     #When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
     #And SearchStatusInActiveAlerts "ToBeInvestigated"
     #And Open Alert
-    #And LinkToExistingCase"FM"
-    #And verify "<Errormessage>" is present
+    #And Link to existing case "FM"
+    #And Verify "<Errormessage>" is present
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by source, status and description "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","<Alert_Descriptio>","<TypeOrSubType>"
     And Open Alert
-    And LinkToNewCase"<Errormessage>"
-    And verify "<Errormessage>" is present
+    And Link to new case "<Errormessage>"
+    And Verify "<Errormessage>" is present
     #When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     #And SearchAlertBySourceAndStatusAndDescription "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","<Alert_Descriptio>","<TypeOrSubType>"
     #And Open Alert
-    #Then LinkToExistingCase"C%"
-    #And verify "<Errormessage>" is present
+    #Then Link to existing case "C%"
+    #And Verify "<Errormessage>" is present
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify ""
-    And OpenCase
+    And Search case by case ID and verify ""
+    And Open case
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by source, status and description "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","<Alert_Descriptio>","<TypeOrSubType>"
     And Open Alert
     And UpdateFMBookEntity
-    And LinkToCurrentCase"<Errormessage>"
+    And Link to current case "<Errormessage>"
     When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
     And Search "ToBeInvestigated"
-    And LinkToCurrentCase"<Errormessage>"
+    And Link to current case "<Errormessage>"
 
     Examples: 
       | CreatedBetween | AlertSource | ActiveInactive | AlertStatus        | Alert_Descriptio | TypeOrSubType           | Errormessage                                                                                                            | Channel | DataSource  | Category   | Dimension   | Metric         | Series | GraphType | Consent | CustomerType | CreatedBetween | CustomerID     | SuccessMessage                         | Bank_Sort_Code | CounterPartyName | AlertId | Alert_Description                                              | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | SuccessMessage                         |
@@ -2009,7 +2009,7 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link customer to Alert "<CustomerID>","<SuccessMessage>"
     Then CloseAlertAsNoNSuspicious1
-    And Verify the Alert Audit Details"Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
+    And Verify Alert audit details "Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
     And Logout
 
     Examples: `
@@ -2025,7 +2025,7 @@ Feature: Validate the navigations of Netreveal application
     And CreateNewAlertOnCustomerViaCustomerDetails
     And ToBeInvestigated
     Then CloseAlertAsNoNSuspicious1
-    And Verify the Alert Audit Details"Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
+    And Verify Alert audit details "Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
     And Logout
 
     Examples: `
@@ -2041,7 +2041,7 @@ Feature: Validate the navigations of Netreveal application
     And Link customer to Alert "<CustomerID>","<SuccessMessage>"
     And AssignMyAlerts "<username>"," "
     Then CloseAlertAsNoNSuspicious1
-    And Verify the Alert Audit Details"Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
+    And Verify Alert audit details "Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
     And Logout
 
     Examples: 
@@ -2057,7 +2057,7 @@ Feature: Validate the navigations of Netreveal application
     And Open Alert
     And ToBeInvestigated
     Then CloseAlertAsNoNSuspicious1
-    And Verify the Alert Audit Details"Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
+    And Verify Alert audit details "Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
     And Logout
 
     Examples: 
@@ -2084,7 +2084,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And CloseAlertAsNoNSuspicious1
-    And Verify the Case Audit Details"Close Non-Suspicious","","","<user>","Under Investigation","Closed","Closed as Non-Suspicious"
+    And Verify Case Audit Log "Close Non-Suspicious","","","<user>","Under Investigation","Closed","Closed as Non-Suspicious"
     And Logout
 
     Examples: 
@@ -2097,8 +2097,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: Disclosures count is mismatching in C&C and Search cases.
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<status>"
-    And CountSearchCaseResults
+    And Search case by status and verify "<CreatedBetween>","<status>"
+    And Count search case results
     When NavigateToCommandAndControlAndReportBuilder
     And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","<DataSource>","<Category>","<Dimension>","<Metric>","<Series>","<GraphType>"
     And On Detailed View tab verify All Sections are displayed
@@ -2118,29 +2118,29 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And LinkTheCreatedAssociatedPartyToCase
-    And Create Disclosure
+    And Link created associated party to case
+    And Create disclosure
     Then Verify whether "<KeyAction>" is present
     And Verify the action comment fields "<KeyAction>"
-    And Verify the cancel funtionality of action comment "<KeyAction>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
-    When Naviagte to disclosure details from alert details screen
-    Then ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Defence Request Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    When Manually submit the disclosure "<SuccessMessage>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
-    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Verify the cancel functionality of action comment "<KeyAction>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
+    When Navigate to disclosure details from Alert details screen
+    Then Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate reporting details "<RequestDefence>"
+    And Validate defence request details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    When Manually submit disclosure "<SuccessMessage>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
+    When Save Alert ID, case ID, disclosure ID, action date in JSON into folder "<FolderName>"
 
     Examples: 
       | UserName         | Alert_Description | AlertTypeOrSubType        | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction                        | Reason                                                          | FolderName   | FromStatus             | ToStatus               |
@@ -2153,7 +2153,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllCases
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
-    And SelectContentDisclosuresFromCaseDetails
+    And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
 
@@ -2169,13 +2169,13 @@ Feature: Validate the navigations of Netreveal application
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
     Then Verify case status "Reported and Closed"
-    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Searh for the alert with Alert ID "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked-Reported"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked-Reported"
-    And Verify the previous,previous previous status from Cases table
+    And Verify previous and previous previous status from cases table
 
     Examples: 
       | UserName         | SuccessMessage                         | FolderName   | SARID  | KeyAction                               | Reason                                                          | FromStatus                                  | ToStatus            | Comment                                                                                                             |
@@ -2189,29 +2189,29 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     When ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And LinkTheCreatedAssociatedPartyToCase
-    And Create Disclosure
+    And Link created associated party to case
+    And Create disclosure
     Then Verify whether "<KeyAction>" is present
     And Verify the action comment fields "<KeyAction>"
-    And Verify the cancel funtionality of action comment "<KeyAction>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
-    When Naviagte to disclosure details from alert details screen
-    Then ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Defence Request Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    When Manually submit the disclosure "<SuccessMessage>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
-    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Verify the cancel functionality of action comment "<KeyAction>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
+    When Navigate to disclosure details from Alert details screen
+    Then Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate reporting details "<RequestDefence>"
+    And Validate defence request details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    When Manually submit disclosure "<SuccessMessage>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
+    When Save Alert ID, case ID, disclosure ID, action date in JSON into folder "<FolderName>"
     And Logout
 
     Examples: 
@@ -2225,7 +2225,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllCases
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
-    And SelectContentDisclosuresFromCaseDetails
+    And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "DAML Awaiting Decision"
 
@@ -2241,13 +2241,13 @@ Feature: Validate the navigations of Netreveal application
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
     Then Verify case status "Reported and Closed"
-    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Searh for the alert with Alert ID "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked-Reported"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked-Reported"
-    And Verify the previous,previous previous status from Cases table
+    And Verify previous and previous previous status from cases table
 
     Examples: 
       | UserName      | SuccessMessage                         | FolderName   | SARID  | KeyAction                               | Reason                                                          | FromStatus                                  | ToStatus            | Comment                                                                                                             |
@@ -2261,40 +2261,40 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And LinkTheCreatedAssociatedPartyToCase
-    And Create Disclosure
+    And Link created associated party to case
+    And Create disclosure
     Then Verify whether "<KeyAction>" is present
     And Verify the action comment fields "<KeyAction>"
-    And Verify the cancel funtionality of action comment "<KeyAction>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
-    When Naviagte to disclosure details from alert details screen
-    Then ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Defence Request Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    When Manually submit the disclosure "<SuccessMessage>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
+    And Verify the cancel functionality of action comment "<KeyAction>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
+    When Navigate to disclosure details from Alert details screen
+    Then Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate reporting details "<RequestDefence>"
+    And Validate defence request details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    When Manually submit disclosure "<SuccessMessage>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
     And Logout
     Given User logs into Netreveal Application"<UserName2>"
     When NavigateToGroupWorkAndAllCases
     And Search for the case with Case ID
     And Select the case id from search results
-    And SelectContentDisclosuresFromCaseDetails
-    And Click on the Edit button and click Rework button to complete the workflow "<SuccessMessage>"
+    And Select content disclosures from case details
+    And Click Edit button and click Rework button to complete workflow "<SuccessMessage>"
     Then Verify whether "<KeyAction>" is present
-    When Click on the Rework button
-    Then ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    When Manually submit the disclosure "<SuccessMessage>"
-    And Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    When Click Rework button
+    Then Approve disclosure and validate status "<SuccessMessage>"
+    When Manually submit disclosure "<SuccessMessage>"
+    And Save Alert ID, case ID, disclosure ID, action date in JSON into folder "<FolderName>"
     And Logout
 
     Examples: 
@@ -2308,7 +2308,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllCases
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
-    And SelectContentDisclosuresFromCaseDetails
+    And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
     And Logout
@@ -2325,13 +2325,13 @@ Feature: Validate the navigations of Netreveal application
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
     Then Verify case status "Reported and Closed"
-    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Searh for the alert with Alert ID "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked-Reported"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked-Reported"
-    And Verify the previous,previous previous status from Cases table
+    And Verify previous and previous previous status from cases table
     And Logout
 
     Examples: 
@@ -2345,29 +2345,29 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And LinkTheCreatedAssociatedPartyToCase
-    And Create Disclosure
+    And Link created associated party to case
+    And Create disclosure
     Then Verify whether "<KeyAction>" is present
     And Verify the action comment fields "<KeyAction>"
-    And Verify the cancel funtionality of action comment "<KeyAction>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
-    When Naviagte to disclosure details from alert details screen
-    Then ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Defence Request Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    When Manually submit the disclosure "<SuccessMessage>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
-    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Verify the cancel functionality of action comment "<KeyAction>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
+    When Navigate to disclosure details from Alert details screen
+    Then Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate reporting details "<RequestDefence>"
+    And Validate defence request details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    When Manually submit disclosure "<SuccessMessage>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
+    When Save Alert ID, case ID, disclosure ID, action date in JSON into folder "<FolderName>"
 
     Examples: 
       | UserName  | Alert_Description | AlertTypeOrSubType        | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction                        | Reason                                                          | FolderName   | FromStatus             | ToStatus               |
@@ -2380,7 +2380,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllCases
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
-    And SelectContentDisclosuresFromCaseDetails
+    And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
 
@@ -2396,13 +2396,13 @@ Feature: Validate the navigations of Netreveal application
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
     Then Verify case status "Reported and Closed"
-    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Searh for the alert with Alert ID "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked-Reported"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked-Reported"
-    And Verify the previous,previous previous status from Cases table
+    And Verify previous and previous previous status from cases table
 
     Examples: 
       | UserName  | SuccessMessage                         | FolderName   | SARID  | KeyAction                               | Reason                                                          | FromStatus                                  | ToStatus            | Comment                                                                                                             |
@@ -2415,40 +2415,40 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And LinkTheCreatedAssociatedPartyToCase
-    And Create Disclosure
+    And Link created associated party to case
+    And Create disclosure
     Then Verify whether "<KeyAction>" is present
     And Verify the action comment fields "<KeyAction>"
-    And Verify the cancel funtionality of action comment "<KeyAction>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
-    When Naviagte to disclosure details from alert details screen
-    Then ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Defence Request Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    When Manually submit the disclosure "<SuccessMessage>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
+    And Verify the cancel functionality of action comment "<KeyAction>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
+    When Navigate to disclosure details from Alert details screen
+    Then Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate reporting details "<RequestDefence>"
+    And Validate defence request details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    When Manually submit disclosure "<SuccessMessage>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
     And Logout
     Given User logs into Netreveal Application"<UserName2>"
     When NavigateToGroupWorkAndAllCases
     And Search for the case with Case ID
     And Select the case id from search results
-    And SelectContentDisclosuresFromCaseDetails
-    And Click on the Edit button and click Rework button to complete the workflow "<SuccessMessage>"
+    And Select content disclosures from case details
+    And Click Edit button and click Rework button to complete workflow "<SuccessMessage>"
     Then Verify whether "<KeyAction>" is present
-    When Click on the Rework button
-    Then ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    When Manually submit the disclosure "<SuccessMessage>"
-    And Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    When Click Rework button
+    Then Approve disclosure and validate status "<SuccessMessage>"
+    When Manually submit disclosure "<SuccessMessage>"
+    And Save Alert ID, case ID, disclosure ID, action date in JSON into folder "<FolderName>"
     And Logout
 
     Examples: 
@@ -2462,7 +2462,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllCases
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
-    And SelectContentDisclosuresFromCaseDetails
+    And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
     And Logout
@@ -2479,13 +2479,13 @@ Feature: Validate the navigations of Netreveal application
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
     Then Verify case status "Reported and Closed - No Exits: Key Actions"
-    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Searh for the alert with Alert ID "<FolderName>"
     Then Verify Alert status in matching Alerts "No Exits"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked Reported - No Exits"
-    And Verify the previous,previous previous status from Cases table
+    And Verify previous and previous previous status from cases table
     And Logout
 
     Examples: 
@@ -2499,29 +2499,29 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And LinkTheCreatedAssociatedPartyToCase
-    And Create Disclosure
+    And Link created associated party to case
+    And Create disclosure
     Then Verify whether "<KeyAction>" is present
     And Verify the action comment fields "<KeyAction>"
-    And Verify the cancel funtionality of action comment "<KeyAction>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
-    When Naviagte to disclosure details from alert details screen
-    Then ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Defence Request Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    When Manually submit the disclosure "<SuccessMessage>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
-    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Verify the cancel functionality of action comment "<KeyAction>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
+    When Navigate to disclosure details from Alert details screen
+    Then Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate reporting details "<RequestDefence>"
+    And Validate defence request details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    When Manually submit disclosure "<SuccessMessage>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
+    When Save Alert ID, case ID, disclosure ID, action date in JSON into folder "<FolderName>"
 
     Examples: 
       | UserName         | Alert_Description | AlertTypeOrSubType        | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction                                    | Reason                          | FolderName   | FromStatus             | ToStatus               | SARID  | Category      |
@@ -2534,7 +2534,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllCases
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
-    And SelectContentDisclosuresFromCaseDetails
+    And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
 
@@ -2550,13 +2550,13 @@ Feature: Validate the navigations of Netreveal application
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
     Then Verify case status "Customer Management Decisioning - Reported Pending Exit: Key Actions"
-    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Searh for the alert with Alert ID "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked"
-    And Verify the previous,previous previous status from Cases table
+    And Verify previous and previous previous status from cases table
 
     Examples: 
       | UserName         | SuccessMessage                         | FolderName   | SARID  | KeyAction                                           | Reason                          | FromStatus                                  | ToStatus                                                | Comment                                                                                                             |
@@ -2569,40 +2569,40 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And LinkTheCreatedAssociatedPartyToCase
-    And Create Disclosure
+    And Link created associated party to case
+    And Create disclosure
     Then Verify whether "<KeyAction>" is present
     And Verify the action comment fields "<KeyAction>"
-    And Verify the cancel funtionality of action comment "<KeyAction>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
-    When Naviagte to disclosure details from alert details screen
-    Then ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Defence Request Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    When Manually submit the disclosure "<SuccessMessage>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
+    And Verify the cancel functionality of action comment "<KeyAction>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
+    When Navigate to disclosure details from Alert details screen
+    Then Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate reporting details "<RequestDefence>"
+    And Validate defence request details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    When Manually submit disclosure "<SuccessMessage>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
     And Logout
     Given User logs into Netreveal Application"<UserName2>"
     When NavigateToGroupWorkAndAllCases
     And Search for the case with Case ID
     And Select the case id from search results
-    And SelectContentDisclosuresFromCaseDetails
-    And Click on the Edit button and click Rework button to complete the workflow "<SuccessMessage>"
+    And Select content disclosures from case details
+    And Click Edit button and click Rework button to complete workflow "<SuccessMessage>"
     Then Verify whether "<KeyAction>" is present
-    When Click on the Rework button
-    Then ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    When Manually submit the disclosure "<SuccessMessage>"
-    And Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    When Click Rework button
+    Then Approve disclosure and validate status "<SuccessMessage>"
+    When Manually submit disclosure "<SuccessMessage>"
+    And Save Alert ID, case ID, disclosure ID, action date in JSON into folder "<FolderName>"
     And Logout
 
     Examples: 
@@ -2616,7 +2616,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllCases
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
-    And SelectContentDisclosuresFromCaseDetails
+    And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
 
@@ -2632,13 +2632,13 @@ Feature: Validate the navigations of Netreveal application
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
     Then Verify case status "Customer Management Decisioning - Reported Pending Exit: Key Actions"
-    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Searh for the alert with Alert ID "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked"
-    And Verify the previous,previous previous status from Cases table
+    And Verify previous and previous previous status from cases table
 
     Examples: 
       | UserName         | SuccessMessage                         | FolderName   | SARID  | KeyAction                                           | Reason                          | FromStatus                                  | ToStatus                                                | Comment                                                                                                             |
@@ -2651,26 +2651,26 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And LinkTheCreatedAssociatedPartyToCase
-    And Create Disclosure
+    And Link created associated party to case
+    And Create disclosure
     Then Verify whether "<KeyAction>" is present
     And Verify the action comment fields "<KeyAction>"
-    And Verify the cancel funtionality of action comment "<KeyAction>"
-    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
-    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
-    And Verify whether alert status is displayed as linked
-    When Naviagte to disclosure details from alert details screen
-    Then ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Defence Request Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    When Manually submit the disclosure "<SuccessMessage>"
-    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Verify the cancel functionality of action comment "<KeyAction>"
+    When Fill mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether Alert status is displayed as linked
+    When Navigate to disclosure details from Alert details screen
+    Then Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate reporting details "<RequestDefence>"
+    And Validate defence request details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    When Manually submit disclosure "<SuccessMessage>"
+    When Save Alert ID, case ID, disclosure ID, action date in JSON into folder "<FolderName>"
     And Logout
 
     Examples: 
@@ -2699,13 +2699,13 @@ Feature: Validate the navigations of Netreveal application
     And Search for the case with Case ID "<FolderName>"
     And Select the case id from search results
     Then Verify case status "Reported and Closed - No Exits: Key Actions"
-    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Searh for the alert with Alert ID "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked Reported - No Exits"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked Reported - No Exits"
-    And Verify the previous,previous previous status from Cases table
+    And Verify previous and previous previous status from cases table
     And Logout
 
     Examples: 
@@ -2719,22 +2719,22 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And LinkTheCreatedAssociatedPartyToCase
-    And Create Disclosure
+    And Link created associated party to case
+    And Create disclosure
     Then Verify whether "<KeyAction>" is not displayed
-    And Verify whether alert status is displayed as linked
-    When Naviagte to disclosure details from alert details screen
-    Then ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Defence Request Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    When Manually submit the disclosure "<SuccessMessage>"
-    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Verify whether Alert status is displayed as linked
+    When Navigate to disclosure details from Alert details screen
+    Then Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate reporting details "<RequestDefence>"
+    And Validate defence request details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    When Manually submit disclosure "<SuccessMessage>"
+    When Save Alert ID, case ID, disclosure ID, action date in JSON into folder "<FolderName>"
     And Logout
 
     Examples: 
@@ -2766,7 +2766,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Searh for the alert with Alert ID "<FolderName>"
     And Select Alert ID from search results
-    And Verify whether alert status is displayed as linked
+    And Verify whether Alert status is displayed as linked
     And Logout
 
     Examples: 
@@ -2780,22 +2780,22 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And LinkTheCreatedAssociatedPartyToCase
-    And Create Disclosure
+    And Link created associated party to case
+    And Create disclosure
     Then Verify whether "<KeyAction>" is not displayed
-    And Verify whether alert status is displayed as linked
-    When Naviagte to disclosure details from alert details screen
-    Then ValidateReportingSource "<ReportingSortCode>"
-    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
-    And Validate Reporting Details"<RequestDefence>"
-    And Validate Defence Request Details"<RequestDefence>"
-    And Validate Reason
-    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
-    When Manually submit the disclosure "<SuccessMessage>"
-    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Verify whether Alert status is displayed as linked
+    When Navigate to disclosure details from Alert details screen
+    Then Validate reporting source "<ReportingSortCode>"
+    And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate reporting details "<RequestDefence>"
+    And Validate defence request details "<RequestDefence>"
+    And Validate reason
+    And Approve disclosure and validate status "<SuccessMessage>"
+    When Manually submit disclosure "<SuccessMessage>"
+    When Save Alert ID, case ID, disclosure ID, action date in JSON into folder "<FolderName>"
     And Logout
 
     Examples: 
@@ -2827,7 +2827,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Searh for the alert with Alert ID "<FolderName>"
     And Select Alert ID from search results
-    And Verify whether alert status is displayed as linked
+    And Verify whether Alert status is displayed as linked
     And Logout
 
     Examples: 

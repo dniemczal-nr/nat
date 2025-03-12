@@ -25,22 +25,22 @@ public class Hooks extends Common {
 		Constants.caseId = "";
 		Constants.alertId = "";
 		Constants.alert_Assigned_To = "";
-		Constants.MinorGroupName = "";
-		Constants.MinorGroupID = "";
+		Constants.minorGroupName = "";
+		Constants.minorGroupId = "";
 		Constants.notificationMessage = "";
-		Constants.TaskDescription = "";
-		Constants.Customers = "";
+		Constants.taskDescription = "";
+		Constants.customers = "";
 		Constants.accounts = "";
 		Constants.transactions = "";
 		Constants.currentUserRole = "";
 		Constants.CurrentUserName = "";
-		Constants.DisclosureId = "";
+		Constants.disclosureId = "";
 		Constants.logout = "";
 
-		Constants.AssociatedPartyName = "";
+		Constants.associatedPartyName = "";
 		Constants.AssociatedPartyFirstName = "";
 		Constants.AssociatedPartyLastName = "";
-		Constants.TaxNo = "";
+		Constants.taxNo = "";
 		Constants.CreatedFrom = "";
 		Constants.CreatedTo = "";
 		Constants.apDetails = false;
@@ -50,36 +50,36 @@ public class Hooks extends Common {
 		Constants.CounterParties = "";
 
 		Constants.email = "";
-		Constants.CurrentAddress = "";
-		Constants.CurrentAddress1 = "";
-		Constants.CurrentAddress2 = "";
-		Constants.AddressLineOne = "";
+		Constants.currentAddress = "";
+		Constants.currentAddress1 = "";
+		Constants.currentAddress2 = "";
+		Constants.addressLineOne = "";
 		Constants.AddressLineOne1 = "";
-		Constants.AddressLineTwo = "";
+		Constants.addressLineTwo = "";
 
-		Constants.Type = "";
-		Constants.Type1 = "";
-		Constants.Type2 = "";
+		Constants.type = "";
+		Constants.type1 = "";
+		Constants.type2 = "";
 		Constants.genderByValue1 = "";
 		Constants.genderByValue2 = "";
 		Constants.Asso_genderByValue = "";
 		Constants.Asso_genderByValue2 = "";
 
-		Constants.MainSubject = "";
-		Constants.OtherCustomer = "";
+		Constants.mainSubject = "";
+		Constants.otherCustomer = "";
 		Constants.number = "";
-		Constants.Number1 = "";
+		Constants.number1 = "";
 		Constants.RequestDefenceorThresholdVariation = "";
 		Constants.expDate = "";
-		Constants.PEP = "";
-		Constants.PEPType = "";
-		Constants.PEP1 = "";
-		Constants.PEPType1 = "";
-		Constants.Country = "";
-		Constants.Country1 = "";
-		Constants.Nationality1 = "";
-		Constants.Nationality2 = "";
-		Constants.AssociatedPartyName="";
+		Constants.pep = "";
+		Constants.pepType = "";
+		Constants.pep1 = "";
+		Constants.pepType1 = "";
+		Constants.country = "";
+		Constants.country1 = "";
+		Constants.nationality1 = "";
+		Constants.nationality2 = "";
+		Constants.associatedPartyName ="";
 	}
 //    @After
 	public void logout() throws InterruptedException {

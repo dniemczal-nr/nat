@@ -21,10 +21,10 @@ public class HomePage extends CommonNetRevealPage<com.netreveal.pages.HomePage> 
 
     //
     @FindBy(id = "main-content")
-    public static WebElement header_text;
+    public static WebElement headerText;
 
     @FindBy(xpath = "//*[@id='menu-trigger']")
-    public static WebElement main_menu_icon;
+    public static WebElement mainMenuIcon;
 
     @FindBy(className = "headerMenuTitle")
     public static WebElement main_menu_text;
@@ -81,12 +81,12 @@ public class HomePage extends CommonNetRevealPage<com.netreveal.pages.HomePage> 
         public static WebElement main_menu_Create_Minor_Group;
 
         @FindBy(xpath = "//a[text()='My Open Cases']")
-        public static WebElement Tab_My_Open_Cases;
+        public static WebElement tabMyOpenCases;
 
 
     //Group work
     @FindBy(xpath = "//*[@id='menu-item_group_work_path']")
-    public static WebElement main_menu_Group_Work;
+    public static WebElement mainMenuGroupWork;
 
     @FindBy(xpath = "//*[@id='menu-item_group_work_path_menu-item_all_alerts_path']")
     public static WebElement main_menu_All_Alerts;
@@ -95,7 +95,7 @@ public class HomePage extends CommonNetRevealPage<com.netreveal.pages.HomePage> 
     public static WebElement main_menu_Search_All_Alerts;
 
     @FindBy(xpath = "//*[@id='menu-item_group_work_path_menu-item_all_cases_path']/a")
-    public static WebElement main_menu_All_Cases;
+    public static WebElement mainMenuAllCases;
 
     @FindBy(xpath = "//*[@id='menu-item_group_work_path_all_disclosures']/a")
     public static WebElement main_menu_All_Disclosures;

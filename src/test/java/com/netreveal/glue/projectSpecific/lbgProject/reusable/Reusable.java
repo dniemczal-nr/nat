@@ -98,7 +98,7 @@ public class Reusable extends Common{
 	}
 	
 	
-	public static void VerifySerachResultsInTableIgnoreCase(WebElement table_column,String expectedData,String label,String tablename)
+	public static void verifySearchResultsInTableIgnoreCase(WebElement table_column,String expectedData,String label,String tablename)
 	{
 		Element.scrolldown();
 		List<WebElement> search_table_rows = table_column.findElements(By.tagName("tr"));

@@ -93,12 +93,12 @@ public class MinorGroupComponents extends Common{
     {
            List<WebElement> minor_group_checkbox_list=Element.GetListOfAllElements(MinorGroupPage.table_column_checkBox);
            List<WebElement> minor_group_name_list=Element.GetListOfAllElements(MinorGroupPage.tablecell_MinorGroupName);
-           Constants.MinorGroupName="";
+           Constants.minorGroupName ="";
            for(int i=0;i<3;i++)
            {
                   String minor_group_name=minor_group_name_list.get(i).getText();
                         Element.javaScriptClickWebElement(minor_group_checkbox_list.get(i), "Check Box of "+minor_group_name);
-                        Constants.MinorGroupName=Constants.MinorGroupName+minor_group_name+",";
+                        Constants.minorGroupName =Constants.minorGroupName +minor_group_name+",";
            }
            
     }

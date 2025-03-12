@@ -74,16 +74,16 @@ public class HRCMcases extends Common {
 	public void VerifyAuditLogHistory1(String Action) {
 		try{
 
-			Element.click(HRCMPage.button_Audit, "Audit history");
+			Element.click(HRCMPage.buttonAudit, "Audit history");
 			
             WebDriverWait wait=new WebDriverWait(driver,(60));
-            wait.until(ExpectedConditions.elementToBeClickable(AllCasesPage.Clear_btn));
-			Element.click(AllCasesPage.Clear_btn, "Clear");
+            wait.until(ExpectedConditions.elementToBeClickable(AllCasesPage.clearButton));
+			Element.click(AllCasesPage.clearButton, "Clear");
 			Element.select(HRCMPage.dropdown_Action, "Action", Action);
 
 			/*String CreatedDates = Get.GetTodayDate();
 			String[] date = CreatedDates.split("-");*/
-			Element.javaScriptClick(HRCMPage.input_Performed_Between_Today,"Todays's Date");
+			Element.javaScriptClick(HRCMPage.inputPerformedBetweenToday,"Todays's Date");
 			//Element.enterText(HRCMPage.input_Performed_Between_To, "Todays's Date", date[0]);
 			Element.javaScriptClick(AllCasesPage.searchButton, "Search");
 

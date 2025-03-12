@@ -7,26 +7,25 @@ public class Constants {
 	public static String alertId = "";
 	public static String alertId1 ="";
 	public static String alert_Assigned_To = "";
-	public static String MinorGroupName = "";
-	public static String MinorGroupID = "";
+	public static String minorGroupName = "";
+	public static String minorGroupId = "";
 	public static String notificationMessage = "";
-	public static String TaskDescription = "";
-	public static String Customers = "";
+	public static String taskDescription = "";
+	public static String customers = "";
 	public static String accounts = "";
 	public static String transactions = "";
 	public static String currentUserRole = "";
 	public static String CurrentUserName = "";
-	public static String DisclosureId = "";
+	public static String disclosureId = "";
 	public static String logout = "";
 	public static String alertAction = "";
-//below new variables added by BAE
-	public static String AssociatedPartyName;
+	public static String associatedPartyName;
 	public static String AssociatedPartyFirstName;
 	public static String AssociatedPartyLastName;
 	public static String Name;
 	public static String originatorId;
 	public static String BeneficiaryId;
-	public static String TaxNo;
+	public static String taxNo;
 	public static String CreatedFrom;
 	public static String CreatedTo;
 	public static boolean apDetails = false;
@@ -38,38 +37,38 @@ public class Constants {
 	public static String status ="";
 
 	public static String email="";
-	public static String CurrentAddress="";
-	public static String CurrentAddress1="";
-	public static String CurrentAddress2 ="";
-	public static String AddressLineOne="";
+	public static String currentAddress ="";
+	public static String currentAddress1 ="";
+	public static String currentAddress2 ="";
+	public static String addressLineOne ="";
 	public static String AddressLineOne1="";
-	public static String AddressLineTwo ="";
+	public static String addressLineTwo ="";
 	public static String AlertTypeOrSubType ="";
 	public static String IntialQueueSize ="";
 	
-	public static String Type="";
-	public static String Type1="";
-	public static String Type2="";
+	public static String type ="";
+	public static String type1 ="";
+	public static String type2 ="";
 	public static String genderByValue1 = "";
 	public static String genderByValue2 = "";
 	public static String Asso_genderByValue = "";
 	public static String Asso_genderByValue2 = "";
 	public static String alertType ="";
 	public static String Query="";
-	public static String MainSubject="";
-	public static String OtherCustomer="";
+	public static String mainSubject ="";
+	public static String otherCustomer ="";
 	public static String number ="";
-	public static String Number1="";
+	public static String number1 ="";
 	public static String RequestDefenceorThresholdVariation="";
 	public static String expDate="";
-	public static String PEP="";
-	public static String PEPType="";
-	public static String PEP1="";
-	public static String PEPType1="";
-	public static String Country="";
-	public static String Country1="";
-	public static  String Nationality1="";
-	public static  String Nationality2="";
+	public static String pep ="";
+	public static String pepType ="";
+	public static String pep1 ="";
+	public static String pepType1 ="";
+	public static String country ="";
+	public static String country1 ="";
+	public static  String nationality1 ="";
+	public static  String nationality2 ="";
 	public static String QueueSize= "";
 	public static final String SearchHistoricDisclosureError1 = "The field \"Forename\" must be searched on in conjunction with at least 1 other field";
 	public static final String SearchHistoricDisclosureError2 = "The field \"Last Name\" must be searched on in conjunction with at least 1 other field";
@@ -100,27 +99,27 @@ public class Constants {
 	}
 
 	public static String getMinorGroupName() {
-		return MinorGroupName;
+		return minorGroupName;
 	}
 
 	public static void setMinorGroupName(String minorGroupName) {
-		MinorGroupName = minorGroupName;
+		Constants.minorGroupName = minorGroupName;
 	}
 
 	public static String getMinorGroupID() {
-		return MinorGroupID;
+		return minorGroupId;
 	}
 
 	public static void setMinorGroupID(String minorGroupID) {
-		MinorGroupID = minorGroupID;
+		minorGroupId = minorGroupID;
 	}
 
 	public static String getCustomers() {
-		return Customers;
+		return customers;
 	}
 
 	public static void setCustomers(String customers) {
-		Customers = customers;
+		Constants.customers = customers;
 	}
 
 	public static String getAccounts() {
@@ -140,19 +139,19 @@ public class Constants {
 	}
 
 	public static String getAssociatedPartyName() {
-		return AssociatedPartyName;
+		return associatedPartyName;
 	}
 
 	public static void setAssociatedPartyName(String associatedPartyName) {
-		AssociatedPartyName = associatedPartyName;
+		Constants.associatedPartyName = associatedPartyName;
 	}
 
 	public static String getTaxNo() {
-		return TaxNo;
+		return taxNo;
 	}
 
 	public static void setTaxNo(String AssociatedPartyTaxNumber) {
-		TaxNo = AssociatedPartyTaxNumber;
+		taxNo = AssociatedPartyTaxNumber;
 	}
 
 	public static String getAssociatedPartyFirstName() {

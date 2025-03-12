@@ -4,8 +4,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 001_Quality Checker_Add Notes to Case
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByCaseNameandVerify "<CaseName>"    
-    And AddNoteAndVerify "<AddNoteText>"
+    Then Search case by case name and verify "<CaseName>"    
+    And Add note and verify "<AddNoteText>"
     Then Logout
 
     Examples: 
@@ -45,7 +45,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
     Then NavigateToAlertContentsEmail
-    And SendEmail
+    And Send email
     And Logout
 
     Examples: 
@@ -56,9 +56,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 005_Quality Checker_Cases_Change Case Type_Sub-Type
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByCaseNameandVerify "<CaseName>"       
-    And OpenCase
-    Then ChangeCaseTypeAndSubType Other User
+    Then Search case by case name and verify "<CaseName>"       
+    And Open case
+    Then Change case type and subtype other user
     And Logout
 
     Examples: 
@@ -69,10 +69,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 006_Quality Checker_Cases_Add Associated Party
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByCaseNameandVerify "<CaseName>"
+    Then Search case by case name and verify "<CaseName>"
     #And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then AddAssociatedPartyToCase Other User
+    And Open case
+    Then Add associated party to case other user
     And Logout
 
     Examples: 
@@ -83,10 +83,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 007_Quality Checker_Case_ Link to Another Case_Single Action
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByCaseNameandVerify "<CaseName>"
+    Then Search case by case name and verify "<CaseName>"
     #And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then LinkCaseFromRelatedCasesTab Other User
+    And Open case
+    Then Link case from related cases tab other user
     And Logout
 
     Examples: 
@@ -97,10 +97,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 008_Quality Checker_Cases_Link Customer (Single Action)
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByCaseNameandVerify "<CaseName>"
+    Then Search case by case name and verify "<CaseName>"
     #And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then LinkCustomerToCase Other User
+    And Open case
+    Then Link customer to case other user
     And Logout
 
     Examples: 
@@ -111,10 +111,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 009_Quality Checker_Case_ Link to Another Case_Mass Action
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByCaseNameandVerify "<CaseName>"
+    Then Search case by case name and verify "<CaseName>"
     #And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And SelectThreeCase
-    Then LinkSelectedCaseToCurrentCase Other User
+    And Select three cases
+    Then Link selected case to current case other user
     And Logout
 
     Examples: 
@@ -171,10 +171,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 014_Quality Checker_Case_ Send Email
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     Then NavigateToContentsEmail
-    Then SendEmailOther User
+    Then Send email other user
     And Logout
 
     Examples: 
@@ -198,10 +198,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 016_Quality Checker_Case_ Change Relationship_Associated Party
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByCaseNameandVerify "<CaseName>"
+    Then Search case by case name and verify "<CaseName>"
     #And SeachCaseByCaseIDandVerify "<CaseID>"
-    And OpenCase
-    Then ChangeRelationshipTypeOfAssociatedParty Other User
+    And Open case
+    Then Change relationship type of associated party other user
     And Logout
 
     Examples: 
@@ -213,9 +213,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 017_Quality Checker_Case_ Change Relationship_Customer
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByCaseNameandVerify "<CaseName>"
-    And OpenCase
-    Then ChangeRelationshipTypeOfCustomer Other User
+    Then Search case by case name and verify "<CaseName>"
+    And Open case
+    Then Change relationship type of customer other user
     And Logout
 
     Examples: 
@@ -227,9 +227,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 018_Quality Checker_Cases_Link Account to New Case (Single Action)
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByCaseNameandVerify "<CaseName>"
-    And OpenCase
-    Then LinkAccountsToCase Other User
+    Then Search case by case name and verify "<CaseName>"
+    And Open case
+    Then Link accounts to case other user
     And Logout
 
     Examples: 
@@ -240,9 +240,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 019_Quality Checker_Case_ Change Relationship_Employee
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByCaseNameandVerify "<CaseName>"
-    And OpenCase
-    Then ChangeRelationshipTypeOfEmployee Other User
+    Then Search case by case name and verify "<CaseName>"
+    And Open case
+    Then Change relationship type of employee other user
     And Logout
 
     Examples: 
@@ -287,9 +287,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 024_Quality Checker_Cases_Link Employee to New Case
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByCaseNameandVerify "<CaseName>"
-    And OpenCase
-    Then LinkEmployeeToCase Other User
+    Then Search case by case name and verify "<CaseName>"
+    And Open case
+    Then Link employee to case other user
     And Logout
 
     Examples: 
@@ -300,9 +300,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 025_Quality Checker_Cases_UnLink Employee (Single Action) Negative_Case Workflow
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByCaseNameandVerify "<CaseName>"
-    And OpenCase
-    Then UnLinkEmployeeFromCase Other User
+    Then Search case by case name and verify "<CaseName>"
+    And Open case
+    Then UnLink employee from case other user
     And Logout
 
     Examples: 
@@ -349,9 +349,9 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    And SelectThreeAssociatedPartyFromSearchResult
-    When LinkAssociatedPartyToCurrentAlert Other User
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    And Select three associated parties from search result
+    When Link associated party to current Alert other user
     And Logout
 
     Examples: 
@@ -527,8 +527,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 041_Quality Checker User_Alerts_Link An Associated Party (Single Action) Summary Screen (Negative)
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    And OpenAssociatedParty
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    And Open associated party
     And Link associated party to Alert other user summary view
     And Logout
 
@@ -605,9 +605,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 047_Quality Checker User_Cases_Link An Associated Party (Single Action)_Via Tree View (Negative)
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SeachCaseByCaseNameandVerify "<CaseName>"    
-    And OpenCase
-    And LinkAssociatedPartyToCaseViaTreeView To Other User
+    Then Search case by case name and verify "<CaseName>"    
+    And Open case
+    And Link associated party to case via tree view other user
     And Logout
 
     Examples: 
@@ -644,8 +644,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 050_Quality Checker_Preview disclosure
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureStatus "<DisclosureStatus>",""
-    Then PreviewDisclosure "<SuccessMessage>"
+    And Search disclosure by disclosure status "<DisclosureStatus>",""
+    Then Preview disclosure "<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -656,8 +656,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 051_Quality Checker_QA Review Case (From Closed)
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And QA review
     And Logout
 

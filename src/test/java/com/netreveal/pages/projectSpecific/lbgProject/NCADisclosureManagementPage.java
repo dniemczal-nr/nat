@@ -24,7 +24,7 @@ public class NCADisclosureManagementPage extends CommonNetRevealPage<HomePage> {
     public static WebElement table_check;
 
     @FindBy(xpath = "//table//tr//td[contains(@class,'DISC_KEY')]")
-    public static WebElement table_DisclosureId;
+    public static WebElement tableDisclosureId;
 
     @FindBy(xpath = "//table//tr//td[contains(@class,' CASE_IDENTIFIER')]//a")
     public static WebElement table_CaseId;
@@ -105,7 +105,7 @@ public class NCADisclosureManagementPage extends CommonNetRevealPage<HomePage> {
     public static WebElement input_NewView;
 
     @FindBy(xpath = "//input[@name='URN']")
-    public static WebElement input_URN;
+    public static WebElement inputUrn;
 
     @FindBy(xpath = "//textarea[@name='COMMENTS']")
     public static WebElement input_comment;
@@ -141,7 +141,7 @@ public class NCADisclosureManagementPage extends CommonNetRevealPage<HomePage> {
     public static WebElement img_Filter;
 
     @FindBy(xpath = "//img[@alt='Export CSV']")
-    public static WebElement img_ExportToCSV;
+    public static WebElement imgExportToCsv;
 
     @FindBy(xpath = "//a[@title='Select to save a new view']")
     public static WebElement img_SaveANewView;
@@ -210,7 +210,7 @@ public class NCADisclosureManagementPage extends CommonNetRevealPage<HomePage> {
     public static WebElement label_Action;
 
     @FindBy(xpath = "//select[@name='REASON_CODE']")
-    public static WebElement ddn_Reason;
+    public static WebElement dropdownReason;
 
 }
 
