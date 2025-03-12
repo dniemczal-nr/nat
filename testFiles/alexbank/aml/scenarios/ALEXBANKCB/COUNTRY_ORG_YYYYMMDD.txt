@@ -1,0 +1,45 @@
+CH|Switzerland|Y|Y|||||||ALEXBANKCB
+CZ|Czech Republic|N|N|||||||ALEXBANKCB
+JP|Japan|Y|Y|||||||ALEXBANKCB
+DE|Germany||Y|||||||ALEXBANKCB
+BR|Brazil|N|N|||||||ALEXBANKCB
+BJ|Benin||Y|||||||ALEXBANKCB
+IT|Italy||Y|||||||ALEXBANKCB
+BS|Bahamas|N|N|||||||ALEXBANKCB
+PL|Poland|||||Y||||ALEXBANKCB
+PM|Saint Pierre And Miquelon|||||Y||||ALEXBANKCB
+DZ|Algieria|||||Y||||ALEXBANKCB
+SO|Somalia|||||N||||ALEXBANKCB
+US|United States|||||N||||ALEXBANKCB
+TO|Tonga|||||Y||||ALEXBANKCB
+FI|Finland|Y||||||||ALEXBANKCB
+AF|Afghanistan|Y||||||||ALEXBANKCB
+SZ|Swaziland|Y||||||||ALEXBANKCB
+SN|Senegal|Y||||||||ALEXBANKCB
+SY|Syria|Y||||||||ALEXBANKCB
+TC|Turks and Caicos Islands|Y||||||||ALEXBANKCB
+CH|Switzerland|Y|Y|||Y||||80031
+CZ|Czech Republic|Y|Y|||Y||||80031
+JP|Japan|N|Y|||Y||||80031
+DE|Germany|Y|N|||Y||||80031
+BR|Brazil|Y|Y|||N||||80031
+DE|Germany||Y|||||||80007
+BR|Brazil||N|||||||80007
+BJ|Benin||Y|||||||80007
+IT|Italy||Y|||||||80007
+BS|Bahamas|N|N|||||||80007
+PL|Poland|||||Y||||80031
+PM|Saint Pierre And Miquelon|||||Y||||80031
+DZ|Algieria|||||Y||||80031
+SO|Somalia|||||N||||80031
+US|United States|||||N||||80031
+AF|Afghanistan|Y||||||||00038
+SZ|Swaziland|Y||||||||00038
+FI|Finland|Y||||||||00038
+BR|Brazil|N||||||||00038
+SN|Senegal|Y||||||||00038
+TC|Turks and Caicos Islands|Y||||||||00038
+AD|Andorra|Y|N|||N||||80031
+AL|Albania|N|Y|||N||||80031
+AM|Armenia|N|N|||Y||||80031
+BB|Barbados|N|N|||N||||80031

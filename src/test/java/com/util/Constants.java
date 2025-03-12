@@ -34,7 +34,7 @@ public class Constants {
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
-    public static final String sUserDataPassword12 = "userDataPassword12";
+    public static final String sUserDataPassword = "userDataPassword12";
     public static final String sProjectName = "ProjectName";
     public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
 
