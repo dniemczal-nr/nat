@@ -314,7 +314,7 @@ public class SimpleSupport {
 
             // Read each line from the CSV file
             while ((line = br.readLine()) != null) {
-                String[] values = line.split(",");
+                String[] values = line.split("\\|");
 
                 // Optionally check if the line has at least a certain number of columns
                 if (values.length < 3) {

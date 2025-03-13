@@ -123,9 +123,19 @@ public class DatabaseStepDefs {
         databaseDataHandler.checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(inputType);
     }
 
+    @When("I get list of customers with generated CDD alerts")
+    public void iGetListOfCustomersWithGeneratedCddAlerts() throws IOException {
+        databaseDataHandler.addCustomerToListOfCustomersWithCddAlertsList();
+    }
+
     @Then("I check AML detections amount with file {string}")
     public void iCheckAmlDetectionsAmountWithFile(String fileName) throws IOException {
         databaseDataHandler.checkDetectionsAmount(fileName);
+    }
+
+    @Then("I assert that there are no detections for SS001 scenario (negative) for ootb customer {string}")
+    public void iAssertThatThereAreNoDetectionsForSs001ScenarioNegativeForOotbCustomer(String ootbCustomer) {
+        assertThat(databaseDataHandler.checkDetectionsAmountForSs001ScenariosNegative(ootbCustomer)).isTrue();
     }
 
     @When("I get the Risk Model Currently in Production")
@@ -147,6 +157,12 @@ public class DatabaseStepDefs {
     @Then("I assert that there are at least one transaction in file {string}")
     public void iAssertThatThereAreAtLeastOneTransactionForScenarioNameWithVariant(String fileName) throws IOException {
         databaseDataHandler.checkTransactionsAmountForScenarioNameAndVariant(fileName);
+    }
+
+    @Then("I assert that there is proper amount of transactions for SS001 scenario (negative) for ootb customer {string}")
+    public void iAssertThatThereIsProperAmountOfTransactionsForSs001ScenarioNegativeForOotbCustomer(
+            String ootbCustomer) {
+        assertThat(databaseDataHandler.hasTransactionForSs001ScenarioProperAmount(ootbCustomer)).isTrue();
     }
 
     @When("I change ready_to_output flag to W for last smbd run")
@@ -175,12 +191,10 @@ public class DatabaseStepDefs {
                 scenarioName, scenarioVariant)).isEqualTo(0);
     }
 
-    @Then("I assert that alert text for scenario name {string} with variant {string} is {string}")
-    public void iAssertThatAlertTextForScenarioNameWithVariantIs(String scenarioName, String scenarioVariant,
-                                                                 String alertText) {
+    @Then("I assert that aml alerts have correct alert text")
+    public void iAssertThatAmlAlertsHaveCorrectAlertText() throws IOException {
         //alert_header table
-        assertThat(databaseDataHandler.getAlertTextForScenarioNameAndVariant(scenarioName, scenarioVariant))
-                .isEqualTo(alertText);
+        databaseDataHandler.compareActualAlertTextWithAlertTextFromAmlDetectionPositiveFile();
     }
 
     @Given("I assert that WORLDCHECK WATCHLIST has already been imported after the last QA build")

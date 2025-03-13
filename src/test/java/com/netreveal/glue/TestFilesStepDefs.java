@@ -70,9 +70,14 @@ public class TestFilesStepDefs {
         testDataHandler.deleteEnvelopeFlagFileFromLocalBatchDirectory(directoryName);
     }
 
-    @Then("I check CDD detection using {string} CddDetection.csv file")
-    public void iCheckCddDetectionUsingCddDetectionCsvFile(String inputType) throws IOException {
+    @Then("I check contribution for given check using {string} CddDetection.csv file")
+    public void iCheckContributionForGivenCheckUsingCddDetectionCsvFile(String inputType) throws IOException {
         databaseDataHandler.compareCustomerCddContributionUsingCddDetectionCsvFile(inputType);
+    }
+
+    @Then("I check text for given check using {string} CddDetection.csv file")
+    public void iCheckTextForGivenCheckUsingCddDetectionCsvFile(String inputType) throws IOException {
+        databaseDataHandler.compareCustomerCddCheckTextUsingCddDetectionCsvFile(inputType);
     }
 
     @When("I am changing customer id in xml message for incrementing one in file {string}")

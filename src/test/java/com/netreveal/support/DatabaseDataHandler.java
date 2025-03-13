@@ -634,6 +634,21 @@ public class DatabaseDataHandler {
         }
     }
 
+    public boolean hasTransactionForSs001ScenarioProperAmount(String ootbCustomer) {
+        String query = String.format("select count(*) from v_sm_transactions v \n"
+                + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code\n"
+                + "join customers c on c.customer_id = v.primary_customer_id\n"
+                + "where v.primary_customer_id='%s' \n"
+                + "and tt.instrument in ('CASH') and v.credit_debit_code='Credit'\n"
+                + "and tt.last_updated_timestamp between date('%s') \n"
+                + "and current_date", ootbCustomer, getDateOfLastSmbdRun());
+        netRevealDatabase.loadQueryResultSet(query);
+        int numberOfTransactions = Integer.parseInt(netRevealDatabase
+                .getSingleColumnValuesFromResultSet("count").get(0));
+        int desiredAmount = (ootbCustomer.equals("CUST-UNIQ-000085")) ? 3 : 2;
+        return numberOfTransactions < desiredAmount;
+    }
+
     public void insertRowIntoAccountMonitoringListIfItIsEmpty() throws SQLException {
         String validationQuery = "SELECT COUNT(*) FROM ACCOUNT_MONITORING_LIST WHERE ACCOUNT_ID LIKE '%DS02a%'";
         netRevealDatabase.loadQueryResultSet(validationQuery);
@@ -753,6 +768,31 @@ public class DatabaseDataHandler {
         }
     }
 
+    public void addCustomerToListOfCustomersWithCddAlertsList() throws IOException {
+        List<String> listOfCustomersWithCddAlerts = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+
+        //It's irrelevant if we give here file for batch or realtime, because those files should have the same customers
+        List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "CddDetection_realtime.csv");
+        for (String[] dataRow : cddData) {
+            String customerId = dataRow[0].replaceAll("\"", "").trim();
+            String cddAlertId = "CDDRT%";
+            String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
+                    + "AND CUSTOMER_ID = '%s'", cddAlertId, customerId);
+            netRevealDatabase.loadQueryResultSet(query);
+            int numberOfAlerts = Integer.parseInt(netRevealDatabase
+                    .getSingleColumnValuesFromResultSet("count").get(0));
+
+            if (numberOfAlerts == 1) {
+                listOfCustomersWithCddAlerts.add(customerId);
+            } else if (numberOfAlerts > 1) {
+                Assert.fail("Customer should have maximum one CDD Alert, but has " + numberOfAlerts);
+            }
+        }
+        scenarioDataContainer.putList("listOfCustomersWithCddAlerts", listOfCustomersWithCddAlerts);
+    }
+
     public void checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(String inputType) throws IOException {
         String fileName;
         switch (inputType.toLowerCase()) {
@@ -787,9 +827,14 @@ public class DatabaseDataHandler {
                     errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
                             reason});
                 } else if (generateAlertFlag.equals("N") && numberOfAlerts > 0) {
-                    reason = "Alert should not have been generated but it was";
-                    errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
-                            reason});
+                    // Batch is 'second round', so alerts might be generated for realtime round. After realtime round
+                    // list of customers with alerts is fulfilled
+                    if (!(inputType.equalsIgnoreCase("batch") && scenarioDataContainer
+                            .getList("listOfCustomersWithCddAlerts").contains(customerId))) {
+                        reason = "Alert should not have been generated but it was";
+                        errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
+                                reason});
+                    }
                 } else if (!(generateAlertFlag.equals("N")) && (!(generateAlertFlag.equals("Y")))) {
                     reason = "Generate alert flag has invalid value. It should be Y/N";
                     errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
@@ -825,6 +870,69 @@ public class DatabaseDataHandler {
                     .get(0));
         } catch (IndexOutOfBoundsException e) {
             return -1;
+        }
+    }
+
+    public String getTextForDesiredCddCheckNameForCustomer(String customerId, String checkName) {
+        String query = String.format("SELECT INFO FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
+                        + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME = '%s'",
+                customerId, checkName);
+        netRevealDatabase.loadQueryResultSet(query);
+        try {
+            return netRevealDatabase.getSingleColumnValuesFromResultSet("info").get(0);
+        } catch (IndexOutOfBoundsException e) {
+            return "No customer in db";
+        }
+    }
+
+    public void compareCustomerCddCheckTextUsingCddDetectionCsvFile(String inputType) throws IOException {
+        String fileName;
+        switch (inputType.toLowerCase()) {
+            case "batch":
+                fileName = "CddDetection_batch.csv";
+                break;
+            case "realtime":
+                fileName = "CddDetection_realtime.csv";
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid input type. Please use 'batch' or 'realtime'");
+        }
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + fileName);
+
+        for (String[] dataRow : data) {
+            String customerId = dataRow[0];
+            String checkName = dataRow[1];
+            String checkTextExpected = dataRow[3].trim();
+            String checkTextActual = getTextForDesiredCddCheckNameForCustomer(customerId, checkName).trim();
+            // Compare the actual result from the database with the expected contribution from CSV
+            String reason = null;
+            if (checkTextExpected.equals(checkTextActual)) {
+                Log.info("Match for customerId: " + customerId + ", checkName: " + checkName);
+            } else if (checkTextActual.equals("No customer in db")) {
+                reason = "No customer in db or this check is not provided for given customer type";
+            } else {
+                reason = "There is a mismatch between check texts";
+            }
+            String[] errorMessage = new String[]{
+                    customerId,
+                    checkName,
+                    checkTextExpected,
+                    checkTextActual,
+                    reason
+            };
+            if (!(checkTextExpected.equals(checkTextActual))) {
+                errorMessages.add(errorMessage);
+            }
+        }
+
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"customerId", "checkName", "checkTextExpected", "checkTextActual",
+                    "Reason"};
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("There were mismatches found: \n" + report);
         }
     }
 
@@ -879,22 +987,17 @@ public class DatabaseDataHandler {
         }
     }
 
-    public int getDetectionsAmountForScenarioNameAndVariantForOnlyLastSmbdRun(
-            String scenarioName, String scenarioVariant) {
-        String checkNameCond = "%" + scenarioName + "%";
-        String viewIdCond = checkNameCond + scenarioVariant + "%";
+    public boolean checkDetectionsAmountForSs001ScenariosNegative(String ootbCustomer) {
+        String scenarioConcat = "%SS001%";
         String query = String.format("  SELECT COUNT(*)\n"
                 + "FROM smbd_detection sd\n"
                 + "WHERE VIEW_ID LIKE '%s'\n"
-                + "  AND check_name LIKE '%s'\n"
-                + "  AND DETECTION_TIMESTAMP BETWEEN (\n"
-                + "      SELECT DATE(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
-                + "      FROM AMLORCH_JOB_RUN\n"
-                + "      ORDER BY LAST_UPDATED_TIMESTAMP DESC\n"
-                + "      LIMIT 1\n"
-                + "  ) AND CURRENT_DATE", viewIdCond, checkNameCond);
+                + "  AND check_name NOT LIKE '%s'\n"
+                + "AND DETECTION_TIMESTAMP BETWEEN DATE('%s')\n"
+                + "              AND CURRENT_DATE", ootbCustomer, scenarioConcat, getDateOfLastSmbdRun());
         netRevealDatabase.loadQueryResultSet(query);
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+        return Integer.parseInt(netRevealDatabase
+                .getSingleColumnValuesFromResultSet("count").get(0)) == 0;
     }
 
     public void checkDetectionsAmount(String fileName) throws IOException {
@@ -981,12 +1084,13 @@ public class DatabaseDataHandler {
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String firstReason = "%" + scenarioName + "%";
             String customerSourceRefId =  firstReason + scenarioVariant + "%";
+            String alertIdentifier = "A%";
 
             //Standard situation: Alert is generated for the desired scenario
             String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE CUSTOMER_SOURCE_REF_ID LIKE '%s'"
                     + "AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
-                    + "                AND SOURCE_SYSTEM = 'SM'",
-                    customerSourceRefId, getDateOfLastSmbdRun());
+                    + "                AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
+                    customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier);
             netRevealDatabase.loadQueryResultSet(query);
             int numOfAlerts = Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count")
                     .get(0));
@@ -1025,19 +1129,50 @@ public class DatabaseDataHandler {
         }
     }
 
-    public String getAlertTextForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
-        String firstReason = "%" + scenarioName + "%";
-        String customerSourceRefId =  firstReason + scenarioVariant + "%";
-        String query = String.format("SELECT DISTINCT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s' "
-                + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'"
-                + "AND WW_CREATION_TIMESTAMP BETWEEN (\n"
-                + "                     SELECT DATE(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
-                + "                     FROM AMLORCH_JOB_RUN\n"
-                + "                     ORDER BY LAST_UPDATED_TIMESTAMP DESC\n"
-                + "                     LIMIT 1\n"
-                + "                 ) AND CURRENT_DATE", firstReason, customerSourceRefId);
-        netRevealDatabase.loadQueryResultSet(query);
-        return netRevealDatabase.getSingleColumnValuesFromResultSet("alert_text").get(0);
+    public void compareActualAlertTextWithAlertTextFromAmlDetectionPositiveFile() throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "AmlDetection_positive.csv");
+
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
+            String alertTextExpected = dataRow[2].replaceAll("\"", "").trim();
+            String firstReason = "%" + scenarioName + "%";
+            String customerSourceRefId =  firstReason + scenarioVariant + "%";
+            String query = String.format("SELECT DISTINCT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s'\n"
+                    + "                AND CUSTOMER_SOURCE_REF_ID LIKE '%s'\n"
+                    + "                AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s')\n"
+                    + "                AND CURRENT_DATE", firstReason, customerSourceRefId, getDateOfLastSmbdRun());
+            netRevealDatabase.loadQueryResultSet(query);
+            String alertTextActual;
+            try {
+                alertTextActual  = netRevealDatabase.getSingleColumnValuesFromResultSet("alert_text")
+                        .get(0).trim();
+            } catch (IndexOutOfBoundsException e) {
+                alertTextActual = "none";
+            }
+
+            String[] errorMessage = new String[] {
+                    scenarioName,
+                    scenarioVariant,
+                    alertTextActual,
+                    alertTextExpected
+            };
+
+            //Only comparision for exisiting alerts is considered. Alert presence is validated in checking for
+            //validation of alerts method
+            if (!(alertTextExpected.equals(alertTextActual)) && !(alertTextActual.equals("none"))) {
+                errorMessages.add(errorMessage);
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"scenarioName", "scenarioVariant", "alertTextActual", "alertTextExpected"};
+            simpleSupport = new SimpleSupport();
+            Assert.fail("Alert text is not proper for given scenarios: \n"
+                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+        }
     }
 
     public void getFirstAmlAlertNotVisibleOnUiFromAlertHeaderTable() {
