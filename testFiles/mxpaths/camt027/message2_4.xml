@@ -353,7 +353,7 @@
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <AddtrlEntryInf>additional_entry_information</AddtrlEntryInf>
+                    <AddtlEntryInf>additional_entry_information</AddtlEntryInf>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
@@ -365,7 +365,7 @@
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <CityOfBirt>city_of_birth /CityOfBirth$</CityOfBirt>
+                    <CityOfBirth>city_of_birth /CityOfBirth$</CityOfBirth>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>

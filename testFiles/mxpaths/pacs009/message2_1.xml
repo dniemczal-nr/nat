@@ -401,6 +401,9 @@
                         <IBAN>IR00000000000000000000</IBAN>
                     </Id>
                     <Nm>creditor_account_name_1</Nm>
+                    <Prxy>
+                        <Id>Proxy id</Id>
+                    </Prxy>
                 </CdtrAcct>
                 <UltmtCdtr>
                     <FinInstnId>

@@ -270,6 +270,10 @@
                         <!--                        debtor_identification_number_1-->
                         <OrgId>
                             <AnyBIC>A1B2CD34EF5</AnyBIC>
+                            <LEI>LEI</LEI>
+                            <Othr>
+                                <Id>Other ID</Id>
+                            </Othr>
                         </OrgId>
                         <!--                        <PrvtId>-->
                         <!--                            <Othr>-->
@@ -325,6 +329,9 @@
                 </CdtrAgtAcct>
                 <Cdtr>
                     <Nm>creditor_name_1</Nm>
+                    <PstlAdr>
+                        <AdrLine>Address Line</AdrLine>
+                    </PstlAdr>
                     <Id>
                         <OrgId>
                             <AnyBIC>A1B2CD34EF5</AnyBIC>

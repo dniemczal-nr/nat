@@ -393,7 +393,7 @@
             </SplmtryData>
             <SplmtryData>
                 <Envlp>
-                    <BldNm>address_line</BldNm>
+                    <BldgNm>address_line</BldgNm>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
@@ -403,7 +403,7 @@
             </SplmtryData>
             <SplmtryData>
                 <Envlp>
-                    <BldNb>address_line</BldNb>
+                    <BldgNb>address_line</BldgNb>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>

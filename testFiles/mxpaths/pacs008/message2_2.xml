@@ -269,11 +269,17 @@
                     <Id>
                         <!--                        debtor_identification_number_1-->
                         <PrvtId>
+                            <DtAndPlcOfBirth>
+                                <BirthDt>01-02-2025</BirthDt>
+                                <CityOfBirth>Poznan</CityOfBirth>
+                                <CtryOfBirth>PL</CtryOfBirth>
+                            </DtAndPlcOfBirth>
                             <Othr>
                                 <Id>Identifier</Id>
                                 <SchmeNm>
                                     <Prtry>debtor_identification_scheme_1</Prtry>
                                 </SchmeNm>
+                                <Issr>Issuer</Issr>
                             </Othr>
                         </PrvtId>
                     </Id>
