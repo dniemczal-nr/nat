@@ -36,10 +36,9 @@ Feature: Test for CDD detection
 
   @Metro_Detection_CDD_Validation_Realtime
     @Metro_CDD_Detection_Realtime
-    @test2
   Scenario Outline: Check if customer was hitted under correct check and contribution
-    #Then I check contribution for given check using "<inputType>" CddDetection.csv file
-    #And I check text for given check using "<inputType>" CddDetection.csv file
+    Then I check contribution for given check using "<inputType>" CddDetection.csv file
+    And I check text for given check using "<inputType>" CddDetection.csv file
     And I get list of customers with generated CDD alerts
 
     Examples:
@@ -104,10 +103,8 @@ Feature: Test for CDD detection
   Scenario: Check if Risk was scored properly
     Then I check if risk was scored in accordance with Risk Model for customers from "batch" CddDetection.csv file
 
-    @test2
+  @Metro_Detection_CDD_Validation_Batch
+  @Metro_CDD_Detection_Batch
+  @AlertGenerationValidation
   Scenario: Check if alerts where generated
    Then I check if generation of CDD alerts is in accordance with Risk Model for customers from "batch" CddDetection.csv file
-
-    # If risk is changing from High -> Low, alert is still generated, so tests will return false positives.
-  # Right now is pointless to launch validation of alert generation after batch, because risk is changing
-  # in some cases and previously generated alert remains. TODO: think how to handle this.
