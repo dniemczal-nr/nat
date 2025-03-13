@@ -123,6 +123,11 @@ public class DatabaseStepDefs {
         databaseDataHandler.checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(inputType);
     }
 
+    @When("I get list of customers with generated CDD alerts")
+    public void iGetListOfCustomersWithGeneratedCddAlerts() throws IOException {
+        databaseDataHandler.addCustomerToListOfCustomersWithCddAlertsList();
+    }
+
     @Then("I check AML detections amount with file {string}")
     public void iCheckAmlDetectionsAmountWithFile(String fileName) throws IOException {
         databaseDataHandler.checkDetectionsAmount(fileName);

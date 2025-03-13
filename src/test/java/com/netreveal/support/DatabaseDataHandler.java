@@ -768,6 +768,31 @@ public class DatabaseDataHandler {
         }
     }
 
+    public void addCustomerToListOfCustomersWithCddAlertsList() throws IOException {
+        List<String> listOfCustomersWithCddAlerts = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+
+        //It's irrelevant if we give here file for batch or realtime, because those files should have the same customers
+        List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "CddDetection_realtime.csv");
+        for (String[] dataRow : cddData) {
+            String customerId = dataRow[0].replaceAll("\"", "").trim();
+            String cddAlertId = "CDDRT%";
+            String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
+                    + "AND CUSTOMER_ID = '%s'", cddAlertId, customerId);
+            netRevealDatabase.loadQueryResultSet(query);
+            int numberOfAlerts = Integer.parseInt(netRevealDatabase
+                    .getSingleColumnValuesFromResultSet("count").get(0));
+
+            if (numberOfAlerts == 1) {
+                listOfCustomersWithCddAlerts.add(customerId);
+            } else if (numberOfAlerts > 1) {
+                Assert.fail("Customer should have maximum one CDD Alert, but has " + numberOfAlerts);
+            }
+        }
+        scenarioDataContainer.putList("listOfCustomersWithCddAlerts", listOfCustomersWithCddAlerts);
+    }
+
     public void checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(String inputType) throws IOException {
         String fileName;
         switch (inputType.toLowerCase()) {
@@ -802,9 +827,14 @@ public class DatabaseDataHandler {
                     errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
                             reason});
                 } else if (generateAlertFlag.equals("N") && numberOfAlerts > 0) {
-                    reason = "Alert should not have been generated but it was";
-                    errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
-                            reason});
+                    // Batch is 'second round', so alerts might be generated for realtime round. After realtime round
+                    // list of customers with alerts is fulfilled
+                    if (!(inputType.equalsIgnoreCase("batch") && scenarioDataContainer
+                            .getList("listOfCustomersWithCddAlerts").contains(customerId))) {
+                        reason = "Alert should not have been generated but it was";
+                        errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
+                                reason});
+                    }
                 } else if (!(generateAlertFlag.equals("N")) && (!(generateAlertFlag.equals("Y")))) {
                     reason = "Generate alert flag has invalid value. It should be Y/N";
                     errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
@@ -1054,7 +1084,7 @@ public class DatabaseDataHandler {
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String firstReason = "%" + scenarioName + "%";
             String customerSourceRefId =  firstReason + scenarioVariant + "%";
-            String alertIdentifier = "A%"
+            String alertIdentifier = "A%";
 
             //Standard situation: Alert is generated for the desired scenario
             String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE CUSTOMER_SOURCE_REF_ID LIKE '%s'"
