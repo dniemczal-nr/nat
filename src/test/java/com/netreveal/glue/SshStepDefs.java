@@ -80,6 +80,16 @@ public class SshStepDefs {
         remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 
+    @When("I increment endofday by one")
+    public void iIncrementEndofdayBy1() {
+        String command = "cd ../../opt/netreveal_batch/data/acquisition\n"
+                + "filename=\"endofday.txt\"\ncurrent_date=$(cat \"$filename\")\n"
+                + "current_timestamp=$(date -d \"$current_date\" +%s)\nnext_timestamp="
+                + "$((current_timestamp + 86400)) # Adding 24 hours (in seconds)\nnext_date"
+                + "=$(date -d \"@$next_timestamp\" +%Y%m%d)\necho \"$next_date\" > \"$filename\"";
+        remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+    }
+
     @When("^I increment endofday by one for orgUnit code: \"([^\"]*)\"")
     public void iIncrementEndofdayByOne(String orgunit) {
         String command = "cd ../../opt/netreveal_batch/data/acquisition" + orgunit + "\n"

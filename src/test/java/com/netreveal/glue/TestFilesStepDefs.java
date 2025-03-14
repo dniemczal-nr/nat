@@ -100,6 +100,16 @@ public class TestFilesStepDefs {
         fileToRemove.delete();
     }
 
+    @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into directory")
+    public void iInsertFileFromWithCorrectEndofdayIntoDirectory(String filename, String filepath) {
+        String outputPath = filepath + filename.replace("YYYYMMDD", utils.getVariable("endofday"));
+        testDataHandler.copyExplicitFile(filepath + filename, outputPath);
+        remoteServerConnection.putFileInRemoteDirectory(outputPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        File fileToRemove = new File(outputPath);
+        fileToRemove.delete();
+    }
+
     @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" SMBD directory")
     public void iInsertFileFromWithCorrectEndofdayIntoSmbdDirectory(String filename, String filepath,
                                                                     String orgunit) {
@@ -295,6 +305,13 @@ public class TestFilesStepDefs {
     public void iReadDateFromEndofdayFileOnBatchServer(String orgUnitCode) {
         String endofday = remoteServerConnection.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath().replace("80026", orgUnitCode));
+        utils.putVariable("endofday", endofday);
+    }
+
+    @When("I read and store date from endofday file from BATCH server")
+    public void iReadDateFromEndofdayFileOnBatchServerDefault() {
+        String endofday = remoteServerConnection.readFileFromRemoteDirectory("endofday.txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
         utils.putVariable("endofday", endofday);
     }
 

@@ -236,8 +236,8 @@ public class Config {
         return getProperty(sSmbdServerPort, false);
     }
 
-    public static String getUserDataPassword1() {
-        return getProperty(sUserDataPassword1, false);
+    public static String getUserDataPassword12() {
+        return getProperty(sUserDataPassword, false);
     }
 
     public static String getSmbdServerUserName() {

@@ -1,0 +1,2 @@
+ID	NAZIV	BIC	IBAN	ADRESA	KRAJ	DRZAVA	RAZLOG	RAZNO
+00000000000	Eray Gokcen	ispslobgbic	ispslobgiban	ispslobgad	ispslobgkr	ispslobgdr	ispslobgrg	ispslobgro
