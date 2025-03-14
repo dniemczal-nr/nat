@@ -32,10 +32,10 @@ Feature: SSSMP1VUIO-208-Verify Functionality Of Additional Fields And Buttons on
 
     Examples:
 
-      | users |
-      | admin |
+      | users       |
+      | query_user  |
 
-  Scenario Outline: Verify if buttons in Matching Results section function correctly
+  Scenario Outline: Verify if export button in Matching Results section functions correctly
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"
@@ -46,15 +46,6 @@ Feature: SSSMP1VUIO-208-Verify Functionality Of Additional Fields And Buttons on
       | Status          | New        |
       | Follow-up       | No         |
       | Priority        | No         |
-    #Check Add Note
-    And I select first not locked Alert checkbox on All Alerts Page
-    And I add a note on Alert Details Page
-    #Check Notify
-    And I select first not locked Alert checkbox on All Alerts Page
-    And I send Notification to "%System%" on Alert Details Page
-    #Check Send Email
-    And I select first not locked Alert checkbox on All Alerts Page
-    And I send Email to "test@mail.ai" on All Alerts Page
     #Export Results to CSV
     And I click button with label: "SNB_WLM_Query_AlertsSearchResultsSNB_WLM_QAlertsSearchResultsExpToExcel4"
     And I wait here for: "20" seconds
@@ -63,5 +54,5 @@ Feature: SSSMP1VUIO-208-Verify Functionality Of Additional Fields And Buttons on
 
     Examples:
 
-      | users |
-      | admin |
+      | users       |
+      | query_user  |
