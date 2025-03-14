@@ -18,5 +18,13 @@ Feature: Front-end Sanity Checks & Unit Testing
     Then I assert that I am on the NetReveal LoginPage
 
     Examples:
-      | user  |
-      | admin |
+      | user                     |
+      | admin                    |
+      | aml_supervisor           |
+      | aml_investigator         |
+      | payment_ops_investigator |
+      | payment_ops_supervisor   |
+      | compliance_investigator  |
+      | compliance_supervisor    |
+      | ssu_investigator         |
+      | ssu_supervisor           |

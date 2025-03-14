@@ -21,7 +21,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I filter results by "Status" column with "New" value
-    And I open alert in status "New" on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     #Checking Investigator wizard screen
     And I select key action type: "Assign"
     And I see only following values in dropdown field
@@ -75,7 +75,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Compliance" value
     And I filter results by "Status" column with "New" value
-    And I open alert in status "New" on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     #Checking Investigator wizard screen
     And I select key action type: "Assign"
     And I see only following values in dropdown field
@@ -128,7 +128,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
-    And I open alert in status "New" on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     #Checking Investigator wizard screen
     And I select key action type: "Assign"
     And I see only following values in dropdown field
@@ -195,7 +195,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "SSU" value
     And I filter results by "Status" column with "New" value
-    And I open alert in status "New" on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     #Checking Investigator wizard screen
     And I select key action type: "Assign"
     And I see only following values in dropdown field
