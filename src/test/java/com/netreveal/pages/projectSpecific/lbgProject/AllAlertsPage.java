@@ -331,8 +331,6 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static By tableCellAlertId1 = By
             .xpath("//td[contains(@class,'ALERT_IDENTIFIER')]//a|//td[contains(@class,'SELECT_ALERT')]//a");
 
-    // Continue similarly for other table cell locators...
-
     @FindBy(xpath = "//*[@id='dcDataCount']/*")
     public static WebElement getTotalRecordCount;
 
@@ -452,7 +450,7 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement mainActionButton;
 
     @FindBy(xpath = "//img[@alt='Link entity to current alert']")
-    public static WebElement linktoCurrentAlert;
+    public static WebElement linkToCurrentAlert;
 
     @FindBy(xpath = "//img[@alt='Linked As']")
     public static WebElement linkedAsBubble;
@@ -702,7 +700,7 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement radioButtonStayOnThisAlert;
 
     @FindBy(xpath = "//span[text()='Close as Non Suspicious']|//span[text()='Close Non-Suspicious']")
-    public static WebElement btn_CloseAs_Non_Suspicious;
+    public static WebElement buttonCloseAsNonSuspicious;
 
     @FindBy(xpath = "//div[contains(@class,'success')]")
     public static WebElement labelNotificationSuccessMessage;
@@ -806,11 +804,10 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
         @FindBy(xpath = "//td[contains(@class,'IS_MAIN_CUSTOMER')]")
         public static WebElement table_IsMainCp;
 
-
         public static String linkConsentAlertId = "//span[contains(@class,'pairRight fieldspan_AML__Consent_Static')]//*[text()='X']";
 
         @FindBy(id = "back")
-        public static WebElement backToconsentAlert;
+        public static WebElement backToConsentAlert;
     public static By tableCellTransactionId1 = By.xpath("//td[contains(@class,'SOURCE_TXN_NUM')]/a");
 
         public static By tableCellCustomerId1 = By.xpath("//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')]");

@@ -3,8 +3,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24829 @LBGAML-24124 @Sprint-108 @Regression
   Scenario Outline: 1-MVP - Linked Status Closed_1_l1investigatoruk_Close_CloseRequested to Closed_Reopen
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And UpdateFMBookEntity
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
@@ -26,16 +26,16 @@ Feature: Validate the navigations of Netreveal application
     And Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Verify case status "DAML Awaiting Decision"
     And Logout
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID " "
     And verify Status"Linked"
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case consent
     And Consent assumed
@@ -48,8 +48,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24829 @LBGAML-24124 @Sprint-108 @Regression
   Scenario Outline: MVP linked Status Consents_2_Consent Granted_DAML Awaiting Decision to DAML Granted - Reported and Closed
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And UpdateFMBookEntity
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
@@ -70,16 +70,16 @@ Feature: Validate the navigations of Netreveal application
     And Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Verify case status "DAML Awaiting Decision"
     And Logout
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case consent
     And Consent granted
@@ -92,8 +92,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24829 @LBGAML-24124 @Sprint-108 @Regression
   Scenario Outline: MVP linked Status Consents_3_Consent Assumed_DAML in Moratorium to DAML Granted - Reported and Closed
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And UpdateFMBookEntity
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
@@ -114,7 +114,7 @@ Feature: Validate the navigations of Netreveal application
     And Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Verify case status "DAML Awaiting Decision"
@@ -122,10 +122,10 @@ Feature: Validate the navigations of Netreveal application
     Then Verify case status "DAML in Moratorium"
     And Logout
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case consent
     And Consent assumed
@@ -138,8 +138,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24829 @LBGAML-24124 @Sprint-108 @Regression
   Scenario Outline: MVP linked Status Consents_4_Consent Granted_DAML in Moratorium to DAML Granted - Reported and Closed
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And UpdateFMBookEntity
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
@@ -161,7 +161,7 @@ Feature: Validate the navigations of Netreveal application
     And Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Verify case status "DAML Awaiting Decision"
@@ -169,10 +169,10 @@ Feature: Validate the navigations of Netreveal application
     Then Verify case status "DAML in Moratorium"
     And Logout
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case consent
     And Consent granted
@@ -185,8 +185,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24829 @LBGAML-24124 @Sprint-108 @Regression
   Scenario Outline: MVP linked Status Consents_4_Consent Granted_DAML in Moratorium to DAML Granted - Reported and Closed
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And UpdateFMBookEntity
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
@@ -207,7 +207,7 @@ Feature: Validate the navigations of Netreveal application
     And Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Verify case status "DAML Awaiting Decision"
@@ -215,10 +215,10 @@ Feature: Validate the navigations of Netreveal application
     Then Verify case status "DAML in Moratorium"
     And Logout
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case consent
     And Order received
@@ -231,23 +231,23 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24830 @LBGAML-24123 @Sprint-108 @Regression
   Scenario Outline: MVP - Linked Status Closed_1_l1investigatoruk_Close_CloseRequested to Closed_Reopen
     Given User logs into Netreveal Application"l1investigatoruk"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And UpdateFMBookEntity
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
     And Request Close case "<Name>","<Groups>"
     And Verify assigned to "<Name1>"
-    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
     And Logout
     Given User logs into Netreveal Application PP SupervisorUKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case
     And Close case "<CaseClosing_Reason>","<SuccessMessage>"
-    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
     And Verify Case Audit Log "Close","","","<Name1>","Close Requested","AML Decision Complete - Closed","Investigation Complete"
@@ -259,22 +259,22 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24830 @LBGAML-24123 @Sprint-108 @Regression
   Scenario Outline: MVP - Linked Status Closed_2_l2investigatoruk_Close_UnderInvestigation to Closed_Reopen
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And UpdateFMBookEntity
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
     And Close Alert
-    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
     And Logout
     Given User logs into Netreveal Application"TeamManagerUK"
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case
     #And ReopenCase "Test","<SuccessMessage>"
-    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertId>"
     And verify Status"Linked"
     And Verify Case Audit Log "Close","","","","Closed","Under Investigation",""
@@ -286,12 +286,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
   Scenario: MVP - Inactive Status Granted_1_Home Page > My Open Alerts
     Given User logs into Netreveal Application PP L2UKUser
-    When MyOpen Alert Status "Linked DAML Reported - No Exits"
-    And MyOpen Alert Status "Linked DAML Reported - Exits"
-    And MyOpen Alert Status "Linked Closed - Exits"
-    And MyOpen Alert Status "Linked Closed - No Exits"
-    And MyOpen Alert Status "Linked Reported - No Exits"
-    And MyOpen Alert Status "Linked Reported - Exits"
+    When My open Alert status "Linked DAML Reported - No Exits"
+    And My open Alert status "Linked DAML Reported - Exits"
+    And My open Alert status "Linked Closed - Exits"
+    And My open Alert status "Linked Closed - No Exits"
+    And My open Alert status "Linked Reported - No Exits"
+    And My open Alert status "Linked Reported - Exits"
 
   @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
   Scenario: MVP - Inactive Status Granted_2_Home Page > My Open Cases
@@ -309,14 +309,14 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
   Scenario Outline: MVP - Inactive Status Granted_1_Home Page > My Open Alerts
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToBackOfficeAndSubjectsAndCustomers
-    And SearchCustomer"<CustomerID>","<CustomerType>"
-    Then MyOpen Alert Status "Linked DAML Reported - No Exits"
-    And MyOpen Alert Status "Linked DAML Reported - Exits"
-    And MyOpen Alert Status "Linked Closed - Exits"
-    And MyOpen Alert Status "Linked Closed - No Exits"
-    And MyOpen Alert Status "Linked Reported - No Exits"
-    And MyOpen Alert Status "Linked Reported - Exits"
+    When Navigate to back office -> subjects -> customers
+    And Search customer "<CustomerID>","<CustomerType>"
+    Then My open Alert status "Linked DAML Reported - No Exits"
+    And My open Alert status "Linked DAML Reported - Exits"
+    And My open Alert status "Linked Closed - Exits"
+    And My open Alert status "Linked Closed - No Exits"
+    And My open Alert status "Linked Reported - No Exits"
+    And My open Alert status "Linked Reported - Exits"
 
     Examples: 
       | CustomerID     | CustomerType |
@@ -325,8 +325,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
   Scenario Outline: MVP - Inactive Status Granted_2_Home Page > My Open Cases
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToBackOfficeAndSubjectsAndCustomers
-    And SearchCustomer"<CustomerID>","<CustomerType>"
+    When Navigate to back office -> subjects -> customers
+    And Search customer "<CustomerID>","<CustomerType>"
     Then My Open Cases status "DAML Granted - Reported and Closed - No Exits"
     And My Open Cases status "DAML Granted - Reported and Closed - Exits"
     And My Open Cases status "Customer Management Decisioning � DAML Granted"
@@ -344,18 +344,18 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
   Scenario: MVP - Inactive Status Granted_1_Home Page > My Open Alerts
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
-    And MyOpen Alert Status "Linked DAML Reported - No Exits"
-    And MyOpen Alert Status "Linked DAML Reported - Exits"
-    And MyOpen Alert Status "Linked Closed - Exits"
-    And MyOpen Alert Status "Linked Closed - No Exits"
-    And MyOpen Alert Status "Linked Reported - No Exits"
-    And MyOpen Alert Status "Linked Reported - Exits"
+    When Navigate to my work -> my Alerts -> my active Alerts
+    And My open Alert status "Linked DAML Reported - No Exits"
+    And My open Alert status "Linked DAML Reported - Exits"
+    And My open Alert status "Linked Closed - Exits"
+    And My open Alert status "Linked Closed - No Exits"
+    And My open Alert status "Linked Reported - No Exits"
+    And My open Alert status "Linked Reported - Exits"
 
   @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
   Scenario: MVP - Inactive Status Granted_2_Home Page > My Open Cases
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyCasesAndMyActiveCases
+    When Navigate to my work -> my cases -> my active cases
     When My Open Cases status "DAML Granted - Reported and Closed - No Exits"
     And My Open Cases status "DAML Granted - Reported and Closed - Exits"
     And My Open Cases status "Customer Management Decisioning � DAML Granted"
@@ -369,19 +369,19 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
   Scenario: MVP - Inactive Status Granted_1_Home Page > My Open Alerts
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And MyOpen Alert Status "Linked DAML Reported - No Exits"
-    And MyOpen Alert Status "Linked DAML Reported - Exits"
-    And MyOpen Alert Status "Linked Closed - Exits"
-    And MyOpen Alert Status "Linked Closed - No Exits"
-    And MyOpen Alert Status "Linked Reported - No Exits"
-    And MyOpen Alert Status "Linked Reported - Exits"
+    When Navigate to group work -> all Alerts -> search all Alerts
+    And My open Alert status "Linked DAML Reported - No Exits"
+    And My open Alert status "Linked DAML Reported - Exits"
+    And My open Alert status "Linked Closed - Exits"
+    And My open Alert status "Linked Closed - No Exits"
+    And My open Alert status "Linked Reported - No Exits"
+    And My open Alert status "Linked Reported - Exits"
     Then Verify my open Alert status dropdown values
 
   @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
   Scenario: MVP - Inactive Status Granted_2_Home Page > My Open Cases
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     When My Open Cases status "DAML Granted - Reported and Closed - No Exits"
     And My Open Cases status "DAML Granted - Reported and Closed - Exits"
     And My Open Cases status "Customer Management Decisioning - DAML Granted"
@@ -396,15 +396,15 @@ Feature: Validate the navigations of Netreveal application
   #@LBGAML-24125 @LBGAML-24828 @Sprint-108 @Regression
   Scenario Outline: MVP - Manage Customer Action_03_Closed_Customer Management Decisioning - Not Reported to Closed - No Exits
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
     And Close case "<CaseClosing_Reason>","<SuccessMessage>"
     And Manage customers
     Then Verify case status "Customer Management Decisioning - Not Reported"
-    And CustomerDecisionComplete(AllMaintained)
+    And Customer Decision Complete (All Maintained)
     And Verify Case Audit Log "Customer Decision Complete (All Maintained)","","Customer Decision Complete. User Comment: Testing Practice","L2 Investigator UK","Customer Management Decisioning - Not Reported","Closed - No Exits","Customer review complete"
     And Verify Alert audit details "Customer Decision Complete (All Maintained)","Customer Decision of Case Complete. User Comment: Testing Practice","L2 Investigator UK","Linked","Linked Closed - No Exits","Customer review complete"
 
@@ -415,8 +415,8 @@ Feature: Validate the navigations of Netreveal application
   #@LBGAML-24125 @LBGAML-24828 @Sprint-108 @Regression
   Scenario Outline: MVP - Manage Customer Action_01_Closed_Customer Management Decisioning - Not Reported to Closed - No Exits
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -424,7 +424,7 @@ Feature: Validate the navigations of Netreveal application
     And Manage customers
     Then Verify case status "Customer Management Decisioning - Not Reported"
     And verify Status"Linked"
-    And CustomerDecisionComplete(Atlease 1 Exit)
+    And Customer Decision Complete (At Least 1 Exit)
     Then Verify case status "Customer Management Decisioning - Not Reported Pending Exit"
     And Verify Case Audit Log "Customer Decision Complete (At Least 1 Exit)","","Customer Decision Complete. User Comment: Testing Practice","L2 Investigator UK","Customer Management Decisioning - Not Reported","Closed - Exits","Customer review complete"
     And Verify Alert audit details "Link to New Case","Customer Decision of Case Complete. User Comment: Testing Practice","L2 Investigator UK","To Be Investigated","Linked","To Be Investigated"
@@ -436,8 +436,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24125 @LBGAML-24828 @Sprint-108 @Regression
   Scenario Outline: MVP - Manage Customer Action_01_Closed_Customer Management Decisioning - Not Reported to Closed - No Exits
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -453,13 +453,13 @@ Feature: Validate the navigations of Netreveal application
     And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID "<AlertId>"
     When Update "<SARID>"
     Then Verify case status "DAML Awaiting Decision"
     And Logout
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search by case ID and verify "<AlertId>"
     And Consent assumed
     Then Verify case status "AML Decision Complete - DAML Granted - Reported and Closed"
@@ -479,8 +479,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24125 @LBGAML-24828 @Sprint-108 @Regression
   Scenario Outline: MVP - Manage Customer Action_01_Closed_Customer Management Decisioning - Not Reported to Closed - No Exits
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -496,20 +496,20 @@ Feature: Validate the navigations of Netreveal application
     And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     Then Verify case status "DAML Awaiting"
     And Logout
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search by case ID and verify ""
     And Consent assumed
     Then Verify case status "DAML Granted - Reported and Closed"
     And Manage customers
     Then Verify case status "Customer Management Decisioning - DAML Granted"
     And verify Status"Linked"
-    And CustomerDecisionComplete(Atlease 1 Exit)
+    And Customer Decision Complete (At Least 1 Exit)
     Then Verify case status "Customer Management Decisioning - DAML Granted Pending Exit"
     And verify Status"Linked"
     Then Verify Case Audit Log "Customer Decision Complete (At Least 1 Exit)","Customer Decision Complete. User Comment:","Testing Practice","LBG Developer","Customer Management Decisioning - DAML Granted","Customer Management Decisioning - DAML Granted Pending Exit","Customer review complete � Exit"
@@ -522,8 +522,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24833 @LBGAML-23311 @LBGAML-23686 @Sprint-108 @Sprint-111 @Regression
   Scenario Outline: As a MoSAIC user I want a new active status so that I can proceed from an AML decision to a Customer Relationship Decision - Disclosed_1_Reported and Closed
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -541,13 +541,13 @@ Feature: Validate the navigations of Netreveal application
     Then Verify disclosure status "Submitted"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     Then Verify disclosure status "Reported and Closed"
     And Logout
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search by case ID and verify ""
     And Open case
     And Manage customers
@@ -563,7 +563,7 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24833 @LBGAML-23686 @Sprint-108 @Sprint-111
   Scenario Outline: As a MoSAIC user I want a new active status so that I can proceed from an AML decision to a Customer Relationship Decision - Disclosed_5_LegacyCase_DAML Granted - Reported and
     Given User logs into Netreveal Application"<username>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by status "<CreatedBetween>","<Active>","Linked DAML Reported"
     #And SearchAlertByAlertID "A2303001380"
     And Open case consent
@@ -578,8 +578,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24836 @LBGAML-23683 @Sprint-108 @Regression
   Scenario Outline: Workflow - MVP HRCM Creation_1_Alert_To Be Investigated_Manage Customers
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And UpdateFMBookEntity
     And ToBeInvestigated
     And Link associated party to Alert "<CustomerName>","","<SuccessMessage>"
@@ -598,7 +598,7 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24834 @LBGAML-23685 @TMENDURE-33823 @Regression @Sprint-109
   Scenario Outline: Workflow - Manage Customer Actions for " S_EIC_CA_001 "status code
     Given User logs into Netreveal Application lbgdev User
-    When Navigate To WorkflowConfigurator Workflows
+    When Navigate to workflow configurator -> workflows
     And Filter Elements by "<ElementCode>"
     And Navigate to Edit Status Code
     Then Verify "<Appliction>","<Application1>","<Code>","<Name>","<ResourceKey>" values
@@ -611,7 +611,7 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24834 @LBGAML-23685 @TMENDURE-33823 @Sprint-109 @Regression
   Scenario Outline: Workflow - Manage Customer Actions for " S_EIC_CA_002 "status code
     Given User logs into Netreveal Application lbgdev User
-    When Navigate To WorkflowConfigurator Workflows
+    When Navigate to workflow configurator -> workflows
     And Filter Elements by "<ElementCode>"
     And Navigate to Edit Status Code
     Then Verify "<Appliction>","<Application1>","<Code>","<Name>","<ResourceKey>" values
@@ -624,7 +624,7 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24837 @LBGAML-23682 @Sprint-109 @Regression
   Scenario: Workflow - MVP Inactive Statuses_1
     Given User logs into Netreveal Application lbgdev User
-    When Navigate To WorkflowConfigurator Workflows
+    When Navigate to workflow configurator -> workflows
     Then Verify "S_EIC_AL_003","Linked Closed - No Exits" available
     And Verify "S_EIC_AL_004","Linked Closed - Exits" available
     And Verify "S_EIC_AL_005","Linked Reported - No Exits" available
@@ -641,7 +641,7 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24832 @LBGAML-23687 @TMENDURE-33821 @Sprint-109
   Scenario Outline: As a MoSAIC user I want a new active status so that I can proceed from an AML decision to a Customer Relationship Decision
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search by case ID and verify "<CaseId>"
     And Open case read only
     And Close case "<CaseClosing_Reason>","<SuccessMessage>"
@@ -659,7 +659,7 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24827 @LBGAML-24135 @TMENDURE-34789 @Sprint-109 @recheck
   Scenario Outline: DAML status No Exits-1
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
     And Link associated party to new case "<CaseType>","<Consent>"
@@ -673,13 +673,13 @@ Feature: Validate the navigations of Netreveal application
     And Approve disclosure and validate status "<SuccessMessage>"
     When Logout
     Given User logs into Netreveal Application PP QACheckUKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case
     When Update "<SARID>"
     And Consent assumed
     And Manage customers
-    And CustomerDecisionComplete(AllMaintained)
+    And Customer Decision Complete (All Maintained)
     And QA review
     Then Verify case status "Case QA"
     And Verify Case Audit Log "QA Review","Select for QA Review","","QA UK","DAML Granted - Reported and Closed - No Exits","Case QA","Selected for QA Review"
@@ -697,7 +697,7 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24135 @TMENDURE-34789 @Sprint-109
   Scenario Outline: DAML status No Exits-2
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
     And Link associated party to new case "<CaseType>","<Consent>"
@@ -717,11 +717,11 @@ Feature: Validate the navigations of Netreveal application
     Then Verify case status "DAML Granted - Reported And Closed"
     When Manage customers
     Then Verify case status "Customer Management Decisioning - DAML Granted"
-    When CustomerDecisionComplete(AllMaintained)
+    When Customer Decision Complete (All Maintained)
     Then Verify case status "DAML Granted - Reported and Closed - No Exits"
     When Logout
     Given User logs into Netreveal Application PP QACheckUKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case read only
     And QA review
@@ -739,7 +739,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: DAML status Exits-1
     User logs into Netreveal Application PP Consent L2UKUser
 
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
     And Link associated party to new case "<CaseType>","<Consent>"
@@ -759,11 +759,11 @@ Feature: Validate the navigations of Netreveal application
     Then Verify case status "DAML Requested"
     #When Manage customers
     #Then Verify case status "Customer Management Decisioning - DAML Granted"
-    #When CustomerDecisionComplete(Atlease 1 Exit)
+    #When Customer Decision Complete (At Least 1 Exit)
     #Then Verify case status "DAML Granted - Reported and Closed - Exits"
     When Logout
     Given User logs into Netreveal Application"qauk"
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case read only
     And QA review
@@ -784,7 +784,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: DAML status Exits-2
     User logs into Netreveal Application PP Consent L2UKUser
 
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
     And Link associated party to new case "<CaseType>","<Consent>"
@@ -804,11 +804,11 @@ Feature: Validate the navigations of Netreveal application
     Then Verify case status "DAML Granted - Reported And Closed"
     When Manage customers
     Then Verify case status "Customer Management Decisioning - DAML Granted"
-    When CustomerDecisionComplete(Atlease 1 Exit)
+    When Customer Decision Complete (At Least 1 Exit)
     Then Verify case status "DAML Granted - Reported and Closed - Exits"
     When Logout
     Given User logs into Netreveal Application"qauk"
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case read only
     And QA review
@@ -824,9 +824,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24798 @LBGAML-16209 @Sprint-109 @Regression
   Scenario Outline: Column to indicate whether the alert is an Consents or Non Consents (Customer details screen)
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","111111","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent1>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to my work -> my Alerts -> create Alert
+    Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","111111","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent1>"
+    When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by Alert ID ""
     And Assign to me "<SuccessMessage>"
     Then Verify consent "<Consent1>" and assigned to "<user>"
@@ -847,16 +847,16 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24412 @LBGAML-21003 @Sprint-109
   Scenario Outline: Counterparty name is not displayed in alert description when Counterparty is updated as Main subject_1_Customer
     Given User logs into Netreveal Application CBL2User
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link associated party to Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
-    And LinkCounterPartyToCase "<CounterPartyName>"
-    And MainActionButton "Link to Current Alert"
-    And MakeCounterpartyAsMain
-    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Link counterparty to case "<CounterPartyName>"
+    And Main action button "Link to Current Alert"
+    And Make counterparty as main
+    And Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by Alert ID "<AlertId>"
     When Click assign to me and verify "<SuccessMessage>"
-    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Navigate to group work -> all Alerts -> search all Alerts
     And Verify main counterparty is displayed "<CounterPartyName>"
 
     Examples: 
@@ -867,7 +867,7 @@ Feature: Validate the navigations of Netreveal application
   #@LBGAML-23320 @TMENDURE-21670 @Sprint-110 @Regression @Analys
   Scenario Outline: Workflow - Permissions Queue Subscribers - Team Leader UK -user
     Given User logs into Netreveal Application PP AdminUserName
-    When NavigateToAdministationAndQueuingandRoutingAndManageSubscribers
+    When Navigate to administration -> queuing and routing -> manage subscribers
     And Search for users "<UserName>","<InGroup>" in Manage Subscribers
     Then Verify matching user "<UserName>" is displayed
     And Subscribe "<QueueName>"
@@ -884,7 +884,7 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-25615 @LBGAML-24277 @TMENDURE-34886 @Sprint-110 @Regression
   Scenario Outline: Alert, case & disclosure details within one report_01_C&C_Category>AML Alerts�
     Given User logs into Netreveal Application PP SupervisorUKUser
-    When NavigateToCommandAndControlAndReportBuilder
+    When Navigate to command and control -> report builder
     And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","<DataSource>","<Category>","<Dimension>","<Metric>","<Series>","<GraphType>"
     #Then On summary tab verify "AML - Correspondent Banking","AML - Suspicious Activity",""link is fully displayed
     And On Detailed View tab verify All Sections are displayed
@@ -915,12 +915,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24284 @TMENDURE-34885 @Sprint-108 @Regression
   Scenario Outline: Differentiation of cases within workflow and Update to No Exits Action naming Convention-Case created from an Alert into the AML Decision workflow -1
     Given User logs into Netreveal Application lbgbasichybrid User
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<status>","<Active>"
     And Open case
     Then Verify cancel in Customer Decision Complete (All Maintained)
     And Verify reason "<reason>"
-    When CustomerDecisionComplete(AllMaintained)
+    When Customer Decision Complete (All Maintained)
 
     Examples: 
       | reason                   | status                                         | SARID  | CustomerType | CustomerName    | CustomerID1    | CreatedBetween | AlertTypeOrSubType      | AlertTypeOrSubType1         | AlertId | ReportingSortCode | SuccessMessage                         |
@@ -930,12 +930,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24284 @TMENDURE-34885 @Sprint-108 @Regression
   Scenario Outline: Differentiation of cases within workflow and Update to No Exits Action naming Convention-Case created from an Alert into the AML Decision workflow -1
     Given User logs into Netreveal Application lbgbasichybrid User
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<status>","<Active>"
     And Open case consent
     Then Verify cancel in Customer Decision Complete (All Maintained)
     And Verify reason "<reason>"
-    When CustomerDecisionComplete(AllMaintained)
+    When Customer Decision Complete (All Maintained)
     And Logout
 
     Examples: 
@@ -944,16 +944,16 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24284 @TMENDURE-34885 @Sprint-108 @Regression
   Scenario Outline: Differentiation of cases within workflow and Update to No Exits Action naming Convention - Command and Control Reports-5
     Given User logs into Netreveal Application PP SupervisorUKUser
-    When NavigateToCommandAndControlAndReportBuilder
+    When Navigate to command and control -> report builder
     And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","Cases","<Category>","Case Status","Count of Cases","<Series>","<GraphType>"
     And On Detailed View tab verify All Sections are displayed
-    When NavigateToCommandAndControlAndReportBuilder
+    When Navigate to command and control -> report builder
     And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","Cases HRCM","<Category>","Case Status","Count of Cases","<Series>","<GraphType>"
     And On Detailed View tab verify All Sections are displayed
-    When NavigateToCommandAndControlAndReportBuilder
+    When Navigate to command and control -> report builder
     And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","Cases MI Reports","<Category>","Case Status","Count of Cases","<Series>","<GraphType>"
     And On Detailed View tab verify All Sections are displayed
-    When NavigateToCommandAndControlAndReportBuilder
+    When Navigate to command and control -> report builder
     And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","Disclosure Cases","<Category>","Case Status","Count of Cases","<Series>","<GraphType>"
     And On Detailed View tab verify All Sections are displayed
 
@@ -966,8 +966,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24364-1 @TMENDURE-35273 @Sprint-111 @Regression
   Scenario Outline: MVP - Linked Status Reported and closed - JED -2-Auto Update URN action
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -987,7 +987,7 @@ Feature: Validate the navigations of Netreveal application
     Then Verify disclosure status "Submitted"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     Then Verify case status "AML Decision Complete - Reported and Closed"
@@ -997,7 +997,7 @@ Feature: Validate the navigations of Netreveal application
     And Logout
 
     #Given User logs into Netreveal Application"QAUK"
-    #When NavigateToGroupWorkAndAllCases
+    #When Navigate to group work -> all cases
     #And SeachCaseByStatusAndVerify "","Linked"
     #And ReOpen Alert
     #And Verify Alert audit details "<Action>","Customer Management not reviewed. User Comment: Automation Test","","Linked","Linked Reported","Customer review not completed � referred to other Business Unit"
@@ -1008,8 +1008,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24688 @LBGAML-35456 @Sprint-111 @Regression @retest
   Scenario Outline: Unassign Cases after AML Decisioning_2_Closed
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<AlertName>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<AlertName>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -1017,10 +1017,10 @@ Feature: Validate the navigations of Netreveal application
     And Manage customers
     And Logout
     Given User logs into Netreveal Application lbgbasichybrid User
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by Alert ID "<AlertId>"
     And Open case
-    And CustomerDecisionComplete(AllMaintained)
+    And Customer Decision Complete (All Maintained)
 
     Examples: 
       | AlertName | AlertOrgUnit   | AlertTypeOrSubType      | CaseClosing_Reason     | AlertId | ReportingSortCode | SuccessMessage                         |
@@ -1029,8 +1029,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24688 @LBGAML-35456 @Sprint-111 @Regression
   Scenario Outline: Unassign Cases after AML Decisioning_1_Reported and Closed
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Name>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Name>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -1046,11 +1046,11 @@ Feature: Validate the navigations of Netreveal application
     And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "123123"
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Consent assumed
     #And Manage customers
@@ -1065,7 +1065,7 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24685 @TMENDURE-35453 @Sprint-111 @Regression
   Scenario Outline: Pending Sign off State - Customer Management Decisioning -Not Reported-2"Pending Sign Off"
     Given User logs into Netreveal Application lbgbasichybrid User
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<status>"
     And Open case
     Then Verify "<Reason>" reason is present
@@ -1089,7 +1089,7 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24685-1 @TMENDURE-35453 @Sprint-111 @Regression
   Scenario Outline: Pending Sign off State - Customer Management Decisioning -Not Reported-2 "Pending Sign Off"
     Given User logs into Netreveal Application lbgbasichybrid User
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<status>"
     And Open case consent
     Then Verify "<Reason>" reason is present
@@ -1110,8 +1110,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24687 @TMENDURE-35455 @Sprint-111 @Regression
   Scenario Outline: No Customer Management at Time actions- -AML decisioning Complete-closed-DAML Granted Reported and closed-4
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -1129,7 +1129,7 @@ Feature: Validate the navigations of Netreveal application
     Then Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Consent assumed
@@ -1152,8 +1152,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24684 @TMENDURE-35452 @Sprint-112 @Regression
   Scenario Outline: MVP - Linked Status Closed_1_l1investigatoruk_Close_CloseRequested to Closed_Reopen
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -1162,10 +1162,10 @@ Feature: Validate the navigations of Netreveal application
     Then Verify case status "Customer Management Decisioning - Not Reported"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case
-    And CustomerDecisionComplete(Atlease 1 Exit)
+    And Customer Decision Complete (At Least 1 Exit)
     Then Verify case status "Customer Management Decisioning - Not Reported Pending Exit"
     And Verify Case Audit Log "Customer Decision Complete (At Least 1 Exit)",""," ","LBG Developer","Customer Management Decisioning - Not Reported","Customer Management Decisioning - Not Reported Pending Exit","Customer review complete � Exit"
     And Verify Exit Confirmed dropdown values and cancel
@@ -1180,8 +1180,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24684 @TMENDURE-35452 @Sprint-112 @Regression
   Scenario Outline: Pending Exit State_02_Closed_Customer Management Decisioning - Reported_Customer Decision Complete (Atleast 1 Exit)_Customer Management Decisioning � Reported Pending Exit
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -1198,18 +1198,18 @@ Feature: Validate the navigations of Netreveal application
     And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     Then Verify case status "AML Decision Complete - Reported and Closed"
     #And Logout
     #Given User logs into Netreveal Application PP L2UKUser
-    #When NavigateToGroupWorkAndAllCases
+    #When Navigate to group work -> all cases
     #And Search case by case ID and verify ""
     #And Open case
     And Manage customers
     Then Verify case status "Customer Management Decisioning - Reported"
-    And CustomerDecisionComplete(Atlease 1 Exit)
+    And Customer Decision Complete (At Least 1 Exit)
     Then Verify case status "Customer Management Decisioning - Reported Pending Exit"
     And Verify Case Audit Log "Customer Decision Complete (At Least 1 Exit)",""," ","","Customer Management Decisioning - Reported","Customer Management Decisioning - Reported Pending Exit",""
     Then Verify Exit Confirmed dropdown values and cancel
@@ -1224,8 +1224,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24684 @TMENDURE-35452 @Sprint-112 @Regression @test
   Scenario Outline: Pending Exit State_03_Closed_Customer Management Decisioning � DAML Granted_Customer Decision Complete (Atleast 1 Exit)_Customer Management Decisioning � DAML Granted Pending Exit
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -1243,19 +1243,19 @@ Feature: Validate the navigations of Netreveal application
     Then Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Consent assumed
     Then Verify case status "AML Decision Complete - DAML Granted - Reported and Closed"
     #And Logout
     #Given User logs into Netreveal Application PP Consent L2UKUser
-    #When NavigateToGroupWorkAndAllCases
+    #When Navigate to group work -> all cases
     #And Search case by case ID and verify ""
     #And Open case consent
     And Manage customers
     Then Verify case status "Customer Management Decisioning - DAML Granted"
-    And CustomerDecisionComplete(Atlease 1 Exit)
+    And Customer Decision Complete (At Least 1 Exit)
     Then Verify case status "Customer Management Decisioning - DAML Granted Pending Exit"
     And Verify Case Audit Log "Customer Decision Complete (At Least 1 Exit)",""," ","","Customer Management Decisioning - DAML Granted","Customer Management Decisioning - DAML Granted Pending Exit","Customer review complete � Exit"
     Then Verify Exit Confirmed dropdown values and cancel
@@ -1270,8 +1270,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24684 @TMENDURE-35452 @Sprint-112 @Regression
   Scenario Outline: MVP - Linked Status Closed_1_l1investigatoruk_Close_CloseRequested to Closed_Reopen
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -1280,10 +1280,10 @@ Feature: Validate the navigations of Netreveal application
     Then Verify case status "Customer Management Decisioning - Not Reported"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case
-    And CustomerDecisionComplete(Atlease 1 Exit)
+    And Customer Decision Complete (At Least 1 Exit)
     Then Verify case status "Customer Management Decisioning - Not Reported Pending Exit"
     And Verify Exit Not Confirmed dropdown values and cancel
     And Exit Not Confirmed
@@ -1296,8 +1296,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24684 @TMENDURE-35452 @Sprint-112 @Regression
   Scenario Outline: Pending Exit State_05_Closed_Customer Management Decisioning - Reported_Customer Decision Complete (Atleast 1 Exit)_Customer Management Decisioning � Reported Pending Exit_Exit Not Confirmed
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -1314,23 +1314,23 @@ Feature: Validate the navigations of Netreveal application
     And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     Then Verify case status "AML Decision Complete - Reported and Closed"
     And Logout
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case
     And Manage customers
     Then Verify case status "Customer Management Decisioning - Reported"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     And Open case
-    And CustomerDecisionComplete(Atlease 1 Exit)
+    And Customer Decision Complete (At Least 1 Exit)
     Then Verify case status "Customer Management Decisioning - Reported Pending Exit"
     Then Verify Exit Not Confirmed dropdown values and cancel
     When Exit Not Confirmed
@@ -1343,8 +1343,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24684 @TMENDURE-35452 @Sprint-112 @Regression
   Scenario Outline: Pending Exit State_06_Closed_Customer Management Decisioning � DAML Granted_Customer Decision Complete (Atleast 1 Exit)_Customer Management Decisioning � DAML Granted Pending Exit_Exit Not Confirmed
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
     And ToBeInvestigated
     And UpdateFMBookEntity
     And Link to new case "<SuccessMessage>"
@@ -1361,7 +1361,7 @@ Feature: Validate the navigations of Netreveal application
     Then Verify case status "DAML Requested"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     Then Verify case status "DAML Awaiting Decision"
@@ -1369,16 +1369,16 @@ Feature: Validate the navigations of Netreveal application
     Then Verify case status "AML Decision Complete - DAML Granted - Reported and Closed"
     And Logout
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case consent
     And Manage customers
     Then Verify case status "Customer Management Decisioning - DAML Granted"
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Open case
-    And CustomerDecisionComplete(Atlease 1 Exit)
+    And Customer Decision Complete (At Least 1 Exit)
     Then Verify case status "Customer Management Decisioning - DAML Granted Pending Exit"
     Then Verify Exit Not Confirmed dropdown values and cancel
     When Exit Not Confirmed
@@ -1391,36 +1391,36 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24692 @TMENDURE-35462 @Sprint-112
   Scenario Outline: DEL-10 Permission Review_02_LBG Hybrid Initiation Role_ EIC Initiation actions
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And CreateCase-Manage customers
     Then Verify case status "Customer Management Decisioning - Not Reported"
     And Logout
     Given User logs into Netreveal Application PP SupervisorUKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And CreateCase-ManageCustomers
     Then Verify case status "Customer Management Decisioning - Not Reported"
     And Logout
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by Alert ID ""
     And Assign to me "<SuccessMessage>"
     And CreateCase-ManageCustomers
     Then Verify case status "Customer Management Decisioning - Not Reported"
     And Logout
     Given User logs into Netreveal Application PP L1UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
     And Request Close case "","GG_NetReveal_UK_Team_Leader"
     Given User logs into Netreveal Application PP SupervisorUKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case
     And Close case "<CaseClosing_Reason>","<SuccessMessage>"
@@ -1428,8 +1428,8 @@ Feature: Validate the navigations of Netreveal application
     And Verify case status "Closed"
     And Logout
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
     And Link associated party to case "<CustomerName>","<CustomerType>"
@@ -1445,20 +1445,20 @@ Feature: Validate the navigations of Netreveal application
     And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     Then Verify case status "AML Decision Complete - Reported and Closed"
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case
     And Customer Management Not Reviewed
     Then Verify case status "Reported and Closed"
     And Logout
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
     And Link associated party to case "<CustomerName>","<CustomerType>"
@@ -1474,28 +1474,28 @@ Feature: Validate the navigations of Netreveal application
     And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     Then Verify case status "DAML Awaiting Decision"
     And Consent granted
     Then Verify case status "AML Decision complete - DAML Granted - Reported and Closed"
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case consent
     And Customer Management Not Reviewed
     Then Verify case status "DAML Granted - Reported and Closed"
     And Logout
     Given User logs into Netreveal Application CBL1CNL1User
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
     And Request Close case "","GG_NetReveal_UK_Team_Leader"
     And Logout
     Given User logs into Netreveal Application PP SupervisorUKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case
     And Close case "<CaseClosing_Reason>","<SuccessMessage>"
@@ -1504,8 +1504,8 @@ Feature: Validate the navigations of Netreveal application
     Then Verify case status "Customer Management Decisioning - Not Reported"
     And Logout
     Given User logs into Netreveal Application CBL2CNL1User
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
     And Link associated party to case "<CustomerName>","<CustomerType>"
@@ -1521,20 +1521,20 @@ Feature: Validate the navigations of Netreveal application
     And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     Then Verify case status "AML Decision Complete - Reported and Closed"
     Given User logs into Netreveal Application CBL2CNL1User
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case
     And Manage customers
     Then Verify case status "Customer Management Decisioning - Reported"
     And Logout
     Given User logs into Netreveal Application CBL2CNL2User
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
     And Link associated party to case "<CustomerName>","<CustomerType>"
@@ -1550,14 +1550,14 @@ Feature: Validate the navigations of Netreveal application
     And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     Then Verify case status "DAML Awaiting Decision"
     And Consent granted
     Then Verify case status "AML Decision Complete - DAML Granted - Reported and Closed"
     Given User logs into Netreveal Application CBL2CNL2User
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case consent
     And Manage customers
@@ -1570,8 +1570,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24692 @TMENDURE-35462 @Sprint-112 @Regression
   Scenario Outline: DEL-10 Permission Review_03_Remove Create HRCM Case Action
     Given User logs into Netreveal Application"<username>"
-    When NavigateToMyWorkAndMyCasesAndCreateCase
-    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    When Navigate to my work -> my cases -> create case
+    And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     Then Verify Create HRCM Case button is not present
 
     Examples: 
@@ -1593,9 +1593,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24282 @TMENDURE-34883 @Sprint-112 @Regression
   Scenario Outline: Source of referral_01_Not Reported Triage Status
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID ""
     And Assign to me "<SuccessMessage>"
     Then Verify create case manage customer dropdown values in customer management category
@@ -1612,8 +1612,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24282 @TMENDURE-34883 @Sprint-112 @Regression
   Scenario Outline: Source of referral_02_Not Reported To be investigated Status
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     Then Verify create case manage customer dropdown values in customer management category
     And CustomerCase-Management-ManageCustomer"<Category>",""
@@ -1629,8 +1629,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24282 @TMENDURE-34883 @Sprint-112 @Regression
   Scenario Outline: Source of referral_03_Manage Customer(s)
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyCasesAndCreateCase
-    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    When Navigate to my work -> my cases -> create case
+    And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link associated party to case "<CustomerName>","<CustomerType>"
     And Create disclosure
     And Validate reporting source "<ReportingSortCode>"
@@ -1644,12 +1644,12 @@ Feature: Validate the navigations of Netreveal application
     And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SARID>"
     And Logout
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case
     Then Verify Manage Customer(s) dropdown values in customer management category
@@ -1666,8 +1666,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24282-123 @TMENDURE-34883 @Sprint-112 @Regression
   Scenario Outline: Source of referral_04_Manage Customer(s)
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyCasesAndCreateCase
-    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    When Navigate to my work -> my cases -> create case
+    And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Close case "<CaseClosing_Reason>","<SuccessMessage>"
     Then Verify Manage Customer(s) dropdown values in customer management category
     And ManageCustomer(s)"<category>",""
@@ -1683,8 +1683,8 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-24282 @TMENDURE-34883 @Sprint-112 @Regression
   Scenario Outline: Source of referral_05_DAML Granted
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     And ToBeInvestigated
     And Link to new case "<SuccessMessage>"
     And Link associated party to case "<CustomerName>",""
@@ -1700,12 +1700,12 @@ Feature: Validate the navigations of Netreveal application
     And Send disclosure file to NCA "<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application lbgdev User
-    When NavigateToGroupWorkAndAllDisclosures
+    When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
     When Update "<SAR>"
     And Logout
     Given User logs into Netreveal Application PP Consent L2UKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case consent
     And Consent granted
@@ -1725,16 +1725,16 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-25162 @LBGAML-24692 @TMENDURE-35462 @Sprint-113 @Regression
   Scenario Outline: DEL-10 Permission Review_13_AML Manual Alert Creation Role_HRCM User_[INTERNAL] Alerts created as HRCMUK are created in orgunit GRO and are not displaying Alert Type correctly
     Given User logs into Netreveal Application PP HRCM
-    When QuickCreateAlertFromHomePage
+    When Quick create Alert from home page
     And ToBeInvestigated
     And Link customer to Alert "<CustomerName>","<SuccessMessage>"
     And Link associated party to Alert "","Test%","<SuccessMessage>"
     And Link account to Alert "<AccountID>","<SuccessMessage>"
     And CreateCase-ManageCustomers
-    When NavigateToBackOfficeAndTransactions
+    When Navigate to back office -> transactions
     And SearchTransactionByTransactionID "<TransactionID1>"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    When NavigateToBackOfficeAndTransactions
+    When Navigate to back office -> transactions
     And SearchTransactionByTransactionID "<TransactionID>"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
 
@@ -1746,21 +1746,21 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: [INTERNAL] Alerts created as HRCMUK are created in orgunit GRO and are not displaying Alert Type correctly
     Given User logs into Netreveal Application PP HRCM
     Then Verify create new Alert icon values
-    And QuickCreateAlertFromHomePage
+    And Quick create Alert from home page
     And ToBeInvestigated
     And CreateCase-ManageCustomers
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertId>"
-    When NavigateToBackOfficeAndSubjectsAndCustomers
-    And SearchCustomer"<CustomerID>","<CustomerType>"
+    When Navigate to back office -> subjects -> customers
+    And Search customer "<CustomerID>","<CustomerType>"
     And Verify create Alert on selected customers icon values
     Then Verify create new Alert icon values
-    And NavigateToBackOfficeAndSubjectsAndCounterParties
-    And SearchByCounterpartyID "<CounterpartyID>"
-    And SelectOneCounterPartyFromSearchResult
+    And Navigate to back office -> subjects -> counterparties
+    And Search by counterparty ID "<CounterpartyID>"
+    And Select one counterparty from search result
     And Verify create Alert on selected counterparty icon values
     Then Verify create new Alert icon values
-    And NavigateToBackOfficeAndAccounts
+    And Navigate to back office -> accounts
     And Search Account by Customer Name "<CUSTOMER NAME>"
     And Open Account
     And Verify create Alert on selected account icon values
@@ -1774,9 +1774,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-25589 @TMENDURE-37580 @Regression @Sprint-116
   Scenario Outline: HRCM Case moving to AML Decision Complete instead of Closed Status
     Given User logs into Netreveal Application PP HRCM
-    When NavigateToBackOfficeAndSubjectsAndCustomers
-    And Search Customer by"<CustomerName>","<CustomerType>"
-    And LinkCustomersToNewCaseForConsents "<Type>",""
+    When Navigate to back office -> subjects -> customers
+    And Search customer by "<CustomerName>","<CustomerType>"
+    And Link customers to new case for consents "<Type>",""
     Then Close case "<CaseClosing_Reason>","<SuccessMessage>"
     And Verify case status "Closed"
 
@@ -1788,18 +1788,18 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-25671 @TMENDURE-38357 @Regression @Sprint-116
   Scenario Outline: FM Case can be linked to FM Alert via Current Alert Link an Alert to Case even with out FM Book Entity
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And UpdateFMBookEntity
     And ToBeInvestigated
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by type or subtype and status "26/03/2023","<AlertTypeOrSubType>","<CaseStatus>","Active"
     And Open case
     Then Verify message is displayed when linking FM Alert "<SuccessMessage>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by type or subtype and status "26/03/2023","<AlertTypeOrSubType>","<CaseStatus>","Active"
     And Open case
     And Verify message is displayed when linking FM Alert "<FMError>"
@@ -1813,14 +1813,14 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-25975 @LBGAML-25274 @TMENDURE-37182 @TMENDURE-38753 @Regression @Sprint-114 @Sprint-119
   Scenario Outline: Additional columns on search alert screens_1_Search All Alerts
     Given User logs into Netreveal Application PP L2UKUser
-    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Verify search for Alerts matching Alerts fields
-    And VerifyExporttoCSV
-    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Verify export to csv
+    And Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by account or by scenario ""
     And Verify search for Alerts by accounts or scenario matching Alerts fields
-    And VerifyExporttoCSV
+    And Verify export to csv
     And Click assign to me and verify "<SuccessMessage>"
     And Logout
 
@@ -1832,11 +1832,11 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-25740 @TMENDURE-38575
   Scenario Outline: Cases created on Associated Parties aren't available in Related Cases list
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Link associated party to new case "<CaseType>","<Consent>"
-    When NavigateToMyWorkAndMyCasesAndCreateCase
-    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    When Navigate to my work -> my cases -> create case
+    And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link associated party to case "<CustomerName>","<CustomerType>"
     And Link case from related cases tab
 
@@ -1848,11 +1848,11 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-25690 @TMENDURE-38461 @Regression @Sprint-119
   Scenario Outline: Close as non suspicious key option is not displaying for FM SM alert
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","<AlertTypeOrSubType>",""
     And Open Alert
     And UpdateFMBookEntity
-    And CloseAlertAsNoNSuspicious1
+    And Close Alert as non suspicious1
     And Logout
 
     Examples: 
@@ -1863,11 +1863,11 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-25690 @TMENDURE-38461 @Regression @Sprint-119
   Scenario Outline: 02_Close as non suspicious key option is not displaying for FM SM alert_L1investigatoruk_Request Close
     Given User logs into Netreveal Application PP L1UKUser
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","<AlertTypeOrSubType>",""
     And Open Alert
     And UpdateFMBookEntity
-    And RequestCloseAlert "<AssignedTo>","<Groups>"
+    And Request close Alert "<AssignedTo>","<Groups>"
     And Logout
 
     Examples: 
@@ -1878,11 +1878,11 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-25606 @LBGAML-26044 @TMENDURE-37580 @Sprint-119
   Scenario Outline: AML Financial Markets related C&C Reports showing branch name and account number information in multiple times
     Given User logs into Netreveal Application PP SupervisorUKUser
-    When NavigateToCommandAndControlAndReportBuilder
+    When Navigate to command and control -> report builder
     And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","<DataSource>","<Category>","<Dimension>","<Metric>","<Series>","<GraphType>"
     #Then On summary tab verify "<SummaryTab>","<SummaryTab1>","<SummaryTab2>"link is fully displayed
     And On Detailed View tab verify All Sections are displayed
-    And ExportDetailedView
+    And Export detailed view
     And Logout
 
     Examples: 
@@ -1893,13 +1893,13 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-26049 @TMENDURE-39351 @Regression @Sprint-119
   Scenario Outline: The CB L1 (NFT1367 - Linked with Multiple groups) user able to perform both Request close and close key actions on the CB case
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyCasesAndCreateCase
-    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    When Navigate to my work -> my cases -> create case
+    And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Close key action is not displayed
     And Request Close case "<Name>","<Groups>"
     And Logout
     Given User logs into Netreveal Application PP SupervisorUKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case
     And Close case "<CaseClosing_Reason>","<SuccessMessage>"
@@ -1916,7 +1916,7 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-25691 @TMENDURE-38462 @Sprint-119 @Regression
   Scenario Outline: FM alert dashboard displaying inactive alerts as well along with active alerts
     Given User logs into Netreveal Application PP SupervisorUKUser
-    When NavigateToGroupWorkAndAllAlertsAndFMAlert
+    When Navigate to group work -> all Alerts -> FM Alerts dashboard
     Then verify FMAlertDashboard QueueName Section Queues
     And Select "<QueueName>" QueueName in FMAlertDashboard
     And UnSelect "<QueueName>" QueueName in FMAlertDashboard
@@ -1929,7 +1929,7 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-26106 @TMENDURE-39551 @Sprint-119 @Regression
   Scenario Outline: EIC -consent cases previous status showing wrong in case search as well as C&C reports
     Given User logs into Netreveal Application PP SupervisorUKUser
-    When NavigateToCommandAndControlAndReportBuilder
+    When Navigate to command and control -> report builder
     And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","<DataSource>","<Category>","<Dimension>","<Metric>","<Series>","<GraphType>"
     And On Detailed View tab verify All Sections are displayed
     #And VerifyPreviousStatusInDetailedView
@@ -1943,58 +1943,58 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-25973 @TMENDURE-38653 @Sprint-119
   Scenario Outline: FM readonly user able to link TM alert to FM case
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
     And Logout
     #User logs into Netreveal Application PP Consent L2UKUser
-    #When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    #When Navigate to group work -> all Alerts -> search all Alerts
     #Then SearchAlertByAlertID ""
     #And Assign to me "<SuccessMessage>"
     #And Link to existing case "c%","AML - Financial Markets"
     #And verify "<Errormessage>" is present
     #And Logout
     #User logs into Netreveal Application PP Consent L2UKUser
-    #When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    #And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
+    #When Navigate to my work -> my Alerts -> create Alert
+    #And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
     #And ToBeInvestigated
     #And Link to existing case "c%","AML - Financial Markets"
     #And verify "<Errormessage>" is present
     #And Logout
     Given User logs into Netreveal Application PP L2UKUser
-    When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
+    When Navigate to my work -> my Alerts -> my active Alerts
     And Search status in active Alerts "To Be Investigated"
     And Open Alert
     And Link to new case "<Errormessage>"
     And Verify "<Errormessage>" is present
-    When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
+    When Navigate to my work -> my Alerts -> my active Alerts
     And Search status in active Alerts "ToBeInvestigated"
     And Open Alert
     And Link to current case "<Errormessage>"
     And Verify "<Errormessage>" is present
-    #When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
+    #When Navigate to my work -> my Alerts -> my active Alerts
     #And SearchStatusInActiveAlerts "ToBeInvestigated"
     #And Open Alert
     #And Link to existing case "FM"
     #And Verify "<Errormessage>" is present
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source, status and description "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","<Alert_Descriptio>","<TypeOrSubType>"
     And Open Alert
     And Link to new case "<Errormessage>"
     And Verify "<Errormessage>" is present
-    #When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    #When Navigate to group work -> all Alerts -> search all Alerts
     #And SearchAlertBySourceAndStatusAndDescription "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","<Alert_Descriptio>","<TypeOrSubType>"
     #And Open Alert
     #Then Link to existing case "C%"
     #And Verify "<Errormessage>" is present
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by case ID and verify ""
     And Open case
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source, status and description "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","<Alert_Descriptio>","<TypeOrSubType>"
     And Open Alert
     And UpdateFMBookEntity
     And Link to current case "<Errormessage>"
-    When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
+    When Navigate to my work -> my Alerts -> my active Alerts
     And Search "ToBeInvestigated"
     And Link to current case "<Errormessage>"
 
@@ -2005,10 +2005,10 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-26411 @TMENDURE-38462 @Sprint-120 @Regression
   Scenario Outline: 01_Island TL and Island Techops users doesn't have close-non suspicious Key Actions. AML-Manual Alert with New status
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link customer to Alert "<CustomerID>","<SuccessMessage>"
-    Then CloseAlertAsNoNSuspicious1
+    Then Close Alert as non suspicious1
     And Verify Alert audit details "Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
     And Logout
 
@@ -2020,11 +2020,11 @@ Feature: Validate the navigations of Netreveal application
   #@LBGAML-26411 @TMENDURE-38462 @Sprint-120 @Regression
   Scenario Outline: 02_Island TL and Island Techops users doesn't have close-non suspicious Key Actions. AML-Manual Alert with To Be Investigated status
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToBackOfficeAndSubjectsAndCustomers
-    And Search Customer by"<CustomerName>","<CustomerType>"
-    And CreateNewAlertOnCustomerViaCustomerDetails
+    When Navigate to back office -> subjects -> customers
+    And Search customer by "<CustomerName>","<CustomerType>"
+    And Create new Alert on customer via customer details
     And ToBeInvestigated
-    Then CloseAlertAsNoNSuspicious1
+    Then Close Alert as non suspicious1
     And Verify Alert audit details "Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
     And Logout
 
@@ -2036,11 +2036,11 @@ Feature: Validate the navigations of Netreveal application
   #@LBGAML-26411 @TMENDURE-38462 @Sprint-120 @Regression
   Scenario Outline: 03_Island TL and Island Techops users doesn't have close-non suspicious Key Actions. AML-Manual Alert with Triage status
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link customer to Alert "<CustomerID>","<SuccessMessage>"
-    And AssignMyAlerts "<username>"," "
-    Then CloseAlertAsNoNSuspicious1
+    And Assign my Alerts "<username>"," "
+    Then Close Alert as non suspicious1
     And Verify Alert audit details "Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
     And Logout
 
@@ -2052,11 +2052,11 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-26411 @TMENDURE-38462 @Sprint-120 @Regression
   Scenario Outline: 04_Island TL and Island Techops users doesn't have close-non suspicious Key Actions. AML-Manual Alert with New status
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<Status>","<AlertTypeOrSubType>","<AlertOrgUnit>"
     And Open Alert
     And ToBeInvestigated
-    Then CloseAlertAsNoNSuspicious1
+    Then Close Alert as non suspicious1
     And Verify Alert audit details "Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
     And Logout
 
@@ -2067,9 +2067,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-26361 @TMENDURE-39743 @Sprint-113 @Sprint-120
   Scenario Outline: Island user_Customer Management Category field comes in Case Management section
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyCasesAndCreateCase
-    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
-    Then verify CustomerManagementCategory dropdown values
+    When Navigate to my work -> my cases -> create case
+    And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    Then Verify customer management category dropdown values
     And Logout
 
     Examples: 
@@ -2081,9 +2081,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-26357 @TMENDURE-39998 @Sprint-113 @Sprint-120
   Scenario Outline: Island Case goes to 'AML Decision Completed- Closed' status
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyCasesAndCreateCase
-    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
-    And CloseAlertAsNoNSuspicious1
+    When Navigate to my work -> my cases -> create case
+    And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    And Close Alert as non suspicious1
     And Verify Case Audit Log "Close Non-Suspicious","","","<user>","Under Investigation","Closed","Closed as Non-Suspicious"
     And Logout
 
@@ -2096,13 +2096,13 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-26395 @TMENDURE-40503 @Sprint-121 @Regression
   Scenario Outline: Disclosures count is mismatching in C&C and Search cases.
     Given User logs into Netreveal Application PP SupervisorUKUser
-    When NavigateToGroupWorkAndAllCases
+    When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<status>"
     And Count search case results
-    When NavigateToCommandAndControlAndReportBuilder
+    When Navigate to command and control -> report builder
     And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","<DataSource>","<Category>","<Dimension>","<Metric>","<Series>","<GraphType>"
     And On Detailed View tab verify All Sections are displayed
-    And ExportDetailedView
+    And Export detailed view
     And Logout
 
     Examples: 
@@ -2115,12 +2115,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-1 @S126-Olway @LBGAML-28566-1 @DisclosureFilingManualWithoutHybrid-1
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
     And Link to new case "<SuccessMessage>"
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    When Navigate to back office -> subjects -> associated parties
+    And Create personal associated party "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
     And Link created associated party to case
     And Create disclosure
     Then Verify whether "<KeyAction>" is present
@@ -2150,9 +2150,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-2 @S126-Olway @LBGAML-28566-2 @DisclosureFilingManualWithoutHybrid-2
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
@@ -2165,13 +2165,13 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-3 @S126-Olway @LBGAML-28566-3 @DisclosureFilingManualWithoutHybrid-3
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     Then Verify case status "Reported and Closed"
     And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And Searh for the alert with Alert ID "<FolderName>"
+    When Navigate to group work -> all Alerts -> search all Alerts
+    And Search for Alert with Alert ID from JSON folder "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked-Reported"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked-Reported"
@@ -2186,12 +2186,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-1 @S126-Olway @LBGAML-28571-1 @DisclosureFilingManualWithoutHybrid-1
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When Navigate to my work -> my Alerts -> create Alert
+    Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
     When ToBeInvestigated
     And Link to new case "<SuccessMessage>"
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    When Navigate to back office -> subjects -> associated parties
+    And Create personal associated party "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
     And Link created associated party to case
     And Create disclosure
     Then Verify whether "<KeyAction>" is present
@@ -2222,9 +2222,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-2 @S126-Olway @LBGAML-28571-2 @DisclosureFilingManualWithoutHybrid-2
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "DAML Awaiting Decision"
@@ -2237,13 +2237,13 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-3 @S126-Olway @LBGAML-28571-3 @DisclosureFilingManualWithoutHybrid-3
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     Then Verify case status "Reported and Closed"
     And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And Searh for the alert with Alert ID "<FolderName>"
+    When Navigate to group work -> all Alerts -> search all Alerts
+    And Search for Alert with Alert ID from JSON folder "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked-Reported"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked-Reported"
@@ -2258,12 +2258,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-1 @S126-Olway @LBGAML-28569-1 @DisclosureFilingManualWithoutHybrid-1
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
     And Link to new case "<SuccessMessage>"
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    When Navigate to back office -> subjects -> associated parties
+    And Create personal associated party "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
     And Link created associated party to case
     And Create disclosure
     Then Verify whether "<KeyAction>" is present
@@ -2285,9 +2285,9 @@ Feature: Validate the navigations of Netreveal application
     And Verify whether Alert status is displayed as linked
     And Logout
     Given User logs into Netreveal Application"<UserName2>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder
+    And Select case ID from search results
     And Select content disclosures from case details
     And Click Edit button and click Rework button to complete workflow "<SuccessMessage>"
     Then Verify whether "<KeyAction>" is present
@@ -2305,9 +2305,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-2 @S126-Olway @LBGAML-28569-2 @DisclosureFilingManualWithoutHybrid-2
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
@@ -2321,13 +2321,13 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-3 @S126-Olway @LBGAML-28569-3 @DisclosureFilingManualWithoutHybrid-3
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     Then Verify case status "Reported and Closed"
     And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And Searh for the alert with Alert ID "<FolderName>"
+    When Navigate to group work -> all Alerts -> search all Alerts
+    And Search for Alert with Alert ID from JSON folder "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked-Reported"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked-Reported"
@@ -2342,12 +2342,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-1 @S126-Olway @LBGAML-28573-1 @DisclosureFilingManualWithHybrid-1
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
     And Link to new case "<SuccessMessage>"
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    When Navigate to back office -> subjects -> associated parties
+    And Create personal associated party "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
     And Link created associated party to case
     And Create disclosure
     Then Verify whether "<KeyAction>" is present
@@ -2377,9 +2377,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-2 @S126-Olway @LBGAML-28573-2 @DisclosureFilingManualWithHybrid-2
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
@@ -2392,13 +2392,13 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-3 @S126-Olway @LBGAML-28573-3 @DisclosureFilingManualWithHybrid-3
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     Then Verify case status "Reported and Closed"
     And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And Searh for the alert with Alert ID "<FolderName>"
+    When Navigate to group work -> all Alerts -> search all Alerts
+    And Search for Alert with Alert ID from JSON folder "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked-Reported"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked-Reported"
@@ -2412,12 +2412,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-1 @S126-Olway @LBGAML-28589-1 @DisclosureFilingManualWithHybrid-1
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
     And Link to new case "<SuccessMessage>"
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    When Navigate to back office -> subjects -> associated parties
+    And Create personal associated party "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
     And Link created associated party to case
     And Create disclosure
     Then Verify whether "<KeyAction>" is present
@@ -2439,9 +2439,9 @@ Feature: Validate the navigations of Netreveal application
     And Verify whether Alert status is displayed as linked
     And Logout
     Given User logs into Netreveal Application"<UserName2>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder
+    And Select case ID from search results
     And Select content disclosures from case details
     And Click Edit button and click Rework button to complete workflow "<SuccessMessage>"
     Then Verify whether "<KeyAction>" is present
@@ -2459,9 +2459,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-2 @S126-Olway @LBGAML-28589-2 @DisclosureFilingManualWithHybrid-2
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
@@ -2475,13 +2475,13 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-3 @S126-Olway @LBGAML-28589-3 @DisclosureFilingManualWithHybrid-3
   Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     Then Verify case status "Reported and Closed - No Exits: Key Actions"
     And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And Searh for the alert with Alert ID "<FolderName>"
+    When Navigate to group work -> all Alerts -> search all Alerts
+    And Search for Alert with Alert ID from JSON folder "<FolderName>"
     Then Verify Alert status in matching Alerts "No Exits"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked Reported - No Exits"
@@ -2496,12 +2496,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-1 @S126-Olway @LBGAML-28605-1 @DisclosureFilingManualWithHybrid-1
   Scenario Outline: At Least 1 Exit Route_l2investigatoruk_Disclosure Filing_Manual_with Hybrid_Customer Decision Complete (At Least 1 Exit) auto action verification
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
     And Link to new case "<SuccessMessage>"
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    When Navigate to back office -> subjects -> associated parties
+    And Create personal associated party "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
     And Link created associated party to case
     And Create disclosure
     Then Verify whether "<KeyAction>" is present
@@ -2531,9 +2531,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-2 @S126-Olway @LBGAML-28605-2 @DisclosureFilingManualWithHybrid-2
   Scenario Outline: At Least 1 Exit Route_l2investigatoruk_Disclosure Filing_Manual_with Hybrid_Customer Decision Complete (At Least 1 Exit) auto action verification
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
@@ -2546,13 +2546,13 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-3 @S126-Olway @LBGAML-28605-3 @DisclosureFilingManualWithHybrid-3
   Scenario Outline: At Least 1 Exit Route_l2investigatoruk_Disclosure Filing_Manual_with Hybrid_Customer Decision Complete (At Least 1 Exit) auto action verification
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     Then Verify case status "Customer Management Decisioning - Reported Pending Exit: Key Actions"
     And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And Searh for the alert with Alert ID "<FolderName>"
+    When Navigate to group work -> all Alerts -> search all Alerts
+    And Search for Alert with Alert ID from JSON folder "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked"
@@ -2566,12 +2566,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-1 @S126-Olway @LBGAML-28614-1 @DisclosureFilingManualWithHybrid-1
   Scenario Outline: At Least 1 Exit Route_l1investigatoruk_Disclosure Filing_Manual_with Hybridbasic
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
     And Link to new case "<SuccessMessage>"
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    When Navigate to back office -> subjects -> associated parties
+    And Create personal associated party "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
     And Link created associated party to case
     And Create disclosure
     Then Verify whether "<KeyAction>" is present
@@ -2593,9 +2593,9 @@ Feature: Validate the navigations of Netreveal application
     And Verify whether Alert status is displayed as linked
     And Logout
     Given User logs into Netreveal Application"<UserName2>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder
+    And Select case ID from search results
     And Select content disclosures from case details
     And Click Edit button and click Rework button to complete workflow "<SuccessMessage>"
     Then Verify whether "<KeyAction>" is present
@@ -2613,9 +2613,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-2 @S126-Olway @LBGAML-28614-2 @DisclosureFilingManualWithHybrid-2
   Scenario Outline: At Least 1 Exit Route_l1investigatoruk_Disclosure Filing_Manual_with Hybridbasic
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     And Select content disclosures from case details
     Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
@@ -2628,13 +2628,13 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28221-3 @S126-Olway @LBGAML-28614-3 @DisclosureFilingManualWithHybrid-3
   Scenario Outline: At Least 1 Exit Route_l1investigatoruk_Disclosure Filing_Manual_with Hybridbasic
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     Then Verify case status "Customer Management Decisioning - Reported Pending Exit: Key Actions"
     And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And Searh for the alert with Alert ID "<FolderName>"
+    When Navigate to group work -> all Alerts -> search all Alerts
+    And Search for Alert with Alert ID from JSON folder "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked"
@@ -2648,12 +2648,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28223-1 @S126-Olway @LBGAML-28594-1 @DisclosureFilingAutoWithHybrid-1
   Scenario Outline: All Maintained Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic_4
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
     And Link to new case "<SuccessMessage>"
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    When Navigate to back office -> subjects -> associated parties
+    And Create personal associated party "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
     And Link created associated party to case
     And Create disclosure
     Then Verify whether "<KeyAction>" is present
@@ -2681,9 +2681,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28223-2 @S126-Olway @LBGAML-28594-2 @DisclosureFilingAutoWithHybrid-2
   Scenario Outline: All Maintained Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic_4
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
     And Logout
 
@@ -2695,13 +2695,13 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28223-3 @S126-Olway @LBGAML-28594-3 @DisclosureFilingAutoWithHybrid-3
   Scenario Outline: All Maintained Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic_4
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     Then Verify case status "Reported and Closed - No Exits: Key Actions"
     And Verify case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And Searh for the alert with Alert ID "<FolderName>"
+    When Navigate to group work -> all Alerts -> search all Alerts
+    And Search for Alert with Alert ID from JSON folder "<FolderName>"
     Then Verify Alert status in matching Alerts "Linked Reported - No Exits"
     When Select Alert ID from search results
     Then Verify Alert audit log details "Linked Reported - No Exits"
@@ -2716,12 +2716,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28223-1 @S126-Olway @LBGAML-28580-1 @DisclosureFilingAutoWithHybrid-1
   Scenario Outline: Manage Customer(s) Route_l2investigatoruk_Disclosure Filing_Auto_with Hybrid Basic
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
     And Link to new case "<SuccessMessage>"
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    When Navigate to back office -> subjects -> associated parties
+    And Create personal associated party "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
     And Link created associated party to case
     And Create disclosure
     Then Verify whether "<KeyAction>" is not displayed
@@ -2745,9 +2745,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28223-2 @S126-Olway @LBGAML-28580-2 @DisclosureFilingAutoWithHybrid-2
   Scenario Outline: All Maintained Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic_4
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
     And Logout
 
@@ -2759,12 +2759,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28223-3 @S126-Olway @LBGAML-28580-3 @DisclosureFilingAutoWithHybrid-3
   Scenario Outline: All Maintained Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic_4
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     Then Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And Searh for the alert with Alert ID "<FolderName>"
+    When Navigate to group work -> all Alerts -> search all Alerts
+    And Search for Alert with Alert ID from JSON folder "<FolderName>"
     And Select Alert ID from search results
     And Verify whether Alert status is displayed as linked
     And Logout
@@ -2777,12 +2777,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28223-1 @S126-Olway @LBGAML-28583-1 @DisclosureFilingAutoWithHybrid-1
   Scenario Outline: Manage Customer(s) Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Navigate to my work -> my Alerts -> create Alert
+    Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
     And Link to new case "<SuccessMessage>"
-    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    When Navigate to back office -> subjects -> associated parties
+    And Create personal associated party "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
     And Link created associated party to case
     And Create disclosure
     Then Verify whether "<KeyAction>" is not displayed
@@ -2806,9 +2806,9 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28223-2 @S126-Olway @LBGAML-28583-2 @DisclosureFilingAutoWithHybrid-2
   Scenario Outline: Manage Customer(s) Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic
 		Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
     And Logout
 
@@ -2820,12 +2820,12 @@ Feature: Validate the navigations of Netreveal application
   @LBGAML-28223-3 @S126-Olway @LBGAML-28583-3 @DisclosureFilingAutoWithHybrid-3
   Scenario Outline: Manage Customer(s) Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic
     Given User logs into Netreveal Application"<UserName>"
-    When NavigateToGroupWorkAndAllCases
-    And Search for the case with Case ID "<FolderName>"
-    And Select the case id from search results
+    When Navigate to group work -> all cases
+    And Search for the case with Case ID from JSON folder "<FolderName>"
+    And Select case ID from search results
     Then Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
-    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And Searh for the alert with Alert ID "<FolderName>"
+    When Navigate to group work -> all Alerts -> search all Alerts
+    And Search for Alert with Alert ID from JSON folder "<FolderName>"
     And Select Alert ID from search results
     And Verify whether Alert status is displayed as linked
     And Logout

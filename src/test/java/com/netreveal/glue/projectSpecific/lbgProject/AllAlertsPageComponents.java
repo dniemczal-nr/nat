@@ -816,7 +816,7 @@ public class AllAlertsPageComponents extends Common {
         String actualStatus = Element.getText(AllAlertsPage.valAlertKeyActions).split(":")[0];
         if (actualStatus.equals("New")) {
             CreateAlertPageComponents a = new CreateAlertPageComponents();
-            a.AssignAlert("AutomationUAT SupervisorUK");
+            a.assignAlert("AutomationUAT SupervisorUK");
             linkAlertToNewCase();
         } else if (actualStatus.equals("Triage")) {
             if (Element.IsDisplayed(AllAlertsPage.buttonLinkToNewCase)) {
@@ -853,7 +853,7 @@ public class AllAlertsPageComponents extends Common {
             }
             Element.enterText(AllAlertsPage.textAreaComment, "comments", "Test Comments");
             Element.click(AllAlertsPage.buttonSave, "save");
-            CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase("Automation Case Name",
+            CreateCasePageComponents.verifyMandatoryFieldsAndCreateCase("Automation Case Name",
                     "Automation Case Description", "United Kingdom", "AML - Suspicious Activity",
                     "CFG-20009 - Workflow action completed.");
         } catch (Exception e) {
@@ -941,7 +941,7 @@ public class AllAlertsPageComponents extends Common {
         String actualStatus = Element.getText(AllAlertsPage.tabAlertKeyActions).split(":")[0];
         if (actualStatus.equals("New")) {
             CreateAlertPageComponents a = new CreateAlertPageComponents();
-            a.AssignAlert("AutomationUAT SupervisorUK");
+            a.assignAlert("AutomationUAT SupervisorUK");
         }
         Actions action = new Actions(driver);
         WebElement collapsibleBtn = AllAlertsPage.tabAlertKeyActions;
@@ -1040,7 +1040,7 @@ public class AllAlertsPageComponents extends Common {
         String actualStatus = Element.getText(AllAlertsPage.tabAlertKeyActions).split(":")[0];
         if (actualStatus.equals("New")) {
             CreateAlertPageComponents a = new CreateAlertPageComponents();
-            a.AssignAlert("AutomationUAT SupervisorUK");
+            a.assignAlert("AutomationUAT SupervisorUK");
         }
         Actions action = new Actions(driver);
         WebElement collapsibleBtn = AllAlertsPage.tabAlertKeyActions;
@@ -2895,7 +2895,7 @@ public class AllAlertsPageComponents extends Common {
                     WebElement collapsibleBtn = AllAlertsPage.tabAlertKeyActions;
                     action.moveToElement(collapsibleBtn).build().perform();
                     Thread.sleep(1000);
-                    Element.click(AllAlertsPage.btn_CloseAs_Non_Suspicious, "Close As Non Suspicious");
+                    Element.click(AllAlertsPage.buttonCloseAsNonSuspicious, "Close As Non Suspicious");
                     Element.enterText(AllAlertsPage.textAreaComment, "comments", "Test Comments");
                     Element.click(AllAlertsPage.buttonSave, "save");
                     Element.verifyText(AllAlertsPage.labelNotificationSuccessMessage, " Workflow Action",
@@ -3317,8 +3317,8 @@ public class AllAlertsPageComponents extends Common {
     public void verifyCreateAlertOnSelectedCounterpartyIconValues() throws Throwable {
         try {
             Element.scrolldown();
-            Element.click(CounterPartiesPage.tabAlert, "Alert");
-            Element.MouseOver(CounterPartiesPage.buttonCreateAlertOnCounterparty, "Quick Create Alert Icon");
+            Element.click(CounterpartiesPage.tabAlert, "Alert");
+            Element.MouseOver(CounterpartiesPage.buttonCreateAlertOnCounterparty, "Quick Create Alert Icon");
             List<WebElement> elements = Element.GetListOfAllElements(
                     By.xpath("//a[contains(@id,'EIM_EntityDetails_ToolbarLBG_AML_')]//span[contains(text(),'AML')]"));
             List<String> actualValues = new ArrayList<>();
@@ -3337,7 +3337,7 @@ public class AllAlertsPageComponents extends Common {
     @Then("^Verify create Alert on selected account icon values$")
     public void verifyCreateAlertOnSelectedAccountIconValues() throws Throwable {
         Element.scrolldown();
-        Element.click(CounterPartiesPage.tabAlert, "Alert");
+        Element.click(CounterpartiesPage.tabAlert, "Alert");
         Element.MouseOver(AccountsPage.imgButtonCreateAlertForSelectedAccounts, "Quick Create Alert Icon");
         List<WebElement> elements = Element.GetListOfAllElements(
                 By.xpath("//a[contains(@id,'LBG_EIM_InvestigatAlertLinkAccounts')]//span[contains(text(),'AML')]"));
@@ -3530,7 +3530,7 @@ public class AllAlertsPageComponents extends Common {
         } else {
             fail("Alert search resutls are not displayed");
         }
-        if (Element.IsDisplayed(CustomersPage.counterPartyErrorText)) {
+        if (Element.IsDisplayed(CustomersPage.counterpartyErrorText)) {
             fail("Error message displayed for the alert search");
         }
     }
@@ -3614,15 +3614,15 @@ public class AllAlertsPageComponents extends Common {
         }
         if ((graph.equalsIgnoreCase("FMAlertsDashboard")) || (graph.equalsIgnoreCase("CBAlertsDashboard")) || (graph.equalsIgnoreCase("AutoTMAllAlertsDashboard")) || (graph.equalsIgnoreCase("ManualSARAlertsDashboard"))) {
             Element.scrolldown();
-            String intialFMAlertCount = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
+            String initialFMAlertCount = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
             Element.click(AllAlertsPage.graphNoQueueFMAlertDash, "no queue type graph");
             Element.waitFor(2000);
             String alertFMCountAfterUpdate = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
-            if (!intialFMAlertCount.equalsIgnoreCase(alertFMCountAfterUpdate)) {
+            if (!initialFMAlertCount.equalsIgnoreCase(alertFMCountAfterUpdate)) {
                 Allure.step("Values are getting updated by graph selection");
                 Element.click(AllAlertsPage.resetCustomerTyperChart, "Reset Customer type graph");
                 String alertFMCountAfterUpdateTwo = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
-                if (intialFMAlertCount.equalsIgnoreCase(alertFMCountAfterUpdateTwo)) {
+                if (initialFMAlertCount.equalsIgnoreCase(alertFMCountAfterUpdateTwo)) {
                     Allure.step("Values are getting updated by graph selection");
                     Element.click(AllAlertsPage.resetCustomerTyperChart, "Reset Customer type graph");
                 } else {
@@ -3634,15 +3634,15 @@ public class AllAlertsPageComponents extends Common {
         }
         if (graph.equalsIgnoreCase("DetectionDashboard")) {
             Element.scrolldown();
-            String intialCount = Element.getText(AllAlertsPage.getTotalRecordCount);
+            String initialCount = Element.getText(AllAlertsPage.getTotalRecordCount);
             Element.click(AllAlertsPage.graphHighRiskInstrumentDetectionboard, "High Risk instrument");
             Element.waitFor(2000);
             String CountAfterUpdate = Element.getText(AllAlertsPage.getTotalRecordCount);
-            if (!intialCount.equalsIgnoreCase(CountAfterUpdate)) {
+            if (!initialCount.equalsIgnoreCase(CountAfterUpdate)) {
                 Allure.step("Values are getting updated by graph selection");
                 Element.click(AllAlertsPage.resetDetectionGraphDetectinoDashboard, "Reset Detection graph");
                 String CountAfterUpdateTwo = Element.getText(AllAlertsPage.getTotalRecordCount);
-                if (intialCount.equalsIgnoreCase(CountAfterUpdateTwo)) {
+                if (initialCount.equalsIgnoreCase(CountAfterUpdateTwo)) {
                     Allure.step("Values are getting updated by graph selection");
                     Element.click(AllAlertsPage.resetStatusGraphConsentCase, "Reset Customer type graph");
                 } else {
@@ -3773,7 +3773,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.selectCheckBox, "Checkbox");
         Element.click(AllAlertsPage.createNewAlertFromCUstomer, "Create New Alert");
         CreateAlertPageComponents createAlert = new CreateAlertPageComponents();
-        createAlert.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit, reportingSortCode, e2e,
+        createAlert.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit, reportingSortCode, e2e,
                 category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau, consent);
     }
 
@@ -3804,7 +3804,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.selectCheckBox, "Checkbox");
         Element.click(AllAlertsPage.createNewAlertFromTransaction, "Create New Alert");
         CreateAlertPageComponents createAlert = new CreateAlertPageComponents();
-        createAlert.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit, reportingSortCode, e2e,
+        createAlert.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit, reportingSortCode, e2e,
                 category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau, consent);
     }
 
@@ -3830,9 +3830,9 @@ public class AllAlertsPageComponents extends Common {
         Element.waitFor(2000);
         Element.click(CustomersPage.buttonClear, "Clear");
         if (id.equals("")) {
-            Element.enterText(CounterPartiesPage.inputCounterpartyId, "Counterparty ID", Constants.originatorId);
+            Element.enterText(CounterpartiesPage.inputCounterpartyId, "Counterparty ID", Constants.originatorId);
         } else {
-            Element.enterText(CounterPartiesPage.inputCounterpartyId, "Counterparty ID", id);
+            Element.enterText(CounterpartiesPage.inputCounterpartyId, "Counterparty ID", id);
         }
         if (Element.IsDisplayed(AllCasesPage.expandSupplementary)) {
             Element.click(AllCasesPage.expandSupplementary, "expand supplementary plus button");
@@ -3881,7 +3881,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.selectCheckBox, "Checkbox");
         Element.click(AllAlertsPage.createNewAlertFromSelectCards, "Create New Alert");
         CreateAlertPageComponents createAlert = new CreateAlertPageComponents();
-        createAlert.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit, reportingSortCode, e2e,
+        createAlert.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit, reportingSortCode, e2e,
                 category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau, consent);
     }
 
@@ -4004,7 +4004,7 @@ public class AllAlertsPageComponents extends Common {
 
     @Then("^Verify whether the Alert details are loaded without any error message$")
     public void verifyAlertDetailsLoadedWithoutErrorMessage() {
-        if (Element.IsDisplayed(CustomersPage.counterPartyErrorText)) {
+        if (Element.IsDisplayed(CustomersPage.counterpartyErrorText)) {
             assertTrue(false);
         }
         String Header = Element.getText(AllAlertsPage.alertDetailsHeader);
@@ -4092,7 +4092,7 @@ public class AllAlertsPageComponents extends Common {
     @When("^Link to current Alert$")
     public void linkToCurrentAlert() {
         Element.click(AllAlertsPage.mainActionButton, "Main Action Button");
-        Element.click(AllAlertsPage.linktoCurrentAlert, "Linkto Current Alert");
+        Element.click(AllAlertsPage.linkToCurrentAlert, "Linkto Current Alert");
     }
 
     @Then("^Verify no error message is displayed$")
@@ -4251,7 +4251,7 @@ public class AllAlertsPageComponents extends Common {
         if (!(driver.findElement(By.xpath(alertDetails)).isDisplayed())) {
             fail("AP details not present");
         }
-        Element.click(AllAlertsPage.backToconsentAlert, "back navigation");
+        Element.click(AllAlertsPage.backToConsentAlert, "back navigation");
         Element.waitFor(1000);
     }
 
@@ -4286,7 +4286,7 @@ public class AllAlertsPageComponents extends Common {
         if (driver.findElement(By.xpath(cusDtls)).isDisplayed()) {
             fail("Customer details not present");
         }
-        Element.click(AllAlertsPage.backToconsentAlert, "back navigation");
+        Element.click(AllAlertsPage.backToConsentAlert, "back navigation");
         Element.waitFor(1000);
     }
 }

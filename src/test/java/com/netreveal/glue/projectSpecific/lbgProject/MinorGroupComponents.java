@@ -28,68 +28,68 @@ import io.cucumber.java.en.When;
 //import SeleniumHelper.SeleniumHelper;
 
 public class MinorGroupComponents extends Common{
-	
-	@Then("^CreateMinorGroupAndVerify \"([^\\\"]*)\"$")
-	public static  String CreateMinorGroupAndVerify(String SuccessMessage) throws InterruptedException
-	{
-		String groupname="";
-		if(Constants.currentUserRole.equals("InvestigatorL2UK")||Constants.currentUserRole.equals("SupervisorUK")||Constants.currentUserRole.equals("FrontLineManagerrUK"))
-		{
-			if(Element.IsDisplayed(MinorGroupPage.button_Save_Disabled))
-			{
-				Allure.step("Mininor group creation Save button disabled for the user");
-				
-	              // CRAFT_Report.LogInfo("Validate minor group Creation","Mininor group creation Save button disabled for the user", Status.PASS);
-			}
-			else{
-				
-				fail("Mininor group creation Save button enabled for  the user");
-	               //CRAFT_Report.LogInfo("Validate minor group Creation","Mininor group creation Save button enabled for  the user", Status.FAIL);
-			}
-		}
-		else
-		{
-		 groupname="Minor Group "+System.currentTimeMillis();
-		Element.enterText(MinorGroupPage.input_Name, "Minor Group Name", groupname);
-		Element.click(MinorGroupPage.button_Save, "Save");
-		Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", SuccessMessage);
-		
-		}
-		return groupname;
-		
-	}
-	
-	@Then("^AssignMinorGroup$")
-	public static void AssignMinorGroup() throws InterruptedException{
+
+    @Then("^CreateMinorGroupAndVerify \"([^\\\"]*)\"$")
+    public static  String CreateMinorGroupAndVerify(String SuccessMessage) throws InterruptedException
+    {
+        String groupname="";
+        if(Constants.currentUserRole.equals("InvestigatorL2UK")||Constants.currentUserRole.equals("SupervisorUK")||Constants.currentUserRole.equals("FrontLineManagerrUK"))
+        {
+            if(Element.IsDisplayed(MinorGroupPage.button_Save_Disabled))
+            {
+                Allure.step("Mininor group creation Save button disabled for the user");
+
+                  // CRAFT_Report.LogInfo("Validate minor group Creation","Mininor group creation Save button disabled for the user", Status.PASS);
+            }
+            else{
+
+                fail("Mininor group creation Save button enabled for  the user");
+                   //CRAFT_Report.LogInfo("Validate minor group Creation","Mininor group creation Save button enabled for  the user", Status.FAIL);
+            }
+        }
+        else
+        {
+         groupname="Minor Group "+System.currentTimeMillis();
+        Element.enterText(MinorGroupPage.input_Name, "Minor Group Name", groupname);
+        Element.click(MinorGroupPage.button_Save, "Save");
+        Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", SuccessMessage);
+
+        }
+        return groupname;
+
+    }
+
+    @Then("^AssignMinorGroup$")
+    public static void AssignMinorGroup() throws InterruptedException{
         if (Element.IsDisplayed(MinorGroupPage.button_Assign) ){
                
-        	
-        	fail("Assign button is available to the user");
-        	//CRAFT_Report.LogInfo("Verify Assign Key Action is unavailable","Assign button is available to the user", Status.FAIL);
+
+            fail("Assign button is available to the user");
+            //CRAFT_Report.LogInfo("Verify Assign Key Action is unavailable","Assign button is available to the user", Status.FAIL);
         }
         else {
-        	
-        	Allure.step("No Assign button is available to the user");
+
+            Allure.step("No Assign button is available to the user");
                //CRAFT_Report.LogInfo("Verify Assign Key Action is unavailable","No Assign button is available to the user", Status.PASS);
         }
  }
-	
-	@Then("^CloseMinorGroup$")
-	public static void CloseMinorGroup() throws InterruptedException{
+
+    @Then("^CloseMinorGroup$")
+    public static void CloseMinorGroup() throws InterruptedException{
         if (Element.IsDisplayed(MinorGroupPage.button_Close) ){
-        	
-        	fail("Close button is available to the user");
+
+            fail("Close button is available to the user");
                //CRAFT_Report.LogInfo("Verify Close Key Action is unavailable","Close button is available to the user", Status.FAIL);
         }
         else {
-        	Allure.step("No Close button is available to the user"); 
+            Allure.step("No Close button is available to the user");
         
-        	//CRAFT_Report.LogInfo("Verify Close Key Action is unavailable","No Close button is available to the user", Status.PASS);
+            //CRAFT_Report.LogInfo("Verify Close Key Action is unavailable","No Close button is available to the user", Status.PASS);
         }
  }
-	
-	@When("^SelectThreeMinorGroupsFromSearchResult$")
-	public void SelectThreeMinorGroupsFromSearchResult()
+
+    @When("^SelectThreeMinorGroupsFromSearchResult$")
+    public void SelectThreeMinorGroupsFromSearchResult()
     {
            List<WebElement> minor_group_checkbox_list=Element.GetListOfAllElements(MinorGroupPage.table_column_checkBox);
            List<WebElement> minor_group_name_list=Element.GetListOfAllElements(MinorGroupPage.tablecell_MinorGroupName);
@@ -102,31 +102,31 @@ public class MinorGroupComponents extends Common{
            }
            
     }
-	
-	@Then("^AssignMinorGroupMassAction$")
-	public static void AssignMinorGroupMassAction() throws InterruptedException{
+
+    @Then("^AssignMinorGroupMassAction$")
+    public static void AssignMinorGroupMassAction() throws InterruptedException{
         if (Element.IsDisplayed(MinorGroupPage.button_Mass_Assign)  ){
-        	
-        	 if (!Element.IsDisplayed(MinorGroupPage.button_Mass_Assign_disabled)  ){
+
+             if (!Element.IsDisplayed(MinorGroupPage.button_Mass_Assign_disabled)  ){
                  
-        		 fail("Assign button is available to the user");
-        		 //CRAFT_Report.LogInfo("Verify Assign button is unavailable","Assign button is available to the user", Status.FAIL);
-        	 }
-        	 else
-        	 {
-        		 
-        		 Allure.step("Assign is disabled for the user");
-        		 //CRAFT_Report.LogInfo("Verify Assign button is disabled","Assign is disabled for the user", Status.PASS);
-        	 }
+                 fail("Assign button is available to the user");
+                 //CRAFT_Report.LogInfo("Verify Assign button is unavailable","Assign button is available to the user", Status.FAIL);
+             }
+             else
+             {
+
+                 Allure.step("Assign is disabled for the user");
+                 //CRAFT_Report.LogInfo("Verify Assign button is disabled","Assign is disabled for the user", Status.PASS);
+             }
         }
         else {
                
-        	Allure.step("Assign is available for the user");
-        	//CRAFT_Report.LogInfo("Verify Assign button is unavailable","Assign is available for the user", Status.PASS);
+            Allure.step("Assign is available for the user");
+            //CRAFT_Report.LogInfo("Verify Assign button is unavailable","Assign is available for the user", Status.PASS);
         }
  }
 
 
-	
+
 
 }

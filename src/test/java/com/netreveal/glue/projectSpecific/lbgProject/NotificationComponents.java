@@ -27,9 +27,9 @@ import io.cucumber.java.en.When;
 //import SupportLibraries.CRAFT_Report.Status;
 
 public class NotificationComponents {
-	
-	@When("^DeleteNotification \"([^\\\"]*)\"$")
-	public void DeleteNotification(String SuccessMessage){
+
+    @When("^DeleteNotification \"([^\\\"]*)\"$")
+    public void DeleteNotification(String SuccessMessage){
         Element.click(NotificationPage.imgButtonMyNotifications, "My Notifications ");
         Constants.notificationMessage =Element.getText(NotificationPage.table_cell_NotificationText);
         Element.click(NotificationPage.table_cell_NotificationText, "Notification " + Constants.notificationMessage);
@@ -39,20 +39,20 @@ public class NotificationComponents {
         //need to verify notification appears in deleted items.
         }
 
-	@When("^PermanetlyDeleteNotification \"([^\\\"]*)\"$")
-	public void PermanetlyDeleteNotification(String SuccessMessage){
-		Element.click(NotificationPage.imgButtonMyNotifications, "My Notifications ");
-		Element.click(NotificationPage.button_DeletedItems, "Go to deleted items");
-		Constants.notificationMessage =Element.getText(NotificationPage.table_cell_NotificationText);
-		Element.click(NotificationPage.table_cell_NotificationText, "Notification " + Constants.notificationMessage);
-		Element.click(NotificationPage.button_DeletePerm, "delete Permentely");
-		Element.verifyText(AllAlertsPage.labelSuccessMessage, " Workflow Action", SuccessMessage);
+    @When("^PermanetlyDeleteNotification \"([^\\\"]*)\"$")
+    public void PermanetlyDeleteNotification(String SuccessMessage){
+        Element.click(NotificationPage.imgButtonMyNotifications, "My Notifications ");
+        Element.click(NotificationPage.button_DeletedItems, "Go to deleted items");
+        Constants.notificationMessage =Element.getText(NotificationPage.table_cell_NotificationText);
+        Element.click(NotificationPage.table_cell_NotificationText, "Notification " + Constants.notificationMessage);
+        Element.click(NotificationPage.button_DeletePerm, "delete Permentely");
+        Element.verifyText(AllAlertsPage.labelSuccessMessage, " Workflow Action", SuccessMessage);
 
-	}
+    }
 
-	
-	@When("^UnDeleteNotification \"([^\\\"]*)\"$")
-	public void UnDeleteNotification(String SuccessMessage){
+
+    @When("^UnDeleteNotification \"([^\\\"]*)\"$")
+    public void UnDeleteNotification(String SuccessMessage){
         Element.click(NotificationPage.imgButtonMyNotifications, "My Notifications ");
         Element.click(NotificationPage.button_DeletedItems, "Go to deleted items");
         Constants.notificationMessage =Element.getText(NotificationPage.table_cell_NotificationText);
@@ -62,83 +62,83 @@ public class NotificationComponents {
         Element.click(NotificationPage.button_Inbox, "Click on Inbox");
         //need to verify undeleted notification appears in inbox.
  }
-	
-	@Then("^ReadNotification$")
-	public void ReadNotification()
-	{
-		List<WebElement> notifilation_texts=Element.GetListOfAllElements(NotificationPage.table_cell_NotificationText);
-		List<WebElement> notifilation_Status=Element.GetListOfAllElements(NotificationPage.table_cell_Status);
 
-		for(int i=0;i<notifilation_texts.size();i++)
-		{
-			String text=notifilation_texts.get(i).getText();
-			
-			if(Constants.notificationMessage.equals(text))
-			{
-				Element.javaScriptClickWebElement(notifilation_texts.get(i), "Notification text:"+text);
-				notifilation_Status=Element.GetListOfAllElements(NotificationPage.table_cell_Status);
-				String status=notifilation_Status.get(i).getText();
-				if(status.equals("Read"))
-				{
-					
-					Allure.step("Notification Marked as Read");
-					//CRAFT_Report.LogInfo("Verify the Notification status", "Notification Marked as Read", Status.PASS);
-				}
-				else
-				{
-					fail("Notification not Marked as Read");
-					
-					//CRAFT_Report.LogInfo("Verify the Notification status", "Notification not Marked as Read", Status.FAIL);	
-				}
-				break;
-			}
-		}
-	}
-	
-	@Then("^MarkNotificationAsUnRead$")
-	public void MarkNotificationAsUnRead()
-	{
-		List<WebElement> notifilation_texts=Element.GetListOfAllElements(NotificationPage.table_cell_NotificationText);
-		List<WebElement> notifilation_Status=Element.GetListOfAllElements(NotificationPage.table_cell_Status);
+    @Then("^ReadNotification$")
+    public void ReadNotification()
+    {
+        List<WebElement> notifilation_texts=Element.GetListOfAllElements(NotificationPage.table_cell_NotificationText);
+        List<WebElement> notifilation_Status=Element.GetListOfAllElements(NotificationPage.table_cell_Status);
 
-		for(int i=0;i<notifilation_texts.size();i++)
-		{
-			String text=notifilation_texts.get(i).getText();
-			
-			if(Constants.notificationMessage.equals(text))
-			{
-				Element.javaScriptClickWebElement(notifilation_texts.get(i), "Notification text:"+text);
-				notifilation_Status=Element.GetListOfAllElements(NotificationPage.table_cell_Status);
-				String status=notifilation_Status.get(i).getText();
-				if(status.equals("Read"))
-				{
-					Allure.step("Notification Marked as Read");
-					//CRAFT_Report.LogInfo("Verify the Notification status", "Notification Marked as Read", Status.PASS);
-				}
-				else
-				{
-					
-					fail("Notification not Marked as Read");
-					//CRAFT_Report.LogInfo("Verify the Notification status", "Notification not Marked as Read", Status.FAIL);	
-				}
-				Element.click(NotificationPage.button_MarkAsUnreasd, "Mark As Unread");
-				notifilation_Status=Element.GetListOfAllElements(NotificationPage.table_cell_Status);
-				 status=notifilation_Status.get(i).getText();
-				if(status.equals("Unread"))
-				{
-					
-					Allure.step("Notification Marked as Unread");
-					//CRAFT_Report.LogInfo("Verify the Notification status", "Notification Marked as Unread", Status.PASS);
-				}
-				else
-				{
-					
-					fail("Notification not Marked as Unread");
-					//CRAFT_Report.LogInfo("Verify the Notification status", "Notification not Marked as Unread", Status.FAIL);	
-				}
-				break;
-			}
-		}
-	}
+        for(int i=0;i<notifilation_texts.size();i++)
+        {
+            String text=notifilation_texts.get(i).getText();
+
+            if(Constants.notificationMessage.equals(text))
+            {
+                Element.javaScriptClickWebElement(notifilation_texts.get(i), "Notification text:"+text);
+                notifilation_Status=Element.GetListOfAllElements(NotificationPage.table_cell_Status);
+                String status=notifilation_Status.get(i).getText();
+                if(status.equals("Read"))
+                {
+
+                    Allure.step("Notification Marked as Read");
+                    //CRAFT_Report.LogInfo("Verify the Notification status", "Notification Marked as Read", Status.PASS);
+                }
+                else
+                {
+                    fail("Notification not Marked as Read");
+
+                    //CRAFT_Report.LogInfo("Verify the Notification status", "Notification not Marked as Read", Status.FAIL);
+                }
+                break;
+            }
+        }
+    }
+
+    @Then("^MarkNotificationAsUnRead$")
+    public void MarkNotificationAsUnRead()
+    {
+        List<WebElement> notifilation_texts=Element.GetListOfAllElements(NotificationPage.table_cell_NotificationText);
+        List<WebElement> notifilation_Status=Element.GetListOfAllElements(NotificationPage.table_cell_Status);
+
+        for(int i=0;i<notifilation_texts.size();i++)
+        {
+            String text=notifilation_texts.get(i).getText();
+
+            if(Constants.notificationMessage.equals(text))
+            {
+                Element.javaScriptClickWebElement(notifilation_texts.get(i), "Notification text:"+text);
+                notifilation_Status=Element.GetListOfAllElements(NotificationPage.table_cell_Status);
+                String status=notifilation_Status.get(i).getText();
+                if(status.equals("Read"))
+                {
+                    Allure.step("Notification Marked as Read");
+                    //CRAFT_Report.LogInfo("Verify the Notification status", "Notification Marked as Read", Status.PASS);
+                }
+                else
+                {
+
+                    fail("Notification not Marked as Read");
+                    //CRAFT_Report.LogInfo("Verify the Notification status", "Notification not Marked as Read", Status.FAIL);
+                }
+                Element.click(NotificationPage.button_MarkAsUnreasd, "Mark As Unread");
+                notifilation_Status=Element.GetListOfAllElements(NotificationPage.table_cell_Status);
+                 status=notifilation_Status.get(i).getText();
+                if(status.equals("Unread"))
+                {
+
+                    Allure.step("Notification Marked as Unread");
+                    //CRAFT_Report.LogInfo("Verify the Notification status", "Notification Marked as Unread", Status.PASS);
+                }
+                else
+                {
+
+                    fail("Notification not Marked as Unread");
+                    //CRAFT_Report.LogInfo("Verify the Notification status", "Notification not Marked as Unread", Status.FAIL);
+                }
+                break;
+            }
+        }
+    }
 
 }

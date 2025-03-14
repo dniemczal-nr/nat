@@ -572,7 +572,7 @@ public class AllDisclosuresPageComponents extends Common {
         }
         Element.Wait(AllDisclosuresPage.imgButtonAddAccount);
         Element.click(AllDisclosuresPage.imgButtonAddAccount, "Add Account icon");
-        Element.click(AllDisclosuresPage.checkbox_Accounts_table, "Select Account");
+        Element.click(AllDisclosuresPage.checkboxAccountsTable, "Select Account");
         Element.click(AllDisclosuresPage.buttonSelectCheckedAccounts, "Select Checked Accounts");
         if (Element.IsDisplayed(AllDisclosuresPage.expandButtonAccounts)) {
             Element.click(AllDisclosuresPage.expandButtonAccounts, "Account and Transaction Expand button");
@@ -2015,7 +2015,7 @@ public class AllDisclosuresPageComponents extends Common {
         }
         Element.selectByIndex(AllDisclosuresPage.dropdownCountryOfIssue, "CountryOfIssue", 236);
         Element.click(AllDisclosuresPage.buttonValidateAndSave, "Validatesave");
-        String text = Element.getText(CustomersPage.errorMsg);
+        String text = Element.getText(CustomersPage.errorMessage);
         assertTrue(text.contains(
                 "Passport Country of Issue/Nationality has been set as 'United Kingdom', the Passport Number should be defined with exactly 9 digits."));
     }
@@ -2123,7 +2123,7 @@ public class AllDisclosuresPageComponents extends Common {
         driver.findElement(By.xpath("//td[contains(@class,'CUSTOMER_NAME')]//a")).click();
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.scrolldown();
-        Element.click(CustomersPage.img_OtherIdentification, "OtherIdentification");
+        Element.click(CustomersPage.imgOtherIdentification, "OtherIdentification");
         String number = driver.findElement(By.xpath(
                 "//div[@id='EIM_ViewAssociatedInformationOtherIdent']//table//tr[2]//td//span[@class='ab-value ab-read-only ab-text-field']"))
                 .getText().trim();
@@ -2370,8 +2370,8 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.scrolldown();
         Element.scrolldown();
-        if (Element.IsDisplayed(CustomersPage.editOtherStd)) {
-            Element.javaScriptClick(CustomersPage.editOtherStd, "Edit OtherStd");
+        if (Element.IsDisplayed(CustomersPage.editOtherStandard)) {
+            Element.javaScriptClick(CustomersPage.editOtherStandard, "Edit OtherStd");
             assertNotSame(Constants.number, Element.getText(CustomersPage.inputInformationValue));
             Element.clearText(CustomersPage.inputInformationValue);
             Element.enterText(CustomersPage.inputInformationValue, "NIN", nin);
@@ -3448,7 +3448,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Verify error message for exceeding other parties limit$")
     public void verifyErrorMessageForExceedingOtherPartiesLimit() throws Throwable {
         Element.click(AllDisclosuresPage.buttonApprove, "Approve");
-        String text = Element.getText(CustomersPage.errorMsg);
+        String text = Element.getText(CustomersPage.errorMessage);
         assertTrue(text.contains(
                 "WRNDISC034 - Approval failed. Total number of Other Parties linked to the Main Subject in Step 2:Subjects exceeds the maximum limit of 50."));
     }
@@ -3587,7 +3587,7 @@ public class AllDisclosuresPageComponents extends Common {
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
         }
-        String text = Element.getText(CustomersPage.errorMsg);
+        String text = Element.getText(CustomersPage.errorMessage);
         Assert.assertTrue(text.contains("Number is mandatory."));
     }
 
@@ -4596,7 +4596,7 @@ public class AllDisclosuresPageComponents extends Common {
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
         }
-        Element.click(CustomersPage.editOtherStd, "Edit");
+        Element.click(CustomersPage.editOtherStandard, "Edit");
         String Value = Element.getTextByValue(CustomersPage.inputInformationValue);
         assertEquals("1234567", Value);
     }
@@ -4657,7 +4657,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Verify edit tax details \"([^\"]*)\" value is (\\d+) characters long$")
     public void verifyEditTaxDetailsValueIsCharactersLong(String informationValue1, int characterLimit) throws Throwable {
-        Element.click(CustomersPage.editOtherStd, "Edit");
+        Element.click(CustomersPage.editOtherStandard, "Edit");
         Element.enterText(CustomersPage.inputInformationValue, "InformationValue", informationValue1);
         if (Constants.type1 == "") {
             Constants.type1 = informationValue1;
@@ -4669,7 +4669,7 @@ public class AllDisclosuresPageComponents extends Common {
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
         }
-        Element.click(CustomersPage.editOtherStd, "Edit");
+        Element.click(CustomersPage.editOtherStandard, "Edit");
         String Value = Element.getTextByValue(CustomersPage.inputInformationValue);
         assertEquals(informationValue1, Value);
         Element.click(CustomersPage.linkClose, "close");
@@ -4683,7 +4683,7 @@ public class AllDisclosuresPageComponents extends Common {
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
         }
-        Element.click(CustomersPage.editOtherStd, "Edit");
+        Element.click(CustomersPage.editOtherStandard, "Edit");
         String value = Element.getTextByValue(CustomersPage.inputInformationValue);
         assertEquals(
                 "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890",
@@ -4745,8 +4745,8 @@ public class AllDisclosuresPageComponents extends Common {
             Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
             Element.scrolldown();
             Element.scrolldown();
-            Element.IsDisplayed(CustomersPage.editOtherStd);
-            Element.click(CustomersPage.editOtherStd, "edit");
+            Element.IsDisplayed(CustomersPage.editOtherStandard);
+            Element.click(CustomersPage.editOtherStandard, "edit");
             visibilityOfElement(CustomersPage.editDelete);
             if (i == 0) {
                 Assert.assertNotSame(Constants.type1, Element.getTextByValue(CustomersPage.inputInformationValue));
@@ -7504,7 +7504,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Verify updated value reflected in edit \"([^\"]*)\"$")
     public void verifyUpdatedValueReflectedInEdit1(String fieldName) throws Throwable {
-        Element.click(CustomersPage.editOtherStd, "edit");
+        Element.click(CustomersPage.editOtherStandard, "edit");
         String ddnvalue = Element.getSelectedDropdownValue(CustomersPage.dropdownInformationType);
         String value = Element.getTextByValue(CustomersPage.inputInformationValue);
         String Nationalityvalue = Element.getSelectedDropdownValue(CustomersPage.dropdownNationality);
@@ -7738,7 +7738,7 @@ public class AllDisclosuresPageComponents extends Common {
                     assertEquals(Constants.type, actual);
                     Element.select(AllDisclosuresPage.dropdownAddressType, "AddressType", AddressType);
                     Constants.type = addressType;
-                } else if (Constants.AddressLineOne1
+                } else if (Constants.addressLineOne1
                         .equalsIgnoreCase(Element.getTextByValue(AllDisclosuresPage.inputAddressLine1).trim())) {
                     assertEquals(Constants.type1, actual);
                     Element.select(AllDisclosuresPage.dropdownAddressType, "AddressType", AddressType);

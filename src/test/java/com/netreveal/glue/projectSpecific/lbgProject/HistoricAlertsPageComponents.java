@@ -4,41 +4,18 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
-//import com.cucumber.listener.Reporter;
-//import com.netreveal.pageobjects.AccountsPage;
-//import com.netreveal.pageobjects.AllAlertsPage;
-//import com.netreveal.pageobjects.AllCasesPage;
-//import com.netreveal.pageobjects.CustomersPage;
-//import com.netreveal.pageobjects.HistoricAlertsPage;
-//import com.netreveal.pageobjects.ReportBuilderPage;
-//import com.netreveal.resuable.Constants;
-//import com.netreveal.resuable.Element;
-//import com.netreveal.resuable.FrameWorkException;
-//import com.opencsv.CSVReader;
-//import com.opencsv.exceptions.CsvValidationException;
-//import commonFunctions.Common;
-//
-//import cucumber.api.java.en.Then;
-//import cucumber.api.java.en.When;
-
-//import gherkin.lexer.Hi;
-
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-
-
 import io.qameta.allure.Allure;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
-
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.io.File;
@@ -46,7 +23,6 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.text.DateFormat;
-
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -55,1972 +31,1689 @@ import java.util.List;
 
 public class HistoricAlertsPageComponents extends Common {
 
-//	private CSVReader csvReader;
-	private String[] csvCell;
-	String Actual;
-
-	@Then("^search by \"([^\"]*)\"$")
-	public void search_by_CustomerID(String CustomerID) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear button");
-		System.out.println(CustomerID);
-		Element.enterText(HistoricAlertsPage.input_CustomerId, "Customer ID", CustomerID);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		// VerifySearchResultsInTable(HistoricAlertsPage.table_column_Customer_ID,
-		// "Customer ID", "Customer ID");
-		if (Element.IsDisplayed(CustomersPage.errorText)) {
-			   fail("Error message displayed for the historic alert searchm with customer id");
-		}
-	}
-
-	@Then("^click on customer link$")
-	public void click_on_customer_link() {
-		Element.click(HistoricAlertsPage.Customer_hyperlink, "Customer hyperlink");
-		Element.waitFor(2000);
-		String expected = "EIM: Historic Customer Details: Johny Will Jordan";
-		String Actual = driver.findElement(By.xpath("//h1")).getText();
-
-		if (expected.equals(Actual)) {
-			System.out.println("Customer summary screen displayed");
-		} else {
-			System.out.println("Customer summary screen not displayed");
-		}
-
-	}
-
-	@Then("^click on MoreCustomerInformationPopUp$")
-	public void click_on_MoreCustomerInformationPopUp() throws InterruptedException {
-		Element.click(HistoricAlertsPage.MoreInfo_PopUp, "MoreInfoPopup");
-		Element.IsDisplayed(HistoricAlertsPage.PopupWindow);
-	}
-
-	@Then("^searchbyName \"([^\"]*)\" \"([^\"]*)\"$")
-	public void search_by_name(String ForeName, String LastName) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear button");
-		Element.enterText(HistoricAlertsPage.input_ForeName, "Forename", ForeName);
-		Element.enterText(HistoricAlertsPage.input_LastName, "Lastname", LastName);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.table_column_Customer_ID, "Customer ID", "Customer ID");
-
-	}
-
-	/*
-	 * @Then("^searchbyLastname \"([^\"]*)\"$") public void
-	 * search_by_Lastname(String LastName) {
-	 * Element.click(HistoricAlertsPage.button_Clear, "Clear button");
-	 * Element.enterText(HistoricAlertsPage.input_LastName, "Lastname", LastName);
-	 * Element.click(HistoricAlertsPage.button_Search, "Search");
-	 * VerifySearchResultsInTable(HistoricAlertsPage.table_column_Customer_ID,
-	 * "Customer ID", "Customer ID");
-	 * 
-	 * }
-	 */
-	@Then("^searchbyPostcode \"([^\"]*)\"$")
-	public void search_by_Postcode(String Postcode) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear button");
-		Element.enterText(HistoricAlertsPage.input_Postcode, "Postcode", Postcode);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.table_column_Customer_ID, "Customer ID", "Customer ID");
-
-	}
-
-	@Then("^searchbyCompanyName \"([^\"]*)\"$")
-	public void search_by_CompanyName(String CompanyName) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear button");
-		Element.enterText(HistoricAlertsPage.input_CompanyName, "CompanyName", CompanyName);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.table_column_Customer_ID, "Customer ID", "Customer ID");
-
-	}
-
-	@Then("^searchbyProofOfIdentity \"([^\"]*)\"$")
-	public void search_by_ProofOfIdentity(String ProofOfIdentity) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear button");
-		Element.enterText(HistoricAlertsPage.input_ProofOfIdentity, "ProofOfIdentity", ProofOfIdentity);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.table_column_Customer_ID, "Customer ID", "Customer ID");
-
-	}
-
-	@Then("^searchbyDOB \"([^\"]*)\",\"([^\"]*)\"$")
-	public void search_by_DOB(String DOBFROM, String DOBTO) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear button");
-		Element.enterText(HistoricAlertsPage.input_DATE_OF_BIRTH_FROM, "DOB", DOBFROM);
-		Element.enterText(HistoricAlertsPage.input_DATE_OF_BIRTH_TO, "DOB", DOBTO);
-
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.table_column_Customer_ID, "Customer ID", "Customer ID");
-
-	}
-
-	@Then("^searchbyCountry \"([^\"]*)\"$")
-	public void search_by_Country(String Country) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear button");
-		Element.enterText(HistoricAlertsPage.input_Country, "Country", Country);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.table_column_Customer_ID, "Customer ID", "Customer ID");
-
-	}
-
-	@Then("^searchbyOccupation \"([^\"]*)\"$")
-	public void search_by_Occupation(String Occupation) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear button");
-		Element.enterText(HistoricAlertsPage.input_OCCUPATION, "Occupation", Occupation);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.table_column_Customer_ID, "Customer ID", "Customer ID");
-
-	}
-
-	@Then("^searchbyNationality \"([^\"]*)\"$")
-	public void search_by_Nationality(String Nationality) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear button");
-		Element.enterText(HistoricAlertsPage.input_NATIONALITIY, "Nationality", Nationality);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.table_column_Customer_ID, "Customer ID", "Customer ID");
-
-	}
-
-	@Then("^searchbyAsssociationDate \"([^\"]*)\",\"([^\"]*)\"$")
-	public void search_by_AsssociationDate(String AsssociationDateFrom, String AsssociationDateTo) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear button");
-		Element.enterText(HistoricAlertsPage.input_Association_Date_From, "AsssociationDate", AsssociationDateFrom);
-		Element.enterText(HistoricAlertsPage.input_Association_Date_To, "AsssociationDate", AsssociationDateTo);
-
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.table_column_Customer_ID, "Customer ID", "Customer ID");
-
-	}
-
-	@Then("^searchbyFirstNameAndLastName \"([^\"]*)\",\"([^\"]*)\"$")
-	public void search_by_FirstNameAndLastName(String FirstName, String LastName) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear button");
-		Element.enterText(HistoricAlertsPage.input_ForeName, "FirstName", FirstName);
-		Element.enterText(HistoricAlertsPage.input_LastName, "LastName", LastName);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.table_column_Customer_ID, "Customer ID", "Customer ID");
-
-	}
-
-	@Then("^Verify HistoricAlertTab is displayed$")
-	public void Verify_HistoricAlertTab_is_displayed() {
-		Element.verifyText(HistoricAlertsPage.HistoricAlertTab, "Verify tab", "Historic Alerts");
-
-	}
-
-	@Then("^Click on HistoricAlertTab$")
-	public void Click_on_HistoricAlertTab() {
-		Element.click(HistoricAlertsPage.HistoricAlertTab, "HistoricAlertTab");
-
-	}
-
-	@Then("^Verify HistoricAlertsFor CustomerCategory SubjectRemediationType Customer Status is displayed$")
-	public void Verify_HistoricAlertsFor_CustomerCategory_SubjectRemediationType_Customer_Status_is_displayed() {
-
-		Element.verifyText(HistoricAlertsPage.HistoricAlertsFor, "Verify tab", "Historic Alerts For");
-		Element.verifyText(HistoricAlertsPage.SubjectRemediationType, "Verify tab", "Subject Remediation Type");
-		Element.verifyText(HistoricAlertsPage.CustomerCategory, "Verify tab", "Customer Category");
-		Element.verifyText(HistoricAlertsPage.CustomerStatus, "Verify tab", "Customer Status");
-	}
-
-	@Then("^Check Alerts are displayed as list$")
-	public void Check_Alerts_are_displayed_as_list() {
-		Element.verifyText(HistoricAlertsPage.ListView, "Verify tab", "List View");
-	}
-
-	@Then("^Click AlertID$")
-	public void Click_AlertID() {
-		WebDriverWait wait = new WebDriverWait(driver, (60));
-		wait.until(
-				ExpectedConditions.visibilityOfAllElementsLocatedBy(HistoricAlertsPage.tablesearchforHA_Cell_AlertID));
-		Constants.alertId = Element.getText(HistoricAlertsPage.tablesearchforHA_Cell_AlertID);
-		Element.scrolldown();
-		Element.click(HistoricAlertsPage.tablesearchforHA_Cell_AlertID, "Alert ID " + Constants.alertId);
-
-	}
-
-	@Then("^verify link arrow not displayed for alerts$")
-	public void verify_link_arrow_not_displayed_for_alerts() throws InterruptedException {
-
-		boolean w1 = Element.IsDisplayed(AllAlertsPage.buttonLinkToCurrentCase);
-		System.out.println(w1);
-		if (w1 == false) {
-			Allure.step("Link arrow not displayed to the user");
-		} else {
-			fail("Link arrow  displayed to the user");
-		}
-
-	}
-
-	@Then("^verifyHistoricAlertFor \"([^\"]*)\"$")
-	public void verifyHistoricAlertFor(String CustomerName) {
-
-		String HistorricAlertsFor = driver
-				.findElement(By.xpath(
-						"//span[@class='pairRight fieldspan_LBG_HA_CustomerHistoricAlerts_HistoricAlertsFor ']/span"))
-				.getText();
-		String[] s2 = HistorricAlertsFor.split(": ");
-		System.out.println(s2[1]);
-		System.out.println(CustomerName);
-		if (CustomerName.equals(s2[1])) {
-			Allure.step("Customer name is same as HistoricalAlertsFor");
-		} else {
-			fail("Customer name is not same as HistoricalAlertsFor");
-		}
-
-	}
-
-	@Then("^verifyListViewColumn$")
-	public void verifyListViewColumn() throws InterruptedException {
-
-		boolean col1 = Element.IsDisplayed(HistoricAlertsPage.table_column_ExtAlertStatus);
-		boolean col2 = Element.IsDisplayed(HistoricAlertsPage.table_column_AlertType);
-		boolean col3 = Element.IsDisplayed(HistoricAlertsPage.table_column_Domain);
-		boolean col4 = Element.IsDisplayed(HistoricAlertsPage.table_column_DateRaised);
-		boolean col5 = Element.IsDisplayed(HistoricAlertsPage.table_column_ExtAlertPrevStatus);
-		boolean col6 = Element.IsDisplayed(HistoricAlertsPage.table_column_LBGUCAType);
-		boolean col7 = Element.IsDisplayed(HistoricAlertsPage.table_column_OriginalScore);
-		boolean col8 = Element.IsDisplayed(HistoricAlertsPage.table_column_SubType);
-		boolean col9 = Element.IsDisplayed(HistoricAlertsPage.table_column_ExtStatusDate);
-		boolean col10 = Element.IsDisplayed(HistoricAlertsPage.table_column_AlertID);
-		boolean col11 = Element.IsDisplayed(AccountsPage.AlertDescription);
-		if ((col1 == true) && (col2 == true) && (col3 == true) && (col4 == true) && (col5 == true) && (col6 == true)
-				&& (col7 == true) && (col8 == true) && (col9 == true) && (col10 == true) && (col11 == false)) {
-			Allure.step("List View fields displayed");
-		} else {
-			fail("List View fields not displayed");
-		}
-
-	}
-
-	@Then("^verifyMatchingCustomertablecolumns")
-	public void verifyMatchingCustomertablecolumns() throws InterruptedException {
-		if ((Element.IsDisplayed(HistoricAlertsPage.table_column_Customer_ID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_column_Customer_Name))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_column_DOB))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_column_Customer_Address))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_column_AssociationDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_column_Nationality))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_column_Occupation))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_column_POI))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_column_MoreInfo))) {
-			Allure.step("Customer table column displayed");
-		} else {
-			fail("Customer table column not displayed");
-		}
-
-	}
-
-	@Then("^ClickExporttoCSV")
-	public void ClickExporttoCSV() {
-		Element.click(HistoricAlertsPage.button_ExportCSV, "Export To CSV");
-	}
-
-	@Then("^VerifyCustomerStatus \"([^\"]*)\"$")
-	public void VerifyCustomerStatus(String CustomerStatus) {
-		String Expected = Element.getText(HistoricAlertsPage.Text_CustomerStatus);
-		if (Expected.equals(CustomerStatus)) {
-
-			Allure.step("Customer Status is Active");
-		} else {
-			fail("Customer Status is not Active");
-		}
-	}
-
-	@Then("^VerifySearchPageFields$")
-	public void VerifySearchPageFields() throws InterruptedException {
-		if ((Element.IsDisplayed(HistoricAlertsPage.Text_CustomerID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Text_CompanyName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Text_ForeName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Text_LastName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Text_Postcode))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Text_DateofBirth))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Text_Nationality))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Text_ProofOfIdentity))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Text_AssociationDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Text_Country))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Text_Occupation))) {
-			Allure.step("All search page field displayed");
-		} else {
-			fail("All search page field not displayed");
-		}
-	}
-
-	@Then("^VerifyAlertIDHyperlink$")
-	public void VerifyAlertIDHyperlink() {
-		String content = "//tr[@id='LBG_HA_HistoricAlertCustomerrow0']/td/a";
-		List<WebElement> hrefs = driver.findElements(By.xpath(content));
-
-		if (hrefs.size() > 0) {
-			Allure.step("Alert Id is hyperlink");
-		} else {
-			fail("Alert Id is not hyperlink");
-		}
-	}
-
-	@Then("^VerifyCustomerIDHyperlink$")
-	public void VerifyCustomerIDHyperlink() {
-		String content = "//span[@class='pairRight fieldspan_LBG_HA_CustomerDetailsID ']/a";
-		List<WebElement> hrefs = driver.findElements(By.xpath(content));
-
-		if (hrefs.size() > 0) {
-			Allure.step("Customer Id is hyperlink");
-		} else {
-			fail("Customer Id is not hyperlink");
-		}
-	}
-
-	@Then("^ClickCustomerID$")
-	public void ClickCustomerID() {
-
-		Element.click(HistoricAlertsPage.link_CustomerID, "Link_CustomerID");
-	}
-
-	@Then("^VerifySearchResultsInTable \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-	public void VerifySearchResultsInTable(By table_column, String expectedData, String label) {
-		JavascriptExecutor jse = (JavascriptExecutor) driver;
-		jse.executeScript("window.scrollBy(0,350)", "");
-		By table_column1 = table_column;
-		List<WebElement> search_table_rows = driver.findElements(table_column1);
-
-		Element.waitFor(5000);
-		boolean type_found = true;
-		for (int i = 0; i < search_table_rows.size(); i++) {
-			System.out.println(search_table_rows.size());
-			String type = search_table_rows.get(i).getText();
-
-			if (type.equals(expectedData)) {
-				System.out.println("type:" + i + type);
-				type_found = true;
-				break;
-			} else {
-				System.out.println("type:" + type);
-				type_found = false;
-				break;
-			}
-
-		}
-
-		if (type_found == true) {
-			Allure.step("Historic Alert marked against " + label + " : " + expectedData
-					+ " successfully displayed to the user");
-			// CRAFT_Report.LogInfo("Verify Search Result", "Cases Marked against"
-			// +label+":"+expectedData+ " successfully displayed to the user", Status.PASS);
-			// Customers marked against chosen Tax Number successfully displayed to the user
-		} else {
-
-			fail("Historic marked against " + label + " : " + expectedData + " not displayed to the user");
-			// CRAFT_Report.LogInfo("Verify Search Result", "Cases Marked against"
-			// +label+":"+expectedData+ " not displayed to the user", Status.FAIL);
-		}
-	}
-
-	@When("^SearchHistoricAlertBySortCode \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-	public void SearchHistoricAlertBySortCode(String SortCode, String AccountNumber) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear");
-		Element.enterText(HistoricAlertsPage.input_Sort_Code, "Sort Code", SortCode);
-		Element.enterText(HistoricAlertsPage.input_Account_Number, "Account Number", AccountNumber);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.table_cell_SortCode, SortCode, "Sort Code");
-	}
-
-	@When("^SearchHistoricAlertBySortCodeOnlyAndValidate \"([^\\\"]*)\"$")
-	public void SearchHistoricAlertBySortCodeOnlyAndValidate(String SortCode) throws InterruptedException {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear");
-		Element.enterText(HistoricAlertsPage.input_Sort_Code, "Sort Code", SortCode);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		if (Element.IsDisplayed(HistoricAlertsPage.Error)) {
-			Allure.step("Error Message displayed");
-		} else {
-			Allure.step("Error message not displayed");
-		}
-	}
-
-	@When("^SearchHistoricAlertByAccountNumber \"([^\\\"]*)\"$")
-	public void SearchHistoricAlertByAccountNumber(String AccountNumber) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear");
-		Element.enterText(HistoricAlertsPage.input_Account_Number, "Account Number", AccountNumber);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		// VerifySearchResultsInTable(HistoricAlertsPage.table_cell_AccountNumber,
-		// AccountNumber, "Account Number");
-		if (Element.IsDisplayed(CustomersPage.errorText)) {
-			   fail("Error message displayed for the historic alert search with account number");
-		}
-	}
-
-	@Then("^VerifyAccountDetails$")
-	public void VerifyAccountDetails() throws InterruptedException {
-		String AccountName = Element.getText(HistoricAlertsPage.table_cell_AccountName);
-		String SortCode = Element.getText(HistoricAlertsPage.table_cell_SortCode);
-		String AccountNumber = Element.getText(HistoricAlertsPage.table_cell_AccountNumber);
-		Element.click(HistoricAlertsPage.link_AccountNumber, "Account Number");
-		String Title = Element.getText(HistoricAlertsPage.HAdetails_Tab);
-		Assert.assertEquals("Historic Account Details page displayed", "Historic Account Details", Title);
-		if ((AccountNumber.equals(Element.getText(HistoricAlertsPage.link_AccountNumber_HADetails)))
-				&& (SortCode.equals(Element.getText(HistoricAlertsPage.SortCode_HADetails)))
-				&& (AccountName.equals(Element.getText(HistoricAlertsPage.AccountName_HADetails)))) {
-			Allure.step("Account details Matched ");
-
-		} else {
-
-			fail("Record not matched");
-
-		}
-		Element.click(HistoricAlertsPage.link_AccountNumber_HADetails, "Account Number");
-		Element.click(HistoricAlertsPage.HA_Tab_AccountDetails, "Historic Alerts");
-		if (Element.IsDisplayed(HistoricAlertsPage.table_cell_AlertID_HADetails)) {
-			Allure.step("Account Summary Displayed ");
-		}
-	}
-
-	@Then("^VerifyHistoricAlertDetails$")
-	public void VerifyHistoricAlertDetails() throws InterruptedException {
-		String AccountName = Element.getText(HistoricAlertsPage.table_cell_AccountName);
-		String SortCode = Element.getText(HistoricAlertsPage.table_cell_SortCode);
-		String AccountNumber = Element.getText(HistoricAlertsPage.table_cell_AccountNumber);
-		Element.click(HistoricAlertsPage.link_AccountNumber, "Account Number");
-		String Title = Element.getText(HistoricAlertsPage.HAdetails_Tab);
-		Assert.assertEquals("Historic Account Details page displayed", "Historic Account Details", Title);
-		if ((AccountNumber.equals(Element.getText(HistoricAlertsPage.link_AccountNumber_HADetails)))
-				&& (SortCode.equals(Element.getText(HistoricAlertsPage.SortCode_HADetails)))
-				&& (AccountName.equals(Element.getText(HistoricAlertsPage.AccountName_HADetails)))) {
-			Allure.step("Account details Matched ");
-
-		} else {
-
-			fail("Record not matched");
-
-		}
-		if ((Element.IsDisplayed(HistoricAlertsPage.table_Header_AlertID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Header_Score))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Header_AlertType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Header_Domain))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Header_AlertSubType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Header_AlertDateRaised))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Header_AlertStatus))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Header_AlertStatusDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Header_AlertPreviousStatus))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Header_UCAType))) {
-			Allure.step("HA Details are Displayed");
-		} else {
-
-			fail("HA details not found");
-
-		}
-		if (Element.IsDisplayed(HistoricAlertsPage.table_cell_AlertID_HADetails)) {
-			Allure.step("Alert ID is a Hyperlink");
-		} else {
-			fail("Alert ID is not a Hyperlink");
-		}
-	}
-
-	@When("^VerifyExporttoCSV")
-	public void VerifyExporttoCSV() {
-
-		try {
-
-			File fileLocation = new File("C:\\Users\\Administrator\\Downloads");
-			File[] totalFiles = fileLocation.listFiles();
-
-			for (File file : totalFiles) {
-				if (file.getName().contains(".csv")) {
-					file.delete();
-					System.out.println("Existing files deleted");
-
-				}
-
-			}
-			WebDriverWait wait = new WebDriverWait(driver, (60));
-			wait.until(ExpectedConditions.elementToBeClickable(HistoricAlertsPage.button_ExportToCSV));
-			Element.javaScriptClick(HistoricAlertsPage.button_ExportToCSV, "Export To CSV");
-
-			csvReader = new CSVReader(new FileReader("C:\\Users\\Administrator\\Downloads\\Matching_Accounts.csv"));
-			while ((csvCell = csvReader.readNext()) != null) {
-				String SortCode = csvCell[0];
-				String AccountNumber = csvCell[1];
-				String AccountName = csvCell[2];
-
-				if (SortCode.equals("Sort Code") && AccountNumber.equals("Account Number")
-						&& AccountName.equals("Account Name")) {
-					System.out.println("Test Passed");
-
-				}
-
-			}
-
-		} catch (CsvValidationException e) {
-			e.printStackTrace();
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-
-	}
-	@When("^ExportDetailedView$")
-	public void exportdetailedview() throws Throwable {
-
-
-		try {
-
-			File fileLocation = new File("C:\\Users\\Administrator\\Downloads");
-			File[] totalFiles = fileLocation.listFiles();
-
-			for (File file : totalFiles) {
-				if (file.getName().contains(".csv")) {
-					file.delete();
-					System.out.println("Existing files deleted");
-
-				}
-
-			}
-			WebDriverWait wait = new WebDriverWait(driver, (60));
-			wait.until(ExpectedConditions.elementToBeClickable(ReportBuilderPage.tab_DetailedView));
-			Element.javaScriptClick(ReportBuilderPage.tab_DetailedView, "DetailedView");
-
-			csvReader = new CSVReader(new FileReader("C:\\Users\\Administrator\\Downloads\\Detailed View.csv"));
-			while ((csvCell = csvReader.readNext()) != null) {
-				String AlertID = csvCell[0];
-				String AlertDate = csvCell[1];
-				String AlertType = csvCell[2];
-
-				if (AlertID.equals("Alert Identifier") && AlertDate.equals("Alert Date")
-						&& AlertType.equals("Alert Type")) {
-					System.out.println("Test Passed");
-
-				}
-
-			}
-
-		} catch (CsvValidationException e) {
-			e.printStackTrace();
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
-
-	@When("^SearchHistoricAlertByAlertID \"([^\\\"]*)\"$")
-	public void SearchHistoricAlertByAlertID(String AlertID) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear");
-		Element.enterText(HistoricAlertsPage.input_Alert_ID, "Alert ID", AlertID);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		// VerifySearchResultsInTable(HistoricAlertsPage.table_cell_AlertID, AlertID,
-		// "Alert ID");
-		if (Element.IsDisplayed(CustomersPage.errorText)) {
-			   fail("Error message displayed for the historic alert search");
-		}
-	}
-
-	@When("^SearchHistoricAlertByFID \"([^\\\"]*)\"$")
-	public void SearchHistoricAlertByFID(String FID) {
- 		Element.click(HistoricAlertsPage.button_Clear, "Clear");
-		Element.enterText(HistoricAlertsPage.input_FID, "FID", FID);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.tablesearchforHA_Cell_FID, FID, "FID");
-	}
-
-	@When("^SearchHistoricAlertBySourceReference \"([^\\\"]*)\"$")
-	public void SearchHistoricAlertBySourceReference(String SourceReference) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear");
-		Element.enterText(HistoricAlertsPage.input_Source_Reference, "Source Reference", SourceReference);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.tablesearchforHA_Cell_SourceReference, SourceReference,
-				"Source Reference");
-	}
-
-	@Then("^VerifyAlertDetailsInSearchForHAPage$")
-	public void VerifyAlertDetailsInSearchForHAPage() throws InterruptedException {
-
-		if ((Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_AlertID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_OriginalScore))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_AlertType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_UCAType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_AlertSubType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_AlertDateRaised))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_AlertStatus))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_AlertStatusDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_AlertPreviousStatus))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_Domain))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_CustomerName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_Address))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_DOB))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_UCASubType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_FID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_SourceReference))) {
-			Allure.step("HA Details are Displayed");
-		} else {
-
-			fail("HA details not found");
-
-		}
-		if (Element.IsDisplayed(HistoricAlertsPage.tablesearchforHA_Cell_AlertID)) {
-			Allure.step("Alert ID is a Hyperlink");
-		} else {
-			fail("Alert ID is not a Hyperlink");
-		}
-	}
-
-	@Then("^VerifyAMLTrxMonitoringAlert$")
-	public void VerifyAMLTrxMonitoringAlert() throws InterruptedException {
-
-		String AlertID = Element.getText(HistoricAlertsPage.tablesearchforHA_Cell_AlertID);
-		Element.click(HistoricAlertsPage.tablesearchforHA_Cell_AlertID, "Alert ID");
-		if (AlertID.equals(Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AlertID))) {
-			Allure.step("Account details Matched ");
-
-		} else {
-
-			fail("Record not matched");
-
-		}
-		if (Element.IsDisplayed(HistoricAlertsPage.AMLTrx_Status)) {
-			Allure.step("AML Trx status Details are Displayed");
-		} else {
-
-			fail("AML Trx status details not found");
-
-		}
-	}
-
-	@Then("^VerifyAlertDetailsInAlertDetailsSummaryPage$")
-	public void VerifyAlertDetailsInAlertDetailsSummaryPage() throws InterruptedException {
-
-		if ((Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_AlertID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_FID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_Domain))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_ExtStatusDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_AccountID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_EventDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_AccountNumber))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_CustomerName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_AccountOpened))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_CreatedDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_AlertSubType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_UCAType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_Address))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_ReportingBranch))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_AlertPreviousStatus))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_RankedScore))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_AlertStatus))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_UCAType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_AlertType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_OriginalScore))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_CustomerID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_UCASubType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_Branch))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_BranchTNTCode))
-				&& (Element.IsDisplayed(HistoricAlertsPage.AlertDetailsSummary_ProductType))) {
-			Allure.step("HA fields are Displayed");
-		} else {
-
-			fail("HA fields not found");
-
-		}
-	}
-
-	@Then("^VerifyAlertTriggersTab$")
-	public void VerifyAlertTriggersTab() throws InterruptedException {
-		Element.click(HistoricAlertsPage.AlertTriggers_Tab, "Alert Triggers");
-		if ((Element.IsDisplayed(HistoricAlertsPage.table_AT_SortCode))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_AT_AlertSource))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_AT_AccountNumber))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_AT_Scenario))) {
-			Allure.step("Alert Triggers are Displayed");
-		} else {
-
-			fail("Alert Triggers fields not found");
-
-		}
-
-	}
-
-	@Then("^VerifyCommentaryTab$")
-	public void VerifyCommentaryTab() throws InterruptedException {
-		Element.click(HistoricAlertsPage.Commentary_Tab, "Commentary");
-		if ((Element.IsDisplayed(HistoricAlertsPage.table_Commentary_Date))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Commentary_PerformedBy))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Commentary_Comment))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Commentary_State))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Commentary_Action))) {
-			Allure.step("Commentary fields are Displayed");
-		} else {
-
-			fail("Commentary fields not found");
-
-		}
-
-	}
-
-	@Then("^VerifyAttachmentsTab$")
-	public void VerifyAttachmentsTab() throws InterruptedException {
-		Element.click(HistoricAlertsPage.Attachments_Tab, "Attachments");
-		if (Element.IsDisplayed(HistoricAlertsPage.table_Attachments_FileName)) {
-			Element.click(HistoricAlertsPage.table_Cell_Attachments_FileName, "File Name");
-			Allure.step("Attachments are Displayed");
-		} else {
-
-			fail("Attachments not found");
-
-		}
-
-	}
-
-	@Then("^VerifyNoAttachments$")
-	public void VerifyNoAttachments() throws InterruptedException {
-		Element.click(HistoricAlertsPage.Attachments_Tab, "Attachments");
-		if (!Element.IsDisplayed(HistoricAlertsPage.table_Cell_Attachments_FileName)) {
-			Allure.step("Attachments are not Displayed");
-		} else {
-
-			Assert.fail("Attachments  found");
-
-		}
-
-	}
-
-	@Then("^ClickDisclosureTab$")
-	public void ClickDisclosureTab() {
-		Element.click(HistoricAlertsPage.Disclosures_Tab, "DisclosureTab");
-	}
-
-	@Then("^ClickViewHyperlink$")
-	public void ClickViewHyperlink() {
-		Element.click(HistoricAlertsPage.Disclosuredetails_View, "ViewDisclosure");
-	}
-
-	@Then("^VerifyDisclosureNarrative$")
-	public void VerifyDisclosureNarrative() throws InterruptedException {
-
-		if ((Element.IsDisplayed(HistoricAlertsPage.label_Consent_Disclosure))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_DisclosureCode_Disclosure))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_DisclosureDate_Disclosure))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_DisclosureType_Disclosure))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_BranchCode_Disclosure))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_ConstructiveTrust_Disclosure))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_ElmerIntelID_Disclosure))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_FinInstitutionAddress_Disclosure))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_FinInstitutionName_Disclosure))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_FurtherInformation_Disclosure))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_HistoricalAlertID_Disclosure))) {
-
-			Allure.step("Disclosure details verified successfully");
-		} else {
-			fail("Disclosure details not verified successfully");
-		}
-	}
-
-	@Then("^ClickPrintButton$")
-	public void ClickPrintButton() {
-		Element.click(HistoricAlertsPage.button_Print, "PrintButton");
-	}
-
-	@Then("^VerifyFieldsInDisclosuresTab$")
-	public void VerifyFieldsInDisclosuresTab() throws InterruptedException {
-		System.out.println("verify fields in disclosure tabs");
-		Element.click(HistoricAlertsPage.Disclosures_Tab, "Disclosures");
-		if ((Element.IsDisplayed(HistoricAlertsPage.table_Header_DisclosureDetails))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Header_DisclosureCode))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Header_Submission))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Header_DisclosureDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.table_Header_ElmerIntelId))) {
-			Allure.step("Disclosure Tab fields are Displayed");
-		} else {
-			fail("Disclosure Tab fields not found");
-		}
-	}
-
-	@When("^PrintInViewDisclosureDetailsPage$")
-	public void PrintInViewDisclosureDetailsPage() throws InterruptedException {
-
-		if (Element.IsDisplayed(HistoricAlertsPage.button_Print)) {
-			Allure.step("Print Button Displayed");
-			Element.click(HistoricAlertsPage.button_Print, "Print");
-		} else {
-			fail("Print Button not found");
-		}
-	}
-
-	@When("^ViewDisclosureDetailsPage$")
-	public void ViewDisclosureDetailsPage() throws InterruptedException {
-		String AlertID = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AlertID);
-		System.out.println(AlertID);
-		Element.click(HistoricAlertsPage.Disclosuredetails_View, "View");
-		if (((Element.IsDisplayed(HistoricAlertsPage.DisclosureDetailsSummary_AlertID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetailsSummary_Consent))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetailsSummary_DisclosureCode))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetailsSummary_BranchCode))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetailsSummary_DisclosureDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetailsSummary_ConstructiveTrust))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetailsSummary_ElemerIntelID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetailsSummary_FurtherInformation))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetailsSummary_InstitutionAddress))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetailsSummary_Reason))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetailsSummary_InstitutionName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetailsSummary_DisclosureType)))) {
-			Allure.step("Disclosure details fields are Displayed");
-		} else {
-
-			fail("Disclosure details fields not found");
-
-		}
-
-	}
-
-	@When("^VerifyPrintDisclosureDetails$")
-	public void verifyprintdisclosuredetails() throws Throwable {
-		try {
-		String FileName_Exact = Element.getText(HistoricAlertsPage.table_Cell_Submission);
-		System.out.println(FileName_Exact);
-		Element.click(HistoricAlertsPage.Disclosuredetails_View, "View");
-		File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-		File[] totalFiles = fileLocation.listFiles();
-
-		for (File file : totalFiles) {
-			if (file.getName().contains(".html")) {
-				file.delete();
-				System.out.println("Existing files deleted");
-				break;
-			}
-
-		}
-		Element.click(HistoricAlertsPage.button_Print, "Print");
-		String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-		((JavascriptExecutor) driver).executeScript("window.open()");
-		ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-		driver.switchTo().window(tabs.get(1));
-		driver.get(Location);
-		Robot R = new Robot();
-		R.keyPress(KeyEvent.VK_ESCAPE);
-		R.keyRelease(KeyEvent.VK_ESCAPE);
-
-		if (((Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_ReasonForDisclosure))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_HAID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_InstitutionAddress))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_DisclosureType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_InstitutionName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_DisclosureCode))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_Trust))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_DisclosureDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_Consent))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_ElmerIntelID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_FurtherInformation))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_BranchCode)))) {
-			Allure.step("Disclosure details fields are Displayed in html file");
-		} else {
-
-			fail("Disclosure details fields not found in html file");
-		}
-		// driver.close();
-		driver.switchTo().window(tabs.get(0));
-
-		} catch (Exception e) {
-			// TODO: handle exception
-		}
-	}
-
-	@When("^VerifyPrintDisclosurePersonalNameDetails$")
-	public void VerifyPrintDisclosurePersonalNameDetails() throws Throwable {
-
-		String FileName_Exact = Element.getText(HistoricAlertsPage.table_Cell_Submission);
-		System.out.println(FileName_Exact);
-		Element.click(HistoricAlertsPage.Disclosuredetails_View, "View");
-		File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-		File[] totalFiles = fileLocation.listFiles();
-
-		for (File file : totalFiles) {
-			if (file.getName().contains(".html")) {
-				file.delete();
-				System.out.println("Existing files deleted");
-				break;
-			}
-
-		}
-		Element.click(HistoricAlertsPage.button_Print, "Print");
-		String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-		((JavascriptExecutor) driver).executeScript("window.open()");
-		ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-		driver.switchTo().window(tabs.get(1));
-		driver.get(Location);
-		Robot R = new Robot();
-		R.keyPress(KeyEvent.VK_ESCAPE);
-		R.keyRelease(KeyEvent.VK_ESCAPE);
-
-		if (((Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_PersonalNameDetails))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_Status))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_MainOrAssociated))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_Employer))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_Occupation))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_Name))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_DOB))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_Gender))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_Reason)))) {
-			Allure.step("Personal Name details fields are Displayed in html file");
-		} else {
-
-			fail("Personal Name details fields not found in html file");
-		}
-
-		driver.switchTo().window(tabs.get(0));
-	}
-
-	@When("^VerifyPrintDisclosureCompanyNameDetails$")
-	public void VerifyPrintDisclosureCompanyNameDetails() throws Throwable {
-
-		String FileName_Exact = Element.getText(HistoricAlertsPage.table_Cell_Submission);
-		System.out.println(FileName_Exact);
-		Element.click(HistoricAlertsPage.Disclosuredetails_View, "View");
-		File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-		File[] totalFiles = fileLocation.listFiles();
-
-		for (File file : totalFiles) {
-			if (file.getName().contains(".html")) {
-				file.delete();
-				System.out.println("Existing files deleted");
-				break;
-			}
-
-		}
-		Element.click(HistoricAlertsPage.button_Print, "Print");
-		String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-		((JavascriptExecutor) driver).executeScript("window.open()");
-		ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-		driver.switchTo().window(tabs.get(1));
-		driver.get(Location);
-		Robot R = new Robot();
-		R.keyPress(KeyEvent.VK_ESCAPE);
-		R.keyRelease(KeyEvent.VK_ESCAPE);
-		if (((Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_CompanyNameDetails))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_VATNumber))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_CompanyMainOrAssociated))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_Country))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_CompanyStatus))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_Business))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_CompanyName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_CompanyReason))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_CompanyNumber)))) {
-			Allure.step("Company Name details fields are Displayed in html file");
-		} else {
-
-			fail("Company Name details fields not found in html file");
-		}
-		driver.switchTo().window(tabs.get(0));
-	}
-
-	@When("^VerifyPrintDisclosureAddressDetails$")
-	public void VerifyPrintDisclosureAddressDetails() throws Throwable {
-
-		String FileName_Exact = Element.getText(HistoricAlertsPage.table_Cell_Submission);
-		System.out.println(FileName_Exact);
-		Element.click(HistoricAlertsPage.Disclosuredetails_View, "View");
-		File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-		File[] totalFiles = fileLocation.listFiles();
-
-		for (File file : totalFiles) {
-			if (file.getName().contains(".html")) {
-				file.delete();
-				System.out.println("Existing files deleted");
-				break;
-			}
-
-		}
-		Element.click(HistoricAlertsPage.button_Print, "Print");
-		String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-		((JavascriptExecutor) driver).executeScript("window.open()");
-		ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-		driver.switchTo().window(tabs.get(1));
-		driver.get(Location);
-		Robot R = new Robot();
-		R.keyPress(KeyEvent.VK_ESCAPE);
-		R.keyRelease(KeyEvent.VK_ESCAPE);
-		if (((Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_AddressAddress))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_AddressType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_AddressDetails))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_PrimaryAddress))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_AddressName)))) {
-			Allure.step("Address details fields are Displayed in html file");
-		} else {
-
-			fail("Address details fields not found in html file");
-		}
-		driver.switchTo().window(tabs.get(0));
-	}
-
-	@When("^VerifyPrintDisclosureInformationDetails$")
-	public void VerifyPrintDisclosureInformationDetails() throws Throwable {
-
-		String FileName_Exact = Element.getText(HistoricAlertsPage.table_Cell_Submission);
-		System.out.println(FileName_Exact);
-		Element.click(HistoricAlertsPage.Disclosuredetails_View, "View");
-		File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-		File[] totalFiles = fileLocation.listFiles();
-
-		for (File file : totalFiles) {
-			if (file.getName().contains(".html")) {
-				file.delete();
-				System.out.println("Existing files deleted");
-				break;
-			}
-
-		}
-		Element.click(HistoricAlertsPage.button_Print, "Print");
-		String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-		((JavascriptExecutor) driver).executeScript("window.open()");
-		ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-		driver.switchTo().window(tabs.get(1));
-		driver.get(Location);
-		Robot R = new Robot();
-		R.keyPress(KeyEvent.VK_ESCAPE);
-		R.keyRelease(KeyEvent.VK_ESCAPE);
-		if (((Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_InformationDetails))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_InfoType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_InfoName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_RefNo))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_Other)))) {
-			Allure.step("Information details fields are Displayed in html file");
-		} else {
-			fail("Information details fields not found in html file");
-		}
-		driver.switchTo().window(tabs.get(0));
-	}
-
-	@When("^VerifyPrintDisclosureTransactionDetails$")
-	public void VerifyPrintDisclosureTransactionDetails() throws Throwable {
-
-		String FileName_Exact = Element.getText(HistoricAlertsPage.table_Cell_Submission);
-		System.out.println(FileName_Exact);
-		Element.click(HistoricAlertsPage.Disclosuredetails_View, "View");
-		File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-		File[] totalFiles = fileLocation.listFiles();
-
-		for (File file : totalFiles) {
-			if (file.getName().contains(".html")) {
-				file.delete();
-				System.out.println("Existing files deleted");
-				break;
-			}
-
-		}
-		Element.click(HistoricAlertsPage.button_Print, "Print");
-		String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-		((JavascriptExecutor) driver).executeScript("window.open()");
-		ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-		driver.switchTo().window(tabs.get(1));
-		driver.get(Location);
-		Robot R = new Robot();
-		R.keyPress(KeyEvent.VK_ESCAPE);
-		R.keyRelease(KeyEvent.VK_ESCAPE);
-
-		if (((Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_TransactionDetails))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_AccountBal))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_TrxAmount))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_BalDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_TrxDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_AccCurrency))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_FIName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_OverPeriod))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_AccountNumber))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_AccNameOther))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_Closed))
-				&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_TrxType))
-				&& ((Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_1992))
-						&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_TrxNote))
-						&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_OverCR))
-						&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_AccountName))
-						&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_SortCodeOther))
-						&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_Opened))
-						&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_TrxCurrency))
-						&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_DBOrCR))
-						&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_TrxAmtGBP))
-						&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_OverDB))
-						&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_SortCOde))
-						&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_FINameOther))
-						&& (Element.IsDisplayed(HistoricAlertsPage.DisclosureDetails_Print_AccNumOther))))) {
-			Allure.step("Transaction details fields are Displayed in html file");
-		} else {
-			fail("Transaction details fields not found in html file");
-		}
-
-		driver.switchTo().window(tabs.get(0));
-	}
-
-	@When("^VerifyPrintDisclosureOrientationDetails$")
-	public void VerifyPrintDisclosureOrientationDetails() throws Throwable {
-
-		String FileName_Exact = Element.getText(HistoricAlertsPage.table_Cell_Submission);
-		System.out.println(FileName_Exact);
-		Element.click(HistoricAlertsPage.Disclosuredetails_View, "View");
-		File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-		File[] totalFiles = fileLocation.listFiles();
-
-		for (File file : totalFiles) {
-			if (file.getName().contains(".html")) {
-				file.delete();
-				System.out.println("Existing files deleted");
-				break;
-			}
-
-		}
-		Element.click(HistoricAlertsPage.button_Print, "Print");
-		String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-		((JavascriptExecutor) driver).executeScript("window.open()");
-		ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-		driver.switchTo().window(tabs.get(1));
-		driver.get(Location);
-		Robot R = new Robot();
-		R.keyPress(KeyEvent.VK_ESCAPE);
-		R.keyRelease(KeyEvent.VK_ESCAPE);
-		DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
-		Calendar cal = Calendar.getInstance();
-		Date date = cal.getTime();
-		String todaysdate = dateFormat.format(date);
-		if ((Element.getText(HistoricAlertsPage.DisclosureDetails_Print_Orientation))
-				.contains("Print from MoSAIC on" + todaysdate)) {
-			Allure.step("File Orientation with Date Displayed in html file");
-		} else {
-			Allure.step("File Orientation with Date is not Displayed in html file");
-		}
-
-		driver.switchTo().window(tabs.get(0));
-	}
-
-	@Then("^VerifyMainCustomerDetailOnDisclosureScreen$")
-	public void VerifyMainCustomerDetailOnDisclosureScreen() throws InterruptedException {
-
-		if ((Element.IsDisplayed(HistoricAlertsPage.label_MainAssociated))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_Status))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_Name))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_Employer))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_Occupation))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_DoB))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_Gender))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_Address))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_Information))) {
-
-			Allure.step("Main Customer details are displayed correctly in Disclosure");
-		} else {
-			fail("Main Customer details are not displayed correctly in Disclosure");
-		}
-	}
-
-	@Then("^VerifyNonPersonalDetailOnDisclosureScreen$")
-	public void VerifyNonPersonalDetailOnDisclosureScreen() throws InterruptedException {
-
-		if ((Element.IsDisplayed(HistoricAlertsPage.Label_MainAssociated_Company))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Label_Status_Company))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Label_CompanyName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Label_VATNumber))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Label_Country_Company))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Label_Business))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Label_ReasonForAssociation_Company))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Label_Address_Company))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Label_Information_Company))) {
-
-			Allure.step("Company details are displayed correctly in Disclosure");
-		} else {
-			fail("Company details are not displayed correctly in Disclosure");
-		}
-	}
-
-	@Then("^VerifyIdentityDetails$")
-	public void VerifyIdentityDetails() throws InterruptedException {
-		JavascriptExecutor jse = (JavascriptExecutor) driver;
-		jse.executeScript("window.scrollBy(0,250)");
-		Element.click(HistoricAlertsPage.Button_Information, "Information Button");
-		if ((Element.IsDisplayed(HistoricAlertsPage.Label_Name_Information))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Label_InformationType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Label_ReferenceNumber))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Label_Other))) {
-			Allure.step("Identity details are displayed correctly in Disclosure");
-		} else {
-			fail("Identity details are not displayed correctly in Disclosure");
-		}
-	}
-
-	@Then("^VerifyTransactionDetailOnDisclosureScreen$")
-	public void VerifyTransactionDetailOnDisclosureScreen() throws InterruptedException {
-		Element.scrolldown();
-
-		if ((Element.IsDisplayed(HistoricAlertsPage.label_TransactionAmount))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_TxnCurrency))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_TxnType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_TxnDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_TxnAmtGBP))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_TxnNote))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_FIName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_Sortcode))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_AccountName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_AccountNum))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_AccountBal))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_Opened))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_Closed))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_BalDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_DB_CR))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_Pre1992))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_AccountCurrency))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_T_OverDB))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_T_OverCR))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_T_OverPeriod))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_FINameOther))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_SortCodeOther))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_T_AccountNameOther))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_T_AccountNumOther))) {
-
-			Allure.step("Transaction details displayed in Disclosure");
-		} else {
-			fail("Transaction details not displayed in Disclosure");
-		}
-	}
-
-	@Then("^VerifyAddressDetails$")
-	public void VerifyAddressDetails() throws InterruptedException {
-		JavascriptExecutor jse = (JavascriptExecutor) driver;
-		jse.executeScript("window.scrollBy(0,250)");
-		Element.click(HistoricAlertsPage.Button_Address_Disclosure, "Address_Disclosure");
-
-		if ((Element.IsDisplayed(HistoricAlertsPage.label_Name_Popup))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_PrimaryAddress))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_AddressType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.label_Address_Popup))) {
-
-			Allure.step("Address details displayed in Disclosure");
-		} else {
-			fail("Address details not displayed in Disclosure");
-		}
-	}
-
-	@Then("^AddAttachmentstoPrintReport$")
-	public void AddAttachmentstoPrintReport() {
-		Element.click(HistoricAlertsPage.AddAttachments_PrintReport, "Add Attachments to Print Report");
-
-	}
-
-	@When("^VerifyPrintinAlertDetails$")
-	public void VerifyPrintinAlertDetails() throws Throwable {
-
-		String FileName_Exact = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AlertID);
-		System.out.println(FileName_Exact);
-		String AlertID = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AlertID);
-		String Domain = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_Domain);
-		String CustomerID = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_CustomerID);
-		String CreatedOn = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_CreatedDate);
-		String AlertStatus = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AlertStatus);
-		String UCAType = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_UCAType);
-		String ReportingBranch = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_ReportingBranch);
-		String AccountId = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AccountID);
-		String AccountOpened = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AccountOpened);
-		String AlertType = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AlertType);
-		String CustomerName = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_CustomerName);
-		String EventDate = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_EventDate);
-		String StatusDate = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_ExtStatusDate);
-		String UCASubType = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_UCASubType);
-		String Address = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_Address);
-		String AccountNumber = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AccountNumber);
-		String ProductType = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_ProductType);
-		String AlertSubType = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AlertSubType);
-		String OriginalScore = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_OriginalScore);
-		String RankedScore = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_RankedScore);
-		String RankedScoreAfter = RankedScore.replaceAll("[,]", "");
-		System.out.println(RankedScoreAfter);
-		String PrevStatus = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AlertPreviousStatus);
-		String FID = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_FID);
-		String BranchCode = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_BranchTNTCode);
-		String Branch = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_Branch);
-
-		File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-		File[] totalFiles = fileLocation.listFiles();
-
-		for (File file : totalFiles) {
-			if (file.getName().contains(".html")) {
-				file.delete();
-				System.out.println("Existing files deleted");
-				break;
-			}
-
-		}
-		Element.click(HistoricAlertsPage.button_Print, "Print");
-		String Location = "C:\\Users\\Administrator\\Downloads\\HistoricAlerts\\Summary_Report_" + FileName_Exact
-				+ ".html";
-
-		((JavascriptExecutor) driver).executeScript("window.open()");
-		ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-		driver.switchTo().window(tabs.get(1));
-		driver.get(Location);
-		Robot R = new Robot();
-		R.keyPress(KeyEvent.VK_ESCAPE);
-		R.keyRelease(KeyEvent.VK_ESCAPE);
-		if (((Element.IsDisplayed(HistoricAlertsPage.Print_HAID))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Print_AlertType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Print_AlertSubType))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Print_Domain))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Print_CustomerId))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Print_CustomerName))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Print_OriginalScore))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Print_CreatedOn))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Print_EventDate))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Print_RankedScore))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Print_AlertStatus))
-				&& (Element.IsDisplayed(HistoricAlertsPage.Print_StatusDate))
-				&& ((Element.IsDisplayed(HistoricAlertsPage.Print_PreviousStatus))
-						&& (Element.IsDisplayed(HistoricAlertsPage.Print_UCAType))
-						&& (Element.IsDisplayed(HistoricAlertsPage.Print_UCASubType))
-						&& (Element.IsDisplayed(HistoricAlertsPage.Print_FID))
-						&& (Element.IsDisplayed(HistoricAlertsPage.Print_SortBranch))
-						&& (Element.IsDisplayed(HistoricAlertsPage.Print_BranchAddress))
-						&& (Element.IsDisplayed(HistoricAlertsPage.Print_BranchCode))
-						&& (Element.IsDisplayed(HistoricAlertsPage.Print_AccountID))
-						&& (Element.IsDisplayed(HistoricAlertsPage.Print_AccountNumber))
-						&& (Element.IsDisplayed(HistoricAlertsPage.Print_AccountOpened))
-						&& (Element.IsDisplayed(HistoricAlertsPage.Print_Branch))
-						&& (Element.IsDisplayed(HistoricAlertsPage.Print_ProductType))))) {
-			Allure.step("Alert details fields are Displayed in html file");
-		} else {
-			fail("Alert details fields not found in html file");
-		}
-		if ((AlertID.equals(Element.getText(HistoricAlertsPage.Print_Value_HAID)))
-				&& (AlertStatus.equals(Element.getText(HistoricAlertsPage.Print_Value_AlertStatus)))
-				&& (Domain.equals(Element.getText(HistoricAlertsPage.Print_Value_Domain)))
-				&& (UCAType.equals(Element.getText(HistoricAlertsPage.Print_Value_UCAType)))
-				&& (CustomerID.equals(Element.getText(HistoricAlertsPage.Print_Value_CustomerId)))
-				&& (ReportingBranch.equals(Element.getText(HistoricAlertsPage.Print_Value_SortBranch)))
-				&& (AccountId.equals(Element.getText(HistoricAlertsPage.Print_Value_AccountID)))
-				&& (CustomerName.equals(Element.getText(HistoricAlertsPage.Print_Value_CustomerName)))
-				&& (AccountOpened.equals(Element.getText(HistoricAlertsPage.Print_Value_AccountOpened)))
-				&& (EventDate.equals(Element.getText(HistoricAlertsPage.Print_Value_EventDate)))
-				&& (AlertType.equals(Element.getText(HistoricAlertsPage.Print_Value_AlertType)))
-				&& (StatusDate.equals(Element.getText(HistoricAlertsPage.Print_Value_StatusDate)))
-				&& (UCASubType.equals(Element.getText(HistoricAlertsPage.Print_Value_UCASubType)))
-				&& (RankedScoreAfter.equals(Element.getText(HistoricAlertsPage.Print_Value_RankedScore)))
-				&& (Address.equals(Element.getText(HistoricAlertsPage.Print_Value_BranchAddress)))
-				&& (PrevStatus.equals(Element.getText(HistoricAlertsPage.Print_Value_PreviousStatus)))
-				&& (AccountNumber.equals(Element.getText(HistoricAlertsPage.Print_Value_AccountNumber)))
-				&& (FID.equals(Element.getText(HistoricAlertsPage.Print_Value_FID)))
-				&& (ProductType.equals(Element.getText(HistoricAlertsPage.Print_Value_ProductType)))
-				&& (BranchCode.equals(Element.getText(HistoricAlertsPage.Print_Value_BranchCode)))
-				&& (AlertSubType.equals(Element.getText(HistoricAlertsPage.Print_Value_AlertSubType)))
-				&& (Branch.equals(Element.getText(HistoricAlertsPage.Print_Value_Branch)))
-				&& (OriginalScore.equals(Element.getText(HistoricAlertsPage.Print_Value_OriginalScore)))
-				&& (CreatedOn.equals(Element.getText(HistoricAlertsPage.Print_Value_CreatedOn)))) {
-			Allure.step("Alert values details Matched ");
-
-		} else if ((Element.getText(HistoricAlertsPage.Print_Value_AlertStatus).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_Domain).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_UCAType).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_SortBranch).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_CustomerName).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_AccountOpened).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_EventDate).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_AlertType).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_StatusDate).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_UCASubType).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_RankedScore).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_BranchAddress).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_PreviousStatus).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_AccountNumber).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_FID).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_ProductType).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_BranchCode).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_AlertSubType).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_Branch).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_OriginalScore).equals(""))
-				|| (Element.getText(HistoricAlertsPage.Print_Value_CreatedOn).equals(""))) {
-			Allure.step("Alert values details Matched even if blank values ");
-
-		} else {
-			fail("Alert Values not Matched");
-		}
-
-		driver.switchTo().window(tabs.get(0));
-	}
-
-	@When("^VerifyPrintInAlertTriggersDetails$")
-	public void VerifyPrintInAlertTriggersDetails() throws Throwable {
-		String FileName_Exact = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AlertID);
-		if (Element.IsDisplayed(HistoricAlertsPage.table_AT_AlertSource)) {
-			String AlertSourceAT = Element.getText(HistoricAlertsPage.table_AT_AlertSource);
-			String SortCodeAT = Element.getText(HistoricAlertsPage.table_AT_SortCode);
-			String ScenarioAT = Element.getText(HistoricAlertsPage.table_AT_Scenario);
-			String AccountNumberAT = Element.getText(HistoricAlertsPage.table_AT_AccountNumber);
-
-			File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-			File[] totalFiles = fileLocation.listFiles();
-
-			for (File file : totalFiles) {
-				if (file.getName().contains(".html")) {
-					file.delete();
-					System.out.println("Existing files deleted");
-					break;
-				}
-
-			}
-			Element.click(HistoricAlertsPage.button_Print, "Print");
-			String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-			((JavascriptExecutor) driver).executeScript("window.open()");
-			ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-			driver.switchTo().window(tabs.get(1));
-			driver.get(Location);
-			Robot R = new Robot();
-			R.keyPress(KeyEvent.VK_ESCAPE);
-			R.keyRelease(KeyEvent.VK_ESCAPE);
-
-			if ((AlertSourceAT.equals(Element.getText(HistoricAlertsPage.Print_AlertSource)))
-					&& (SortCodeAT.equals(Element.getText(HistoricAlertsPage.Print_SortCode)))
-					&& (ScenarioAT.equals(Element.getText(HistoricAlertsPage.Print_Scenario)))
-					&& (AccountNumberAT.equals(Element.getText(HistoricAlertsPage.Print_AccountNumberAlertTriggers)))) {
-				Allure.step("Alert Triggers details Matched ");
-
-			} else {
-
-				fail("Record not matched");
-
-			}
-
-			driver.switchTo().window(tabs.get(0));
-		} else {
-
-			File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-			File[] totalFiles = fileLocation.listFiles();
-
-			for (File file : totalFiles) {
-				if (file.getName().contains(".html")) {
-					file.delete();
-					System.out.println("Existing files deleted");
-					break;
-				}
-
-			}
-			Element.click(HistoricAlertsPage.button_Print, "Print");
-			String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-			((JavascriptExecutor) driver).executeScript("window.open()");
-			ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-			driver.switchTo().window(tabs.get(1));
-			driver.get(Location);
-			Robot R = new Robot();
-			R.keyPress(KeyEvent.VK_ESCAPE);
-			R.keyRelease(KeyEvent.VK_ESCAPE);
-			if (!Element.IsDisplayed(HistoricAlertsPage.Print_AlertSource)) {
-				Allure.step("AlertTriggers section details Matched ");
-			} else {
-				Assert.fail("AlertTriggers section details Not Matched ");
-			}
-			driver.switchTo().window(tabs.get(0));
-		}
-	}
-
-	@When("^VerifyPrintInCommentsDetails$")
-	public void VerifyPrintInCommentsDetails() throws Throwable {
-		String FileName_Exact = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AlertID);
-		Element.click(HistoricAlertsPage.Commentary_Tab, "Commentary");
-		if (Element.IsDisplayed(HistoricAlertsPage.table_Commentary_Comment)) {
-			String Date = Element.getText(HistoricAlertsPage.table_Commentary_Date);
-			String Action = Element.getText(HistoricAlertsPage.table_Commentary_Action);
-			String State = Element.getText(HistoricAlertsPage.table_Commentary_State);
-			String PerformedBy = Element.getText(HistoricAlertsPage.table_Commentary_PerformedBy);
-			String Comment = Element.getText(HistoricAlertsPage.table_Commentary_Comment);
-
-			File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-			File[] totalFiles = fileLocation.listFiles();
-
-			for (File file : totalFiles) {
-				if (file.getName().contains(".html")) {
-					file.delete();
-					System.out.println("Existing files deleted");
-					break;
-				}
-
-			}
-			Element.click(HistoricAlertsPage.button_Print, "Print");
-			String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-			((JavascriptExecutor) driver).executeScript("window.open()");
-			ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-			driver.switchTo().window(tabs.get(1));
-			driver.get(Location);
-			Robot R = new Robot();
-			R.keyPress(KeyEvent.VK_ESCAPE);
-			R.keyRelease(KeyEvent.VK_ESCAPE);
-
-			if ((Date.equals(Element.getText(HistoricAlertsPage.Print_Date)))
-					&& (Comment.equals(Element.getText(HistoricAlertsPage.Print_Comment)))
-					&& (Action.equals(Element.getText(HistoricAlertsPage.Print_Action)))
-					&& (State.equals(Element.getText(HistoricAlertsPage.Print_State)))
-					&& (PerformedBy.equals(Element.getText(HistoricAlertsPage.Print_PerformedBy)))) {
-				Allure.step("Comments details Matched ");
-
-			} else {
-
-				fail("Record not matched");
-
-			}
-
-			driver.switchTo().window(tabs.get(0));
-		} else {
-
-			File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-			File[] totalFiles = fileLocation.listFiles();
-
-			for (File file : totalFiles) {
-				if (file.getName().contains(".html")) {
-					file.delete();
-					System.out.println("Existing files deleted");
-					break;
-				}
-
-			}
-			Element.click(HistoricAlertsPage.button_Print, "Print");
-			String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-			((JavascriptExecutor) driver).executeScript("window.open()");
-			ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-			driver.switchTo().window(tabs.get(1));
-			driver.get(Location);
-			Robot R = new Robot();
-			R.keyPress(KeyEvent.VK_ESCAPE);
-			R.keyRelease(KeyEvent.VK_ESCAPE);
-			if (!Element.IsDisplayed(HistoricAlertsPage.Print_Action)) {
-				Allure.step("Comments section details Matched ");
-			} else {
-				Assert.fail("Comments section details Not Matched ");
-			}
-			driver.switchTo().window(tabs.get(0));
-
-		}
-	}
-
-	@When("^VerifyPrintInAttachmentsDetailsWithoutAddAttachments$")
-	public void VerifyPrintInAttachmentsDetailsWithoutAddAttachments() throws Throwable {
-		String FileName_Exact = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AlertID);
-		Element.click(HistoricAlertsPage.Attachments_Tab, "Attachments");
-
-		if (Element.IsDisplayed(HistoricAlertsPage.Link_Cell_Attachments_FileName)) {
-
-			File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-			File[] totalFiles = fileLocation.listFiles();
-
-			for (File file : totalFiles) {
-				if (file.getName().contains(".html")) {
-					file.delete();
-					System.out.println("Existing files deleted");
-					break;
-				}
-
-			}
-			Element.click(HistoricAlertsPage.button_Print, "Print");
-			String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-			((JavascriptExecutor) driver).executeScript("window.open()");
-			ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-			driver.switchTo().window(tabs.get(1));
-			driver.get(Location);
-			Robot R = new Robot();
-			R.keyPress(KeyEvent.VK_ESCAPE);
-			R.keyRelease(KeyEvent.VK_ESCAPE);
-			if (!Element.IsDisplayed(HistoricAlertsPage.Print_AttachmentsName)) {
-				Allure.step("Attachments section details Matched ");
-			} else {
-				Assert.fail("Attachments section details Not Matched ");
-			}
-			driver.switchTo().window(tabs.get(0));
-
-		} else {
-
-			File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-			File[] totalFiles = fileLocation.listFiles();
-
-			for (File file : totalFiles) {
-				if (file.getName().contains(".html")) {
-					file.delete();
-					System.out.println("Existing files deleted");
-					break;
-				}
-
-			}
-			Element.click(HistoricAlertsPage.button_Print, "Print");
-			String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-			((JavascriptExecutor) driver).executeScript("window.open()");
-			ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-			driver.switchTo().window(tabs.get(1));
-			driver.get(Location);
-			Robot R = new Robot();
-			R.keyPress(KeyEvent.VK_ESCAPE);
-			R.keyRelease(KeyEvent.VK_ESCAPE);
-			if (!Element.IsDisplayed(HistoricAlertsPage.Print_AttachmentsName)) {
-				Allure.step("Attachments section details Matched ");
-			} else {
-				Assert.fail("Attachments section details Not Matched ");
-			}
-			driver.switchTo().window(tabs.get(0));
-		}
-	}
-
-	@When("^VerifyPrintInAttachmentsDetails$")
-	public void VerifyPrintInAttachmentsDetails() throws Throwable {
-		String FileName_Exact = Element.getText(HistoricAlertsPage.AlertDetailsSummary_Value_AlertID);
-		Element.click(HistoricAlertsPage.Attachments_Tab, "Attachments");
-		Element.click(HistoricAlertsPage.AddAttachments_PrintReport, "Add Attachments to Print Report");
-		if (Element.IsDisplayed(HistoricAlertsPage.Link_Cell_Attachments_FileName)) {
-			List<WebElement> FileName = Element
-					.GetListOfAllElements(HistoricAlertsPage.table_Cell_Attachments_FileName);
-			List<String> fileLists = new ArrayList<>();
-			System.out.println("WebList :" + FileName);
-			for (WebElement fileName : FileName) {
-				System.out.println("one web : " + fileName.getText());
-				fileLists.add(fileName.getText());
-			}
-			int FileSize = FileName.size();
-			System.out.println(FileSize);
-
-			File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-			File[] totalFiles = fileLocation.listFiles();
-
-			for (File file : totalFiles) {
-				if (file.getName().contains(".html")) {
-					file.delete();
-					System.out.println("Existing files deleted");
-					break;
-				}
-
-			}
-			Element.click(HistoricAlertsPage.button_Print, "Print");
-			String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-			((JavascriptExecutor) driver).executeScript("window.open()");
-			ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-			driver.switchTo().window(tabs.get(1));
-			driver.get(Location);
-			Robot R = new Robot();
-			R.keyPress(KeyEvent.VK_ESCAPE);
-			R.keyRelease(KeyEvent.VK_ESCAPE);
-
-			WebElement newEle;
-			List<String> fileNamePrint = new ArrayList<>();
-
-			for (int i = 2; i <= FileSize + 1; i++) {
-				// String AttName = FileName.get(i).getText();
-				newEle = driver.findElement(By.xpath("/html/body/table[4]/tbody/tr[" + i + "]/td[1]"));
-				fileNamePrint.add(newEle.getText());
-				System.out.println("print : " + newEle.getText());
-				System.out.println("PrintList : " + fileNamePrint);
-			}
-			Boolean comparision = false;
-			for (int i = 0; i < FileName.size(); i++) {
-				if (fileLists.get(i).equals(fileNamePrint.get(i))) {
-					comparision = true;
-
-				} else {
-					comparision = false;
-					break;
-				}
-			}
-
-			if (comparision == true) {
-				Allure.step("Attachments details Matched ");
-			} else {
-				fail("Attachments not matched");
-			}
-			driver.switchTo().window(tabs.get(0));
-		} else {
-
-			File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-			File[] totalFiles = fileLocation.listFiles();
-
-			for (File file : totalFiles) {
-				if (file.getName().contains(".html")) {
-					file.delete();
-					System.out.println("Existing files deleted");
-					break;
-				}
-
-			}
-			Element.click(HistoricAlertsPage.button_Print, "Print");
-			String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + FileName_Exact + ".html";
-
-			((JavascriptExecutor) driver).executeScript("window.open()");
-			ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-			driver.switchTo().window(tabs.get(1));
-			driver.get(Location);
-			Robot R = new Robot();
-			R.keyPress(KeyEvent.VK_ESCAPE);
-			R.keyRelease(KeyEvent.VK_ESCAPE);
-			if (!Element.IsDisplayed(HistoricAlertsPage.Print_AttachmentsName)) {
-				Allure.step("Attachments section details Matched ");
-			} else {
-				Assert.fail("Attachments section details Not Matched ");
-			}
-			driver.switchTo().window(tabs.get(0));
-
-		}
-	}
-
-	@Then("^VerifyDownloadAttachments$")
-	public void VerifyDownloadAttachments() throws Throwable {
-		Element.click(HistoricAlertsPage.Attachments_Tab, "Attachments");
-		String FileName_Exact = Element.getText(HistoricAlertsPage.table_Cell_Attachments_FileName);
-		if (Element.IsDisplayed(HistoricAlertsPage.Link_Cell_Attachments_FileName)) {
-			Allure.step("Attachments are  Displayed");
-			Element.click(HistoricAlertsPage.Link_Cell_Attachments_FileName, "FileName");
-			File fileLocation = new File("C:\\Users\\8529190\\Downloads");
-			File[] totalFiles = fileLocation.listFiles();
-
-			for (File file : totalFiles) {
-				if (file.getName().contains(".doc")) {
-					file.delete();
-					System.out.println("Existing files deleted");
-					break;
-				}
-
-			}
-			String Location = "file:///C:/Users/8529190/Downloads/" + FileName_Exact;
-			if (!Location.isEmpty()) {
-				Allure.step("Attachments Downloaded");
-			} else {
-				Assert.fail("Attachments not  found");
-			}
-
-		} else {
-
-			Allure.step("Attachments not found");
-		}
-
-	}
-
-	@Then("^VerifyNoEditAttachments$")
-	public void VerifyNoEditAttachments() throws Throwable {
-		if (!Element.IsDisplayed(HistoricAlertsPage.button_Update)) {
-			Allure.step("Attachments not Editable");
-		} else {
-			Assert.fail("Attachments update button found");
-		}
-	}
-
-	@Then("^Open Historic Customer Details Screen$")
-	public void open_Historic_Customer_Details_Screen() throws Throwable {
-		Element.click(HistoricAlertsPage.Customer_hyperlink, "Customer hyperlink");
-		if (Element.getPageTitle(" EIM: Historic Customer Details:").equals("")) {
-			Assert.assertTrue(false);
-		}
-	}
-
-	@Then("^Open Cutomer Details Screen$")
-	public void open_Cutomer_Details_Screen() throws Throwable {
-		Element.click(HistoricAlertsPage.cutomerId, "CustomerId");
-		if (Element.getPageTitle("EIM: Customer:").equals("")) {
-			Assert.assertTrue(false);
-		}
-	}
-
-	@Then("^Verify FID Companyname Forename Lastname fields are displayed$")
-	public void verify_FID_Companyname_Forename_Lastname_fields_are_displayed() throws Throwable {
-		boolean fid = Element.IsDisplayed(HistoricAlertsPage.input_FID);
-		boolean company = Element.IsDisplayed(HistoricAlertsPage.input_CompanyName);
-		boolean foreName = Element.IsDisplayed(HistoricAlertsPage.input_ForeName);
-		boolean lastName = Element.IsDisplayed(HistoricAlertsPage.input_LastName);
-		Assert.assertTrue(fid && company && foreName && lastName);
-
-	}
-
-	@Then("^Verify error msg on \"([^\"]*)\" field$")
-	public void verify_error_msg_on_field(String field) throws Throwable {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear");
-
-		if (field.equals("foreName")) {
-			Element.enterText(HistoricAlertsPage.input_ForeName, "fore Name", "Test");
-		} else {
-			Element.enterText(HistoricAlertsPage.input_LastName, "last Name", "Automation");
-		}
-		Element.click(HistoricAlertsPage.button_Search, "search");
-		String text = Element.getText(HistoricAlertsPage.Error);
-		if (field.equals("foreName")) {
-			if (!text.contains(Constants.SearchHistoricDisclosureError1)) {
-				Assert.assertTrue(false);
-			}
-
-		} else {
-			if (!text.contains(Constants.SearchHistoricDisclosureError2)) {
-				Assert.assertTrue(false);
-			}
-
-		}
-
-	}
-
-	@Then("^Verify user is able to navigate into Disclosure Details screen$")
-	public void verify_user_is_able_to_navigate_into_Disclosure_Details_screen() throws Throwable {
-		Element.javaScriptClick(HistoricAlertsPage.tablesearchforHA_Cell_FID, "FID");
-		String title = Element.getPageTitle("Historical Alert Disclosure");
-		if (title.equals("")) {
-			Assert.assertTrue(false);
-		}
-
-	}
-
-@When("^OpenHistoricAlert$")
-public void openhistoricalert() throws Throwable {
-	Element.javaScriptClick(HistoricAlertsPage.table_cell_AlertID, "AlertID");
-
-}
-@Then("^VerifyDisclosureCodeAndSubmissionAndElmerInterIDValuesInHistoricAlert$")
-public void verifydisclosurecodeandsubmissionandelmerinteridvaluesinhistoricalert() throws Throwable {
-	String Table_submission = Element.getText(HistoricAlertsPage.table_Cell_Submission);
-	String Table_ElmerIntelId = Element.getText(HistoricAlertsPage.table_Cell_ElmerIntelId);
-	String Table_DisclosureCode = Element.getText(HistoricAlertsPage.table_Cell_DisclosureCode);
-	Element.javaScriptClick(HistoricAlertsPage.Disclosuredetails_View, "View");
-
-	String submission = Element.getText(HistoricAlertsPage.DisclosureDetailsSummary_Value_ReasonForDisclosure);
-	String ElmerIntelId = Element.getText(HistoricAlertsPage.DisclosureDetailsSummary_Value_ElmetInterID);
-	String DisclosureCode = Element.getText(HistoricAlertsPage.DisclosureDetailsSummary_Value_DisclosureCode);
-	if (submission.contains(Table_submission)) {
-		assertEquals(Table_DisclosureCode, DisclosureCode);
-		assertEquals(Table_ElmerIntelId, ElmerIntelId);
-	}else {
-		fail("values are not match");
-	}
-}
-@Then("^Previous Status \"([^\"]*)\"$")
-public void previous_Status(String PreviousStatus) throws Throwable {
-	String text = Element.getText(AllCasesPage.table_cell_Case_number);
-	  if (!text.equalsIgnoreCase(Constants.caseId)) {
-		Element.click(AllCasesPage.label_Sort_CaseNumber, "CaseNumberSort");
-	}
-  String previousStatus= Element.getText(ReportBuilderPage.table_cell_PreviousStatus);
-assertEquals(PreviousStatus, previousStatus);
-	
-}
-@Then("^PreviousPrevious Status \"([^\"]*)\"$")
-public void previousprevious_Status(String PreviousStatus) throws Throwable {
-	  String text = Element.getText(AllCasesPage.table_cell_Case_number);
-	  if (!text.equalsIgnoreCase(Constants.caseId)) {
-		Element.click(AllCasesPage.label_Sort_CaseNumber, "CaseNumberSort");
-	}
-  String previousStatus= Element.getText(ReportBuilderPage.table_cell_PreviousPreviousStatus);
-assertEquals(PreviousStatus, previousStatus);
-	
-}
-
-	@Then("^Verify whether able to navigate historic alert details page \"([^\"]*)\"$")
-	public void historiAlertDetails(String alertID) throws FrameWorkException {
-		String alertIDLink=HistoricAlertsPage.alertIDLink.replaceAll("X", alertID);
-		Element.click(By.xpath(alertIDLink), "alertID hyperlink");
-		System.out.println(Element.getPageTitle(" EIM: Historic Alert:"));
-		if ((Element.getText(HistoricAlertsPage.getAlertTitle)).contains(alertID))  {
-			System.out.println("alert details displayed");
-			Allure.step("alert details displayed");			
-		}else {
-			System.out.println("alert details not displayed");
-			fail("alert details not displayed");
-		}
-		Element.click(HistoricAlertsPage.navigateBack,"Back");
-	}
-
-	@When("^SearchHistoricAlertByAlertIDByFIDBySourceRef \"([^\"]*)\" \"([^\"]*)\" \"([^\"]*)\"$")
-	public void SearchHistoricAlertByAlertIDByFIDBySourceRef(String AlertID, String FID, String Ref) {
- 		Element.click(HistoricAlertsPage.button_Clear, "Clear");
- 		Element.click(HistoricAlertsPage.button_Clear, "Clear");
-		Element.enterText(HistoricAlertsPage.input_Alert_ID, "Alert ID", AlertID);		
-		Element.enterText(HistoricAlertsPage.input_FID, "FID", FID);
-		Element.enterText(HistoricAlertsPage.input_Source_Reference, "Source Reference", Ref);
-		Element.click(HistoricAlertsPage.button_Search, "Search");		
-	}
-	
-	@Then("^Verify whether able to navigate disclosure details page$")
-	public void verifyDisclosureDetails() {		
-		Element.click(HistoricAlertsPage.FIDlink,"FIDlink");
-		Element.IsDisplayed(HistoricAlertsPage.disclosureHeader);
-		Element.IsDisplayed(HistoricAlertsPage.companyNameDts);
-		Element.IsDisplayed(HistoricAlertsPage.transationDtlsHeader);
-	}
-	
-	@Then("^Verify whether able to navigate customer details page$")
-	public void verifyHistoricAlertCustomerDtls() {
-		Element.click(HistoricAlertsPage.customerIDLink,"CustomerID");
-		Element.IsDisplayed(HistoricAlertsPage.historicCustomerDtls);		
-	}
-	
-	@Then("^Verify whether able to navigate historic account details$")
-	public void verifyHistoricAccountDtls() {
-		Element.click(HistoricAlertsPage.accoutnIDLink,"AccoutnIDLink");
-		Element.IsDisplayed(HistoricAlertsPage.historicAcntDtls);		
-		Element.IsDisplayed(HistoricAlertsPage.historicAlert);
-	}
-	
-	@Then("^Verify whether error message is not displayed$")
-	public void verify_no_error_message_is_displayed() throws Throwable {
-		if (Element.IsDisplayed(CustomersPage.errorText)) {
-			assertTrue(false);
-		}
-		if (Element.IsDisplayed(CustomersPage.CBsearchErrorMessage)) {
-			assertTrue(false);
-		}
-		if (Element.IsDisplayed(CustomersPage.errorMsg)) {
-			assertTrue(false);
-		}
-	}
-	
-	@When("^Search with CompanyNameForeNameLastNameFID \"([^\\\"]*)\" \"([^\\\"]*)\" \"([^\\\"]*)\" \"([^\\\"]*)\"$")
-	public void searchWithCompanyForeLastName(String CompanyName, String ForeName, String LastName, String FID) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear");
-		Element.enterText(HistoricAlertsPage.input_FID, "FID", FID);
-		Element.enterText(HistoricAlertsPage.companyName, "CompanyName", CompanyName);
-		Element.enterText(HistoricAlertsPage.foreName, "ForeName", ForeName);
-		Element.enterText(HistoricAlertsPage.lastName, "LastName", LastName);					
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		VerifySearchResultsInTable(HistoricAlertsPage.tablesearchforHA_Cell_FID, FID, "FID");
-	}
-	
-	@Then("^Verify whether able to navigate historic account details page \"([^\"]*)\"$")
-	public void historiAccountDetails(String accountID) throws FrameWorkException {
-		String accoutnIDLink=HistoricAlertsPage.alertIDLink.replaceAll("X", accountID);
-		Element.click(By.xpath(accoutnIDLink), "accountID hyperlink");
-		System.out.println(Element.getPageTitle(" EIM: Historic Account Details:"));
-		if ((Element.getText(HistoricAlertsPage.getAlertTitle)).contains(accountID))  {
-			System.out.println("acccount details displayed");
-			Allure.step("acccount details displayed");			
-		}else {
-			System.out.println("acccount details not displayed");
-			fail("acccount details not displayed");
-		}
-		//Element.click(HistoricAlertsPage.navigateBack,"Back");
-	}
-	
-	@Then("^Verify historical alerts displayed in list view without error message$")
-	public void historicalAlertDetailsInListView() {
-		Element.IsDisplayed(HistoricAlertsPage.historicAlertList);
-		Element.waitFor(2000);
-		boolean ab=Element.IsDisplayed(CustomersPage.errorText);
-		if (Element.IsDisplayed(CustomersPage.errorText)) {			
-			assertFalse(true);
-		}else {
-			assertTrue(true);
-		}
-	}
-	
-	@When("^SearchHistoricAlertBySortCodeAndAccountNumber \"([^\\\"]*)\", \"([^\\\"]*)\"$")
-	public void searchHistoricAlertBySortCodeAndAccountNumber(String AccountNumber, String SortCode) {
-		Element.click(HistoricAlertsPage.button_Clear, "Clear");
-		Element.enterText(HistoricAlertsPage.input_Sort_Code, "Sort Code", SortCode);
-		Element.enterText(HistoricAlertsPage.input_Account_Number, "Account Number", AccountNumber);
-		Element.click(HistoricAlertsPage.button_Search, "Search");
-		if (Element.IsDisplayed(CustomersPage.errorText)) {
-			   fail("Error message displayed for the historic alert search with account number");
-		}
-	}
-		
-
-	@When("^Navigate to CB transaction tab and verify no error message is diplayed$")
-	public void navigate_to_CB_transaction_verfiy_no_errorMsg() {
-		Element.click(CustomersPage.cbTransactionTab, "cbTab");
-		if (Element.IsDisplayed(CustomersPage.errorText)) {
-			fail("Error message dispalyed in cb transaction");
-		}		
-	}
+    private String[] csvCell;
+    String actual;
+
+    @Then("^Search by customer ID \"([^\"]*)\"$")
+    public void searchByCustomerId(String customerId) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear button");
+        Element.enterText(HistoricAlertsPage.inputCustomerId, "Customer ID", customerId);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        if (Element.IsDisplayed(CustomersPage.errorText)) {
+            fail("Error message displayed for the historic alert searchm with customer id");
+        }
+    }
+
+    @Then("^Click on customer link$")
+    public void clickOnCustomerLink() {
+        Element.click(HistoricAlertsPage.customerHyperlink, "Customer hyperlink");
+        Element.waitFor(2000);
+        String expected = "EIM: Historic Customer Details: Johny Will Jordan";
+        String Actual = driver.findElement(By.xpath("//h1")).getText();
+        if (expected.equals(Actual)) {
+        } else {
+            fail("Customer summary screen not displayed");
+        }
+    }
+
+    @Then("^Click on more customer information popup$")
+    public void clickOnMoreCustomerInformationPopup() throws InterruptedException {
+        Element.click(HistoricAlertsPage.moreInfoPopup, "MoreInfoPopup");
+        Element.IsDisplayed(HistoricAlertsPage.popupWindow);
+    }
+
+    @Then("^Search by name \"([^\"]*)\" \"([^\"]*)\"$")
+    public void searchByName(String forename, String lastName) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear button");
+        Element.enterText(HistoricAlertsPage.inputForename, "Forename", forename);
+        Element.enterText(HistoricAlertsPage.inputLastName, "Lastname", lastName);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableColumnCustomerId, "Customer ID", "Customer ID");
+    }
+
+    @Then("^Search by post code \"([^\"]*)\"$")
+    public void searchByPostCode(String postCode) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear button");
+        Element.enterText(HistoricAlertsPage.inputPostCode, "Postcode", postCode);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableColumnCustomerId, "Customer ID", "Customer ID");
+    }
+
+    @Then("^Search by company name \"([^\"]*)\"$")
+    public void searchByCompanyName(String companyName) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear button");
+        Element.enterText(HistoricAlertsPage.inputCompanyName, "CompanyName", companyName);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableColumnCustomerId, "Customer ID", "Customer ID");
+    }
+
+    @Then("^Search by proof of identity \"([^\"]*)\"$")
+    public void searchByProofOfIdentity(String proofOfIdentity) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear button");
+        Element.enterText(HistoricAlertsPage.inputProofOfIdentity, "ProofOfIdentity", proofOfIdentity);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableColumnCustomerId, "Customer ID", "Customer ID");
+    }
+
+    @Then("^Search by DOB \"([^\"]*)\",\"([^\"]*)\"$")
+    public void searchByDob(String dobFrom, String dobTo) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear button");
+        Element.enterText(HistoricAlertsPage.inputDateOfBirthFrom, "DOB", dobFrom);
+        Element.enterText(HistoricAlertsPage.inputDateOfBirthTo, "DOB", dobTo);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableColumnCustomerId, "Customer ID", "Customer ID");
+    }
+
+    @Then("^Search by country \"([^\"]*)\"$")
+    public void searchByCountry(String country) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear button");
+        Element.enterText(HistoricAlertsPage.inputCountry, "Country", country);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableColumnCustomerId, "Customer ID", "Customer ID");
+    }
+
+    @Then("^Search by occupation \"([^\"]*)\"$")
+    public void searchByOccupation(String occupation) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear button");
+        Element.enterText(HistoricAlertsPage.inputOccupation, "Occupation", occupation);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableColumnCustomerId, "Customer ID", "Customer ID");
+    }
+
+    @Then("^Search by nationality \"([^\"]*)\"$")
+    public void searchByNationality(String nationality) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear button");
+        Element.enterText(HistoricAlertsPage.inputNationality, "Nationality", nationality);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableColumnCustomerId, "Customer ID", "Customer ID");
+
+    }
+
+    @Then("^Search by association date \"([^\"]*)\",\"([^\"]*)\"$")
+    public void searchByAssociationDate(String associationDateFrom, String associationDateTo) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear button");
+        Element.enterText(HistoricAlertsPage.inputAssociationDateFrom, "AssociationDate", associationDateFrom);
+        Element.enterText(HistoricAlertsPage.inputAssociationDateTo, "AssociationDate", associationDateTo);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableColumnCustomerId, "Customer ID", "Customer ID");
+    }
+
+    @Then("^Search by first name and last name \"([^\"]*)\",\"([^\"]*)\"$")
+    public void searchByFirstNameAndLastName(String firstName, String lastName) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear button");
+        Element.enterText(HistoricAlertsPage.inputForename, "FirstName", firstName);
+        Element.enterText(HistoricAlertsPage.inputLastName, "LastName", lastName);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableColumnCustomerId, "Customer ID", "Customer ID");
+    }
+
+    @Then("^Verify historic Alert tab is displayed$")
+    public void verifyHistoricAlertTabIsDisplayed() {
+        Element.verifyText(HistoricAlertsPage.historicAlertTab, "Verify tab", "Historic Alerts");
+    }
+
+    @Then("^Click on historic Alert tab$")
+    public void clickOnHistoricAlertTab() {
+        Element.click(HistoricAlertsPage.historicAlertTab, "HistoricAlertTab");
+    }
+
+    @Then("^Verify historic Alerts for, customer category, subject remediation type, customer status is displayed$")
+    public void verifyHistoricAlertsForCustomerCategorySubjectRemediationTypeCustomerStatusIsDisplayed() {
+        Element.verifyText(HistoricAlertsPage.historicAlertsFor, "Verify tab", "Historic Alerts For");
+        Element.verifyText(HistoricAlertsPage.subjectRemediationType, "Verify tab", "Subject Remediation Type");
+        Element.verifyText(HistoricAlertsPage.customerCategory, "Verify tab", "Customer Category");
+        Element.verifyText(HistoricAlertsPage.customerStatus, "Verify tab", "Customer Status");
+    }
+
+    @Then("^Check Alerts are displayed as list$")
+    public void checkAlertsAreDisplayedAsList() {
+        Element.verifyText(HistoricAlertsPage.listView, "Verify tab", "List View");
+    }
+
+    @Then("^Click Alert ID$")
+    public void clickalertId() {
+        WebDriverWait wait = new WebDriverWait(driver, (60));
+        wait.until(
+                ExpectedConditions.visibilityOfAllElementsLocatedBy(HistoricAlertsPage.tableSearchForHaCellAlertId));
+        Constants.alertId = Element.getText(HistoricAlertsPage.tableSearchForHaCellAlertId);
+        Element.scrolldown();
+        Element.click(HistoricAlertsPage.tableSearchForHaCellAlertId, "Alert ID " + Constants.alertId);
+    }
+
+    @Then("^Verify link arrow not displayed for Alerts$")
+    public void verifyLinkArrowNotDisplayedForAlerts() throws InterruptedException {
+        boolean w1 = Element.IsDisplayed(AllAlertsPage.buttonLinkToCurrentCase);
+        if (w1 == false) {
+            Allure.step("Link arrow not displayed to the user");
+        } else {
+            fail("Link arrow  displayed to the user");
+        }
+    }
+
+    @Then("^Verify historic Alert for \"([^\"]*)\"$")
+    public void verifyHistoricAlertFor(String customerName) {
+        String historicAlertsFor = driver
+                .findElement(By.xpath(
+                        "//span[@class='pairRight fieldspan_LBG_HA_CustomerHistoricAlerts_HistoricAlertsFor ']/span"))
+                .getText();
+        String[] s2 = historicAlertsFor.split(": ");
+        if (customerName.equals(s2[1])) {
+            Allure.step("Customer name is same as HistoricalAlertsFor");
+        } else {
+            fail("Customer name is not same as HistoricalAlertsFor");
+        }
+    }
+
+    @Then("^Verify list view column$")
+    public void verifyListViewColumn() throws InterruptedException {
+        boolean col1 = Element.IsDisplayed(HistoricAlertsPage.tableColumnExternalAlertStatus);
+        boolean col2 = Element.IsDisplayed(HistoricAlertsPage.tableColumnAlertType);
+        boolean col3 = Element.IsDisplayed(HistoricAlertsPage.tableColumnDomain);
+        boolean col4 = Element.IsDisplayed(HistoricAlertsPage.tableColumnDateRaised);
+        boolean col5 = Element.IsDisplayed(HistoricAlertsPage.tableColumnExternalAlertPrevStatus);
+        boolean col6 = Element.IsDisplayed(HistoricAlertsPage.tableColumnLbgUcaType);
+        boolean col7 = Element.IsDisplayed(HistoricAlertsPage.tableColumnOriginalScore);
+        boolean col8 = Element.IsDisplayed(HistoricAlertsPage.tableColumnSubType);
+        boolean col9 = Element.IsDisplayed(HistoricAlertsPage.tableColumnExternalStatusDate);
+        boolean col10 = Element.IsDisplayed(HistoricAlertsPage.tableColumnAlertId);
+        boolean col11 = Element.IsDisplayed(AccountsPage.alertDescription);
+        if ((col1 == true) && (col2 == true) && (col3 == true) && (col4 == true) && (col5 == true) && (col6 == true)
+                && (col7 == true) && (col8 == true) && (col9 == true) && (col10 == true) && (col11 == false)) {
+            Allure.step("List View fields displayed");
+        } else {
+            fail("List View fields not displayed");
+        }
+    }
+
+    @Then("^Verify matching customer table columns")
+    public void verifyMatchingCustomerTableColumns() throws InterruptedException {
+        if ((Element.IsDisplayed(HistoricAlertsPage.tableColumnCustomerId))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableColumnCustomerName))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableColumnDob))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableColumnCustomerAddress))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableColumnAssociationDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableColumnNationality))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableColumnOccupation))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableColumnPoi))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableColumnMoreInfo))) {
+            Allure.step("Customer table column displayed");
+        } else {
+            fail("Customer table column not displayed");
+        }
+    }
+
+    @Then("^Click export to csv$")
+    public void clickExportToCsv() {
+        Element.click(HistoricAlertsPage.buttonExportCsv, "Export To CSV");
+    }
+
+    @Then("^Verify customer status \"([^\"]*)\"$")
+    public void verifyCustomerStatus(String customerStatus) {
+        String Expected = Element.getText(HistoricAlertsPage.textCustomerStatus);
+        if (Expected.equals(customerStatus)) {
+            Allure.step("Customer Status is Active");
+        } else {
+            fail("Customer Status is not Active");
+        }
+    }
+
+    @Then("^Verify search page fields$")
+    public void verifySearchPageFields() throws InterruptedException {
+        if ((Element.IsDisplayed(HistoricAlertsPage.textCustomerId))
+                && (Element.IsDisplayed(HistoricAlertsPage.textCompanyName))
+                && (Element.IsDisplayed(HistoricAlertsPage.textForename))
+                && (Element.IsDisplayed(HistoricAlertsPage.textLastName))
+                && (Element.IsDisplayed(HistoricAlertsPage.textPostCode))
+                && (Element.IsDisplayed(HistoricAlertsPage.textDateOfBirth))
+                && (Element.IsDisplayed(HistoricAlertsPage.textNationality))
+                && (Element.IsDisplayed(HistoricAlertsPage.textProofOfIdentity))
+                && (Element.IsDisplayed(HistoricAlertsPage.textAssociationDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.textCountry))
+                && (Element.IsDisplayed(HistoricAlertsPage.textOccupation))) {
+            Allure.step("All search page field displayed");
+        } else {
+            fail("All search page field not displayed");
+        }
+    }
+
+    @Then("^Verify Alert ID hyperlink$")
+    public void verifyAlertIdHyperlink() {
+        String content = "//tr[@id='LBG_HA_HistoricAlertCustomerrow0']/td/a";
+        List<WebElement> hrefs = driver.findElements(By.xpath(content));
+        if (hrefs.size() > 0) {
+            Allure.step("Alert Id is hyperlink");
+        } else {
+            fail("Alert Id is not hyperlink");
+        }
+    }
+
+    @Then("^Verify customer ID Hyperlink$")
+    public void verifyCustomerIdHyperlink() {
+        String content = "//span[@class='pairRight fieldspan_LBG_HA_CustomerDetailsID ']/a";
+        List<WebElement> hrefs = driver.findElements(By.xpath(content));
+        if (hrefs.size() > 0) {
+            Allure.step("Customer Id is hyperlink");
+        } else {
+            fail("Customer Id is not hyperlink");
+        }
+    }
+
+    @Then("^Click customer ID$")
+    public void clickCustomerID() {
+        Element.click(HistoricAlertsPage.linkCustomerId, "Link_CustomerID");
+    }
+
+    @Then("^Verify search results in table \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
+    public void verifySearchResultsInTable(By tableColumn, String expectedData, String label) {
+        JavascriptExecutor jse = (JavascriptExecutor) driver;
+        jse.executeScript("window.scrollBy(0,350)", "");
+        By tableColumn1 = tableColumn;
+        List<WebElement> searchTableRows = driver.findElements(tableColumn1);
+        Element.waitFor(5000);
+        boolean typeFound = true;
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            String type = searchTableRows.get(i).getText();
+            if (type.equals(expectedData)) {
+                typeFound = true;
+                break;
+            } else {
+                typeFound = false;
+                break;
+            }
+        }
+        if (typeFound == true) {
+            Allure.step("Historic Alert marked against " + label + " : " + expectedData
+                    + " successfully displayed to the user");
+        } else {
+            fail("Historic marked against " + label + " : " + expectedData + " not displayed to the user");
+        }
+    }
+
+    @When("^Search historic Alert by sort code \"([^\\\"]*)\",\"([^\\\"]*)\"$")
+    public void searchHistoricAlertBySortCode(String sortCode, String accountNumber) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear");
+        Element.enterText(HistoricAlertsPage.inputSortCode, "Sort Code", sortCode);
+        Element.enterText(HistoricAlertsPage.inputAccountNumber, "Account Number", accountNumber);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableCellSortCode, sortCode, "Sort Code");
+    }
+
+    @When("^Search historic Alert by sort code only and validate \"([^\\\"]*)\"$")
+    public void searchHistoricAlertBySortCodeOnlyAndValidate(String sortCode) throws InterruptedException {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear");
+        Element.enterText(HistoricAlertsPage.inputSortCode, "Sort Code", sortCode);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        if (Element.IsDisplayed(HistoricAlertsPage.error)) {
+            Allure.step("Error Message displayed");
+        } else {
+            Allure.step("Error message not displayed");
+        }
+    }
+
+    @When("^Search historic Alert by account number \"([^\\\"]*)\"$")
+    public void searchHistoricAlertByAccountNumber(String accountNumber) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear");
+        Element.enterText(HistoricAlertsPage.inputAccountNumber, "Account Number", accountNumber);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        if (Element.IsDisplayed(CustomersPage.errorText)) {
+            fail("Error message displayed for the historic alert search with account number");
+        }
+    }
+
+    @Then("^Verify account details$")
+    public void verifyAccountDetails() throws InterruptedException {
+        String AccountName = Element.getText(HistoricAlertsPage.tableCellAccountName);
+        String SortCode = Element.getText(HistoricAlertsPage.tableCellSortCode);
+        String AccountNumber = Element.getText(HistoricAlertsPage.tableCellAccountNumber);
+        Element.click(HistoricAlertsPage.linkAccountNumber, "Account Number");
+        String Title = Element.getText(HistoricAlertsPage.haDetailsTab);
+        Assert.assertEquals("Historic Account Details page displayed", "Historic Account Details", Title);
+        if ((AccountNumber.equals(Element.getText(HistoricAlertsPage.linkAccountNumberHaDetails)))
+                && (SortCode.equals(Element.getText(HistoricAlertsPage.sortCodeHaDetails)))
+                && (AccountName.equals(Element.getText(HistoricAlertsPage.accountNameHaDetails)))) {
+            Allure.step("Account details Matched ");
+        } else {
+            fail("Record not matched");
+        }
+        Element.click(HistoricAlertsPage.linkAccountNumberHaDetails, "Account Number");
+        Element.click(HistoricAlertsPage.haTabAccountDetails, "Historic Alerts");
+        if (Element.IsDisplayed(HistoricAlertsPage.tableCellAlertIdHaDetails)) {
+            Allure.step("Account Summary Displayed ");
+        }
+    }
+
+    @Then("^Verify historic Alert details$")
+    public void verifyHistoricAlertDetails() throws InterruptedException {
+        String AccountName = Element.getText(HistoricAlertsPage.tableCellAccountName);
+        String SortCode = Element.getText(HistoricAlertsPage.tableCellSortCode);
+        String AccountNumber = Element.getText(HistoricAlertsPage.tableCellAccountNumber);
+        Element.click(HistoricAlertsPage.linkAccountNumber, "Account Number");
+        String Title = Element.getText(HistoricAlertsPage.haDetailsTab);
+        Assert.assertEquals("Historic Account Details page displayed", "Historic Account Details", Title);
+        if ((AccountNumber.equals(Element.getText(HistoricAlertsPage.linkAccountNumberHaDetails)))
+                && (SortCode.equals(Element.getText(HistoricAlertsPage.sortCodeHaDetails)))
+                && (AccountName.equals(Element.getText(HistoricAlertsPage.accountNameHaDetails)))) {
+            Allure.step("Account details Matched ");
+        } else {
+            fail("Record not matched");
+        }
+        if ((Element.IsDisplayed(HistoricAlertsPage.tableHeaderAlertId))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableHeaderScore))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableHeaderAlertType))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableHeaderDomain))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableHeaderAlertSubType))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableHeaderAlertDateRaised))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableHeaderAlertStatus))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableHeaderAlertStatusDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableHeaderAlertPreviousStatus))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableHeaderUcaType))) {
+            Allure.step("HA Details are Displayed");
+        } else {
+            fail("HA details not found");
+        }
+        if (Element.IsDisplayed(HistoricAlertsPage.tableCellAlertIdHaDetails)) {
+            Allure.step("Alert ID is a Hyperlink");
+        } else {
+            fail("Alert ID is not a Hyperlink");
+        }
+    }
+
+    @When("^Verify export to csv")
+    public void verifyExportToCsv() {
+        try {
+            File fileLocation = new File("C:\\Users\\Administrator\\Downloads");
+            File[] totalFiles = fileLocation.listFiles();
+            for (File file : totalFiles) {
+                if (file.getName().contains(".csv")) {
+                    file.delete();
+                }
+            }
+            WebDriverWait wait = new WebDriverWait(driver, (60));
+            wait.until(ExpectedConditions.elementToBeClickable(HistoricAlertsPage.buttonExportToCsv));
+            Element.javaScriptClick(HistoricAlertsPage.buttonExportToCsv, "Export To CSV");
+            csvReader = new CSVReader(new FileReader("C:\\Users\\Administrator\\Downloads\\Matching_Accounts.csv"));
+            while ((csvCell = csvReader.readNext()) != null) {
+                String SortCode = csvCell[0];
+                String AccountNumber = csvCell[1];
+                String AccountName = csvCell[2];
+                if (SortCode.equals("Sort Code") && AccountNumber.equals("Account Number")
+                        && AccountName.equals("Account Name")) {
+                }
+            }
+        } catch (CsvValidationException e) {
+            e.printStackTrace();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @When("^Export detailed view$")
+    public void exportDetailedView() throws Throwable {
+        try {
+            File fileLocation = new File("C:\\Users\\Administrator\\Downloads");
+            File[] totalFiles = fileLocation.listFiles();
+            for (File file : totalFiles) {
+                if (file.getName().contains(".csv")) {
+                    file.delete();
+                }
+            }
+            WebDriverWait wait = new WebDriverWait(driver, (60));
+            wait.until(ExpectedConditions.elementToBeClickable(ReportBuilderPage.tabDetailedView));
+            Element.javaScriptClick(ReportBuilderPage.tabDetailedView, "DetailedView");
+            csvReader = new CSVReader(new FileReader("C:\\Users\\Administrator\\Downloads\\Detailed View.csv"));
+            while ((csvCell = csvReader.readNext()) != null) {
+                String AlertID = csvCell[0];
+                String AlertDate = csvCell[1];
+                String AlertType = csvCell[2];
+                if (AlertID.equals("Alert Identifier") && AlertDate.equals("Alert Date")
+                        && AlertType.equals("Alert Type")) {
+                }
+            }
+        } catch (CsvValidationException e) {
+            e.printStackTrace();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @When("^Search historic Alert by Alert ID \"([^\\\"]*)\"$")
+    public void searchHistoricAlertByAlertId(String alertId) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear");
+        Element.enterText(HistoricAlertsPage.inputAlertId, "Alert ID", alertId);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        if (Element.IsDisplayed(CustomersPage.errorText)) {
+            fail("Error message displayed for the historic alert search");
+        }
+    }
+
+    @When("^Search historic Alert by FID \"([^\\\"]*)\"$")
+    public void searchHistoricAlertByFid(String fid) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear");
+        Element.enterText(HistoricAlertsPage.inputFid, "FID", fid);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableSearchForHaCellFid, fid, "FID");
+    }
+
+    @When("^Search historic Alert by source reference \"([^\\\"]*)\"$")
+    public void searchHistoricAlertBySourceReference(String sourceReference) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear");
+        Element.enterText(HistoricAlertsPage.inputSourceReference, "Source Reference", sourceReference);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableSearchForHaCellSourceReference, sourceReference,
+                "Source Reference");
+    }
+
+    @Then("^Verify Alert details in search for historic Alert page$")
+    public void verifyAlertDetailsInSearchForHaPage() throws InterruptedException {
+        if ((Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellAlertId))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellOriginalScore))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellAlertType))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellUcaType))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellAlertSubType))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellAlertDateRaised))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellAlertStatus))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellAlertStatusDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellAlertPreviousStatus))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellDomain))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellCustomerName))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellAddress))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellDob))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellUcaSubType))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellFid))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellSourceReference))) {
+            Allure.step("HA Details are Displayed");
+        } else {
+            fail("HA details not found");
+        }
+        if (Element.IsDisplayed(HistoricAlertsPage.tableSearchForHaCellAlertId)) {
+            Allure.step("Alert ID is a Hyperlink");
+        } else {
+            fail("Alert ID is not a Hyperlink");
+        }
+    }
+
+    @Then("^Verify AML transaction monitoring Alert$")
+    public void verifyAmlTxnMonitoringAlert() throws InterruptedException {
+        String AlertID = Element.getText(HistoricAlertsPage.tableSearchForHaCellAlertId);
+        Element.click(HistoricAlertsPage.tableSearchForHaCellAlertId, "Alert ID");
+        if (AlertID.equals(Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAlertId))) {
+            Allure.step("Account details Matched ");
+        } else {
+            fail("Record not matched");
+        }
+        if (Element.IsDisplayed(HistoricAlertsPage.amlTxnStatus)) {
+            Allure.step("AML Trx status Details are Displayed");
+        } else {
+            fail("AML Trx status details not found");
+        }
+    }
+
+    @Then("^Verify Alert details in Alert details summary page$")
+    public void verifyAlertDetailsInAlertDetailsSummaryPage() throws InterruptedException {
+        if ((Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryAlertId))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryFid))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryDomain))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryExtStatusDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryAccountId))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryEventDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryAccountNumber))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryCustomerName))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryAccountOpened))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryCreatedDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryAlertSubType))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryUcaType))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryAddress))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryReportingBranch))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryAlertPreviousStatus))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryRankedScore))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryAlertStatus))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryUcaType))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryAlertType))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryOriginalScore))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryCustomerId))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryUcaSubType))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryBranch))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryBranchTntCode))
+                && (Element.IsDisplayed(HistoricAlertsPage.alertDetailsSummaryProductType))) {
+            Allure.step("HA fields are Displayed");
+        } else {
+            fail("HA fields not found");
+        }
+    }
+
+    @Then("^Verify Alert triggers tab$")
+    public void verifyAlertTriggersTab() throws InterruptedException {
+        Element.click(HistoricAlertsPage.alertTriggersTab, "Alert Triggers");
+        if ((Element.IsDisplayed(HistoricAlertsPage.tableAtSortCode))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableAtAlertSource))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableAtAccountNumber))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableAtScenario))) {
+            Allure.step("Alert Triggers are Displayed");
+        } else {
+            fail("Alert Triggers fields not found");
+        }
+    }
+
+    @Then("^Verify commentary tab$")
+    public void verifyCommentaryTab() throws InterruptedException {
+        Element.click(HistoricAlertsPage.commentaryTab, "Commentary");
+        if ((Element.IsDisplayed(HistoricAlertsPage.tableCommentaryDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableCommentaryPerformedBy))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableCommentaryComment))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableCommentaryState))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableCommentaryAction))) {
+            Allure.step("Commentary fields are Displayed");
+        } else {
+            fail("Commentary fields not found");
+        }
+    }
+
+    @Then("^Verify attachments tab$")
+    public void verifyAttachmentsTab() throws InterruptedException {
+        Element.click(HistoricAlertsPage.attachmentsTab, "Attachments");
+        if (Element.IsDisplayed(HistoricAlertsPage.tableAttachmentsFileName)) {
+            Element.click(HistoricAlertsPage.tableCellAttachmentsFileName, "File Name");
+            Allure.step("Attachments are Displayed");
+        } else {
+            fail("Attachments not found");
+        }
+    }
+
+    @Then("^Verify there are no attachments$")
+    public void verifyNoAttachments() throws InterruptedException {
+        Element.click(HistoricAlertsPage.attachmentsTab, "Attachments");
+        if (!Element.IsDisplayed(HistoricAlertsPage.tableCellAttachmentsFileName)) {
+            Allure.step("Attachments are not Displayed");
+        } else {
+            Assert.fail("Attachments  found");
+        }
+    }
+
+    @Then("^Click disclosures tab$")
+    public void clickDisclosuresTab() {
+        Element.click(HistoricAlertsPage.disclosuresTab, "DisclosureTab");
+    }
+
+    @Then("^Click view hyperlink$")
+    public void clickViewHyperlink() {
+        Element.click(HistoricAlertsPage.disclosureDetailsView, "ViewDisclosure");
+    }
+
+    @Then("^Verify disclosure narrative$")
+    public void verifyDisclosureNarrative() throws InterruptedException {
+        if ((Element.IsDisplayed(HistoricAlertsPage.labelConsentDisclosure))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelDisclosureCodeDisclosure))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelDisclosureDateDisclosure))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelDisclosureTypeDisclosure))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelBranchCodeDisclosure))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelConstructiveTrustDisclosure))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelElmerIntelIdDisclosure))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelFinInstitutionAddressDisclosure))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelFinInstitutionNameDisclosure))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelFurtherInformationDisclosure))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelHistoricalAlertIdDisclosure))) {
+            Allure.step("Disclosure details verified successfully");
+        } else {
+            fail("Disclosure details not verified successfully");
+        }
+    }
+
+    @Then("^Click print button$")
+    public void clickPrintButton() {
+        Element.click(HistoricAlertsPage.buttonPrint, "PrintButton");
+    }
+
+    @Then("^Verify fields in disclosures tab$")
+    public void verifyFieldsInDisclosuresTab() throws InterruptedException {
+        Element.click(HistoricAlertsPage.disclosuresTab, "Disclosures");
+        if ((Element.IsDisplayed(HistoricAlertsPage.tableHeaderDisclosureDetails))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableHeaderDisclosureCode))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableHeaderSubmission))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableHeaderDisclosureDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.tableHeaderElmerIntelId))) {
+            Allure.step("Disclosure Tab fields are Displayed");
+        } else {
+            fail("Disclosure Tab fields not found");
+        }
+    }
+
+    @When("^Print in view disclosure details page$")
+    public void printInViewDisclosureDetailsPage() throws InterruptedException {
+        if (Element.IsDisplayed(HistoricAlertsPage.buttonPrint)) {
+            Allure.step("Print Button Displayed");
+            Element.click(HistoricAlertsPage.buttonPrint, "Print");
+        } else {
+            fail("Print Button not found");
+        }
+    }
+
+    @When("^View disclosure details page$")
+    public void viewDisclosureDetailsPage() throws InterruptedException {
+        String AlertID = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAlertId);
+        Element.click(HistoricAlertsPage.disclosureDetailsView, "View");
+        if (((Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsSummaryAlertId))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsSummaryConsent))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsSummaryDisclosureCode))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsSummaryBranchCode))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsSummaryDisclosureDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsSummaryConstructiveTrust))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsSummaryElmerIntelId))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsSummaryFurtherInformation))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsSummaryInstitutionAddress))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsSummaryReason))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsSummaryInstitutionName))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsSummaryDisclosureType)))) {
+            Allure.step("Disclosure details fields are Displayed");
+        } else {
+            fail("Disclosure details fields not found");
+        }
+    }
+
+    @When("^Verify print disclosure details$")
+    public void verifyPrintDisclosureDetails() throws Throwable {
+        try {
+            final String fileNameExact = Element.getText(HistoricAlertsPage.tableCellSubmission);
+            Element.click(HistoricAlertsPage.disclosureDetailsView, "View");
+            File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+            File[] totalFiles = fileLocation.listFiles();
+            for (File file : totalFiles) {
+                if (file.getName().contains(".html")) {
+                    file.delete();
+                    break;
+                }
+            }
+            Element.click(HistoricAlertsPage.buttonPrint, "Print");
+            String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+            ((JavascriptExecutor) driver).executeScript("window.open()");
+            ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+            driver.switchTo().window(tabs.get(1));
+            driver.get(Location);
+            Robot R = new Robot();
+            R.keyPress(KeyEvent.VK_ESCAPE);
+            R.keyRelease(KeyEvent.VK_ESCAPE);
+            if (((Element.IsDisplayed(HistoricAlertsPage.disclosureDetails_Print))
+                    && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintReasonForDisclosure))
+                    && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintHaId))
+                    && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintInstitutionAddress))
+                    && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintDisclosureType))
+                    && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintInstitutionName))
+                    && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintDisclosureCode))
+                    && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintTrust))
+                    && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintDisclosureDate))
+                    && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintConsent))
+                    && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintElmerIntelId))
+                    && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintFurtherInformation))
+                    && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintBranchCode)))) {
+                Allure.step("Disclosure details fields are Displayed in html file");
+            } else {
+                fail("Disclosure details fields not found in html file");
+            }
+            driver.switchTo().window(tabs.get(0));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @When("^Verify print disclosure personal name details$")
+    public void verifyPrintDisclosurePersonalNameDetails() throws Throwable {
+        final String fileNameExact = Element.getText(HistoricAlertsPage.tableCellSubmission);
+        Element.click(HistoricAlertsPage.disclosureDetailsView, "View");
+        File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+        File[] totalFiles = fileLocation.listFiles();
+        for (File file : totalFiles) {
+            if (file.getName().contains(".html")) {
+                file.delete();
+                break;
+            }
+        }
+        Element.click(HistoricAlertsPage.buttonPrint, "Print");
+        String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+        ((JavascriptExecutor) driver).executeScript("window.open()");
+        ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+        driver.switchTo().window(tabs.get(1));
+        driver.get(Location);
+        Robot R = new Robot();
+        R.keyPress(KeyEvent.VK_ESCAPE);
+        R.keyRelease(KeyEvent.VK_ESCAPE);
+        if (((Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintPersonalNameDetails))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintStatus))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintMainOrAssociated))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintEmployer))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintOccupation))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintName))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintDob))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintGender))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintReason)))) {
+            Allure.step("Personal Name details fields are Displayed in html file");
+        } else {
+            fail("Personal Name details fields not found in html file");
+        }
+        driver.switchTo().window(tabs.get(0));
+    }
+
+    @When("^Verify print disclosure company name details$")
+    public void verifyPrintDisclosureCompanyNameDetails() throws Throwable {
+        final String fileNameExact = Element.getText(HistoricAlertsPage.tableCellSubmission);
+        Element.click(HistoricAlertsPage.disclosureDetailsView, "View");
+        File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+        File[] totalFiles = fileLocation.listFiles();
+        for (File file : totalFiles) {
+            if (file.getName().contains(".html")) {
+                file.delete();
+                break;
+            }
+        }
+        Element.click(HistoricAlertsPage.buttonPrint, "Print");
+        String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+        ((JavascriptExecutor) driver).executeScript("window.open()");
+        ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+        driver.switchTo().window(tabs.get(1));
+        driver.get(Location);
+        Robot R = new Robot();
+        R.keyPress(KeyEvent.VK_ESCAPE);
+        R.keyRelease(KeyEvent.VK_ESCAPE);
+        if (((Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintCompanyNameDetails))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintVatNumber))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintCompanyMainOrAssociated))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintCountry))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintCompanyStatus))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintBusiness))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintCompanyName))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintCompanyReason))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintCompanyNumber)))) {
+            Allure.step("Company Name details fields are Displayed in html file");
+        } else {
+            fail("Company Name details fields not found in html file");
+        }
+        driver.switchTo().window(tabs.get(0));
+    }
+
+    @When("^Verify print disclosure address details$")
+    public void verifyPrintDisclosureAddressDetails() throws Throwable {
+        final String fileNameExact = Element.getText(HistoricAlertsPage.tableCellSubmission);
+        Element.click(HistoricAlertsPage.disclosureDetailsView, "View");
+        File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+        File[] totalFiles = fileLocation.listFiles();
+        for (File file : totalFiles) {
+            if (file.getName().contains(".html")) {
+                file.delete();
+                break;
+            }
+        }
+        Element.click(HistoricAlertsPage.buttonPrint, "Print");
+        String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+        ((JavascriptExecutor) driver).executeScript("window.open()");
+        ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+        driver.switchTo().window(tabs.get(1));
+        driver.get(Location);
+        Robot R = new Robot();
+        R.keyPress(KeyEvent.VK_ESCAPE);
+        R.keyRelease(KeyEvent.VK_ESCAPE);
+        if (((Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintAddressAddress))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintAddressType))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintAddressDetails))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintPrimaryAddress))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintAddressName)))) {
+            Allure.step("Address details fields are Displayed in html file");
+        } else {
+            fail("Address details fields not found in html file");
+        }
+        driver.switchTo().window(tabs.get(0));
+    }
+
+    @When("^Verify print disclosure information details$")
+    public void verifyPrintDisclosureInformationDetails() throws Throwable {
+        final String fileNameExact = Element.getText(HistoricAlertsPage.tableCellSubmission);
+        Element.click(HistoricAlertsPage.disclosureDetailsView, "View");
+        File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+        File[] totalFiles = fileLocation.listFiles();
+        for (File file : totalFiles) {
+            if (file.getName().contains(".html")) {
+                file.delete();
+                break;
+            }
+        }
+        Element.click(HistoricAlertsPage.buttonPrint, "Print");
+        String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+        ((JavascriptExecutor) driver).executeScript("window.open()");
+        ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+        driver.switchTo().window(tabs.get(1));
+        driver.get(Location);
+        Robot R = new Robot();
+        R.keyPress(KeyEvent.VK_ESCAPE);
+        R.keyRelease(KeyEvent.VK_ESCAPE);
+        if (((Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintInformationDetails))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintInfoType))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintInfoName))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintRefNo))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintOther)))) {
+            Allure.step("Information details fields are Displayed in html file");
+        } else {
+            fail("Information details fields not found in html file");
+        }
+        driver.switchTo().window(tabs.get(0));
+    }
+
+    @When("^Verify print disclosure transaction details$")
+    public void verifyPrintDisclosureTransactionDetails() throws Throwable {
+        final String fileNameExact = Element.getText(HistoricAlertsPage.tableCellSubmission);
+        Element.click(HistoricAlertsPage.disclosureDetailsView, "View");
+        File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+        File[] totalFiles = fileLocation.listFiles();
+        for (File file : totalFiles) {
+            if (file.getName().contains(".html")) {
+                file.delete();
+                break;
+            }
+        }
+        Element.click(HistoricAlertsPage.buttonPrint, "Print");
+        String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+        ((JavascriptExecutor) driver).executeScript("window.open()");
+        ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+        driver.switchTo().window(tabs.get(1));
+        driver.get(Location);
+        Robot R = new Robot();
+        R.keyPress(KeyEvent.VK_ESCAPE);
+        R.keyRelease(KeyEvent.VK_ESCAPE);
+        if (((Element.IsDisplayed(HistoricAlertsPage.disclosureDetails_PrintTransactionDetails))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintAccountBal))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintTxnAmount))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintBalDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintTxnDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintAccCurrency))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintFiName))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintOverPeriod))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintAccountNumber))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintAccNameOther))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintClosed))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintTxnType))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrint1992))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintTxnNote))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintOverCr))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintAccountName))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintSortCodeOther))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintOpened))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintTxnCurrency))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintDbOrCe))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintTxnAmtGbp))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintOverDb))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintSortCode))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintFiNameOther))
+                && (Element.IsDisplayed(HistoricAlertsPage.disclosureDetailsPrintAccNumOther)))) {
+            Allure.step("Transaction details fields are Displayed in html file");
+        } else {
+            fail("Transaction details fields not found in html file");
+        }
+        driver.switchTo().window(tabs.get(0));
+    }
+
+    @When("^Verify print disclosure orientation details$")
+    public void verifyPrintDisclosureOrientationDetails() throws Throwable {
+        final String fileNameExact = Element.getText(HistoricAlertsPage.tableCellSubmission);
+        Element.click(HistoricAlertsPage.disclosureDetailsView, "View");
+        File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+        File[] totalFiles = fileLocation.listFiles();
+        for (File file : totalFiles) {
+            if (file.getName().contains(".html")) {
+                file.delete();
+                break;
+            }
+        }
+        Element.click(HistoricAlertsPage.buttonPrint, "Print");
+        String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+        ((JavascriptExecutor) driver).executeScript("window.open()");
+        ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+        driver.switchTo().window(tabs.get(1));
+        driver.get(Location);
+        Robot R = new Robot();
+        R.keyPress(KeyEvent.VK_ESCAPE);
+        R.keyRelease(KeyEvent.VK_ESCAPE);
+        DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+        Calendar cal = Calendar.getInstance();
+        Date date = cal.getTime();
+        String todaysDate = dateFormat.format(date);
+        if ((Element.getText(HistoricAlertsPage.disclosureDetailsPrintOrientation))
+                .contains("Print from MoSAIC on" + todaysDate)) {
+            Allure.step("File Orientation with Date Displayed in html file");
+        } else {
+            Allure.step("File Orientation with Date is not Displayed in html file");
+        }
+        driver.switchTo().window(tabs.get(0));
+    }
+
+    @Then("^Verify main customer detail on disclosure screen$")
+    public void verifyMainCustomerDetailOnDisclosureScreen() throws InterruptedException {
+        if ((Element.IsDisplayed(HistoricAlertsPage.labelMainAssociated))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelStatus))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelName))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelEmployer))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelOccupation))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelDob))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelGender))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelAddress))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelInformation))) {
+            Allure.step("Main Customer details are displayed correctly in Disclosure");
+        } else {
+            fail("Main Customer details are not displayed correctly in Disclosure");
+        }
+    }
+
+    @Then("^Verify non-personal details on disclosure screen$")
+    public void verifyNonPersonalDetailsOnDisclosureScreen() throws InterruptedException {
+        if ((Element.IsDisplayed(HistoricAlertsPage.LabelMainAssociatedCompany))
+                && (Element.IsDisplayed(HistoricAlertsPage.LabelStatusCompany))
+                && (Element.IsDisplayed(HistoricAlertsPage.LabelCompanyName))
+                && (Element.IsDisplayed(HistoricAlertsPage.LabelVatNumber))
+                && (Element.IsDisplayed(HistoricAlertsPage.LabelCountryCompany))
+                && (Element.IsDisplayed(HistoricAlertsPage.LabelBusiness))
+                && (Element.IsDisplayed(HistoricAlertsPage.LabelReasonForAssociationCompany))
+                && (Element.IsDisplayed(HistoricAlertsPage.LabelAddressCompany))
+                && (Element.IsDisplayed(HistoricAlertsPage.LabelInformationCompany))) {
+            Allure.step("Company details are displayed correctly in Disclosure");
+        } else {
+            fail("Company details are not displayed correctly in Disclosure");
+        }
+    }
+
+    @Then("^Verify identity details$")
+    public void verifyIdentityDetails() throws InterruptedException {
+        JavascriptExecutor jse = (JavascriptExecutor) driver;
+        jse.executeScript("window.scrollBy(0,250)");
+        Element.click(HistoricAlertsPage.buttonInformation, "Information Button");
+        if ((Element.IsDisplayed(HistoricAlertsPage.LabelNameInformation))
+                && (Element.IsDisplayed(HistoricAlertsPage.LabelInformationType))
+                && (Element.IsDisplayed(HistoricAlertsPage.LabelReferenceNumber))
+                && (Element.IsDisplayed(HistoricAlertsPage.LabelOther))) {
+            Allure.step("Identity details are displayed correctly in Disclosure");
+        } else {
+            fail("Identity details are not displayed correctly in Disclosure");
+        }
+    }
+
+    @Then("^Verify transaction details on disclosure screen$")
+    public void verifyTransactionDetailOnDisclosureScreen() throws InterruptedException {
+        Element.scrolldown();
+        if ((Element.IsDisplayed(HistoricAlertsPage.labelTransactionAmount))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelTxnCurrency))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelTxnType))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelTxnDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelTxnAmtGBP))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelTxnNote))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelFiName))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelSortcode))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelAccountName))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelAccountNum))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelAccountBal))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelOpened))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelClosed))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelBalDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelDbCr))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelPre1992))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelAccountCurrency))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelTxnOverDb))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelTxnOverCr))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelTxnOverPeriod))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelFiNameOther))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelSortCodeOther))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelTxnAccountNameOther))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelTxnAccountNumOther))) {
+            Allure.step("Transaction details displayed in Disclosure");
+        } else {
+            fail("Transaction details not displayed in Disclosure");
+        }
+    }
+
+    @Then("^Verify address details$")
+    public void verifyAddressDetails() throws InterruptedException {
+        JavascriptExecutor jse = (JavascriptExecutor) driver;
+        jse.executeScript("window.scrollBy(0,250)");
+        Element.click(HistoricAlertsPage.buttonAddressDisclosure, "Address_Disclosure");
+        if ((Element.IsDisplayed(HistoricAlertsPage.labelNamePopup))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelPrimaryAddress))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelAddressType))
+                && (Element.IsDisplayed(HistoricAlertsPage.labelAddressPopup))) {
+            Allure.step("Address details displayed in Disclosure");
+        } else {
+            fail("Address details not displayed in Disclosure");
+        }
+    }
+
+    @Then("^Add attachments to print report$")
+    public void addAttachmentsToPrintReport() {
+        Element.click(HistoricAlertsPage.addAttachmentsPrintReport, "Add Attachments to Print Report");
+    }
+
+    @When("^Verify print in Alert details$")
+    public void verifyPrintInAlertDetails() throws Throwable {
+        String fileNameExact = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAlertId);
+        final String AlertID = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAlertId);
+        final String Domain = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueDomain);
+        final String CustomerID = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueCustomerId);
+        final String CreatedOn = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueCreatedDate);
+        final String AlertStatus = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAlertStatus);
+        final String UCAType = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueUcaType);
+        final String ReportingBranch = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueReportingBranch);
+        final String AccountId = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAccountId);
+        final String AccountOpened = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAccountOpened);
+        final String AlertType = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAlertType);
+        final String CustomerName = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueCustomerName);
+        final String EventDate = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueEventDate);
+        final String StatusDate = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueExtStatusDate);
+        final String UCASubType = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueUcaSubType);
+        final String Address = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAddress);
+        final String AccountNumber = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAccountNumber);
+        final String ProductType = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueProductType);
+        final String AlertSubType = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAlertSubType);
+        final String OriginalScore = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueOriginalScore);
+        String RankedScore = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueRankedScore);
+        final String RankedScoreAfter = RankedScore.replaceAll("[,]", "");
+        final String PrevStatus = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAlertPreviousStatus);
+        final String FID = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueFid);
+        final String BranchCode = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueBranchTntCode);
+        final String Branch = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueBranch);
+        File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+        File[] totalFiles = fileLocation.listFiles();
+        for (File file : totalFiles) {
+            if (file.getName().contains(".html")) {
+                file.delete();
+                break;
+            }
+        }
+        Element.click(HistoricAlertsPage.buttonPrint, "Print");
+        String Location = "C:\\Users\\Administrator\\Downloads\\HistoricAlerts\\Summary_Report_" + fileNameExact
+                + ".html";
+        ((JavascriptExecutor) driver).executeScript("window.open()");
+        ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+        driver.switchTo().window(tabs.get(1));
+        driver.get(Location);
+        Robot R = new Robot();
+        R.keyPress(KeyEvent.VK_ESCAPE);
+        R.keyRelease(KeyEvent.VK_ESCAPE);
+        if (((Element.IsDisplayed(HistoricAlertsPage.printHaId))
+                && (Element.IsDisplayed(HistoricAlertsPage.printAlertType))
+                && (Element.IsDisplayed(HistoricAlertsPage.printAlertSubType))
+                && (Element.IsDisplayed(HistoricAlertsPage.printDomain))
+                && (Element.IsDisplayed(HistoricAlertsPage.printCustomerId))
+                && (Element.IsDisplayed(HistoricAlertsPage.printCustomerName))
+                && (Element.IsDisplayed(HistoricAlertsPage.printOriginalScore))
+                && (Element.IsDisplayed(HistoricAlertsPage.printCreatedOn))
+                && (Element.IsDisplayed(HistoricAlertsPage.printEventDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.printRankedScore))
+                && (Element.IsDisplayed(HistoricAlertsPage.printAlertStatus))
+                && (Element.IsDisplayed(HistoricAlertsPage.printStatusDate))
+                && (Element.IsDisplayed(HistoricAlertsPage.printPreviousStatus))
+                && (Element.IsDisplayed(HistoricAlertsPage.printUcaType))
+                && (Element.IsDisplayed(HistoricAlertsPage.printUcaSubType))
+                && (Element.IsDisplayed(HistoricAlertsPage.printFid))
+                && (Element.IsDisplayed(HistoricAlertsPage.printSortBranch))
+                && (Element.IsDisplayed(HistoricAlertsPage.printBranchAddress))
+                && (Element.IsDisplayed(HistoricAlertsPage.printBranchCode))
+                && (Element.IsDisplayed(HistoricAlertsPage.printAccountId))
+                && (Element.IsDisplayed(HistoricAlertsPage.printAccountNumber))
+                && (Element.IsDisplayed(HistoricAlertsPage.printAccountOpened))
+                && (Element.IsDisplayed(HistoricAlertsPage.printBranch))
+                && (Element.IsDisplayed(HistoricAlertsPage.printProductType)))) {
+            Allure.step("Alert details fields are Displayed in html file");
+        } else {
+            fail("Alert details fields not found in html file");
+        }
+        if ((AlertID.equals(Element.getText(HistoricAlertsPage.printValueHaId)))
+                && (AlertStatus.equals(Element.getText(HistoricAlertsPage.printValueAlertStatus)))
+                && (Domain.equals(Element.getText(HistoricAlertsPage.printValueDomain)))
+                && (UCAType.equals(Element.getText(HistoricAlertsPage.printValueUcaType)))
+                && (CustomerID.equals(Element.getText(HistoricAlertsPage.printValueCustomerId)))
+                && (ReportingBranch.equals(Element.getText(HistoricAlertsPage.printValueSortBranch)))
+                && (AccountId.equals(Element.getText(HistoricAlertsPage.printValueAccountId)))
+                && (CustomerName.equals(Element.getText(HistoricAlertsPage.printValueCustomerName)))
+                && (AccountOpened.equals(Element.getText(HistoricAlertsPage.printValueAccountOpened)))
+                && (EventDate.equals(Element.getText(HistoricAlertsPage.printValueEventDate)))
+                && (AlertType.equals(Element.getText(HistoricAlertsPage.printValueAlertType)))
+                && (StatusDate.equals(Element.getText(HistoricAlertsPage.printValueStatusDate)))
+                && (UCASubType.equals(Element.getText(HistoricAlertsPage.printValueUcaSubType)))
+                && (RankedScoreAfter.equals(Element.getText(HistoricAlertsPage.printValueRankedScore)))
+                && (Address.equals(Element.getText(HistoricAlertsPage.printValueBranchAddress)))
+                && (PrevStatus.equals(Element.getText(HistoricAlertsPage.printValuePreviousStatus)))
+                && (AccountNumber.equals(Element.getText(HistoricAlertsPage.printValueAccountNumber)))
+                && (FID.equals(Element.getText(HistoricAlertsPage.printValueFid)))
+                && (ProductType.equals(Element.getText(HistoricAlertsPage.printValueProductType)))
+                && (BranchCode.equals(Element.getText(HistoricAlertsPage.printValueBranchCode)))
+                && (AlertSubType.equals(Element.getText(HistoricAlertsPage.printValueAlertSubType)))
+                && (Branch.equals(Element.getText(HistoricAlertsPage.printValueBranch)))
+                && (OriginalScore.equals(Element.getText(HistoricAlertsPage.printValueOriginalScore)))
+                && (CreatedOn.equals(Element.getText(HistoricAlertsPage.printValueCreatedOn)))) {
+            Allure.step("Alert values details Matched ");
+
+        } else if ((Element.getText(HistoricAlertsPage.printValueAlertStatus).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueDomain).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueUcaType).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueSortBranch).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueCustomerName).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueAccountOpened).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueEventDate).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueAlertType).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueStatusDate).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueUcaSubType).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueRankedScore).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueBranchAddress).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValuePreviousStatus).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueAccountNumber).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueFid).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueProductType).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueBranchCode).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueAlertSubType).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueBranch).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueOriginalScore).equals(""))
+                || (Element.getText(HistoricAlertsPage.printValueCreatedOn).equals(""))) {
+            Allure.step("Alert values details Matched even if blank values ");
+        } else {
+            fail("Alert Values not Matched");
+        }
+        driver.switchTo().window(tabs.get(0));
+    }
+
+    @When("^Verify print in Alert triggers details$")
+    public void verifyPrintInAlertTriggersDetails() throws Throwable {
+        String fileNameExact = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAlertId);
+        if (Element.IsDisplayed(HistoricAlertsPage.tableAtAlertSource)) {
+            final String AlertSourceAT = Element.getText(HistoricAlertsPage.tableAtAlertSource);
+            final String SortCodeAT = Element.getText(HistoricAlertsPage.tableAtSortCode);
+            final String ScenarioAT = Element.getText(HistoricAlertsPage.tableAtScenario);
+            final String AccountNumberAT = Element.getText(HistoricAlertsPage.tableAtAccountNumber);
+            File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+            File[] totalFiles = fileLocation.listFiles();
+            for (File file : totalFiles) {
+                if (file.getName().contains(".html")) {
+                    file.delete();
+                    break;
+                }
+            }
+            Element.click(HistoricAlertsPage.buttonPrint, "Print");
+            String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+            ((JavascriptExecutor) driver).executeScript("window.open()");
+            ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+            driver.switchTo().window(tabs.get(1));
+            driver.get(Location);
+            Robot R = new Robot();
+            R.keyPress(KeyEvent.VK_ESCAPE);
+            R.keyRelease(KeyEvent.VK_ESCAPE);
+            if ((AlertSourceAT.equals(Element.getText(HistoricAlertsPage.printAlertSource)))
+                    && (SortCodeAT.equals(Element.getText(HistoricAlertsPage.printSortCode)))
+                    && (ScenarioAT.equals(Element.getText(HistoricAlertsPage.printScenario)))
+                    && (AccountNumberAT.equals(Element.getText(HistoricAlertsPage.printAccountNumberAlertTriggers)))) {
+                Allure.step("Alert Triggers details Matched ");
+            } else {
+                fail("Record not matched");
+            }
+            driver.switchTo().window(tabs.get(0));
+        } else {
+            File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+            File[] totalFiles = fileLocation.listFiles();
+            for (File file : totalFiles) {
+                if (file.getName().contains(".html")) {
+                    file.delete();
+                    break;
+                }
+            }
+            Element.click(HistoricAlertsPage.buttonPrint, "Print");
+            String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+            ((JavascriptExecutor) driver).executeScript("window.open()");
+            ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+            driver.switchTo().window(tabs.get(1));
+            driver.get(Location);
+            Robot R = new Robot();
+            R.keyPress(KeyEvent.VK_ESCAPE);
+            R.keyRelease(KeyEvent.VK_ESCAPE);
+            if (!Element.IsDisplayed(HistoricAlertsPage.printAlertSource)) {
+                Allure.step("AlertTriggers section details Matched ");
+            } else {
+                Assert.fail("AlertTriggers section details Not Matched ");
+            }
+            driver.switchTo().window(tabs.get(0));
+        }
+    }
+
+    @When("^Verify print in comments details$")
+    public void verifyPrintInCommentsDetails() throws Throwable {
+        String fileNameExact = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAlertId);
+        Element.click(HistoricAlertsPage.commentaryTab, "Commentary");
+        if (Element.IsDisplayed(HistoricAlertsPage.tableCommentaryComment)) {
+            final String Date = Element.getText(HistoricAlertsPage.tableCommentaryDate);
+            final String Action = Element.getText(HistoricAlertsPage.tableCommentaryAction);
+            final String State = Element.getText(HistoricAlertsPage.tableCommentaryState);
+            final String PerformedBy = Element.getText(HistoricAlertsPage.tableCommentaryPerformedBy);
+            final String Comment = Element.getText(HistoricAlertsPage.tableCommentaryComment);
+            File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+            File[] totalFiles = fileLocation.listFiles();
+            for (File file : totalFiles) {
+                if (file.getName().contains(".html")) {
+                    file.delete();
+                    break;
+                }
+            }
+            Element.click(HistoricAlertsPage.buttonPrint, "Print");
+            String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+            ((JavascriptExecutor) driver).executeScript("window.open()");
+            ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+            driver.switchTo().window(tabs.get(1));
+            driver.get(Location);
+            Robot R = new Robot();
+            R.keyPress(KeyEvent.VK_ESCAPE);
+            R.keyRelease(KeyEvent.VK_ESCAPE);
+            if ((Date.equals(Element.getText(HistoricAlertsPage.printDate)))
+                    && (Comment.equals(Element.getText(HistoricAlertsPage.printComment)))
+                    && (Action.equals(Element.getText(HistoricAlertsPage.printAction)))
+                    && (State.equals(Element.getText(HistoricAlertsPage.printState)))
+                    && (PerformedBy.equals(Element.getText(HistoricAlertsPage.printPerformedBy)))) {
+                Allure.step("Comments details Matched ");
+            } else {
+                fail("Record not matched");
+            }
+            driver.switchTo().window(tabs.get(0));
+        } else {
+            File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+            File[] totalFiles = fileLocation.listFiles();
+            for (File file : totalFiles) {
+                if (file.getName().contains(".html")) {
+                    file.delete();
+                    break;
+                }
+            }
+            Element.click(HistoricAlertsPage.buttonPrint, "Print");
+            String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+            ((JavascriptExecutor) driver).executeScript("window.open()");
+            ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+            driver.switchTo().window(tabs.get(1));
+            driver.get(Location);
+            Robot R = new Robot();
+            R.keyPress(KeyEvent.VK_ESCAPE);
+            R.keyRelease(KeyEvent.VK_ESCAPE);
+            if (!Element.IsDisplayed(HistoricAlertsPage.printAction)) {
+                Allure.step("Comments section details Matched ");
+            } else {
+                Assert.fail("Comments section details Not Matched ");
+            }
+            driver.switchTo().window(tabs.get(0));
+        }
+    }
+
+    @When("^Verify print in attachments details without add attachments$")
+    public void verifyPrintInAttachmentsDetailsWithoutAddAttachments() throws Throwable {
+        String fileNameExact = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAlertId);
+        Element.click(HistoricAlertsPage.attachmentsTab, "Attachments");
+        if (Element.IsDisplayed(HistoricAlertsPage.linkCellAttachmentsFileName)) {
+            File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+            File[] totalFiles = fileLocation.listFiles();
+            for (File file : totalFiles) {
+                if (file.getName().contains(".html")) {
+                    file.delete();
+                    break;
+                }
+            }
+            Element.click(HistoricAlertsPage.buttonPrint, "Print");
+            String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+            ((JavascriptExecutor) driver).executeScript("window.open()");
+            ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+            driver.switchTo().window(tabs.get(1));
+            driver.get(Location);
+            Robot R = new Robot();
+            R.keyPress(KeyEvent.VK_ESCAPE);
+            R.keyRelease(KeyEvent.VK_ESCAPE);
+            if (!Element.IsDisplayed(HistoricAlertsPage.printAttachmentsName)) {
+                Allure.step("Attachments section details Matched ");
+            } else {
+                Assert.fail("Attachments section details Not Matched ");
+            }
+            driver.switchTo().window(tabs.get(0));
+        } else {
+            File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+            File[] totalFiles = fileLocation.listFiles();
+            for (File file : totalFiles) {
+                if (file.getName().contains(".html")) {
+                    file.delete();
+                    System.out.println("Existing files deleted");
+                    break;
+                }
+            }
+            Element.click(HistoricAlertsPage.buttonPrint, "Print");
+            String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+            ((JavascriptExecutor) driver).executeScript("window.open()");
+            ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+            driver.switchTo().window(tabs.get(1));
+            driver.get(Location);
+            Robot R = new Robot();
+            R.keyPress(KeyEvent.VK_ESCAPE);
+            R.keyRelease(KeyEvent.VK_ESCAPE);
+            if (!Element.IsDisplayed(HistoricAlertsPage.printAttachmentsName)) {
+                Allure.step("Attachments section details Matched ");
+            } else {
+                Assert.fail("Attachments section details Not Matched ");
+            }
+            driver.switchTo().window(tabs.get(0));
+        }
+    }
+
+    @When("^Verify print in attachments details$")
+    public void verifyPrintInAttachmentsDetails() throws Throwable {
+        String fileNameExact = Element.getText(HistoricAlertsPage.alertDetailsSummaryValueAlertId);
+        Element.click(HistoricAlertsPage.attachmentsTab, "Attachments");
+        Element.click(HistoricAlertsPage.addAttachmentsPrintReport, "Add Attachments to Print Report");
+        if (Element.IsDisplayed(HistoricAlertsPage.linkCellAttachmentsFileName)) {
+            List<WebElement> FileName = Element
+                    .GetListOfAllElements(HistoricAlertsPage.tableCellAttachmentsFileName);
+            List<String> fileLists = new ArrayList<>();
+            for (WebElement fileName : FileName) {
+                fileLists.add(fileName.getText());
+            }
+            final int FileSize = FileName.size();
+            File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+            File[] totalFiles = fileLocation.listFiles();
+            for (File file : totalFiles) {
+                if (file.getName().contains(".html")) {
+                    file.delete();
+                    System.out.println("Existing files deleted");
+                    break;
+                }
+            }
+            Element.click(HistoricAlertsPage.buttonPrint, "Print");
+            String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+            ((JavascriptExecutor) driver).executeScript("window.open()");
+            ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+            driver.switchTo().window(tabs.get(1));
+            driver.get(Location);
+            Robot R = new Robot();
+            R.keyPress(KeyEvent.VK_ESCAPE);
+            R.keyRelease(KeyEvent.VK_ESCAPE);
+            WebElement newEle;
+            List<String> fileNamePrint = new ArrayList<>();
+            for (int i = 2; i <= FileSize + 1; i++) {
+                newEle = driver.findElement(By.xpath("/html/body/table[4]/tbody/tr[" + i + "]/td[1]"));
+                fileNamePrint.add(newEle.getText());
+            }
+            Boolean comparision = false;
+            for (int i = 0; i < FileName.size(); i++) {
+                if (fileLists.get(i).equals(fileNamePrint.get(i))) {
+                    comparision = true;
+                } else {
+                    comparision = false;
+                    break;
+                }
+            }
+            if (comparision == true) {
+                Allure.step("Attachments details Matched ");
+            } else {
+                fail("Attachments not matched");
+            }
+            driver.switchTo().window(tabs.get(0));
+        } else {
+            File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+            File[] totalFiles = fileLocation.listFiles();
+            for (File file : totalFiles) {
+                if (file.getName().contains(".html")) {
+                    file.delete();
+                    break;
+                }
+            }
+            Element.click(HistoricAlertsPage.buttonPrint, "Print");
+            String Location = "file:///C:/Users/8529190/Downloads/Summary_Report_" + fileNameExact + ".html";
+            ((JavascriptExecutor) driver).executeScript("window.open()");
+            ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+            driver.switchTo().window(tabs.get(1));
+            driver.get(Location);
+            Robot R = new Robot();
+            R.keyPress(KeyEvent.VK_ESCAPE);
+            R.keyRelease(KeyEvent.VK_ESCAPE);
+            if (!Element.IsDisplayed(HistoricAlertsPage.printAttachmentsName)) {
+                Allure.step("Attachments section details Matched ");
+            } else {
+                Assert.fail("Attachments section details Not Matched ");
+            }
+            driver.switchTo().window(tabs.get(0));
+        }
+    }
+
+    @Then("^Verify download attachments$")
+    public void verifyDownloadAttachments() throws Throwable {
+        Element.click(HistoricAlertsPage.attachmentsTab, "Attachments");
+        String fileNameExact = Element.getText(HistoricAlertsPage.tableCellAttachmentsFileName);
+        if (Element.IsDisplayed(HistoricAlertsPage.linkCellAttachmentsFileName)) {
+            Allure.step("Attachments are  Displayed");
+            Element.click(HistoricAlertsPage.linkCellAttachmentsFileName, "FileName");
+            File fileLocation = new File("C:\\Users\\8529190\\Downloads");
+            File[] totalFiles = fileLocation.listFiles();
+            for (File file : totalFiles) {
+                if (file.getName().contains(".doc")) {
+                    file.delete();
+                    break;
+                }
+            }
+            String Location = "file:///C:/Users/8529190/Downloads/" + fileNameExact;
+            if (!Location.isEmpty()) {
+                Allure.step("Attachments Downloaded");
+            } else {
+                Assert.fail("Attachments not  found");
+            }
+        } else {
+            Allure.step("Attachments not found");
+        }
+    }
+
+    @Then("^Verify no edit attachments$")
+    public void verifyNoEditAttachments() throws Throwable {
+        if (!Element.IsDisplayed(HistoricAlertsPage.buttonUpdate)) {
+            Allure.step("Attachments not Editable");
+        } else {
+            Assert.fail("Attachments update button found");
+        }
+    }
+
+    @Then("^Open historic customer details screen$")
+    public void openHistoricCustomerDetailsScreen() throws Throwable {
+        Element.click(HistoricAlertsPage.customerHyperlink, "Customer hyperlink");
+        if (Element.getPageTitle(" EIM: Historic Customer Details:").equals("")) {
+            Assert.assertTrue(false);
+        }
+    }
+
+    @Then("^Open customer details screen$")
+    public void openCustomerDetailsScreen() throws Throwable {
+        Element.click(HistoricAlertsPage.customerId, "CustomerId");
+        if (Element.getPageTitle("EIM: Customer:").equals("")) {
+            Assert.assertTrue(false);
+        }
+    }
+
+    @Then("^Verify FID, company name, forename, lastname fields are displayed$")
+    public void verifyFidCompanyNameForenameLastnameFieldsAreDisplayed() throws Throwable {
+        boolean fid = Element.IsDisplayed(HistoricAlertsPage.inputFid);
+        boolean company = Element.IsDisplayed(HistoricAlertsPage.inputCompanyName);
+        boolean forename = Element.IsDisplayed(HistoricAlertsPage.inputForename);
+        boolean lastName = Element.IsDisplayed(HistoricAlertsPage.inputLastName);
+        Assert.assertTrue(fid && company && forename && lastName);
+    }
+
+    @Then("^Verify error message on field \"([^\"]*)\"$")
+    public void verifyErrorMessageOnField(String field) throws Throwable {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear");
+        if (field.equals("foreName")) {
+            Element.enterText(HistoricAlertsPage.inputForename, "fore Name", "Test");
+        } else {
+            Element.enterText(HistoricAlertsPage.inputLastName, "last Name", "Automation");
+        }
+        Element.click(HistoricAlertsPage.buttonSearch, "search");
+        String text = Element.getText(HistoricAlertsPage.error);
+        if (field.equals("foreName")) {
+            if (!text.contains(Constants.searchHistoricDisclosureError1)) {
+                Assert.assertTrue(false);
+            }
+        } else {
+            if (!text.contains(Constants.searchHistoricDisclosureError2)) {
+                Assert.assertTrue(false);
+            }
+        }
+    }
+
+    @Then("^Verify user is able to navigate to disclosure details screen$")
+    public void verifyUserIsAbleToNavigateToDisclosureDetailsScreen() throws Throwable {
+        Element.javaScriptClick(HistoricAlertsPage.tableSearchForHaCellFid, "FID");
+        String title = Element.getPageTitle("Historical Alert Disclosure");
+        if (title.equals("")) {
+            Assert.assertTrue(false);
+        }
+    }
+
+    @When("^Open historic Alert$")
+    public void openHistoricAlert() throws Throwable {
+        Element.javaScriptClick(HistoricAlertsPage.tableCellAlertId, "AlertID");
+    }
+    
+    @Then("^Verify disclosure code and submission and elmer intel ID values in historic Alert$")
+    public void verifyDisclosureCodeAndSubmissionAndElmerIntelIdValuesInHistoricAlert() throws Throwable {
+        String tableSubmission = Element.getText(HistoricAlertsPage.tableCellSubmission);
+        String tableElmerIntelId = Element.getText(HistoricAlertsPage.tableCellElmerIntelId);
+        String tableDisclosureCode = Element.getText(HistoricAlertsPage.tableCellDisclosureCode);
+        Element.javaScriptClick(HistoricAlertsPage.disclosureDetailsView, "View");
+        String submission = Element.getText(HistoricAlertsPage.disclosureDetailsSummaryValueReasonForDisclosure);
+        String ElmerIntelId = Element.getText(HistoricAlertsPage.disclosureDetailsSummaryValueElmetInterId);
+        String DisclosureCode = Element.getText(HistoricAlertsPage.disclosureDetailsSummaryValueDisclosureCode);
+        if (submission.contains(tableSubmission)) {
+            assertEquals(tableDisclosureCode, DisclosureCode);
+            assertEquals(tableElmerIntelId, ElmerIntelId);
+        } else {
+            fail("values are not match");
+        }
+    }
+
+    @Then("^Verify previous status \"([^\"]*)\"$")
+    public void verifyPreviousStatus(String previousStatus) throws Throwable {
+        String text = Element.getText(AllCasesPage.tableCellCaseNumber);
+        if (!text.equalsIgnoreCase(Constants.caseId)) {
+            Element.click(AllCasesPage.labelSortCaseNumber, "CaseNumberSort");
+        }
+        String PreviousStatus = Element.getText(ReportBuilderPage.tableCellPreviousStatus);
+        assertEquals(previousStatus, PreviousStatus);
+    }
+
+    @Then("^Verify previous previous Status \"([^\"]*)\"$")
+    public void verifyPreviousPreviousStatus(String prevPrevStatus) throws Throwable {
+        String text = Element.getText(AllCasesPage.tableCellCaseNumber);
+        if (!text.equalsIgnoreCase(Constants.caseId)) {
+            Element.click(AllCasesPage.labelSortCaseNumber, "CaseNumberSort");
+        }
+        String PreviousStatus = Element.getText(ReportBuilderPage.tableCellPreviousPreviousStatus);
+        assertEquals(prevPrevStatus, PreviousStatus);
+    }
+
+    @Then("^Verify whether it is possible to navigate to historic alert details page \"([^\"]*)\"$")
+    public void verifyHistoricAlertDetailsNavigation(String alertId) throws FrameWorkException {
+        String alertIDLink = HistoricAlertsPage.alertIdLink.replaceAll("X", alertId);
+        Element.click(By.xpath(alertIDLink), "alertID hyperlink");
+        if ((Element.getText(HistoricAlertsPage.getAlertTitle)).contains(alertId))  {
+            Allure.step("alert details displayed");
+        } else {
+            fail("alert details not displayed");
+        }
+        Element.click(HistoricAlertsPage.navigateBack,"Back");
+    }
+
+    @When("^Search historic Alert by Alert ID, by FID and by source reference ID \"([^\"]*)\" \"([^\"]*)\" \"([^\"]*)\"$")
+    public void searchHistoricAlertByAlertIDByFIDBySourceRef(String alertId, String fid, String sourceRef) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear");
+        Element.click(HistoricAlertsPage.buttonClear, "Clear");
+        Element.enterText(HistoricAlertsPage.inputAlertId, "Alert ID", alertId);
+        Element.enterText(HistoricAlertsPage.inputFid, "FID", fid);
+        Element.enterText(HistoricAlertsPage.inputSourceReference, "Source Reference", sourceRef);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+    }
+
+    @Then("^Verify whether it is possible to navigate to disclosure details page$")
+    public void verifyDisclosureDetailsNavigation() {
+        Element.click(HistoricAlertsPage.fidLink,"FIDlink");
+        Element.IsDisplayed(HistoricAlertsPage.disclosureHeader);
+        Element.IsDisplayed(HistoricAlertsPage.companyNameDetails);
+        Element.IsDisplayed(HistoricAlertsPage.transactionsDetailsHeader);
+    }
+
+    @Then("^Verify whether it is possible to navigate to customer details page$")
+    public void verifyHistoricAlertCustomerDetailsNavigation() {
+        Element.click(HistoricAlertsPage.customerIdLink,"CustomerID");
+        Element.IsDisplayed(HistoricAlertsPage.historicCustomerDetails);
+    }
+
+    @Then("^Verify whether it is possible to navigate to historic account details$")
+    public void verifyHistoricAccountDetailsNavigation() {
+        Element.click(HistoricAlertsPage.accountIdLink,"AccoutnIDLink");
+        Element.IsDisplayed(HistoricAlertsPage.historicAccountDetails);
+        Element.IsDisplayed(HistoricAlertsPage.historicAlert);
+    }
+
+    @Then("^Verify error message is not displayed$")
+    public void verifyNoErrorMessageIsDisplayed() throws Throwable {
+        if (Element.IsDisplayed(CustomersPage.errorText)) {
+            assertTrue(false);
+        }
+        if (Element.IsDisplayed(CustomersPage.cbSearchErrorMessage)) {
+            assertTrue(false);
+        }
+        if (Element.IsDisplayed(CustomersPage.errorMessage)) {
+            assertTrue(false);
+        }
+    }
+
+    @When("^Search with company name, forename, last name, FID \"([^\\\"]*)\" \"([^\\\"]*)\" \"([^\\\"]*)\" \"([^\\\"]*)\"$")
+    public void searchWithCompanyNameForenameLastNameFid(String companyName, String forename, String lastName, String fid) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear");
+        Element.enterText(HistoricAlertsPage.inputFid, "FID", fid);
+        Element.enterText(HistoricAlertsPage.companyName, "CompanyName", companyName);
+        Element.enterText(HistoricAlertsPage.forename, "ForeName", forename);
+        Element.enterText(HistoricAlertsPage.lastName, "LastName", lastName);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        verifySearchResultsInTable(HistoricAlertsPage.tableSearchForHaCellFid, fid, "FID");
+    }
+
+    @Then("^Verify whether able it is possible to navigate to historic account details page \"([^\"]*)\"$")
+    public void historicAccountDetailsNavigation(String accountId) throws FrameWorkException {
+        String accountIdLink = HistoricAlertsPage.alertIdLink.replaceAll("X", accountId);
+        Element.click(By.xpath(accountIdLink), "accountID hyperlink");
+        if ((Element.getText(HistoricAlertsPage.getAlertTitle)).contains(accountId))  {
+            Allure.step("acccount details displayed");
+        } else {
+            fail("acccount details not displayed");
+        }
+    }
+
+    @Then("^Verify historic alerts displayed in list view without error message$")
+    public void historicAlertDetailsInListView() {
+        Element.IsDisplayed(HistoricAlertsPage.historicAlertList);
+        Element.waitFor(2000);
+        boolean ab = Element.IsDisplayed(CustomersPage.errorText);
+        if (Element.IsDisplayed(CustomersPage.errorText)) {
+            assertFalse(true);
+        } else {
+            assertTrue(true);
+        }
+    }
+
+    @When("^Search historic Alert by sort code and account number \"([^\\\"]*)\", \"([^\\\"]*)\"$")
+    public void searchHistoricAlertBySortCodeAndAccountNumber(String accountNumber, String sortCode) {
+        Element.click(HistoricAlertsPage.buttonClear, "Clear");
+        Element.enterText(HistoricAlertsPage.inputSortCode, "Sort Code", sortCode);
+        Element.enterText(HistoricAlertsPage.inputAccountNumber, "Account Number", accountNumber);
+        Element.click(HistoricAlertsPage.buttonSearch, "Search");
+        if (Element.IsDisplayed(CustomersPage.errorText)) {
+            fail("Error message displayed for the historic alert search with account number");
+        }
+    }
+
+
+    @When("^Navigate to CB transactions tab and verify no error message is displayed$")
+    public void navigateToCbTransactionsTabAndVerifyNoErrorMsgIsDisplayed() {
+        Element.click(CustomersPage.cbTransactionsTab, "cbTab");
+        if (Element.IsDisplayed(CustomersPage.errorText)) {
+            fail("Error message displayed in cb transaction");
+        }
+    }
 }
