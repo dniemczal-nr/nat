@@ -1210,7 +1210,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iEnterValueToTextField(alertId, "ALERT_IDENTIFIER");
         genericStep.iOpenSectionWithTextIfItIsNotOpened("Linked To");
-        genericStep.iEnterValueToTextField(customerId, "CUSTOMER_SOURCE_REF_ID");
+        genericStep.iEnterValueToTextField(customerId, "Alerts.CUSTOMER_SOURCE_REF_ID");
         genericStep.iClickButtonWithLabel("Search");
         String sectionName;
         if (view.equals("Generic")) {
