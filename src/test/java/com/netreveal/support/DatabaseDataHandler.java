@@ -21,6 +21,7 @@ import java.util.*;
 
 public class DatabaseDataHandler {
     private static final Logger logger = LogManager.getLogger();
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private Utils utils = new Utils();
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
@@ -35,6 +36,30 @@ public class DatabaseDataHandler {
             instance = new DatabaseDataHandler();
         }
         return instance;
+    }
+
+    public String executeSelectStatementAndGetSpecificColumnFirstValue(String query, String col) {
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet(col).get(0);
+    }
+
+    public boolean isListImportedWithErrors(String listName) {
+        String queryForError = String.format("select\n"
+                + "=case when count(1) <> '0' then 'True' else 'False' end as ERROR\n"
+                + "from list_definition\n"
+                + "where list_definition_name = '%s'\n"
+                + "and import_state <> '-5'", listName);
+        return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumnFirstValue(queryForError, "ERROR"));
+    }
+
+    public boolean isListImportedLately(String listName) {
+        String queryImported = String.format("select\n"
+                + "case when count(1) <> '0' then 'True' else 'False' end as IS_IMPORTED\n"
+                + "from list_definition\n"
+                + "where list_definition_name = '%s'\n"
+                + "and import_start_timestamp > current_timestamp - 0.15\n"
+                + "and import_completed_timestamp > import_start_timestamp", listName);
+        return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumnFirstValue(queryImported, "IS_IMPORTED"));
     }
 
     private TestDataHandler getTestDataHandler() {

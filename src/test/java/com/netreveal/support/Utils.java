@@ -24,6 +24,7 @@ import org.w3c.dom.NodeList;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.sql.Timestamp;
 import java.text.ParseException;
@@ -96,6 +97,13 @@ public class Utils extends BasePage<Utils> {
 
     public String getVariable(String variable) {
         return replacementContainer.get(variable);
+    }
+
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
+    public static boolean doesFileExist(String filePath) {
+        return Files.exists(Paths.get(filePath));
     }
 
     public void putVariable(String variable, String value) {
