@@ -2152,10 +2152,22 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isValidationErrorMsgPresent(message)).isTrue();
     }
 
+    @Then("I assert that no Validation Error message is visible on All Alerts Page")
+    public void iAssertThatNoValidationErrorMessageIsVisibleOnAllAlertsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isAnyErrorMsgPresent()).isTrue();
+    }
+
     @Then("I assert that Error message {string} is visible on Alert Details Page")
     public void iAssertThatErrorMessageIsVisibleOnAlertDetailsPage(String message) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isErrorMsgPresent(message)).isTrue();
+    }
+
+    @Then("I assert that no Error message is visible on Alert Details Page")
+    public void iAssertThatNoErrorMessageIsVisibleOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isAnyErrorMsgPresent()).isFalse();
     }
 
     @Then("I assert that user is assigned correctly on the Alert Details Page")

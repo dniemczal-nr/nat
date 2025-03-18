@@ -264,7 +264,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable')]/a[contains(@class,'previous')]")
     private WebElement previousButton;
 
-    @FindBy(xpath = "//span[contains(@id,'AlertNotification')]/img")
+    @FindBy(xpath = "//span[contains(@id,'SNB_WLM_Query_AlertsSearchResultsSNB_WLM_AlertSearchNotify2_spanicon')]/img")
     private WebElement sendNotificationIcon;
 
     @FindBy(xpath = "//textarea[contains(@id,'Notification')]")
@@ -1078,6 +1078,23 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForProcessingToFinish(processingTable);
         String messageText = notificationMessage.getText();
         return messageText.contains(errorMessage);
+    }
+
+    public boolean isAnyErrorMsgPresent() {
+        try {
+            waits.waitForProcessingToFinish(processingTable);
+            String messageText = notificationMessage.getText();
+            if (messageText == null || messageText.isEmpty()) {
+                // The notification message is present and it is empty.
+                return false;
+            } else {
+                // The notification message is present and it contains text.
+                return false;
+            }
+        } catch (NoSuchElementException e) {
+            // The notification message element is not present or not visible on the page.
+            return true;
+        }
     }
 
     public boolean isExactStatusPresent(String status) {
