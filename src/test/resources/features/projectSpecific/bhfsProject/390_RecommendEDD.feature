@@ -11,6 +11,18 @@ Feature: Project Specific - 390 - EDD - Recommend EDD
 
   Background:
     Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                     |
+      | Created Between/From | 01/01/2020                |
+      | Active/Inactive      | Active                    |
+      | Type/Sub-Type        | CDD - Customer Acceptance |
+      | Status               | New                       |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Assign to me" on Alert Details Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
 
   Scenario Outline: CDD - 390 - Customer - Recommend EDD
     When I log into NetReveal as "<user>"
