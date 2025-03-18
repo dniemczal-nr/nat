@@ -8,7 +8,7 @@
             <Direction>I</Direction>
         </MessageValues>
     </EimHdr>
-    <AppHdr>
+    <AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.04">
         <Fr>
             <FIId>
                 <FinInstnId>
@@ -34,7 +34,7 @@
         <BizSvc>bsp.philpass.01</BizSvc>
         <CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
     </AppHdr>
-    <Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.056.001.11" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:camt.056.001.11 schema.xsd">
+    <Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.056.001.11">
         <FIToFIPmtCxlReq>
             <Assgnmt>
                 <Id>CaseAssignment Id</Id>
@@ -92,7 +92,7 @@
                     <OrgnlMsgNmId>Original Msg Name Identifier</OrgnlMsgNmId>
                     <CxlRsnInf>
                         <Orgtr>
-                            <Nm>originator_name_1</Nm>
+                            <Nm>originator_name</Nm>
                             <CtctDtls>
                                 <Nm>originator_name_2</Nm>
                             </CtctDtls>

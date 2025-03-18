@@ -12,7 +12,7 @@
         <CharSet>UTF-8</CharSet>
         <Fr>
             <OrgId>
-                <Nm>sender_name_1</Nm>
+                <Nm>sender_name</Nm>
                 <CtctDtls>
                     <Nm>sender_contact_details_name_1</Nm>
                 </CtctDtls>

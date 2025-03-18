@@ -8,7 +8,7 @@
             <Direction>I</Direction>
         </MessageValues>
     </EimHdr>
-    <AppHdr>
+    <AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.04">
         <Fr>
             <FIId>
                 <FinInstnId>
@@ -34,7 +34,7 @@
         <BizSvc>bsp.philpass.01</BizSvc>
         <CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
     </AppHdr>
-    <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.12" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.12 schema.xsd">
+    <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.12">
         <FIToFICstmrCdtTrf>
             <GrpHdr>
                 <MsgId>Message id</MsgId>
@@ -129,7 +129,6 @@
                     </Agt>
                 </ChrgsInf>
                 <PrvsInstgAgt1>
-
                     <FinInstnId>
                         <BICFI>AB12CD34XYZ</BICFI>
                         <Nm>previous_instructing_agent_name_2</Nm>
@@ -396,7 +395,7 @@
                         <Invcee>
                             <Nm>invoicee_name_1</Nm>
                             <CtctDtls>
-                                <Nm>invoicee_contact_details_name_1</Nm>
+                                <Nm>invoicee_contact_details_name</Nm>
                             </CtctDtls>
                         </Invcee>
                         <TaxRmt>

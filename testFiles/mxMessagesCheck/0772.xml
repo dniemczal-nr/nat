@@ -8,7 +8,7 @@
             <Direction>O</Direction>
         </MessageValues>
     </EimHdr>
-    <AppHdr>
+    <AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.04">
         <CharSet>UTF-8</CharSet>
         <Fr>
             <OrgId>
@@ -188,6 +188,9 @@
                         </Prtry>
                     </AdrTp>
                 </PstlAdr>
+                <CtctDtls>
+                    <Nm>receiver_contact_details_name</Nm>
+                </CtctDtls>
             </OrgId>
             <FIId>
                 <FinInstnId>
@@ -290,12 +293,36 @@
             <Fr>
                 <OrgId>
                     <Nm>Related From Organization</Nm>
+                    <CtctDtls>
+                        <Nm>Related from ctctdtlsnm</Nm>
+                    </CtctDtls>
                 </OrgId>
+                <FIId>
+                    <FinInstnId>
+                        <BICFI>ABCDUS33123</BICFI>
+                        <Nm>Fi rel name</Nm>
+                    </FinInstnId>
+                    <BrnchId>
+                        <Nm>Branch related name</Nm>
+                    </BrnchId>
+                </FIId>
             </Fr>
             <To>
                 <OrgId>
-                    <Nm>Related To Organization</Nm>
+                    <Nm>Related to Organization</Nm>
+                    <CtctDtls>
+                        <Nm>Related to ctctdtlsnm</Nm>
+                    </CtctDtls>
                 </OrgId>
+                <FIId>
+                    <FinInstnId>
+                        <BICFI>ABCDUS33123</BICFI>
+                        <Nm>Fi rel to name</Nm>
+                    </FinInstnId>
+                    <BrnchId>
+                        <Nm>Branch to related name</Nm>
+                    </BrnchId>
+                </FIId>
             </To>
             <BizMsgIdr>Related BizMsgIdr</BizMsgIdr>
             <MsgDefIdr>Related MsgDefIdr</MsgDefIdr>

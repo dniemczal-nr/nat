@@ -14,7 +14,7 @@
             <OrgId>
                 <Nm>sender_name_1</Nm>
                 <CtctDtls>
-                    <Nm>sender_contact_details_name_1</Nm>
+                    <Nm>sender_contact_details_name</Nm>
                 </CtctDtls>
             </OrgId>
 <!--            <FIId>-->

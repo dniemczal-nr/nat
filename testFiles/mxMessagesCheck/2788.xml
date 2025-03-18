@@ -8,7 +8,7 @@
             <Direction>O</Direction>
         </MessageValues>
     </EimHdr>
-    <AppHdr>
+    <AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.04">
         <Fr>
             <FIId>
                 <FinInstnId>
@@ -34,7 +34,7 @@
         <BizSvc>bsp.philpass.01</BizSvc>
         <CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
     </AppHdr>
-    <Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.106.001.02" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:camt.106.001.02 schema.xsd">
+    <Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.106.001.02">
         <ChrgsPmtReq>
             <GrpHdr>
                 <MsgId>Message identification</MsgId>
@@ -102,7 +102,7 @@
                         <Id>
                             <IBAN>IR00000000000000000000</IBAN>
                         </Id>
-                        <Nm>charges_agent_account_name_2</Nm>
+                        <Nm>charges_agent_account_name</Nm>
                     </ChrgsAcctAgtAcct>
                 </Sngl>
             </Chrgs>
