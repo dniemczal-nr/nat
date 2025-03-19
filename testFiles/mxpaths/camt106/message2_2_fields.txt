@@ -1,0 +1,36 @@
+mti:ChrgsPmtReq
+is_eu_country_mx:FALSE
+charges_agent_name:charges_agent_name_1
+charges_agent_name:charges_agent_name_2
+charges_agent_name:charges_agent_name_5
+charges_agent_name:charges_agent_name_6
+charges_agent_name:charges_agent_name_7
+charges_agent_name:charges_agent_name_8
+header_msg_id:TEST_PACS004_EIMHDR_32
+is_mx_payment:FALSE
+orgunit_isp_head_office:FALSE
+is_mx_payment_armament:FALSE
+charge_requestor_name:charge_requestor_name_1
+charge_requestor_name:charge_requestor_name_2
+charge_requestor_name:charge_requestor_name_5
+charge_requestor_name:charge_requestor_name_6
+debtor_agent_acc_iban:IR00000000000000000000
+orgunits_note_18:FALSE
+isp_exclude_mx_words_label:FALSE
+organization:0306900871
+debtor_agent_acc_name:debtor_agent_acc_name_1
+orgunit_isp_madrid_mx:FALSE
+charges_agent_account_name:charges_agent_account_name_1
+charges_agent_account_name:charges_agent_account_name_3
+charges_agent_account_name:charges_agent_account_name_4
+debtor_agent_name:debtor_agent_name_4
+debtor_agent_name:debtor_agent_name_5
+other_field_values:Parisian Bank
+other_field_values:Behdad
+other_field_values:camt.106.001.02
+other_field_values:bsp.philpass.01
+2023-07-07T09:47:05.842+08:00
+2023-07-07T09:Message identification
+2023-07-07T09:NOK
+2023-07-07T09:14.22
+direction:O

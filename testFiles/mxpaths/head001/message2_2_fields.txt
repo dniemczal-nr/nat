@@ -1,0 +1,185 @@
+related_sender_name:Related From Organization
+is_eu_country_mx:FALSE
+country_of_residence:US
+is_mx_payment:FALSE
+sender_name:Organization Name
+sender_contact_details_name:Contact Name
+province_of_birth:Province of Birth
+identification:ABCD Organisation ID Person ID OtherContactID EFGH Fin Other ID Branch ID IJKL LMNO Market Practice ID
+receiver_contact_details_name:Receiver details contact name
+related_sender_branch_name:Branch related name
+orgunits_note_18:FALSE
+country_of_birth:US
+receiver_name:Recipient Organization
+direction:O
+address_line:Department
+address_line:Sub
+address_line:Department
+address_line:Street
+address_line:Name
+address_line:1234
+address_line:Building
+address_line:Name
+address_line:Floor
+address_line:Post
+address_line:Box
+address_line:Room
+address_line:Postal
+address_line:Code
+address_line:Town
+address_line:Name
+address_line:Town
+address_line:Location
+address_line:Name
+address_line:District
+address_line:Name
+address_line:Country
+address_line:Subdivision
+address_line:US
+address_line:Address
+address_line:Line
+address_line:1
+address_line:Address
+address_line:Line
+address_line:2
+address_line:Contact
+address_line:Department
+address_line:Fin
+address_line:Department
+address_line:Fin
+address_line:Sub
+address_line:Department
+address_line:Fin
+address_line:Street
+address_line:4321
+address_line:Fin
+address_line:Building
+address_line:Fin
+address_line:Floor
+address_line:Fin
+address_line:Box
+address_line:Fin
+address_line:Room
+address_line:Fin
+address_line:Postal
+address_line:Fin
+address_line:Town
+address_line:Fin
+address_line:Location
+address_line:Fin
+address_line:District
+address_line:Fin
+address_line:Subdivision
+address_line:Fin
+address_line:Address
+address_line:Line
+address_line:1
+address_line:Fin
+address_line:Address
+address_line:Line
+address_line:2
+address_line:Branch
+address_line:Department
+address_line:Branch
+address_line:Sub
+address_line:Department
+address_line:Branch
+address_line:Street
+address_line:5678
+address_line:Branch
+address_line:Building
+address_line:Branch
+address_line:Floor
+address_line:Branch
+address_line:Box
+address_line:Branch
+address_line:Room
+address_line:Branch
+address_line:Postal
+address_line:Branch
+address_line:Town
+address_line:Branch
+address_line:Location
+address_line:Branch
+address_line:District
+address_line:Branch
+address_line:Subdivision
+address_line:Branch
+address_line:Address
+address_line:Line
+address_line:1
+address_line:Branch
+address_line:Address
+address_line:Line
+address_line:2
+mti:PmtRtr
+related_receiver_branch_name:Branch to related name
+related_sender_contact_details_name:Related from ctctdtlsnm
+header_msg_id:Business Message Identifier
+related_receiver_financial_institution_name:Fi rel to name
+orgunit_isp_head_office:FALSE
+is_mx_payment_armament:FALSE
+sender_branch_name:Branch Name
+sender_financial_institution_name:Financial Institution Name
+receiver_branch_name:Branch Name
+related_receiver_name:Related to Organization
+isp_exclude_mx_words_label:FALSE
+organization:0306900871
+related_sender_financial_institution_name:Fi rel name
+receiver_financial_institution_name:Financial Institution Name
+related_receiver_contact_details_name:Related to ctctdtlsnm
+orgunit_isp_madrid_mx:FALSE
+city_of_birth:City of Birth
+other_field_values:UTF-8
+other_field_values:ADDR
+other_field_values:Issuer Name
+other_field_values:Scheme Name
+other_field_values:Care Of
+other_field_values:Unit Number
+other_field_values:1
+other_field_values:Proprietary Scheme Name
+other_field_values:Organisational Issuer
+other_field_values:1980-01-01
+other_field_values:2
+other_field_values:Proprietary Scheme Name for Person
+other_field_values:Person Issuer
+other_field_values:MADM
+other_field_values:+1-555-555-5555
+http://contacturl.com
+http:contact@example.com
+http:Business
+http:Job Title
+http:Responsibility
+http:Chanl
+http:MAIL
+http:123
+http:Clearing System Name
+http:Member ID
+http:HOME
+http:FinIssuer
+http:FinScheme
+http:Fin Unit
+http:3
+http:Proprietary Scheme
+http:Fin Issuer
+http:DLVY
+http:BranchIssuer
+http:BranchScheme
+http:Branch Unit
+http:MBOX
+http:Recipient Issuer
+http:Recipient Scheme
+http:Message Definition Identifier
+http:Business Service
+http:Registry
+2023-10-11T15:00:00
+2023-10-12T15:00:00
+2023-10-12T15:COPY
+2023-10-12T15:false
+2023-10-12T15:NORM
+2023-10-12T15:Related BizMsgIdr
+2023-10-12T15:Related MsgDefIdr
+2023-10-10T10:00:00
+2023-10-10T10:Message id
+2023-07-07T09:47:05.842+08:00
+2023-07-07T09:COVE

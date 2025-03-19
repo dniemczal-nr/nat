@@ -8,7 +8,7 @@
             <Direction>O</Direction>
         </MessageValues>
     </EimHdr>
-    <AppHdr>
+    <AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.04">
         <Fr>
             <FIId>
                 <FinInstnId>
