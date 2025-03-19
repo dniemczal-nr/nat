@@ -14,8 +14,7 @@ Feature: SSSMP1VUIO-612-Workflow Action Assign to me
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I reset result view on All Alerts Page
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
