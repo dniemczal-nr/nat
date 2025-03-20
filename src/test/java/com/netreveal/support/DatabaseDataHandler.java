@@ -820,12 +820,15 @@ public class DatabaseDataHandler {
 
     public void checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(String inputType) throws IOException {
         String fileName;
+        String domain;
         switch (inputType.toLowerCase()) {
             case "batch":
                 fileName = "CddDetection_batch.csv";
+                domain = "ODD";
                 break;
             case "realtime":
                 fileName = "CddDetection_realtime.csv";
+                domain = "CDD";
                 break;
             default:
                 throw new IllegalArgumentException("Invalid input type. Please use 'batch' or 'realtime'");
@@ -842,7 +845,7 @@ public class DatabaseDataHandler {
                 String generateAlertFlag = riskModelEntry[5];
                 String cddAlertId = "CDDRT%";
                 String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
-                        + "AND CUSTOMER_ID = '%s'", cddAlertId, customerId);
+                        + "AND CUSTOMER_ID = '%s' AND WW_DOMAIN_CODE = '%s'", cddAlertId, customerId, domain);
                 netRevealDatabase.loadQueryResultSet(query);
                 int numberOfAlerts = Integer.parseInt(netRevealDatabase
                         .getSingleColumnValuesFromResultSet("count").get(0));
