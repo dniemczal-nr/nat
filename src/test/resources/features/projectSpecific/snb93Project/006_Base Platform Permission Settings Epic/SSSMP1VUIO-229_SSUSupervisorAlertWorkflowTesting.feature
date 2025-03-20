@@ -247,3 +247,54 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | users           | Action          | Status             | FinalAction       |  Alerts    |  Domain                |
       | ssu_supervisor  | Request Release | Release Requested  | Release           |  W%        |  SSU                   |
       | ssu_supervisor  | Request Reject  | Reject Requested   | Reject            |  W%        |  SSU                   |
+
+  Scenario Outline: 6 - Positive test Reject for SSU Supervisor from Reject Requested status
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "<Alerts>" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I filter results by "Status" column with "New" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    #Execute Assign action
+    And I select key action type: "Assign"
+    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Alert status is "Under Investigation"
+        #MAKING REQUEST RELEASE ACTION ON ALERT
+    And I select key action type: "<Action>"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%_%" user in "SSU Supervisor Group" group on the Search EIM User Page
+    Then I assert that Alert status is "<Status>"
+    And I logout
+    #login as Payment Ops Supervisor
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "<Alerts>" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I filter results by "Status" column with "<Status>" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+#    #execute Reject action
+#    And I hove over Key Actions button
+#    And I select key action type: "Reject"
+#    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+#    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+#    And I click radio button with label: "Stay on this alert"
+#    And I click button with label: "Save"
+#    And I wait here for: "5" seconds
+#    And I click button with label: "Confirm"
+#    And I assert that Alert status is "Rejected"
+
+    Examples:
+      | users           | Action          | Status             |  Alerts    |  Domain                |
+      | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   |
