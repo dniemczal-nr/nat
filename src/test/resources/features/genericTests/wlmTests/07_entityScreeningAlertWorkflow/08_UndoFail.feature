@@ -1,12 +1,12 @@
 #mvn clean verify -Dcucumber.filter.tags="@08_UndoFail" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@OOTB_WLM
+#@OOTB_WLM
 @WlmAlerts
 @WlmEs
 @WlmEsAlerts
 @08_UndoFail
-@QuickRegressionAlerts
+#@QuickRegressionAlerts
 
 Feature: WLM - ES - 008 - Alert - Undo Fail key action
 

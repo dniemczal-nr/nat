@@ -1,12 +1,12 @@
 #mvn clean verify -Dcucumber.filter.tags="@03_RequestPass" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@OOTB_WLM
+#@OOTB_WLM
 @WlmAlerts
 @WlmEs
 @WlmEsAlerts
 @03_RequestPass
-@QuickRegressionAlerts
+#@QuickRegressionAlerts
 
 Feature: WLM - ES - 003 - Alert - Request Pass key action
 

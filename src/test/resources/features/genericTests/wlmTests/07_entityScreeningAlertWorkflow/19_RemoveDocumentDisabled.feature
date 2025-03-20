@@ -1,13 +1,13 @@
 #mvn clean verify -Dcucumber.filter.tags="19_RemoveDocumentDisabled" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@OOTB_WLM
+#@OOTB_WLM
 @WlmAlerts
 @WlmTs
 @WlmTsAlerts
 @19_RemoveDocumentDisabled
 @TESTAUTOAI-626
-@QuickRegressionAlerts
+#@QuickRegressionAlerts
 
 Feature: WLM - ES - 019 - Alert - Remove Document Disabled
 

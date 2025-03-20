@@ -1,12 +1,12 @@
 #mvn clean verify -Dcucumber.filter.tags="@12_ConfirmForeignRelatedPEP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@OOTB_WLM
+#@OOTB_WLM
 @WlmAlerts
 @WlmEs
 @WlmEsAlerts
 @12_ConfirmForeignRelatedPEP
-@QuickRegressionAlerts
+#@QuickRegressionAlerts
 
 Feature: WLM - ES - 012 - Alert - Confirm Foreign Related PEP key action
 

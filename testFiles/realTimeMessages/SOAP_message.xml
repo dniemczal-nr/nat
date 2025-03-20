@@ -1,0 +1,80 @@
+<soapenv:Envelope xmlns:soap="http://com/services/webservices/soapmessageservice" xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Header>
+        <wsse:Security soapenv:mustUnderstand="1" xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+            <wsse:UsernameToken>
+                <wsse:Username>admin</wsse:Username>
+                <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">password</wsse:Password>
+            </wsse:UsernameToken>
+        </wsse:Security>
+    </soapenv:Header>
+    <soapenv:Body>
+        <soap:processMessageRequest>
+            <soap:messageId>BEAST#SOAP#TF2_1</soap:messageId>
+            <soap:messageType>XSLT-SMT-TF</soap:messageType>
+            <soap:messageFunctionSequence>WS_TF</soap:messageFunctionSequence>
+            <soap:messageData>
+                <![CDATA[<TRADE_FINANCE>
+<BRANCH>31000</BRANCH>
+<CREATION_DATE>20190119</CREATION_DATE>
+<DEPARTMENT>RSC</DEPARTMENT>
+<LOOKUP_USER>admin</LOOKUP_USER>
+<ORGUNIT_CODE>RBAL</ORGUNIT_CODE>
+<PEP_CHECK_FLAG>Y</PEP_CHECK_FLAG>
+<REFERENCE_NUMBER>SBT#SOAP#1</REFERENCE_NUMBER>
+<SOURCE_SYSTEM>TRAFICO</SOURCE_SYSTEM>
+<SUB_SYSTEM>TEST</SUB_SYSTEM>
+<WORLD_CHECK_FLAG>Y</WORLD_CHECK_FLAG>
+<ACCOUNT_WITH_INSTITUTIONS>
+</ACCOUNT_WITH_INSTITUTIONS>
+<APPLICANTS>
+<APPLICANT>
+<APPLICANT_NAME>Farhad ALIYEV</APPLICANT_NAME>
+</APPLICANT>
+</APPLICANTS>
+<APPLICANT_BANKS>
+</APPLICANT_BANKS>
+<ADVISING_BANKS>
+</ADVISING_BANKS>
+<ADDITIONAL_BANKS>
+</ADDITIONAL_BANKS>
+<BENEFICIARIES>
+</BENEFICIARIES>
+<CLAIMING_BANKS>
+</CLAIMING_BANKS>
+<ISSUING_BANKS>
+</ISSUING_BANKS>
+<NOMINATED_BANKS>
+</NOMINATED_BANKS>
+<RECIPIENTS>
+</RECIPIENTS>
+<REIMBURSING_BANKS>
+</REIMBURSING_BANKS>
+<SECOND_ADVISING_BANKS>
+</SECOND_ADVISING_BANKS>
+<OBLIGORS>
+</OBLIGORS>
+<ADDITIONAL_INFORMATION>Testblabla</ADDITIONAL_INFORMATION>
+<AMOUNT>133712387.1337</AMOUNT>
+<AMOUNT_AFTER_AMENDMENT>1337</AMOUNT_AFTER_AMENDMENT>
+<CARRIER>UPS</CARRIER>
+<CURRENCY>EUR</CURRENCY>
+<DESTINATION_GOODS>AMSTERDAM</DESTINATION_GOODS>
+<COUNTRY_OF_ORIGIN>Russian Federation</COUNTRY_OF_ORIGIN>
+<DISCOUNTING>NOPE</DISCOUNTING>
+<EXPIRY_DATE>20190720</EXPIRY_DATE>
+<INSURANCE_COMPANY>ALLIANZ</INSURANCE_COMPANY>
+<ISSUANCE_DATE>20190518</ISSUANCE_DATE>
+<MANUFACTURER>VOLKSWAGEN</MANUFACTURER>
+<OBLIGO_RELEVANCE>VOLKSWAGEN</OBLIGO_RELEVANCE>
+<OTHER_PARTIES>VOLKSWAGEN</OTHER_PARTIES>
+<POSTFINANCING>VOLKSWAGEN</POSTFINANCING>
+<PRIORITY_DUE_DATE>20190820</PRIORITY_DUE_DATE>
+<PRODUCT>TEST</PRODUCT>
+<PRODUCT_AND_OPERATION>TEST</PRODUCT_AND_OPERATION>
+<TYPE_OF_CREDIT>TEST</TYPE_OF_CREDIT>
+<VESSEL>MARIA</VESSEL>
+</TRADE_FINANCE>]]>
+            </soap:messageData>
+        </soap:processMessageRequest>
+    </soapenv:Body>
+</soapenv:Envelope>

@@ -1,13 +1,13 @@
 #mvn clean verify -Dcucumber.filter.tags="21_AddNote" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@OOTB_WLM
+#@OOTB_WLM
 @WlmAlerts
 @WlmTs
 @WlmTsAlerts
 @21_AddNote
 @TESTAUTOAI-628
-@QuickRegressionAlerts
+#@QuickRegressionAlerts
 
 Feature: WLM - ES - 021 - Alert - Add Note
 

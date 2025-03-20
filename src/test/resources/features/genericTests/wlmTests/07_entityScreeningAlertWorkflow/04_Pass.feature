@@ -1,12 +1,12 @@
 #mvn clean verify -Dcucumber.filter.tags="@04_Pass" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@OOTB_WLM
+#@OOTB_WLM
 @WlmAlerts
 @WlmEs
 @WlmEsAlerts
 @04_Pass
-@QuickRegressionAlerts
+#@QuickRegressionAlerts
 
 Feature: WLM - ES - 004 - Alert - Pass key action
 

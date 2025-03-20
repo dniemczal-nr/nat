@@ -1,12 +1,12 @@
 #mvn clean verify -Dcucumber.filter.tags="@05_RequestFail" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@OOTB_WLM
+#@OOTB_WLM
 @WlmAlerts
 @WlmEs
 @WlmEsAlerts
 @05_RequestFail
-@QuickRegressionAlerts
+#@QuickRegressionAlerts
 
 Feature: WLM - ES - 005 - Alert - Request Fail key action
 

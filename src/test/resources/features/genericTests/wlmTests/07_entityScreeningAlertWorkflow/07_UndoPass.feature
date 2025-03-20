@@ -1,12 +1,12 @@
 #mvn clean verify -Dcucumber.filter.tags="@07_UndoPass" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@OOTB_WLM
+#@OOTB_WLM
 @WlmAlerts
 @WlmEs
 @WlmEsAlerts
 @07_UndoPass
-@QuickRegressionAlerts
+#@QuickRegressionAlerts
 
 Feature: WLM - ES - 007 - Alert - Undo Pass key action
 

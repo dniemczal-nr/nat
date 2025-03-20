@@ -1,12 +1,12 @@
 #mvn clean verify -Dcucumber.filter.tags="@12_Undo" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@OOTB_WLM
+#@OOTB_WLM
 @WlmAlerts
 @WlmTs
 @WlmTsAlerts
 @12_Undo
-@QuickRegressionAlerts
+#@QuickRegressionAlerts
 
 Feature: WLM - ES - 012 - Alert - Undo key action
 

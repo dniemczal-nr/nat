@@ -1,12 +1,12 @@
 #mvn clean verify -Dcucumber.filter.tags="@09_ConfirmDomesticPEP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@OOTB_WLM
+#@OOTB_WLM
 @WlmAlerts
 @WlmEs
 @WlmEsAlerts
 @09_ConfirmDomesticPEP
-@QuickRegressionAlerts
+#@QuickRegressionAlerts
 
 Feature: WLM - ES - 009 - Alert - Confirm Domestic PEP key action
 
