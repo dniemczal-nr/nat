@@ -9,7 +9,8 @@ public class Constants {
     public static final String gridUrlKey = "gridURL";
     public static final String isCurrentIterationDeltaKey = "isCurrentIterationDelta";
     public static final String currentIterationNumberKey = "currentIterationNumber";
-
+    public static final String ticketNumberKey = "ticketNumber";
+    public static final String sTicketNumber = "0";
     public static final String sDefaultAppHostname = "10.222.21.209";
     public static final String sDefaultZeppelinHostname = "10.222.21.209";
     public static final String sDefaultAppPort = "9090";
