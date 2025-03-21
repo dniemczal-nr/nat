@@ -123,6 +123,12 @@ public class DatabaseStepDefs {
         databaseDataHandler.checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(inputType);
     }
 
+    @Then("I check if CDD alert was created with correct domain using {string} CddDetection.csv file")
+    public void iCheckIfCddAlertWasCreatedWithCorrectDomainUsingCddDetectionCsvFile(String inputType)
+            throws IOException {
+        databaseDataHandler.checkIfCddAlertWasGeneratedWithCorrectDomain(inputType);
+    }
+
     @When("I get list of customers with generated CDD alerts")
     public void iGetListOfCustomersWithGeneratedCddAlerts() throws IOException {
         databaseDataHandler.addCustomerToListOfCustomersWithCddAlertsList();

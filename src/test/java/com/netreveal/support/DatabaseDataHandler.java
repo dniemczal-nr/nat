@@ -729,25 +729,35 @@ public class DatabaseDataHandler {
         }
     }
 
-    public String returnFileNameForSpecificInputTypeForCdd(String inputType) {
+    public List<String> returnFileNameAndDomainForSpecificInputTypeForCdd(String inputType) {
+        List<String> fields = new ArrayList<>();
         String fileName;
+        String domainForDbValidation;
+        String domainForErrorPrinting;
         switch (inputType.toLowerCase()) {
             case "batch":
                 fileName = "CddDetection_batch.csv";
+                domainForDbValidation = "CDD";
+                domainForErrorPrinting = "CDD - Customer Acceptance";
                 break;
             case "realtime":
                 fileName = "CddDetection_realtime.csv";
+                domainForDbValidation = "ODD";
+                domainForErrorPrinting = "CDD - ODD";
                 break;
             default:
                 throw new IllegalArgumentException("Invalid input type. Please use 'batch' or 'realtime'");
         }
-        return fileName;
+        fields.add(fileName);
+        fields.add(domainForDbValidation);
+        fields.add(domainForErrorPrinting);
+        return fields;
     }
 
     public void checkIfRiskModelWasAssignedCorrectly(String inputType) throws IOException {
         simpleSupport = new SimpleSupport();
         List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + returnFileNameForSpecificInputTypeForCdd(inputType));
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
         List<String[]> errorMessages = new ArrayList<>();
         for (String[] dataRow : cddData) {
             String customerId = dataRow[0].replaceAll("\"", "").trim();
@@ -803,7 +813,7 @@ public class DatabaseDataHandler {
     public void checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(String inputType) throws IOException {
         simpleSupport = new SimpleSupport();
         List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + returnFileNameForSpecificInputTypeForCdd(inputType));
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
         List<String[]> errorMessages = new ArrayList<>();
         for (String[] dataRow : cddData) {
             String customerId = dataRow[0].replaceAll("\"", "").trim();
@@ -880,7 +890,7 @@ public class DatabaseDataHandler {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + returnFileNameForSpecificInputTypeForCdd(inputType));
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
 
         for (String[] dataRow : data) {
             String customerId = dataRow[0];
@@ -916,11 +926,62 @@ public class DatabaseDataHandler {
         }
     }
 
+    public void checkIfCddAlertWasGeneratedWithCorrectDomain(String inputType) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
+
+        for (String[] dataRow : data) {
+            String customerId = dataRow[0];
+            String cddAlertId = "CDDRT%";
+            String query = String.format("SELECT ww_domain_code FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
+                    + "AND CUSTOMER_ID = '%s'", cddAlertId, customerId);
+            String actualDomain;
+            try {
+                actualDomain = executeSelectStatementAndGetSpecificColumnFirstValue(query, "ww_domain_code");
+            } catch (IndexOutOfBoundsException e) {
+                actualDomain = "No alert generated";
+            }
+
+            String expectedDomain = returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(1);
+            // Compare the actual result from the database with the expected contribution from CSV
+            String reason = null;
+            if (actualDomain == expectedDomain) {
+                Log.info("CDD alert was generated with correct domain");
+            } else if (actualDomain.equalsIgnoreCase("No alert generated")) {
+                reason = "No alert was generated for given customer";
+            } else {
+                reason = "Alert was generated with wrong domain";
+            }
+            String actualDomainForError = (actualDomain.equalsIgnoreCase("CDD"))
+                    ? "CDD - Customer Acceptance" : "CDD - ODD";
+            String[] errorMessage = new String[]{
+                    customerId,
+                    returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(2),
+                    actualDomainForError,
+                    reason
+            };
+            //Here we consider only domain mismatch. If alert is not generated, but it should be, it's examined in
+            //alert validation method. Here we want to only catch exception for that.
+            if (!(expectedDomain.equalsIgnoreCase(actualDomain))
+                    && !(actualDomain.equalsIgnoreCase("No alert generated"))) {
+                errorMessages.add(errorMessage);
+            }
+        }
+
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"customerId", "expectedDomain", "actualDomain", "Reason"};
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("There were mismatches found: \n" + report);
+        }
+    }
+
     public void compareCustomerCddContributionUsingCddDetectionCsvFile(String inputType) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + returnFileNameForSpecificInputTypeForCdd(inputType));
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
 
         for (String[] dataRow : data) {
             String customerId = dataRow[0];
