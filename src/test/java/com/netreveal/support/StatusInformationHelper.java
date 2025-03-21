@@ -4,7 +4,7 @@ public class StatusInformationHelper {
     public static String getStatusActiveFlag(String statusCode) {
         return DatabaseDataHandler
                 .getInstance()
-                .executeSelectStatementAndGetSpecificColumn(
+                .executeSelectStatementAndGetSpecificColumnFirstValue(
                         SqlInstructions
                                 .initSqlInstructions()
                                 .getSqlIspGetStatusActive(statusCode),
