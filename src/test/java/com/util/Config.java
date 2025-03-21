@@ -22,6 +22,8 @@ public class Config {
             isCurrentIterationDeltaKey, sIsCurrentIterationDelta));
     private static final String currentIterationNumber = System.getProperty(currentIterationNumberKey,
             sCurrentIterationNumber);
+    private static final String ticketNumber = System.getProperty(ticketNumberKey,
+            sTicketNumber);
 
     private static ResourceBundle bundle;
 
@@ -112,6 +114,10 @@ public class Config {
         return currentIterationNumber;
     }
 
+    public static String getTicketNumber() {
+        return ticketNumber;
+    }
+
     public static String getAppPort() {
         String port;
         if (properties.equals(sDefaultPropertyFilePath)) {
@@ -144,6 +150,10 @@ public class Config {
         String currentIterationNumber = getCurrentIterationNumber();
         if (currentIterationNumber.contains("_")) {
             currentIterationNumber = currentIterationNumber.replace('_', '.');
+        }
+        String ticketNumber = getTicketNumber();
+        if (!ticketNumber.equals("0")) {
+            currentIterationNumber = currentIterationNumber + "." + ticketNumber;
         }
         return getProperty(sSVNAtMessageDirectory, false)
                 .replace("XX", currentIterationNumber);

@@ -11,6 +11,7 @@ Feature: 181 Mass Close Script To Close Low Quality Alerts
   Background:
     Given I open NetReveal Environment
 
+  @181-1
   Scenario Outline: Mass Close Low Quality Alerts CSS
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -38,6 +39,7 @@ Feature: 181 Mass Close Script To Close Low Quality Alerts
       | Id                | Type | Name               |
       | RT_UQID_CUST_7864 | CSS  | Stefano Cianciotta |
 
+  @181-2
   Scenario Outline: Mass Close Low Quality Alerts TSS
     When I log into NetReveal as "admin"
     And I am on Main Menu
