@@ -24,27 +24,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-//import com.cucumber.listener.Reporter;
 import com.google.common.collect.Ordering;
-//import com.netreveal.pageobjects.AdminstrationPage;
-//import com.netreveal.pageobjects.AllAlertsPage;
-//import com.netreveal.pageobjects.AllCasesPage;
-//import com.netreveal.pageobjects.AllDisclosuresPage;
-//import com.netreveal.pageobjects.AssociatedPartiesPage;
-//import com.netreveal.pageobjects.CaseDeatilsPage;
-//import com.netreveal.pageobjects.CustomersPage;
-//import com.netreveal.pageobjects.HistoricAlertsPage;
-//import com.netreveal.pageobjects.HomePage;
-//import com.netreveal.pageobjects.NCADisclosureManagementPage;
-//import com.netreveal.pageobjects.TransactionsPage;
-//import com.netreveal.resuable.Constants;
-//import com.netreveal.resuable.Element;
-//import com.opencsv.CSVReader;
-//import com.opencsv.CSVReaderBuilder;
-//import commonFunctions.Common;
-//import cucumber.api.PendingException;
-//import cucumber.api.java.en.Then;
-//import cucumber.api.java.en.When;
 
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
@@ -53,34 +33,33 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class NCADisclosureManagement extends Common {
-    @Then("^Verify TechnicalSubmissionFailure tab is present$")
-    public void verify_TechnicalSubmissionFailure_tab_is_present() throws Throwable {
-        boolean Tab = Element.IsDisplayed(NCADisclosureManagementPage.Tab_TechnicalSubmissionFailure);
-        assertTrue(Tab);
-        Element.javaScriptClick(NCADisclosureManagementPage.Tab_TechnicalSubmissionFailure,
-                "TEchnical submission Failure");
 
+    @Then("^Verify technical submission failure tab is present$")
+    public void verifyTechnicalSubmissionFailureTabIsPresent() throws Throwable {
+        boolean Tab = Element.IsDisplayed(NCADisclosureManagementPage.tabTechnicalSubmissionFailure);
+        assertTrue(Tab);
+        Element.javaScriptClick(NCADisclosureManagementPage.tabTechnicalSubmissionFailure,
+                "Technical submission Failure");
     }
 
-    @Then("^Verify All Disclosures Present in the list status as\"([^\"]*)\"$")
-    public void verify_All_Disclosures_Present_in_the_list_status_as(String arg1) throws Throwable {
+    @Then("^Verify All Disclosures Present in the list status in tab \"([^\"]*)\"$")
+    public void verifyAllDisclosuresPresentInTheListStatusAs(String tabName) throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (60));
-
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.table_StatusName);
+        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableStatusName);
         wait.until(ExpectedConditions.visibilityOfAllElements(elements));
         for (int i = 0; i < elements.size(); i++) {
-            if (!elements.get(i).getText().equalsIgnoreCase(arg1)) {
+            if (!elements.get(i).getText().equalsIgnoreCase(tabName)) {
                 assertTrue(false);
             }
         }
     }
 
-    @Then("^In Interactive list verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
-    public void in_Interactive_list_verify(String arg1, String arg2, String arg3, String arg4, String arg5, String arg6,
-            String arg7, String arg8, String arg9, String arg10, String arg11, String arg12) throws Throwable {
+    @Then("^In interactive list verify columns present \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
+    public void inInteractiveListVerify(String columnName1, String columnName2, String columnName3, String columnName4, String columnName5, String columnName6,
+            String columnName7, String columnName8, String columnName9, String columnName10, String columnName11, String columnName12) throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (60));
-        String head[] = { "", "", arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12 };
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.table_Head);
+        String[] head = { "", "", columnName1, columnName2, columnName3, columnName4, columnName5, columnName6, columnName7, columnName8, columnName9, columnName10, columnName11, columnName12 };
+        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableHead);
         wait.until(ExpectedConditions.visibilityOfAllElements(elements));
         for (int i = 2; i < elements.size(); i++) {
             if (!elements.get(i).getText().equalsIgnoreCase(head[i])) {
@@ -89,34 +68,33 @@ public class NCADisclosureManagement extends Common {
         }
     }
 
-    @Then("^In Interactive list verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
-    public void in_Interactive_list_verify(String arg1, String arg2, String arg3, String arg4, String arg5, String arg6,
-            String arg7, String arg8, String arg9, String arg10, String arg11, String arg12, String arg13)
+    @Then("^In interactive list verify columns present \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
+    public void inInteractiveListVerify(String columnName1, String columnName2, String columnName3, String columnName4, String columnName5, String columnName6,
+            String columnName7, String columnName8, String columnName9, String columnName10, String columnName11, String columnName12, String columnName13)
             throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (60));
-        String head[] = { "", "", arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13 };
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.table_Head);
+        String[] head = { "", "", columnName1, columnName2, columnName3, columnName4, columnName5, columnName6, columnName7, columnName8, columnName9, columnName10, columnName11, columnName12, columnName13 };
+        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableHead);
         wait.until(ExpectedConditions.visibilityOfAllElements(elements));
         for (int i = 2; i < elements.size(); i++) {
             if (!elements.get(i).getText().equalsIgnoreCase(head[i])) {
                 assertTrue(false);
             }
         }
-
     }
 
-    @Then("^Select/Deselect checkbox all and vrify all the list is selected/deselected$")
-    public void select_Deselect_checkbox_all_and_vrify_all_the_list_is_selected_deselected() throws Throwable {
+    @Then("^Select / deselect all checkbox and verify all list entries are selected / deselected$")
+    public void selectDeselectAllCheckboxAndVerifyAllListEntriesAreSelectedDeselected() throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (20));
-        Element.javaScriptClick(NCADisclosureManagementPage.checkbox_All, "checkbox");
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.table_check);
+        Element.javaScriptClick(NCADisclosureManagementPage.checkboxAll, "checkbox");
+        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCheck);
         for (int i = 0; i < elements.size(); i++) {
             wait.until(ExpectedConditions.elementToBeSelected(elements.get(i)));
             if (!elements.get(i).isSelected()) {
                 assertTrue(false);
             }
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.checkbox_All, "checkbox");
+        Element.javaScriptClick(NCADisclosureManagementPage.checkboxAll, "checkbox");
         wait.until(ExpectedConditions.visibilityOfAllElements(elements));
         for (int i = 0; i < elements.size(); i++) {
             if (elements.get(i).isSelected()) {
@@ -125,10 +103,10 @@ public class NCADisclosureManagement extends Common {
         }
     }
 
-    @Then("^Click each checkbox and verify row is selected/deselected$")
-    public void click_each_checkbox_and_verify_row_is_selected_deselected() throws Throwable {
+    @Then("^Click each checkbox and verify row is selected / deselected$")
+    public void clickEachCheckboxAndVerifyRowIsSelectedDeselected() throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (20));
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.table_check);
+        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCheck);
         for (int i = 0; i < elements.size(); i++) {
             Element.javaScriptClickWebElement(elements.get(i), "CheckBox");
             wait.until(ExpectedConditions.elementToBeSelected(elements.get(i)));
@@ -140,164 +118,141 @@ public class NCADisclosureManagement extends Common {
             if (elements.get(i).isSelected()) {
                 assertTrue(false);
             }
-
         }
-
     }
 
-    @Then("^In interactive list verify \"([^\"]*)\" is free text field and in list view it is read only$")
-    public void in_interactive_list_verify_is_free_text_field_and_in_list_view_it_is_read_only(String arg1)
+    @Then("^In interactive list verify disclosure ID field \"([^\"]*)\" is a free text field and in list view it is a read only field$")
+    public void inInteractiveListVerifyDisclosureIdIsFreeTextFieldAndInListViewItIsReadOnly(String disclosureId)
             throws Throwable {
-        Element.enterText(NCADisclosureManagementPage.input_DisclosureId, "DisclosureId", arg1);
+        Element.enterText(NCADisclosureManagementPage.inputDisclosureId, "DisclosureId", disclosureId);
         Thread.sleep(2000);
         String text = Element.getText(NCADisclosureManagementPage.tableDisclosureId);
-        if (!text.equalsIgnoreCase(arg1)) {
+        if (!text.equalsIgnoreCase(disclosureId)) {
             assertTrue(false);
-
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.img_Filter, "Filter");
-        visibilityOfElement(NCADisclosureManagementPage.link_clearFilter);
-        Element.javaScriptClick(NCADisclosureManagementPage.link_clearFilter, "Clear Filter");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
+        visibilityOfElement(NCADisclosureManagementPage.linkClearFilters);
+        Element.javaScriptClick(NCADisclosureManagementPage.linkClearFilters, "Clear Filter");
     }
 
-    @Then("^In interactive list verify \"([^\"]*)\" is free text field and in list view it is hyperlink$")
-    public void in_interactive_list_verify_is_free_text_field_and_in_list_view_it_is_hyperlink(String arg1)
+    @Then("^In interactive list verify case ID field \"([^\"]*)\" is a free text field and in list view it is a hyperlink$")
+    public void inInteractiveListVerifyCaseIdIsFreeTextFieldAndInListViewItIsHyperlink(String caseId)
             throws Throwable {
-        Element.enterText(NCADisclosureManagementPage.input_CaseId, "CaseId", arg1);
+        Element.enterText(NCADisclosureManagementPage.inputCaseId, "CaseId", caseId);
         Thread.sleep(4000);
-        String text = Element.getText(NCADisclosureManagementPage.table_CaseId);
-        if (!text.equalsIgnoreCase(arg1)) {
-            System.out.println(text);
+        String text = Element.getText(NCADisclosureManagementPage.tableCaseId);
+        if (!text.equalsIgnoreCase(caseId)) {
             assertTrue(false);
-
         }
         String hyperlink = driver.findElement(By.xpath("//table//tr//td[contains(@class,' CASE_IDENTIFIER')]//a"))
                 .getAttribute("href");
         if (hyperlink.equalsIgnoreCase("")) {
             assertTrue(false);
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.img_Filter, "Filter");
-        visibilityOfElement(NCADisclosureManagementPage.link_clearFilter);
-        Element.javaScriptClick(NCADisclosureManagementPage.link_clearFilter, "Clear Filter");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
+        visibilityOfElement(NCADisclosureManagementPage.linkClearFilters);
+        Element.javaScriptClick(NCADisclosureManagementPage.linkClearFilters, "Clear Filter");
     }
 
-    @Then("^In interactive list Verify \"([^\"]*)\" and To Date Range field is present and in list view its Read only$")
-    public void in_interactive_list_Verify_and_To_Date_Range_field_is_present_and_in_list_view_its_Read_only(
-            String arg1) throws Throwable {
-        boolean from = Element.IsDisplayed(NCADisclosureManagementPage.input_DateFrom);
-        boolean to = Element.IsDisplayed(NCADisclosureManagementPage.input_DateTo);
+    @Then("^In interactive list verify date created from \"([^\"]*)\" and to date range fields are present and in list view they are read only$")
+    public void inInteractiveListVerifyDateCreatedFromAndToDateRangeFieldsArePresentAndInListViewTheyAreReadOnly(
+            String dateCreatedFrom) throws Throwable {
+        boolean from = Element.IsDisplayed(NCADisclosureManagementPage.inputDateFrom);
+        boolean to = Element.IsDisplayed(NCADisclosureManagementPage.inputDateTo);
         assertTrue(from && to);
-        Element.enterText(NCADisclosureManagementPage.input_DateFrom, "From", arg1);
-        Element.submit(NCADisclosureManagementPage.input_DateFrom);
-
-//		Element.javaScriptClickWebElement(driver.findElement(By.xpath("//a[text()='8']")), "8");
+        Element.enterText(NCADisclosureManagementPage.inputDateFrom, "From", dateCreatedFrom);
+        Element.submit(NCADisclosureManagementPage.inputDateFrom);
         WebDriverWait wait = new WebDriverWait(driver, (20));
-        wait.until(ExpectedConditions.elementToBeClickable(NCADisclosureManagementPage.btn_Done));
-        Element.javaScriptClick(NCADisclosureManagementPage.btn_Done, "Done");
+        wait.until(ExpectedConditions.elementToBeClickable(NCADisclosureManagementPage.buttonDone));
+        Element.javaScriptClick(NCADisclosureManagementPage.buttonDone, "Done");
         Thread.sleep(3000);
-        String text = Element.getText(NCADisclosureManagementPage.table_Date).substring(0, 10);
-        if (!text.equalsIgnoreCase(arg1)) {
-            System.out.print("Date" + text);
+        String text = Element.getText(NCADisclosureManagementPage.tableDate).substring(0, 10);
+        if (!text.equalsIgnoreCase(dateCreatedFrom)) {
             assertTrue(false);
-
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.img_Filter, "Filter");
-        visibilityOfElement(NCADisclosureManagementPage.link_clearFilter);
-        Element.javaScriptClick(NCADisclosureManagementPage.link_clearFilter, "Clear Filter");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
+        visibilityOfElement(NCADisclosureManagementPage.linkClearFilters);
+        Element.javaScriptClick(NCADisclosureManagementPage.linkClearFilters, "Clear Filter");
     }
 
-    @Then("^In interactive list Verify \"([^\"]*)\" is a free text field and in list view it is read only$")
-    public void in_interactive_list_Verify_is_a_free_text_field_and_in_list_view_it_is_read_only(String arg1)
+    @Then("^In interactive list verify assigned to field \"([^\"]*)\" is a free text field and in list view it is a read only field$")
+    public void inInteractiveListVerifyAssignedToFieldIsFreeTextFieldAndInListViewItIsReadOnly(String assignedTo)
             throws Throwable {
-        Element.enterText(NCADisclosureManagementPage.input_AssignedTo, "AssignedTo", arg1);
+        Element.enterText(NCADisclosureManagementPage.inputAssignedTo, "AssignedTo", assignedTo);
         Thread.sleep(3000);
-        String text = Element.getText(NCADisclosureManagementPage.table_AssignedTo);
-        if (!text.equalsIgnoreCase(arg1)) {
+        String text = Element.getText(NCADisclosureManagementPage.tableAssignedTo);
+        if (!text.equalsIgnoreCase(assignedTo)) {
             assertTrue(false);
-
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.img_Filter, "Filter");
-        visibilityOfElement(NCADisclosureManagementPage.link_clearFilter);
-        Element.javaScriptClick(NCADisclosureManagementPage.link_clearFilter, "Clear Filter");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
+        visibilityOfElement(NCADisclosureManagementPage.linkClearFilters);
+        Element.javaScriptClick(NCADisclosureManagementPage.linkClearFilters, "Clear Filter");
     }
 
-    @Then("^In interactive list Verify \"([^\"]*)\" in Days is a free text field and in list view it is read only$")
-    public void in_interactive_list_Verify_in_Days_is_a_free_text_field_and_in_list_view_it_is_read_only(String arg1)
+    @Then("^In interactive list verify age in days field \"([^\"]*)\" is a free text field and in list view it is a read only field$")
+    public void inInteractiveListVerifyAgeInDaysFieldIsFreeTextFieldAndInListViewItIsReadOnly(String ageInDays)
             throws Throwable {
-        Element.enterText(NCADisclosureManagementPage.input_Age, "Age", arg1);
+        Element.enterText(NCADisclosureManagementPage.inputAgeInDays, "Age", ageInDays);
         Thread.sleep(3000);
-        String text = Element.getText(NCADisclosureManagementPage.table_Age);
-        if (!text.equalsIgnoreCase(arg1)) {
+        String text = Element.getText(NCADisclosureManagementPage.tableAgeInDays);
+        if (!text.equalsIgnoreCase(ageInDays)) {
             assertTrue(false);
-
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.img_Filter, "Filter");
-        visibilityOfElement(NCADisclosureManagementPage.link_clearFilter);
-        Element.javaScriptClick(NCADisclosureManagementPage.link_clearFilter, "Clear Filter");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
+        visibilityOfElement(NCADisclosureManagementPage.linkClearFilters);
+        Element.javaScriptClick(NCADisclosureManagementPage.linkClearFilters, "Clear Filter");
     }
 
-    @Then("^In interactive list Verify \"([^\"]*)\" is a dropdown field and in list view it is read only$")
-    public void in_interactive_list_Verify_is_a_dropdown_field_and_in_list_view_it_is_read_only(String arg1)
+    @Then("^In interactive list verify disclosure status field \"([^\"]*)\" is a dropdown field and in list view it is a read only field$")
+    public void inInteractiveListVerifyDisclosureStatusFieldIsDropdownFieldAndInListViewItIsReadOnly(String disclosureStatus)
             throws Throwable {
-        boolean ddn = Element.IsDisplayed(NCADisclosureManagementPage.input_DisclosurStatus);
+        boolean ddn = Element.IsDisplayed(NCADisclosureManagementPage.inputDisclosureStatus);
         assertTrue(ddn);
-        Element.enterText(NCADisclosureManagementPage.input_DisclosurStatus, "status", arg1);
-        Element.submit(NCADisclosureManagementPage.input_DisclosurStatus);
+        Element.enterText(NCADisclosureManagementPage.inputDisclosureStatus, "status", disclosureStatus);
+        Element.submit(NCADisclosureManagementPage.inputDisclosureStatus);
         Thread.sleep(3000);
-        String text = Element.getText(NCADisclosureManagementPage.table_StatusName);
-        if (!text.equalsIgnoreCase(arg1)) {
+        String text = Element.getText(NCADisclosureManagementPage.tableStatusName);
+        if (!text.equalsIgnoreCase(disclosureStatus)) {
             assertTrue(false);
-
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.img_Filter, "Filter");
-        visibilityOfElement(NCADisclosureManagementPage.link_clearFilter);
-        Element.javaScriptClick(NCADisclosureManagementPage.link_clearFilter, "Clear Filter");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
+        visibilityOfElement(NCADisclosureManagementPage.linkClearFilters);
+        Element.javaScriptClick(NCADisclosureManagementPage.linkClearFilters, "Clear Filter");
     }
 
-    @Then("^In interactive list Verify \"([^\"]*)\" is a dropdown and in list view it is read only$")
-    public void in_interactive_list_Verify_is_a_dropdown_and_in_list_view_it_is_read_only(String arg1)
+    @Then("^In interactive list verify previous disclosure status field \"([^\"]*)\" is a dropdown field and in list view it is a read only field$")
+    public void inInteractiveListVerifyPreviousDisclosureStatusFieldIsDropdownFieldAndInListViewItIsReadOnly(String previousDisclosureStatus)
             throws Throwable {
-        boolean ddn = Element.IsDisplayed(NCADisclosureManagementPage.input_PreviousDisclosureStatus);
+        boolean ddn = Element.IsDisplayed(NCADisclosureManagementPage.inputPreviousDisclosureStatus);
         assertTrue(ddn);
-        Element.enterText(NCADisclosureManagementPage.input_PreviousDisclosureStatus, "status", arg1);
-        Element.submit(NCADisclosureManagementPage.input_PreviousDisclosureStatus);
-
+        Element.enterText(NCADisclosureManagementPage.inputPreviousDisclosureStatus, "status", previousDisclosureStatus);
+        Element.submit(NCADisclosureManagementPage.inputPreviousDisclosureStatus);
         Thread.sleep(3000);
-        String text = Element.getText(NCADisclosureManagementPage.table_PreviousDisclosureStatus);
-        if (!text.equalsIgnoreCase(arg1)) {
+        String text = Element.getText(NCADisclosureManagementPage.tablePreviousDisclosureStatus);
+        if (!text.equalsIgnoreCase(previousDisclosureStatus)) {
             assertTrue(false);
-
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.img_Filter, "Filter");
-        visibilityOfElement(NCADisclosureManagementPage.link_clearFilter);
-        Element.javaScriptClick(NCADisclosureManagementPage.link_clearFilter, "Clear Filter");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
+        visibilityOfElement(NCADisclosureManagementPage.linkClearFilters);
+        Element.javaScriptClick(NCADisclosureManagementPage.linkClearFilters, "Clear Filter");
     }
 
-    @Then("^In interactive list Verify \"([^\"]*)\" is free text field and in list view it is read only$")
-    public void in_interactive_list_Verify_is_free_text_field_and_in_list_view_it_is_read_only(String arg1)
+    @Then("^In interactive list verify consents field \"([^\"]*)\" is a free text field and in list view it is a read only field$")
+    public void inInteractiveListVerifyConsentsFieldIsFreeTextFieldAndInListViewItIsReadOnly(String consents)
             throws Throwable {
-        Element.enterText(NCADisclosureManagementPage.input_Consent, "Consent", arg1);
+        Element.enterText(NCADisclosureManagementPage.inputConsent, "Consent", consents);
         Thread.sleep(3000);
-        String text = Element.getText(NCADisclosureManagementPage.table_Consent);
-        if (!text.equalsIgnoreCase(arg1)) {
+        String text = Element.getText(NCADisclosureManagementPage.tableConsent);
+        if (!text.equalsIgnoreCase(consents)) {
             assertTrue(false);
-
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.img_Filter, "Filter");
-        visibilityOfElement(NCADisclosureManagementPage.link_clearFilter);
-        Element.javaScriptClick(NCADisclosureManagementPage.link_clearFilter, "Clear Filter");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
+        visibilityOfElement(NCADisclosureManagementPage.linkClearFilters);
+        Element.javaScriptClick(NCADisclosureManagementPage.linkClearFilters, "Clear Filter");
     }
 
-    @Then("^Verify UpdateSARID in list view is hyperlink & in Interactive list is none$")
-    public void verify_UpdateSARID_in_list_view_is_hyperlink() throws Throwable {
+    @Then("^In interactive list verify update SAR ID field is empty and in list view it is a hyperlink$")
+    public void inInteractiveListVerifyUpdateSarIdFieldIsEmptyAndInListViewItIsHyperlink() throws Throwable {
         String hyperlink = driver.findElement(By.xpath("//table//tr//td[contains(@class,'DISC_UPDATE_SAR_ID')]//span"))
                 .getAttribute("href");
         String text = driver.findElement(By.xpath("//td[contains(@id,'UpdateSARID_filterCell')]")).getText();
@@ -306,8 +261,8 @@ public class NCADisclosureManagement extends Common {
         }
     }
 
-    @Then("^Verify View in list view is hyperlink & in Interactive list is none$")
-    public void verify_View_in_list_view_is_hyperlink() throws Throwable {
+    @Then("^In interactive list verify view field is empty and in list view it is a hyperlink$")
+    public void inInteractiveListVerifyViewFieldIsEmptyAndInListViewItIsHyperlink() throws Throwable {
         String hyperlink = driver.findElement(By.xpath("//table//tr//td[contains(@class,'DISC_AUDIT_VIEW')]//a"))
                 .getAttribute("href");
         String text = driver.findElement(By.xpath("//td[contains(@id,'View_filterCell')]")).getText();
@@ -316,266 +271,144 @@ public class NCADisclosureManagement extends Common {
         }
     }
 
-    @Then("^Verify update failure reason in list view is hyperlink & in Interactive list is none$")
-    public void verify_update_failure_reason_in_list_view_is_hyperlink() throws Throwable {
-
+    @Then("^In interactive list verify update failure reason field is empty and in list view it is a hyperlink$")
+    public void inInteractiveListVerifyUpdateFailureReasonFieldIsEmptyAndInListViewItIsHyperlink() throws Throwable {
         String hyperlink = driver.findElement(By.xpath("//table//tr//td[contains(@class,' UPDATE_FAILURE_REASON')]"))
                 .getAttribute("href");
         String text = driver.findElement(By.xpath("//td[contains(@id,'Update_Failure_Reason_filterCell')]")).getText();
         if (hyperlink.equalsIgnoreCase("") && !text.equalsIgnoreCase("")) {
             assertTrue(false);
         }
-
     }
 
-    @Then("^Verify Send for Rework in list view is hyperlink & in list view its none$")
-    public void verify_Send_for_Rework_in_list_view_is_hyperlink_in_list_view_its_none() throws Throwable {
-
+    @Then("^In interactive list verify send for rework field is empty and in list view it is a hyperlink$")
+    public void inInteractiveListVerifySendForReworkFieldIsEmptyAndInListViewItIsHyperlink() throws Throwable {
         String hyperlink = driver.findElement(By.xpath("//table//tr//td[contains(@class,' DISC_SEND_FOR_REWORK')]"))
                 .getAttribute("href");
         String text = driver.findElement(By.xpath("//td[contains(@id,'SendForRework_filterCell')]")).getText();
         if (hyperlink.equalsIgnoreCase("") || !text.equalsIgnoreCase("")) {
             assertTrue(false);
         }
-
     }
 
-    @Then("^In interactive list Verify Case \"([^\"]*)\" and To Date Range field is present and in list view its Read only$")
-    public void in_interactive_list_Verify_Case_and_To_Date_Range_field_is_present_and_in_list_view_its_Read_only(
-            String date) throws Throwable {
-
-        boolean from = Element.IsDisplayed(NCADisclosureManagementPage.input_CaseLastUpdatedFrom);
-        boolean to = Element.IsDisplayed(NCADisclosureManagementPage.input_CaseLastUpdatedTo);
+    @Then("^In interactive list verify case last updated from \"([^\"]*)\" and to date range fields are present and in list view they are read only$")
+    public void inInteractiveListVerifyCaseLastUpdatedFromAndToDateRangeFieldsArePresentAndInListViewTheyAreReadOnly(
+            String caseLastUpdatedFromField) throws Throwable {
+        boolean from = Element.IsDisplayed(NCADisclosureManagementPage.inputCaseLastUpdatedFrom);
+        boolean to = Element.IsDisplayed(NCADisclosureManagementPage.inputCaseLastUpdatedTo);
         assertTrue(from && to);
-        Element.enterText(NCADisclosureManagementPage.input_CaseLastUpdatedFrom, "From", date);
-        Element.submit(NCADisclosureManagementPage.input_CaseLastUpdatedFrom);
-//		Element.javaScriptClickWebElement(driver.findElement(By.xpath("//a[text()='10']")), "10");
+        Element.enterText(NCADisclosureManagementPage.inputCaseLastUpdatedFrom, "From", caseLastUpdatedFromField);
+        Element.submit(NCADisclosureManagementPage.inputCaseLastUpdatedFrom);
         WebDriverWait wait = new WebDriverWait(driver, (20));
-        wait.until(ExpectedConditions.elementToBeClickable(NCADisclosureManagementPage.btn_Done));
-        Element.javaScriptClick(NCADisclosureManagementPage.btn_Done, "Done");
+        wait.until(ExpectedConditions.elementToBeClickable(NCADisclosureManagementPage.buttonDone));
+        Element.javaScriptClick(NCADisclosureManagementPage.buttonDone, "Done");
         Thread.sleep(3000);
-        String text = Element.getText(NCADisclosureManagementPage.table_CaseLastUpdated).substring(0, 10);
-        if (!text.equalsIgnoreCase(date)) {
-            System.out.print("Date" + text);
+        String text = Element.getText(NCADisclosureManagementPage.tableCaseLastUpdated).substring(0, 10);
+        if (!text.equalsIgnoreCase(caseLastUpdatedFromField)) {
             assertTrue(false);
-
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.img_Filter, "Filter");
-        visibilityOfElement(NCADisclosureManagementPage.link_clearFilter);
-        Element.javaScriptClick(NCADisclosureManagementPage.link_clearFilter, "Clear Filter");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
+        visibilityOfElement(NCADisclosureManagementPage.linkClearFilters);
+        Element.javaScriptClick(NCADisclosureManagementPage.linkClearFilters, "Clear Filter");
     }
 
-    @Then("^In interactive list Verify Subject \"([^\"]*)\" is a free text field and in list view it is read only$")
-    public void in_interactive_list_Verify_Subject_is_a_free_text_field_and_in_list_view_it_is_read_only(String id)
+    @Then("^In interactive list verify subject name field \"([^\"]*)\" is a free text field and in list view it is a read only field$")
+    public void inInteractiveListVerifySubjectNameFieldIsFreeTextFieldAndInListViewItIsReadOnly(String subjectName)
             throws Throwable {
-        Element.enterText(NCADisclosureManagementPage.input_SubjectName, "SubjectName", id);
+        Element.enterText(NCADisclosureManagementPage.inputSubjectName, "SubjectName", subjectName);
         Thread.sleep(3000);
-        String text = Element.getText(NCADisclosureManagementPage.table_SubjectName);
-        if (!text.equalsIgnoreCase(id)) {
+        String text = Element.getText(NCADisclosureManagementPage.tableSubjectName);
+        if (!text.equalsIgnoreCase(subjectName)) {
             assertTrue(false);
-
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.img_Filter, "Filter");
-        visibilityOfElement(NCADisclosureManagementPage.link_clearFilter);
-        Element.javaScriptClick(NCADisclosureManagementPage.link_clearFilter, "Clear Filter");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
+        visibilityOfElement(NCADisclosureManagementPage.linkClearFilters);
+        Element.javaScriptClick(NCADisclosureManagementPage.linkClearFilters, "Clear Filter");
     }
 
-    @Then("^Verify By default list is sort order by DisclosureId$")
-    public void verify_By_default_list_is_sort_order_by_DisclosureId() throws Throwable {
+    @Then("^Verify list is sorted by disclosure ID by default$")
+    public void verifyListIsSortedByDisclosureIdByDefault() throws Throwable {
         List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
         List<Integer> list = new LinkedList<Integer>();
         for (int i = 0; i < elements.size(); i++) {
             list.add(Integer.parseInt(elements.get(i).getText().trim()));
-
         }
         boolean ordered = Ordering.natural().isOrdered(list);
         assertTrue(ordered);
-
     }
 
-    @Then("^Verify Resubmit Disclosure btn is Present$")
-    public void verify_Resubmit_Disclosure_btn_is_Present() throws Throwable {
-        boolean displayed = Element.IsDisplayed(NCADisclosureManagementPage.btn_ResubmitDisclosure);
-        boolean enabled = Element.IsEnabled(NCADisclosureManagementPage.btn_ResubmitDisclosure);
+    @Then("^Verify resubmit disclosure button is present$")
+    public void verifyResubmitDisclosureButtonIsPresent() throws Throwable {
+        boolean displayed = Element.IsDisplayed(NCADisclosureManagementPage.buttonResubmitDisclosure);
+        boolean enabled = Element.IsEnabled(NCADisclosureManagementPage.buttonResubmitDisclosure);
         assertTrue(displayed && enabled);
     }
 
-    @Then("^Verify the user is able to see (\\d+) rows in a single page and Pagenation$")
-    public void verify_the_user_is_able_to_see_rows_in_a_single_page_and_Pagenation(int arg1) throws Throwable {
+    @Then("^Verify user is able to see (\\d+) rows on a single page and verify pagination functionality$")
+    public void verifUserIsAbleToSeeNumberOfRowsOnSinglePageAndVerifyPaginationFunctionality(int rowsNumber) throws Throwable {
         List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
-        if (elements.size() != arg1) {
+        if (elements.size() != rowsNumber) {
             assertTrue(false);
         }
         for (int i = 0; i <= 4; i++) {
             Element.scrolldown();
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.btn_NextPage, "Next Page");
+        Element.javaScriptClick(NCADisclosureManagementPage.buttonNextPage, "Next Page");
         List<WebElement> elements1 = Element.GetListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
         if (elements1.size() <= 0) {
             assertTrue(false);
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.btn_PreviousPage, "Previous Page");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.buttonPreviousPage, "Previous Page");
     }
 
-    @Then("^Export to csv and verify all the values \"([^\"]*)\"$")
-    public void export_to_csv_and_verify_all_the_values(String FileName) throws Throwable {
+    @Then("^Export NCA disclosure to csv and verify all values \"([^\"]*)\"$")
+    public void exportNCADisclosureToCsvAndVerifyAllValues(String fileName) throws Throwable {
         try {
-
             File fileLocation = new File("C:\\Users\\Administrator\\Downloads");
             File[] totalFiles = fileLocation.listFiles();
-
             for (File file : totalFiles) {
                 if (file.getName().contains(".csv")) {
                     file.delete();
-                    System.out.println("Existing files deleted");
-
                 }
             }
-
             Element.javaScriptClick(NCADisclosureManagementPage.imgExportToCsv, "Export To csv");
-
-            @SuppressWarnings("deprecation")
-            FluentWait<WebDriver> wait = new FluentWait<WebDriver>(driver).withTimeout(Duration.ofSeconds((30)))
-                    .pollingEvery(Duration.ofMillis(250)).ignoring(TimeoutException.class);
-
-            wait.until(ExpectedConditions.alertIsPresent());
-
-        } catch (Throwable e) {
-
-        }
-        FileReader filereader = new FileReader("C:\\Users\\Administrator\\Downloads\\" + FileName);
-
-        CSVReader csvReader = new CSVReaderBuilder(filereader).withSkipLines(1).build();
-        List<String[]> allData = csvReader.readAll();
-        List<WebElement> DisclosureId = Element.GetListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
-        List<WebElement> CaseId = Element.GetListOfAllElements(NCADisclosureManagementPage.table_CaseId);
-        List<WebElement> DateCreated = Element.GetListOfAllElements(NCADisclosureManagementPage.table_Date);
-        List<WebElement> AssignedTo = Element.GetListOfAllElements(NCADisclosureManagementPage.table_AssignedTo);
-        List<WebElement> Age = Element.GetListOfAllElements(NCADisclosureManagementPage.table_Age);
-        List<WebElement> Status = Element.GetListOfAllElements(NCADisclosureManagementPage.table_StatusName);
-        List<WebElement> Previous = Element
-                .GetListOfAllElements(NCADisclosureManagementPage.table_PreviousDisclosureStatus);
-        List<WebElement> Consent = Element.GetListOfAllElements(NCADisclosureManagementPage.table_Consent);
-        List<WebElement> UpdateSARID = Element.GetListOfAllElements(NCADisclosureManagementPage.table_UpdateSARID);
-        List<WebElement> CaseLast = Element.GetListOfAllElements(NCADisclosureManagementPage.table_CaseLastUpdated);
-        List<WebElement> SubjectName = Element.GetListOfAllElements(NCADisclosureManagementPage.table_SubjectName);
-
-        for (int i = 0; i < DisclosureId.size(); i++) {
-            String row[] = allData.get(i);
-            if (!DisclosureId.get(i).getText().trim().equals(row[0].trim())) {
-                assertTrue(false);
-            }
-            if (!CaseId.get(i).getText().trim().equalsIgnoreCase(row[1].trim())) {
-
-                assertTrue(false);
-
-            }
-            if (!DateCreated.get(i).getText().trim().equalsIgnoreCase(row[2].trim())) {
-                assertTrue(false);
-
-            }
-
-            if (!AssignedTo.get(i).getText().trim().equalsIgnoreCase(row[3].trim())) {
-                assertTrue(false);
-            }
-            if (!Age.get(i).getText().trim().equalsIgnoreCase(row[4].trim()))
-
-            {
-                assertTrue(false);
-            }
-            if (!Status.get(i).getText().trim().equalsIgnoreCase(row[5].trim())) {
-                assertTrue(false);
-            }
-            if (!Previous.get(i).getText().trim().equalsIgnoreCase(row[6].trim())) {
-                assertTrue(false);
-
-            }
-            if (!Consent.get(i).getText().trim().equalsIgnoreCase(row[7].trim())) {
-                assertTrue(false);
-            }
-            if (!UpdateSARID.get(i).getText().trim().equalsIgnoreCase(row[8].trim())) {
-                assertTrue(false);
-            }
-
-            if (!CaseLast.get(i).getText().trim().equalsIgnoreCase(row[9].trim())) {
-                assertTrue(false);
-            }
-            if (!SubjectName.get(i).getText().trim().equalsIgnoreCase(row[10].trim())) {
-                assertTrue(false);
-            }
-
-        }
-
-    }
-
-    @Then("^Export to csv and verify all the values in \"([^\"]*)\"$")
-    public void export_to_csv_and_verify_all_the_values_in(String FileName) throws Throwable {
-        try {
-
-            File fileLocation = new File("C:\\Users\\Administrator\\Downloads");
-            File[] totalFiles = fileLocation.listFiles();
-
-            for (File file : totalFiles) {
-                if (file.getName().contains(".csv")) {
-                    file.delete();
-                    System.out.println("Existing files deleted");
-
-                }
-            }
-
-            Element.javaScriptClick(NCADisclosureManagementPage.imgExportToCsv, "Export To csv");
-
             @SuppressWarnings("deprecation")
             FluentWait<WebDriver> wait = new FluentWait<WebDriver>(driver).withTimeout(Duration.ofSeconds((60)))
                     .pollingEvery(Duration.ofMillis(250)).ignoring(TimeoutException.class);
-
             wait.until(ExpectedConditions.alertIsPresent());
-
         } catch (Throwable e) {
-
+            e.printStackTrace();
         }
-        FileReader filereader = new FileReader("C:\\Users\\Administrator\\Downloads\\" + FileName);
-
+        FileReader filereader = new FileReader("C:\\Users\\Administrator\\Downloads\\" + fileName);
         CSVReader csvReader = new CSVReaderBuilder(filereader).withSkipLines(1).build();
         List<String[]> allData = csvReader.readAll();
         List<WebElement> DisclosureId = Element.GetListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
-        List<WebElement> CaseId = Element.GetListOfAllElements(NCADisclosureManagementPage.table_CaseId);
-        List<WebElement> DateCreated = Element.GetListOfAllElements(NCADisclosureManagementPage.table_Date);
-        List<WebElement> AssignedTo = Element.GetListOfAllElements(NCADisclosureManagementPage.table_AssignedTo);
-        List<WebElement> Age = Element.GetListOfAllElements(NCADisclosureManagementPage.table_Age);
-        List<WebElement> Status = Element.GetListOfAllElements(NCADisclosureManagementPage.table_StatusName);
+        List<WebElement> CaseId = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCaseId);
+        List<WebElement> DateCreated = Element.GetListOfAllElements(NCADisclosureManagementPage.tableDate);
+        List<WebElement> AssignedTo = Element.GetListOfAllElements(NCADisclosureManagementPage.tableAssignedTo);
+        List<WebElement> Age = Element.GetListOfAllElements(NCADisclosureManagementPage.tableAgeInDays);
+        List<WebElement> Status = Element.GetListOfAllElements(NCADisclosureManagementPage.tableStatusName);
         List<WebElement> Previous = Element
-                .GetListOfAllElements(NCADisclosureManagementPage.table_PreviousDisclosureStatus);
-        List<WebElement> Consent = Element.GetListOfAllElements(NCADisclosureManagementPage.table_Consent);
-        List<WebElement> UpdateSARID = Element.GetListOfAllElements(NCADisclosureManagementPage.table_UpdateSARID);
-        // List<WebElement> UpdateFailureReason =
-        // Element.GetListOfAllElements(NCADisclosureManagementPage.table_UpdateFailureReason);
-        List<WebElement> CaseLast = Element.GetListOfAllElements(NCADisclosureManagementPage.table_CaseLastUpdated);
-        List<WebElement> SubjectName = Element.GetListOfAllElements(NCADisclosureManagementPage.table_SubjectName);
-
+                .GetListOfAllElements(NCADisclosureManagementPage.tablePreviousDisclosureStatus);
+        List<WebElement> Consent = Element.GetListOfAllElements(NCADisclosureManagementPage.tableConsent);
+        List<WebElement> UpdateSARID = Element.GetListOfAllElements(NCADisclosureManagementPage.tableUpdateSarId);
+        List<WebElement> CaseLast = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCaseLastUpdated);
+        List<WebElement> SubjectName = Element.GetListOfAllElements(NCADisclosureManagementPage.tableSubjectName);
         for (int i = 0; i < DisclosureId.size(); i++) {
-            String row[] = allData.get(i);
+            String[] row = allData.get(i);
             if (!DisclosureId.get(i).getText().trim().equals(row[0].trim())) {
                 assertTrue(false);
             }
             if (!CaseId.get(i).getText().trim().equalsIgnoreCase(row[1].trim())) {
-
                 assertTrue(false);
-
             }
             if (!DateCreated.get(i).getText().trim().equalsIgnoreCase(row[2].trim())) {
                 assertTrue(false);
-
             }
-
             if (!AssignedTo.get(i).getText().trim().equalsIgnoreCase(row[3].trim())) {
                 assertTrue(false);
             }
             if (!Age.get(i).getText().trim().equalsIgnoreCase(row[4].trim()))
-
             {
                 assertTrue(false);
             }
@@ -584,7 +417,6 @@ public class NCADisclosureManagement extends Common {
             }
             if (!Previous.get(i).getText().trim().equalsIgnoreCase(row[6].trim())) {
                 assertTrue(false);
-
             }
             if (!Consent.get(i).getText().trim().equalsIgnoreCase(row[7].trim())) {
                 assertTrue(false);
@@ -592,152 +424,134 @@ public class NCADisclosureManagement extends Common {
             if (!UpdateSARID.get(i).getText().trim().equalsIgnoreCase(row[8].trim())) {
                 assertTrue(false);
             }
-//		if (!UpdateFailureReason.get(i).getText().trim().equalsIgnoreCase(row[9].trim())) {
-//			assertTrue(false);
-//		}
-
             if (!CaseLast.get(i).getText().trim().equalsIgnoreCase(row[10].trim())) {
                 assertTrue(false);
             }
             if (!row[11].trim().contains(SubjectName.get(i).getText().trim())) {
-                System.out.println(SubjectName.get(i).getText().trim() + "" + row[11].trim());
                 assertTrue(false);
             }
-
         }
-
     }
 
-    @Then("^Verify user is able to save a new view & perform view actions$")
-    public void verify_user_is_able_to_save_a_new_view_perform_view_actions() throws Throwable {
-        Element.javaScriptClick(NCADisclosureManagementPage.img_View, "view");
-        Element.javaScriptClick(NCADisclosureManagementPage.link_ResetView, "Reset");
+    @Then("^Verify user is able to save new view and perform view actions$")
+    public void verifyUserIsAbleToSaveNewViewAndPerformViewActions() throws Throwable {
+        Element.javaScriptClick(NCADisclosureManagementPage.imgView, "view");
+        Element.javaScriptClick(NCADisclosureManagementPage.linkResetView, "Reset");
         driver.navigate().refresh();
-        Element.javaScriptClick(NCADisclosureManagementPage.img_View, "view");
-        if (Element.IsDisplayed(NCADisclosureManagementPage.img_Delete)) {
-            List<WebElement> list = Element.GetListOfAllElements(NCADisclosureManagementPage.img_Delete);
+        Element.javaScriptClick(NCADisclosureManagementPage.imgView, "view");
+        if (Element.IsDisplayed(NCADisclosureManagementPage.imgDelete)) {
+            List<WebElement> list = Element.GetListOfAllElements(NCADisclosureManagementPage.imgDelete);
             for (WebElement x : list) {
                 Element.javaScriptClickWebElement(x, "delete");
                 driver.navigate().refresh();
-                Element.javaScriptClick(NCADisclosureManagementPage.img_View, "view");
-
+                Element.javaScriptClick(NCADisclosureManagementPage.imgView, "view");
             }
-
         }
         driver.navigate().refresh();
-
-        Element.javaScriptClick(NCADisclosureManagementPage.img_ShowOrHideColoumn, "coloumn");
-        Element.IsDisplayed(NCADisclosureManagementPage.filter_DisclosureId);
-        Element.javaScriptClick(NCADisclosureManagementPage.filter_DisclosureId, "Filter");
+        Element.javaScriptClick(NCADisclosureManagementPage.imgShowOrHideColumns, "coloumn");
+        Element.IsDisplayed(NCADisclosureManagementPage.filterDisclosureId);
+        Element.javaScriptClick(NCADisclosureManagementPage.filterDisclosureId, "Filter");
         driver.navigate().refresh();
         assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableDisclosureId));
-
-        Element.javaScriptClick(NCADisclosureManagementPage.img_SaveANewView, "Save a NewView");
-        Element.enterText(NCADisclosureManagementPage.input_NewView, "NewView", "Test1");
+        Element.javaScriptClick(NCADisclosureManagementPage.imgSaveANewView, "Save a NewView");
+        Element.enterText(NCADisclosureManagementPage.inputNewView, "NewView", "Test1");
         Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "Save");
         driver.navigate().refresh();
-        Element.javaScriptClick(NCADisclosureManagementPage.img_View, "view");
-        Element.javaScriptClick(NCADisclosureManagementPage.link_ResetView, "Reset");
+        Element.javaScriptClick(NCADisclosureManagementPage.imgView, "view");
+        Element.javaScriptClick(NCADisclosureManagementPage.linkResetView, "Reset");
         driver.navigate().refresh();
         assertTrue(Element.IsDisplayed(NCADisclosureManagementPage.tableDisclosureId));
-
-        Element.javaScriptClick(NCADisclosureManagementPage.img_View, "view");
-        Element.javaScriptClick(NCADisclosureManagementPage.img_ChangeView, "change view");
+        Element.javaScriptClick(NCADisclosureManagementPage.imgView, "view");
+        Element.javaScriptClick(NCADisclosureManagementPage.imgChangeView, "change view");
         driver.navigate().refresh();
         assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableDisclosureId));
-        Element.javaScriptClick(NCADisclosureManagementPage.img_View, "view");
-        Element.javaScriptClick(NCADisclosureManagementPage.link_ResetView, "Reset view");
+        Element.javaScriptClick(NCADisclosureManagementPage.imgView, "view");
+        Element.javaScriptClick(NCADisclosureManagementPage.linkResetView, "Reset view");
         driver.navigate().refresh();
-
     }
 
-    @Then("^Perform HideFilters & ShowFilters action$")
-    public void perform_HideFilters_ShowFilters_action() throws Throwable {
-        Element.javaScriptClick(NCADisclosureManagementPage.img_Filter, "Filter");
-        Element.IsDisplayed(NCADisclosureManagementPage.link_HideFilter);
-        Element.javaScriptClick(NCADisclosureManagementPage.link_HideFilter, "HideFilter");
+    @Then("^Verify user is able to perform hide filters and show filters actions$")
+    public void verifyUserIsAbleToPerformHideFiltersAndShowFiltersActions() throws Throwable {
+        Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
+        Element.IsDisplayed(NCADisclosureManagementPage.linkHideFilters);
+        Element.javaScriptClick(NCADisclosureManagementPage.linkHideFilters, "HideFilter");
         for (int i = 0; i < 2; i++) {
-            boolean DisclosureId = Element.IsDisplayed(NCADisclosureManagementPage.input_DisclosureId);
-            boolean Age = Element.IsDisplayed(NCADisclosureManagementPage.input_Age);
-            boolean AssignedTo = Element.IsDisplayed(NCADisclosureManagementPage.input_AssignedTo);
-            boolean CaseId = Element.IsDisplayed(NCADisclosureManagementPage.input_CaseId);
-            boolean CaseFrom = Element.IsDisplayed(NCADisclosureManagementPage.input_CaseLastUpdatedFrom);
-            boolean Consent = Element.IsDisplayed(NCADisclosureManagementPage.input_Consent);
-            boolean DateFrom = Element.IsDisplayed(NCADisclosureManagementPage.input_DateFrom);
-            boolean Status = Element.IsDisplayed(NCADisclosureManagementPage.input_DisclosurStatus);
-            boolean Previous = Element.IsDisplayed(NCADisclosureManagementPage.input_PreviousDisclosureStatus);
-            boolean Subject = Element.IsDisplayed(NCADisclosureManagementPage.input_SubjectName);
+            boolean DisclosureId = Element.IsDisplayed(NCADisclosureManagementPage.inputDisclosureId);
+            boolean Age = Element.IsDisplayed(NCADisclosureManagementPage.inputAgeInDays);
+            boolean AssignedTo = Element.IsDisplayed(NCADisclosureManagementPage.inputAssignedTo);
+            boolean CaseId = Element.IsDisplayed(NCADisclosureManagementPage.inputCaseId);
+            boolean CaseFrom = Element.IsDisplayed(NCADisclosureManagementPage.inputCaseLastUpdatedFrom);
+            boolean Consent = Element.IsDisplayed(NCADisclosureManagementPage.inputConsent);
+            boolean DateFrom = Element.IsDisplayed(NCADisclosureManagementPage.inputDateFrom);
+            boolean Status = Element.IsDisplayed(NCADisclosureManagementPage.inputDisclosureStatus);
+            boolean Previous = Element.IsDisplayed(NCADisclosureManagementPage.inputPreviousDisclosureStatus);
+            boolean Subject = Element.IsDisplayed(NCADisclosureManagementPage.inputSubjectName);
             if (i == 0) {
                 assertFalse(Subject && Previous && Status && DateFrom && DisclosureId && Age && AssignedTo && CaseId
                         && CaseFrom && Consent);
-                Element.javaScriptClick(NCADisclosureManagementPage.img_Filter, "Filter");
-                Element.IsDisplayed(NCADisclosureManagementPage.link_ShowFilter);
-                Element.javaScriptClick(NCADisclosureManagementPage.link_ShowFilter, "ShowFilter");
+                Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
+                Element.IsDisplayed(NCADisclosureManagementPage.linkShowFilters);
+                Element.javaScriptClick(NCADisclosureManagementPage.linkShowFilters, "ShowFilter");
             }
             if (i == 1) {
                 assertTrue(Subject && Previous && Status && DateFrom && DisclosureId && Age && AssignedTo && CaseId
                         && CaseFrom && Consent);
-
             }
-
         }
-
     }
 
-    @Then("^Verify NCA Rejected tab is present$")
-    public void verify_NCA_Rejected_tab_is_present() throws Throwable {
-        boolean Tab = Element.IsDisplayed(NCADisclosureManagementPage.Tab_NCARejected);
+    @Then("^Verify NCA rejected tab is present$")
+    public void verifyNcaRejectedTabIsPresent() throws Throwable {
+        boolean Tab = Element.IsDisplayed(NCADisclosureManagementPage.tabNcaRejected);
         assertTrue(Tab);
-        Element.javaScriptClick(NCADisclosureManagementPage.Tab_NCARejected, "RejectedTab");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.tabNcaRejected, "RejectedTab");
     }
 
-    @Then("^Verify Technical Status Request Failure tab is present$")
-    public void verify_Technical_Status_Request_Failure_tab_is_present() throws Throwable {
-        boolean Tab = Element.IsDisplayed(NCADisclosureManagementPage.Tab_TechnicalStatusRequestFailure);
+    @Then("^Verify technical status request failure tab is present$")
+    public void verifyTechnicalStatusRequestFailureTabIsPresent() throws Throwable {
+        boolean Tab = Element.IsDisplayed(NCADisclosureManagementPage.tabTechnicalStatusRequestFailure);
         assertTrue(Tab);
-        Element.javaScriptClick(NCADisclosureManagementPage.Tab_TechnicalStatusRequestFailure,
+        Element.javaScriptClick(NCADisclosureManagementPage.tabTechnicalStatusRequestFailure,
                 "TechnicalStatusRequestFailure");
-
     }
 
-    @Then("^Verify user is able to perform show/Hide coloumn actions$")
-    public void verify_user_is_able_to_perform_show_Hide_coloumn_actions() throws Throwable {
-        Element.javaScriptClick(NCADisclosureManagementPage.img_ShowOrHideColoumn, "coloumn");
-        Element.IsDisplayed(NCADisclosureManagementPage.filter_Age);
-        Element.javaScriptClick(NCADisclosureManagementPage.filter_Age, "Age");
-        Element.javaScriptClick(NCADisclosureManagementPage.filter_AssignedTo, "AssignedTo");
-        Element.javaScriptClick(NCADisclosureManagementPage.filter_CaseID, "CaseID");
-        Element.javaScriptClick(NCADisclosureManagementPage.filter_CaseLastUpdated, "CaseLastUpdated");
-        Element.javaScriptClick(NCADisclosureManagementPage.filter_Consents, "Consents");
-        Element.javaScriptClick(NCADisclosureManagementPage.filter_DisclosureStatus, "DisclosureStatus");
-        Element.javaScriptClick(NCADisclosureManagementPage.filter_DateCreated, "DateCreated");
-        Element.javaScriptClick(NCADisclosureManagementPage.filter_PreviousDisclosureStatus,
+    @Then("^Verify user is able to perform show / hide columns actions$")
+    public void verifyUserIsAbleToPerformShowHideColumnsActions() throws Throwable {
+        Element.javaScriptClick(NCADisclosureManagementPage.imgShowOrHideColumns, "coloumn");
+        Element.IsDisplayed(NCADisclosureManagementPage.filterAgeInDays);
+        Element.javaScriptClick(NCADisclosureManagementPage.filterAgeInDays, "Age");
+        Element.javaScriptClick(NCADisclosureManagementPage.filterAssignedTo, "AssignedTo");
+        Element.javaScriptClick(NCADisclosureManagementPage.filterCaseId, "CaseID");
+        Element.javaScriptClick(NCADisclosureManagementPage.filterCaseLastUpdated, "CaseLastUpdated");
+        Element.javaScriptClick(NCADisclosureManagementPage.filterConsents, "Consents");
+        Element.javaScriptClick(NCADisclosureManagementPage.filterDisclosureStatus, "DisclosureStatus");
+        Element.javaScriptClick(NCADisclosureManagementPage.filterDateCreated, "DateCreated");
+        Element.javaScriptClick(NCADisclosureManagementPage.filterPreviousDisclosureStatus,
                 "PreviousDisclosureStatus");
-        Element.javaScriptClick(NCADisclosureManagementPage.filter_SubjectName, "SubjectName");
-        Element.javaScriptClick(NCADisclosureManagementPage.filter_UpdateSARID, "UpdateSARID");
-        Element.javaScriptClick(NCADisclosureManagementPage.filter_View, "View");
+        Element.javaScriptClick(NCADisclosureManagementPage.filterSubjectName, "SubjectName");
+        Element.javaScriptClick(NCADisclosureManagementPage.filterUpdateSarId, "UpdateSARID");
+        Element.javaScriptClick(NCADisclosureManagementPage.filterView, "View");
         driver.navigate().refresh();
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.table_Age));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.table_AssignedTo));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.table_CaseId));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.table_CaseLastUpdated));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.table_Consent));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.table_Date));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.table_PreviousDisclosureStatus));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.table_StatusName));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.table_SubjectName));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.table_UpdateSARID));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.table_View));
-        Element.javaScriptClick(NCADisclosureManagementPage.img_View, "view");
-        Element.javaScriptClick(NCADisclosureManagementPage.link_ResetView, "Reset view");
+        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableAgeInDays));
+        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableAssignedTo));
+        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableCaseId));
+        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableCaseLastUpdated));
+        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableConsent));
+        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableDate));
+        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tablePreviousDisclosureStatus));
+        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableStatusName));
+        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableSubjectName));
+        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableUpdateSarId));
+        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableView));
+        Element.javaScriptClick(NCADisclosureManagementPage.imgView, "view");
+        Element.javaScriptClick(NCADisclosureManagementPage.linkResetView, "Reset view");
         driver.navigate().refresh();
     }
 
-    @When("^Navigate to Update SAR ID and validate all the fields in the wizard$")
-    public void navigate_to_Update_SAR_ID_and_validate_all_the_fields_in_the_wizard() throws Throwable {
+    @When("^Navigate to update SAR ID and validate all fields in the wizard screen$")
+    public void navigateToUpdateSarIdAndValidateAllFieldsInWizardScreen() throws Throwable {
         Element.scrollRight();
-        Element.javaScriptClick(AllDisclosuresPage.table_cell_UpdateSARID, "SAR Id");
+        Element.javaScriptClick(AllDisclosuresPage.tableCellUpdateSarId, "SAR Id");
         assertEquals(Constants.disclosureId,
                 driver.findElement(By.xpath("//span[contains(@class,'pairRight')]//span")).getText().trim());
         Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "Save");
@@ -745,25 +559,24 @@ public class NCADisclosureManagement extends Common {
         if (!error.contains("SAR ID is mandatory")) {
             assertTrue(false);
         }
-
     }
 
-    @When("^Fill any values and cancel & verify still SAR ID link is available$")
-    public void fill_any_values_verify_still_SAR_ID_link_is_available() throws Throwable {
+    @When("^Fill values, cancel and verify update SAR ID hyperlink is still available$")
+    public void fillValuesAndCancelVerifySarIdLinkIsAvailable() throws Throwable {
         Element.enterText(NCADisclosureManagementPage.inputUrn, "URN", "123456");
-        Element.enterText(NCADisclosureManagementPage.input_comment, "Comment", "Testing Practice");
-        Element.javaScriptClick(NCADisclosureManagementPage.btn_Cancel, "Cancel");
-        boolean link = Element.IsDisplayed(AllDisclosuresPage.table_cell_UpdateSARID);
+        Element.enterText(NCADisclosureManagementPage.inputComment, "Comment", "Testing Practice");
+        Element.javaScriptClick(NCADisclosureManagementPage.buttonCancel, "Cancel");
+        boolean link = Element.IsDisplayed(AllDisclosuresPage.tableCellUpdateSarId);
         assertTrue(link);
     }
 
-    @When("^Verify error msg for invalid SAR ID$")
-    public void verify_error_msg_for_invalid_SAR_ID() throws Throwable {
+    @When("^Verify error message for invalid SAR ID$")
+    public void verifyErrorMessageForInvalidSarId() throws Throwable {
         Element.scrolldown();
         Element.scrollRight();
-        Element.javaScriptClick(AllDisclosuresPage.table_cell_UpdateSARID, "SAR Id");
+        Element.javaScriptClick(AllDisclosuresPage.tableCellUpdateSarId, "SAR Id");
         Element.enterText(NCADisclosureManagementPage.inputUrn, "URN", "12345");
-        Element.enterText(NCADisclosureManagementPage.input_comment, "Comment", "Testing Practice");
+        Element.enterText(NCADisclosureManagementPage.inputComment, "Comment", "Testing Practice");
         Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "Save");
         String text;
         text = Element.getText(AllDisclosuresPage.labelErrorMsg);
@@ -782,308 +595,284 @@ public class NCADisclosureManagement extends Common {
                         "WRNDISC069 - The SAR ID must be between 6 and 12 digits and must not start with a '0'.")) {
             assertTrue(false);
         }
-
     }
 
-    @When("^verify Entered \"([^\"]*)\" is displayed in  table URN/SAR ID Coloumn \"([^\"]*)\"$")
-    public void verify_Entered_is_displayed_in_table_URN_SAR_ID_Coloumn(String arg1, String arg2) throws Throwable {
-        Element.enterText(NCADisclosureManagementPage.inputUrn, "URN", arg1);
-        Element.enterText(NCADisclosureManagementPage.input_comment, "Comment", arg2);
+    @When("^Verify updated SAR ID \"([^\"]*)\" is displayed in table URN / SAR ID column with comment \"([^\"]*)\"$")
+    public void verifyUpdatedSarIdIsDisplayedInTableUrnSarIdColumn(String sarId, String comment) throws Throwable {
+        Element.enterText(NCADisclosureManagementPage.inputUrn, "URN", sarId);
+        Element.enterText(NCADisclosureManagementPage.inputComment, "Comment", comment);
         Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "Save");
         String URN = Element.getText(AllDisclosuresPage.tableColumnNcaUrn).trim();
-        assertEquals(URN, arg1);
-
+        assertEquals(URN, sarId);
     }
 
-    @Then("^Verify \"([^\"]*)\" is not present in action coloumn in respective disclosure screen$")
-    public void verify_is_not_present_in_action_coloumn_in_respective_disclosure_screen(String arg1) throws Throwable {
+    @Then("^Verify action \"([^\"]*)\" is not present in action column in respective disclosure screen$")
+    public void verifyActionIsNotPresentInActionColumnInRespectiveDisclosureScreen(String actionName) throws Throwable {
         Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId).trim();
-        Element.javaScriptClick(NCADisclosureManagementPage.table_CaseId, "CaseId");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.tableCaseId, "CaseId");
         WebElement we = driver.findElement(AllCasesPage.imgButtonContentDropdown);
         WebElement we1 = driver.findElement(AllCasesPage.listDropdownDisclosure);
         String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
-        String actual = Element.getText(AllDisclosuresPage.table_cell_ActionStatus).trim();
-        assertNotEquals(arg1, actual);
+        String actual = Element.getText(AllDisclosuresPage.tableCellActionStatus).trim();
+        assertNotEquals(actionName, actual);
         Element.click(CustomersPage.backArrow, "BackArrow");
         Element.click(CustomersPage.backArrow, "BackArrow");
-
     }
 
-    @Then("^Verify \"([^\"]*)\" is Present under NCADisclosureManagement page in respective disclosure$")
-    public void verify_is_Present_under_NCADisclosureManagement_page_in_respective_disclosure(String arg1)
+    @Then("^Verify action \"([^\"]*)\" is present under NCA disclosure management screen for respective disclosure$")
+    public void verifyActionIsPresentUnderNcaDisclosureManagementScreenForRespectiveDisclosure(String actionName)
             throws Throwable {
         Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId).trim();
-        String actual = Element.getText(NCADisclosureManagementPage.table_SendForRework);
-        assertEquals(arg1, actual);
+        String actual = Element.getText(NCADisclosureManagementPage.tableSendForRework);
+        assertEquals(actionName, actual);
     }
 
-    @Then("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" field is present & \"([^\"]*)\",\"([^\"]*)\" value is present$")
-    public void verify_field_is_present_value_is_present(String arg1, String arg2, String arg3, String arg4,
-            String arg5) throws Throwable {
-        if (Element.IsDisplayed(NCADisclosureManagementPage.table_SendForRework)) {
-            Element.javaScriptClick(NCADisclosureManagementPage.table_SendForRework, "Send for Rework");
+    @Then("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" fields are present in relevant action wizard screen and \"([^\"]*)\",\"([^\"]*)\" values are present$")
+    public void verifyActionReasonCommentFieldsArePresentInRelevantActionWizardScreenAndValuesArePresent(String actionField, String reasonField, String commentField, String actionFieldValue,
+            String reasonFieldValue) throws Throwable {
+        if (Element.IsDisplayed(NCADisclosureManagementPage.tableSendForRework)) {
+            Element.javaScriptClick(NCADisclosureManagementPage.tableSendForRework, "Send for Rework");
         }
-        boolean action = Element.IsDisplayed(NCADisclosureManagementPage.label_Action);
+        boolean action = Element.IsDisplayed(NCADisclosureManagementPage.labelAction);
         boolean reason = Element.IsDisplayed(NCADisclosureManagementPage.dropdownReason);
         boolean comment = Element.IsDisplayed(NCADisclosureManagementPage.textComment);
-        System.out.print(action + " " + reason + " " + comment);
         assertTrue(action && reason && comment);
         String exp;
-        exp = Element.getText(NCADisclosureManagementPage.label_Action).trim();
-        assertEquals(exp, arg4);
+        exp = Element.getText(NCADisclosureManagementPage.labelAction).trim();
+        assertEquals(exp, actionFieldValue);
         exp = Element.getSelectedDropdownValue(NCADisclosureManagementPage.dropdownReason).trim();
-        assertEquals(exp, arg5);
-
+        assertEquals(exp, reasonFieldValue);
     }
 
-    @Then("^Verify the Warnning msg \"([^\"]*)\" is displayed$")
-    public void verify_the_Warnning_msg_is_displayed(String arg1) throws Throwable {
+    @Then("^Verify warning message \"([^\"]*)\" is displayed$")
+    public void verifyWarningMessageIsDisplayed(String warningMessage) throws Throwable {
         String warnningMsg = driver.findElement(By.xpath("//span[contains(text(),'Once this action is completed')]"))
                 .getText().trim();
-        assertEquals(arg1, warnningMsg);
+        assertEquals(warningMessage, warnningMsg);
     }
 
-    @Then("^Verify comment field is a mandatory$")
-    public void verify_comment_field_is_a_mandatory() throws Throwable {
+    @Then("^Verify comment field is mandatory$")
+    public void verifyCommentFieldIsMandatory() throws Throwable {
         Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "Save");
         String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         if (!error.contains("CFG-10021 - Comment is mandatory.")) {
             assertTrue(false);
         }
-
     }
 
     @Then("^Verify cancel button action$")
-    public void verify_cancel_button_action() throws Throwable {
+    public void verifyCancelButtonAction() throws Throwable {
         Element.enterText(NCADisclosureManagementPage.textComment, "Comment", "Automation Test");
-        Element.javaScriptClick(NCADisclosureManagementPage.btn_Cancel, "Cancel");
-        Element.enterText(NCADisclosureManagementPage.input_DisclosureId, "Disclosure", Constants.disclosureId);
+        Element.javaScriptClick(NCADisclosureManagementPage.buttonCancel, "Cancel");
+        Element.enterText(NCADisclosureManagementPage.inputDisclosureId, "Disclosure", Constants.disclosureId);
         Thread.sleep(3000);
         String actual = Element.getText(NCADisclosureManagementPage.tableDisclosureId).trim();
         assertEquals(Constants.disclosureId, actual);
     }
 
-    @When("^Save the action wizard screen\"([^\"]*)\"$")
-    public void save_the_action_wizard_screen(String arg1) throws Throwable {
+    @When("^Save the action wizard screen with comment \"([^\"]*)\"$")
+    public void saveTheActionWizardScreenWithComment(String comment) throws Throwable {
         Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId).trim();
-        if (Element.IsDisplayed(NCADisclosureManagementPage.table_SendForRework)) {
-            Element.javaScriptClick(NCADisclosureManagementPage.table_SendForRework, "SendforRework");
+        if (Element.IsDisplayed(NCADisclosureManagementPage.tableSendForRework)) {
+            Element.javaScriptClick(NCADisclosureManagementPage.tableSendForRework, "SendforRework");
         } else if (Element.IsDisplayed(AllDisclosuresPage.tableColumnAction)) {
             Element.javaScriptClick(AllDisclosuresPage.tableColumnAction, "EndRequest status update");
         }
-        Element.enterText(NCADisclosureManagementPage.textComment, "Comment", arg1);
+        Element.enterText(NCADisclosureManagementPage.textComment, "Comment", comment);
         Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "save");
-
     }
 
-    @Then("^Verify previous button is disabled in UpdateFailureReason wizard$")
-    public void verify_previous_button_is_disabled_in_UpdateFailureReason_wizard() throws Throwable {
-        Element.javaScriptClick(NCADisclosureManagementPage.table_UpdateFailureReason, "UpdateFailureReason");
+    @Then("^Verify previous button is disabled in update failure reason wizard screen$")
+    public void verifyPreviousButtonIsDisabledInUpdateFailureReasonWizard() throws Throwable {
+        Element.javaScriptClick(NCADisclosureManagementPage.tableUpdateFailureReason, "UpdateFailureReason");
         try {
-            Element.javaScriptClick(NCADisclosureManagementPage.btn_Previous, "previous");
+            Element.javaScriptClick(NCADisclosureManagementPage.buttonPrevious, "previous");
         } catch (Exception e) {
             assertTrue(true);
         }
-
     }
 
-    @Then("^Resubmit the Disclosure\"([^\"]*)\",\"([^\"]*)\"$")
-    public void resubmit_the_Disclosure(String arg1, String No) throws Throwable {
-        if (No.equals("1")) {
+    @Then("^Select disclosure and resubmit with comment \"([^\"]*)\",\"([^\"]*)\"$")
+    public void selectDisclosureAndResubmitWithComment(String comment, String numberOfDisclosures) throws Throwable {
+        if (numberOfDisclosures.equals("1")) {
             Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId);
-            Element.javaScriptClick(NCADisclosureManagementPage.table_check, "checkbox");
+            Element.javaScriptClick(NCADisclosureManagementPage.tableCheck, "checkbox");
         } else {
-            Element.javaScriptClick(NCADisclosureManagementPage.checkbox_All, "checkbox");
+            Element.javaScriptClick(NCADisclosureManagementPage.checkboxAll, "checkbox");
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.btn_ResubmitDisclosure, "ResubmitDisclosure");
-        Element.enterText(NCADisclosureManagementPage.textComment, "Comment", arg1);
+        Element.javaScriptClick(NCADisclosureManagementPage.buttonResubmitDisclosure, "ResubmitDisclosure");
+        Element.enterText(NCADisclosureManagementPage.textComment, "Comment", comment);
         Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "save");
-
     }
 
-    @When("^select the disclosure & submit ResumeNCAStatusRequest\"([^\"]*)\",\"([^\"]*)\"$")
-    public void select_the_disclosure_submit_ResumeNCAStatusRequest(String arg1, String No) throws Throwable {
-        if (No.equals("1")) {
+    @When("^Select disclosure and resume NCA status request with comment \"([^\"]*)\",\"([^\"]*)\"$")
+    public void selectDisclosureAndResumeNcaStatusRequestWithComment(String comment, String numberOfDisclosures) throws Throwable {
+        if (numberOfDisclosures.equals("1")) {
             Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId);
-            Element.javaScriptClick(NCADisclosureManagementPage.table_check, "checkbox");
+            Element.javaScriptClick(NCADisclosureManagementPage.tableCheck, "checkbox");
         } else {
-            Element.javaScriptClick(NCADisclosureManagementPage.checkbox_All, "checkbox");
+            Element.javaScriptClick(NCADisclosureManagementPage.checkboxAll, "checkbox");
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.btn_ResumeNCAStatusRequest, "ResumeNCAStatusRequest");
-        Element.enterText(NCADisclosureManagementPage.textComment, "Comment", arg1);
+        Element.javaScriptClick(NCADisclosureManagementPage.buttonResumeNcaStatusRequest, "ResumeNCAStatusRequest");
+        Element.enterText(NCADisclosureManagementPage.textComment, "Comment", comment);
         Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "save");
-
     }
 
-    @Then("^update the FailureReason\"([^\"]*)\"$")
-    public void update_the_FailureReason(String arg1) throws Throwable {
-        Element.enterText(NCADisclosureManagementPage.textComment, "Comment", arg1);
+    @Then("^Update failure reason with comment \"([^\"]*)\"$")
+    public void updateFailureReason(String comment) throws Throwable {
+        Element.enterText(NCADisclosureManagementPage.textComment, "Comment", comment);
         Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "save");
-
     }
 
-    @When("^Update \"([^\"]*)\"$")
-    public void update(String urn) throws Throwable {
-        Element.click(AllDisclosuresPage.table_cell_UpdateSARID, "SAR Id");
-        Element.javaScriptClick(AllDisclosuresPage.table_cell_UpdateSARID, "SAR Id");
+    @When("^Update SAR ID \"([^\"]*)\"$")
+    public void updateSarId(String urn) throws Throwable {
+        Element.click(AllDisclosuresPage.tableCellUpdateSarId, "SAR Id");
+        Element.javaScriptClick(AllDisclosuresPage.tableCellUpdateSarId, "SAR Id");
         Element.enterText(NCADisclosureManagementPage.inputUrn, "URN", urn);
         Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "Save");
-
     }
 
-    @Then("^Verify Update SAR ID is Displayed$")
-    public void verify_Update_SAR_ID_is_Displayed() throws Throwable {
+    @Then("^Verify update SAR ID is displayed and enabled$")
+    public void verifyUpdateSarIdIsDisplayedAndEnabled() throws Throwable {
         Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId).trim();
-        boolean SARID = Element.IsDisplayed(NCADisclosureManagementPage.table_UpdateSARID);
-        boolean Enabled = Element.IsEnabled(NCADisclosureManagementPage.table_UpdateSARID);
+        boolean SARID = Element.IsDisplayed(NCADisclosureManagementPage.tableUpdateSarId);
+        boolean Enabled = Element.IsEnabled(NCADisclosureManagementPage.tableUpdateSarId);
         assertTrue(SARID && Enabled);
     }
 
-    @Then("^Verify EndRequestStatus hyperlink is present$")
-    public void verify_EndRequestStatus_hyperlink_is_present() throws Throwable {
+    @Then("^Verify end request status hyperlink is present$")
+    public void verifyEndRequestStatusHyperlinkIsPresent() throws Throwable {
         Element.scrollRight();
         boolean link = Element.IsDisplayed(AllDisclosuresPage.tableColumnAction);
         assertTrue(link);
         Element.javaScriptClick(AllDisclosuresPage.tableColumnAction, "End Request");
     }
 
-    @Then("^Verify Update Failure reason is hyperlink is displayed & its enabled$")
-    public void verify_Update_Failure_reason_is_hyperlink_its_enabled() throws Throwable {
+    @Then("^Verify update failure reason hyperlink is displayed and enabled$")
+    public void verifyUpdateFailureReasonHyperlinkIsDisplayedAndEnabled() throws Throwable {
         Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId).trim();
-        boolean SARID = Element.IsDisplayed(NCADisclosureManagementPage.table_UpdateFailureReason);
-        boolean Enabled = Element.IsEnabled(NCADisclosureManagementPage.table_UpdateFailureReason);
+        boolean SARID = Element.IsDisplayed(NCADisclosureManagementPage.tableUpdateFailureReason);
+        boolean Enabled = Element.IsEnabled(NCADisclosureManagementPage.tableUpdateFailureReason);
         assertTrue(SARID && Enabled);
     }
 
-    @Then("^Verify SAR ID is truncated to (\\d+) digit$")
-    public void verify_SAR_ID_is_truncated_to_digit(int arg1) throws Throwable {
+    @Then("^Verify SAR ID is truncated to (\\d+) digits$")
+    public void verifySarIdIsTruncatedToNumberOfDigits(int limit) throws Throwable {
         Element.enterText(NCADisclosureManagementPage.inputUrn, "URN", "1234567890123");
         String text = Element.getTextByValue(NCADisclosureManagementPage.inputUrn);
-        assertEquals(text.length(), arg1);
-
+        assertEquals(text.length(), limit);
     }
 
-    @When("^Select (\\d+) disclosures and click Resubmit Disclosure btn$")
-    public void select_disclosures_and_click_Resubmit_Disclosure_btn(int arg1) throws Throwable {
+    @When("^Select (\\d+) disclosures and click resubmit disclosure button$")
+    public void selectNumberOfDisclosuresAndClickResubmitDisclosureButton(int numberOfDisclosures) throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (20));
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.table_check);
-        for (int i = 0; i < arg1 - 1; i++) {
+        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCheck);
+        for (int i = 0; i < numberOfDisclosures - 1; i++) {
             Element.javaScriptClickWebElement(elements.get(i), "Disclosure");
             wait.until(ExpectedConditions.elementToBeSelected(elements.get(i)));
             Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId).trim();
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.btn_ResubmitDisclosure, "ResubmitDisclosure");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.buttonResubmitDisclosure, "ResubmitDisclosure");
     }
 
-    @Then("^Verify noted disclosure is not displayed in the Screen$")
-    public void verify_noted_disclosure_is_not_displayed_in_the_Screen() throws Throwable {
-        Element.enterText(NCADisclosureManagementPage.input_DisclosureId, "DisclosureId", Constants.disclosureId);
+    @Then("^Verify noted disclosure is not displayed in the screen$")
+    public void verifyNotedDisclosureIsNotDisplayedInTheScreen() throws Throwable {
+        Element.enterText(NCADisclosureManagementPage.inputDisclosureId, "DisclosureId", Constants.disclosureId);
         Thread.sleep(2000);
         String text = Element.getText(NCADisclosureManagementPage.tableDisclosureId);
         if (!text.equalsIgnoreCase("")) {
             assertTrue(false);
-
         }
-
     }
 
-    @Then("^Verify Resume NCA Status Request button is present$")
-    public void verify_Resume_NCA_Status_Request_button_is_present() throws Throwable {
-        boolean isDisplayed = Element.IsDisplayed(NCADisclosureManagementPage.btn_ResumeNCAStatusRequest);
-        boolean isEnabled = Element.IsEnabled(NCADisclosureManagementPage.btn_ResumeNCAStatusRequest);
+    @Then("^Verify resume NCA status request button is present$")
+    public void verifyResumeNcaStatusRequestButtonIsPresent() throws Throwable {
+        boolean isDisplayed = Element.IsDisplayed(NCADisclosureManagementPage.buttonResumeNcaStatusRequest);
+        boolean isEnabled = Element.IsEnabled(NCADisclosureManagementPage.buttonResumeNcaStatusRequest);
         assertTrue(isDisplayed && isEnabled);
     }
 
-    @Then("^Without selectin any disclosure submit ResumeNCAStatusRequest & Verify err msg$")
-    public void without_selectin_any_disclosure_submit_ResumeNCAStatusRequest_Verify_err_msg() throws Throwable {
-        Element.javaScriptClick(NCADisclosureManagementPage.btn_ResumeNCAStatusRequest, "ResumeNCAStatusRequest");
+    @Then("^Without selecting any disclosure resume NCA status request and verify error message$")
+    public void withoutSelectingAnyDisclosureResumeNCAStatusRequestAndVerifyErrorMessage() throws Throwable {
+        Element.javaScriptClick(NCADisclosureManagementPage.buttonResumeNcaStatusRequest, "ResumeNCAStatusRequest");
         String text;
         text = Element.getText(AllDisclosuresPage.labelErrorMsg);
         if (!text.contains("CFG-10033 - No items are selected.")) {
             assertTrue(false);
         }
-
     }
 
-    @When("^select disclosure and click ResumeNCAStatusRequest$")
-    public void select_disclosure_and_click_ResumeNCAStatusRequest() throws Throwable {
+    @When("^Select disclosure and click resume NCA status request$")
+    public void selectDisclosureAndClickResumeNcaStatusRequest() throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (20));
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.table_check);
+        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCheck);
         wait.until(ExpectedConditions.visibilityOfAllElements(elements));
         for (int i = 0; i < 1; i++) {
             Element.javaScriptClickWebElement(elements.get(i), "Disclosure");
             wait.until(ExpectedConditions.elementToBeSelected(elements.get(i)));
             Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId).trim();
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.btn_ResumeNCAStatusRequest, "ResumeNCAStatusRequest");
+        Element.javaScriptClick(NCADisclosureManagementPage.buttonResumeNcaStatusRequest, "ResumeNCAStatusRequest");
     }
 
-    @When("^select disclosure and click UpdateFailureReason$")
-    public void select_disclosure_and_click_UpdateFailureReason() throws Throwable {
+    @When("^Select disclosure and update failure reason$")
+    public void selectDisclosureAndUpdateFailureReason() throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (60));
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.table_check);
+        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCheck);
         for (int i = 0; i < 1; i++) {
             Element.javaScriptClickWebElement(elements.get(i), "Disclosure");
             wait.until(ExpectedConditions.elementToBeSelected(elements.get(i)));
             Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId).trim();
         }
-        Element.javaScriptClick(NCADisclosureManagementPage.table_UpdateFailureReason, "UpdateFailureReason");
-
+        Element.javaScriptClick(NCADisclosureManagementPage.tableUpdateFailureReason, "UpdateFailureReason");
     }
 
-    @When("^Apply Filter consents\"([^\"]*)\"$")
-    public void apply_Filter_consents(String arg1) throws Throwable {
-        Element.enterText(NCADisclosureManagementPage.input_Consent, "Consent", arg1);
+    @When("^Apply filter on consents column \"([^\"]*)\"$")
+    public void applyFilterOnConsentsColumn(String consentsValue) throws Throwable {
+        Element.enterText(NCADisclosureManagementPage.inputConsent, "Consent", consentsValue);
         Thread.sleep(3000);
-        String text = Element.getText(NCADisclosureManagementPage.table_Consent);
-        if (!text.equalsIgnoreCase(arg1)) {
+        String text = Element.getText(NCADisclosureManagementPage.tableConsent);
+        if (!text.equalsIgnoreCase(consentsValue)) {
             assertTrue(false);
-
         }
-
     }
 
-    @When("^Add (\\d+) values in \"([^\"]*)\"$")
-    public void add_values_in(int num, String arg2) throws Throwable {
-        for (int i = 0; i <= num; i++) {
-            if (arg2.equalsIgnoreCase("ManualAccounts")) {
+    @When("^Add (\\d+) values in \"([^\"]*)\" section$")
+    public void addaNumberOfValuesInSection(int numberOfValues, String section) throws Throwable {
+        for (int i = 0; i <= numberOfValues; i++) {
+            if (section.equalsIgnoreCase("ManualAccounts")) {
                 Element.click(AllDisclosuresPage.addStep3cMainPartyManualAcc, "3C");
-                Element.enterText(AllDisclosuresPage.input_AccountName, "AccountName", "12345678");
-                Element.enterText(AllDisclosuresPage.input_FinancialInstituationName, "FIName", "12345678");
-                Element.enterText(AllDisclosuresPage.input_AccountNumber, "AccountNum", "12345678");
-                Element.enterText(AllDisclosuresPage.input_SortCode, "SortCode", "111111");
-            } else if (arg2.equalsIgnoreCase("ManualTransaction")) {
-                Element.click(AllDisclosuresPage.Button_3D_AddManualMainPartyTrans, "3D");
-                Element.enterText(AllDisclosuresPage.input_Original_Amount, "OriginalAmt", "1100");
+                Element.enterText(AllDisclosuresPage.inputAccountName, "AccountName", "12345678");
+                Element.enterText(AllDisclosuresPage.inputFinancialInstituationName, "FIName", "12345678");
+                Element.enterText(AllDisclosuresPage.inputAccountNumber, "AccountNum", "12345678");
+                Element.enterText(AllDisclosuresPage.inputSortCode, "SortCode", "111111");
+            } else if (section.equalsIgnoreCase("ManualTransaction")) {
+                Element.click(AllDisclosuresPage.button3dAddManualMainPartyTransaction, "3D");
+                Element.enterText(AllDisclosuresPage.inputOriginalAmount, "OriginalAmt", "1100");
                 Element.select(AllDisclosuresPage.dropdownOriginationCurrency, "Currency", "Baht");
-                Element.enterText(AllDisclosuresPage.input_Transaction_Date, "Date", "30/10/2022");
+                Element.enterText(AllDisclosuresPage.inputTransactionDate, "Date", "30/10/2022");
                 Element.select(AllDisclosuresPage.dropdownTransactionType, "Type", "Other");
                 Element.select(AllDisclosuresPage.dropdownCreditDebitCode, "Cre/De", "Credit");
                 Element.selectByIndex(AllDisclosuresPage.dropdownOtherPartySubject, "sub", 1);
-
             }
-            Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Save");
-
+            Element.click(AllDisclosuresPage.buttonValidateAndSave, "Save");
         }
     }
 
-    @Then("^Delete (\\d+) values in \"([^\"]*)\",\"([^\"]*)\"$")
-    public void delete_values_in(int count, String step, String arg3) throws Throwable {
-        if (step.equalsIgnoreCase("ManualAccounts")) {
+    @Then("^Delete (\\d+) values in section \"([^\"]*)\",\"([^\"]*)\"$")
+    public void deleteNumberOfValuesInSection(int numberOfValues, String section, String actionType) throws Throwable {
+        if (section.equalsIgnoreCase("ManualAccounts")) {
             String CountOfAllMainPartyAccounts = Element.getTextByValue(By.xpath("//input[@name='ACCOUNTS_COUNT']"));
             int Count = Integer.parseInt(CountOfAllMainPartyAccounts);
-            for (int i = 1; i < count + 1; i++) {
-                System.out.println("ACCOUNTS_COUNT is " + Count);
+            for (int i = 1; i < numberOfValues + 1; i++) {
                 if (Count >= 50) {
                     Element.scrolldown();
-                    Element.click(AllDisclosuresPage.editStep3CMainPartyManualAccounts, "3CEdit");
-                    if (arg3.equalsIgnoreCase("SendForApproval")) {
-                        Element.click(AllDisclosuresPage.Button_Delete, "Delete");
+                    Element.click(AllDisclosuresPage.editStep3cMainPartyManualAccounts, "3CEdit");
+                    if (actionType.equalsIgnoreCase("SendForApproval")) {
+                        Element.click(AllDisclosuresPage.buttonDelete, "Delete");
                     } else {
                         Element.click(AllDisclosuresPage.buttonDelete2, "Delete");
                     }
@@ -1093,52 +882,46 @@ public class NCADisclosureManagement extends Common {
             String CountOfAllMainPartyTransaction = Element
                     .getTextByValue(By.xpath("//input[@name='TRANSACTIONS_COUNT']"));
             int Count1 = Integer.parseInt(CountOfAllMainPartyTransaction);
-
-            for (int i = 1; i < count + 1; i++) {
-                System.out.println("Transaction Count is " + Count1);
-                if (step.equalsIgnoreCase("ManualTransaction")) {
+            for (int i = 1; i < numberOfValues + 1; i++) {
+                if (section.equalsIgnoreCase("ManualTransaction")) {
                     if (Count1 == 50 || Count1 > 50) {
                         Element.click(AllDisclosuresPage.linkEditMainPartyManualTransaction, "3DEdit");
-                        if (arg3.equalsIgnoreCase("SendForApproval")) {
-                            Element.click(AllDisclosuresPage.Button_Delete, "Delete");
+                        if (actionType.equalsIgnoreCase("SendForApproval")) {
+                            Element.click(AllDisclosuresPage.buttonDelete, "Delete");
                         } else {
                             Element.click(AllDisclosuresPage.buttonDelete2, "Delete");
                         }
                     }
-                } else if (step.equalsIgnoreCase("3BTransaction")) {
+                } else if (section.equalsIgnoreCase("3BTransaction")) {
                     if (Count1 == 50 || Count1 > 50) {
                         Element.click(By.xpath("//div[@id='LBG_DISC_API_AutoMainPartyTrans']//a"), "3BEdit");
-                        if (arg3.equalsIgnoreCase("SendForApproval")) {
-                            Element.click(AllDisclosuresPage.Button_Delete, "Delete");
+                        if (actionType.equalsIgnoreCase("SendForApproval")) {
+                            Element.click(AllDisclosuresPage.buttonDelete, "Delete");
                         } else {
-
                             Element.click(AllDisclosuresPage.buttonDelete2, "Delete");
                         }
                     }
                 }
             }
-
         }
     }
 
-    @When("^UnlinkCounterparty$")
-    public void unlinkcounterparty() throws Throwable {
-        Element.click(CustomersPage.subject, "Sub");
+    @When("^Unlink counterparty$")
+    public void unlinkCounterparty() throws Throwable {
+        Element.click(CustomersPage.subjects, "Sub");
         Element.click(By.xpath("//a[text()='Counterparties']"), "CounterParty");
         Element.click(By.xpath("//img[@alt='Unlink']"), "Unlink");
     }
 
-    @When("^EditAdditionalSubject$")
-    public void editadditionalsubject() throws Throwable {
-
+    @When("^Edit additional subject$")
+    public void editAdditionalSubject() throws Throwable {
         Element.click(By.xpath("//span[text()='Edit Additional Subject']//img"), "EditAdditionalSubject");
         Element.click(By.xpath("//label[text()='Select Row']"), "UnSelect");
         Element.click(By.xpath("//span[text()='Select Checked Subjects']"), "SelectCheckedSubjects");
-
     }
 
-    @When("^verify \"([^\"]*)\" validate is displayed$")
-    public void verify_validate_is_displayed(String arg1) throws Throwable {
+    @When("^Verify step 3B \"([^\"]*)\" \\*\\*\\*validate\\*\\*\\* message is displayed$")
+    public void verifyStep3bValidateMessageIsDisplayed(String step3B) throws Throwable {
         String validate = Element.getText(AllDisclosuresPage.linkStep3B);
         if (validate.contains("***VALIDATE***")) {
             assertTrue(true);
@@ -1148,8 +931,8 @@ public class NCADisclosureManagement extends Common {
         Element.click(AllDisclosuresPage.linkStep3B, "3B");
     }
 
-    @When("^verify Mass validate functionality for Transactions is not present$")
-    public void verify_Mass_validate_functionality_for_Transactions_is_not_present() throws Throwable {
+    @When("^Verify mass validate functionality for transactions is not present$")
+    public void verifyMassValidateFunctionalityForTransactionsIsNotPresent() throws Throwable {
         if (!Element.IsDisplayed(By.xpath("//*[text()='Mass Validate Transaction']"))) {
             assertTrue(true);
         } else {
@@ -1157,44 +940,40 @@ public class NCADisclosureManagement extends Common {
         }
     }
 
-    @When("^verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" fields are present$")
-    public void verify_fields_are_present(String IPDate, String IPv4, String IPv6) throws Throwable {
-        if (Element.IsDisplayed(By.xpath("//label[text()='" + IPDate + "']"))
-                && Element.IsDisplayed(By.xpath("//label[text()='" + IPv4 + "']"))
-                && Element.IsDisplayed(By.xpath("//label[text()='" + IPv6 + "']"))) {
+    @When("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" fields are present$")
+    public void verifyFieldsArePresent(String fieldName1, String fieldName2, String fieldName3) throws Throwable {
+        if (Element.IsDisplayed(By.xpath("//label[text()='" + fieldName1 + "']"))
+                && Element.IsDisplayed(By.xpath("//label[text()='" + fieldName2 + "']"))
+                && Element.IsDisplayed(By.xpath("//label[text()='" + fieldName3 + "']"))) {
             assertTrue(true);
         } else {
             assertTrue(false);
         }
-
     }
 
-    @When("^verify \"([^\"]*)\" field is limited with (\\d+) character$")
-    public void verify_field_is_limited_with_character(String IPv, int arg2) throws Throwable {
+    @When("^Verify \"([^\"]*)\" field is limited to (\\d+) characters$")
+    public void verifyIpvFieldIsLimitedToNumberOfCharacters(String ipv, int characterLimit) throws Throwable {
         Element.click(AllDisclosuresPage.linkMainSubjectName, "MainSub");
-        Element.enterText(AllDisclosuresPage.input_Forename_1, "Name", "Name");
-        Element.enterText(AllDisclosuresPage.input_surName, "SName", "Name");
-        Element.enterText(AllDisclosuresPage.input_IP_DateTime, "Name", "03/11/2022");
-        if (IPv.contains("IPv4")) {
-
-            Element.enterText(AllDisclosuresPage.input_IPv4_Address, "51Character",
+        Element.enterText(AllDisclosuresPage.inputForename1, "Name", "Name");
+        Element.enterText(AllDisclosuresPage.inputSurname, "SName", "Name");
+        Element.enterText(AllDisclosuresPage.inputIpDateTime, "Name", "03/11/2022");
+        if (ipv.contains("IPv4")) {
+            Element.enterText(AllDisclosuresPage.inputIpv4Address, "51Character",
                     "123456789012345678901234567890123456789012345678901");
-            Element.enterText(AllDisclosuresPage.input_IPv6_Address, "Name", "2001:db8:3333:4444:5555:6666:7777:8888");
+            Element.enterText(AllDisclosuresPage.inputIpv6Address, "Name", "2001:db8:3333:4444:5555:6666:7777:8888");
         } else {
-            Element.enterText(AllDisclosuresPage.input_IPv6_Address, "201Character",
+            Element.enterText(AllDisclosuresPage.inputIpv6Address, "201Character",
                     "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901");
-            Element.enterText(AllDisclosuresPage.input_IPv4_Address, "Name", "0.0.0.0");
+            Element.enterText(AllDisclosuresPage.inputIpv4Address, "Name", "0.0.0.0");
         }
-        Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        if (IPv.contains("IPv4")) {
-
+        Element.click(AllDisclosuresPage.buttonValidateAndSave, "save");
+        if (ipv.contains("IPv4")) {
             String IPv4Address = Element.getText(AllDisclosuresPage.errorMsgNarrative);
             if (IPv4Address.contains("CFG-10027 - IPv4 Address exceeds maximum length of 50.")) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
-
         } else {
             String IPv6Address = Element.getText(AllDisclosuresPage.errorMsgNarrative);
             if (IPv6Address.contains("CFG-10027 - IPv6 Address exceeds maximum length of 200.")) {
@@ -1202,45 +981,42 @@ public class NCADisclosureManagement extends Common {
             } else {
                 assertTrue(false);
             }
-
         }
     }
 
-    @When("^Enter \"([^\"]*)\"and\"([^\"]*)\" in IPv(\\d+) Address field and verify \"([^\"]*)\"$")
-    public void enter_and_in_IPv_Address_field_and_verify(String IPv, String Date, String IPV, String ErrorMessage)
+    @When("^Enter ipv \"([^\"]*)\" and date \"([^\"]*)\" in IPv(\\d+) address field and verify message \"([^\"]*)\"$")
+    public void enterIpvAndDateInIpvAddressFieldAndVerifyMessage(String ipv, String date, String ipvType, String errorMessage)
             throws Throwable {
         Element.click(AllDisclosuresPage.linkMainSubjectName, "MainSub");
-        Element.enterText(AllDisclosuresPage.input_Forename_1, "Name", "Name");
-        Element.enterText(AllDisclosuresPage.input_surName, "SName", "Name");
-        Element.enterText(AllDisclosuresPage.input_IP_DateTime, "Name", Date);
-        if (IPV.equals("4")) {
-
-            Element.enterText(AllDisclosuresPage.input_IPv4_Address, "Name", IPv);
-            Element.enterText(AllDisclosuresPage.input_IPv6_Address, "Name", "2001:db8:3333:4444:5555:6666:7777:8888");
+        Element.enterText(AllDisclosuresPage.inputForename1, "Name", "Name");
+        Element.enterText(AllDisclosuresPage.inputSurname, "SName", "Name");
+        Element.enterText(AllDisclosuresPage.inputIpDateTime, "Name", date);
+        if (ipvType.equals("4")) {
+            Element.enterText(AllDisclosuresPage.inputIpv4Address, "Name", ipv);
+            Element.enterText(AllDisclosuresPage.inputIpv6Address, "Name", "2001:db8:3333:4444:5555:6666:7777:8888");
         } else {
-            Element.enterText(AllDisclosuresPage.input_IPv6_Address, "Name", IPv);
-            Element.enterText(AllDisclosuresPage.input_IPv4_Address, "Name", "0.0.0.0");
+            Element.enterText(AllDisclosuresPage.inputIpv6Address, "Name", ipv);
+            Element.enterText(AllDisclosuresPage.inputIpv4Address, "Name", "0.0.0.0");
         }
-        Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
+        Element.click(AllDisclosuresPage.buttonValidateAndSave, "save");
         String message = Element.getText(AllDisclosuresPage.labelErrorMsg);
-        if (message.contains(ErrorMessage)) {
+        if (message.contains(errorMessage)) {
             assertTrue(true);
         } else {
             assertTrue(false);
         }
     }
 
-    @When("^(\\d+)\"([^\"]*)\"in other standard and select\"([^\"]*)\",\"([^\"]*)\"$")
-    public void in_other_standard_and_select(int num, String arg1, String arg2, String arg3) throws Throwable {
-
-        for (int i = 0; i < num; i++) {
+    @When("^Add (\\d+) items as other \\(standard\\) and select \"([^\"]*)\", \"([^\"]*)\" as information type and value$")
+    public void addNumberOfItemsAsOtherStandardAndSelectValuesAsInformationTypeAndValue(int numberOfItems, String informationType, String informationValue) throws Throwable {
+        for (int i = 0; i < numberOfItems; i++) {
             Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
             Element.scrolldown();
             Element.click(CustomersPage.imgAddItem, "Add Item");
             Element.click(CustomersPage.linkAddOtherStandard, "AddOtherStandard");
-            Element.select(CustomersPage.dropdownInformationType, "InformationType", arg2);
-            Element.enterText(CustomersPage.inputInformationValue, "Value", arg3);
-            if (arg2.equals("Official ID Card")) {
+            Element.select(CustomersPage.dropdownInformationType, "InformationType", informationType);
+            Element.enterText(CustomersPage.inputInformationValue, "Value", informationValue);
+            if (informationType.equals("Official ID Card")) {
                 Element.select(CustomersPage.dropdownNationality, "Nationality", "India");
             }
             if (Element.IsDisplayed(CustomersPage.editSave2)) {
@@ -1248,61 +1024,51 @@ public class NCADisclosureManagement extends Common {
             } else {
                 Element.javaScriptClick(CustomersPage.editSave1, "Save");
             }
-            String Success = Element.getText(AllDisclosuresPage.labelErrorMsg);
-            if (Success.contains("CFG-20009 - Workflow action completed.")) {
+            String success = Element.getText(AllDisclosuresPage.labelErrorMsg);
+            if (success.contains("CFG-20009 - Workflow action completed.")) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         }
-        Constants.type = arg2;
-        Constants.genderByValue1 = arg3;
+        Constants.type = informationType;
+        Constants.genderByValue1 = informationValue;
         Constants.country = "India";
     }
 
-    @When("^(\\d+)\"([^\"]*)\"in AddItem and select\"([^\"]*)\",\"([^\"]*)\"$")
-    public void in_AddItem_and_select(int num, String item, String CountryOfIssue, String Number) throws Throwable {
-        for (int i = 0; i < num; i++) {
+    @When("^Add (\\d+) items as \"([^\"]*)\" and select country of issue and number value \"([^\"]*)\",\"([^\"]*)\"$")
+    public void addNumberOfItemsAsAndSelectCountryOfIssueAndNumber(int numberOfItems, String item, String countryOfIssue, String number) throws Throwable {
+        for (int i = 0; i < numberOfItems; i++) {
             Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-
             if (item.equalsIgnoreCase("DrivingLicence")) {
-
                 Element.click(CustomersPage.imgAddItem, "Add Item");
                 Element.click(CustomersPage.buttonAddDrivingLicense, "Add DL");
-                Element.enterText(CustomersPage.inputDrivingLicenseNumber, "Number", Number);
-                Element.selectByValue(CustomersPage.dropdown_CountryofIssue, "CountryOfIssue", CountryOfIssue);
-//			Element.javaScriptClick(CustomersPage.edit_Save2, "Save");
+                Element.enterText(CustomersPage.inputDrivingLicenseNumber, "Number", number);
+                Element.selectByValue(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", countryOfIssue);
             } else if (item.equalsIgnoreCase("Passport")) {
                 Element.click(CustomersPage.imgAddItem, "Add Item");
                 Element.click(CustomersPage.linkAddPassport, "AddPassport");
-                Element.enterText(CustomersPage.inputNumber, "Number", Number);
-                Element.select(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", CountryOfIssue);
-//			Element.click(CustomersPage.edit_Save2, "Save");
-
+                Element.enterText(CustomersPage.inputNumber, "Number", number);
+                Element.select(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", countryOfIssue);
             } else if (item.equalsIgnoreCase("Address")) {
                 Element.click(CustomersPage.imgAddItem, "Add Item");
                 Element.click(CustomersPage.buttonAddAddress, "Add Address");
-
-                Element.select(CustomersPage.dropdownCurrentAddress, "CurrentAddress", Number);
-                Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", Number);
-                Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", Number);
-                Element.enterText(CustomersPage.inputZip, "Zip", Number);
-                Element.select(CustomersPage.dropdownAddAddressType, "Type", CountryOfIssue);
-//			Element.click(CustomersPage.edit_Save2, "Save");
+                Element.select(CustomersPage.dropdownCurrentAddress, "CurrentAddress", number);
+                Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", number);
+                Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", number);
+                Element.enterText(CustomersPage.inputZip, "Zip", number);
+                Element.select(CustomersPage.dropdownAddAddressType, "Type", countryOfIssue);
             } else if (item.equalsIgnoreCase("PhoneNumber")) {
                 Element.click(CustomersPage.imgAddItem, "Add Item");
                 Element.click(CustomersPage.buttonAddPhoneNumber, "Add Number");
-                Element.enterText(CustomersPage.inputPhoneNumber, "Number", Number);
-                Element.select(CustomersPage.dropdownNumPersonalBusiness, "Address_line1", Number);
+                Element.enterText(CustomersPage.inputPhoneNumber, "Number", number);
+                Element.select(CustomersPage.dropdownNumPersonalBusiness, "Address_line1", number);
                 Element.select(By.xpath("//select[@name='BUSINESSUSE']"), "Personal", "Personal");
-//			Element.javaScriptClick(CustomersPage.edit_Save2, "Save");
-
             } else if (item.equalsIgnoreCase("EmailAddress")) {
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
                 Element.click(CustomersPage.imgAddItem, "Add Item");
                 Element.click(CustomersPage.linkAddEmail, "Add Email");
-                Element.enterText(CustomersPage.inputEmail, "Email", Number + i + "@bae.com");
-//			Element.javaScriptClick(CustomersPage.edit_Save2, "Save");
+                Element.enterText(CustomersPage.inputEmail, "Email", number + i + "@bae.com");
             }
             if (Element.IsDisplayed(CustomersPage.editSave2)) {
                 Element.javaScriptClick(CustomersPage.editSave2, "Save");
@@ -1310,333 +1076,266 @@ public class NCADisclosureManagement extends Common {
                 Element.javaScriptClick(CustomersPage.editSave1, "Save");
             }
         }
-
     }
 
-    @Then("^verify (\\d+) updated \"([^\"]*)\" \"([^\"]*)\"reflected in Disclosure$")
-    public void verify_updated_reflected_in_Disclosure(int num, String arg2, String type) throws Throwable {
-        if (arg2.equalsIgnoreCase("DrivingLicence")) {
+    @Then("^Verify (\\d+) updated \"([^\"]*)\" item types for \"([^\"]*)\" customer type are reflected in disclosure$")
+    public void verifyNumberOfItemsUpdatedItemTypesForCustomerTypeAreReflectedInDisclosure(int numberOfItems, String addItemType, String customerType) throws Throwable {
+        if (addItemType.equalsIgnoreCase("DrivingLicence")) {
             if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")
-                    || type.equalsIgnoreCase("Non-Personal")) {
+                    || customerType.equalsIgnoreCase("Non-Personal")) {
                 assertTrue(true);
             } else {
-
-                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'DVL Number')])[" + num + "]"))) {
+                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'DVL Number')])[" + numberOfItems + "]"))) {
                     assertTrue(true);
                 } else {
-                    System.out.println("DrivingLicence is not present in Disclosure");
                     assertTrue(false);
                 }
             }
-        } else if (arg2.equalsIgnoreCase("Passport")) {
+        } else if (addItemType.equalsIgnoreCase("Passport")) {
             if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")
-                    || type.equalsIgnoreCase("Non-Personal")) {
+                    || customerType.equalsIgnoreCase("Non-Personal")) {
                 assertTrue(true);
             } else {
-
-                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'Passport Number')])[" + num + "]"))) {
+                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'Passport Number')])[" + numberOfItems + "]"))) {
                     assertTrue(true);
                 } else {
-                    System.out.println("Passport is not present in Disclosure");
-
                     assertTrue(false);
                 }
             }
-        } else if (arg2.equalsIgnoreCase("Official ID Card")) {
+        } else if (addItemType.equalsIgnoreCase("Official ID Card")) {
             if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")
-                    || type.equalsIgnoreCase("Non-Personal")) {
+                    || customerType.equalsIgnoreCase("Non-Personal")) {
                 assertTrue(true);
             } else {
-
-                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'Official ID Card')])[" + num + "]"))) {
+                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'Official ID Card')])[" + numberOfItems + "]"))) {
                     assertTrue(true);
                 } else {
-                    System.out.println("Official ID Card is not present in Disclosure");
-
-//			assertTrue(false);
-                }
-            }
-        } else if (arg2.equalsIgnoreCase("National Insurance Number")) {
-            if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")
-                    || type.equalsIgnoreCase("Non-Personal")) {
-                assertTrue(true);
-            } else {
-
-                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'National Insurance Number')])[" + num + "]"))) {
-                    assertTrue(true);
-                } else {
-                    System.out.println("NIN is not present in Disclosure");
-
                     assertTrue(false);
                 }
             }
-        } else if (arg2.equalsIgnoreCase("Tax Reference")) {
-            if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'Taxpayer ID number')])[" + num + "]"))) {
+        } else if (addItemType.equalsIgnoreCase("National Insurance Number")) {
+            if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")
+                    || customerType.equalsIgnoreCase("Non-Personal")) {
                 assertTrue(true);
             } else {
-                System.out.println("tax Reference is not present in Disclosure");
-
+                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'National Insurance Number')])[" + numberOfItems + "]"))) {
+                    assertTrue(true);
+                } else {
+                    assertTrue(false);
+                }
+            }
+        } else if (addItemType.equalsIgnoreCase("Tax Reference")) {
+            if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'Taxpayer ID number')])[" + numberOfItems + "]"))) {
+                assertTrue(true);
+            } else {
                 assertTrue(false);
             }
-        } else if (arg2.equalsIgnoreCase("Phone Number")) {
+        } else if (addItemType.equalsIgnoreCase("Phone Number")) {
             if (Element.IsDisplayed(
-                    By.xpath("(//a[contains(text(),'Fixed')] | //a[contains(text(),'Mobile')])[" + num + "]"))) {
+                    By.xpath("(//a[contains(text(),'Fixed')] | //a[contains(text(),'Mobile')])[" + numberOfItems + "]"))) {
                 assertTrue(true);
             } else {
-                System.out.println("Phone is not present in Disclosure");
-
                 assertTrue(false);
             }
-        } else if (arg2.equalsIgnoreCase("Email Address")) {
-            if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'E-Mail Address')])[" + num + "]"))) {
+        } else if (addItemType.equalsIgnoreCase("Email Address")) {
+            if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'E-Mail Address')])[" + numberOfItems + "]"))) {
                 assertTrue(true);
             } else {
-                System.out.println("EMail is not present in Disclosure");
-//			assertTrue(false);
-            }
-        } else if (arg2.equalsIgnoreCase("WebAddress")) {
-            if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'Website Address')])[" + num + "]"))) {
-                assertTrue(true);
-            } else {
-                System.out.println("WebAddress is not present in Disclosure");
-
                 assertTrue(false);
             }
-        } else if (arg2.equalsIgnoreCase("Address")) {
-            if (Element.IsDisplayed(By.xpath("(//div[contains(@id,'Addresses')]//a)[" + num + "]"))) {
+        } else if (addItemType.equalsIgnoreCase("WebAddress")) {
+            if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'Website Address')])[" + numberOfItems + "]"))) {
                 assertTrue(true);
             } else {
-                System.out.println("Address is not present in Disclosure");
-
+                assertTrue(false);
+            }
+        } else if (addItemType.equalsIgnoreCase("Address")) {
+            if (Element.IsDisplayed(By.xpath("(//div[contains(@id,'Addresses')]//a)[" + numberOfItems + "]"))) {
+                assertTrue(true);
+            } else {
                 assertTrue(false);
             }
         }
-
     }
 
-    @Then("^verify Error \"([^\"]*)\"$")
-    public void verify_Error(String errorMsg) throws Throwable {
+    @Then("^Process disclosure and verify error message \"([^\"]*)\"$")
+    public void processDisclosureAndVerifyErrorMessage(String errorMessage) throws Throwable {
         if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")) {
-            Element.click(AllDisclosuresPage.button_Send_For_Approval, "SendForApproval");
+            Element.click(AllDisclosuresPage.buttonSendForApproval, "SendForApproval");
         } else {
-            Element.click(AllDisclosuresPage.button_Approve, "Approve");
+            Element.click(AllDisclosuresPage.buttonApprove, "Approve");
         }
         String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
-        System.out.println(error);
-        if (error.contains(errorMsg)) {
+        if (error.contains(errorMessage)) {
             assertTrue(true);
         } else {
-            System.out.println("Error Message is not displayed");
             assertTrue(false);
         }
     }
 
-    @Then("^verify \"([^\"]*)\"$")
-    public void verify(String errorMsg) throws Throwable {
+    @Then("^Verify response message \"([^\"]*)\"$")
+    public void verifyResponseMessage(String responseMessage) throws Throwable {
         String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
-        System.out.println(error);
-        if (error.contains(errorMsg)) {
+        if (error.contains(responseMessage)) {
             assertTrue(true);
         } else {
-            System.out.println("Error message Fail");
-            assertTrue(true);
+            assertTrue(false);
         }
     }
 
-    @Then("^Delete (\\d+)\"([^\"]*)\" \"([^\"]*)\"in Disclosure$")
-    public void delete_in_Disclosure(int num, String arg2, String type) throws Throwable {
-
-        for (int i = 1; i < num + 1; i++) {
-
-            if (arg2.equalsIgnoreCase("DrivingLicence")) {
-                if (type.equalsIgnoreCase("Non-Personal")) {
+    @Then("^Delete (\\d+) \"([^\"]*)\" item types for customer type \"([^\"]*)\" in disclosure$")
+    public void deleteNumberOfItemsItemTypesForCustomerTypeInDisclosure(int numberOfItems, String addItemType, String customerType) throws Throwable {
+        for (int i = 1; i < numberOfItems + 1; i++) {
+            if (addItemType.equalsIgnoreCase("DrivingLicence")) {
+                if (customerType.equalsIgnoreCase("Non-Personal")) {
                     assertTrue(true);
                 } else {
-                    Element.click(By.xpath("(//a[contains(text(),'DVL Number')])[" + num + "]"), "DL");
+                    Element.click(By.xpath("(//a[contains(text(),'DVL Number')])[" + numberOfItems + "]"), "DL");
                     if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")) {
-                        Element.click(AllDisclosuresPage.Button_Delete, "Delete");
+                        Element.click(AllDisclosuresPage.buttonDelete, "Delete");
                     } else {
                         Element.click(AllDisclosuresPage.buttonDelete2, "Delete");
                     }
-                    Element.click(AllDisclosuresPage.button_Save, "Save");
+                    Element.click(AllDisclosuresPage.buttonSave, "Save");
                 }
-            } else if (arg2.equalsIgnoreCase("Passport")) {
-                if (type.equalsIgnoreCase("Non-Personal")) {
+            } else if (addItemType.equalsIgnoreCase("Passport")) {
+                if (customerType.equalsIgnoreCase("Non-Personal")) {
                     assertTrue(true);
                 } else {
-                    Element.click(By.xpath("(//a[contains(text(),'Passport Number')])[" + num + "]"), "Passport");
+                    Element.click(By.xpath("(//a[contains(text(),'Passport Number')])[" + numberOfItems + "]"), "Passport");
                     if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")) {
-                        Element.click(AllDisclosuresPage.Button_Delete, "Delete");
+                        Element.click(AllDisclosuresPage.buttonDelete, "Delete");
                     } else {
                         Element.click(AllDisclosuresPage.buttonDelete2, "Delete");
                     }
-                    Element.click(AllDisclosuresPage.button_Save, "Save");
+                    Element.click(AllDisclosuresPage.buttonSave, "Save");
                 }
-            } else if (arg2.equalsIgnoreCase("Official ID Card")) {
-                if (type.equalsIgnoreCase("Non-Personal")) {
+            } else if (addItemType.equalsIgnoreCase("Official ID Card")) {
+                if (customerType.equalsIgnoreCase("Non-Personal")) {
                     assertTrue(true);
                 } else {
-                    Element.click(By.xpath("(//a[contains(text(),'Official ID Card')])[" + num + "]"), "OfficialID");
+                    Element.click(By.xpath("(//a[contains(text(),'Official ID Card')])[" + numberOfItems + "]"), "OfficialID");
                     if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")) {
-                        Element.click(AllDisclosuresPage.Button_Delete, "Delete");
+                        Element.click(AllDisclosuresPage.buttonDelete, "Delete");
                     } else {
                         Element.click(AllDisclosuresPage.buttonDelete2, "Delete");
                     }
-                    Element.click(AllDisclosuresPage.button_Save, "Save");
+                    Element.click(AllDisclosuresPage.buttonSave, "Save");
                 }
-            } else if (arg2.equalsIgnoreCase("National Insurance Number")) {
-                if (type.equalsIgnoreCase("Non-Personal")) {
+            } else if (addItemType.equalsIgnoreCase("National Insurance Number")) {
+                if (customerType.equalsIgnoreCase("Non-Personal")) {
                     assertTrue(true);
                 } else {
-                    Element.click(By.xpath("(//a[contains(text(),'National Insurance Number')])[" + num + "]"), "NIM");
+                    Element.click(By.xpath("(//a[contains(text(),'National Insurance Number')])[" + numberOfItems + "]"), "NIM");
                     if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")) {
-                        Element.click(AllDisclosuresPage.Button_Delete, "Delete");
+                        Element.click(AllDisclosuresPage.buttonDelete, "Delete");
                     } else {
                         Element.click(AllDisclosuresPage.buttonDelete2, "Delete");
                     }
-                    Element.click(AllDisclosuresPage.button_Save, "Save");
+                    Element.click(AllDisclosuresPage.buttonSave, "Save");
                 }
-            } else if (arg2.equalsIgnoreCase("Tax Reference")) {
-                Element.click(By.xpath("(//a[contains(text(),'Taxpayer ID number')])[" + num + "]"), "Tax");
+            } else if (addItemType.equalsIgnoreCase("Tax Reference")) {
+                Element.click(By.xpath("(//a[contains(text(),'Taxpayer ID number')])[" + numberOfItems + "]"), "Tax");
                 if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")) {
-                    Element.click(AllDisclosuresPage.Button_Delete, "Delete");
+                    Element.click(AllDisclosuresPage.buttonDelete, "Delete");
                 } else {
                     Element.click(AllDisclosuresPage.buttonDelete2, "Delete");
                 }
-                Element.click(AllDisclosuresPage.button_Save, "Save");
-            } else if (arg2.equalsIgnoreCase("Phone Number")) {
-                Element.click(By.xpath("(//a[contains(text(),'Fixed')] | //a[contains(text(),'Mobile')])[" + num + "]"),
+                Element.click(AllDisclosuresPage.buttonSave, "Save");
+            } else if (addItemType.equalsIgnoreCase("Phone Number")) {
+                Element.click(By.xpath("(//a[contains(text(),'Fixed')] | //a[contains(text(),'Mobile')])[" + numberOfItems + "]"),
                         "Phone");
                 if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")) {
-                    Element.click(AllDisclosuresPage.Button_Delete, "Delete");
+                    Element.click(AllDisclosuresPage.buttonDelete, "Delete");
                 } else {
                     Element.click(AllDisclosuresPage.buttonDelete2, "Delete");
                 }
-                Element.click(AllDisclosuresPage.button_Save, "Save");
-
-            } else if (arg2.equalsIgnoreCase("Email Address")) {
-                Element.click(By.xpath("(//a[contains(text(),'E-Mail Address')])[" + num + "]"), "Email");
+                Element.click(AllDisclosuresPage.buttonSave, "Save");
+            } else if (addItemType.equalsIgnoreCase("Email Address")) {
+                Element.click(By.xpath("(//a[contains(text(),'E-Mail Address')])[" + numberOfItems + "]"), "Email");
                 if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")) {
-                    Element.click(AllDisclosuresPage.Button_Delete, "Delete");
+                    Element.click(AllDisclosuresPage.buttonDelete, "Delete");
                 } else {
                     Element.click(AllDisclosuresPage.buttonDelete2, "Delete");
                 }
-                Element.click(AllDisclosuresPage.button_Save, "Save");
-            } else if (arg2.equalsIgnoreCase("WebAddress")) {
-                Element.click(By.xpath("(//a[contains(text(),'Website Address')])[" + num + "]"), "WebAddress");
+                Element.click(AllDisclosuresPage.buttonSave, "Save");
+            } else if (addItemType.equalsIgnoreCase("WebAddress")) {
+                Element.click(By.xpath("(//a[contains(text(),'Website Address')])[" + numberOfItems + "]"), "WebAddress");
                 if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")) {
-                    Element.click(AllDisclosuresPage.Button_Delete, "Delete");
+                    Element.click(AllDisclosuresPage.buttonDelete, "Delete");
                 } else {
                     Element.click(AllDisclosuresPage.buttonDelete2, "Delete");
                 }
-                Element.click(AllDisclosuresPage.button_Save, "Save");
-
-            } else if (arg2.equalsIgnoreCase("Address")) {
-                Element.click(By.xpath("(//div[contains(@id,'Addresses')]//a)[" + num + "]"), "Address");
+                Element.click(AllDisclosuresPage.buttonSave, "Save");
+            } else if (addItemType.equalsIgnoreCase("Address")) {
+                Element.click(By.xpath("(//div[contains(@id,'Addresses')]//a)[" + numberOfItems + "]"), "Address");
                 if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")) {
-                    Element.click(AllDisclosuresPage.Button_Delete, "Delete");
+                    Element.click(AllDisclosuresPage.buttonDelete, "Delete");
                 } else {
                     Element.click(AllDisclosuresPage.buttonDelete2, "Delete");
                 }
-                Element.click(AllDisclosuresPage.button_Save, "Save");
-
+                Element.click(AllDisclosuresPage.buttonSave, "Save");
             }
-
         }
     }
 
-    @When("^Enter \"([^\"]*)\" in VAT Number and verify \"([^\"]*)\"$")
-    public void enter_in_VAT_Number_and_verify(String VAT, String Error) throws Throwable {
+    @When("^Enter \"([^\"]*)\" in VAT number and verify \"([^\"]*)\"$")
+    public void enterValueInVatNumberAndVerifyMessage(String vat, String errorMessage) throws Throwable {
         Element.click(By.xpath("//a[@id='popup_null__EIM_AssocPartyTAXNumber__LBG_EIM_AssociatedPartyTax_Edit']//img"),
                 "EditTAX");
-        Element.enterText(CustomersPage.input_VAT_NUMBER, "VAT", VAT);
-        Constants.type1 = VAT;
+        Element.enterText(CustomersPage.inputVatNumber, "VAT", vat);
+        Constants.type1 = vat;
         Element.click(By.xpath("(//span[text()='Save'])[3]"), "Save");
-        String Msg = Element.getText(AllDisclosuresPage.labelErrorMsg);
-        if (Msg.contains(Error)) {
+        String msg = Element.getText(AllDisclosuresPage.labelErrorMsg);
+        if (msg.contains(errorMessage)) {
             assertTrue(true);
         } else {
             assertTrue(false);
         }
-
     }
 
-    @When("^Enter \"([^\"]*)\" in VAT Number and verify \"([^\"]*)\" in Discloure for \"([^\"]*)\"$")
-    public void enter_in_VAT_Number_and_verify_in_Discloure_for(String VAT, String Error, String Subject)
+    @When("^Enter \"([^\"]*)\" in VAT number and verify \"([^\"]*)\" in disclosure for subject type \"([^\"]*)\"$")
+    public void enterValueInVatNumberAndVerifyMessageInDisclosureForSubjectType(String vat, String errorMessage, String subjectType)
             throws Throwable {
-        if (Subject.equalsIgnoreCase("Main")) {
-
+        if (subjectType.equalsIgnoreCase("Main")) {
             Element.click(AllDisclosuresPage.linkMainSubjectName, "MainSub");
         } else {
             Element.click(AllDisclosuresPage.linkOtherSubject, "MainSub");
-
         }
-        String VATNumber = Element.getTextByValue(CustomersPage.input_VAT_NUMBER);
-//	assertEquals(VATNumber, Constants.Type1);
-        Element.enterText(CustomersPage.input_VAT_NUMBER, "VAT", VAT);
-
-        Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Save");
-        String Msg = Element.getText(AllDisclosuresPage.labelErrorMsg);
-        if (Msg.contains(Error)) {
+        String VATNumber = Element.getTextByValue(CustomersPage.inputVatNumber);
+        Element.enterText(CustomersPage.inputVatNumber, "VAT", vat);
+        Element.click(AllDisclosuresPage.buttonValidateAndSave, "Save");
+        String msg = Element.getText(AllDisclosuresPage.labelErrorMsg);
+        if (msg.contains(errorMessage)) {
             assertTrue(true);
         } else {
             assertTrue(false);
         }
-
     }
 
-    @When("^Create(\\d+)CorporateAssociatedParty \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
-    public void create_CorporateAssociatedParty(int num, String AssociatedPartyCompanyName,
-            String AssociatedPartyTaxNumber, String VATNumber, String AssociatedPartyPrimaryActvity) throws Throwable {
-
+    @When("^Create (\\d+) corporate associated parties \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
+    public void createNumberOfCorporateAssociatedParties(int num, String associatedPartyCompanyName,
+            String associatedPartyTaxNumber, String vatNumber, String associatedPartyPrimaryActivity) throws Throwable {
         for (int i = 1; i < num + 1; i++) {
             Element.click(AssociatedPartiesPage.imgButtonCreateAssociatedParty, "Create Associated Party");
             Element.javaScriptClick(AssociatedPartiesPage.optionCorporateAssociatedParty,
                     "Create Corporate Associated Party");
-
             Element.enterText(AssociatedPartiesPage.inputCompanyName, "Associated Party CompanyName",
-                    AssociatedPartyCompanyName + i);
-            // String a = String.valueOf(System.currentTimeMillis());
-            // System.out.println(a);
+                    associatedPartyCompanyName + i);
             Element.enterText(AssociatedPartiesPage.inputAssociatedPartyTaxNumber, "Associated Party TAX number",
-                    AssociatedPartyTaxNumber);
-            Constants.taxNo = AssociatedPartyTaxNumber;
+                    associatedPartyTaxNumber);
+            Constants.taxNo = associatedPartyTaxNumber;
             Element.enterText(AssociatedPartiesPage.inputAssociatedPartyPrimaryActivity,
-                    "Associated Party PrimaryActivity", AssociatedPartyPrimaryActvity);
-            // Element.select(AssociatedPartiesPage.dropdown_CountryofIncorporation,
-            // "Associated Party CountryofIncorporation",
-            // CountyIncorporation);
-            // *[@name='DATEOFINCORPORATION' and contains(@id,'AssociatedParty')]
-            // Element.enterText(AssociatedPartiesPage.input_DateOfIncorporation,
-            // "Associated Party DateOfIncorporation",
-            // DateOfInCorporation);
-//	Element.select(AssociatedPartiesPage.dropdown_category, "Associated Party category",
-//			AssociatedPartyCategory);//Hide by BAE muthu
-            Element.enterText(AssociatedPartiesPage.inputVatNumber, "VAT", VATNumber);
-            // Element.enterText(AssociatedPartiesPage.input_RegisterationNumber,
-            // "Associated Party RegisterationNumber",
-            // RegistrationNumber);
-            // Element.enterText(AssociatedPartiesPage.input_SecondaryActivity, "Associated
-            // Party SecondaryActivity",
-//SecondaryActivity);
-            // Element.enterText(AssociatedPartiesPage.input_VAT_Number, "Associated Party
-            // VAT_Number", VATNumber);
+                    "Associated Party PrimaryActivity", associatedPartyPrimaryActivity);
+            Element.enterText(AssociatedPartiesPage.inputVatNumber, "VAT", vatNumber);
             Element.click(AssociatedPartiesPage.buttonSave, "Save button");
         }
-        // Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        // Element.enterText(AssociatedPartiesPage.input_Tax_Number, "Tax Number", a);
-        // Element.click(AssociatedPartiesPage.button_Search, "search");
-        // List<WebElement> tablerow =
-        // driver.findElements(AssociatedPartiesPage.tablerow_AssociatedParties);
-        // System.out.println(tablerow.size());
-        // Element.verifyText(AssociatedPartiesPage.table_Cell_TaxNumber, "Tax Number",
-        // a);
     }
 
-    @Then("^Verify Hint Icon and Values are present$")
-    public void verify_Hint_Icon_and_Values_are_present() throws Throwable {
-        Element.click(AllDisclosuresPage.Button_Hint, "Hint");
-        String HintMsg = Element.getText(
+    @Then("^Verify hint icon and values are present$")
+    public void verifyHintIconAndValuesArePresent() throws Throwable {
+        Element.click(AllDisclosuresPage.buttonHint, "Hint");
+        String hintMsg = Element.getText(
                 By.xpath("//span[contains(@class,'Hint_Popup')]//span[@class='ab-value ab-read-only ab-text-field']"));
         String s = "Address                                  10";
         String s1 = "Driving License                       10";
@@ -1647,116 +1346,76 @@ public class NCADisclosureManagement extends Common {
         String s6 = "Phone Number                         10";
         String s7 = "Email Address                           10";
         String s8 = "Web Address                             10";
-        System.out.println(HintMsg);
-        System.out.println("********************************");
-        System.out.println(s);
-        if (HintMsg.contains(s) && HintMsg.contains(s1) && HintMsg.contains(s2) && HintMsg.contains(s3)
-                && HintMsg.contains(s4) && HintMsg.contains(s5) && HintMsg.contains(s6) && HintMsg.contains(s7)
-                && HintMsg.contains(s8)) {
+        if (hintMsg.contains(s) && hintMsg.contains(s1) && hintMsg.contains(s2) && hintMsg.contains(s3)
+                && hintMsg.contains(s4) && hintMsg.contains(s5) && hintMsg.contains(s6) && hintMsg.contains(s7)
+                && hintMsg.contains(s8)) {
             assertTrue(true);
         } else {
             assertTrue(false);
         }
-        Element.click(AllDisclosuresPage.Button_Close, "Close");
+        Element.click(AllDisclosuresPage.buttonClose, "Close");
     }
 
-    @Then("^Verify Error \"([^\"]*)\" is displayed$")
-    public void verify_Error_is_displayed(String approve) throws Throwable {
-        if (Constants.currentUserRole.equalsIgnoreCase("InvestigatorL1UK")) {
-            Element.click(AllDisclosuresPage.button_Send_For_Approval, "SendForApprove");
-        } else {
-            Element.click(AllDisclosuresPage.button_Approve, "Approve");
-        }
-        String ErrorMessage = Element.getText(AllDisclosuresPage.labelErrorMsg);
-        if (ErrorMessage.contains(approve)) {
-            assertTrue(true);
-        } else {
-            assertTrue(false);
-        }
-    }
-
-    @Then("^Verify\"([^\"]*)\"is displayed$")
-    public void verify_is_displayed(String approve) throws Throwable {
-
-        String ErrorMessage = Element.getText(AllDisclosuresPage.labelErrorMsg);
-        if (ErrorMessage.contains(approve)) {
-            assertTrue(true);
-        } else {
-            assertTrue(false);
-        }
-    }
-
-    @When("^verify source data by checking the Related As field cannot be edited$")
-    public void verify_source_data_by_checking_the_Related_As_field_cannot_be_edited() throws Throwable {
-        Element.click(CustomersPage.subject, "Subject");
-        Element.click(CustomersPage.label_Customer_Category, "Customer");
+    @When("^Verify source data by checking the related as field cannot be edited$")
+    public void verifySourceDataByCheckingRelatedAsFieldCannotBeEdited() throws Throwable {
+        Element.click(CustomersPage.subjects, "Subject");
+        Element.click(CustomersPage.labelCustomerCategory, "Customer");
         if (Element.IsDisplayed(By.xpath("//td[text()='RESP_SUBCUST']"))) {
             assertTrue(true);
         } else {
             assertTrue(false);
         }
-        Element.click(CustomersPage.label_Customer_Summary, "Summary");
-
+        Element.click(CustomersPage.labelCustomerSummary, "Summary");
     }
 
-    @When("^verify link \"([^\"]*)\" and \"([^\"]*)\" is displayed$")
-    public void verify_link_and_is_displayed(String CustomerName, String actual) throws Throwable {
-
-        Element.click(CustomersPage.subject, "Subject");
-        Element.click(CustomersPage.label_Customer_Category, "Customer");
-        Element.click(By.xpath("//img[@alt='Link another Customer']"), "Link Customer To Case");
-        Element.enterText(CustomersPage.inputCustomerName, "Customer Name", CustomerName);
+    @When("^Verify customer is linked \"([^\"]*)\" and \"([^\"]*)\" is displayed$")
+    public void verifyCustomerIsLinkedAndResponseMessageIsDisplayed(String customerName, String responseMessage) throws Throwable {
+        Element.click(CustomersPage.subjects, "Subject");
+        Element.click(CustomersPage.labelCustomerCategory, "Customer");
+        Element.click(By.xpath("//img[@alt='Link Customer To Case']"), "Link Customer To Case");
+        Element.enterText(CustomersPage.inputCustomerName, "Customer Name", customerName);
         Element.click(CustomersPage.buttonSearch, "Search");
-
         String text = Element.getText(CustomersPage.tableCellSelectCustomer);
         Element.click(By.xpath("//td[@class='SELECT_CUSTOMER sorting_1']//a"), "Customer Name");
         String message = Element.getText(AllDisclosuresPage.errorMsgNarrative);
-        if (message.contains(actual)) {
+        if (message.contains(responseMessage)) {
             assertTrue(true);
         } else {
-            System.out.println(message + " message was not displayed or not relatable");
             assertTrue(false);
         }
-
     }
 
-    @When("^search for \"([^\"]*)\"$")
-    public void search_for(String inputValue) throws Throwable {
+    @When("^Free text search for \"([^\"]*)\"$")
+    public void freeTextSearchFor(String searchInput) throws Throwable {
         Element.click(By.xpath("//button[@title='Search - ALT+/ ']"), "Search");
-        Element.enterText(By.xpath("//input[@name='FTS_SEARCH_TEXT']"), "Search", inputValue);
+        Element.enterText(By.xpath("//input[@name='FTS_SEARCH_TEXT']"), "Search", searchInput);
         Element.click(By.xpath("//button[@id='search-submit-button']"), "submit");
-
     }
 
-    @When("^NavigateToAdministrationAndAuditingAndAuditlog$")
-    public void navigatetoadministrationandauditingandauditlog() throws Throwable {
+    @When("^Navigate to administration -> auditing -> audit log search$")
+    public void navigateToAdministrationAuditingAuditLogSearch() throws Throwable {
         Element.click(HomePage.mainMenuIcon, "Menu");
-
         Element.click(By.xpath("//*[@id='home_administration']"), "Admin");
         Element.click(By.xpath("//li[@id='home_administration_home_administration_auditing']"), "Auditing");
         Element.click(By.xpath("//a[text()='Audit Log Search']"), "AuditLogSearch");
-
     }
 
-    @When("^verify \"([^\"]*)\",\"([^\"]*)\" in MainAttributes$")
-    public void verify_in_MainAttributes(String arg1, String arg2) throws Throwable {
-
+    @When("^Verify fields in in main attributes section in audit log search$")
+    public void verifyFieldsInMainAttributesSectionInAuditLogSearch() throws Throwable {
         if (Element.IsEnabled(By.className("AUDIT_TIMESTAMP_FROM")) && Element.IsEnabled(By.name("AUDIT_TIMESTAMP_TO"))
                 || Element.IsEnabled(By.name("LOGIN"))) {
             assertTrue(true);
         } else {
             assertTrue(false);
         }
-
     }
 
-    @When("^verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" in OtherAttributes$")
-    public void verify_in_OtherAttributes(String arg1, String arg2, String arg3, String arg4, String arg5, String arg6)
-            throws Throwable {
+    @When("^Verify fields in in other attributes section in audit log search$")
+    public void verifyFieldsInOtherAttributesSectionInAuditLogSearch() throws Throwable {
         try {
             Element.click(By.xpath("//a[@class='ab-collapse collapsed']"), "OtherAttribute");
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
         if (Element.IsEnabled(By.name("AUDIT_CATEGORY")) && Element.IsEnabled(By.name("AUDITED_ENTITY_ID"))
                 && Element.IsEnabled(By.name("ACTION_NAME"))
@@ -1764,45 +1423,40 @@ public class NCADisclosureManagement extends Common {
                 && Element.IsEnabled(By.name("AUDIT_ENTITY_TYPE")) && Element.IsEnabled(By.name("AUDIT_ENTITY_NAME"))) {
             assertTrue(true);
         } else {
-
             assertTrue(false);
         }
     }
 
-    @When("^Enter \"([^\"]*)\" and select \"([^\"]*)\" in AuditLog Search$")
-    public void enter_and_select_in_AuditLog_Search(String FromDate, String user) throws Throwable {
-
-        Element.enterText(By.name("AUDIT_TIMESTAMP_FROM"), "From Date", FromDate);
+    @When("^Search using date from in date/time range \"([^\"]*)\" and user \"([^\"]*)\" in audit log search$")
+    public void searchUsingDateFromInDateTimeRangeAndUserInAuditLogSearch(String fromDate, String user) throws Throwable {
+        Element.enterText(By.name("AUDIT_TIMESTAMP_FROM"), "From Date", fromDate);
         Element.enterText(By.name("AUDIT_TIMESTAMP_TO"), "To Date", "28/12/2022");
-//		Element.click(By.xpath("//button[text()='Now']"), "NOW");
         Element.select(By.name("LOGIN"), "User", user);
         Element.click(CustomersPage.buttonSearch, "search");
     }
 
-    @Then("^verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" are present in under UserActivity$")
-    public void verify_and_are_present_in_under_UserActivity(String arg1, String arg2, String arg3, String arg4,
-            String arg5, String arg6, String arg7, String arg8, String arg9, String arg10) throws Throwable {
-
+    @Then("^Verify fields \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" are present in user activity tab in audit log search$")
+    public void verifyFieldsArePresentInUserActivityTabInAuditLogSearch(String fieldName1, String fieldName2, String fieldName3, String fieldName4,
+            String fieldName5, String fieldName6, String fieldName7, String fieldName8, String fieldName9, String fieldName10) throws Throwable {
         Element.scrolldown();
-        if (Element.IsDisplayed(By.xpath("//*[text()='" + arg1 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + arg2 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + arg3 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + arg4 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + arg5 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + arg6 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + arg7 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + arg8 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + arg9 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + arg10 + "']"))) {
+        if (Element.IsDisplayed(By.xpath("//*[text()='" + fieldName1 + "']"))
+                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName2 + "']"))
+                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName3 + "']"))
+                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName4 + "']"))
+                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName5 + "']"))
+                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName6 + "']"))
+                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName7 + "']"))
+                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName8 + "']"))
+                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName9 + "']"))
+                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName10 + "']"))) {
             assertTrue(true);
-
         } else {
             assertTrue(false);
         }
     }
 
-    @Then("^Click View and verify popup information$")
-    public void click_View_and_verify_popup_information() throws Throwable {
+    @Then("^Click view and verify popup information in audit log search$")
+    public void clickViewAndVerifyPopupInformationInAuditLogSearch() throws Throwable {
         Element.click(By
                 .xpath("//a[@id='popup_base_AuditLogSearchUserActivityrow0__base_AuditLogView__base_AuditLogDetails']"),
                 "View");
@@ -1815,87 +1469,78 @@ public class NCADisclosureManagement extends Common {
         Element.click(CustomersPage.linkClose, "cancel");
     }
 
-    @Then("^verify ActionedBy field is populating \"([^\"]*)\"$")
-    public void verify_ActionedBy_field_is_populating(String user) throws Throwable {
+    @Then("^Verify actioned by field contains user value \"([^\"]*)\"$")
+    public void verifyActionedByFieldContainsPopulatingUserValue(String user) throws Throwable {
         String actionedBy = Element.getText(By.xpath("//td[@class='cell_base_AuditLogActionedBy']//span"));
         if (actionedBy.equalsIgnoreCase(user)) {
             assertTrue(true);
         } else {
             assertTrue(false);
         }
-
     }
 
-    @When("^select \"([^\"]*)\" and create disclosure$")
-    public void select_and_create_disclosure(String MainSubject) throws Throwable {
+    @When("^Select main subject \"([^\"]*)\" and create disclosure$")
+    public void selectMainSubjectAndCreateDisclosure(String mainSubject) throws Throwable {
         Element.click(AllCasesPage.imgButtonGoBackToCase, "Case Img");
         Element.click(AllCasesPage.buttonCreateDisclosure, "Create Disclosure");
-        Element.select(AllDisclosuresPage.dropdownMainSubjectId, "MainSubject", MainSubject);
-        Element.click(AllDisclosuresPage.button_Confirm, "Confirm button");
+        Element.select(AllDisclosuresPage.dropdownMainSubjectId, "MainSubject", mainSubject);
+        Element.click(AllDisclosuresPage.buttonConfirm, "Confirm button");
     }
 
-    @When("^Type dropdown field is not populated any value in transaction$")
-    public void type_dropdown_field_is_not_populated_any_value_in_transaction() throws Throwable {
-        String typemp = Element.getText(By.xpath("//select[@name='TYPE_MP']//option[@selected='selected']"));
-        String typeop = Element.getText(By.xpath("//select[@name='TYPE_OP']//option[@selected='selected']"));
-        if (typemp.equals("") && typeop.equals("")) {
-            Allure.step("Type are null value");
+    @When("^Type dropdown field is not populated by any value in transaction$")
+    public void typeDropdownFieldIsNotPopulatedByAnyValueInTransaction() throws Throwable {
+        String typeMp = Element.getText(By.xpath("//select[@name='TYPE_MP']//option[@selected='selected']"));
+        String typeOp = Element.getText(By.xpath("//select[@name='TYPE_OP']//option[@selected='selected']"));
+        if (typeMp.equals("") && typeOp.equals("")) {
+            Allure.step("Types are null value");
         } else {
             fail("Types are not null value");
         }
-
     }
 
     @When("^IBAN field is not populated with any value$")
-    public void iban_field_is_not_populated_with_any_value() throws Throwable {
-        String IBAN_MP = Element.getTextByValue(AllDisclosuresPage.input_IBAN_MP);
-        String IBAN_OP = Element.getTextByValue(AllDisclosuresPage.input_IBAN_OP);
-        if (IBAN_MP.equals("") && IBAN_OP.equals("")) {
+    public void ibanFieldIsNotPopulatedByAnyValue() throws Throwable {
+        String ibanMp = Element.getTextByValue(AllDisclosuresPage.inputIbanMainParty);
+        String ibanOp = Element.getTextByValue(AllDisclosuresPage.inputIbanOtherParty);
+        if (ibanMp.equals("") && ibanOp.equals("")) {
             Allure.step("IBAN Values are null value");
         } else {
             fail("IBAN Values are not null value");
         }
     }
 
-    @When("^otherAccountReference field is populated with Originator IBAN/Account RefNumber$")
-    public void otheraccountreference_field_is_populated_with_Originator_IBAN_Account_RefNumber() throws Throwable {
-
+    @When("^Verify other account reference field is populated with originator IBAN/account reference number$")
+    public void otherAccountReferenceFieldIsPopulatedWithOriginatorIbanAccountRefNumber() throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgButtonGoBackToCase, "Case");
         visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
         Element.click(AllCasesPage.labelEntities, "Entites");
-//		Element.scrolldown();
         Element.javaScriptClick(By.xpath("//a[text()='CB Transactions']"), "CB");
-        String AccNumber = Element.getText(By.xpath("(//td[@class=' ORIG_ACCOUNT_NUMBER'])[3]"));
-        String BenfNumber = Element.getText(By.xpath("(//td[@class=' BENE_ACCOUNT_NUMBER'])[3]"));
-        String AccNumber2 = AccNumber.replaceAll(" ", "");
-        String BenfNumber2 = BenfNumber.replaceAll(" ", "");
-
-        String AccNumber1 = Element.getText(By.xpath("(//td[@class=' ORIG_ACCOUNT_NUMBER'])[1]"));
-        String BenfNumber1 = Element.getText(By.xpath("(//td[@class=' BENE_ACCOUNT_NUMBER'])[1]"));
-        String AccNumber3 = AccNumber1.replaceAll(" ", "");
-        String BenfNumber3 = BenfNumber1.replaceAll(" ", "");
+        String accNumber = Element.getText(By.xpath("(//td[@class=' ORIG_ACCOUNT_NUMBER'])[3]"));
+        String benfNumber = Element.getText(By.xpath("(//td[@class=' BENE_ACCOUNT_NUMBER'])[3]"));
+        String accNumber2 = accNumber.replaceAll(" ", "");
+        String benfNumber2 = benfNumber.replaceAll(" ", "");
+        String accNumber1 = Element.getText(By.xpath("(//td[@class=' ORIG_ACCOUNT_NUMBER'])[1]"));
+        String benfNumber1 = Element.getText(By.xpath("(//td[@class=' BENE_ACCOUNT_NUMBER'])[1]"));
+        String accNumber3 = accNumber1.replaceAll(" ", "");
+        String benfNumber3 = benfNumber1.replaceAll(" ", "");
         Element.click(CustomersPage.backArrow, "Back");
         Element.click(CustomersPage.backArrow, "Back");
-
-        String OtherAcRefMP = Element.getTextByValue(AllDisclosuresPage.input_OtherAcRef_MP);
-        String OtherAcRefOP = Element.getTextByValue(AllDisclosuresPage.input_OtherAcRef_OP);
-        String OtherAcRefMP1 = OtherAcRefMP.replaceAll(" ", "");
-        String OtherAcRefOP1 = OtherAcRefOP.replaceAll(" ", "");
-
-        if (AccNumber2.equals(OtherAcRefMP1) && BenfNumber2.equals(OtherAcRefOP1)
-                || AccNumber2.equals(OtherAcRefOP1) && BenfNumber2.equals(OtherAcRefMP1)
-                || AccNumber3.equals(OtherAcRefMP1) && BenfNumber3.equals(OtherAcRefOP1)
-                || AccNumber3.equals(OtherAcRefOP1) && BenfNumber3.equals(OtherAcRefMP1)) {
+        String OtherAccRefMp = Element.getTextByValue(AllDisclosuresPage.inputOtherAccRefMainParty);
+        String OtherAccRefOp = Element.getTextByValue(AllDisclosuresPage.inputOtherAccRefOtherParty);
+        String otherAccRefMp1 = OtherAccRefMp.replaceAll(" ", "");
+        String otherAccRefOp1 = OtherAccRefOp.replaceAll(" ", "");
+        if (accNumber2.equals(otherAccRefMp1) && benfNumber2.equals(otherAccRefOp1)
+                || accNumber2.equals(otherAccRefOp1) && benfNumber2.equals(otherAccRefMp1)
+                || accNumber3.equals(otherAccRefMp1) && benfNumber3.equals(otherAccRefOp1)
+                || accNumber3.equals(otherAccRefOp1) && benfNumber3.equals(otherAccRefMp1)) {
             Allure.step("Both values are equal");
         } else {
-            System.out.println(AccNumber2 + "++++" + OtherAcRefMP1 + "==" + BenfNumber2 + "++++" + OtherAcRefOP1);
-            System.out.println(AccNumber3 + "----" + OtherAcRefMP1 + "==" + BenfNumber3 + "----" + OtherAcRefOP1);
             fail("Both values are not equal");
         }
     }
 
     @Then("^Verify duplicate disclosures are not present$")
-    public void verify_duplicate_disclosures_are_not_present() throws Throwable {
+    public void verifyDuplicateDisclosuresAreNotPresent() throws Throwable {
         List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
         for (WebElement x : elements) {
             if (Element.getText(x).equalsIgnoreCase(Constants.disclosureId)) {
@@ -1904,153 +1549,144 @@ public class NCADisclosureManagement extends Common {
         }
     }
 
-    @Then("^Export to csv \"([^\"]*)\" and verify the same$")
-    public void export_to_csv_and_verify_the_same(String FileName) throws Throwable {
+    @Then("^Export to csv \"([^\"]*)\" and verify the file$")
+    public void exportToCsvAndVerifyTheFile(String fileName) throws Throwable {
         try {
-
             File fileLocation = new File("C:\\Users\\Administrator\\Downloads");
             File[] totalFiles = fileLocation.listFiles();
-
             for (File file : totalFiles) {
                 if (file.getName().contains(".csv")) {
                     file.delete();
-                    System.out.println("Existing files deleted");
-
                 }
             }
-
             Element.javaScriptClick(AllDisclosuresPage.imgExportToCSV, "Export To csv");
-
             FluentWait<WebDriver> wait = new FluentWait<WebDriver>(driver).withTimeout(Duration.ofSeconds((60)))
                     .pollingEvery(Duration.ofMillis(1000)).ignoring(TimeoutException.class);
-
             wait.until(ExpectedConditions.alertIsPresent());
-
         } catch (Throwable e) {
-
+            e.printStackTrace();
         }
-        FileReader filereader = new FileReader("C:\\Users\\Administrator\\Downloads\\" + FileName);
-
+        FileReader filereader = new FileReader("C:\\Users\\Administrator\\Downloads\\" + fileName);
         CSVReader csvReader = new CSVReaderBuilder(filereader).withSkipLines(1).build();
         List<String[]> allData = csvReader.readAll();
         for (int i = 0; i < allData.size(); i++) {
-            String row[] = allData.get(0);
+            String[] row = allData.get(0);
             String text = row[0].trim();
             if (Constants.disclosureId.equalsIgnoreCase(text)) {
                 assertTrue(false);
             }
         }
-
     }
 
-    @Then("^Select (\\d+) Transaction  In Listview and Link Alert$")
-    public void select_Transaction_In_Listview_and_Link_Alert(int num) throws Throwable {
-
-        for (int i = 1; i <= num; i++) {
+    @Then("^Select (\\d+) of transactions in list view and link to current Alert$")
+    public void selectNumberOfTransactionsInListViewAndLinkAlert(int numberOfTransactions) throws Throwable {
+        for (int i = 1; i <= numberOfTransactions; i++) {
             int j = i - 20;
             int k = j - 20;
             if (i >= 1 && i <= 20) {
                 Element.click(By.xpath("//a[text()='1']"), "page1");
-                Element.javaScriptClick(By.xpath("(//td/input[@type='checkbox'])[" + i + "]"), "Select Transaction"); // added
-                                                                                                                        // by
-                                                                                                                        // BAE
+                Element.javaScriptClick(By.xpath("(//td/input[@type='checkbox'])[" + i + "]"), "Select Transaction");
             } else if (i >= 21 && i <= 40) {
                 Element.click(By.xpath("//a[text()='2']"), "page2");
-                Element.javaScriptClick(By.xpath("(//td/input[@type='checkbox'])[" + j + "]"), "Select Transaction"); // added
-                                                                                                                        // by
-                                                                                                                        // BAE
+                Element.javaScriptClick(By.xpath("(//td/input[@type='checkbox'])[" + j + "]"), "Select Transaction");
             } else if (i >= 41) {
                 Element.click(By.xpath("//a[text()='3']"), "page3");
-                Element.javaScriptClick(By.xpath("(//td/input[@type='checkbox'])[" + k + "]"), "Select Transaction"); // added
-                                                                                                                        // by
-                                                                                                                        // BAE
+                Element.javaScriptClick(By.xpath("(//td/input[@type='checkbox'])[" + k + "]"), "Select Transaction");
             }
-            System.out.println("I value is " + i);
         }
         Element.click(TransactionsPage.imgButtonLinkToCurrentAlert, "Link to current alert");
-//	Element.verifyText(AllCasesPage.label_Success_Message, "Sucess Message", "CFG-20009 - Workflow action completed.");	}
     }
 
-    @When("^ToBeInvestigated$")
-    public void tobeinvestigated() throws Throwable {
+    @When("^Move Alert to To Be Investigated$")
+    public void moveAlertToToBeInvestigated() throws Throwable {
         Element.click(AllAlertsPage.buttonToBeInvestigated, "To_Be_Investigated");
         Element.enterText(AllAlertsPage.textAreaComment, "Comment", "Test");
         Constants.alertAction = "To Be Investigated";
         Constants.status = "To Be Investigated";
-        Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Save");
-        Element.verifyText(AllCasesPage.labelSuccessMessage, "Sucess Message",
+        Element.click(AllDisclosuresPage.buttonValidateAndSave, "Save");
+        Element.verifyText(AllCasesPage.labelSuccessMessage, "Success Message",
                 "CFG-20009 - Workflow action completed.");
     }
 
-    @Then("^verify Forename(\\d+) is not populated  in personal subject$")
-    public void verify_Forename_is_not_populated_in_personal_subject(int arg1) throws Throwable {
+    @Then("^Verify forename 2 is not populated in personal subject$")
+    public void verifyForename2IsNotPopulatedInPersonalSubject() throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
         Element.select(AllDisclosuresPage.dropdownCounterpartyType, "LABEL", "Personal");
         Element.click(AllDisclosuresPage.buttonUpdate, "Update");
-        String forname2 = Element.getTextByValue(By.xpath("//input[@name='MIDDLE_NAMES']"));
-        if (forname2.equals("")) {
+        String forename2 = Element.getTextByValue(By.xpath("//input[@name='MIDDLE_NAMES']"));
+        if (forename2.equals("")) {
             assertTrue(true);
         } else {
             assertTrue(false);
         }
     }
 
-    @Then("^verify Forename(\\d+) and surname is matching with \"([^\"]*)\"$")
-    public void verify_Forename_and_surname_is_matching_with(int arg1, String CounterPartyName) throws Throwable {
+    @Then("^Verify forename 1 and surname is matching counterparty name \"([^\"]*)\"$")
+    public void verifyForename1AndSurnameIsMatchingCounterpartyName(String counterPartyName) throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
-        String FirstName = Element.getTextByValue(AllDisclosuresPage.input_FirstName);
-        String surName = Element.getTextByValue(AllDisclosuresPage.input_surName);
-        if (CounterPartyName.contains(FirstName) && CounterPartyName.contains(surName)) {
+        String firstName = Element.getTextByValue(AllDisclosuresPage.inputFirstName);
+        String surname = Element.getTextByValue(AllDisclosuresPage.inputSurname);
+        if (counterPartyName.contains(firstName) && counterPartyName.contains(surname)) {
             assertTrue(true);
         } else {
-            assertTrue("name are not mathing", false);
+            assertTrue("names are not matching", false);
         }
     }
 
-
-    @When("^verify CustomerReferenceNumber populated with origination and otherRefNumber$")
-    public void verify_CustomerReferenceNumber_populated_with_origination_and_otherRefNumber() throws Throwable {
-
+    @When("^Verify customer reference number is populated with origination and other reference number$")
+    public void verifyCustomerReferenceNumberPopulatedWithOriginationAndOtherReferenceNumber() throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgButtonGoBackToCase, "Case");
         visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
         Element.click(AllCasesPage.labelEntities, "Entites");
-//		Element.scrolldown();
         Element.javaScriptClick(By.xpath("//a[text()='CB Transactions']"), "CB");
-
-        String AccNumber1 = Element.getText(By.xpath("(//td[@class=' ORIG_ACCOUNT_NUMBER'])[1]"));
-        String BenfNumber1 = Element.getText(By.xpath("(//td[@class=' BENE_ACCOUNT_NUMBER'])[1]"));
-        String AccNumber3 = AccNumber1.replaceAll(" ", "");
-        String BenfNumber3 = BenfNumber1.replaceAll(" ", "");
+        String accNumber1 = Element.getText(By.xpath("(//td[@class=' ORIG_ACCOUNT_NUMBER'])[1]"));
+        String benfNumber1 = Element.getText(By.xpath("(//td[@class=' BENE_ACCOUNT_NUMBER'])[1]"));
+        String accNumber3 = accNumber1.replaceAll(" ", "");
+        String benfNumber3 = benfNumber1.replaceAll(" ", "");
         Element.click(CustomersPage.backArrow, "Back");
-//		Element.click(CustomersPage.back_Arrow, "Back");	
-
-        String OtherAcRefMP = Element.getTextByValue(AllDisclosuresPage.input_OtherAcRef_MP);
-        String OtherAcRefOP = Element.getTextByValue(AllDisclosuresPage.input_OtherAcRef_OP);
-        String OtherAcRefMP1 = OtherAcRefMP.replaceAll(" ", "");
-        String OtherAcRefOP1 = OtherAcRefOP.replaceAll(" ", "");
-
-        if (AccNumber3.equals(OtherAcRefMP1) && BenfNumber3.equals(OtherAcRefOP1)
-                || AccNumber3.equals(OtherAcRefOP1) && BenfNumber3.equals(OtherAcRefMP1)) {
+        String otherAccRefMp = Element.getTextByValue(AllDisclosuresPage.inputOtherAccRefMainParty);
+        String otherAccRefOp = Element.getTextByValue(AllDisclosuresPage.inputOtherAccRefOtherParty);
+        String otherAccRefMp1 = otherAccRefMp.replaceAll(" ", "");
+        String otherAccRefOp1 = otherAccRefOp.replaceAll(" ", "");
+        if (accNumber3.equals(otherAccRefMp1) && benfNumber3.equals(otherAccRefOp1)
+                || accNumber3.equals(otherAccRefOp1) && benfNumber3.equals(otherAccRefMp1)) {
             Allure.step("Both values are equal");
         } else {
-            System.out.println(AccNumber3 + "----" + OtherAcRefMP1 + "==" + BenfNumber3 + "----" + OtherAcRefOP1);
             fail("Both values are not equal");
         }
     }
 
-    @Then("^Enter \"([^\"]*)\" in Surname and verify \"([^\"]*)\"$")
-    public void enter_in_Surname_and_verify(String characters, String ExpectedMessage) throws Throwable {
+    @Then("^Enter value \"([^\"]*)\" in surname and verify response message \"([^\"]*)\"$")
+    public void enterValueInSurnameAndVerify(String surnameValue, String responseMessage) throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
-        Element.enterText(AllDisclosuresPage.input_FirstName, "First Name", "Main");
+        Element.enterText(AllDisclosuresPage.inputFirstName, "First Name", "Main");
         Element.select(AllDisclosuresPage.dropdownSubjectStatus, "Subject Status", "Suspect");
-        Element.enterText(AllDisclosuresPage.input_surName, "Last Name", characters);
-        Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Save");
+        Element.enterText(AllDisclosuresPage.inputSurname, "Last Name", surnameValue);
+        Element.click(AllDisclosuresPage.buttonValidateAndSave, "Save");
         String message = Element.getText(AllDisclosuresPage.labelErrorMsg);
-        System.out.println("Error :" + message);
-        if (ExpectedMessage.equals("CFG-20009 - Workflow action completed.")) {
+        if (responseMessage.equals("CFG-20009 - Workflow action completed.")) {
             Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
-            String surname = Element.getTextByValue(AllDisclosuresPage.input_surName);
-            if (characters.equals(surname + "1") || characters.equals(surname)) {
+            String surname = Element.getTextByValue(AllDisclosuresPage.inputSurname);
+            if (surnameValue.equals(surname + "1") || surnameValue.equals(surname)) {
+                assertTrue(true);
+            } else {
+                assertTrue("Exact characters are not stored", false);
+            }
+        }
+    }
+
+    @Then("^Enter value \"([^\"]*)\" in forename 1 and verify response message \"([^\"]*)\"$")
+    public void enterValueInForenameAndVerify(String forenameValue, int arg2, String responseMessage) throws Throwable {
+        Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
+        Element.enterText(AllDisclosuresPage.inputFirstName, "First Name", forenameValue);
+        Element.select(AllDisclosuresPage.dropdownSubjectStatus, "Subject Status", "Suspect");
+        Element.enterText(AllDisclosuresPage.inputSurname, "Last Name", "Customer");
+        Element.click(AllDisclosuresPage.buttonValidateAndSave, "Save");
+        String message = Element.getText(AllDisclosuresPage.labelErrorMsg);
+        if (responseMessage.equals("CFG-20009 - Workflow action completed.")) {
+            Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
+            String forename = Element.getTextByValue(AllDisclosuresPage.inputFirstName);
+            if (forenameValue.equals(forename + "1") || forenameValue.equals(forename)) {
                 assertTrue(true);
             } else {
                 assertTrue("Exact character are not stored", false);
@@ -2058,67 +1694,44 @@ public class NCADisclosureManagement extends Common {
         }
     }
 
-    @Then("^Enter \"([^\"]*)\" in Forename(\\d+) and verify \"([^\"]*)\"$")
-    public void enter_in_Forename_and_verify(String characters, int arg2, String ExpectedMessage) throws Throwable {
-        Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
-        Element.enterText(AllDisclosuresPage.input_FirstName, "First Name", characters);
-        Element.select(AllDisclosuresPage.dropdownSubjectStatus, "Subject Status", "Suspect");
-        Element.enterText(AllDisclosuresPage.input_surName, "Last Name", "Customer");
-        Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Save");
-        String message = Element.getText(AllDisclosuresPage.labelErrorMsg);
-        System.out.println("Error :" + message);
-        if (ExpectedMessage.equals("CFG-20009 - Workflow action completed.")) {
-            Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
-            String ForeName = Element.getTextByValue(AllDisclosuresPage.input_FirstName);
-            if (characters.equals(ForeName + "1") || characters.equals(ForeName)) {
-                assertTrue(true);
-            } else {
-                assertTrue("Exact character are not stored", false);
-            }
-        }
-    }
-
-    @Then("^verify \"([^\"]*)\"button is present$")
-    public void verify_button_is_present(String arg) throws Throwable {
+    @Then("^Verify button \"([^\"]*)\" is present$")
+    public void verifyButtonIsPresent(String buttonName) throws Throwable {
         if (Element.IsDisplayed(CustomersPage.buttonMainActionButton)) {
-
             Element.click(CustomersPage.buttonMainActionButton, "MainActionButton");
             Element.click(CustomersPage.imgButtonLinkSelectedCustomersToCurrentAlert, "CurrentAlert");
         }
-        if (Element.IsDisplayed(By.xpath("//span[text()='" + arg + "']"))) {
+        if (Element.IsDisplayed(By.xpath("//span[text()='" + buttonName + "']"))) {
             assertTrue(true);
         } else {
             assertTrue(false);
         }
     }
 
-    @When("^verify TransactionType value are same$")
-    public void verify_TransactionType_value_are_same(String arg5, String arg4) throws Throwable {
-        if (arg5.equalsIgnoreCase("3b")) {
+    @When("^Verify transaction type values are the same$")
+    public void verifyTransactionTypeValuesAreTheSame(String step, String actionType) throws Throwable {
+        if (step.equalsIgnoreCase("3b")) {
             Element.click(AllDisclosuresPage.linkStep3B, "3B");
-        } else if (arg5.equalsIgnoreCase("3D")) {
-
-            if (arg4.equalsIgnoreCase("Add")) {
-                Element.click(AllDisclosuresPage.Button_3D_AddManualMainPartyTrans, "AddManual");
-            } else if (arg4.equalsIgnoreCase("Edit")) {
+        } else if (step.equalsIgnoreCase("3D")) {
+            if (actionType.equalsIgnoreCase("Add")) {
+                Element.click(AllDisclosuresPage.button3dAddManualMainPartyTrans, "AddManual");
+            } else if (actionType.equalsIgnoreCase("Edit")) {
                 Element.click(AllDisclosuresPage.linkEditMainPartyManualTransaction, "EditManual");
             }
         }
-        String TransactionType = Element.getText(AllDisclosuresPage.dropdownTransactionType);
-        assertEquals(Constants.type, TransactionType);
+        String transactionType = Element.getText(AllDisclosuresPage.dropdownTransactionType);
+        assertEquals(Constants.type, transactionType);
     }
 
-    @When("^Search\"([^\"]*)\"and Verify \"([^\"]*)\"inManageQueues$")
-    public void search_and_Verify_inManageQueues(String QUEUE_NAME, String arg2) throws Throwable {
-        Element.enterText(By.xpath("//input[@name='QUEUE_NAME']"), "QUEUE_NAME", QUEUE_NAME);
-        Element.select(AdminstrationPage.ddn_Entity, "Entity", "Alert Queue");
+    @When("^Search queue name \"([^\"]*)\" and verify in manage queues$")
+    public void searchQueueNameAndVerifyInManageQueues(String queueName) throws Throwable {
+        Element.enterText(By.xpath("//input[@name='QUEUE_NAME']"), "QUEUE_NAME", queueName);
+        Element.select(AdminstrationPage.dropdownEntity, "Entity", "Alert Queue");
         Element.click(AllDisclosuresPage.buttonSearch, "Search");
-        Element.verifyText(By.xpath("//td[contains(@class,'queue_name')]//span"), "QUEUE_NAME", QUEUE_NAME);
-
+        Element.verifyText(By.xpath("//td[contains(@class,'queue_name')]//span"), "QUEUE_NAME", queueName);
     }
 
-    @When("^verify Status\"([^\"]*)\"$")
-    public void verify_CaseStatus(String expected) throws Throwable {
+    @When("^Verify Alert status \"([^\"]*)\"$")
+    public void verifyAlertStatus(String expected) throws Throwable {
         if (Element.IsDisplayed(AllAlertsPage.tableCellStatus)) {
             assertEquals(expected, Element.getText(AllAlertsPage.tableCellStatus));
         } else {
@@ -2126,68 +1739,60 @@ public class NCADisclosureManagement extends Common {
             Element.click(CustomersPage.tabCurrentAlerts, "Alert");
             assertEquals(expected, Element.getText(AllAlertsPage.tableCellStatus));
         }
-
     }
 
-    @Then("^verify QueueDetails CompletedExpression \"([^\"]*)\"$")
-    public void verify_QueueDetails_CompletedExpression(String query) throws Throwable {
-        Element.click(AdminstrationPage.table_QueueName, "QueueName");
-        String expression = Element.getText(AdminstrationPage.CompletedExpression);
-        System.out.println("Expression " + expression);
+    @Then("^Verify queue details completed expression \"([^\"]*)\"$")
+    public void verifyQueueDetailsCompletedExpression(String query) throws Throwable {
+        Element.click(AdminstrationPage.tableQueueName, "QueueName");
+        String expression = Element.getText(AdminstrationPage.completedExpression);
         if (query.contains("Query")) {
-            Constants.Query = query;
-            System.out.println(Constants.caseId);
-            Constants.Query_Details = true;
+            Constants.query = query;
+            Constants.queryDetails = true;
             JsonHandling.readJSON();
             Thread.sleep(2000);
             Element.enterText(AllCasesPage.inputCaseId, "Case ID", Constants.getQuery());
             query = Constants.getQuery();
-
         }
     }
 
-    @Then("^verify QueueDetails \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
-    public void verify_QueueDetails(String queueName, String entity, String type, String arg4) throws Throwable {
-        String QueueName = Element.getTextByValue(AdminstrationPage.input_QueueName);
-        String Description = Element.getText(AdminstrationPage.input_Description);
-        String Entity = Element.getText(AdminstrationPage.Selected_ddn_Entity);
-        String Type = Element.getText(AdminstrationPage.Selected_ddn_Type);
-        String field = Element.getText(By.xpath("//select[@name='CM_ENTITY_FIELD_ID']//option[@selected]"));
-        String SORT = Element.getText(By.xpath("//select[@name='SORT_DIRECTION']//option[@selected]"));
-        String QueueSize = Element.getText(By.xpath("//span[@class='pairRight fieldspan_wqr_queue_size_field ']//span"));
-        Constants.QueueSize = QueueSize ;
-        System.out.println("Queue Size "+QueueSize+Constants.QueueSize);
+    @Then("^Verify queue details \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
+    public void verifyQueueDetails(String queueName, String entity, String type, String expression) throws Throwable {
+        String QueueName = Element.getTextByValue(AdminstrationPage.inputQueueName);
+        String Description = Element.getText(AdminstrationPage.inputDescription);
+        String Entity = Element.getText(AdminstrationPage.selectedDropdownEntity);
+        final String Type = Element.getText(AdminstrationPage.selectedDropdownType);
+        final String field = Element.getText(By.xpath("//select[@name='CM_ENTITY_FIELD_ID']//option[@selected]"));
+        String sort = Element.getText(By.xpath("//select[@name='SORT_DIRECTION']//option[@selected]"));
+        String queueSize = Element.getText(By.xpath("//span[@class='pairRight fieldspan_wqr_queue_size_field ']//span"));
+        Constants.queueSize = queueSize ;
         assertEquals(queueName, QueueName);
         assertEquals(entity, Entity);
         assertEquals(type, Type);
         if (field.equalsIgnoreCase("CreationTimestamp")) {
-            assertEquals(SORT, "Ascending");
-
+            assertEquals(sort, "Ascending");
         }
-
     }
 
-    @Then("^ClickTradesTab$")
-    public void ClickTradesTab() {
-        Element.click(CustomersPage.Tab_Trades, "Tab_Trades");
+    @Then("^Click trades tab$")
+    public void clickTradesTab() {
+        Element.click(CustomersPage.tabTrades, "Tab_Trades");
     }
 
-    @Then("^VerifyTradeSummary$")
-    public void verifytradesummary() throws Throwable {
-        String tradeidvalue = "";
+    @Then("^Verify trade summary$")
+    public void verifyTradeSummary() throws Throwable {
+        String tradeIdValue = "";
         Element.click(AllAlertsPage.tabTradeSummary, "TradeSummary");
-        String tradeid = Element.getText(AllAlertsPage.value_TraderId);
-        assertEquals(tradeidvalue, tradeid);
-
-        Element.click(AllAlertsPage.table_cell_Trade_id, "table_cell_Trade_id");
-        String tradeidvalue1 = Element.getText(AllAlertsPage.table_cell_Trade_id);
+        String tradeId = Element.getText(AllAlertsPage.valueTradeId);
+        assertEquals(tradeIdValue, tradeId);
+        Element.click(AllAlertsPage.tableCellTradeId, "tableCellTradeId");
+        String tradeIdValue1 = Element.getText(AllAlertsPage.tableCellTradeId);
         Element.click(AllAlertsPage.tabTradeSummary, "TradeSummary");
-        String tradeid1 = Element.getText(AllAlertsPage.value_TraderId);
-        assertEquals(tradeidvalue1, tradeid1);
+        String tradeId1 = Element.getText(AllAlertsPage.valueTradeId);
+        assertEquals(tradeIdValue1, tradeId1);
     }
 
-    @Then("^verify FMAlertDashboard QueueName Section Queues$")
-    public void verify_FMAlertDashboard_QueueName_Section_Queues() throws Throwable {
+    @Then("^Verify FM Alerts dashboard queue name section queues$")
+    public void verifyFmAlertsDashboardQueueNameSectionQueues() throws Throwable {
         Thread.sleep(5000);
         if (Constants.currentUserRole.equalsIgnoreCase("SupervisorUK")) {
             assertTrue(Element.IsDisplayed(By.xpath("//*[contains(text(),'No Queu')]"))
@@ -2208,134 +1813,130 @@ public class NCADisclosureManagement extends Common {
         }
     }
 
-    @Then("^Select \"([^\"]*)\" QueueName in FMAlertDashboard$")
-    public void select_QueueName_in_FMAlertDashboard(String QueueName) throws Throwable {
+    @Then("^Select queue name \"([^\"]*)\" in FM Alerts dashboard$")
+    public void selectQueueNameInFmAlertsDashboard(String queueName) throws Throwable {
         String value = Element.getText(By.xpath("//*[text()='Total Alerts:']//strong"));
-        Element.click(By.xpath("//*[contains(text(),'" + QueueName + "')]"), "graph");
+        Element.click(By.xpath("//*[contains(text(),'" + queueName + "')]"), "graph");
         String value1 = Element.getText(By.xpath("//*[text()='Total Alerts:']//strong"));
-        if (QueueName.equals("0")) {
+        if (queueName.equals("0")) {
             assertTrue(value.equals(value1));
         } else {
             assertTrue(!value.equals(value1));
         }
     }
 
-    @Then("^UnSelect \"([^\"]*)\" QueueName in FMAlertDashboard$")
-    public void unselect_QueueName_in_FMAlertDashboard(String QueueName) throws Throwable {
+    @Then("^Unselect queue name \"([^\"]*)\" in FM Alerts dashboard$")
+    public void unselectQueueNameInFMAlertsDashboard(String queueName) throws Throwable {
         String value = Element.getText(By.xpath("//*[text()='Total Alerts:']//strong"));
-        Element.click(By.xpath("(//*[contains(text(),'" + QueueName + "')])[2]"), "graph");
+        Element.click(By.xpath("(//*[contains(text(),'" + queueName + "')])[2]"), "graph");
         String value1 = Element.getText(By.xpath("//*[text()='Total Alerts:']//strong"));
-        if (QueueName.equals("0")) {
+        if (queueName.equals("0")) {
             assertTrue(value.equals(value1));
         } else {
             assertTrue(!value.equals(value1));
-        }	}
+        }
+    }
 
-    @Then("^Select \"([^\"]*)\" Graphs in FMAlertDashboard$")
-    public void select_Graphs_in_FMAlertDashboard(String QueueName) throws Throwable {
+    @Then("^Select queue name \"([^\"]*)\" graph in FM Alerts dashboard$")
+    public void selectQueueNameGraphInFmAlertsDashboard(String queueName) throws Throwable {
         String value = Element.getText(By.xpath("//*[text()='Total Alerts:']//strong"));
-        Element.click(By.xpath("//*[contains(text(),'" + QueueName + "')]"), "graph");
+        Element.click(By.xpath("//*[contains(text(),'" + queueName + "')]"), "graph");
         String value1 = Element.getText(By.xpath("//*[text()='Total Alerts:']//strong"));
         assertTrue(!value.equals(value1));
     }
 
-    @Then("^UnSelect \"([^\"]*)\" Graphs in FMAlertDashboard$")
-    public void unselect_Graphs_in_FMAlertDashboard(String QueueName) throws Throwable {
+    @Then("^Unselect queue name \"([^\"]*)\" graph in FM Alerts dashboard$")
+    public void unselectQueueNameGraphInFmAlertsDashboard(String queueName) throws Throwable {
         String value = Element.getText(By.xpath("//*[text()='Total Alerts:']//strong"));
-        Element.click(By.xpath("//*[contains(text(),'" + QueueName + "')]"), "graph");
+        Element.click(By.xpath("//*[contains(text(),'" + queueName + "')]"), "graph");
         String value1 = Element.getText(By.xpath("//*[text()='Total Alerts:']//strong"));
         assertTrue(!value.equals(value1));
     }
 
-    @Then("^verify FMBookEntity QueueName Section Queues$")
-    public void verify_FMBookEntity_QueueName_Section_Queues() throws Throwable {
+    @Then("^Verify FM book entity section is present$")
+    public void verifyFmBookEntitySectionIsPresent() throws Throwable {
         assertTrue(Element.IsDisplayed(By.xpath("//*[text()=' FM Book Entity']")));
     }
-    @Then("^verify AlertFrequencyTypeTotal QueueName Section Queues$")
-    public void verify_AlertFrequencyTypeTotal_QueueName_Section_Queues() throws Throwable {
+
+    @Then("^Verify Alert frequency type totals section is present$")
+    public void verifyAlertFrequencyTypeTotalsSectionIsPresent() throws Throwable {
         assertTrue(Element.IsDisplayed(By.xpath("//*[text()=' Alert Frequency Type Totals']")));
     }
 
-    @Then("^verify UpdateFMBookEntity is not present$")
-    public void verify_UpdateFMBookEntity_is_not_present() throws Throwable {
-        assertTrue(!Element.IsDisplayed(AllAlertsPage.Btn_UpdateFMBookEntity));
-
+    @Then("^Verify update FM book entity key action is not present$")
+    public void verifyUpdateFmBookEntityKeyActionIsNotPresent() throws Throwable {
+        assertTrue(!Element.IsDisplayed(AllAlertsPage.buttonUpdateFmBookEntity));
     }
 
-    @Then("^verify UpdateFMBookEntity is present$")
-    public void verify_UpdateFMBookEntity_is_present() throws Throwable {
-        if (!Element.IsDisplayed(AllAlertsPage.Btn_UpdateFMBookEntity)) {
-            Element.click(AllCasesPage.imgButtonEntitiesDropdown, "Entited");
+    @Then("^Verify update FM book entity key action is present$")
+    public void verifyUpdateFmBookEntityKeyActionIsPresent() throws Throwable {
+        if (!Element.IsDisplayed(AllAlertsPage.buttonUpdateFmBookEntity)) {
+            Element.click(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
             Element.click(AllCasesPage.tabCurrentAlert, "CurrentAlert");
             Element.click(AllAlertsPage.tableCellAlertId, "AlertID");
         }
-        assertTrue(Element.IsDisplayed(AllAlertsPage.Btn_UpdateFMBookEntity));
+        assertTrue(Element.IsDisplayed(AllAlertsPage.buttonUpdateFmBookEntity));
     }
 
-    @Then("^verify FMBookEntity is present$")
-    public void verify_FMBookEntity_is_present() throws Throwable {
-        assertTrue(Element.IsDisplayed(AllAlertsPage.text_FMBookEntity));
-
+    @Then("^Verify FM book entity is present$")
+    public void verifyFmBookEntityIsPresent() throws Throwable {
+        assertTrue(Element.IsDisplayed(AllAlertsPage.textFmBookEntity));
     }
 
-    @Then("^verify FMBookEntity is not present$")
-    public void verify_FMBookEntity_is_not_present() throws Throwable {
-        assertTrue(!Element.IsDisplayed(AllAlertsPage.text_FMBookEntity));
-
+    @Then("^Verify FM book entity is not present$")
+    public void verifyFmBookEntityIsNotPresent() throws Throwable {
+        assertTrue(!Element.IsDisplayed(AllAlertsPage.textFmBookEntity));
     }
 
-    @Then("^verify UpdateFMBookEntity value is \"([^\"]*)\"$")
-    public void verify_UpdateFMBookEntity_value_is(String expected) throws Throwable {
-        String actual = Element.getTextByValue(AllAlertsPage.value_FMBookEntity);
-        assertEquals(expected, actual);
+    @Then("^Verify update FM book entity value \"([^\"]*)\"$")
+    public void verifyUpdateFmBookEntityValue(String expectedValue) throws Throwable {
+        String actualValue = Element.getTextByValue(AllAlertsPage.valueFmBookEntity);
+        assertEquals(expectedValue, actualValue);
     }
 
-    @When("^UpdateFMBookEntity$")
-    public void updatefmbookentity() throws Throwable {
+    @When("^Update FM book entity value$")
+    public void updateFmBookEntity() throws Throwable {
         try {
-            Element.click(AllAlertsPage.Btn_UpdateFMBookEntity, "UpdateFMBookEntity");
+            Element.click(AllAlertsPage.buttonUpdateFmBookEntity, "UpdateFMBookEntity");
             Element.select(AllAlertsPage.dropdownReason, "Reason", "LBCM");
             Element.enterText(AllAlertsPage.textAreaComment, "Comment", "Testing Practice");
             Element.click(AllAlertsPage.buttonSave, "save");
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
     }
 
-    @When("^verify UpdateFMBookEntity dropdown values and cancel button$")
-    public void verify_UpdateFMBookEntity_dropdown_values_and_cancel_button() throws Throwable {
-
-        Element.click(AllAlertsPage.Btn_UpdateFMBookEntity, "UpdateFMBookEntity");
-
+    @When("^Verify update FM book entity dropdown values click cancel button$")
+    public void verifyUpdateFmBookEntityDropdownValuesAndClickCancelButton() throws Throwable {
+        Element.click(AllAlertsPage.buttonUpdateFmBookEntity, "UpdateFMBookEntity");
         List<String> Expected = Arrays.asList("LBCM", "RFB", "Mixed");
-        List<WebElement> DdnReason = driver.findElements(AllAlertsPage.dropdown_Reason_Selected);
-        for (WebElement text : DdnReason) {
+        List<WebElement> dropdownReason = driver.findElements(AllAlertsPage.dropdownReasonSelected);
+        for (WebElement text : dropdownReason) {
             String actual = text.getText();
             if (Expected.contains(actual)) {
-                System.out.println("Option Found " + actual);
             } else {
                 assertFalse("Option not found ", true);
             }
         }
-        Element.click(AllAlertsPage.Btn_UpdateFMBookEntity, "UpdateFMBookEntity");
+        Element.click(AllAlertsPage.buttonUpdateFmBookEntity, "UpdateFMBookEntity");
         Element.enterText(AllAlertsPage.textAreaComment, "Comments", "Automation Test");
         Element.selectByIndex(AllAlertsPage.dropdownReason, "ddn", 1);
         Element.click(AllCasesPage.buttonCancel, "cancel Button");
     }
 
 
-    @Then("^VerifyUserIsNotAbleToModifyAnyValuesWithInTheDisclosure\\.$")
-    public void verifyuserisnotabletomodifyanyvalueswithinthedisclosure() throws Throwable {
-        if (Element.IsEnabled(AllDisclosuresPage.button_Approve) || Element.IsEnabled(AllDisclosuresPage.Button_Delete)
-                || Element.IsEnabled(AllDisclosuresPage.button_Send_For_Approval)
-                || Element.IsEnabled(AllDisclosuresPage.button_Massvalidate_Subject)
+    @Then("^Verify user is unable to modify values within disclosure$")
+    public void verifyUserIsUnableToModifyAnyValuesWithinDisclosure() throws Throwable {
+        if (Element.IsEnabled(AllDisclosuresPage.buttonApprove) || Element.IsEnabled(AllDisclosuresPage.buttonDelete)
+                || Element.IsEnabled(AllDisclosuresPage.buttonSendForApproval)
+                || Element.IsEnabled(AllDisclosuresPage.buttonMassValidateSubject)
                         && Element.IsEnabled(AllDisclosuresPage.linkReportDetails)
                         && Element.IsEnabled(AllDisclosuresPage.linkReasons)) {
             Element.waitFor(5000);
             Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Sub");
             Element.click(AllDisclosuresPage.linkReportingSource, "Reporting_Source");
-            Element.enterText(AllDisclosuresPage.input_Bank_Sort_Code, "sort code", "111111");
-            Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
+            Element.enterText(AllDisclosuresPage.inputBankSortCode, "sort code", "111111");
+            Element.click(AllDisclosuresPage.buttonValidateAndSave, "save");
             try {
                 String text = Element.getText(AllDisclosuresPage.labelErrorMsg);
                 if (text.contains("CFG-10059 - There were validation errors, see below.") || text.contains("")) {
@@ -2350,60 +1951,51 @@ public class NCADisclosureManagement extends Common {
                     assertTrue(false);
                 }
             }
-
         } else {
             assertTrue("User Is Able To Modify Any Values With In The Disclosure ", false);
         }
-
     }
 
-    @When("^Store the Queue size$")
-    public void StoreTheQueueSize() throws Throwable {
+    @When("^Store queue size$")
+    public void storeQueueSize() throws Throwable {
         Element.waitFor(1000);
         Element.click(AllDisclosuresPage.queueSizeBubble, "QueueSizeBubble");
-        String QueueSize=Element.getText(AllDisclosuresPage.getQueueSize);
-        System.out.println("Intial queue size: "+QueueSize);
-        Constants.IntialQueueSize = QueueSize;
+        String QueueSize = Element.getText(AllDisclosuresPage.getQueueSize);
+        Constants.initialQueueSize = QueueSize;
         Element.click(AllDisclosuresPage.closeBubble, "Close Bubble");
     }
 
-    @Then("^Verify whether queue size in increase by one$")
-    public void VerifyQueuSizeIncreaseByOne() {
+    @Then("^Verify queue size increases by one$")
+    public void verifyQueueSizeIncreasesByOne() {
         Element.waitFor(1000);
         Element.click(AllDisclosuresPage.queueSizeBubble, "Search");
-        String QueueSize=Element.getText(AllDisclosuresPage.getQueueSize);
-        String IntialSize=Constants.IntialQueueSize;
-        int size=Integer.parseInt(IntialSize)+1;
-        if(Integer.toString(size).equals(QueueSize)) {
-            Constants.QueueSize=QueueSize;
-            System.out.println("Queue size increase by one");
+        String queueSize = Element.getText(AllDisclosuresPage.getQueueSize);
+        String initialSize = Constants.initialQueueSize;
+        int size = Integer.parseInt(initialSize) + 1;
+        if (Integer.toString(size).equals(queueSize)) {
+            Constants.queueSize = queueSize;
             Allure.step("Queue size increase by one");
-        }else {
-            System.out.println("Queue size not increase by one");
+        } else {
             fail("Queue size not increase by one");
         }
     }
 
-    @When("^ClickGetNextAlertButton$")
-    public void ClickGetNextAlertButton() {
+    @When("^Click get next Alert button$")
+    public void clickGetNextAlertButton() {
         Element.waitFor(2000);
-        Element.click(AllDisclosuresPage.getNextAlert, "Get Next ALert");
+        Element.click(AllDisclosuresPage.getNextAlert, "Get Next Alert");
     }
 
-    @When("^VerifyQueueSizeIsReducedByOne$")
-    public void VerifyQueueSizeIsReducedByOne() throws Throwable {
+    @When("^Verify queue size is reduced by one$")
+    public void verifyQueueSizeIsReducedByOne() throws Throwable {
         Element.waitFor(1000);
         Element.click(AllDisclosuresPage.queueSizeBubble, "QueueSizeBubble");
-        String QueueSize=Element.getText(AllDisclosuresPage.getQueueSize);
-        System.out.println("Current queue size: "+QueueSize);
-        if(Constants.IntialQueueSize.equals(QueueSize)) {
-            System.out.println("Queue size decreased by one");
+        String queueSize = Element.getText(AllDisclosuresPage.getQueueSize);
+        if (Constants.initialQueueSize.equals(queueSize)) {
             Allure.step("Queue size decreased by one");
-        }else {
-            System.out.println("Queue size not decreased by one");
+        } else {
             fail("Queue size not decreased by one");
         }
-
         Element.click(AllDisclosuresPage.closeBubble, "Close Bubble");
     }
 }

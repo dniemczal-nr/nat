@@ -53,7 +53,7 @@ public class AssociatedPartiesComponents extends Common {
 
     @When("^Verify CDD KYC risk attributes input fields$")
     public void verifyCddKycRiskAttributesInputFields() throws InterruptedException {
-        Element.javaScriptClick(CustomersPage.subjectTab, "Subjects");
+        Element.javaScriptClick(CustomersPage.subjectsTab, "Subjects");
         Element.click(CustomersPage.summaryTab, "Summary Tab");
         Element.click(AssociatedPartiesPage.associatedInformationTab, "AssociatedInformationTab Tab");
         if (Element.IsDisplayed(AssociatedPartiesPage.plusButtonCddKycRiskAttributes)) {
@@ -833,7 +833,7 @@ public class AssociatedPartiesComponents extends Common {
             wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(AssociatedPartiesPage.tableCellName));
             Element.javaScriptClick(CustomersPage.checkboxCustomerAll, "CustomerList");
             Element.scrolldown();
-            Element.javaScriptClick(CustomersPage.btn_NextPage, "NextPage");
+            Element.javaScriptClick(CustomersPage.buttonNextPage, "NextPage");
             Element.scrollUp();
         }
         for (int i = 1;i <= limit;i++)
@@ -1006,7 +1006,7 @@ public class AssociatedPartiesComponents extends Common {
     @Then("^Link associated party to customer \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void linkAssociatedPartyToCustomer(String customerId, String customerCategory, String successMessage)
             throws InterruptedException {
-        Element.javaScriptClick(CustomersPage.subjectTab, "subjectTab");
+        Element.javaScriptClick(CustomersPage.subjectsTab, "subjectTab");
         Element.click(CustomersPage.customerTab, "customerTab");
         Element.click(AssociatedPartiesPage.linkCustomer, "linkAnotheCustomer");
         Element.click(CustomersPage.buttonClear, "Clear");
@@ -1024,7 +1024,7 @@ public class AssociatedPartiesComponents extends Common {
     public void linkAssociatedPartyToAnotherAssociatedParty(String associatedPartyFirstName,
             String associatedPartyLastName, String successMessage)
             throws InterruptedException, IOException, ParseException, Throwable {
-        Element.javaScriptClick(CustomersPage.subjectTab, "Subjects");
+        Element.javaScriptClick(CustomersPage.subjectsTab, "Subjects");
         Element.click(AssociatedPartiesPage.tabAssociatedParty, "Associated Parties");
         Element.javaScriptClick(AllAlertsPage.imgButtonLinkAssociatedPartyToAlert, "Link Associated Party");
         if (!associatedPartyFirstName.equals("") || !associatedPartyLastName.equals("")) {
@@ -1046,7 +1046,7 @@ public class AssociatedPartiesComponents extends Common {
 
     @When("^Update and verify CDD KYC risk factor \"([^\\\"]*)\"$")
     public void updateAndVerifyCddKycRiskFactor(String successMessage) throws InterruptedException {
-        Element.javaScriptClick(CustomersPage.subjectTab, "Subjects");
+        Element.javaScriptClick(CustomersPage.subjectsTab, "Subjects");
         Element.click(CustomersPage.summaryTab, "Summary Tab");
         Element.click(AssociatedPartiesPage.associatedInformationTab, "AssociatedInformationTab Tab");
         Element.click(AssociatedPartiesPage.pepImg, "PEP");

@@ -24,62 +24,40 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import io.qameta.allure.Allure;
-//import org.apache.poi.xssf.usermodel.XSSFSheet;
-//import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 
-//import com.cucumber.listener.Reporter;
-//import com.netreveal.pageobjects.AllAlertsPage;
-//import com.netreveal.pageobjects.AllCasesPage;
-//import com.netreveal.pageobjects.AllDisclosuresPage;
-//import com.netreveal.pageobjects.CustomersPage;
-//import com.netreveal.pageobjects.HistoricAlertsPage;
-//import com.netreveal.pageobjects.ReportBuilderPage;
-//import com.netreveal.resuable.Constants;
-//import com.netreveal.resuable.Element;
-//import com.opencsv.CSVReader;
-//import com.opencsv.exceptions.CsvValidationException;
-
-//import SeleniumHelper.SeleniumHelper;
-//import SupportLibraries.CRAFT_DB;
-//import commonFunctions.Common;
-//import cucumber.api.java.en.Then;
-//import cucumber.api.java.en.When;
-
-
 public class ReportBuilderPageComponents extends Common {
 
-    @When("^GenerateReport_CurrentAMLAlertsByStatus \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void GenerateReport_CurrentAMLAlertsByStatus(String Channel, String DataSource, String Category,
-            String Dimension, String Metric, String Series, String GraphType) {
-        Element.click(ReportBuilderPage.link_Cuurent_Report, "Current Report");
-        Element.select(ReportBuilderPage.dropdown_channel, "Channel", Channel);
-        Element.select(ReportBuilderPage.dropdown_Data_Source, "Data Source", DataSource);
-        Element.select(ReportBuilderPage.dropdown_Category, "Category", Category);
-        Element.select(ReportBuilderPage.dropdown_Dimension, "Dimension", Dimension);
-        Element.select(ReportBuilderPage.dropdown_Metric, "Metric", Metric);
-        Element.select(ReportBuilderPage.dropdown_Series, "Series", Series);
-        Element.select(ReportBuilderPage.dropdown_Graph_Type, "GraphType", GraphType);
-        Element.click(ReportBuilderPage.button_Plot, "Plot");
+    @When("^Generate report - current AML Alerts by status \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
+    public void generateReportCurrentAmlAlertsByStatus(String channel, String dataSource, String category,
+            String dimension, String metric, String series, String graphType) {
+        Element.click(ReportBuilderPage.linkCurrentReport, "Current Report");
+        Element.select(ReportBuilderPage.dropdownChannel, "Channel", channel);
+        Element.select(ReportBuilderPage.dropdownDataSource, "Data Source", dataSource);
+        Element.select(ReportBuilderPage.dropdownCategory, "Category", category);
+        Element.select(ReportBuilderPage.dropdownDimension, "Dimension", dimension);
+        Element.select(ReportBuilderPage.dropdownMetric, "Metric", metric);
+        Element.select(ReportBuilderPage.dropdownSeries, "Series", series);
+        Element.select(ReportBuilderPage.dropdownGraphType, "GraphType", graphType);
+        Element.click(ReportBuilderPage.buttonPlot, "Plot");
     }
 
     @Then("^On summary tab verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" tab is fully displayed$")
-    public void on_summary_tab_verify_tab_is_fully_displayed(String arg1, String arg2, String arg3) throws Throwable {
-        Element.javaScriptClick(ReportBuilderPage.tab_SummaryView, "Summary view");
-        String text1 = Element.getText(ReportBuilderPage.link_ManualSubmissionIntervention);
-        String text2 = Element.getText(ReportBuilderPage.link_PortalSubmissionRequired);
-        String text3 = Element.getText(ReportBuilderPage.link_TechnicalSubmissionFailure);
+    public void onSummaryTabVerifyTabIsFullyDisplayed(String arg1, String arg2, String arg3) throws Throwable {
+        Element.javaScriptClick(ReportBuilderPage.tabSummaryView, "Summary view");
+        String text1 = Element.getText(ReportBuilderPage.linkManualSubmissionIntervention);
+        String text2 = Element.getText(ReportBuilderPage.linkPortalSubmissionRequired);
+        String text3 = Element.getText(ReportBuilderPage.linkTechnicalSubmissionFailure);
         if (!text1.equals(arg1) && !text2.equals(arg2) && !text3.equals(arg3)) {
             assertTrue(false);
         }
-
     }
 
     @Then("^On summary tab verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"link is fully displayed$")
     public void on_summary_tab_verify_link_is_fully_displayed(String arg1, String arg2, String arg3) throws Throwable {
-        Element.javaScriptClick(ReportBuilderPage.tab_SummaryView, "Summary view");
+        Element.javaScriptClick(ReportBuilderPage.tabSummaryView, "Summary view");
         String text1 = Element.getText(By.xpath("//td[text()='" + arg1 + "']"));
         String text2 = Element.getText(By.xpath("//td[text()='" + arg2 + "']"));
         String text3 = Element.getText(By.xpath("//td[text()='" + arg3 + "']"));
@@ -104,8 +82,8 @@ public class ReportBuilderPageComponents extends Common {
     @Then("^On Detailed View tab verify All Sections are displayed$")
     public void on_Detailed_View_tab_verify_All_Sections_are_displayed() throws Throwable {
         Element.click(ReportBuilderPage.tabDetailedView, "Detailed view");
-        String DataSource = Element.getText(ReportBuilderPage.dropdown_Data_Source);
-        List<WebElement> Table = driver.findElements(ReportBuilderPage.DetailedView_TableHead);
+        String DataSource = Element.getText(ReportBuilderPage.dropdownDataSource);
+        List<WebElement> Table = driver.findElements(ReportBuilderPage.detailedViewTableHead);
         int count = 0;
         for (int i = 0; i < Table.size(); i++) {
             Thread.sleep(1000);
@@ -128,15 +106,15 @@ public class ReportBuilderPageComponents extends Common {
 
     @Then("^Verify relevent results are displayed on all three tabs$")
     public void verify_relevent_results_are_displayed_on_all_three_tabs() throws Throwable {
-        Element.click(ReportBuilderPage.tab_ChartView, "chart view");
-        boolean chart = Element.IsDisplayed(ReportBuilderPage.text_NoData);
+        Element.click(ReportBuilderPage.tabChartView, "chart view");
+        boolean chart = Element.IsDisplayed(ReportBuilderPage.textNoData);
         assertFalse(chart);
-        Element.click(ReportBuilderPage.tab_SummaryView, "Summary view");
-        boolean summary = Element.IsDisplayed(ReportBuilderPage.text_NoRow);
+        Element.click(ReportBuilderPage.tabSummaryView, "Summary view");
+        boolean summary = Element.IsDisplayed(ReportBuilderPage.textNoRow);
         assertFalse(summary);
 
         Element.click(ReportBuilderPage.tabDetailedView, "Detailed view");
-        boolean detail = Element.IsDisplayed(ReportBuilderPage.text_NoRow);
+        boolean detail = Element.IsDisplayed(ReportBuilderPage.textNoRow);
         assertFalse(detail);
 
     }
@@ -144,10 +122,10 @@ public class ReportBuilderPageComponents extends Common {
     @Then("^Verify FmBookEntity value on Detailed view tab$")
     public void verify_FmBookEntity_value_on_Detailed_view_tab() throws Throwable {
         Element.click(ReportBuilderPage.tabDetailedView, "Detailed view");
-        Element.click(ReportBuilderPage.img_sort, "sort");
-        Element.Wait(ReportBuilderPage.table_AlertId);
-        String alertId = Element.getText(ReportBuilderPage.table_AlertId);
-        String FmBookEntity = Element.getText(ReportBuilderPage.table_FmBookEntity);
+        Element.click(ReportBuilderPage.imgSort, "sort");
+        Element.Wait(ReportBuilderPage.tableAlertId);
+        String alertId = Element.getText(ReportBuilderPage.tableAlertId);
+        String FmBookEntity = Element.getText(ReportBuilderPage.tableFmBookEntity);
         assertEquals(FmBookEntity, "LBCM");
         assertEquals(alertId, Constants.alertId);
     }
@@ -155,12 +133,12 @@ public class ReportBuilderPageComponents extends Common {
     @When("^Generate the report with the set criterias \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\"$")
     public void generate_the_report_with_the_set_criterias (String Channel, String DataSource, String xAxis, String yAxis, String GraphType) {
 //		Element.click(ReportBuilderPage.link_Cuurent_Report, "Current Report");
-        Element.select(ReportBuilderPage.dropdown_channel, "Channel", Channel);
-        Element.select(ReportBuilderPage.dropdown_Data_Source, "Data Source", DataSource);
-        Element.select(ReportBuilderPage.dropdown_Dimension, "Dimension", xAxis);
-        Element.select(ReportBuilderPage.dropdown_Metric, "Metric", yAxis);
-        Element.select(ReportBuilderPage.dropdown_Graph_Type, "GraphType", GraphType);
-        Element.click(ReportBuilderPage.button_Plot, "Plot");
+        Element.select(ReportBuilderPage.dropdownChannel, "Channel", Channel);
+        Element.select(ReportBuilderPage.dropdownDataSource, "Data Source", DataSource);
+        Element.select(ReportBuilderPage.dropdownDimension, "Dimension", xAxis);
+        Element.select(ReportBuilderPage.dropdownMetric, "Metric", yAxis);
+        Element.select(ReportBuilderPage.dropdownGraphType, "GraphType", GraphType);
+        Element.click(ReportBuilderPage.buttonPlot, "Plot");
 
     }
     private static void deleteFile(Path path) {
@@ -188,7 +166,7 @@ public class ReportBuilderPageComponents extends Common {
 
     @When("^Navigate to detail view tab and export the report$")
     public void navigate_to_detail_view_tab_and_export_the_report() {
-        Element.click(ReportBuilderPage.detailView_Tab, "DetailTab");
+        Element.click(ReportBuilderPage.detailedViewTab, "DetailTab");
         Element.waitFor(2000);
 
     }
@@ -196,7 +174,7 @@ public class ReportBuilderPageComponents extends Common {
     @When("^Verify whether the downloaded report have the same column order as UI$")
     public void verify_whether_the_downloaded_report_have_the_same_column_order_as_UI() {
         List<String> UIDetailViewList = new ArrayList<>();
-        List<WebElement> detailViewColumns =driver.findElements(ReportBuilderPage.UI_detailView_row);
+        List<WebElement> detailViewColumns =driver.findElements(ReportBuilderPage.uiDetailedViewRow);
         for(WebElement headerColumn:detailViewColumns) {
             UIDetailViewList.add(headerColumn.getText());
         }
@@ -242,7 +220,7 @@ public class ReportBuilderPageComponents extends Common {
     public void detailedReportColumnsVerify() {
         Element.click(ReportBuilderPage.tabDetailedView, "Detailed view");
         List<String> UIDetailViewList = new ArrayList<>();
-        List<WebElement> detailViewColumns = driver.findElements(ReportBuilderPage.UI_detailView_row);
+        List<WebElement> detailViewColumns = driver.findElements(ReportBuilderPage.uiDetailedViewRow);
         for (WebElement headerColumn : detailViewColumns) {
             UIDetailViewList.add(headerColumn.getText().replaceAll("\\s", ""));
         }
@@ -268,9 +246,9 @@ public class ReportBuilderPageComponents extends Common {
 
     @When("^On Summay View tab verify all the columns are displayed$")
     public void summaryViewColumnsVerify() {
-        Element.click(ReportBuilderPage.tab_SummaryView, "Summary view");
+        Element.click(ReportBuilderPage.tabSummaryView, "Summary view");
         List<String> UISummaryViewList = new ArrayList<>();
-        List<WebElement> summaryViewColumns = driver.findElements(ReportBuilderPage.UI_SummayrView_row);
+        List<WebElement> summaryViewColumns = driver.findElements(ReportBuilderPage.uiSummaryViewRow);
         for (WebElement headerColumn : summaryViewColumns) {
             UISummaryViewList.add(headerColumn.getText().replaceAll("\\s", ""));
         }
@@ -309,7 +287,7 @@ public class ReportBuilderPageComponents extends Common {
 
     @When("^Navigate to summary view tab and export the report$")
     public void navigate_to_summary_view_tab_and_export_the_report() {
-        Element.click(ReportBuilderPage.tab_SummaryView, "Summary view");
+        Element.click(ReportBuilderPage.tabSummaryView, "Summary view");
         Element.waitFor(2000);
     }
 
@@ -319,7 +297,7 @@ public class ReportBuilderPageComponents extends Common {
         summaryView=summaryView.replaceAll("\\s", "");
         String[] summaryViewArray = summaryView.split(",");
         List<String> SummaryViewList =  new ArrayList<>(Arrays.asList(summaryViewArray));
-            Element.click(ReportBuilderPage.export_summary_view, "ExportDetailView");
+            Element.click(ReportBuilderPage.exportSummaryView, "ExportDetailView");
             Element.waitFor(25000);
             List<String> columnNames = null;
             List<String> columnNameList =new ArrayList<>();
@@ -359,7 +337,7 @@ public class ReportBuilderPageComponents extends Common {
     public void detailedReportColumnsVerify(String DataSource) {
         Element.click(ReportBuilderPage.tabDetailedView, "Detailed view");
         List<String> UIDetailViewList = new ArrayList<>();
-        List<WebElement> detailViewColumns = driver.findElements(ReportBuilderPage.UI_detailView_row);
+        List<WebElement> detailViewColumns = driver.findElements(ReportBuilderPage.uiDetailedViewRow);
         for (WebElement headerColumn : detailViewColumns) {
             UIDetailViewList.add(headerColumn.getText().replaceAll("\\s", ""));
         }
@@ -403,9 +381,9 @@ public class ReportBuilderPageComponents extends Common {
 
     @When("^On Summay View tab verify all the columns are displayed \"([^\\\"]*)\"$")
     public void summaryViewColumnsVerify(String DataSource) {
-        Element.click(ReportBuilderPage.tab_SummaryView, "Summary view");
+        Element.click(ReportBuilderPage.tabSummaryView, "Summary view");
         List<String> UISummaryViewList = new ArrayList<>();
-        List<WebElement> summaryViewColumns = driver.findElements(ReportBuilderPage.summary_view_columns);
+        List<WebElement> summaryViewColumns = driver.findElements(ReportBuilderPage.summaryViewColumns);
         for (WebElement headerColumn : summaryViewColumns) {
             UISummaryViewList.add(headerColumn.getText().replaceAll("\\s", ""));
         }
@@ -444,20 +422,20 @@ public class ReportBuilderPageComponents extends Common {
     @When("^Search for the channel from saved reports tab \"([^\\\"]*)\"$")
     public void searchChannel(String Channel) {
         Element.waitFor(1000);
-        Element.javaScriptClick(ReportBuilderPage.saved_report_tab, "Saved Reports");
+        Element.javaScriptClick(ReportBuilderPage.savedReportTab, "Saved Reports");
 //		Element.click(ReportBuilderPage.saved_report_tab, "Saved Reports");
         Element.waitFor(2000);
         Element.select(ReportBuilderPage.selectChannel, "Channel", Channel);
         Element.click(ReportBuilderPage.searchChannel, "Search Button");
         Element.click(ReportBuilderPage.selectReportName, "Report Name");
-        Element.click(ReportBuilderPage.button_Plot, "Plot");
+        Element.click(ReportBuilderPage.buttonPlot, "Plot");
     }
 
     @When("^Select any hyperlink and click on Plot$")
     public void selectReportName() {
         Element.waitFor(2000);
         Element.click(ReportBuilderPage.selectReportName, "Report Name");
-        Element.click(ReportBuilderPage.button_Plot, "Plot");
+        Element.click(ReportBuilderPage.buttonPlot, "Plot");
         Element.waitFor(1000);
     }
 
@@ -469,7 +447,7 @@ public class ReportBuilderPageComponents extends Common {
         String[] graphArray=graphs.split(",");
         List<String> expectedGraphs=new ArrayList<>(Arrays.asList(graphArray));
         List<String> actualGraphs = new ArrayList<>();
-        List<WebElement> graphsList = driver.findElements(ReportBuilderPage.FMDashBoardGraphs);
+        List<WebElement> graphsList = driver.findElements(ReportBuilderPage.fmDashboardGraphs);
         for (WebElement graph : graphsList) {
             actualGraphs.add(graph.getText().replaceAll("\\s", ""));
         }
@@ -499,7 +477,7 @@ public class ReportBuilderPageComponents extends Common {
         int i = 2;
         String AlertIDFMdashboardDynamic = null;
         while (i < 20) {
-            AlertIDFMdashboardDynamic = ReportBuilderPage.alertIDFMdashboardDynamic.replaceAll("X",
+            AlertIDFMdashboardDynamic = ReportBuilderPage.alertIdFmDashboardDynamic.replaceAll("X",
                     Integer.toString(i));
             if (Element.IsDisplayed(By.xpath(AlertIDFMdashboardDynamic))) {
                 break;
@@ -522,7 +500,7 @@ public class ReportBuilderPageComponents extends Common {
         String CustomerIDFMdashboardDynamic = null;
         int j = 2;
         while (j < 20) {
-            CustomerIDFMdashboardDynamic = ReportBuilderPage.customerIDFMdashboardDynamic.replaceAll("X",
+            CustomerIDFMdashboardDynamic = ReportBuilderPage.customerIdFmDashboardDynamic.replaceAll("X",
                     Integer.toString(j));
             if (Element.IsDisplayed(By.xpath(CustomerIDFMdashboardDynamic))) {
                 break;
@@ -562,7 +540,7 @@ public class ReportBuilderPageComponents extends Common {
         Element.waitFor(2000);
         Element.click(ReportBuilderPage.descendingSort, "Descending");
         Element.waitFor(1000);
-        String caseStatus = ReportBuilderPage.caseStatusDVReport.replaceAll("X", Constants.caseId);
+        String caseStatus = ReportBuilderPage.caseStatusDvReport.replaceAll("X", Constants.caseId);
 //		String caseStatus = ReportBuilderPage.caseStatusDVReport.replaceAll("X", "C240101748");
         JavascriptExecutor je = (JavascriptExecutor) driver;
         je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(caseStatus)));
@@ -650,7 +628,7 @@ public class ReportBuilderPageComponents extends Common {
         //Element.click(ReportBuilderPage.descendingSort, "Descending");
         Element.waitFor(1000);
 //		String latestDescision = ReportBuilderPage.latestDecisionDVReport.replaceAll("X", "C240101748");
-        String latestDescision = ReportBuilderPage.latestDecisionDVReport.replaceAll("X", Constants.caseId);
+        String latestDescision = ReportBuilderPage.latestDecisionDvReport.replaceAll("X", Constants.caseId);
         JavascriptExecutor je = (JavascriptExecutor) driver;
         je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(latestDescision)));
         String decisionUI = driver.findElement(By.xpath(latestDescision)).getText();
@@ -705,7 +683,7 @@ public class ReportBuilderPageComponents extends Common {
         //Element.click(ReportBuilderPage.descendingSort, "Descending");
         Element.waitFor(1000);
 //		String decisionChanged = ReportBuilderPage.decisionChangeDVReport.replaceAll("X", "C240101748");
-        String decisionChanged = ReportBuilderPage.decisionChangeDVReport.replaceAll("X", Constants.caseId);
+        String decisionChanged = ReportBuilderPage.decisionChangeDvReport.replaceAll("X", Constants.caseId);
         JavascriptExecutor je = (JavascriptExecutor) driver;
         je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(decisionChanged)));
         String caseStatusUI = driver.findElement(By.xpath(decisionChanged)).getText();
@@ -736,7 +714,7 @@ public class ReportBuilderPageComponents extends Common {
         //Element.click(ReportBuilderPage.descendingSort, "Descending");
         Element.waitFor(1000);
 //		String reason = ReportBuilderPage.latestPendingReasonDVReport.replaceAll("X", "C240101748");
-        String reason = ReportBuilderPage.latestPendingReasonDVReport.replaceAll("X", Constants.caseId);
+        String reason = ReportBuilderPage.latestPendingReasonDvReport.replaceAll("X", Constants.caseId);
         JavascriptExecutor je = (JavascriptExecutor) driver;
         je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(reason)));
         String reasonUI = driver.findElement(By.xpath(reason)).getText();
@@ -788,7 +766,7 @@ public class ReportBuilderPageComponents extends Common {
     public void reportingSortCodeInDetailView() {
         Element.click(ReportBuilderPage.tabDetailedView, "Detail view");
         List<String> UIDetailViewList = new ArrayList<>();
-        List<WebElement> detailViewColumns =driver.findElements(ReportBuilderPage.UI_detailView_row);
+        List<WebElement> detailViewColumns =driver.findElements(ReportBuilderPage.uiDetailedViewRow);
         for(WebElement headerColumn:detailViewColumns) {
             UIDetailViewList.add(headerColumn.getText());
         }
@@ -809,9 +787,9 @@ public class ReportBuilderPageComponents extends Common {
     @Then("^Verify the disclosure id in detail view reports tab$")
     public void DisclosureInDetailViewReport() {
         Element.waitFor(2000);
-        Element.click(ReportBuilderPage.disclosureIDSort, "Descending");
+        Element.click(ReportBuilderPage.disclosureIdSort, "Descending");
         Element.waitFor(1000);
-        String disID = ReportBuilderPage.disclosureIDDVReport.replaceAll("X", Constants.disclosureId);
+        String disID = ReportBuilderPage.disclosureIdDvReport.replaceAll("X", Constants.disclosureId);
         JavascriptExecutor je = (JavascriptExecutor) driver;
         je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(disID)));
         String caseStatusUI = driver.findElement(By.xpath(disID)).getText();
@@ -827,8 +805,8 @@ public class ReportBuilderPageComponents extends Common {
     @Then("^Verify the subject details in detail view reports tab \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void SubDetailsInDetailViewReport(String AssociatedPartyFirstName, String AssociatedPartyLastName, String SubjectID) {
         Element.waitFor(2000);
-        String subName = ReportBuilderPage.subNameIDDVReport.replaceAll("X", AssociatedPartyFirstName+" "+AssociatedPartyLastName);
-        String subID = ReportBuilderPage.subIDIDDVReport.replaceAll("X", SubjectID);
+        String subName = ReportBuilderPage.subNameIdDvReport.replaceAll("X", AssociatedPartyFirstName+" "+AssociatedPartyLastName);
+        String subID = ReportBuilderPage.subIdIdDvReport.replaceAll("X", SubjectID);
         JavascriptExecutor je = (JavascriptExecutor) driver;
         je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(subName)));
         String subNameUI = driver.findElement(By.xpath(subName)).getText();
@@ -851,7 +829,7 @@ public class ReportBuilderPageComponents extends Common {
 
     @When("^Navigate to detail view tab$")
     public void navigate_to_detail_view_tab() {
-        Element.click(ReportBuilderPage.detailView_Tab, "DetailTab");
+        Element.click(ReportBuilderPage.detailedViewTab, "DetailTab");
         Element.waitFor(2000);
 
     }

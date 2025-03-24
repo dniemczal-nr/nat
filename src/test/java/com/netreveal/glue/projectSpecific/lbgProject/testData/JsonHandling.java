@@ -66,9 +66,9 @@ public class JsonHandling {
                     }
                 }
             }
-            if (Constants.Query_Details) {
+            if (Constants.queryDetails) {
                 for (int i = 1; i < 9; i++) {
-                    if (("Query " + i).equalsIgnoreCase(Constants.Query)) {
+                    if (("Query " + i).equalsIgnoreCase(Constants.query)) {
                         String Query = (String) jsobj.get("CaseID " + i);
                         System.out.println(Query);
                         Thread.sleep(2000);

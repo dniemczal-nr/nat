@@ -835,7 +835,7 @@ public class TransactionsPageComponents extends Common {
 
     @When("^verify TransactionType dropdown values$")
     public void verify_TransactionType_dropdown_values() throws Throwable {
-        Element.click(CustomersPage.Tab_CBTransaction, "CBTransaction");
+        Element.click(CustomersPage.tabCbTransactions, "CBTransaction");
         Element.javaScriptClick(By.xpath("//span[@title='Maximise']"), "Maximize");
         if (Element.IsDisplayed(By.xpath("//a[@title='Expand']"))) {
             Element.click(By.xpath("//a[@title='Expand']"), "Supplimentry");
@@ -902,7 +902,7 @@ public class TransactionsPageComponents extends Common {
     @Then("^verify (\\d+)Month Dashboard and Unknown value not present in cr/dr chart$")
     public void verify_Month_Dashboard_and_Unknown_value_not_present_in_cr_dr_chart(int arg1) throws Throwable {
         Element.click(CounterpartiesPage.tableCellName, "CounterName");
-        Element.click(CustomersPage.Tab_CBTransaction, "CBTransaction");
+        Element.click(CustomersPage.tabCbTransactions, "CBTransaction");
         Element.click(CounterpartiesPage.tab_12MonthDashboard, "Dashboard");
         if (Element.IsDisplayed(By.xpath("//*[contains(text(),'CREDIT(')]"))
                 || Element.IsDisplayed(By.xpath("//*[contains(text(),'DEBIT(')]"))) {
@@ -943,7 +943,7 @@ public class TransactionsPageComponents extends Common {
         Element.click(By.xpath(
                 "//a//span[contains(@id,'Entities_CBTransactions')]|//a//span[contains(@id,'Entities_CB_Transactions')]"),
                 "CB Transaction");
-        if (Element.IsDisplayed(CustomersPage.Tab_CBTransaction)) {
+        if (Element.IsDisplayed(CustomersPage.tabCbTransactions)) {
             assertTrue(true);
         } else {
             assertTrue("CB Transaction Tab is not displayed", false);
@@ -952,7 +952,7 @@ public class TransactionsPageComponents extends Common {
 
     @Then("^verify Search for CBTransaction Expanded by default$")
     public void verify_Search_for_CBTransaction_Expanded_by_default() throws Throwable {
-        Element.click(CustomersPage.Tab_CBTransaction, "CBTransaction");
+        Element.click(CustomersPage.tabCbTransactions, "CBTransaction");
         Assert.assertFalse("Not Expanded by default", Element.IsDisplayed(By.xpath("//*[@title='Maximise']")));
 
     }
@@ -988,7 +988,7 @@ public class TransactionsPageComponents extends Common {
     @When("^navigate \"([^\"]*)\" tab in CBTransaction$")
     public void navigate_tab_in_CBTransaction(String Subjects) throws Throwable {
         Element.click(By.xpath("//a[text()='" + Subjects + "']"), "Tab");
-        Element.click(CustomersPage.Tab_CBTransaction, "CBTransaction");
+        Element.click(CustomersPage.tabCbTransactions, "CBTransaction");
 
     }
     @When("^LinkTransactionsToCaseUsingName \"([^\"]*)\",\"([^\"]*)\"$")
@@ -1157,7 +1157,7 @@ public class TransactionsPageComponents extends Common {
             String Alert_Type, String Sub_Category, String Due_Date, String Bureau, String consent)
             throws InterruptedException {
        Element.javaScriptClick(CustomersPage.alertTabCp, "Alert Tab");
-        Element.javaScriptClick(CustomersPage.createAlertOnTRX, "New Alert");
+        Element.javaScriptClick(CustomersPage.createAlertOnTxn, "New Alert");
         CreateAlertPageComponents.createAlertAndVerify(Alert_Description, AlertTypeOrSubType, AlertOrgUnit,
                 ReportingSortCode, E2E, Category, Alert_Reason, Reported_By, Alert_Type, Sub_Category, Due_Date, Bureau,
                 consent);
@@ -1231,7 +1231,7 @@ public class TransactionsPageComponents extends Common {
         Element.waitFor(1000);
         Element.scrolldown();
         Element.javaScriptClick(CustomersPage.caseTab, "createNewCase");
-        Element.javaScriptClick(CustomersPage.createCaseTrx, "createNewCase");
+        Element.javaScriptClick(CustomersPage.createCaseTxn, "createNewCase");
         CreateCasePageComponents createCasePageComponents=new CreateCasePageComponents();
         createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(CASE_NAME,CASE_DESCRIPTION,ORGANIZATION_UNIT,TypeSubType,SuccessMessage);
     }

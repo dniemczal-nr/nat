@@ -2,7 +2,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10086 @Regression
   Scenario Outline: 001_Investigator L2_Alert_Link Customer to New Alert
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     Then Link customer to Alert "<CustomerID>","<SuccessMessage>"
@@ -15,7 +15,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10131 @Regression
   Scenario Outline: 002_Investigator L2_Alert_Link Account to New Alert
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     Then Link account to Alert "<AccountNumber>","<SuccessMessage>"
@@ -27,7 +27,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10675 @Regression
   Scenario Outline: 003_Investigator L2_Alert_Link Employee to Alert
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     Then Link employee to Alert "<EmployeeID>","<SuccessMessage>"
@@ -40,7 +40,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10173 @Regression
   Scenario Outline: 004_Investigator L2_Alert_Link Associated Party to New Alert
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     Then Link associated party to Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
@@ -52,7 +52,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10211 @Regression
   Scenario Outline: 005_Investigator L2_Alert_Link Customer to Current Alert
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     When Open Alert
@@ -65,7 +65,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10246 @Regression
   Scenario Outline: 006_Investigator L2_Alert_Link Customer(s) to Current Alert (Mass Action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     When Open Alert
@@ -82,7 +82,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10283 @Regression
   Scenario Outline: 007_Investigator L2_Alert_Link Account to Current Alert
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
@@ -98,7 +98,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10314 @Regression
   Scenario Outline: 008_Investigator L2_Alert_Link Associated Partie(s) to Current Alert (Mass Action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     #When Navigate to group work -> all Alerts -> search all Alerts
@@ -117,7 +117,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10342 @Regression
   Scenario Outline: 009_Investigator L2_Alert_Unlink Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     When Open Alert
@@ -131,7 +131,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10367 @Regression
   Scenario Outline: 010_Investigator L2_Alert_Unlink Account
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     When Open Alert
@@ -145,7 +145,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10687 @Regression
   Scenario Outline: 011_Investigator L2_Alert_Unlink Employee
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     When Open Alert
@@ -159,7 +159,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10392 @Regression
   Scenario Outline: 012_Investigator L2_Alert_Unlink Associated Party
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     Then Link associated party to Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
@@ -172,7 +172,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10436 @Regression
   Scenario Outline: 013_Investigator L2_Alert_Add Note
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     #When Navigate to group work -> all Alerts -> search all Alerts
@@ -188,7 +188,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10506 @Regression @up_wip
   Scenario Outline: 014_Investigator L2_Alert_CreateORAdd Associated Party
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     When Open Alert
@@ -201,13 +201,13 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10585 @Regression
   Scenario Outline: 015_Investigator L2_Alert_Send Notification
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     When Select three Alerts "<AlertID>"
     And Send notification "<Name>","<SuccessMessage>"
     Then Logout
-    Given User logs into Netreveal Application PP L1UKUser
+    Given User logs into NetReveal PP L1UKUser
     Then Validate notification sent
     And Logout
 
@@ -217,7 +217,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10709 @Regression
   Scenario Outline: 016_Investigator L2_Alert_Link Transaction to New Alert
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link transaction to Alert "<TransactionID>","<SuccessMessage>"
@@ -229,7 +229,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10721 @Regression
   Scenario Outline: 017_Investigator L2_Alert_Link Transaction to Current Alert (mass action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Navigate to back office -> transactions
@@ -245,7 +245,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10732 @Regression
   Scenario Outline: 018_Investigator L2_Alert_Unlink Transaction
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link transaction to Alert "<TransactionID>","<SuccessMessage>"
@@ -258,7 +258,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10743 @Regression
   Scenario Outline: 019_Investigator L2_Alert_Change Relationship Type of Transaction
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link transaction to Alert "<TransactionID>","<SuccessMessage>"
@@ -271,7 +271,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10598 @Regression
   Scenario Outline: 020_Investigator L2_Alert_Change Relationship Type of Account
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     When Open Alert
@@ -285,7 +285,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10611 @Regression
   Scenario Outline: 021_Investigator L2_Alert_Make Main Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     When Open Alert
@@ -299,7 +299,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10698 @Regression
   Scenario Outline: 022_Investigator L2_Alert_Make Main Employee
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     When Open Alert
@@ -313,7 +313,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10649 @Regression
   Scenario Outline: 023_Investigator L2_Alert_Add Document
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     When Open Alert
@@ -326,7 +326,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10088 @Regression @up_wip
   Scenario Outline: 024_Investigator L2_ALM Case_Edit Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -339,7 +339,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10133 @Regression
   Scenario Outline: 025_Investigator L2_ALM Case_Create Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Logout
@@ -350,7 +350,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10315 @Regression
   Scenario Outline: 026_Investigator L2_Case_Link Customer to New Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -363,7 +363,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10343 @Regression
   Scenario Outline: 027_Investigator L2_Case_Link Account to New Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -376,7 +376,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10765 @Regression
   Scenario Outline: 028_Investigator L2_Case_Link Employee to New Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -389,7 +389,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10368 @Regression
   Scenario Outline: 029_Investigator L2_Case_Link Associated Party to New Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -408,7 +408,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10393 @Regression
   Scenario Outline: 030_Investigator L2_Case_Link Customer(s) to New Case (mass action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by customer name "<CUSTOMER_NAME>"
     And Select three customers from search result
@@ -422,7 +422,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10415 @Regression
   Scenario Outline: 031_Investigator L2_Case_Link Associated Partie(s) to New Case (mass action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party by tax number "<AssociatedPartyTaxNo>"
     And Select three associated parties from search result
@@ -437,7 +437,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10437 @Regression
   Scenario Outline: 032_Investigator L2_Case_Link Account(s) to New Case (mass action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> accounts
     And Search Account by Branch Name "<BranchName>"
     And Select three accounts from search result
@@ -451,7 +451,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10439 @Regression
   Scenario Outline: 033_Investigator L2_Case_Link Customer(s) to Current Case (mass action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -468,7 +468,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10483 @Regression
   Scenario Outline: 034_Investigator L2_Case_Link Associated Partie(s) to Current Case (mass action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -486,7 +486,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10503 @Regression
   Scenario Outline: 035_Investigator L2_Case_Link Customer(s) to Existing Case (mass action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by customer name "<CUSTOMER_NAME>"
     And Select three customers from search result
@@ -500,7 +500,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10523 @Regression
   Scenario Outline: 036_Investigator L2_Case_Link Account(s) to Existing Case (mass action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> accounts
     And Search Account by Branch Name "<BranchName>"
     And Select three accounts from search result
@@ -514,7 +514,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10541 @Regression
   Scenario Outline: 037_Investigator L2_Case_Link Associated Partie(s) to Existing Case (mass action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party by tax number "<AssociatedPartyTaxNo>"
     And Select three associated parties from search result
@@ -529,7 +529,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10557 @Regression
   Scenario Outline: 038_Investigator L2_Case_Unlink Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -544,7 +544,7 @@ Feature: Validate the navigations of Netreveal application
   #This scenario is coverd under the part of NCA
   @NGTM-10571
   Scenario Outline: 039_Investigator L2_Case_Unlink Account
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -557,7 +557,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10771 @Regression
   Scenario Outline: 040_Investigator L2_Case_Unlink Employee
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -577,7 +577,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10583 @Regression
   Scenario Outline: 041_Investigator L2_Case_Unlink Associated Party
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -597,7 +597,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10596 @Regression
   Scenario Outline: 042_Investigator L2_Case_Change Relationship Type of linked Associated Party
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -617,7 +617,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10609 @Regression
   Scenario Outline: 043_Investigator L2_Case_Change Relationship Type of linked Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -639,7 +639,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10776 @Regression
   Scenario Outline: 044_Investigator L2_Case_Change Relationship Type of linked Employee
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -659,7 +659,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10621 @Regression
   Scenario Outline: 045_Investigator L2_Case_Add Note
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -678,7 +678,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10634 @Regression
   Scenario Outline: 046_Investigator L2_Case_Link to another Case (single action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -694,7 +694,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10647 @Regression
   Scenario Outline: 047_Investigator L2_Case_Link to another Case (Mass action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -710,7 +710,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10659 @Regression
   Scenario Outline: 048_Investigator L2_Case_Unlink Case from another Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -733,7 +733,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10707 @Regression
   Scenario Outline: 049_Investigator L2_Case_Add Associated Party
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -753,7 +753,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10719 @Regression
   Scenario Outline: 050_Investigator L2_Case_Create Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     When Verify case creation
@@ -765,7 +765,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10730 @Regression
   Scenario Outline: 051_Investigator L2_Case_Move to pending
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -784,7 +784,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10741 @Regression
   Scenario Outline: 052_Investigator L2_Case_Info Received
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -798,7 +798,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10498 @Regression
   Scenario Outline: 053_Investigator L2_Case_Link Transaction to New Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> transactions
     And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
     And SelectOneTranscation
@@ -812,7 +812,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10788 @Regression
   Scenario Outline: 054_Investigator L2_Case_Link Transaction(s) to New Case (mass action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> transactions
     And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
     And SelectThreeTransaction
@@ -826,7 +826,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10791 @Regression
   Scenario Outline: 055_Investigator L2_Case_Link Transactions(s) to Current Case (mass action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     When Navigate to back office -> transactions
@@ -842,7 +842,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10785 @Regression
   Scenario Outline: 056_Investigator L2_Case_Link Transaction(s) to Existing Case (mass action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> transactions
     And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
     And SelectThreeTransaction
@@ -857,7 +857,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10795 @Regression
   Scenario Outline: 057_Investigator L2_Case_Unlink Transaction
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     When Link transactions to case "<TransactionID>","<SuccessMessage>"
@@ -870,7 +870,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10752 @Regression
   Scenario Outline: 058_Investigator L2_Case_Close Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -883,7 +883,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10176 @Regression
   Scenario Outline: 059_Investigator L2_ALM Alert_Assign to Me
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
     Then Click assign to me and verify "<SuccessMessage>"
@@ -895,7 +895,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10214 @Regression
   Scenario Outline: 060_Investigator L2_ALM Alert_Close as non suspicious
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
     And Open Alert
@@ -908,7 +908,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10249 @Regression
   Scenario Outline: 061_Investigator L2_ALM Alert_Link to New Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -930,7 +930,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10286 @Regression
   Scenario Outline: 062_Investigator L2_ALM Alert_Link to New Case (mass action)
-    Given User logs into Netreveal Application PP L2UKUser    
+    Given User logs into NetReveal PP L2UKUser    
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
     And Select three Alerts "<AlertID>"
@@ -945,7 +945,7 @@ Feature: Validate the navigations of Netreveal application
       
   @NGTM-10316 @Regression
   Scenario Outline: 063_Investigator L2_ALM Alert_Link to Existing Case (My Alerts)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -970,7 +970,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10344 @Regression
   Scenario Outline: 064_Investigator L2_ALM Alert_Link to Existing Case (Any Alert List)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -997,7 +997,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10369 @Regression
   Scenario Outline: 065_Investigator L2_ALM Alert_Link to Existing Case (Alert Details)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -1024,7 +1024,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10394 @Regression
   Scenario Outline: 066_Investigator L2_ALM Alert_Link to Current Case (Alert Tab)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -1050,7 +1050,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10416 @Regression
   Scenario Outline: 067_Investigator L2_ALM Alert_Link to Current Case (Key Action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -1076,7 +1076,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10438 @Regression
   Scenario Outline: 068_Investigator L2_ALM Alert_Link to Current Case (Related Alerts)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     When Navigate to back office -> subjects -> customers
@@ -1092,7 +1092,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10460 @Regression
   Scenario Outline: 069_Investigator L2_ALM Alert_Link to Current Case (Any other list)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -1118,7 +1118,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10482 @Regression
   Scenario Outline: 070_Investigator L2_ALM Alert_Unlink
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
     And Open Alert
@@ -1131,11 +1131,11 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10091 @Regression
   Scenario Outline: 071_Investigator L2_Notification_Create Notification
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Click My Notifications
     Then Send notification "<Name>","<SuccessMessage>"
     Then Logout
-    Given User logs into Netreveal Application PP L1UKUser
+    Given User logs into NetReveal PP L1UKUser
     Then Validate notification sent
     Then Logout
 
@@ -1145,7 +1145,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10092 @Regression
   Scenario Outline: 072_Investigator L2_Disclosure_Create Disclosure
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     When Verify case creation
@@ -1160,7 +1160,7 @@ Feature: Validate the navigations of Netreveal application
   #Below Scenario is covered under the part of NCA
   @NGTM-10136
   Scenario Outline: 073_Investigator L2_Disclosure_Edit
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by case ID and verify "<CaseID>"
     And Navigate to content -> disclosures
@@ -1177,7 +1177,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10177 @Regression
   Scenario Outline: 074_Investigator L2_Disclosure_Send for Approval
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all disclosures
     And Search disclosure by type "<TypeSubType>","<DisclosureStatus>"
     And Click on edit in disclosures
@@ -1190,7 +1190,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10215 @fix
   Scenario Outline: 075_Investigator L2_Disclosure_Rework
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> disclosures: pending approval
     Then Rework disclosure and validate status "<SuccessMessage>"
     Then Logout
@@ -1201,7 +1201,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10250 @Regression
   Scenario Outline: 076_Investigator L2_Disclosure_Reject
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> disclosures: pending approval
     And Reject disclosure and validate status "<SuccessMessage>"
     Then Logout
@@ -1212,7 +1212,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10287 @fix1
   Scenario Outline: 077_Investigator L2_Disclosure_Approve
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     When Verify case creation
@@ -1235,7 +1235,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10055 @Regression
   Scenario Outline: 078_Alerts- (Search by Alert ID)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by Alert ID "<AlertID>"
     And Logout
@@ -1246,7 +1246,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10106 @Regression
   Scenario Outline: 079_Alerts- (Search by Assigned to)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by assigned to "<AssignedTo>"
     And Logout
@@ -1257,7 +1257,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10149 @Regression
   Scenario Outline: 080_Alerts- (Search by Created Between)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by created between date "<CreatedBetween>"
     And Logout
@@ -1268,7 +1268,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10189 @Regression
   Scenario Outline: 081_Alerts- (Search by Assigned by)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by assigned by "<AssignedBy>"
     And Logout
@@ -1279,7 +1279,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10227 @Regression
   Scenario Outline: 082_Alerts- (Search by Last Updated Between)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by updated between date "<UpdatedBetween>"
     And Logout
@@ -1290,7 +1290,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10261 @Regression
   Scenario Outline: 083_Alerts- (Search by Case Name)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by case name "<CaseName>"
     And Logout
@@ -1301,7 +1301,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10295 @Regression
   Scenario Outline: 084_Alerts- (Search by Case Identifier)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by case ID "<CaseID>"
     And Logout
@@ -1312,7 +1312,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10323 @Regression
   Scenario Outline: 085_Alerts- (Search by Main Customer Name)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     #below steps added by BAE
     Then Search Alert by active status "<CreatedBetween>"
@@ -1320,7 +1320,7 @@ Feature: Validate the navigations of Netreveal application
     Then Link customer to Alert "<CustomerID>","<SuccessMessage>"
     When Make customer a main customer
     And Logout
-    And User logs into Netreveal Application PP L2UKUser
+    And User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by customer name "<CUSTOMER_NAME>"
     And Logout
@@ -1331,7 +1331,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10351 @Regression
   Scenario Outline: 086_Alerts- (Search by Main Customer ID)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by customer ID "<CustomerID>"
     And Logout
@@ -1342,13 +1342,13 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10375 @Regression
   Scenario Outline: 087_Alerts- (Search by Main Employee Name)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     Then Open Alert
     Then Link employee to Alert "<EmployeeID>","<SuccessMessage>"
     Then Make employee a main customer "<SuccessMessage>"
-    Then User logs into Netreveal Application PP L2UKUser
+    Then User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by main employee name "<EmployeeName>"
     And Logout
@@ -1359,7 +1359,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10400 @Fix
   Scenario Outline: 088_Alerts- (Search by Main Employee ID)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by main employee ID "<EmployeeID>"
     And Logout
@@ -1370,7 +1370,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10423 @Regression
   Scenario Outline: 089_Alerts- (Search by Source)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by source "<AlertSource>"
     And Logout
@@ -1381,7 +1381,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10452 @Regression @up_wip
   Scenario Outline: 090_Alerts- (Search by Active - Inactive)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     And Search Alert by inactive status "<CreatedBetween>"
@@ -1393,7 +1393,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10473 @Regression
   Scenario Outline: 091_Alerts- (Search by Organization Unit)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by Org Unit "<ORGANIZATION_UNIT>"
     And Logout
@@ -1404,7 +1404,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10493 @Regression
   Scenario Outline: 092_Alerts- (Search by Status)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by status "<CreatedBetween>","<ActiveInactive>","<AlertStatus>"
     And Logout
@@ -1415,7 +1415,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10514 @Regression
   Scenario Outline: 093_Alerts- (Search by Type - Sub Type)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by type or subtype "<TypeSubType>"
     And Logout
@@ -1426,7 +1426,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10535 @Regression
   Scenario Outline: 094_Alerts- (Search by Score Between)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by score between values "<AlertScore>"
     And Logout
@@ -1437,14 +1437,14 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13592 @Regression
   Scenario: 095_Alerts- (Search by Priority)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by priority
     And Logout
 
   @NGTM-10566 @Regression
   Scenario Outline: 096_Alerts- (Search by Closed Between)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by closed between date "<ClosedBetween>"
     And Logout
@@ -1455,7 +1455,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10056 @Regression
   Scenario Outline: 097_Cases- (Search by Case Identifier)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by case ID and verify "<CaseID>"
     And Logout
@@ -1466,7 +1466,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10107 @Regression
   Scenario Outline: 098_Cases- (Search by Alternate Identifier)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by alternate ID and verify "<AlternateID>"
     And Logout
@@ -1477,7 +1477,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10150 @Regression
   Scenario Outline: 099_Cases- (Search by Case Name)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by case name and verify "<CaseName>"
     And Logout
@@ -1488,7 +1488,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10190 @Regression
   Scenario Outline: 100_Cases- (Search by Assigned To)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by assigned to and verify "<AssignedTo>"
     And Logout
@@ -1499,7 +1499,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10228 @Regression
   Scenario Outline: 101_Cases- (Search by Created Between)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by created between and verify "<CreatedBetween>"
     And Logout
@@ -1510,7 +1510,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10262 @Regression
   Scenario Outline: 102_Cases- (Search by Closed Between)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by closed between and verify "<ClosedBetween>"
     And Logout
@@ -1521,7 +1521,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10296 @Regression
   Scenario Outline: 103_Cases- (Search by Customer Name)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by customer name and verify "<CUSTOMER_NAME>"
     And Logout
@@ -1532,7 +1532,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10324 @Regression
   Scenario Outline: 104_Cases- (Search by Customer ID)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by customer ID and verify "<CustomerID>"
     And Logout
@@ -1543,7 +1543,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10352 @Fix
   Scenario Outline: 105_Cases- (Search by Account Name)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by account name and verify "<AccountName>"
     And Logout
@@ -1554,7 +1554,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10376 @Regression
   Scenario Outline: 106_Cases - (Search by Account ID)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by account ID and verify "<AccountNumber>"
     And Logout
@@ -1565,7 +1565,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10453 @Regression
   Scenario Outline: 107_Cases- (Search by Type - Sub type)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by type or subtype and verify "<TypeSubType>"
     And Logout
@@ -1576,7 +1576,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10474 @Regression
   Scenario Outline: 108_Cases- (Search by Organization Unit)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by Org Unit and verify "<ORGANIZATION_UNIT>"
     And Logout
@@ -1587,7 +1587,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10494 @Regression
   Scenario Outline: 109_Cases- (Search by Status)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Logout
@@ -1598,21 +1598,21 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13590 @Regression
   Scenario: 110_Cases- (Search by Priority)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by priority and verify
     And Logout
 
   @NGTM-13591 @Regression
   Scenario: 111_Cases- (Search by Risk)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by risk and verify
     And Logout
 
   @NGTM-10551 @Regression
   Scenario Outline: 112_Cases- (Search by Description)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     Then Search case by description and verify "<CASE_DESCRIPTION>"
     And Logout
@@ -1623,7 +1623,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10057 @Regression
   Scenario Outline: 113_Customer- (Search by Customer ID)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by customer ID "<CustomerID>"
     And Logout
@@ -1634,7 +1634,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10108 @Regression
   Scenario Outline: 114_Customer- (Search by Customer Name)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by customer name "<CUSTOMER_NAME>"
     And Logout
@@ -1645,7 +1645,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10151 @Regression
   Scenario Outline: 115_Customer- (Search by Tax Number)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by tax number "<TaxNumber>"
     And Logout
@@ -1656,7 +1656,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10191 @Regression
   Scenario Outline: 116_Customer- (Search by Branch Name)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by branch name "<Branch_Name>"
     And Logout
@@ -1667,7 +1667,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10229 @Regression
   Scenario Outline: 117_Customer- (Search by Relationship Manager)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by relationship manager "<Relationship_Manager>"
     And Logout
@@ -1678,7 +1678,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10263 @Regression
   Scenario Outline: 118_Customer- (Search by Sort Code)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by sort code "<Bank_Sort_Code>"
     And Logout
@@ -1690,7 +1690,7 @@ Feature: Validate the navigations of Netreveal application
   #Test data is not available
   @NGTM-10536
   Scenario Outline: 119_Customer- (Search by Only Include Employees)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by only include employees flag "<CustomerID>","<OnlyIncludeEmployees>"
     And Logout
@@ -1701,7 +1701,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10297 @Regression
   Scenario Outline: 120_Customer- (Search by Customer Type)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by customer type "<CustomerID>","<CustomerType>"
     And Logout
@@ -1712,7 +1712,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10325 @Regression
   Scenario Outline: 121_Customer- (Search by Organization Unit)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by Org Unit "<CustomerID>","<ORGANIZATION_UNIT>"
     And Logout
@@ -1723,7 +1723,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10353 @Regression
   Scenario Outline: 122_Customer- (Search by Customer For)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by customer for "<CustomerID>","<CustomerFor>"
     And Logout
@@ -1734,7 +1734,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10402 @Regression
   Scenario Outline: 123_Customer- (Search by Customer Segment)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by customer segment "<CustomerID>","<CustomerSegment>"
     And Logout
@@ -1745,7 +1745,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10425 @Regression
   Scenario Outline: 124_Customer- (Search by Customer Category)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by customer category "<CustomerID>","<CustomerCategory>"
     And Logout
@@ -1756,7 +1756,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10454 @Regression @Nodata
   Scenario Outline: 125_Customer- (Search by PEP)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by PEP status "<CustomerID>","<CustomerCategory>","<PEPStatus>"
     And Logout
@@ -1767,7 +1767,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10475 @Regression
   Scenario Outline: 126_Customer- (Search by Sanctioned Status)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by sanctioned status "<CustomerID>","<SanctionedStatus>"
     And Logout
@@ -1778,7 +1778,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10495 @Regression
   Scenario Outline: 127_Customer- (Search by On Other Watchlist)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by on other watchlist "<CustomerID>","<OnOtherWatchlist>"
     And Logout
@@ -1789,7 +1789,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10515 @Regression
   Scenario Outline: 128_Customer- (Search by Bankrupt)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     Then Search customer by bankrupt status "<CustomerID>","<Bankrupt>"
     And Logout
@@ -1800,7 +1800,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10058 @Regression
   Scenario Outline: 129_Accounts- (Search by Account Name)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> accounts
     Then Search Account by Account Name "<AccountName>"
     And Logout
@@ -1811,7 +1811,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10109 @Regression
   Scenario Outline: 130_Accounts- (Search by Account Number)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> accounts
     Then Search account by account number "<accountNumber>"
     And Logout
@@ -1822,7 +1822,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10152 @Regression
   Scenario Outline: 131_Accounts- (Search by Customer Name)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> accounts
     Then Search Account by Customer Name "<CUSTOMER NAME>"
     And Logout
@@ -1833,7 +1833,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10192 @Regression
   Scenario Outline: 132_Accounts- (Search by Customer ID)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> accounts
     Then Search Account by Customer ID "<CUSTOMER ID>"
     And Logout
@@ -1844,7 +1844,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10230 @Regression
   Scenario Outline: 133_Accounts- (Search by Branch Name)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> accounts
     Then Search Account by Branch Name "<BranchName>"
     And Logout
@@ -1855,7 +1855,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10264 @Regression
   Scenario Outline: 134_Accounts- (Search by Sort Code)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> accounts
     Then Search Account by Sort Code "<Bank_Sort_Code>"
     And Logout
@@ -1866,7 +1866,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10298 @Regression @NoData
   Scenario Outline: 135_Accounts- (Search by Relationship Manager)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> accounts
     Then Search Account by Relationship Manager "<Relationship_Manager>"
     And Logout
@@ -1877,7 +1877,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10326 @Regression
   Scenario Outline: 136_Accounts- (Search by Account Type)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> accounts
     Then Search Account by Account Type "<Bank_Sort_Code>","<Account_Type>"
     And Logout
@@ -1888,7 +1888,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10354 @Regression
   Scenario Outline: 137_Accounts- (Search by Organization Unit)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> accounts
     Then Search Account by Organization Unit "<AccountNumber>","<ORGANIZATION_UNIT>"
     And Logout
@@ -1899,7 +1899,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10378 @Regression
   Scenario Outline: 138_Accounts- (Search by Open For)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> accounts
     Then Search Account by Open For "<Bank_Sort_Code>","<Open_For>"
     And Logout
@@ -1910,7 +1910,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10526 @Regression
   Scenario Outline: 139_Investigator L2_Alerts_Create Alert
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     Then Logout
@@ -1921,7 +1921,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10573 @Regression
   Scenario Outline: 140_Investigator L2_Alert_Link to  Current Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -1944,7 +1944,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10661 @Regression
   Scenario Outline: 141_Investigator_L2_Alert_Remove Document
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Navigate to content -> attached files
@@ -1958,7 +1958,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10759
   Scenario Outline: 142_Investigator_L2_Reopen Case
-    Given User logs into Netreveal Application"<UserName>"
+    Given User logs into NetReveal "<UserName>"
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -1972,7 +1972,7 @@ Feature: Validate the navigations of Netreveal application
     And Select group and matching user "<Group>","<MatchingUser>"
     Then Verify whether "Close Requested: Key Actions" is present
     And Logout
-    Given User logs into Netreveal Application"<UserName2>"
+    Given User logs into NetReveal "<UserName2>"
     When Navigate to group work -> all cases
     And Search by case ID and verify ""
     And Open case
@@ -1983,7 +1983,7 @@ Feature: Validate the navigations of Netreveal application
     And Fill mandatory action comment fields and click on save "Customer review not completed - referred to other Business Unit", "Customer Management not Reviewed", ""
     Then Verify whether "Closed: Key Actions" is present
     And Logout
-    Given User logs into Netreveal Application"<UserName3>"
+    Given User logs into NetReveal "<UserName3>"
     When Navigate to group work -> all cases
     And Search by case ID and verify ""
     And Open case
@@ -1998,7 +1998,7 @@ Feature: Validate the navigations of Netreveal application
   
   @NGTM-10090 @Regression
   Scenario Outline: 143_Investigator L2_AML Alerts_Create Alert
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     Then Logout
@@ -2009,7 +2009,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10135 @Regression
   Scenario Outline: 144_Investigator L2_AML Alert_Edit Alert
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     #When Navigate to group work -> all Alerts -> search all Alerts
@@ -2024,11 +2024,11 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10093 @Regression
   Scenario Outline: 145_Create Notifications for L2
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Click My Notifications
     And Send notification "<Name>","<SuccessMessage>"
     And Logout
-    And User logs into Netreveal Application PP L1UKUser
+    And User logs into NetReveal PP L1UKUser
     And Validate notification sent
     Then Logout
 
@@ -2038,7 +2038,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10142 @Regression
   Scenario Outline: 146_Investigator_L2_Assign Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -2059,7 +2059,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10182 @Regression
   Scenario Outline: 147_Investigator_L2_Assign Cases(Mass Action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by assigned to and verify "<AssignedTo>"
     And Filter case by case status "<CaseStatus>"
@@ -2073,11 +2073,11 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10518 @Regression
   Scenario Outline: 148_Delete Notifications for L2
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Click My Notifications
     And Send notification L2 "<Name>","<SuccessMessage>"
     And Validate notification sent
-    Then DeleteNotification "<SuccessMessage>"
+    Then Delete notification and verify response message "<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -2086,12 +2086,12 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10630 @Regression
   Scenario Outline: 149_Undelete notification for L2
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Click My Notifications
     And Send notification L2 "<Name>","<SuccessMessage>"
     And Validate notification sent
-    And DeleteNotification "<SuccessMessage>"
-    Then UnDeleteNotification "<SuccessMessage>"
+    And Delete notification and verify response message "<SuccessMessage>"
+    Then Undelete notification and verify response message "<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -2100,12 +2100,12 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10668 @Regression
   Scenario Outline: 150_Mark as UnRead for L2
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Click My Notifications
     And Send notification L2 "<Name>","<SuccessMessage>"
     And Validate notification sent
-    And ReadNotification
-    Then MarkNotificationAsUnRead
+    And Read notification
+    Then Mark notification as unread
     And Logout
 
     Examples: 
@@ -2114,11 +2114,11 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10705 @Regression
   Scenario Outline: 151_Mark as Read for L2
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Click My Notifications
     And Send notification L2 "<Name>","<SuccessMessage>"
     And Validate notification sent
-    Then ReadNotification
+    Then Read notification
     And Logout
 
     Examples: 
@@ -2127,7 +2127,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10738 @Regression
   Scenario Outline: 152_Quality Checker_Reopen (Case QA to Under Investigation)
-    Given User logs into Netreveal Application"<UserName>"
+    Given User logs into NetReveal "<UserName>"
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -2146,7 +2146,7 @@ Feature: Validate the navigations of Netreveal application
     And Fill mandatory action comment fields and click on save "Customer review not completed - referred to other Business Unit", "Customer Management not Reviewed", ""
     Then Verify whether "Closed: Key Actions" is present
     And Logout
-    Given User logs into Netreveal Application"<UserName3>"
+    Given User logs into NetReveal "<UserName3>"
     When Navigate to group work -> all cases
     And Search by case ID and verify ""
     And Open case
@@ -2162,12 +2162,12 @@ Feature: Validate the navigations of Netreveal application
   #note:caseID should not suppose to update
   @NGTM-10763
   Scenario Outline: 153_Investigator L2_QA Review Case (From Closed)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Close case "<CaseClosing_Reason>","<SuccessMessage>"
     And Logout
-    Then User logs into Netreveal Application PP QACheckUKUser
+    Then User logs into NetReveal PP QACheckUKUser
     And Navigate to group work -> all cases
     And Search case by case ID and verify "<CaseID>"
     And Open case
@@ -2180,12 +2180,12 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10749 @Regression
   Scenario Outline: 154_Jira Defect206_Quality Ckecker_AML Alert_Reopen (From ALert QA)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Close Alert as non suspicious
     And Logout
-    Then User logs into Netreveal Application PP QACheckUKUser
+    Then User logs into NetReveal PP QACheckUKUser
     And Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert
@@ -2199,7 +2199,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10769 @Regression
   Scenario Outline: 155_Investigator L2_ Assign Alert_Mass Action_Negative Script
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
     And Select three Alerts "<AlertID>"
@@ -2212,7 +2212,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10774 @Regression
   Scenario Outline: 156_Investigator L2_ Assign Alert_Key Actions_Negative Script
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
     And Open Alert
@@ -2225,7 +2225,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10757 @Regression
   Scenario Outline: 157_Investigator L2_Alert_Send Email (Single Action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Navigate to Alert contents email
@@ -2238,7 +2238,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10099 @Regression
   Scenario Outline: 158_L2 Investigator_Alert_TobeInvestigated
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by status "<CreatedBetween>","<ActiveInactive>","<AlertStatus>"
     And Open Alert
@@ -2251,7 +2251,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10143 @fix1
   Scenario Outline: 159_Investigator L2_Delete Disclosure
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all disclosures
     And Search disclosure by disclosure status "<DisclosureStatus>","<CreatedFrom>"
     Then Delete disclosure and verify "<SuccessMessage>"
@@ -2263,7 +2263,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10183 @up_wip
   Scenario Outline: 160_Investigator L2_Disclosure_Rework Disclosure
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all disclosures
     And Search disclosure by disclosure status "<DisclosureStatus>","<CreatedFrom>"
     Then Rework disclosure and change step 1 "<SuccessMessage>"
@@ -2275,7 +2275,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10221 @Regression
   Scenario Outline: 161_Investigator L2 _Case_Remove Document
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"    
     And Navigate to content -> attached files
@@ -2289,7 +2289,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10255 @Regression
   Scenario Outline: 162_Investigator L2_Change Case type_sub-type
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     Then Open case
@@ -2302,7 +2302,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10291
   Scenario Outline: 163_Investigator_Preview disclosure
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all disclosures
     And Search disclosure by disclosure status "<DisclosureStatus>","<CreatedFrom>"
     Then Preview disclosure "<SuccessMessage>"
@@ -2314,7 +2314,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10347 @Regression
   Scenario Outline: 164_Investigator L2_Alert_Reopen
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     And Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
     And Open Alert
@@ -2327,18 +2327,18 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10372 @Regression
   Scenario Outline: 165_Investigator L2_Alert_Reopen (Alert QA to Triage)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Close Alert as non suspicious
     And Logout
-    And User logs into Netreveal Application PP QACheckUKUser
+    And User logs into NetReveal PP QACheckUKUser
     And Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert
     And QA review
     And Logout
-    Then User logs into Netreveal Application PP SupervisorUKUser
+    Then User logs into NetReveal PP SupervisorUKUser
     And Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert
@@ -2351,7 +2351,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10479 @Regression
   Scenario Outline: 166_Investigator L2_Cases_Send Email (Single Action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Navigate to content -> email
@@ -2364,14 +2364,14 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10538 @Regression
   Scenario: 167_Investigator L2_Create Case_ Quick Create
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Create case from home page
     Then Quick create case from home page
     And Logout
 
   @NGTM-10631 @Regression
   Scenario Outline: 168_Investigator L2_Cases_Link a Customer (Single Action)_Via Tree View
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -2385,7 +2385,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10645 @Regression
   Scenario Outline: 169_Investigator L2_Cases_Send Email (Mass Action)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Select three cases
@@ -2398,7 +2398,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10657 @Regression
   Scenario Outline: 170_Investigator L2_Cases_Close (Case QA to Closed)_Negative Script
-    Given User logs into Netreveal Application"<UserName>"
+    Given User logs into NetReveal "<UserName>"
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -2424,7 +2424,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10669 @Regression
   Scenario Outline: 171_Investigator L2_Cases_QA Review_Negative Script
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -2437,7 +2437,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10694 @Regression
   Scenario Outline: 172_Investigator L2_Alert_Close(Alert QA to Close Non Suspicious)_Negative Script
-    Given User logs into Netreveal Application"<UserName>"
+    Given User logs into NetReveal "<UserName>"
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Click key action "Close as Non Suspicious"
@@ -2452,7 +2452,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10717 @Regression
   Scenario Outline: 173_Investigator L2_Alert_Link Associated Party to New Alert  Via Tree View
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
@@ -2472,7 +2472,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10750 @Regression
   Scenario Outline: 174_Investigator L2_Case_Add Document
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present

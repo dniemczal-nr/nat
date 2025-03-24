@@ -23,7 +23,7 @@ public class Hooks extends Common {
         Constants.accounts = "";
         Constants.transactions = "";
         Constants.currentUserRole = "";
-        Constants.CurrentUserName = "";
+        Constants.currentUsername = "";
         Constants.disclosureId = "";
         Constants.logout = "";
         Constants.associatedPartyName = "";

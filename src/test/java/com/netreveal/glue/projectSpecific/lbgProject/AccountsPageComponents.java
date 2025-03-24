@@ -538,7 +538,7 @@ public class AccountsPageComponents extends Common {
             String organizationUnit, String typeSubType, String successMessage) throws InterruptedException {
         Element.waitFor(2000);
         Element.scrolldown();
-        Element.javaScriptClick(CustomersPage.createCaseAcnt, "createNewCase");
+        Element.javaScriptClick(CustomersPage.createCaseOnNewAccount, "createNewCase");
         CreateCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 

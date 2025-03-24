@@ -2,7 +2,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10178 @Regression
   Scenario Outline: 001_Team Manager_Alert_Add Note
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
@@ -15,7 +15,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10216 @Regression
   Scenario Outline: 002_Team Manager_Case_Add Note
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Add note and verify "<AddNoteText>"
@@ -27,7 +27,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10251 @Regression
   Scenario Outline: 003_Team Manager_Alert_Remove Document
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
@@ -40,7 +40,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10288 @Regression
   Scenario Outline: 004_Team Manager_Case_Remove Document
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by case ID and verify "<CaseID>"
     And Navigate to content -> attached files
@@ -53,7 +53,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10094 @Regression
   Scenario Outline: 005_Team Manager_AML Alert_Assign (Alert Screen)
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
     And Open Alert
@@ -66,7 +66,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10137 @Regression
   Scenario Outline: 006_Team Manager_AML Alert_Assign (Search Alerts screen)
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
     And Select three Alerts "<AlertID>"
@@ -79,7 +79,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10146 @Regression
   Scenario Outline: 007_Team Manager_Case_Reopen
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -92,7 +92,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10186 @Regression
   Scenario Outline: 008_Team Manager_Cases_Add Document
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Navigate to content -> attached files
@@ -105,12 +105,12 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10045 @Regression
   Scenario Outline: 009_Team Manager_Case_Close(Close Requested)
-    Given User logs into Netreveal Application PP L1UKUser
+    Given User logs into NetReveal PP L1UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Request Close case "<Name>","<Groups>"
     And Logout
-    And User logs into Netreveal Application PP TeamMangerUKUserName
+    And User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -123,7 +123,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10141 @Regression
   Scenario Outline: 010_Team Manager_Case_Close
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -136,7 +136,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10219 @Regression
   Scenario Outline: 011_Team Manager_Case_Reopen(Case QA)
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     Then Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -149,13 +149,13 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10317 @Regression
   Scenario Outline: 012_Team Manager_Case_Information Received
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
     And Move case to Pending state
     And Logout
-    Then User logs into Netreveal Application PP TeamMangerUKUserName
+    Then User logs into NetReveal PP TeamMangerUKUsername
     And Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -168,7 +168,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10370 @Regression
   Scenario Outline: 013_Team Manager_Case_Move To Pending
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -181,7 +181,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10770 @Regression
   Scenario Outline: 014_Team Manager_Add Document Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
@@ -194,7 +194,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-12519 @Regression
   Scenario Outline: 015_Team Manager_Create (Add) Associated Party Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
@@ -207,7 +207,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-12771 @Regression
   Scenario Outline: 016_Team Manager_Send Email (single action) Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
@@ -220,7 +220,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-12772 @Regression
   Scenario Outline: 017_Team Manager_Send Email (mass action) Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Select three Alerts "<AlertID>"
@@ -233,7 +233,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13909 @Regression
   Scenario Outline: 018_Team Manager_Send Notification Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Send notification "<Name>","<SuccessMessage>"
     And Logout
@@ -244,7 +244,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13910 @Regression
   Scenario Outline: 019_Team Manager_Link Customer to New Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
@@ -257,7 +257,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13911 @Regression
   Scenario Outline: 020_Team Manager_Link Customer to Current Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
@@ -270,7 +270,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13912 @Regression
   Scenario Outline: 021_Team Manager_Link Account to New Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
@@ -283,14 +283,14 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13913 @Regression
   Scenario: 022_Team Manager_Link Account to Current Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to back office -> accounts
     And Link accounts to current alert Other User
     And Logout
 
   @NGTM-13914 @Regression
   Scenario Outline: 023_Team Manager_Link Transactions to New Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
@@ -303,7 +303,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13915 @Regression
   Scenario Outline: 024_Team Manager_Link Transactions to Current Alert (mass action) Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to back office -> transactions
     And LinkTransactionToCurrentAlert "<SuccessMessage>"
     And Logout
@@ -314,7 +314,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-14831 @Regression
   Scenario Outline: 025_Team Manager_Link Employee to New Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
@@ -327,7 +327,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15533 @Regression
   Scenario Outline: 026_Team Manager_Link Associated Party to Current Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
@@ -343,7 +343,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15534 @Regression
   Scenario Outline: 027_Team Manager_Link Associated Party to New Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
@@ -356,7 +356,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15535 @Regression
   Scenario Outline: 028_Team Manager_Unlink Customer from Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert
@@ -370,12 +370,12 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-15536 @Regression
   Scenario Outline: 029_Team Manager_Unlink Account from Alert Negative_Alert Workflow
     #commented below lines by BAE as data is created using testdata
-    #Given User logs into Netreveal Application PP L2UKUser
+    #Given User logs into NetReveal PP L2UKUser
     #When NavigateToMyWorkAndMyAlertsAndCreateAlert
     #And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert Reason>","<Reported By>","<Alert Type>","<Sub Category>","<Due Date>","<Bureau>",""
     #Then LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
     #And Logout
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert
@@ -388,7 +388,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15537 @Regression
   Scenario Outline: 030_Team Manager_Unlink Transaction from Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert
@@ -401,7 +401,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-14832 @Regression
   Scenario Outline: 031_Team Manager_Unlink Employee from Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert
@@ -415,12 +415,12 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-15538 @Regression
   Scenario Outline: 032_Team Manager_Unlink Associated Party from Alert Negative_Alert Workflow
     #commented below lines by BAE as data is created using testdata
-    #Given User logs into Netreveal Application PP L2UKUser
+    #Given User logs into NetReveal PP L2UKUser
     #When NavigateToMyWorkAndMyAlertsAndCreateAlert
     #And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert Reason>","<Reported By>","<Alert Type>","<Sub Category>","<Due Date>","<Bureau>"
     #Then LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
     #And Logout
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert
@@ -433,7 +433,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15539 @Regression
   Scenario Outline: 033_Team Manager Change Relationship Type Transaction Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert
@@ -446,7 +446,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15540 @Regression
   Scenario Outline: 034_Team Manager_Change Relationship Type Account Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert
@@ -459,7 +459,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15541 @Regression
   Scenario Outline: 035_Team Manager_Make Main Customer Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert
@@ -472,7 +472,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15990, @Regression
   Scenario Outline: 036_Team Manager_Cases_Change Case Type_Sub-Type
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -485,7 +485,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15991, @Regression
   Scenario Outline: 037_Team Manager_Cases_Add Associated Party
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -498,7 +498,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15992, @Regression
   Scenario Outline: 038_Team Manager_Case_ Link to Another Case_Single Action
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -511,7 +511,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15993, @Regression
   Scenario Outline: 039_Team Manager_Cases_Link Customer (Single Action)
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -524,7 +524,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15994 @Regression
   Scenario Outline: 040_Team Manager_Case_ Link to Another Case_Mass Action
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Select three cases
@@ -537,7 +537,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13921 @Regression
   Scenario Outline: 041_Team Manager_Cases_Link Customer to New Case (Single Action)
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to back office -> subjects -> customers
     And Search customer by customer ID "<CustomerID>"
     And Click through customer
@@ -550,7 +550,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13922 @Regression
   Scenario Outline: 042_Team Manager_Case_ Negative_Send Notification
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Send notification "<Name>","<SuccessMessage>"
     And Logout
@@ -561,7 +561,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15995 @Regression
   Scenario Outline: 043_Team Manager_Create Case_ Account Details_Cases_Negative
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to back office -> accounts
     And Search Account by Customer ID "<CUSTOMER ID>"
     And Open Account
@@ -574,7 +574,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-12777 @Regression
   Scenario Outline: 044_Team Manager_Case_ Negative_Send Email
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -588,7 +588,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-16741 @Regression
   Scenario Outline: 045_Team Manager_Cases_Link Customer(s) to Current Case (MassAction)
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to back office -> subjects -> customers
     And Search customer by customer name "<CUSTOMER_NAME>"
     And Select three customers from search result
@@ -601,7 +601,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-16742 @Regression @up_wip
   Scenario Outline: 046_Team Manager_Case_ Change Relationship_Associated Party
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by created between and verify "<CreatedBetween>"
     And Open case
@@ -614,7 +614,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-16743 @Regression
   Scenario Outline: 047_Team Manager_Case_ Change Relationship_Customer
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by case ID and verify "<CaseID>"
     And Open case
@@ -627,7 +627,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13931, @Regression
   Scenario Outline: 048_Team Manager_Cases_Link Account to New Case (Single Action)
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -640,7 +640,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-16744 @Regression
   Scenario Outline: 049_Team Manager_Case_ Change Relationship_Employee
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by case ID and verify "<CaseID>"
     And Open case
@@ -655,7 +655,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 050_Team Manager_Cases_Link Transaction to New Case (Single
     Action)
 
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to back office -> transactions
     And SearchTransactionByTransactionID "<TransactionID>"
     And ClickThroughTransaction
@@ -668,14 +668,14 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13936 @Regression
   Scenario: 051_Team Manager_Cases_Link Transaction(s) to New Case (MassAction)
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to back office -> transactions
     And LinkTransactionsoNewCase
     And Logout
 
   @NGTM-13937 @Regression
   Scenario Outline: 052_Team Manager_Cases_Link Transaction(s) to Current Case (MassAction)
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to back office -> transactions
     And LinkTransactionToCurrentCase "<SuccessMessage>"
     And Logout
@@ -688,7 +688,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 053_Team Manager_Cases_Link Transaction(s) to Existing Case (Mass
     Action)
 
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to back office -> transactions
     And LinkTransactionsoExistingCase "<SuccessMessage>"
     And Logout
@@ -699,7 +699,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-14837, @Regression
   Scenario Outline: 054_Team Manager_Cases_Link Employee to New Case (Single Action)
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
@@ -712,7 +712,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15996 @Regression
   Scenario Outline: 055_Team Manager_Cases_Link Customer(s) to New Case (MassAction)
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to back office -> subjects -> customers
     And Search customer by customer name "<CUSTOMER_NAME>"
     And Select three customers from search result
@@ -725,7 +725,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-14839 @Regression
   Scenario Outline: 056_Team Manager_Link Employee (Single Action) Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert
@@ -738,7 +738,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15558 @Regression
   Scenario Outline: 057_Team Manager_Make Main Employee Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert
@@ -752,7 +752,7 @@ Feature: Validate the navigations of Netreveal application
   ########################################################################################################################################
   @NGTM-10210 @Regression
   Scenario Outline: 058_Team Manager_Case_Add Note_Inactive
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Add note and verify "<AddNoteText>"
@@ -764,7 +764,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10245 @Regression
   Scenario Outline: 059_Team Manager_Case_Add Note_Inactive
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Add note and verify "<AddNoteText>"
@@ -776,7 +776,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10050 @Regression @up_wip
   Scenario Outline: 060_Team Manager_Assign Cases(Mass Action)
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by assigned to and verify "<AssignedTo>"
     And Filter case by case status "<CaseStatus>"
@@ -791,7 +791,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10102 @Regression1
   Scenario Outline: 061_Team Manager_Assign Case
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by assigned to and verify "<AssignedTo>"
     And Filter case by case status "<CaseStatus>"
@@ -807,7 +807,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10258 @Regression
   Scenario Outline: 062_Team Manager_Closed Non Suspicious_Reopen Alert
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
     And Open Alert

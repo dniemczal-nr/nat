@@ -145,7 +145,7 @@ public class CreateAlertPageComponents extends Common {
             Element.click(AllAlertsPage.buttonSave, "Save");
             String Name = name;
             if (name.equalsIgnoreCase("")) {
-                Name = Constants.CurrentUserName;
+                Name = Constants.currentUsername;
             }
             Element.enterText(AllAlertsPage.inputUserName, "User Name", Name);
             Element.click(AllAlertsPage.buttonSearch, "Search");

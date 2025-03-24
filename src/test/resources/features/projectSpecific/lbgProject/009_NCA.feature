@@ -3,7 +3,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LBGAML-25376 @LBGAML-19163 @Regression @Drop1
   Scenario Outline: TC001-Ability for NetReveal to provide a number of associated workflow statuses once disclosure submitted-1
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all disclosures
     Then Verify disclosures status field "NCA Rejected","Pending Submission","Submitted","Technical Status Request Failure","Technical Submission Failure" and "Reported and Closed"
     And Search disclosures "<CaseId>","<Status>" and verify disclosure status
@@ -14,8 +14,8 @@ Feature: Validate the navigations of Netreveal application
 
   @LBGAML-25376 @LBGAML-19163 @Regression @Drop1
   Scenario Outline: TC002-Ability for NetReveal to provide a number of associated workflow statuses once disclosure submitted-2
-    Given User logs into Netreveal Application lbgdev User
-    When Navigate To WorkflowConfigurator Workflows
+    Given User logs into NetReveal LbgDevUser
+    When Navigate to workflow configurator -> workflows
     And Filter Elements by "<ElementCode>"
     Then Verify the status codes "S_DISC_API_117","S_DISC_API_119","S_DISC_API_120" and "S_DISC_API_121"
 
@@ -26,7 +26,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
    @LBGAML-25608 @LBGAML-25371 @LBGAML-17217 @LBGAML-22977 @LBGAML-23024 @TMENDURE-19758 @Regression @Drop1 
   Scenario Outline: TC003-Limit reason for suspicion rationale to 8000 characters for Non-Consent case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -54,7 +54,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
    @LBGAML-25608 @LBGAML-25371 @LBGAML-17217 @LBGAML-22977 @LBGAML-23024 @TMENDURE-19758 @Regression @Drop1  
   Scenario Outline: TC003-Limit reason for suspicion rationale to 8000 characters for Associated Party (Non-Consent case)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -81,7 +81,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
    @LBGAML-25608 @LBGAML-25371 @LBGAML-17217 @LBGAML-22977 @LBGAML-23024 @TMENDURE-19758 @Regression @Drop1
   Scenario Outline: TC004-Limit reason for suspicion rationale to 8000 characters for Consent case
-    Given User logs into Netreveal Application PP Consent L2UKUser
+    Given User logs into NetReveal PP Consent L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -108,7 +108,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LBGAML-18263 @TMENDURE-20989 @Regression @Drop1
   Scenario Outline: TC005-Character limit for associated party email address to be reduced in disclosure for Non-Consent Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -139,7 +139,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LGAML-25351 @LBGAML-18245 @LBGAML-23982 @TMENDURE-20989 @Regression @Drop1
   Scenario Outline: TC006-Character limit for Customer email address to be reduced in disclosure_Customer Details Screen Changes for Non-Consent Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -169,7 +169,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LGAML-25351 @LBGAML-17212 @LBGAML-23953 @LBGAML-25605 @TMENDURE-19753 @Regression @Drop1 
   Scenario Outline: TC007-Current Address to be changed to dropdown for Main Party (Non-Consent Case)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -207,7 +207,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LBGAML-17213 @TMENDURE-19754 @Regression @Drop1 
   Scenario Outline: TC008-Current Address to be changed to dropdown for Associated Party (Non-Consent Case)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -245,7 +245,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Muthu  BAE
   @LGAML-25351 @LBGAML-17214 @TMENDURE-19755 @Regression @Drop1  
   Scenario Outline: TC009-Telephone Type to be Mandatory for_Personal/Non Personal Customers(Non-Consent Case)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -284,7 +284,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Muthu  BAE
   @LBGAML-17215 @TMENDURE-19755 @Regression @Drop1
   Scenario Outline: TC010-Telephone Type to be Mandatory for_Personal/Non Personal Associated Party(Non-Consent Case)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -323,7 +323,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Muthu  BAE
   @LBGAML-25373-1 @LBGAML-17206 @TMENDURE-19492 @Regression @Drop1 
   Scenario Outline: TC011 - Transgender option for Customer-1(AML - Manual SAR)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -351,7 +351,7 @@ Feature: Validate the navigations of Netreveal application
   #---------------------->  Author Muthu BAE
   @LBGAML-17207 @TMENDURE-19493 @Regression @Drop1 
   Scenario Outline: TC012 - Transgender option for AssociatedParty-1(AML - Manual SAR )
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<AssociatedPartyName>","<AssociatedPartyType>"
     And Delete existing data
@@ -379,7 +379,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LGAML-25351 @LBGAML-18199 @TMENDURE-20981 @Regression @Drop1Set2
   Scenario Outline: TC013-Nationality Field mandatory on Customer summary (Passport)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer "<CustomerID>","<CustomerType>"
     And Delete existing data
@@ -399,7 +399,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LGAML-25351 @LBGAML-18199 @TMENDURE-20981 @Regression @Drop1Set2
   Scenario Outline: TC014-Nationality Field mandatory on Customer and Associated party summary (Passport)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<AssociatedPartyName>","<AssociatedPartyType>"
     And Delete existing data
@@ -419,7 +419,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LGAML-25351 @LBGAML-17210 @TMENDURE-19496 @Drop1
   Scenario Outline: TC015 - Additions/Removals to Customer Address Type for personal/Non-Personal customers & Disclosure(Non-Consent Case)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -462,7 +462,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LGAML-25351 @LBGAML-17210 @TMENDURE-19496
   Scenario Outline: TC016 - Additions/Removals to Customer Address Type for personal/Non-Personal customers
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -478,7 +478,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LBGAML-17211 @TMENDURE-19497 @Drop1
   Scenario Outline: TC017 - Additions/Removals to Associated Parties Address Type for personal/Corporate & Disclosure(Non-Consent Case)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -520,7 +520,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LGAML-25351 @LBGAML-19252 @Regression @Drop1
   Scenario Outline: TC018 - Limit information brought to disclosure related to Utility Account, Vehicles, Passes and NHS information for Cusutomers personal\Non-personal
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -559,7 +559,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LBGAML-19252 @Drop1 @Regression
   Scenario Outline: TC019-Limit information brought to disclosure related to Utility Account, Vehicles, Passes and NHS information for Cusutomers personal\Non-personal
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -598,7 +598,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LBGAML-25371 @LBGAML-19243 @Regression @Drop1Set2 
   Scenario Outline: TC020-Ability to add information relating to 'funds to fraud ledger, 'UK Nexus Activity', and 'Funds to Overseas'
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -632,7 +632,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
  @LBGAML-25371 @LBGAML-19243 @Regression @Drop1Set2
   Scenario Outline: TC021-Ability to add information relating to 'funds to fraud ledger, 'UK Nexus Activity', and 'Funds to Overseas'
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -666,7 +666,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
  @LBGAML-25373 @LBGAML-18250 @TMENDURE-20994 @Regression @Drop1Set2 
   Scenario Outline: TC022-LEA Interest Related fields for Main Party in disclosures for Personal/Non-Personal customers
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -697,7 +697,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
   @LBGAML-25373 @LBGAML-18250 @TMENDURE-20994 @Regression @Drop1Set2  
   Scenario Outline: TC023-LEA Interest Related fields for Main Party in disclosures for Personal/Corporate Associated Parties
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -727,7 +727,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
  @LBGAML-25371-1 @LBGAML-19241 @Regression @Drop1
   Scenario Outline: TC024-Ability to add supporting information related to future specified activity_Scenario Personal/Non-Personal customers
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -771,7 +771,7 @@ Feature: Validate the navigations of Netreveal application
   #----------------------->Author Prasanth  BAE
  @LBGAML-25371 @LBGAML-19241 @Regression @Drop1
   Scenario Outline: TC025-Ability to add supporting information related to future specified activity_Scenario Personal/Corporate Parties
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -814,7 +814,7 @@ Feature: Validate the navigations of Netreveal application
   #---------------------->  Author Muthu BAE
   @LBGAML-19220 @TC-524889 @LBGAML-25377 @Regression @Drop1 @manual
   Scenario Outline: TC026 - Ability to initiate submission process in manual workflow (Customer)
-    Given User logs into Netreveal Application"<UserName>"
+    Given User logs into NetReveal "<UserName>"
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -830,7 +830,7 @@ Feature: Validate the navigations of Netreveal application
     And Verify "Submit Disclosure" is present and after submit "Pending Submission" action is present
     And Verify case audit log details "<UserName>"
     And Logout
-    Given User logs into Netreveal Application lbgdev User
+    Given User logs into NetReveal LbgDevUser
     And Navigate to group work -> all disclosures
     When Search disclosure
     Then Verify case audit log details "<UserName>"
@@ -844,7 +844,7 @@ Feature: Validate the navigations of Netreveal application
   #---------------------->  Author Muthu BAE
   @LBGAML-19220 @TC-524889 @LBGAML-25377 @Regression @Drop1
   Scenario Outline: TC027 - Ability to initiate submission process in manual workflow (Associated Party)
-    Given User logs into Netreveal Application"<UserName>"
+    Given User logs into NetReveal "<UserName>"
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -859,7 +859,7 @@ Feature: Validate the navigations of Netreveal application
     And Verify "Submit Disclosure" is present and after submit "Pending Submission" action is present
     And Verify case audit log details "<UserName>"
     And Logout
-    Given User logs into Netreveal Application lbgdev User
+    Given User logs into NetReveal LbgDevUser
     And Navigate to group work -> all disclosures
     When Search disclosure
     Then Verify case audit log details "<UserName>"
@@ -873,7 +873,7 @@ Feature: Validate the navigations of Netreveal application
   #---------------------->  Author Muthu BAE
  @LBGAML-25371 @LBGAML-19240 @TC-526373 @Regression @Drop1  
   Scenario Outline: TC028 - Ability to pick between defence requested and threshold variation for Personal/Non Personal Customers
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -910,7 +910,7 @@ Feature: Validate the navigations of Netreveal application
   #---------------------->  Author Muthu BAE
  @LBGAML-25371 @LBGAML-19240 @TC-526373 @Regression @Drop1 
   Scenario Outline: TC029 - Ability to pick between defence requested and threshold variation for Personal/Corporate Associated Parties
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -946,7 +946,7 @@ Feature: Validate the navigations of Netreveal application
   #---------------------->  Author Muthu BAE
   @LBGAML-25371 @LBGAML-19239 @TC-524874 @Regression @Drop1
   Scenario Outline: TC030 - Ability to pick between defence requested and threshold variation Personal/Non Personal Customers
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -980,7 +980,7 @@ Feature: Validate the navigations of Netreveal application
   #---------------------->  Author Muthu BAE
   @LBGAML-25371 @LBGAML-19239 @TC-524874 @Regression @Drop1
   Scenario Outline: TC031 - Ability to pick between defence requested and threshold variation Personal/Corporate Associated Parties
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1013,7 +1013,7 @@ Feature: Validate the navigations of Netreveal application
   #---------------------->  Author Muthu BAE
   @LBGAML-25373 @LBGAML-18252 @TMENDURE-20996 @Drop1
   Scenario Outline: TC032 - NCA - IsAlias Field for otherParty_1_Personal/Non Personal Customers
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link customer to case "<CustomerName>","<CustomerType>"
@@ -1047,7 +1047,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC033 - NCA - IsAlias Field for otherParty_2_Associated Party - Main Subject
     and Associated Party Personal/NonPersonal - Other Subject
 
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link associated party to case "<AssociatedPartyName>","<AssociatedPartyType>"
@@ -1076,8 +1076,8 @@ Feature: Validate the navigations of Netreveal application
 
   #---------------------->  Author Muthu BAE
   @LBGAML-25373 @LBGAML-18252 @TMENDURE-20996  @Drop1
-  Scenario Outline: TC034 - NCA - IsAlias Field for otherParty_3_CounterParty - Main Subject And CounterParty Personal/NonPersonal - Other Subject    Given User logs into Netreveal Application PP L2UKUser
-    Given User logs into Netreveal Application PP L2UKUser
+  Scenario Outline: TC034 - NCA - IsAlias Field for otherParty_3_CounterParty - Main Subject And CounterParty Personal/NonPersonal - Other Subject    Given User logs into NetReveal PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link counterparty to case "<CounterPartyName>"
@@ -1107,7 +1107,7 @@ Feature: Validate the navigations of Netreveal application
   #---------------------->  Author Muthu BAE
   @LBGAML-25373 @LBGAML-18252 @TMENDURE-20996  @Drop1
   Scenario Outline: TC035 - NCA - IsAlias Field for otherParty_4_Associated Party - Main Subject And Customer - Other Subject
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link associated party to case "<AssociatedPartyName>","<AssociatedPartyType>"
@@ -1141,7 +1141,7 @@ Feature: Validate the navigations of Netreveal application
   #Note the Subject Names (Personal /Non-Personal Customer) in the Search Results.
    @LBGAML-25608 @LBGAML-25371 @LBGAML-18257 @TMENDURE-21001 @Regression @Drop1
   Scenario Outline: TC036 - NCA - SAR ID New Mandatory Field for Personal and Non Personal Customers
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1170,7 +1170,7 @@ Feature: Validate the navigations of Netreveal application
 
    @LBGAML-25608 @LBGAML-25371 @LBGAML-18257 @TMENDURE-21001 @Regression @Drop1
   Scenario Outline: TC037 - NCA - SAR ID New Mandatory Field for Personal/Corporate AssociatedParties
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<AssociatedPartyName>","<AssociatedPartyType>"
     And Delete existing data
@@ -1200,7 +1200,7 @@ Feature: Validate the navigations of Netreveal application
   # Author by Chandra
   @LBGAML-18248 @TMENDURE-20992 @Regression @Drop1
   Scenario Outline: TC038 - PEP Related Fields for Personal Associated Parties-Disclosure_Screen_Changes
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<AssociatedPartyName>","<AssociatedPartyType>"
     And Delete existing data
@@ -1238,7 +1238,7 @@ And Logout
   # Author by Chandra
   @LBGAML-18248 @TMENDURE-20992
   Scenario Outline: TC039 - PEP Related Fields for Personal Associated Parties_CDD/KYC Screen Changes
-    Given User logs into Netreveal Application PP L1UKUser
+    Given User logs into NetReveal PP L1UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<AssociatedPartyName>","<AssociatedPartyType>"
     Then Verify "PEP" and "PEP Type" fields are present
@@ -1255,7 +1255,7 @@ And Logout
   #------------------------ Author Chandra BAE
   @LBGAML-25373 @LBGAML-17306 @TMENDURE-19760 @Regression @Drop1
   Scenario Outline: TC040-PEP Related Fields for Personal Customers_Disclosure Screen Changes.
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Create case from home page
     And Link customer to case "<CustomerID>","<CustomerType>"
     And Link customer to case "<CustomerID1>","<CustomerType>"
@@ -1292,7 +1292,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
   @LBGAML-25373 @LBGAML-17202 @TMENDURE-19487 @Regression @Drop2
   Scenario Outline: TC001- Nationality Field Mandatory for Passport for Customer - Personal
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1333,7 +1333,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
   @LBGAML-25373 @LBGAML-17202 @TMENDURE-19487 @Regression @Drop2
   Scenario Outline: TC002-Nationality Field Mandatory for Passport for IFS Customer - Personal
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1366,7 +1366,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
   @LBGAML-25373 @LBGAML-17203 @Regression @Drop2
   Scenario Outline: TC003- Nationality Field Mandatory for Passport for Associated Party - Personal
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1406,7 +1406,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
    @LBGAML-25390-0 @LBGAML-19882
   Scenario Outline: TC004-Restrict the number of other parties that can be added to a disclosure to 50_1_l2uk
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search "<CustomerId>","<CustomerType>" and select 52 from that list
     And Create case for selected customer "<CaseType>","<Consent>"
@@ -1433,7 +1433,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
    @LBGAML-25390-0 @LBGAML-19882
   Scenario Outline: TC005-Restrict the number of other parties that can be added to a disclosure to 50_2_l1uk
-    Given User logs into Netreveal Application PP L1UKUser
+    Given User logs into NetReveal PP L1UKUser
     When Navigate to back office -> subjects -> customers
     And Search "<CustomerId>","<CustomerType>" and select 52 from that list
     And Create case for selected customer "<CaseType>","<Consent>"
@@ -1452,7 +1452,7 @@ And Logout
     When Mass validate subject
     And Approve disclosure and validate status "<SuccessMessage>"
     And Logout
-    And User logs into Netreveal Application PP L2UKUser
+    And User logs into NetReveal PP L2UKUser
     And Navigate to group work -> all disclosures
     And Search disclosure
     And Send disclosure file to NCA "<SuccessMessage>"
@@ -1464,7 +1464,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
   @LBGAML-25390-0 @LBGAML-19882
   Scenario Outline: TC006-Restrict the number of other parties that can be added to a disclosure to 50_3_l1uk
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search "<CustomerId>","<CustomerType>" and select 40 from that list
     And Create case for selected customer "<CaseType>","<Consent>"
@@ -1486,7 +1486,7 @@ And Logout
     When Mass validate subject
     And Approve disclosure and validate status "<SuccessMessage>"
     And Logout
-    And User logs into Netreveal Application PP L2UKUser
+    And User logs into NetReveal PP L2UKUser
     And Navigate to group work -> all disclosures
     And Search disclosure
     And Send disclosure file to NCA "<SuccessMessage>"
@@ -1498,7 +1498,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
   @LBGAML-25373 @LBGAML-20465 @Regression @Drop2
   Scenario Outline: TC007-Ability to include up to 3 nationalities in Edit Personal Subject, and disclose them for Personal Customer-1
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1530,7 +1530,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
   @LBGAML-25373 @LBGAML-20465 @Regression @Drop2
   Scenario Outline: TC008-Ability to include up to 3 nationalities in Edit Personal Subject, and disclose them for Personal Associated Parties-2
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1562,7 +1562,7 @@ And Logout
   ###Author Muthu BAE ###
   @LBGAML-25373 @LBGAML-17200 @TMENDURE-19485 @Regression @Drop2 @Reg2
   Scenario Outline: TC009-Telephone Type to be Mandatory for_Personal/Non Personal Customers(Non-Consent Case)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1611,7 +1611,7 @@ And Logout
  @LBGAML-25371-2 @LBGAML-20244 @Regression @Drop2 @Reg2 
   Scenario Outline: TC-010 NCA Prohibited act values provided in the report must be
     correct for the legislation the report is submitted under -Customer_1
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1640,7 +1640,7 @@ And Logout
  @LBGAML-25371-2 @LBGAML-20244 @Regression @Drop2 @Reg2 
   Scenario Outline: Tc-011 NCA Prohibited act values provided in the report must be
     correct for the legislation the report is submitted under -Customer_1
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<AssociatedPartyName>","<AssociatedPartyType>"
     And Delete existing data
@@ -1666,7 +1666,7 @@ And Logout
 
  @LBGAML-25371 @LBGAML-18256 @TMENDURE-21000 @Regression @Drop2 @Reg2
   Scenario Outline: Tc-012 New Summary Reason For Suspicion Textbox_1
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1688,7 +1688,7 @@ And Logout
 
  @LBGAML-25371 @LBGAML-18256 @TMENDURE-21000 @Regression @Drop2 @Reg2
   Scenario: TC-013 NCA - New Summary Reason For Suspicion Textbox_2_Admin User
-    Given User logs into Netreveal Application PP AdminUserName
+    Given User logs into NetReveal PP QACheckUKUser
     When Navigate to administration -> maintenance -> lookup list
     And Verify disclosure summary element is present
 
@@ -1696,7 +1696,7 @@ And Logout
  @LBGAML-25371 @LBGAML-19242 @Regression @Drop2 @Reg2
   Scenario Outline: TC-014 Ability to add supporting information related to criminal/terrorist property - Disclosure Changes _1
     Disclosure Changes _1
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<AssociatedPartyName>","<AssociatedPartyType>"
     And Delete existing data
@@ -1729,7 +1729,7 @@ And Logout
 
  @LBGAML-25371 @LBGAML-19242 @Regression @Drop2 @Reg2
   Scenario Outline: TC-015 Ability to add supporting information related to criminal/terrorist property - 'Location Type' = 'Address' - Add
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1768,7 +1768,7 @@ And Logout
 
  @LBGAML-25371 @LBGAML-19242 @Regression @Drop2 @Reg2 
   Scenario Outline: TC-016 Ability to add supporting information related to criminal/terrorist property - 'Location Type' = 'Address' - Edit
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1806,7 +1806,7 @@ And Logout
 
  @LBGAML-25371 @LBGAML-19242 @Regression @Drop2 @Reg2 
   Scenario Outline: TC-017 Ability to add supporting information related to criminal/terrorist property - 'Location Type' = 'Account' - Add
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1846,7 +1846,7 @@ And Logout
 
  @LBGAML-25371 @LBGAML-19242 @Regression @Drop2 @Reg2 
   Scenario Outline: TC018- Ability to add supporting information related to criminal/terrorist property - 'Location Type' = 'Account' - Edit
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1884,7 +1884,7 @@ And Logout
 
  @LBGAML-25371 @LBGAML-19242 @Regression @Drop2 @Reg2  
   Scenario Outline: TC019- Ability to add supporting information related to criminal/terrorist property -  'Location Type' = 'Description' - Add
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1914,7 +1914,7 @@ And Logout
 
  @LBGAML-25371 @LBGAML-19242 @Regression @Drop2 @Reg2
   Scenario Outline: TC020- Ability to add supporting information related tocriminal/terrorist property - 'Location Type' = 'Description' - Edit
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -1952,7 +1952,7 @@ And Logout
 
    @LGAML-25351 @LBGAML-19251 @Tc-526583 @Regression @Drop2 @Reg2 
   Scenario Outline: TC021- 'Tax Reference' field to be pulled through to disclosure- Customer/Associated Party- Personal
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -2001,7 +2001,7 @@ And Logout
 
    @LBGAML-25390 @LBGAML-18259 @TMENDURE-21003 @Regression @Drop2 @Reg2
   Scenario Outline: TC022- NCA Control for partyInformation for legalEntity- AssociatedParty
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -2042,7 +2042,7 @@ And Logout
 
    @LBGAML-25390 @LBGAML-18259 @TMENDURE-21003 @Regression @Drop2 @Reg2 
   Scenario Outline: TC023- NCA Control for partyInformation for legalEntity- Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -2084,7 +2084,7 @@ And Logout
 
    @LBGAML-25587 @LBGAML-25392 @LBGAML-19879 @LBGAML-23798 @Regression @Drop2 @Reg2 
   Scenario Outline: TC024-New main party manual transactions section_1_Main party manual transaction_3D(ADD)
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -2218,7 +2218,7 @@ And Logout
 
  @LBGAML-25392 @LBGAML-19879 @Regression @Drop2 @Reg2 
   Scenario Outline: TC025-New main party manual transactions section_1_Main party manual transaction_3D(Edit)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -2344,7 +2344,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
    @LBGAML-25373 @LBGAML-21372 @Regression @Drop3
   Scenario Outline: TC001- Include Other Party Subject ID on Other Party Edit Screen (step 2)-Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -2374,7 +2374,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
   @LBGAML-25373 @LBGAML-21372 @Regression @Drop3 
   Scenario Outline: TC002- Include Other Party Subject ID on Other Party Edit Screen (step 2)-Associate Party
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -2406,7 +2406,7 @@ And Logout
   ##Author MUTHU
   @LBGAML-25587 @LBGAML-25392-1 @LBGAML-19877 @TC-531545 @LBGAML-23798 @Regression @Drop3 
   Scenario Outline: TC-03-New main party transactions section 3B
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Create case from home page
     And LinkTransactionsToCaseUsingId "<TransactionID>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"case"
@@ -2540,7 +2540,7 @@ And Logout
 
  @LBGAML-25392 @LBGAML-19878 @TC-53005 @Regression @Drop3 
   Scenario Outline: TC004-New main party manual accounts section_1_Add, Edit and Remove Account Entries(3C)ADD
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -2643,7 +2643,7 @@ And Logout
 
  @LBGAML-25392 @LBGAML-19878 @TC-53005 @Regression @Drop3 
   Scenario Outline: TC005-New main party manual accounts section_1_ Edit (3C)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
      When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -2754,7 +2754,7 @@ And Logout
 
  @LBGAML-25392-1 @LBGAML-19876 @LBGAML-23080 @TC-532128 @Regression @Drop3 
   Scenario Outline: TC006-New main party accounts section_1_Main Party Account (3A)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link accounts to case "ACC-AT-10101002","<SuccessMessage>"
@@ -2861,7 +2861,7 @@ And Logout
 
    @LBGAML-25394 @LBGAML-19244 @TC-531879 @Regression @Drop3 
   Scenario Outline: TC007- RTF to include new section for Defence values_1_DAML
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -2896,7 +2896,7 @@ And Logout
 
    @LBGAML-25394 @LBGAML-19244 @TC-531879 @Regression @Drop3 
   Scenario Outline: TC008- RTF to include new section for Defence values_2_DATF
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -2931,7 +2931,7 @@ And Logout
 
    @LBGAML-25394 @LBGAML-19244 @TC-531879 @Regression @Drop3 
   Scenario Outline: TC009- RTF to include new section for Defence values_3_Threshold Variation
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -2954,7 +2954,7 @@ And Logout
 
   @LBGAML-25394  @LBGAML-21013 @TC-531739  @Drop3-1 @rerun
   Scenario Outline: TC010- Create API RTF Template_4a_18252(Alias - Customer)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data 
@@ -2990,7 +2990,7 @@ And Logout
 
    @LBGAML-25394-1 @LBGAML-21013 @TC-531739  @Drop3 @rerun
   Scenario Outline: TC011- Create API RTF Template_4b_18252(Alias - Associated Party)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<AssociatedPartyName>","<AssociatedPartyType>"
     And Verify "<AssociatedPartyName1"> as "Alias" and "<AssociatedPartyName2>" as "Unknown"
@@ -3024,7 +3024,7 @@ And Logout
 
    @LBGAML-25394 @LBGAML-21013 @TC-531739  @Drop3-1 @rerun
   Scenario Outline: TC012 - Create API RTF Template_4c_18252(Alias - Counterparties)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> counterparties
     And Search by counterparty ID "<CounterPartyName>"
     And Verify "<CounterPartyName1"> as "Alias" and "<CounterPartyName2>" as "Unknown"
@@ -3059,7 +3059,7 @@ And Logout
 
   @LBGAML-19881  @LBGAML-25396 @Regression @Drop3 
   Scenario Outline: TC013 -_Logic to bring in main party accounts and main party transactions to the disclosure_3_New main party accounts section_Calculate turnover details to accounts.
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link accounts to case "ACC-AT-10101050","<SuccessMessage>"
@@ -3088,7 +3088,7 @@ And Logout
 
   @LBGAML-19881  @LBGAML-25396 @Regression @Drop3  @LBGAML-23674 @LBGAML-25396 
   Scenario Outline: TC014 -Logic to bring in main party accounts and main party transactions to the disclosure_1_2 Accounts 2 customer not shared between each other_Disclosure on Main Account Subject
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link accounts to case "<AccountId>","<SuccessMessage>"
@@ -3103,7 +3103,7 @@ And Logout
 
   @LBGAML-19881  @LBGAML-25396 @Regression @Drop3 
   Scenario Outline: TC015 -Logic to bring in main party accounts and main party transactions to the disclosure_1_Account 2 customer_Disclosure on Secondary Account Subject
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link customer to case "CUST-CT-10101050","<SuccessMessage>"
@@ -3118,7 +3118,7 @@ And Logout
 
   @LBGAML-25394  @LBGAML-19880 @TC-53005 @Regression @Drop3 
   Scenario Outline: TC016-Two new sections within RTF for accounts and transactions reflective of the new fields that need to be in_2_Step3C_Manual Account
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3148,7 +3148,7 @@ And Logout
 
    @LBGAML-25394 @LBGAML-19880 @Regression @Drop3 
   Scenario Outline: TC017-Two new sections within RTF for accounts and transactions reflective of the new fields that need to be in_1_Step3D_Manual Transaction
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3176,7 +3176,7 @@ And Logout
 
   @LBGAML-19258 @LBGAML-23077 @LBGAML-23065 @LBGAML-25605  @LBGAML-25604 @Regression @Drop3 @Reg2 @test
   Scenario Outline: TC018- Ability to add information to 'Identity' on subject summary screen and pull through to disclosure- Customer- Personal_1
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3223,7 +3223,7 @@ And Logout
 
   @LBGAML-19258 @LBGAML-23065  @LBGAML-25604 @Regression @Drop3 @Reg2 
   Scenario Outline: TC019- Ability to add information to 'Identity' on subject summary screen and pull through to disclosure- Customer- Personal_1
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3272,37 +3272,37 @@ And Logout
   #----------------------->Author Prasanth  BAE
   @LBGAML-20104 @Drop4
   Scenario: TC001-NCA Workflow and Process Permissions_1_Non Admin Users
-    Given User logs into Netreveal Application PP L1UKUser
+    Given User logs into NetReveal PP L1UKUser
     Then Verify disclosures: resend NCA file is not present in group work menu
     When Logout
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     Then Verify disclosures: resend NCA file is not present in group work menu
     When Logout
-    Given User logs into Netreveal Application PP Consent L2UKUser
+    Given User logs into NetReveal PP Consent L2UKUser
     Then Verify disclosures: resend NCA file is not present in group work menu
     When Logout
-    Given User logs into Netreveal Application CBL1User
+    Given User logs into NetReveal CBL1User
     Then Verify disclosures: resend NCA file is not present in group work menu
     When Logout
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     Then Verify disclosures: resend NCA file is not present in group work menu
     When Logout
-    Given User logs into Netreveal Application PP TechOpsManagerUKUser
+    Given User logs into NetReveal PP TechOpsManagerUKUser
     Then Verify disclosures: resend NCA file is not present in group work menu
     When Logout
-    Given User logs into Netreveal Application PP SupervisorUKUser
+    Given User logs into NetReveal PP SupervisorUKUser
     Then Verify disclosures: resend NCA file is not present in group work menu
     When Logout
-    Given User logs into Netreveal Application PP QACheckUKUser
+    Given User logs into NetReveal PP QACheckUKUser
     Then Verify disclosures: resend NCA file is not present in group work menu
     When Logout
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     Then Verify disclosures: resend NCA file is not present in group work menu
 
   #----------------------->Author Prasanth  BAE
    @LBGAML-25390 @LBGAML-19253 @Drop4
   Scenario Outline: TC002 - Exclude http(s)://, ftp(s):// or file:// at subject detail screen and when submitting a disclosure for Personal/Non-personal  Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3359,7 +3359,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
    @LBGAML-25390 @LBGAML-19253 @Drop4
   Scenario Outline: TC003 - Exclude http(s)://, ftp(s):// or file:// at subject detail screen and when submitting a disclosure for Personal/Corporate Associated Party
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3416,7 +3416,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
    @LBGAML-25390 @LBGAML-21651 @Drop4
   Scenario Outline: TC004-Email addresses to be validated to ensure in correct format-Personal/Non-Personal Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3451,7 +3451,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
   @LBGAML-25390  @LBGAML-21651 @Drop4
   Scenario Outline: TC005-Email addresses to be validated to ensure in correct format-Personal/Corporate Associated Parties
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3486,7 +3486,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
  @LBGAML-25351 @LBGAML-20567 @Drop4
   Scenario Outline: TC006-Email addresses to be validated to ensure in correct format-Personal/Non-Personal Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3523,7 +3523,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
   @LBGAML-25351 @LBGAML-20567 @Drop4
   Scenario Outline: TC007-Email addresses to be validated to ensure in correct format-Personal/Non-Personal Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3560,7 +3560,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
   @LGAML-25351 @LBGAML-20463 @Drop4
   Scenario Outline: TC008-NCA Addresses need to have mandatory fields Personal/Non-Personal Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3597,7 +3597,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
   @LBGAML-20463 @Drop4
   Scenario Outline: TC009-IP address field to be pulled through to the disclosure for Personal/Non-Personal Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3635,7 +3635,7 @@ And Logout
   #----------------------->Author Muthu BAE
    @LBGAML-25390 @LBGAML-19883 @Drop4 
   Scenario Outline: TC010-Restrict the number of accounts that can be added to a disclosure to 50_1_L2_Approve
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link accounts to case "<AccountNumber>","<SuccessMessage>"
@@ -3651,11 +3651,11 @@ And Logout
     And Validate other information
     And Validate reporting details ""
     And Validate reason
-    And Add 50 values in "ManualAccounts"
-    Then Verify Error "<Message>" is displayed
-    And Delete 2 values in "ManualAccounts","Approve"
-    Then Verify Error "<Message>" is displayed
-    And Delete 5 values in "ManualAccounts","Approve"
+    And Add 50 values in "ManualAccounts" section
+    Then Process disclosure and verify error message "<Message>"
+    And Delete 2 values in section "ManualAccounts","Approve"
+    Then Process disclosure and verify error message "<Message>"
+    And Delete 5 values in section "ManualAccounts","Approve"
     And Approve disclosure and validate status "<SuccessMessage>"
     And Send disclosure file to NCA "<SuccessMessage>"
    And Logout
@@ -3666,7 +3666,7 @@ And Logout
   #----------------------->Author Muthu BAE
    @LBGAML-25390 @LBGAML-19883  @Drop4 
   Scenario Outline: TC011-Restrict the number of accounts that can be added to a disclosure to 50_2_L1_Send For Approval
-    Given User logs into Netreveal Application PP L1UKUser
+    Given User logs into NetReveal PP L1UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link accounts to case "<Account>","<SuccessMessage>"
@@ -3682,11 +3682,11 @@ And Logout
     And Validate other information
     And Validate reporting details ""
     And Validate reason
-    And Add 50 values in "ManualAccounts"
-    Then Verify Error "<Message>" is displayed
-    And Delete 3 values in "ManualAccounts","SendForApproval"
-    Then Verify Error "<Message>" is displayed
-    And Delete 2 values in "ManualAccounts","SendForApproval"
+    And Add 50 values in "ManualAccounts" section
+    Then Process disclosure and verify error message "<Message>"
+    And Delete 3 values in section "ManualAccounts","SendForApproval"
+    Then Process disclosure and verify error message "<Message>"
+    And Delete 2 values in section "ManualAccounts","SendForApproval"
     And Approve disclosure and validate status "<SuccessMessage>"
     And Send disclosure file to NCA "<SuccessMessage>"
      And Logout
@@ -3697,14 +3697,14 @@ And Logout
   #----------------------->Author Muthu BAE
    @LBGAML-25390-0 @LBGAML-19884  @Drop4 
   Scenario Outline: TC012-Restrict the number of transactions that can be added to a disclosure to 50_1_L2_Approve
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     When LinkTransactionsToCaseUsingName "<CustomerName>","<SuccessMessage>"
     And Select 52 Transaction In Listview and Link to Current"case"
-    And UnlinkCounterparty
+    And Unlink counterparty
     When Create disclosure
-    And EditAdditionalSubject
+    And Edit additional subject
     And Validate reporting source "<Bank_Sort_Code>"
     And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
     And Validate address details
@@ -3712,11 +3712,11 @@ And Logout
     And Validate other information
     And Validate reporting details ""
     And Validate reason
-    Then Verify Error "<Message>" is displayed
-    And Delete 5 values in "3BTransaction","Approve"
-    And Add 5 values in "ManualTransaction"
-    Then Verify Error "<Message>" is displayed
-    And Delete 10 values in "3BTransaction","Approve"
+    Then Process disclosure and verify error message "<Message>"
+    And Delete 5 values in section "3BTransaction","Approve"
+    And Add 5 values in "ManualTransaction" section
+    Then Process disclosure and verify error message "<Message>"
+    And Delete 10 values in section "3BTransaction","Approve"
     And Approve disclosure and validate status "<SuccessMessage>"
     And Send disclosure file to NCA "<SuccessMessage>"
  And Logout
@@ -3727,14 +3727,14 @@ And Logout
   #----------------------->Author Muthu BAE
    @LBGAML-25390-0 @LBGAML-19884  @Drop4 
   Scenario Outline: TC013-Restrict the number of transactions that can be added to a disclosure to 50_L1_Send For Approval
-    Given User logs into Netreveal Application PP L1UKUser
+    Given User logs into NetReveal PP L1UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     When LinkTransactionsToCaseUsingName "<CustomerName>","<SuccessMessage>"
     And Select 52 Transaction In Listview and Link to Current"case"
-    And UnlinkCounterparty
+    And Unlink counterparty
     When Create disclosure
-    And EditAdditionalSubject
+    And Edit additional subject
     And Validate reporting source "<Bank_Sort_Code>"
     And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
     And Validate address details
@@ -3742,11 +3742,11 @@ And Logout
     And Validate other information
     And Validate reporting details ""
     And Validate reason
-    Then Verify Error "<Message>" is displayed
-    And Delete 5 values in "3BTransaction","SendForApproval"
-    And Add 5 values in "ManualTransaction"
-    Then Verify Error "<Message>" is displayed
-    And Delete 10 values in "3BTransaction","SendForApproval"
+    Then Process disclosure and verify error message "<Message>"
+    And Delete 5 values in section "3BTransaction","SendForApproval"
+    And Add 5 values in "ManualTransaction" section
+    Then Process disclosure and verify error message "<Message>"
+    And Delete 10 values in section "3BTransaction","SendForApproval"
     And Approve disclosure and validate status "<SuccessMessage>"
     And Send disclosure file to NCA "<SuccessMessage>"
 And Logout
@@ -3757,7 +3757,7 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-22159  @Drop4
   Scenario Outline: TC014-LBGAML-19881_Logic to bring in main party accounts and main party transactions to the disclosure_3_2 Accounts 2 customer not shared between each other_CB Transactions_Disclosure on Main Account Subject
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3770,7 +3770,7 @@ And Logout
     When LinkTransactionsToCaseUsingId "<Transaction2>","CB"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
     When Create disclosure
-    And verify "Step3B" validate is displayed
+    And Verify step 3B "Step3B" ***validate*** message is displayed
     And Validate reporting source "<Bank_Sort_Code>"
     And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
     When Validate subject details for other customer "<CustomerType>"
@@ -3795,7 +3795,7 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-22159 @Drop4
   Scenario Outline: TC015-Logic to bring in main party accounts and main party transactions to the disclosure_1_2 Accounts 2 customer not shared between each other_Domestic Transaction_Disclosure on Main Account Subject
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -3807,7 +3807,7 @@ And Logout
     When LinkTransactionsToCaseUsingId "<CBTransaction1>","CB"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
     When Create disclosure
-    And verify "Step3B" validate is displayed
+    And Verify step 3B "Step3B" ***validate*** message is displayed
     And Validate reporting source "<Bank_Sort_Code>"
     And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
     When Validate subject details for other customer "<CustomerType>"
@@ -3818,7 +3818,7 @@ And Logout
     And Validate reason
     And "Main Party Transaction","Main Party Account Information" and "Other Party Account Information" are displayed in "Add" "3b"
     And Fields "Original Amount","Origination Currency","Transaction Date/Time","Transaction Type","Payment Card Number","Debit/Credit","ISIN","ISIN Exchange","Other Party Subject","Other Party Subject ID","Further Information" are present
-    And verify Mass validate functionality for Transactions is not present
+    And Verify mass validate functionality for transactions is not present
     #And verify TransactionType value are same
     And Select "Type 5 FI Name, Acc. Name, IBAN, BIC (opt.) and Customer Ref. No. (opt.)" and verify enabled fields
     And Without entering any value verify "<ErrorMessage>"
@@ -3834,7 +3834,7 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-25373 @LBGAML-19247  @Drop4
   Scenario Outline: TC016-IP address field to be pulled through to the disclosure for Personal Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link customer to case "<CustomerID>","<SuccessMessage>"
@@ -3843,15 +3843,15 @@ And Logout
     And Link associated party to case "<AssociatedPartyName1>","Non-Personal"
     And Link counterparty to case "<CounterParty>"
     When Create disclosure
-    And verify "IPv4" field is limited with 50 characters
-    And verify "IP Date/Time","IPv4 Address","IPv6 Address" fields are present
-    When Enter "<value1>"and"<date>" in IPv4 Address field and verify "<ErrorMessage>"
-    When Enter "<value2>"and"<Null>" in IPv4 Address field and verify "<ErrorMessage2>"
-    When Enter "<value2>"and"<date>" in IPv4 Address field and verify "<SuccessMessage>"
-    And verify "IPv6" field is limited with 200 characters
-    When Enter "<value3>"and"<date>" in IPv6 Address field and verify "<ErrorMessage>"
-    When Enter "<value4>"and"<Null>" in IPv6 Address field and verify "<ErrorMessage2>"
-    When Enter "<value4>"and"<date>" in IPv6 Address field and verify "<SuccessMessage>"
+    And Verify "IPv4" field is limited to 50 characters
+    And Verify "IP Date/Time","IPv4 Address","IPv6 Address" fields are present
+    When Enter ipv "<value1>" and date "<date>" in IPv4 address field and verify message "<ErrorMessage>"
+    When Enter ipv "<value2>" and date "<Null>" in IPv4 address field and verify message "<ErrorMessage2>"
+    When Enter ipv "<value2>" and date "<date>" in IPv4 address field and verify message "<SuccessMessage>"
+    And Verify "IPv6" field is limited to 200 characters
+    When Enter ipv "<value3>" and date "<date>" in IPv6 address field and verify message "<ErrorMessage>"
+    When Enter ipv "<value4>" and date "<Null>" in IPv6 address field and verify message "<ErrorMessage2>"
+    When Enter ipv "<value4>" and date "<date>" in IPv6 address field and verify message "<SuccessMessage>"
     And Validate reporting source "<Bank_Sort_Code>"
     And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
     When Validate subject details for other customer "<CustomerType>"
@@ -3872,32 +3872,32 @@ And Logout
   #----------------------->Author Muthu BAE
    @LBGAML-25390 @LBGAML-19250  @Drop4 
   Scenario Outline: TC017-System to adhere to MaxItems limits for disclosures set by NCA-Personal Customer L1
-    Given User logs into Netreveal Application PP L1UKUser
+    Given User logs into NetReveal PP L1UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
-    And 4"Passport"in AddItem and select"<Country>","<Value>"
-    And 11"DrivingLicence"in AddItem and select"<Country>","<Value>"
-    And 11"Address"in AddItem and select"<Country>","<Value>"
-    And 4"AddOtherItemStandard"in other standard and select"<OfficialIDCard>","<Value>"
-    And 6"AddOtherItemStandard"in other standard and select"<NIN>","<Value>"
-    And 2"AddOtherItemStandard"in other standard and select"Taxpayer ID number","<Value>"
-    And 11"PhoneNumber"in AddItem and select"Personal","<Value>"
-    And 11"EmailAddress"in AddItem and select"","<Email>"
-    And 11"AddOtherItemStandard"in other standard and select"Website Address","<Value>"
+    And Add 4 items as "Passport" and select country of issue and number value "<Country>","<Value>"
+    And Add 11 items as "DrivingLicence" and select country of issue and number value "<Country>","<Value>"
+    And Add 11 items as "Address" and select country of issue and number value "<Country>","<Value>"
+    And Add 4 items as other (standard) and select "<OfficialIDCard>", "<Value>" as information type and value
+    And Add 6 items as other (standard) and select "<NIN>", "<Value>" as information type and value
+    And Add 2 items as other (standard) and select "Taxpayer ID number", "<Value>" as information type and value
+    And Add 11 items as "PhoneNumber" and select country of issue and number value "Personal","<Value>"
+    And Add 11 items as "EmailAddress" and select country of issue and number value "","<Email>"
+    And Add 11 items as other (standard) and select "Website Address", "<Value>" as information type and value
     When Link new case "<CaseType>","<CASE_DESCRIPTION>","<Consent>"
     #And Link customer to case "<CustomerName2>","<SuccessMessage>"
     And Create disclosure
-    Then Verify Hint Icon and Values are present
-    And verify 11 updated "DrivingLicense" "<CustomerType>"reflected in Disclosure
-    And verify 4 updated "Passport" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "Address" "<CustomerType>"reflected in Disclosure
-    And verify 2 updated "Tax Reference" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "Phone Number" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "Email Address" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "WebAddress" "<CustomerType>"reflected in Disclosure
-    And verify 4 updated "Official ID Card" "<CustomerType>"reflected in Disclosure
-    And verify 6 updated "National Insurance Number" "<CustomerType>"reflected in Disclosure
+    Then Verify hint icon and values are present
+    And Verify 11 updated "DrivingLicense" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 4 updated "Passport" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "Address" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 2 updated "Tax Reference" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "Phone Number" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "Email Address" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "WebAddress" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 4 updated "Official ID Card" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 6 updated "National Insurance Number" item types for "<CustomerType>" customer type are reflected in disclosure
     And Validate reporting source "<Bank_Sort_Code>"
     And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
     When Validate subject details for other customer "<CustomerType>"
@@ -3907,25 +3907,25 @@ And Logout
     And Validate other information
     And Validate reason
     And Mass validate subject
-    Then verify Error "<message>"
-    And Delete 2"Address" "<CustomerType>"in Disclosure
-    Then verify Error "<message1>"
-    When Delete 1"DrivingLicence" "<CustomerType>"in Disclosure
-    Then verify Error "<message2>"
-    And Delete 1"Passport" "<CustomerType>"in Disclosure
-    Then verify Error "<message3>"
-    And Delete 1"Official ID Card" "<CustomerType>"in Disclosure
-    Then verify Error "<message4>"
-    And Delete 1"National Insurance Number" "<CustomerType>"in Disclosure
-    Then verify Error "<message5>"
-    And Delete 1"Tax Reference" "<CustomerType>"in Disclosure
-    Then verify Error "<message6>"
-    And Delete 1"Phone Number" "<CustomerType>"in Disclosure
-    Then verify Error "<message8>"
-    And Delete 1"Email Address" "<CustomerType>"in Disclosure
-    Then verify Error "<message7>"
-    And Delete 1"WebAddress" "<CustomerType>"in Disclosure
-    Then verify Error "<SuccessMessage>"
+    Then Process disclosure and verify error message "<message>"
+    And Delete 2 "Address" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message1>"
+    When Delete 1 "DrivingLicence" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message2>"
+    And Delete 1 "Passport" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message3>"
+    And Delete 1 "Official ID Card" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message4>"
+    And Delete 1 "National Insurance Number" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message5>"
+    And Delete 1 "Tax Reference" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message6>"
+    And Delete 1 "Phone Number" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message8>"
+    And Delete 1 "Email Address" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message7>"
+    And Delete 1 "WebAddress" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<SuccessMessage>"
     And Approve disclosure and validate status "<SuccessMessage>"
    And Logout
     #And Send disclosure file to NCA "<SuccessMessage>"
@@ -3937,32 +3937,32 @@ And Logout
   #----------------------->Author Muthu BAE
    @LBGAML-25390 @LBGAML-19250  @Drop4 
   Scenario Outline: TC018-System to adhere to MaxItems limits for disclosures set by NCA-Personal Customer L2
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
-    And 11"DrivingLicence"in AddItem and select"<Country>","<Value>"
-    And 4"Passport"in AddItem and select"<Country>","<Value>"
-    And 11"Address"in AddItem and select"<Country>","<Value>"
-    And 11"PhoneNumber"in AddItem and select"Personal","<Value>"
-    And 11"EmailAddress"in AddItem and select"","<Email>"
-    And 4"AddOtherItemStandard"in other standard and select"<OfficialIDCard>","<Value>"
-    And 6"AddOtherItemStandard"in other standard and select"<NIN>","<Value>"
-    And 2"AddOtherItemStandard"in other standard and select"Taxpayer ID number","<Value>"
-    And 11"AddOtherItemStandard"in other standard and select"Website Address","<Value>"
+    And Add 11 items as "DrivingLicence" and select country of issue and number value "<Country>","<Value>"
+    And Add 4 items as "Passport" and select country of issue and number value "<Country>","<Value>"
+    And Add 11 items as "Address" and select country of issue and number value "<Country>","<Value>"
+    And Add 11 items as "PhoneNumber" and select country of issue and number value "Personal","<Value>"
+    And Add 11 items as "EmailAddress" and select country of issue and number value "","<Email>"
+    And Add 4 items as other (standard) and select "<OfficialIDCard>", "<Value>" as information type and value
+    And Add 6 items as other (standard) and select "<NIN>", "<Value>" as information type and value
+    And Add 2 items as other (standard) and select "Taxpayer ID number", "<Value>" as information type and value
+    And Add 11 items as other (standard) and select "Website Address", "<Value>" as information type and value
     When Link new case "<CaseType>","<CASE_DESCRIPTION>","<Consent>"
     #And Link customer to case "<CustomerName2>","<SuccessMessage>"
     And Create disclosure
-    Then Verify Hint Icon and Values are present
-    And verify 11 updated "DrivingLicense" "<CustomerType>"reflected in Disclosure
-    And verify 4 updated "Passport" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "Address" "<CustomerType>"reflected in Disclosure
-    And verify 2 updated "Tax Reference" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "Phone Number" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "Email Address" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "WebAddress" "<CustomerType>"reflected in Disclosure
-    And verify 4 updated "Official ID Card" "<CustomerType>"reflected in Disclosure
-    And verify 6 updated "National Insurance Number" "<CustomerType>"reflected in Disclosure
+    Then Verify hint icon and values are present
+    And Verify 11 updated "DrivingLicense" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 4 updated "Passport" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "Address" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 2 updated "Tax Reference" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "Phone Number" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "Email Address" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "WebAddress" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 4 updated "Official ID Card" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 6 updated "National Insurance Number" item types for "<CustomerType>" customer type are reflected in disclosure
     And Validate reporting source "<Bank_Sort_Code>"
     And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
     When Validate subject details for other customer "<CustomerType>"
@@ -3972,25 +3972,25 @@ And Logout
     And Validate other information
     And Validate reason
     And Mass validate subject
-    Then verify Error "<message>"
-    And Delete 2"Address" "<CustomerType>"in Disclosure
-    Then verify Error "<message1>"
-    When Delete 1"DrivingLicence" "<CustomerType>"in Disclosure
-    Then verify Error "<message2>"
-    And Delete 1"Passport" "<CustomerType>"in Disclosure
-    Then verify Error "<message3>"
-    And Delete 1"Official ID Card" "<CustomerType>"in Disclosure
-    Then verify Error "<message4>"
-    And Delete 1"National Insurance Number" "<CustomerType>"in Disclosure
-    Then verify Error "<message5>"
-    And Delete 1"Tax Reference" "<CustomerType>"in Disclosure
-    Then verify Error "<message6>"
-    And Delete 1"Phone Number" "<CustomerType>"in Disclosure
-    Then verify Error "<message8>"
-    And Delete 1"Email Address" "<CustomerType>"in Disclosure
-    Then verify Error "<message7>"
-    And Delete 1"WebAddress" "<CustomerType>"in Disclosure
-    Then verify Error "<SuccessMessage>"
+    Then Process disclosure and verify error message "<message>"
+    And Delete 2 "Address" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message1>"
+    When Delete 1 "DrivingLicence" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message2>"
+    And Delete 1 "Passport" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message3>"
+    And Delete 1 "Official ID Card" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message4>"
+    And Delete 1 "National Insurance Number" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message5>"
+    And Delete 1 "Tax Reference" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message6>"
+    And Delete 1 "Phone Number" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message8>"
+    And Delete 1 "Email Address" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message7>"
+    And Delete 1 "WebAddress" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<SuccessMessage>"
     And Approve disclosure and validate status "<SuccessMessage>"
  And Logout
     #And Send disclosure file to NCA "<SuccessMessage>"
@@ -4002,32 +4002,32 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-25390  @LBGAML-19250 @Drop4 
   Scenario Outline: TC019-System to adhere to MaxItems limits for disclosures set by NCA-Personal Associated Party l2
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
-    And 4"Passport"in AddItem and select"<Countryofissue>","<Value>"
-    And 11"DrivingLicence"in AddItem and select"<Countryofissue>","<Value>"
-    And 12"Address"in AddItem and select"<Countryofissue>","<Value>"
-    And 4"AddOtherItemStandard"in other standard and select"<OfficialIDCard>","<Value>"
-    And 6"AddOtherItemStandard"in other standard and select"<NIN>","<Value>"
-    And 2"AddOtherItemStandard"in other standard and select"Taxpayer ID number","<Value>"
-    And 11"PhoneNumber"in AddItem and select"Personal","<Value>"
-    And 11"EmailAddress"in AddItem and select"","<Email>"
-    And 11"AddOtherItemStandard"in other standard and select"Website Address","<Value>"
+    And Add 4 items as "Passport" and select country of issue and number value "<Countryofissue>","<Value>"
+    And Add 11 items as "DrivingLicence" and select country of issue and number value "<Countryofissue>","<Value>"
+    And Add 12 items as "Address" and select country of issue and number value "<Countryofissue>","<Value>"
+    And Add 4 items as other (standard) and select "<OfficialIDCard>", "<Value>" as information type and value
+    And Add 6 items as other (standard) and select "<NIN>", "<Value>" as information type and value
+    And Add 2 items as other (standard) and select "Taxpayer ID number", "<Value>" as information type and value
+    And Add 11 items as "PhoneNumber" and select country of issue and number value "Personal","<Value>"
+    And Add 11 items as "EmailAddress" and select country of issue and number value "","<Email>"
+    And Add 11 items as other (standard) and select "Website Address", "<Value>" as information type and value
     When Link associated party to new case "<CaseType>","<Consent>"
     #And Link associated party to case "<CustomerName2>","<CustomerType>"
     And Create disclosure
-    Then Verify Hint Icon and Values are present
-    And verify 11 updated "DrivingLicense" "<CustomerType>"reflected in Disclosure
-    And verify 4 updated "Passport" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "Address" "<CustomerType>"reflected in Disclosure
-    And verify 2 updated "Tax Reference" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "Phone Number" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "Email Address" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "WebAddress" "<CustomerType>"reflected in Disclosure
-    And verify 4 updated "Official ID Card" "<CustomerType>"reflected in Disclosure
-    And verify 6 updated "National Insurance Number" "<CustomerType>"reflected in Disclosure
+    Then Verify hint icon and values are present
+    And Verify 11 updated "DrivingLicense" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 4 updated "Passport" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "Address" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 2 updated "Tax Reference" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "Phone Number" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "Email Address" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "WebAddress" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 4 updated "Official ID Card" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 6 updated "National Insurance Number" item types for "<CustomerType>" customer type are reflected in disclosure
     And Validate reporting source "<Bank_Sort_Code>"
     And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
     When Validate subject details for other customer "<CustomerType>"
@@ -4037,25 +4037,25 @@ And Logout
     And Validate other information
     And Validate reason
     And Mass validate subject
-    Then verify Error "<message>"
-    And Delete 3"Address" "<CustomerType>"in Disclosure
-    Then verify Error "<message1>"
-    When Delete 1"DrivingLicence" "<CustomerType>"in Disclosure
-    Then verify Error "<message2>"
-    And Delete 1"Passport" "<CustomerType>"in Disclosure
-    Then verify Error "<message3>"
-    And Delete 1"Official ID Card" "<CustomerType>"in Disclosure
-    Then verify Error "<message4>"
-    And Delete 1"National Insurance Number" "<CustomerType>"in Disclosure
-    Then verify Error "<message5>"
-    And Delete 1"Tax Reference" "<CustomerType>"in Disclosure
-    Then verify Error "<message6>"
-    And Delete 1"Phone Number" "<CustomerType>"in Disclosure
-    Then verify Error "<message8>"
-    And Delete 1"Email Address" "<CustomerType>"in Disclosure
-    Then verify Error "<message7>"
-    And Delete 1"WebAddress" "<CustomerType>"in Disclosure
-    Then verify Error "<SuccessMessage>"
+    Then Process disclosure and verify error message "<message>"
+    And Delete 3 "Address" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message1>"
+    When Delete 1 "DrivingLicence" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message2>"
+    And Delete 1 "Passport" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message3>"
+    And Delete 1 "Official ID Card" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message4>"
+    And Delete 1 "National Insurance Number" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message5>"
+    And Delete 1 "Tax Reference" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message6>"
+    And Delete 1 "Phone Number" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message8>"
+    And Delete 1 "Email Address" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message7>"
+    And Delete 1 "WebAddress" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<SuccessMessage>"
     And Approve disclosure and validate status "<SuccessMessage>"
  And Logout
     #And Send disclosure file to NCA "<SuccessMessage>"
@@ -4067,32 +4067,32 @@ And Logout
   #----------------------->Author Muthu BAE
    @LBGAML-25390 @LBGAML-19250  @Drop4 
   Scenario Outline: TC020-System to adhere to MaxItems limits for disclosures set by NCA-Personal Associated Party l1
-    Given User logs into Netreveal Application PP L1UKUser
+    Given User logs into NetReveal PP L1UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
-    And 11"DrivingLicence"in AddItem and select"<Countryofissue>","<Value>"
-    And 4"Passport"in AddItem and select"<Countryofissue>","<Value>"
-    And 12"Address"in AddItem and select"<Countryofissue>","<Value>"
-    And 11"PhoneNumber"in AddItem and select"Personal","<Value>"
-    And 11"EmailAddress"in AddItem and select"","<Email>"
-    And 4"AddOtherItemStandard"in other standard and select"<OfficialIDCard>","<Value>"
-    And 6"AddOtherItemStandard"in other standard and select"<NIN>","<Value>"
-    And 2"AddOtherItemStandard"in other standard and select"Taxpayer ID number","<Value>"
-    And 11"AddOtherItemStandard"in other standard and select"Website Address","<Value>"
+    And Add 11 items as "DrivingLicence" and select country of issue and number value "<Countryofissue>","<Value>"
+    And Add 4 items as "Passport" and select country of issue and number value "<Countryofissue>","<Value>"
+    And Add 12 items as "Address" and select country of issue and number value "<Countryofissue>","<Value>"
+    And Add 11 items as "PhoneNumber" and select country of issue and number value "Personal","<Value>"
+    And Add 11 items as "EmailAddress" and select country of issue and number value "","<Email>"
+    And Add 4 items as other (standard) and select "<OfficialIDCard>", "<Value>" as information type and value
+    And Add 6 items as other (standard) and select "<NIN>", "<Value>" as information type and value
+    And Add 2 items as other (standard) and select "Taxpayer ID number", "<Value>" as information type and value
+    And Add 11 items as other (standard) and select "Website Address", "<Value>" as information type and value
     When Link associated party to new case "<CaseType>","<Consent>"
     #And Link associated party to case "<CustomerName2>","<CustomerType>"
     And Create disclosure
-    Then Verify Hint Icon and Values are present
-    And verify 11 updated "DrivingLicense" "<CustomerType>"reflected in Disclosure
-    And verify 4 updated "Passport" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "Address" "<CustomerType>"reflected in Disclosure
-    And verify 2 updated "Tax Reference" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "Phone Number" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "Email Address" "<CustomerType>"reflected in Disclosure
-    And verify 11 updated "WebAddress" "<CustomerType>"reflected in Disclosure
-    And verify 4 updated "Official ID Card" "<CustomerType>"reflected in Disclosure
-    And verify 6 updated "National Insurance Number" "<CustomerType>"reflected in Disclosure
+    Then Verify hint icon and values are present
+    And Verify 11 updated "DrivingLicense" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 4 updated "Passport" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "Address" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 2 updated "Tax Reference" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "Phone Number" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "Email Address" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 11 updated "WebAddress" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 4 updated "Official ID Card" item types for "<CustomerType>" customer type are reflected in disclosure
+    And Verify 6 updated "National Insurance Number" item types for "<CustomerType>" customer type are reflected in disclosure
     And Validate reporting source "<Bank_Sort_Code>"
     And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
     When Validate subject details for other customer "<CustomerType>"
@@ -4102,25 +4102,25 @@ And Logout
     And Validate other information
     And Validate reason
     And Mass validate subject
-    Then verify Error "<message>"
-    And Delete 3"Address" "<CustomerType>"in Disclosure
-    Then verify Error "<message1>"
-    When Delete 1"DrivingLicence" "<CustomerType>"in Disclosure
-    Then verify Error "<message2>"
-    And Delete 1"Passport" "<CustomerType>"in Disclosure
-    Then verify Error "<message3>"
-    And Delete 1"Official ID Card" "<CustomerType>"in Disclosure
-    Then verify Error "<message4>"
-    And Delete 1"National Insurance Number" "<CustomerType>"in Disclosure
-    Then verify Error "<message5>"
-    And Delete 1"Tax Reference" "<CustomerType>"in Disclosure
-    Then verify Error "<message6>"
-    And Delete 1"Phone Number" "<CustomerType>"in Disclosure
-    Then verify Error "<message8>"
-    And Delete 1"Email Address" "<CustomerType>"in Disclosure
-    Then verify Error "<message7>"
-    And Delete 1"WebAddress" "<CustomerType>"in Disclosure
-    Then verify Error "<SuccessMessage>"
+    Then Process disclosure and verify error message "<message>"
+    And Delete 3 "Address" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message1>"
+    When Delete 1 "DrivingLicence" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message2>"
+    And Delete 1 "Passport" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message3>"
+    And Delete 1 "Official ID Card" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message4>"
+    And Delete 1 "National Insurance Number" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message5>"
+    And Delete 1 "Tax Reference" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message6>"
+    And Delete 1 "Phone Number" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message8>"
+    And Delete 1 "Email Address" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<message7>"
+    And Delete 1 "WebAddress" item types for customer type "<CustomerType>" in disclosure
+    Then Process disclosure and verify error message "<SuccessMessage>"
     And Approve disclosure and validate status "<SuccessMessage>"
  And Logout
     #And Send disclosure file to NCA "<SuccessMessage>"
@@ -4132,28 +4132,28 @@ And Logout
   #----------------------->Author Muthu BAE
    @LBGAML-25390 @LBGAML-20711 @Drop4 
   Scenario Outline: TC021-Legal Entity ukVATNumber Pattern Requirement-Non-Personal - Associated Party_IFS
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Create1CorporateAssociatedParty "<AssociatedPartyCompanyName>","<AssociatedPartyTaxNumber>","<VATNumber>","<AssociatedPartyPrimaryActvity>"
-    Then verify "<errormessage>"
+    Then Verify response message "<errormessage>"
     And Create1CorporateAssociatedParty "<AssociatedPartyCompanyName>","<AssociatedPartyTaxNumber>","<VATNumber2>","<AssociatedPartyPrimaryActvity>"
-    Then verify "<SuccessMessage>"
+    Then Verify response message "<SuccessMessage>"
     And Search associated party "<CustomerName2>","<CustomerType>"
-    When Enter "<VATNumber>" in VAT Number and verify "<errormessage>"
-    When Enter "<VATNumber2>" in VAT Number and verify "<SuccessMessage>"
+    When Enter "<VATNumber>" in VAT number and verify "<errormessage>"
+    When Enter "<VATNumber2>" in VAT number and verify "<SuccessMessage>"
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
-    When Enter "<VATNumber>" in VAT Number and verify "<errormessage>"
-    When Enter "<VATNumber2>" in VAT Number and verify "<SuccessMessage>"
+    When Enter "<VATNumber>" in VAT number and verify "<errormessage>"
+    When Enter "<VATNumber2>" in VAT number and verify "<SuccessMessage>"
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link associated party to case "<CustomerName2>","<CustomerType>"
     And Link associated party to case "<CustomerName2>","<CustomerType>"
     And Create disclosure
-    When Enter "<VATNumber>" in VAT Number and verify "<errormessage>" in Discloure for "Main"
-    When Enter "<VATNumber2>" in VAT Number and verify "<SuccessMessage>" in Discloure for "Main"
-    When Enter "<VATNumber>" in VAT Number and verify "<errormessage>" in Discloure for "Other"
-    When Enter "<VATNumber2>" in VAT Number and verify "<SuccessMessage>" in Discloure for "Other"
+    When Enter "<VATNumber>" in VAT number and verify "<errormessage>" in disclosure for subject type "Main"
+    When Enter "<VATNumber2>" in VAT number and verify "<SuccessMessage>" in disclosure for subject type "Main"
+    When Enter "<VATNumber>" in VAT number and verify "<errormessage>" in disclosure for subject type "Other"
+    When Enter "<VATNumber2>" in VAT number and verify "<SuccessMessage>" in disclosure for subject type "Other"
     And Validate reporting source "<Bank_Sort_Code>"
     When Validate reporting details "<RequestDefence>"
     And Validate address details
@@ -4171,18 +4171,18 @@ And Logout
   #Below scenario need to add database also 
    @LBGAML-25390 @LBGAML-21149  @Drop5
   Scenario Outline: If more than one link between one customer and a Main Customer, Create disclosure errors when both subjects are linked to the Case
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
-    And verify source data by checking the Related As field cannot be edited
-    And verify link "<CustomerName1>" and "<ErrorMessage1>" is displayed
-    And verify link "<CustomerName3>" and "<SuccessMessage>" is displayed
+    And Verify source data by checking the related as field cannot be edited
+    And Verify customer is linked "<CustomerName1>" and "<ErrorMessage1>" is displayed
+    And Verify customer is linked "<CustomerName3>" and "<SuccessMessage>" is displayed
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName1>","<CustomerType>"
     And Delete existing data
-    And verify link "<CustomerName>" and "<ErrorMessage1>" is displayed
-    And verify link "<CustomerName3>" and "<SuccessMessage>" is displayed
+    And Verify customer is linked "<CustomerName>" and "<ErrorMessage1>" is displayed
+    And Verify customer is linked "<CustomerName3>" and "<SuccessMessage>" is displayed
     And Logout
     Examples: 
       | CustomerName | CustomerName1 | SuccessMessage                         | CustomerName3   | CustomerID       | CustomerID1      | ErrorMessage                                         | ErrorMessage1                                                                        |
@@ -4192,7 +4192,7 @@ And Logout
   #----------------------->Author Prasanth  BAE
   @LBGAML-23118  @LBGAML-25587 @Regression @drop5
   Scenario Outline: TC001-NCA Data Validation Removals/Additions - Functional Changes_Disclosure Narrative
-    Given User logs into Netreveal Application"l2investigatoruk","Password1"
+    Given User logs into NetReveal "l2investigatoruk","Password1"
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -4220,7 +4220,7 @@ And Logout
 
   @LBGAML-21355 @TC-536579 @drop5
   Scenario Outline: Creating case from Associated party summary screen doesn't lead to Case details screen
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Delete existing data
@@ -4241,7 +4241,7 @@ And Logout
 
   @LBGAML-23344 @TC-537718 @TC-537718  @LBGAML-25396 @drop5
   Scenario Outline: CR - IBAN mapping is not correct when it comes to CB_transactions_CB Transactions_Disclosure on Main Subject as Originator
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Create case from home page
     And LinkTransactionsToCaseUsingId "<TransactionID>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
@@ -4251,11 +4251,11 @@ And Logout
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
     And LinkTransactionsToCaseUsingId "<TransactionID3>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    And select "<MainSubject>" and create disclosure
-    And verify "Step3B" validate is displayed
-    And Type dropdown field is not populated any value in transaction
+    And Select main subject "<MainSubject>" and create disclosure
+    And Verify step 3B "Step3B" ***validate*** message is displayed
+    And Type dropdown field is not populated by any value in transaction
     And IBAN field is not populated with any value
-    And otherAccountReference field is populated with Originator IBAN/Account RefNumber
+    And Verify other account reference field is populated with originator IBAN/account reference number
     And Validate reporting source "<Bank_Sort_Code>"
     And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
     When Validate subject details for other customer "<CustomerType1>"
@@ -4273,7 +4273,7 @@ And Logout
 
   @LBGAML-23344 @TC-537718 @TC-537718 @LBGAML-20155  @LBGAML-25396 @drop5
   Scenario Outline: CR - IBAN mapping is not correct when it comes to CB_transactions_CB Transactions_Disclosure on Main Subject as Beneficiary
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Create case from home page
     And LinkTransactionsToCaseUsingId "<TransactionID>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
@@ -4283,11 +4283,11 @@ And Logout
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
     And LinkTransactionsToCaseUsingId "<TransactionID3>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    And select "<MainSubject>" and create disclosure
-    And verify "Step3B" validate is displayed
-    And Type dropdown field is not populated any value in transaction
+    And Select main subject "<MainSubject>" and create disclosure
+    And Verify step 3B "Step3B" ***validate*** message is displayed
+    And Type dropdown field is not populated by any value in transaction
     And IBAN field is not populated with any value
-    And otherAccountReference field is populated with Originator IBAN/Account RefNumber
+    And Verify other account reference field is populated with originator IBAN/account reference number
     And Delete main party in "Add","3A"
     And Delete main party in "Add","3A"
     And Validate reporting source "<Bank_Sort_Code>"
@@ -4307,17 +4307,17 @@ And Logout
 
   @LBGAML-23299 @TMENDURE-32697 @TC-537600  @LBGAML-25396 @drop5
   Scenario Outline: Disclosure screen CB_transactions Main party account and other party account showing same IBAN details
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Create case from home page
     And LinkTransactionsToCaseUsingId "<TransactionID>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
     And LinkTransactionsToCaseUsingId "<TransactionID1>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    And select "<MainSubject>" and create disclosure
-    And verify "Step3B" validate is displayed
-    And Type dropdown field is not populated any value in transaction
+    And Select main subject "<MainSubject>" and create disclosure
+    And Verify step 3B "Step3B" ***validate*** message is displayed
+    And Type dropdown field is not populated by any value in transaction
     And IBAN field is not populated with any value
-    And otherAccountReference field is populated with Originator IBAN/Account RefNumber
+    And Verify other account reference field is populated with originator IBAN/account reference number
     And Validate reporting source "<Bank_Sort_Code>"
     And Validate subject details "<CustomerType1>","<KnownLEAInterest>","<LEAInterestLocation>"
     When Validate subject details for other customer "<CustomerType>"
@@ -4336,17 +4336,17 @@ And Logout
 
   @LBGAML-23299 @TMENDURE-32697 @TC-537600  @LBGAML-25396 @drop5
   Scenario Outline: Disclosure screen CB_transactions Main party account and other party account showing same IBAN details
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Create case from home page
     And LinkTransactionsToCaseUsingId "<TransactionID>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
     And LinkTransactionsToCaseUsingId "<TransactionID1>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    And select "<MainSubject>" and create disclosure
-    And verify "Step3B" validate is displayed
-    And Type dropdown field is not populated any value in transaction
+    And Select main subject "<MainSubject>" and create disclosure
+    And Verify step 3B "Step3B" ***validate*** message is displayed
+    And Type dropdown field is not populated by any value in transaction
     And IBAN field is not populated with any value
-    And otherAccountReference field is populated with Originator IBAN/Account RefNumber
+    And Verify other account reference field is populated with originator IBAN/account reference number
     And Validate reporting source "<Bank_Sort_Code>"
     And Validate subject details "<CustomerType1>","<KnownLEAInterest>","<LEAInterestLocation>"
     When Validate subject details for other customer "<CustomerType>"
@@ -4365,13 +4365,13 @@ And Logout
   
   @LBGAML-24122 @TMENDURE-34512 @Regression @Sprint-117
   Scenario Outline: Linked Status Reported and closed_1_Auto
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     When Navigate to my work -> my Alerts -> create Alert
     And Create Alert and verify "<Alert_Description>","<CaseType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
-    And UpdateFMBookEntity
-    And ToBeInvestigated
+    And Update FM book entity value
+    And Move Alert to To Be Investigated
     And Link to new case "<SuccessMessage>"
     And Link associated party to case "<CustomerName>","<CustomerType>"
     And Create disclosure
@@ -4388,10 +4388,10 @@ And Logout
     And Send disclosure file to NCA "<SuccessMessage>"
 	And Verify disclosure status "<DisclosureStatus>"
 	And Logout
-	Given User logs into Netreveal Application lbgdev User
+	Given User logs into NetReveal LbgDevUser
 	 When Navigate to group work -> all disclosures
     And Search disclosure by disclosure ID ""
-    And Update "<SARID>"
+    And Update SAR ID "<SARID>"
 	And Verify disclosure status "Reported and Closed"
 	And Verify Alert status "Linked"
    
@@ -4405,7 +4405,7 @@ And Logout
   #---------------Author Prasanth BAE
   @LBGAML-20296 @LBGAML-20296 @drop6
   Scenario Outline: Close as non suspicious - key action is missing
-    Given User logs into Netreveal Application"l2investigatorfmuk","Password1"
+    Given User logs into NetReveal "l2investigatorfmuk","Password1"
     When Navigate to my work -> my Alerts -> create Alert
     And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     Then Verify close as non suspicious key action is present "<Reason>","<>"
@@ -4417,7 +4417,7 @@ And Logout
   #---------------Author Muthu BAE
    @LBGAML-25583 @LBGAML-20152 @drop6
   Scenario Outline: 003_Investigator L1_Alert_Link Associated Party to New Alert
-    Given User logs into Netreveal Application"<UserName>"
+    Given User logs into NetReveal "<UserName>"
     When Navigate to my work -> my Alerts -> create Alert
     And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
     And Link associated party to case "<CustomerName1>","<CustomerType>"
@@ -4432,7 +4432,7 @@ And Logout
   #---------------Author Muthu BAE
   @LBGAML-25583  @LBGAML-20152 @drop6
   Scenario Outline: 003_Investigator L1_Alert_Link Associated Party to New Alert
-    Given User logs into Netreveal Application"<UserName>"
+    Given User logs into NetReveal "<UserName>"
     When Navigate to back office -> subjects -> associated parties
     And Search associated party "<CustomerName>","<CustomerType>"
     And Quick create Alert from home page
@@ -4446,10 +4446,10 @@ And Logout
   #---------------Author Muthu BAE
   @LBGAML-10796 @drop6
   Scenario Outline: [INTERNAL] - Case Action "Update Consent" can override INITIAL_CONSENT_TIMESTAMP of linked alert
-    Given User logs into Netreveal Application"<UserName>"
+    Given User logs into NetReveal "<UserName>"
     When Navigate to my work -> my Alerts -> create Alert
     And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
-    Given User logs into Netreveal Application"<UserName1>","<Password>"
+    Given User logs into NetReveal "<UserName1>","<Password>"
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by Alert ID "<AlertId>"
     #And Create case "<TypeSubType>" and "<Consent>"
@@ -4463,16 +4463,16 @@ And Logout
   #---------------Author Muthu BAE
   @LBGAML-23397 @TMENDURE-32988  @LBGAML-25396 @drop6
   Scenario Outline: If either of the party in CB transactions is subcustomer and other party is counterparty then in disclosure screen otherparty customer reference is not displaying_3_SubCustomer (B) and Counterparty (O) where Beneficiary is Main
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to my work -> my Alerts -> create Alert
     And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And LinkTransactionsToCaseUsingId "<TransactionID>","CBTransaction"
-    And Select 1 Transaction  In Listview and Link Alert
-    When ToBeInvestigated
+    And Select 1 of transactions in list view and link to current Alert
+    When Move Alert to To Be Investigated
     And Link to new case "<SuccessMessage>"
     When Create disclosure
-    And verify "Step3B" validate is displayed
-    And verify CustomerReferenceNumber populated with origination and otherRefNumber
+    And Verify step 3B "Step3B" ***validate*** message is displayed
+    And Verify customer reference number is populated with origination and other reference number
     And Logout
 
     Examples: 
@@ -4489,15 +4489,15 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-23401 @drop6
   Scenario Outline: NCA-Mass validation is successful even though an invalid VAT number present in disclosure screen for Associated party
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And Link associated party to case "<CustomerName>","<CustomerType>"
     And Create disclosure
     Then Mass validate subject
     And Verify "<ErrorMessage>" is present
-    When Enter "<VATNumber>" in VAT Number and verify "<errormessage>" in Discloure for "Main"
-    When Enter "<VATNumber2>" in VAT Number and verify "<SuccessMessage>" in Discloure for "Main"
+    When Enter "<VATNumber>" in VAT number and verify "<errormessage>" in disclosure for subject type "Main"
+    When Enter "<VATNumber2>" in VAT number and verify "<SuccessMessage>" in disclosure for subject type "Main"
     And Validate reporting source "<Bank_Sort_Code>"
     When Validate reporting details "<RequestDefence>"
     And Validate address details
@@ -4513,7 +4513,7 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-16267 @check @drop6
   Scenario Outline: CB Transaction tab > in search for CB transaction section > Duplicate values seen in few dropddown fields
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> subjects -> customers
     And Search customer by "<CustomerName>","<CustomerType>"
     Then verify TransactionType dropdown values
@@ -4528,7 +4528,7 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-20360 @TMENDURE-20360 @check @drop6
   Scenario Outline: Jed-CB-12 months CB_transaction dashboard not showing correct value in debit/credit pie chart
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> transactions
     And SearchTransactionByTransactionID "<TransactionID>"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
@@ -4544,7 +4544,7 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-20360 @TMENDURE-20360 @check @drop6
   Scenario Outline: Jed-CB-12 months CB_transaction dashboard not showing correct value in debit/credit pie chart_Customer
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to back office -> transactions
     And SearchTransactionByTransactionID "<TransactionID>"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
@@ -4559,7 +4559,7 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-18747 @drop6
   Scenario Outline: CP screens, 'Associated Respondent Name' is null_3_Counterparty
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to back office -> subjects -> counterparties
     And Search by counterparty ID "<CounterPartyName>"
     And Associated respondent name has been populated with value
@@ -4573,7 +4573,7 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-18747 @drop6
   Scenario Outline: CP screens, 'Associated Respondent Name' is null_3_Counterparty
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Create case from home page
     And Link counterparty to case "<CounterPartyName>"
     And Associated respondent name has been populated with value
@@ -4587,7 +4587,7 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-18747 @drop6
   Scenario Outline: CP screens, 'Associated Respondent Name' is null_3_Counterparty
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Quick create Alert from home page
     And Link counterparty to case "<CounterPartyName>"
     And Associated respondent name has been populated with value
@@ -4601,11 +4601,11 @@ And Logout
   #---------------Author Muthu BAE
   @NGTM-21517 @drop6 
   Scenario Outline: Counterparty unlinked from alert is not linking to alert if user is trying to link it_1
-    Given User logs into Netreveal Application"<UserName>"
+    Given User logs into NetReveal "<UserName>"
     When Navigate to back office -> subjects -> counterparties
     And Search by counterparty ID "<CounterPartyName>"
     And Quick create Alert from home page
-    And UnlinkCounterparty
+    And Unlink counterparty
     And Link counterparty to case "<CounterPartyName>"
 
     Examples: 
@@ -4616,7 +4616,7 @@ And Logout
   #---------------Author Prasanth BAE
   @LBGAML-16683 @TMENDURE-18986
   Scenario Outline: CB L1 and L2 user able to do assign to me action on CB consent alert
-    Given User logs into Netreveal Application"<UserName>"
+    Given User logs into NetReveal "<UserName>"
     When Navigate to my work -> my Alerts -> create Alert
     And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link customer to Alert "<CustomerID>","<SuccessMessage>"
@@ -4635,7 +4635,7 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-21469
   Scenario Outline: Counterparty name is not displayed in alert description when Counterparty is updated as Main subject_1_Customer
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to my work -> my Alerts -> create Alert
     And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link customer to Alert "<CustomerID>","<SuccessMessage>"
@@ -4652,7 +4652,7 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-21469 @LBGAML-23411
   Scenario Outline: Counterparty name is not displayed in alert description when Counterparty is updated as Main subject_1_Customer
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to my work -> my Alerts -> create Alert
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link associated party to Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
@@ -4669,31 +4669,31 @@ And Logout
   #----------------------->Author Muthu BAE
   @LBGAML-23345 @LBGAML-23658  @LBGAML-25604  
   Scenario Outline: CR - Disclosure step 2 Name fields are not auto populating if the counterparty is personal
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Quick create case from home page
     And Link counterparty to case "<CounterPartyName>"
     And Link counterparty to case "<CounterPartyName1>"
     When Create disclosure
-    Then verify Forename2 is not populated  in personal subject
-    And verify Forename1 and surname is matching with "<CounterPartyName>"
-    And Enter "<EightyoneCharacter>" in Surname and verify "<SuccessMessage>"
-    And Enter "<null>" in Surname and verify "<errormessage>"
-    And Enter "<TwentyCharacer>" in Surname and verify "<SuccessMessage>"
-    And Enter "<EightyoneCharacter" in Forename1 and verify "<SuccessMessage>"
-    And Enter "<null>" in Forename1 and verify "<errormessage>"
-    And Enter "<EightyCharacer" in Forename1 and verify "<SuccessMessage>"
+    Then Verify forename 2 is not populated in personal subject
+    And Verify forename 1 and surname is matching counterparty name "<CounterPartyName>"
+    And Enter value "<EightyOneCharacters>" in surname and verify response message "<SuccessMessage>"
+    And Enter value "<null>" in surname and verify response message "<errormessage>"
+    And Enter value "<TwentyCharacters>" in surname and verify response message "<SuccessMessage>"
+    And Enter value "<EightyOneCharacters>" in forename 1 and verify response message "<SuccessMessage>"
+    And Enter value "<null>" in forename 1 and verify response message "<errormessage>"
+    And Enter value "<EightyCharacters>" in forename 1 and verify response message "<SuccessMessage>"
     And Validate subject details "<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
     When Validate subject details for other customer "<CustomerType>"
     And Logout
 
     Examples: 
-      | TwentyCharacer       | SuccessMessage                         | null | CounterPartyName | CounterPartyName1 | CustomerType | TransactionID     | EightyCharacer                                                                   | EightyoneCharacter                                                                |
-      | 12345678901234567890 | CFG-20009 - Workflow action completed. |      | Alexandra Tucker | Myra Dotson       | Personal     | CB_100263_0810_17 | 12345678901234567890123456789012345678901234567890123456789012345678901234567890 | 123456789012345678901234567890123456789012345678901234567890123456789012345678901 |
+      | TwentyCharacters       | SuccessMessage                         | null | CounterPartyName | CounterPartyName1 | CustomerType | TransactionID     | EightyCharacters                                                                   | EightyOneCharacters                                                                |
+      | 12345678901234567890   | CFG-20009 - Workflow action completed. |      | Alexandra Tucker | Myra Dotson       | Personal     | CB_100263_0810_17 | 12345678901234567890123456789012345678901234567890123456789012345678901234567890   | 123456789012345678901234567890123456789012345678901234567890123456789012345678901  |
 
   #----------------------->Author Prasanth BAE
   @LBGAML-20761 @LBGAML-24413
   Scenario Outline: Matching Alerts section is showing wrong Main Subject when changed from Customer to Counterparty_1
-    Given User logs into Netreveal Application CBL2User
+    Given User logs into NetReveal CBL2User
     When Navigate to my work -> my Alerts -> create Alert
     And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link customer to Alert "<CustomerID>","<SuccessMessage>"
@@ -4713,12 +4713,12 @@ And Logout
 
   @LBGAML-14357
   Scenario Outline: Main customer name in My open AML alerts tab is not a hyperlink Customer
-    Given User logs into Netreveal Application PP SupervisorUKUser
+    Given User logs into NetReveal PP SupervisorUKUser
     When Navigate to my work -> my Alerts -> create Alert
     And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link customer to Alert "<CustomerID>","<SuccessMessage>"
     And Click Assign KeyAction "<UserName>","<user>"
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     And Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by Alert ID "<AlertId>"
     And Verify main counterparty is displayed "<CounterPartyName>"
@@ -4730,12 +4730,12 @@ And Logout
 
   @LBGAML-14357
   Scenario Outline: Main customer name in My open AML alerts tab is not a hyperlink Customer
-    Given User logs into Netreveal Application PP SupervisorUKUser
+    Given User logs into NetReveal PP SupervisorUKUser
     When Navigate to my work -> my Alerts -> create Alert
     And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link associated party to Alert "<AssociatePartyName>","","<SuccessMessage>"
     And Click Assign KeyAction "<UserName>","<user>"
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     And Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by Alert ID "<AlertId>"
     And Verify main counterparty is displayed "<MainCustomer>"
@@ -4747,12 +4747,12 @@ And Logout
 
   @LBGAML-14357
   Scenario Outline: Main customer name in My open AML alerts tab is not a hyperlink Customer
-    Given User logs into Netreveal Application PP SupervisorUKUser
+    Given User logs into NetReveal PP SupervisorUKUser
     When Navigate to my work -> my Alerts -> create Alert
     And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And Link counterparty to case "<CounterPartyName>"
     And Click Assign KeyAction "<UserName>","<user>"
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     And Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by Alert ID "<AlertId>"
     And Verify main counterparty is displayed "<CounterPartyName>"

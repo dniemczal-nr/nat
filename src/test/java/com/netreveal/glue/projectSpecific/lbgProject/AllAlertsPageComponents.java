@@ -628,7 +628,7 @@ public class AllAlertsPageComponents extends Common {
             String cusId = searchTableRows.get(i).getText();
             Element.javaScriptClickWebElement(searchTableRows.get(i), "search result");
             Allure.step("Clicked Customer Name");
-            String customerId = Element.getText(AllAlertsPage.label_Customer_ID);
+            String customerId = Element.getText(AllAlertsPage.labelCustomerId);
             if (customerId.equals(customerId)) {
                 alertFound = true;
                 break;
@@ -1287,7 +1287,7 @@ public class AllAlertsPageComponents extends Common {
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
             String main = Element.getText(AllAlertsPage.tableCellMakeMainEmployee);
-            String mainFlag = Element.getText(AllAlertsPage.table_cell_MainEmployee_Flag);
+            String mainFlag = Element.getText(AllAlertsPage.tableCellMainEmployeeFlag);
             if (main.equals("Make Main") && !mainFlag.equals("Yes")) {
                 Element.click(AllAlertsPage.tableCellMakeMainEmployee, "Make Main");
             } else {
@@ -1387,7 +1387,7 @@ public class AllAlertsPageComponents extends Common {
             Element.click(EmployeesPage.buttonSearch, "Search");
             Element.click(EmployeesPage.tableSelectEmployee, "Employee Name");
             Element.verifyTextContains(AllCasesPage.labelSuccessMessage, "Success Message", successMessage);
-            Element.enterText(AllAlertsPage.inputEmplopyeeIdFilterBox, "Customer ID", employeeId);
+            Element.enterText(AllAlertsPage.inputEmployeeIdFilterBox, "Customer ID", employeeId);
             Element.verifyText(AllAlertsPage.tableCellEmployeeId, "Employee ID", employeeId);
         } else {
             if (!Element.IsDisplayed(AllAlertsPage.imgButtonLinkEmployeesToAlert)) {
@@ -1423,7 +1423,7 @@ public class AllAlertsPageComponents extends Common {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
-            Element.enterText(AllAlertsPage.inputEmplopyeeIdFilterBox, "Employee ID", employeeId);
+            Element.enterText(AllAlertsPage.inputEmployeeIdFilterBox, "Employee ID", employeeId);
             Element.waitFor(2000);
             Element.verifyText(AllAlertsPage.tableCellEmployeeId, "Employee ID", employeeId);
             Element.javaScriptClick(AllAlertsPage.imgButtonUnlink, "unlink");
@@ -3595,7 +3595,7 @@ public class AllAlertsPageComponents extends Common {
         if (graph.equalsIgnoreCase("ConsentCasesDashboard")) {
             Element.scrolldown();
             String intialCount = Element.getText(AllAlertsPage.getTotalRecordCount);
-            Element.click(AllAlertsPage.grpahUnderInvesConsentCase, "Customer type graph");
+            Element.click(AllAlertsPage.graphUnderInvstgtnConsentCase, "Customer type graph");
             Element.waitFor(2000);
             String CountAfterUpdate = Element.getText(AllAlertsPage.getTotalRecordCount);
             if (!intialCount.equalsIgnoreCase(CountAfterUpdate)) {
@@ -3615,7 +3615,7 @@ public class AllAlertsPageComponents extends Common {
         if ((graph.equalsIgnoreCase("FMAlertsDashboard")) || (graph.equalsIgnoreCase("CBAlertsDashboard")) || (graph.equalsIgnoreCase("AutoTMAllAlertsDashboard")) || (graph.equalsIgnoreCase("ManualSARAlertsDashboard"))) {
             Element.scrolldown();
             String initialFMAlertCount = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
-            Element.click(AllAlertsPage.graphNoQueueFMAlertDash, "no queue type graph");
+            Element.click(AllAlertsPage.graphNoQueueFmAlertDash, "no queue type graph");
             Element.waitFor(2000);
             String alertFMCountAfterUpdate = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
             if (!initialFMAlertCount.equalsIgnoreCase(alertFMCountAfterUpdate)) {
@@ -3635,12 +3635,12 @@ public class AllAlertsPageComponents extends Common {
         if (graph.equalsIgnoreCase("DetectionDashboard")) {
             Element.scrolldown();
             String initialCount = Element.getText(AllAlertsPage.getTotalRecordCount);
-            Element.click(AllAlertsPage.graphHighRiskInstrumentDetectionboard, "High Risk instrument");
+            Element.click(AllAlertsPage.graphHighRiskInstrumentDetectionBoard, "High Risk instrument");
             Element.waitFor(2000);
             String CountAfterUpdate = Element.getText(AllAlertsPage.getTotalRecordCount);
             if (!initialCount.equalsIgnoreCase(CountAfterUpdate)) {
                 Allure.step("Values are getting updated by graph selection");
-                Element.click(AllAlertsPage.resetDetectionGraphDetectinoDashboard, "Reset Detection graph");
+                Element.click(AllAlertsPage.resetDetectionGraphDetectionDashboard, "Reset Detection graph");
                 String CountAfterUpdateTwo = Element.getText(AllAlertsPage.getTotalRecordCount);
                 if (initialCount.equalsIgnoreCase(CountAfterUpdateTwo)) {
                     Allure.step("Values are getting updated by graph selection");
@@ -3771,7 +3771,7 @@ public class AllAlertsPageComponents extends Common {
         Element.enterText(AllAlertsPage.inputCustomerIdFilterBox, "Customer ID", customerId);
         Element.waitForProcessingPopup();
         Element.click(AllAlertsPage.selectCheckBox, "Checkbox");
-        Element.click(AllAlertsPage.createNewAlertFromCUstomer, "Create New Alert");
+        Element.click(AllAlertsPage.createNewAlertFromCustomer, "Create New Alert");
         CreateAlertPageComponents createAlert = new CreateAlertPageComponents();
         createAlert.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit, reportingSortCode, e2e,
                 category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau, consent);
@@ -3867,7 +3867,7 @@ public class AllAlertsPageComponents extends Common {
             String bureau, String consent) throws InterruptedException {
         Element.waitFor(2000);
         Element.javaScriptClick(AllAlertsPage.imgButtonEntitiesDropdown, "Entities");
-        Element.click(AllAlertsPage.listDropdownEntitesCards, "Cards");
+        Element.click(AllAlertsPage.listDropdownEntitiesCards, "Cards");
         Element.click(AllAlertsPage.imgButtonLinkCardToAlert, "Link Transaction to the Alert");
         Element.click(TransactionsPage.buttonClear, "Clear");
         Element.click(AllAlertsPage.inputIssuedDateCard, "IssuedDate");
@@ -3876,7 +3876,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.selectCard, "Link to current Alert");
         Element.waitFor(2000);
         Element.javaScriptClick(AllAlertsPage.imgButtonEntitiesDropdown, "Entities");
-        Element.click(AllAlertsPage.listDropdownEntitesCards, "Cards");
+        Element.click(AllAlertsPage.listDropdownEntitiesCards, "Cards");
         Element.waitFor(4000);
         Element.click(AllAlertsPage.selectCheckBox, "Checkbox");
         Element.click(AllAlertsPage.createNewAlertFromSelectCards, "Create New Alert");
@@ -3888,7 +3888,7 @@ public class AllAlertsPageComponents extends Common {
     @Then("^Link associated party to Alert from customer details \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void linkAssociatedPartyToAlertFromCustomerDetails(String associatedPartyFirstName, String associatedPartyLastName,
             String successMessage) throws InterruptedException, IOException, ParseException, Throwable {
-        Element.javaScriptClick(CustomersPage.subjectTab, "Subjects");
+        Element.javaScriptClick(CustomersPage.subjectsTab, "Subjects");
         Element.click(AssociatedPartiesPage.tabAssociatedParty, "Associated Parties");
         Element.javaScriptClick(AllAlertsPage.imgButtonLinkAssociatedPartyToAlert, "Link Associated Party");
         if (!associatedPartyFirstName.equals("") || !associatedPartyLastName.equals("")) {
@@ -3992,10 +3992,10 @@ public class AllAlertsPageComponents extends Common {
     public void verifyQueueCountInManualSarAlertsDashboard() {
         Element.waitFor(2000);
         Element.scrolldown();
-        Element.click(AllAlertsPage.personalToBeInvestigatedgraph, "personalToBeInvestigatedgraph type graph");
+        Element.click(AllAlertsPage.personalToBeInvestigatedGraph, "personalToBeInvestigatedgraph type graph");
         Element.waitFor(2000);
         String totalAlertOfTypeToBeInvestigated = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
-        if (totalAlertOfTypeToBeInvestigated.equalsIgnoreCase(Constants.QueueSize)) {
+        if (totalAlertOfTypeToBeInvestigated.equalsIgnoreCase(Constants.queueSize)) {
             Allure.step("Alert Count in queue matched");
         } else {
             fail("Alert Count in queue not matched");
@@ -4018,12 +4018,12 @@ public class AllAlertsPageComponents extends Common {
     public void verifyQueueCountInManualSarAlertsDashboardDecreasedByOne() {
         Element.waitFor(2000);
         Element.scrolldown();
-        if (Element.IsDisplayed(AllAlertsPage.personalToBeInvestigatedgraph)) {
-            Element.click(AllAlertsPage.personalToBeInvestigatedgraph, "personalToBeInvestigatedgraph type graph");
+        if (Element.IsDisplayed(AllAlertsPage.personalToBeInvestigatedGraph)) {
+            Element.click(AllAlertsPage.personalToBeInvestigatedGraph, "personalToBeInvestigatedgraph type graph");
             Element.waitFor(2000);
             String totalAlertOfTypeToBeInvestigated = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
-            int size = Integer.parseInt(Constants.QueueSize) - 1;
-            Constants.QueueSize = Integer.toString(size);
+            int size = Integer.parseInt(Constants.queueSize) - 1;
+            Constants.queueSize = Integer.toString(size);
             if (totalAlertOfTypeToBeInvestigated.equalsIgnoreCase(Integer.toString(size))) {
                 Allure.step("Alert Count in queue matched");
             } else {
@@ -4085,7 +4085,7 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Navigate to account details from all subjects tree view$")
     public void navigateToAccountDtls() {
-        Element.click(AllAlertsPage.accoutnDtlsTreeView, "AccoutnDtlsTreeView");
+        Element.click(AllAlertsPage.accountDetailsTreeView, "AccoutnDtlsTreeView");
         Element.click(AllAlertsPage.accountListTab, "AccountListTab");
     }
 

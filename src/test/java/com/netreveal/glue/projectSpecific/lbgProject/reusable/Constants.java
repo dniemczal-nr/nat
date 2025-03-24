@@ -14,7 +14,7 @@ public class Constants {
     public static String accounts = "";
     public static String transactions = "";
     public static String currentUserRole = "";
-    public static String CurrentUserName = "";
+    public static String currentUsername = "";
     public static String disclosureId = "";
     public static String logout = "";
     public static String alertAction = "";
@@ -28,7 +28,7 @@ public class Constants {
     public static String createdFrom;
     public static String createdTo;
     public static boolean apDetails = false;
-    public static boolean Query_Details = false;
+    public static boolean queryDetails = false;
     public static boolean caseDetails = false;
     public static boolean alertDetails = false;
     public static boolean createdDatesDetails = false;
@@ -44,7 +44,7 @@ public class Constants {
     public static String addressLineOne1 ="";
     public static String addressLineTwo ="";
     public static String alertTypeOrSubType ="";
-    public static String IntialQueueSize ="";
+    public static String initialQueueSize ="";
 
     public static String type ="";
     public static String type1 ="";
@@ -54,7 +54,7 @@ public class Constants {
     public static String associatedPartyGenderByValue = "";
     public static String associatedPartyGenderByValue2 = "";
     public static String alertType ="";
-    public static String Query="";
+    public static String query ="";
     public static String mainSubject ="";
     public static String otherCustomer ="";
     public static String number ="";
@@ -69,7 +69,7 @@ public class Constants {
     public static String country1 ="";
     public static  String nationality1 ="";
     public static  String nationality2 ="";
-    public static String QueueSize= "";
+    public static String queueSize = "";
     public static final String searchHistoricDisclosureError1 = "The field \"Forename\" must be searched on in conjunction with at least 1 other field";
     public static final String searchHistoricDisclosureError2 = "The field \"Last Name\" must be searched on in conjunction with at least 1 other field";
     public static final String QAReview ="WRN5603 - Case has already passed QA Review";
@@ -82,13 +82,13 @@ public class Constants {
         return caseId;
     }
     public static String getQuery() {
-        return Query;
+        return query;
     }
     public static void setCaseId(String Case_ID) {
         caseId = Case_ID;
     }
     public static void setQuery(String query) {
-        Query = query;
+        Constants.query = query;
     }
     public static String getAlertId() {
         return alertId;

@@ -64,7 +64,7 @@ public class AllDisclosuresPage extends CommonNetRevealPage<HomePage> {
         // ...
 
         @FindBy(xpath = "//span[text()='Delete']")
-        public static WebElement Button_Delete;
+        public static WebElement buttonDelete;
 
         @FindBy(xpath = "(//span[text()='Delete'])[2]")
         public static WebElement buttonDelete2;
@@ -271,10 +271,10 @@ public class AllDisclosuresPage extends CommonNetRevealPage<HomePage> {
     public static WebElement tableCellDisclosureStatus;
 
     @FindBy(xpath = "//a[text()='Update SAR ID']|//a[text()='Update URN']")
-    public static WebElement table_cell_UpdateSARID;
+    public static WebElement tableCellUpdateSarId;
 
     @FindBy(xpath = "//td[contains(@class,'Action')]")
-    public static WebElement table_cell_ActionStatus;
+    public static WebElement tableCellActionStatus;
 
     // Audit Log Table
     @FindBy(xpath = "//td[contains(@class,'Audit')][1]")
@@ -657,7 +657,7 @@ public class AllDisclosuresPage extends CommonNetRevealPage<HomePage> {
             public static WebElement labelOtherPartySubjectId;
 
             @FindBy(xpath = "(//div[@id='LBG_DISC_API_ManualMainPartyAcc']//div//div//div//a)[2]")
-            public static WebElement editStep3CMainPartyManualAccounts;
+            public static WebElement editStep3cMainPartyManualAccounts;
 
             @FindBy(xpath = "(//div[@id='LBG_DISC_API_AutoMainPartyAcc']//div//div//a)[2]")
             public static WebElement editStep3AMainPartyAccounts;

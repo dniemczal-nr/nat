@@ -267,11 +267,11 @@ public class CustomersPageComponents extends Common {
         }
         Element.select(CustomersPage.dropdownCddRisk, "CDD Risk", cddRisk);
         Element.click(CustomersPage.buttonSearch, "Search");
-        if (!Element.IsDisplayed(CustomersPage.tablecellCddRisk)) {
+        if (!Element.IsDisplayed(CustomersPage.tableCellCddRisk)) {
             Element.click(CustomersPage.buttonAddRemoveColumns, "+/- columns");
             Element.click(CustomersPage.buttonCddRisk, "CDD Risk");
         }
-        verifySearchResultsInTable(CustomersPage.tablecellCddRisk, cddRisk, "CDD Risk");
+        verifySearchResultsInTable(CustomersPage.tableCellCddRisk, cddRisk, "CDD Risk");
     }
 
     @When("^Search customer by customer category \"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -921,7 +921,7 @@ public class CustomersPageComponents extends Common {
             wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(CustomersPage.tableCellCustomerName));
             Element.javaScriptClick(CustomersPage.checkboxCustomerAll, "CustomerList");
             Element.scrolldown();
-            Element.javaScriptClick(CustomersPage.btn_NextPage, "NextPage");
+            Element.javaScriptClick(CustomersPage.buttonNextPage, "NextPage");
             Element.scrollUp();
         }
         for (int i = 1; i <= limit; i++) {
@@ -1878,7 +1878,7 @@ public class CustomersPageComponents extends Common {
             }
         }
         assertEquals(number, nmbr);
-        assertEquals(personalBusiness, Element.getText(CustomersPage.PersonalorBusiness_Selected));
+        assertEquals(personalBusiness, Element.getText(CustomersPage.personalOrBusinessSelected));
         assertEquals(numberType, Element.getText(CustomersPage.numberTypeSelected));
         if (Constants.type.equals("")) {
             Constants.type = numberType;
@@ -1927,12 +1927,12 @@ public class CustomersPageComponents extends Common {
     }
 
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" values present in information type dropdown in other item \\(standard\\) popup$")
-    public void verifyValuesPresentInInformationTypeDropdown(String CarRegistration, String NationalHealthServiceNumber,
-            String PassIDNumber) throws Throwable {
+    public void verifyValuesPresentInInformationTypeDropdown(String informationType1, String informationType2,
+            String informationType3) throws Throwable {
         Element.javaScriptClick(CustomersPage.imgAddItem, "Add Item");
         Element.javaScriptClick(CustomersPage.linkAddOtherStandard, "OtherStandard");
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='STYPE']//option"));
-        String[] values = { CarRegistration, NationalHealthServiceNumber, PassIDNumber };
+        String[] values = { informationType1, informationType2, informationType3 };
         int count = 0;
         for (int i = 0; i < values.length; i++) {
             for (int j = 0; j < elements.size(); j++) {
@@ -3329,7 +3329,7 @@ public class CustomersPageComponents extends Common {
 
     @Then("^Link customer to customer \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void linkCustomerToCustomer(String customerId, String customerCategory,String successMessage) throws InterruptedException {
-        Element.javaScriptClick(CustomersPage.subjectTab, "subjectTab");
+        Element.javaScriptClick(CustomersPage.subjectsTab, "subjectTab");
         Element.click(CustomersPage.customerTab, "customerTab");
         Element.click(CustomersPage.linkAnotherCustomer, "linkAnotherCustomer");
         Element.click(CustomersPage.buttonClear, "Clear");

@@ -16,13 +16,13 @@ public class AdminstrationPage extends CommonNetRevealPage<HomePage> {
     public static WebElement dropdownInGroup;
 
     @FindBy(xpath = "//select[@name='CM_ENTITY_ID']")
-    public static WebElement ddn_Entity;
+    public static WebElement dropdownEntity;
 
     @FindBy(xpath = "//select[@name='CM_ENTITY_ID']//option[@selected]")
-    public static WebElement Selected_ddn_Entity;
+    public static WebElement selectedDropdownEntity;
 
     @FindBy(xpath = "//select[@name='DOMAIN_ID']//option[@selected]")
-    public static WebElement Selected_ddn_Type;
+    public static WebElement selectedDropdownType;
 
     @FindBy(xpath = "//span[text()='Save']")
     public static WebElement buttonSave;
@@ -55,10 +55,10 @@ public class AdminstrationPage extends CommonNetRevealPage<HomePage> {
     public static WebElement inputValue;
 
     @FindBy(xpath = "//input[@id='wqr_queue_details_section__wqr_queue_name_field']")
-    public static WebElement input_QueueName;
+    public static WebElement inputQueueName;
 
     @FindBy(xpath = "//textarea[@id='wqr_queue_details_section__wqr_queue_description_field']")
-    public static WebElement input_Description;
+    public static WebElement inputDescription;
 
     @FindBy(xpath = "//img[@alt='Edit']")
     public static WebElement imgEdit;
@@ -75,13 +75,13 @@ public class AdminstrationPage extends CommonNetRevealPage<HomePage> {
     public static WebElement tableName;
 
     @FindBy(xpath = "//table[@id='wqr_candidate_queues_section_listTable']//td[@class='cell_wqr_list_queue_name_field']")
-    public static WebElement table_name_Subscriber;
+    public static WebElement tableNameSubscriber;
 
     @FindBy(xpath = "//table[@id='wqr_user_is_subscribed_section_listTable']//td[@class='cell_wqr_list_queue_name_field']")
-    public static WebElement table_name_UnSubscriber;
+    public static WebElement tableNameUnsubscriber;
 
     @FindBy(xpath = "//td[@class='cell_wqr_list_queue_name_field']//a//span")
-    public static WebElement table_QueueName;
+    public static WebElement tableQueueName;
 
     public static By tableNameUnsubscriber1 = By.xpath(
             "//table[@id='wqr_user_is_subscribed_section_listTable']//td[@class='cell_wqr_list_queue_name_field']");
@@ -90,13 +90,13 @@ public class AdminstrationPage extends CommonNetRevealPage<HomePage> {
             "//table[@id='wqr_candidate_queues_section_listTable']//td[@class='cell_wqr_list_queue_name_field']");
 
     @FindBy(xpath = "//tr[contains(@id,'wqr_candidate_queues')]//label[contains(@for,'checkedRow')]")
-    public static WebElement checkBox_TableSubscriber;
+    public static WebElement checkboxTableSubscriber;
 
     public static By checkboxTableSubscriber1 = By
             .xpath("//tr[contains(@id,'wqr_candidate_queues')]//label[contains(@for,'checkedRow')]");
 
     @FindBy(xpath = "//tr[contains(@id,'wqr_user_is_subscribed_sectionrow')]//label[contains(@for,'checkedRow')]")
-    public static WebElement checkBox_TableUnSubscriber;
+    public static WebElement checkboxTableUnsubscriber;
 
     public static By checkboxTableUnsubscriber1 = By
             .xpath("//tr[contains(@id,'wqr_user_is_subscribed_sectionrow')]//label[contains(@for,'checkedRow')]");

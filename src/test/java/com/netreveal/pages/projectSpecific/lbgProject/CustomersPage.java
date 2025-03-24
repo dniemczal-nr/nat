@@ -208,7 +208,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
     public static WebElement tableCellCustomerCategory;
 
     @FindBy(xpath = "//td[contains(@class,'RISK_SCORE')]")
-    public static WebElement tablecellCddRisk;
+    public static WebElement tableCellCddRisk;
 
     @FindBy(xpath = "//td[contains(@class,'NATIONALITY_1')]")
     public static WebElement tableCellNationality1;
@@ -268,13 +268,13 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
     public static WebElement backArrow;
 
     @FindBy(xpath = "//a[text()='Subjects']")
-    public static WebElement subject;
+    public static WebElement subjects;
 
     @FindBy(id = "ab-notification-description")
     public static WebElement errorMessage;
 
     @FindBy(xpath = "//span[@title='Go To Next Page']")
-    public static WebElement btn_NextPage;
+    public static WebElement buttonNextPage;
 
     @FindBy(xpath = "//div[contains(@id,'Passport')]//a[@title='Save']")
     public static WebElement buttonPassportSave;
@@ -320,19 +320,19 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
     public static WebElement editPhone;
 
     @FindBy(xpath = "//a[@id='popup_LBG_EIM_AssocInfo_PhoneNodebranch0__LBG_EIM_NODETITLE__LBG_EIM_EditAssociatedInformationPhoneNumber_4']")
-    public static WebElement Edit_Number;
+    public static WebElement editNumber;
 
     @FindBy(xpath = "//div[@id='dPhones']//div//a")
     public static WebElement phoneTreeView;
 
     @FindBy(xpath = "//a[@id='popup_LBG_EIM_CustomerAssociatedCustomersrow0__EIM_CusAssocCus_LinkedAs_1__LBG_EIM_ChangeCustomerToCustomerAssociation']//img[@alt='Related as']")
-    public static WebElement Edit_relatedas;
+    public static WebElement editRelatedAs;
 
     @FindBy(xpath = "//div[@id='dEmail Addresses']//div//a")
     public static WebElement emailTreeView;
 
     @FindBy(xpath = "//td[@data-smt='{collapsed=false, collapsible=false, direction=standard, collapsibleClass=opened_horizontal}'][2]")
-    public static WebElement disclosurestep4;
+    public static WebElement disclosureStep4;
 
     @FindBy(xpath = "//span[@class='cs-icon cs-icon-delete']|//button[@title='Close']")
     public static WebElement linkClose;
@@ -395,7 +395,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
     public static WebElement inputEmail;
 
     @FindBy(xpath = "//input[contains(@id,'Value')]")
-    public static WebElement inputInformationValue; // updated on 24/08/2022
+    public static WebElement inputInformationValue;
 
     @FindBy(xpath = "//input[@name='ID_NUMBER']")
     public static WebElement inputIdNumber;
@@ -455,16 +455,16 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
     public static WebElement dropdownNumPersonalBusiness;
 
     @FindBy(xpath = "//select[@id='LBG_EIM_EditAssociatedInformationPhoneNumber_4__BUSINESSUSE']")
-    public static WebElement dropdown_edit_perBus;
+    public static WebElement dropdownEditPerBus;
 
     @FindBy(xpath = "//select[@name='PHONETYPE']")
     public static WebElement dropdownEditNumberType;
 
     @FindBy(xpath = "//select[@id='LBG_EIM_ChangeCustomerToCustomerAssociation__RELATED_AS']")
-    public static WebElement dropdown_relatedas;
+    public static WebElement dropdownRelatedAs;
 
     @FindBy(xpath = "//select[@name='BUSINESSUSE']//option[@selected]")
-    public static WebElement PersonalorBusiness_Selected;
+    public static WebElement personalOrBusinessSelected;
 
     @FindBy(xpath = "//select[@name='PHONETYPE']//option[@selected]")
     public static WebElement numberTypeSelected;
@@ -504,7 +504,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
     public static WebElement drivingLicenceTreeView;
 
     @FindBy(xpath = "//input[contains(@name,'VAT_NUMBER')]")
-    public static WebElement input_VAT_NUMBER;
+    public static WebElement inputVatNumber;
 
     @FindBy(xpath = "//td[contains(@class,'check')]//label")
     public static WebElement tableColumnCheckBox; // xpath modified by BAE
@@ -533,7 +533,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
     public static WebElement tabCurrentAlerts;
 
     @FindBy(xpath = "//span[text()='CB Transactions']")
-    public static WebElement Tab_CBTransaction;
+    public static WebElement tabCbTransactions;
 
     @FindBy(xpath = "//a[text()='Alerts *']|//a[@id='LBG_AML_CustomerAlerts_Alerts_1tab']")
     public static WebElement tabAlerts;
@@ -542,10 +542,10 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
     public static WebElement tabCases;
 
     @FindBy(xpath = "//a[text()='Trades']")
-    public static WebElement Tab_Trades;
+    public static WebElement tabTrades;
 
     @FindBy(xpath = "//img[@alt='Export to CSV']")
-    public static WebElement Btn_ExportToCSU;
+    public static WebElement buttonExportToCsv;
 
     @FindBy(xpath = "//img[@alt='MainActionButton']")
     public static WebElement buttonMainActionButton;
@@ -559,13 +559,13 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
     public static WebElement filterTradeTimestampFrom;
 
     @FindBy(xpath = "//input[@title='Trade Timestamp To'][@placeHolder='to']")
-    public static WebElement filter_TradeTimestampTo;
+    public static WebElement filterTradeTimestampTo;
 
     @FindBy(xpath = "//input[@title='Settlement Date From'][@placeHolder='from']")
     public static WebElement filterSettlementDateFrom;
 
     @FindBy(xpath = "//input[@title='Settlement Date To'][@placeHolder='to']")
-    public static WebElement filter_SettlementDateTo;
+    public static WebElement filterSettlementDateTo;
 
     @FindBy(xpath = "//td[@class=' TRADE_TIMESTAMP']")
     public static WebElement tableTradeTimestamp;
@@ -695,7 +695,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
         public static WebElement sanctionedFlag;
 
         @FindBy(xpath = "//li/a[text()='Subjects']")
-        public static WebElement subjectTab;
+        public static WebElement subjectsTab;
 
         @FindBy(xpath = "//*[contains(text(),'CFG-80017')]")
         public static WebElement lockedCustomerMessage;
@@ -770,7 +770,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
         public static WebElement createAlertOnAccount;
 
         @FindBy(xpath = "//img[@alt='Create an Alert on Transaction']")
-        public static WebElement createAlertOnTRX;
+        public static WebElement createAlertOnTxn;
 
         @FindBy(xpath = "//a[contains(text(),'Cases *')]")
         public static WebElement caseTabCustomer;
@@ -788,10 +788,10 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
         public static WebElement createCaseCp;
 
         @FindBy(xpath = "//img[@alt='Create new case on Account']")
-        public static WebElement createCaseAcnt;
+        public static WebElement createCaseOnNewAccount;
 
         @FindBy(xpath = "//img[@alt='Create a new Case on this transaction']")
-        public static WebElement createCaseTrx;
+        public static WebElement createCaseTxn;
 
         @FindBy(name = "csr.CUSTOMER_TYPE_CODE")
         public static WebElement customerTypeDropDown;

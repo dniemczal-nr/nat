@@ -2,7 +2,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10095 @Regression
   Scenario Outline: 001_Read Only_Alert_Add Note
-    Given User logs into Netreveal Application PP ReadOnlyAddNoteUserName
+    Given User logs into NetReveal PP ReadOnlyAddNoteUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
     And Open Alert
@@ -15,12 +15,12 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10044 @Regression
   Scenario Outline: 002_Read Only_Case_Close(Close Requested)
-    Given User logs into Netreveal Application PP L1UKUser
+    Given User logs into NetReveal PP L1UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Request Close case "<Name>","<Groups>"
     And Logout
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case read only
@@ -33,7 +33,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10181 @Regression
   Scenario Outline: 003_Read Only_Cases_Add Document
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case read only
@@ -47,7 +47,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10253 @Regression @up_wip
   Scenario Outline: 004_Read Only_Case_Close
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case read only
@@ -60,18 +60,18 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10345 @Regression
   Scenario Outline: 005_Read Only_Case_Reopen(Case QA)
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Close case "<CaseClosing_Reason>","<SuccessMessage>"
     And Logout
-    Given User logs into Netreveal Application PP QACheckUKUser
+    Given User logs into NetReveal PP QACheckUKUser
     When Navigate to group work -> all cases
     And Search case by case ID and verify "<CaseID>"
     And Open case
     Then Case QA Review other user
     And Logout
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by case ID and verify "<CaseID>"
     And Open case read only
@@ -84,7 +84,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10417 @Regression
   Scenario Outline: 006_Read Only_Case_Reopen
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case read only
@@ -97,12 +97,12 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10501 @Regression
   Scenario Outline: 007_Read Only_Case_Information Received
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
     Then Move case to Pending state
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by case ID and verify "<CaseID>"
     And Open case read only
@@ -115,7 +115,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10555 @Regression
   Scenario Outline: 008_Read Only_Case_Move To Pending
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case read only
@@ -128,7 +128,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15976 @Regression
   Scenario Outline: 009_Read Only_Cases_Change Case Type_Sub-Type
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case read only
@@ -141,7 +141,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15977 @Regression
   Scenario Outline: 010_Read Only_Cases_Add Associated Party
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case read only
@@ -154,7 +154,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15978 @Regression
   Scenario Outline: 011_Read Only_Case_ Link to Another Case_Single Action
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case read only
@@ -167,7 +167,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15979 @Regression
   Scenario Outline: 012_Read Only_Cases_Link Customer (Single Action)
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case read only
@@ -180,7 +180,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15980 @Regression
   Scenario Outline: 013_Read Only_Case_ Link to Another Case_Mass Action
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Select three cases
@@ -193,7 +193,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13916 @Regression
   Scenario Outline: 014_Read Only_Cases_Link Customer to New Case (Single Action)
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to back office -> subjects -> customers
     And Search customer by customer ID "<CustomerID>"
     And Click through customer
@@ -206,14 +206,14 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13917 @Regression
   Scenario: 015_Read Only_Case_ Send Notification
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Send notification other user
     And Logout
 
   @NGTM-15981 @Regression
   Scenario Outline: 016_Read Only_Cases_Link Customer(s) to New Case (Mass Action)
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to back office -> subjects -> customers
     And Search customer by customer name "<CUSTOMER_NAME>"
     And Select three customers from search result
@@ -226,7 +226,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15982 @Regression
   Scenario Outline: 017_Read Only_Create Case_ Account Details_Cases
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to back office -> accounts
     And Search Account by Account Name "<AccountName>"
     And Open Account
@@ -239,7 +239,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-12773 @Regression
   Scenario Outline: 018_Read Only_Case_ Send Email
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case read only
@@ -253,7 +253,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-16733 @Regression
   Scenario Outline: 019_Read Only_Cases_Link Customer(s) to Current Case (Mass
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to back office -> subjects -> customers
     And Search customer by customer name "<CUSTOMER_NAME>"
     And Select three customers from search result
@@ -266,7 +266,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-16735 @Regression
   Scenario Outline: 020_Read Only_Case_ Change Relationship_Customer
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName   
+    Given User logs into NetReveal PP ReadOnlyUKUsername   
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"    
     And Open case read only
@@ -280,7 +280,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-16736 @Regression
   Scenario Outline: 021_Read Only_Case_ Change Relationship_Employee
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"        
     And Open case read only
@@ -294,7 +294,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-14833 @Regression
   Scenario Outline: 022_Read Only User_Link Employee (Single Action) Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Search Alert by active status "<CreatedBetween>"
     When Open Alert read only
@@ -307,7 +307,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-10803 @Regression
   Scenario Outline: 023_Read Only User_Add Document Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert read only
@@ -320,7 +320,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-12520 @Regression
   Scenario Outline: 024_Read Only User_Create (Add) Associated Party Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert read only
@@ -333,7 +333,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-12775 @Regression
   Scenario Outline: 025_Read Only User_Send Email (single action) Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert read only
@@ -347,7 +347,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-12776 @Regression
   Scenario Outline: 026_Read Only User_Send Email (mass action) Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Select three Alerts "<AlertID>"
@@ -360,14 +360,14 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13923 @Regression
   Scenario: 027_Read Only User_Send Notification Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     Then Send notification other user
     And Logout
 
   @NGTM-13925 @Regression
   Scenario Outline: 028_Read Only User_Link Customer to Current Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert read only
@@ -380,7 +380,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13926 @Regression
   Scenario Outline: 029_Read Only User_Link Account to New Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert read only
@@ -393,14 +393,14 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13927 @Regression
   Scenario: 030_Read Only User_Link Account to Current Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to back office -> accounts
     Then Link accounts to current alert Other User
     And Logout
 
   @NGTM-13928 @Regression
   Scenario Outline: 031_Read Only User_Link Transactions to New Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert read only
@@ -413,14 +413,14 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13930 @Regression
   Scenario: 032_Read Only User_Link Transactions to Current Alert (mass action) Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to back office -> transactions
     And LinkTransactionToCurrentAlert Other User
     Then Logout
 
   @NGTM-15542 @Regression
   Scenario Outline: 033_Read Only User_Link Associated Party to Current Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert read only
@@ -436,7 +436,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15544 @Regression
   Scenario Outline: 034_Read Only User_Unlink Customer from Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert read only
@@ -449,7 +449,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15543 @Regression
   Scenario Outline: 035_Read Only User_Link Associated Party to New Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert read only
@@ -462,7 +462,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15546 @Regression
   Scenario Outline: 036_Read Only User_Unlink Transaction from Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert read only
@@ -476,12 +476,12 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-15545 @Regression
   Scenario Outline: 037_Read Only User_Unlink Account from Alert Negative_Alert Workflow
     #commented below lines by BAE as data is created using testdata
-    #Given User logs into Netreveal Application PP L2UKUser
+    #Given User logs into NetReveal PP L2UKUser
     #When NavigateToMyWorkAndMyAlertsAndCreateAlert
     #And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert Reason>","<Reported By>","<Alert Type>","<Sub Category>","<Due Date>","<Bureau>"
     #Then LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
     #And Logout
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert read only
@@ -494,7 +494,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15548 @Regression
   Scenario Outline: 038_Read Only User_Change Relationship Type Transaction Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert read only
@@ -508,12 +508,12 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-15547 @Regression
   Scenario Outline: 039_Read Only User_Unlink Associated Party from Alert Negative_Alert Workflow
     #commented below lines by BAE as data is created using testdata
-    #Given User logs into Netreveal Application PP L2UKUser
+    #Given User logs into NetReveal PP L2UKUser
     #When NavigateToMyWorkAndMyAlertsAndCreateAlert
     #And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert Reason>","<Reported By>","<Alert Type>","<Sub Category>","<Due Date>","<Bureau>"
     #Then LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
     #And Logout
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert read only
@@ -526,7 +526,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-14836 @Regression
   Scenario Outline: 040_Read Only User_Unlink Employee from Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert read only
@@ -539,7 +539,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15551 @Regression
   Scenario Outline: 041_Read Only User_Make Main Employee Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert read only
@@ -552,7 +552,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15550 @Regression
   Scenario Outline: 042_Read Only User_Make Main Customer Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert read only
@@ -565,14 +565,14 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13943 @Regression
   Scenario: 043_Read Only_Cases_Link Transaction(s) to New Case (Mass Action)
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to back office -> transactions
     And LinkTransactionsoNewCase Other User
     And Logout
 
   @NGTM-13942 @Regression
   Scenario Outline: 044_Read Only_Cases_Link Transaction to New Case (Single Action)
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to back office -> transactions
     And SearchTransactionByTransactionID "<TransactionID>"
     And ClickThroughTransaction
@@ -585,7 +585,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13941 @Regression
   Scenario Outline: 045_Read Only_Cases_Link Account to New Case (Single Action)
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case read only
@@ -598,7 +598,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-15549 @Regression
   Scenario Outline: 046_Read Only User_Change Relationship Type Account Negative_Alert Workflow
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by Alert ID "<AlertID>"
     And Open Alert read only
@@ -611,7 +611,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-14841 @Regression
   Scenario Outline: 047_Read Only_Cases_Link Employee to New Case (Single Action)
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case read only
@@ -624,27 +624,27 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13945 @Regression
   Scenario: 048_Read Only_Cases_Link Transaction(s) to Existing Case (Mass Action)
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to back office -> transactions
     And LinkTransactionsoExistingCase for Read OnlyUK User
     And Logout
 
   @NGTM-13944 @Regression
   Scenario: 049_Read Only_Cases_Link Transaction(s) to Current Case (Mass Action)
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to back office -> transactions
     And LinkTransactionToCurrentCase Other User
     And Logout
 
   @NGTM-14842 @Regression
   Scenario Outline: 050_Read Only_Cases_UnLink Employee (Single Action) Negative_Case Workflow
-    Given User logs into Netreveal Application PP L2UKUser
+    Given User logs into NetReveal PP L2UKUser
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case
     Then Link employee to case "<EmployeeID>","<SuccessMessage>"
     And Logout
-    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    Given User logs into NetReveal PP ReadOnlyUKUsername
     When Navigate to group work -> all cases
     And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
     And Open case read only
@@ -657,7 +657,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-16734 @Regression @up_wip
   Scenario Outline: 051_Read Only_Case_ Change Relationship_Associated Party
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all cases
     And Search case by created between and verify "<CreatedBetween>"
     And Open case
@@ -670,7 +670,7 @@ Feature: Validate the navigations of Netreveal application
 
   @NGTM-13924 @Regression
   Scenario Outline: 052_Read Only User_Link Customer to New Alert Negative_Alert Workflow
-    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    Given User logs into NetReveal PP TeamMangerUKUsername
     When Navigate to group work -> all Alerts -> search all Alerts
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert
