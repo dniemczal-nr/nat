@@ -26,6 +26,7 @@ import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
+
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
@@ -42,95 +43,95 @@ import junit.framework.Assert;
 import com.fasterxml.jackson.databind.JsonNode;
 
 public class CustomersPageComponents extends Common {
-       
+
     @When("^SearchCustomerByCustomerID \"([^\\\"]*)\"$")
-    public void SearchCustomerByCustomerID(String CustomerID) {
+    public void searchCustomerByCustomerID(String CustomerID) {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.waitForProcessingPopup();
         // Element.hitEnterButton(CustomersPage.input_Customer_ID);
-        VerifySerachResultsInTable(CustomersPage.tableCellCustomerId, CustomerID, "Customer ID");
+        verifySerachResultsInTable(CustomersPage.tableCellCustomerId, CustomerID, "Customer ID");
     }
 
     @When("^SearchCustomerByCustomerName \"([^\\\"]*)\"$")
-    public void SearchCustomerByCustomerName(String CUSTOMER_NAME) throws InterruptedException {
+    public void searchCustomerByCustomerName(String customerName) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
-        Element.enterText(CustomersPage.input_Customer_Name, "Customer Name", CUSTOMER_NAME);
+        Element.enterText(CustomersPage.input_Customer_Name, "Customer Name", customerName);
         Element.click(CustomersPage.buttonSearch, "Search");
         /*
          * while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
          * Element.waitFor(5000);}
          * //VerifySerachResultsInTable(CustomersPage.tablecell_CutomerName,
-         * CUSTOMER_NAME, "CUSTOMER NAME");
+         * customerName, "CUSTOMER NAME");
          */
     }
 
     @When("^SearchCustomerByTaxNumber \"([^\\\"]*)\"$")
-    public void SearchCustomerByTaxNumber(String TaxNumber) throws InterruptedException {
+    public void searchCustomerByTaxNumber(String TaxNumber) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.input_Tax_Number, "Tax Number", TaxNumber);
         Element.click(CustomersPage.buttonSearch, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
-        VerifySerachResultsInTable(CustomersPage.tablecell_TaxNumber, TaxNumber, "Tax Number");
+        verifySerachResultsInTable(CustomersPage.tablecell_TaxNumber, TaxNumber, "Tax Number");
     }
 
     @When("^SearchCustomerByNationality \"([^\\\"]*)\"$")
-    public void SearchCustomerByNationality(String CustomerNationality) throws InterruptedException {
+    public void searchCustomerByNationality(String CustomerNationality) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer ID", "%E%");
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "Supplementary Attributes plusbutton");
         }
         Element.enterText(CustomersPage.input_NATIONALITIY, "Nationality", "%" + CustomerNationality + "%");
         Element.click(CustomersPage.buttonSearch, "Search");
-        VerifySerachResultsInTable(CustomersPage.tablecell_Nationality_1, CustomerNationality, "Nationality");
+        verifySerachResultsInTable(CustomersPage.tablecell_Nationality_1, CustomerNationality, "Nationality");
     }
 
     @When("^SearchCustomerByDateOfBirth \"([^\\\"]*)\"$")
-    public void SearchCustomerByDateOfBirth(String CustomerDOB) throws InterruptedException {
+    public void searchCustomerByDateOfBirth(String CustomerDOB) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer ID", "%E%");
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "Supplementary Attributes plusbutton");
         }
         Element.enterText(CustomersPage.input_DATE_OF_BIRTH_FROM, "Date Of Birth From:", CustomerDOB);
         Element.enterText(CustomersPage.input_DATE_OF_BIRTH_TO, "Date Of Birth To:", CustomerDOB);
         Element.click(CustomersPage.buttonSearch, "Search");
-        VerifySerachResultsInTable(CustomersPage.tablecell_Date_Of_Birth, CustomerDOB, "Date Of Birth");
+        verifySerachResultsInTable(CustomersPage.tablecell_Date_Of_Birth, CustomerDOB, "Date Of Birth");
     }
 
     @When("^SearchCustomerByOccupation \"([^\\\"]*)\"$")
-    public void SearchCustomerByOccupation(String CustomerOccupation) throws InterruptedException {
+    public void searchCustomerByOccupation(String CustomerOccupation) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer ID", "%E%");
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "Supplementary Attributes plusbutton");
         }
         Element.enterText(CustomersPage.input_OCCUPATION, "Occupation", CustomerOccupation);
         Element.click(CustomersPage.buttonSearch, "Search");
-        VerifySerachResultsInTable(CustomersPage.tablecell_Occupation, CustomerOccupation, "Occupation");
+        verifySerachResultsInTable(CustomersPage.tablecell_Occupation, CustomerOccupation, "Occupation");
     }
 
     @When("^SearchCustomerByBranchName \"([^\\\"]*)\"$")
-    public void SearchCustomerByBranchName(String Branch_Name) throws InterruptedException {
+    public void searchCustomerByBranchName(String branchName) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
-        Element.enterText(CustomersPage.input_Branch_Name, "Branch Name", Branch_Name);
+        Element.enterText(CustomersPage.input_Branch_Name, "Branch Name", branchName);
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.scrolldown();
         // Element.click(CustomersPage.tablecell_CutomerName, "Customer Name");
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
+        List<WebElement> searchTableRows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
-            Element.javaScriptClickWebElement(search_table_rowss.get(i), "search result");
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRowss = driver.findElements(CustomersPage.tableCellCustomerName);
+            Element.javaScriptClickWebElement(searchTableRowss.get(i), "search result");
             Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
-            String branch_name = Element.getText(CustomersPage.link_Branch_Name);
-            System.out.println("branch_name:" + branch_name);
-            System.out.println("Branch NAme:" + Branch_Name);
-            if (branch_name.equals(Branch_Name)) {
+            String branchName = Element.getText(CustomersPage.link_Branch_Name);
+            System.out.println("branchName:" + branchName);
+            System.out.println("Branch NAme:" + branchName);
+            if (branchName.equals(branchName)) {
                 // Do Nothing
             } else {
                 tax = false;
@@ -144,33 +145,33 @@ public class CustomersPageComponents extends Common {
 
             Allure.step("Branch Name successfully displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Customers marked against
-            // "+CRAFT_DB.getData("Branch_Name")+ "Branch Name successfully displayed to the
+            // "+CRAFT_DB.getData("branchName")+ "Branch Name successfully displayed to the
             // user", Status.PASS);
             // Customers marked against chosen Tax Number successfully displayed to the user
         } else {
 
             fail("Branch Name not displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Customers marked against
-            // "+CRAFT_DB.getData("Branch_Name")+ "Branch Name not displayed to the user",
+            // "+CRAFT_DB.getData("branchName")+ "Branch Name not displayed to the user",
             // Status.FAIL);
         }
     }
 
     @When("^SearchCustomerByRelationshipManager \"([^\\\"]*)\"$")
-    public void SearchCustomerByRelationshipManager(String Relationship_Manager) throws InterruptedException {
+    public void searchCustomerByRelationshipManager(String relationshipManager) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
-        Element.enterText(CustomersPage.input_Relationship_Manager, "Relationship Manager", Relationship_Manager);
+        Element.enterText(CustomersPage.input_Relationship_Manager, "Relationship Manager", relationshipManager);
         Element.click(CustomersPage.buttonSearch, "Search");
         // Element.click(CustomersPage.tablecell_CutomerName, "Customer Name");
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
+        List<WebElement> searchTableRows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
-            search_table_rowss.get(i).click();
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRowss = driver.findElements(CustomersPage.tableCellCustomerName);
+            searchTableRowss.get(i).click();
             Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
-            String rel_manager_name = Element.getText(CustomersPage.link_RelationshipManagerName);
+            String relManagerName = Element.getText(CustomersPage.link_RelationshipManagerName);
 
-            if (rel_manager_name.equals(Relationship_Manager)) {
+            if (relManagerName.equals(relationshipManager)) {
                 // Do Nothing
             } else {
                 tax = false;
@@ -182,43 +183,43 @@ public class CustomersPageComponents extends Common {
         if (tax == true) {
 
             Allure.step(
-                    "Customers marked against \"+Relationship_Manager+ \" Relationship Manager successfully displayed to the user");
+                    "Customers marked against \"+relationshipManager+ \" Relationship Manager successfully displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Customers marked against
-            // "+Relationship_Manager+ " Relationship Manager successfully displayed to the
+            // "+relationshipManager+ " Relationship Manager successfully displayed to the
             // user", Status.PASS);
             // Customers marked against chosen Tax Number successfully displayed to the user
         } else {
 
-            fail("+Relationship_Manager+ \" Relationship Manager not displayed to the user");
+            fail("+relationshipManager+ \" Relationship Manager not displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Customers marked against
-            // "+Relationship_Manager+ " Relationship Manager not displayed to the user",
+            // "+relationshipManager+ " Relationship Manager not displayed to the user",
             // Status.FAIL);
         }
     }
 
     @When("^SearchCustomerBySortCode \"([^\\\"]*)\"$")
-    public void SearchCustomerBySortCode(String Bank_Sort_Code) throws InterruptedException {
+    public void searchCustomerBySortCode(String bankSortCode) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
-        Element.enterText(CustomersPage.input_Sort_Code, "Relationship Manager", Bank_Sort_Code);
+        Element.enterText(CustomersPage.input_Sort_Code, "Relationship Manager", bankSortCode);
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.waitForProcessingPopup();
         // Element.click(CustomersPage.tablecell_CutomerName, "Customer Name");
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
+        List<WebElement> searchTableRows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = false;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
-            Element.javaScriptClickWebElement(search_table_rowss.get(i), "search result");
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRowss = driver.findElements(CustomersPage.tableCellCustomerName);
+            Element.javaScriptClickWebElement(searchTableRowss.get(i), "search result");
             Element.waitForProcessingPopup();
-            if(!Element.IsDisplayed(CustomersPage.lockedNotification)) {
-            Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
-            String rel_manager_name = Element.getText(CustomersPage.label_Sort_Code);
+            if (!Element.isDisplayed(CustomersPage.lockedNotification)) {
+                Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
+                String relManagerName = Element.getText(CustomersPage.label_Sort_Code);
 
-            if (rel_manager_name.contains(Bank_Sort_Code.replaceAll("%", ""))) {
-                tax = true;
-            } else {
-                tax = false;
-            }
+                if (relManagerName.contains(bankSortCode.replaceAll("%", ""))) {
+                    tax = true;
+                } else {
+                    tax = false;
+                }
             }
             Element.click(CustomersPage.buttonBack, "Back");
             // Element.click(CustomersPage.button_Back, "Back");
@@ -229,36 +230,36 @@ public class CustomersPageComponents extends Common {
 
             Allure.step(" Sort Code successfully displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Customers marked against this
-            // "+Bank_Sort_Code+ " Sort Code successfully displayed to the user",
+            // "+bankSortCode+ " Sort Code successfully displayed to the user",
             // Status.PASS);
             // Customers marked against chosen Tax Number successfully displayed to the user
         } else {
 
             fail("Sort Code not displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Customers marked against this
-            // "+Bank_Sort_Code+ " Sort Code not displayed to the user", Status.FAIL);
+            // "+bankSortCode+ " Sort Code not displayed to the user", Status.FAIL);
         }
     }
 
     @When("^SearchCustomerByCustomerType \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchCustomerByCustomerType(String CustomerID, String CustomerType) throws InterruptedException {
+    public void searchCustomerByCustomerType(String CustomerID, String CustomerType) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "Supplementary Attributes plusbutton_");
         }
         Element.select(CustomersPage.dropdown_CUSTOMER_TYPE, "Customer Type", CustomerType);
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.waitFor(2000);
         // Element.click(CustomersPage.tablecell_CutomerName, "Customer Name");
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
+        List<WebElement> searchTableRows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
-            search_table_rowss.get(i).click();
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRowss = driver.findElements(CustomersPage.tableCellCustomerName);
+            searchTableRowss.get(i).click();
             String[] summary = Element.getText(CustomersPage.label_Customer_Summary).split(" ");
-            String cus_type = summary[0];
-            if (cus_type.equals(CustomerType)) {
+            String cusType = summary[0];
+            if (cusType.equals(CustomerType)) {
                 // Do Nothing
             } else {
                 tax = false;
@@ -282,25 +283,25 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^SearchCustomerByOrgUnit \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchCustomerByOrgUnit(String CustomerID, String ORGANIZATION_UNIT) throws InterruptedException {
+    public void searchCustomerByOrgUnit(String CustomerID, String organizationUnit) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "Supplementary Attributes plusbutton_");
         }
-        Element.select(CustomersPage.dropdown_ORGUNIT, "Organization Unit", ORGANIZATION_UNIT);
+        Element.select(CustomersPage.dropdown_ORGUNIT, "Organization Unit", organizationUnit);
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.waitFor(2000);
         // Element.click(CustomersPage.tablecell_CutomerName, "Customer Name");
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
+        List<WebElement> searchTableRows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
-            Element.javaScriptClickWebElement(search_table_rowss.get(i), "search result");
-            String org_unit = Element.getText(CustomersPage.label_Org_Unit);
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRowss = driver.findElements(CustomersPage.tableCellCustomerName);
+            Element.javaScriptClickWebElement(searchTableRowss.get(i), "search result");
+            String orgUnit = Element.getText(CustomersPage.label_Org_Unit);
 
-            if (org_unit.equals(ORGANIZATION_UNIT)) {
+            if (orgUnit.equals(organizationUnit)) {
                 // Do Nothing
             } else {
                 tax = false;
@@ -311,87 +312,87 @@ public class CustomersPageComponents extends Common {
         if (tax == true) {
 
             Allure.step(
-                    "Customers marked against Orgnanization Unit \"+ORGANIZATION_UNIT+ \" successfully displayed to the user");
+                    "Customers marked against Orgnanization Unit \"+organizationUnit+ \" successfully displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Customers marked against
-            // Orgnanization Unit "+ORGANIZATION_UNIT+ " successfully displayed to the
+            // Orgnanization Unit "+organizationUnit+ " successfully displayed to the
             // user", Status.PASS);
             // Customers marked against chosen Tax Number successfully displayed to the user
         } else {
-            fail("Customers marked against Orgnanization Unit \"+ORGANIZATION_UNIT+ \"  not displayed to the user");
+            fail("Customers marked against Orgnanization Unit \"+organizationUnit+ \"  not displayed to the user");
 
             // CRAFT_Report.LogInfo("Verify Search Result", "Customers marked against
-            // Orgnanization Unit "+ORGANIZATION_UNIT+ " not displayed to the user",
+            // Orgnanization Unit "+organizationUnit+ " not displayed to the user",
             // Status.FAIL);
         }
     }
 
     @When("^SearchCustomerByCDDRisk \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchCustomerByCDDRisk(String CustomerID, String CDDRisk) throws InterruptedException {
+    public void searchCustomerByCDDRisk(String CustomerID, String CDDRisk) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "Supplementary Attributes plusbutton_");
         }
         Element.select(CustomersPage.dropdown_CDD_Risk, "CDD Risk", CDDRisk);
         Element.click(CustomersPage.buttonSearch, "Search");
-        if (!Element.IsDisplayed(CustomersPage.tablecell_CDD_Risk)) {
+        if (!Element.isDisplayed(CustomersPage.tablecell_CDD_Risk)) {
             Element.click(CustomersPage.button_addRemoveColumns, "+/- columns");
             Element.click(CustomersPage.button_CDDRisk, "CDD Risk");
             // Element.click(CustomersPage.button_addRemoveColumns, "+/- columns");
         }
-        VerifySerachResultsInTable(CustomersPage.tablecell_CDD_Risk, CDDRisk, "CDD Risk");
+        verifySerachResultsInTable(CustomersPage.tablecell_CDD_Risk, CDDRisk, "CDD Risk");
     }
 
     @When("^SearchCustomerByCustomerCategory \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchCustomerByCustomerCategory(String CustomerID, String CustomerCategory)
+    public void searchCustomerByCustomerCategory(String CustomerID, String CustomerCategory)
             throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "Supplementary Attributes plusbutton_");
         }
         Element.select(CustomersPage.dropdown_CUSTOMER_CATEGORY, "Customer Category", CustomerCategory);
         Element.click(CustomersPage.buttonSearch, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
-        if (!Element.IsDisplayed(CustomersPage.tablecell_Customer_category)) {
+        if (!Element.isDisplayed(CustomersPage.tablecell_Customer_category)) {
             Element.click(CustomersPage.button_addRemoveColumns, "+/- columns");
             Element.click(CustomersPage.button_Customer_category, "Cusomer Categoryt");
         }
-        VerifySerachResultsInTable(CustomersPage.tablecell_Customer_category, CustomerCategory, "Customer Category");
+        verifySerachResultsInTable(CustomersPage.tablecell_Customer_category, CustomerCategory, "Customer Category");
     }
 
     @When("^SearchCustomerByPEPStatus \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchCustomerByPEPStatus(String CustomerID, String CustomerCategory, String PEPStatus)
+    public void searchCustomerByPEPStatus(String CustomerID, String CustomerCategory, String PEPStatus)
             throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
         // work around for CDD KEYC
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "Supplementary Attributes plusbutton_");
         }
         Element.select(CustomersPage.dropdown_CUSTOMER_CATEGORY, "Customer Category", CustomerCategory);
-        if (Element.IsDisplayed(CustomersPage.plusbutton_CDDRisk_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_CDDRisk_Attributes)) {
             Element.click(CustomersPage.plusbutton_CDDRisk_Attributes, "Supplementary Attributes plusbutton");
         }
         Element.select(CustomersPage.dropdown_PEP, "PEP status", PEPStatus);
         Element.click(CustomersPage.buttonSearch, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
+        List<WebElement> searchTableRows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = false;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
-            Element.javaScriptClickWebElement(search_table_rowss.get(i), "search result");
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRowss = driver.findElements(CustomersPage.tableCellCustomerName);
+            Element.javaScriptClickWebElement(searchTableRowss.get(i), "search result");
             Element.click(CustomersPage.link_CDD_KYC_Tab, "CDD/KYC Risk Factors Tab");
             // Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
-            String pep_status = Element.getText(CustomersPage.label_PEP).replace(" ", "");
-            System.out.println("pep_status:" + pep_status);
-            System.out.println("pep_status len:" + pep_status.length());
-            if (pep_status.equals(PEPStatus)) {
+            String pepStatus = Element.getText(CustomersPage.label_PEP).replace(" ", "");
+            System.out.println("pepStatus:" + pepStatus);
+            System.out.println("pepStatus len:" + pepStatus.length());
+            if (pepStatus.equals(PEPStatus)) {
                 tax = true;
             } else {
                 tax = false;
@@ -422,27 +423,27 @@ public class CustomersPageComponents extends Common {
     }
 
     @Then("^SearchCustomerBySanctionedStatus \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchCustomerBySanctionedStatus(String CustomerID, String SanctionedStatus)
+    public void searchCustomerBySanctionedStatus(String CustomerID, String SanctionedStatus)
             throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
-        if (Element.IsDisplayed(CustomersPage.plusbutton_CDDRisk_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_CDDRisk_Attributes)) {
             Element.click(CustomersPage.plusbutton_CDDRisk_Attributes, "Supplementary Attributes plusbutton");
         }
         Element.select(CustomersPage.dropdown_SANCTIONED, "Sanctioned status", SanctionedStatus);
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
+        List<WebElement> searchTableRows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
-            Element.javaScriptClickWebElement(search_table_rowss.get(i), "Search result");
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRowss = driver.findElements(CustomersPage.tableCellCustomerName);
+            Element.javaScriptClickWebElement(searchTableRowss.get(i), "Search result");
             Element.click(CustomersPage.link_CDD_KYC_Tab, "CDD/KYC Risk Factors Tab");
             // Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
-            String pep_status = Element.getText(CustomersPage.label_Sanctioned_status).replace(" ", "");
-            System.out.println("pep_status:" + pep_status);
-            System.out.println("pep_status len:" + pep_status.length());
-            if (pep_status.equals(SanctionedStatus)) {
+            String pepStatus = Element.getText(CustomersPage.label_Sanctioned_status).replace(" ", "");
+            System.out.println("pepStatus:" + pepStatus);
+            System.out.println("pepStatus len:" + pepStatus.length());
+            if (pepStatus.equals(SanctionedStatus)) {
                 // Do Nothing
             } else {
                 tax = false;
@@ -470,27 +471,27 @@ public class CustomersPageComponents extends Common {
     }
 
     @Then("^SearchCustomerByOnOtherWatchlist \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchCustomerByOnOtherWatchlist(String CustomerID, String OnOtherWatchlist)
+    public void searchCustomerByOnOtherWatchlist(String CustomerID, String OnOtherWatchlist)
             throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
-        if (Element.IsDisplayed(CustomersPage.plusbutton_CDDRisk_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_CDDRisk_Attributes)) {
             Element.click(CustomersPage.plusbutton_CDDRisk_Attributes, "Supplementary Attributes plusbutton");
         }
         Element.select(CustomersPage.dropdown_ON_OTHER_WATCH_LIST, "On Other Watchlist", OnOtherWatchlist);
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
+        List<WebElement> searchTableRows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
-            Element.javaScriptClickWebElement(search_table_rowss.get(i), "Search result");
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRowss = driver.findElements(CustomersPage.tableCellCustomerName);
+            Element.javaScriptClickWebElement(searchTableRowss.get(i), "Search result");
             Element.click(CustomersPage.link_CDD_KYC_Tab, "CDD/KYC Risk Factors Tab");
             // Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
-            String pep_status = Element.getText(CustomersPage.label_On_Other_Watch_List).replace(" ", "");
-            System.out.println("pep_status:" + pep_status);
-            System.out.println("pep_status len:" + pep_status.length());
-            if (pep_status.equals(OnOtherWatchlist)) {
+            String pepStatus = Element.getText(CustomersPage.label_On_Other_Watch_List).replace(" ", "");
+            System.out.println("pepStatus:" + pepStatus);
+            System.out.println("pepStatus len:" + pepStatus.length());
+            if (pepStatus.equals(OnOtherWatchlist)) {
                 // Do Nothing
             } else {
                 tax = false;
@@ -516,28 +517,28 @@ public class CustomersPageComponents extends Common {
     }
 
     @Then("^SearchCustomerByBankruptStatus \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchCustomerByBankruptStatus(String CustomerID, String Bankrupt) throws InterruptedException {
+    public void searchCustomerByBankruptStatus(String CustomerID, String Bankrupt) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
-        if (Element.IsDisplayed(CustomersPage.plusbutton_CDDRisk_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_CDDRisk_Attributes)) {
             Element.click(CustomersPage.plusbutton_CDDRisk_Attributes, "CDDRisk Attributes plusbutton");
         }
         System.out.println("Bank:" + Bankrupt);
         Element.select(CustomersPage.dropdown_BANKRUPT, "Bankrupt", Bankrupt);
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
+        List<WebElement> searchTableRows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
-            Element.javaScriptClickWebElement(search_table_rowss.get(i), "Search result");
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRowss = driver.findElements(CustomersPage.tableCellCustomerName);
+            Element.javaScriptClickWebElement(searchTableRowss.get(i), "Search result");
 
             Element.click(CustomersPage.link_CDD_KYC_Tab, "CDD/KYC Risk Factors Tab");
             // Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
-            String pep_status = Element.getText(CustomersPage.label_Bankrupt).replace(" ", "");
-            System.out.println("pep_status:" + pep_status);
-            System.out.println("pep_status len:" + pep_status.length());
-            if (pep_status.equals(Bankrupt)) {
+            String pepStatus = Element.getText(CustomersPage.label_Bankrupt).replace(" ", "");
+            System.out.println("pepStatus:" + pepStatus);
+            System.out.println("pepStatus len:" + pepStatus.length());
+            if (pepStatus.equals(Bankrupt)) {
                 // Do Nothing
             } else {
                 tax = false;
@@ -562,45 +563,45 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^SearchCustomerByCustomerSegment \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchCustomerByCustomerSegment(String CustomerID, String CustomerSegment) throws InterruptedException {
+    public void searchCustomerByCustomerSegment(String CustomerID, String CustomerSegment) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "Supplementary Attributes plusbutton_");
         }
 
         Element.enterText(CustomersPage.input_Customer_Segment, "CustomerSegment", CustomerSegment);
         Element.click(CustomersPage.buttonSearch, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
-        VerifySerachResultsInTable(CustomersPage.tablecell_Customer_Segment, CustomerSegment, "Customer Segment");
+        verifySerachResultsInTable(CustomersPage.tablecell_Customer_Segment, CustomerSegment, "Customer Segment");
 
     }
 
     @When("^SearchCustomerByOnlyIncludeEmployeesFlag \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchCustomerByOnlyIncludeEmployeesFlag(String CustomerID, String OnlyIncludeEmployees)
+    public void searchCustomerByOnlyIncludeEmployeesFlag(String CustomerID, String OnlyIncludeEmployees)
             throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "Supplementary Attributes plusbutton_");
         }
 
         Element.javaScriptClick(CustomersPage.checkbox_Only_Include_Employees, "Only Include Employess check box");
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
+        List<WebElement> searchTableRows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
-            Element.javaScriptClickWebElement(search_table_rowss.get(i), "results");
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRowss = driver.findElements(CustomersPage.tableCellCustomerName);
+            Element.javaScriptClickWebElement(searchTableRowss.get(i), "results");
 
             // Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
-            String pep_status = Element.getText(CustomersPage.link_EmployeeFlag).replace(" ", "");
-            System.out.println("pep_status:" + pep_status);
-            System.out.println("pep_status len:" + pep_status.length());
-            if (pep_status.equals(OnlyIncludeEmployees)) {
+            String pepStatus = Element.getText(CustomersPage.link_EmployeeFlag).replace(" ", "");
+            System.out.println("pepStatus:" + pepStatus);
+            System.out.println("pepStatus len:" + pepStatus.length());
+            if (pepStatus.equals(OnlyIncludeEmployees)) {
                 // Do Nothing
             } else {
                 tax = false;
@@ -624,25 +625,25 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^SearchCustomerByCustomerFor \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchCustomerByCustomerFor(String CustomerID, String CustomerFor)
+    public void searchCustomerByCustomerFor(String CustomerID, String CustomerFor)
             throws ParseException, InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "Supplementary Attributes plusbutton_");
         }
         Element.select(CustomersPage.dropdown_Customer_For, "Customer For ", CustomerFor);
         Element.click(CustomersPage.buttonSearch, "Search");
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
-        boolean customer_associated = true;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
-            search_table_rows.get(i).click();
+        List<WebElement> searchTableRows = driver.findElements(CustomersPage.tableCellCustomerName);
+        boolean customerAssociated = true;
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            searchTableRows = driver.findElements(CustomersPage.tableCellCustomerName);
+            searchTableRows.get(i).click();
 
-            String association_date = Element.getText(CustomersPage.label_Customer_Association_Date).replace(" ", "");
+            String associationDate = Element.getText(CustomersPage.label_Customer_Association_Date).replace(" ", "");
             SimpleDateFormat myFormat = new SimpleDateFormat("dd/MM/yyyy");
-            String inputString2 = association_date;
-            System.out.println("Date:" + association_date);
+            String inputString2 = associationDate;
+            System.out.println("Date:" + associationDate);
             Calendar cal = null;
             try {
                 cal = Calendar.getInstance();
@@ -662,54 +663,54 @@ public class CustomersPageComponents extends Common {
             int diffMonth = diffYear * 12 + endCalendar.get(Calendar.MONTH) - startCalendar.get(Calendar.MONTH);
             System.out.println("Month:" + diffMonth);
             System.out.println("Year:" + diffYear);
-            String customer_for = CustomerFor;
-            if (customer_for.equals("0 - 6 months")) {
+            String customerFor = CustomerFor;
+            if (customerFor.equals("0 - 6 months")) {
                 if (diffMonth >= 0 && diffMonth <= 6) {
-
+                    //empty block
                 } else {
-                    customer_associated = false;
+                    customerAssociated = false;
                 }
-            } else if (customer_for.equals("6 months - 1 year")) {
+            } else if (customerFor.equals("6 months - 1 year")) {
                 if (diffMonth >= 6 && diffMonth <= 12) {
-
+                    //empty block
                 } else {
-                    customer_associated = false;
+                    customerAssociated = false;
                 }
-            } else if (customer_for.equals("1 - 2 years")) {
+            } else if (customerFor.equals("1 - 2 years")) {
                 if (diffMonth >= 12 && diffMonth <= 24) {
-
+                    //empty block
                 } else {
-                    customer_associated = false;
+                    customerAssociated = false;
                 }
-            } else if (customer_for.equals("2 - 4 years")) {
+            } else if (customerFor.equals("2 - 4 years")) {
                 if (diffMonth >= 24 && diffMonth <= 48) {
-
+                    //empty block
                 } else {
-                    customer_associated = false;
+                    customerAssociated = false;
                 }
-            } else if (customer_for.equals("4 - 7 years")) {
+            } else if (customerFor.equals("4 - 7 years")) {
                 if (diffMonth >= 48 && diffMonth <= 84) {
-
+                    //empty block
                 } else {
-                    customer_associated = false;
+                    customerAssociated = false;
                 }
-            } else if (customer_for.equals("7 - 10 years")) {
+            } else if (customerFor.equals("7 - 10 years")) {
                 if (diffMonth >= 84 && diffMonth <= 120) {
-
+                    //empty block
                 } else {
-                    customer_associated = false;
+                    customerAssociated = false;
                 }
-            } else if (customer_for.equals("> 10 years")) {
+            } else if (customerFor.equals("> 10 years")) {
                 if (diffMonth > 120) {
-
+                    //empty block
                 } else {
-                    customer_associated = false;
+                    customerAssociated = false;
                 }
             }
             Element.click(CustomersPage.buttonBack, "Back");
             break;
         }
-        if (customer_associated == true) {
+        if (customerAssociated == true) {
 
             Allure.step("CustomerFor\")+ \" successfully displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Customers marked
@@ -726,7 +727,7 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^ValidateDisclosureTableHeaders$")
-    public void ValidateDisclosureTableHeaders() {
+    public void validateDisclosureTableHeaders() {
         Element.click(CustomersPage.tableCellCustomerName, "Customer Name");
         Element.click(CustomersPage.linkContent, "Content");
         Element.click(CustomersPage.link_Disclosures, "disclosures");
@@ -744,24 +745,24 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^SelectThreeCustomerFromSearchResult$")
-    public void SelectThreeCustomerFromSearchResult() {
-        List<WebElement> customer_checkbox_list = Element.GetListOfAllElements(CustomersPage.tableColumnCheckBox);
-        List<WebElement> customer_id_list = Element.GetListOfAllElements(CustomersPage.tableCellCustomerId);
+    public void selectThreeCustomerFromSearchResult() {
+        List<WebElement> customerCheckboxList = Element.getListOfAllElements(CustomersPage.tableColumnCheckBox);
+        List<WebElement> customerIdList = Element.getListOfAllElements(CustomersPage.tableCellCustomerId);
         Constants.customers = "";
         for (int i = 0; i < 3; i++) {
-            String customer_id = customer_id_list.get(i).getText();
+            String customerId = customerIdList.get(i).getText();
             /*
-             * if(CRAFT_DB.getData("CustomerID").contains(customer_id)) {
+             * if(CRAFT_DB.getData("CustomerID").contains(customerId)) {
              */
             // checkbox_list.get(i).click();
-            Element.javaScriptClickWebElement(customer_checkbox_list.get(i), "Check Box of " + customer_id);
-            Constants.customers = Constants.customers + customer_id + ",";
+            Element.javaScriptClickWebElement(customerCheckboxList.get(i), "Check Box of " + customerId);
+            Constants.customers = Constants.customers + customerId + ",";
             /* } */
         }
     }
 
     @When("^LinkCustomersToNewCase \"([^\\\"]*)\"$")
-    public void LinkCustomersToNewCase(String SuccessMessage) throws InterruptedException {
+    public void linkCustomersToNewCase(String SuccessMessage) throws InterruptedException {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
@@ -780,7 +781,7 @@ public class CustomersPageComponents extends Common {
 
             Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", SuccessMessage);
         } else {
-            if (!Element.IsDisplayed(CustomersPage.imgbuttoon_CreateCaseOnSelectedCustomers)) {
+            if (!Element.isDisplayed(CustomersPage.imgbuttoon_CreateCaseOnSelectedCustomers)) {
                 Allure.step("Create Case icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the Create Case icon", "Create Case icon is not
                 // shown for "+Constants.CurrentUserRole, Status.PASS);
@@ -793,9 +794,9 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^LinkCustomersToNewCase Other User \"([^\\\"]*)\"$")
-    public void LinkCustomersToNewCase_Other_User(String SuccessMessage) throws InterruptedException {
+    public void linkCustomersToNewCaseOtherUser(String SuccessMessage) throws InterruptedException {
         {
-            if (!Element.IsDisplayed(CustomersPage.imgbuttoon_CreateCaseOnSelectedCustomers)) {
+            if (!Element.isDisplayed(CustomersPage.imgbuttoon_CreateCaseOnSelectedCustomers)) {
                 Allure.step("Create Case icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the Create Case icon", "Create Case icon is not
                 // shown for "+Constants.CurrentUserRole, Status.PASS);
@@ -808,7 +809,7 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^LinkCustomersToNewCase Other User Summary Screen$")
-    public void LinkCustomersToNewCase_Other_User_Summary_Screen() throws InterruptedException {
+    public void linkCustomersToNewCaseOtherUserSummaryScreen() throws InterruptedException {
 
         WebElement we = driver.findElement(AccountsPage.mouseoverLinkingSingleCaseOrAlert);
         WebElement we1 = driver.findElement(AccountsPage.disableLinkToNewCase);
@@ -823,14 +824,14 @@ public class CustomersPageComponents extends Common {
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
             Thread.sleep(5000);
 
-            Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", "CASE_DESCRIPTION");
+            Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", "caseDescription");
             Element.click(CreateCasePage.buttonContinue, "Click Continue");
             Element.click(CreateCasePage.buttonSave, "Click Save");
             Element.verifyText(CreateCasePage.labelSuccessMessage, "Verify Success Message",
                     "CFG-20009 - Workflow action completed.");
         } else {
 
-            if (Element.IsEnabled(AccountsPage.disableLinkToNewCase)) {
+            if (Element.isEnabled(AccountsPage.disableLinkToNewCase)) {
                 Allure.step("Link icon is disabled shown for \"+Constants.CurrentUserRole");
 
             } else {
@@ -840,7 +841,7 @@ public class CustomersPageComponents extends Common {
     }
 
     @Then("^LinkCustomersToCurrentCase \"([^\\\"]*)\"$")
-    public void LinkCustomersToCurrentCase(String SuccessMessage) throws InterruptedException {
+    public void linkCustomersToCurrentCase(String SuccessMessage) throws InterruptedException {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
@@ -849,7 +850,7 @@ public class CustomersPageComponents extends Common {
 
             Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", SuccessMessage);
         } else {
-            if (!Element.IsDisplayed(CustomersPage.imgbuttoon_LinkSelectedCustomersToCurrentCase)) {
+            if (!Element.isDisplayed(CustomersPage.imgbuttoon_LinkSelectedCustomersToCurrentCase)) {
 
                 Allure.step("Link to currenct case icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the Link icon", "Link to currenct case icon is
@@ -864,10 +865,10 @@ public class CustomersPageComponents extends Common {
     }
 
     @Then("^LinkCustomersToCurrentCase Other User \"([^\\\"]*)\"$")
-    public void LinkCustomersToCurrentCase_Other_User(String SuccessMessage) throws InterruptedException {
+    public void linkCustomersToCurrentCaseOtherUser(String SuccessMessage) throws InterruptedException {
 
         {
-            if (!Element.IsDisplayed(CustomersPage.imgbuttoon_LinkSelectedCustomersToCurrentCase)) {
+            if (!Element.isDisplayed(CustomersPage.imgbuttoon_LinkSelectedCustomersToCurrentCase)) {
 
                 Allure.step("Link to currenct case icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the Link icon", "Link to currenct case icon is
@@ -882,14 +883,14 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^LinkCustomersToCurrentAlert \"([^\\\"]*)\"$")
-    public void LinkCustomersToCurrentAlert(String SuccessMessage) {
+    public void linkCustomersToCurrentAlert(String SuccessMessage) {
         Element.click(CustomersPage.imgbuttoon_LinkSelectedCustomersToCurrentAlert,
                 "Link selected customer(s) to the current alert");
         Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Message", SuccessMessage);
     }
 
     @When("^LinkCustomersToExistingCase \"([^\\\"]*)\"$")
-    public void LinkCustomersToExistingCase(String SuccessMessage) {
+    public void linkCustomersToExistingCase(String SuccessMessage) {
         Element.click(CustomersPage.imgbuttoon_LinkSelectedCustomersToExistingCase,
                 "Link customer(s) to an existing case");
         Element.enterText(AllCasesPage.inputCaseId, "Case ID", "%C%");
@@ -900,30 +901,30 @@ public class CustomersPageComponents extends Common {
     }
 
     @Then("^VerifySerachResultsInTable \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void VerifySerachResultsInTable(By table_column, String expectedData, String label) {
+    public void verifySerachResultsInTable(By tableColumn, String expectedData, String label) {
         JavascriptExecutor jse = (JavascriptExecutor) driver;
         jse.executeScript("window.scrollBy(0,350)", "");
-        List<WebElement> search_table_rows = driver.findElements(table_column);
+        List<WebElement> searchTableRows = driver.findElements(tableColumn);
 
-        boolean type_found = false;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            String type = search_table_rows.get(i).getText();
+        boolean typeFound = false;
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            String type = searchTableRows.get(i).getText();
 
             if (type.equalsIgnoreCase(expectedData)) {
-                type_found = true;
+                typeFound = true;
             } else {
-                type_found = false;
+                typeFound = false;
                 break;
             }
 
         }
 
-        if (type_found == true) {
+        if (typeFound == true) {
 
             Allure.step(
                     "Customers Marked against" + label + ":" + expectedData + " successfully displayed to the user"); // modified
-                                                                                                                        // by
-                                                                                                                        // BAE
+            // by
+            // BAE
         } else {
 
             fail("Customers Marked against not displayed to the user");
@@ -933,30 +934,30 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^CreateAlertOnCustomer$")
-    public void CreateAlertOnCustomer() throws InterruptedException {
+    public void createAlertOnCustomer() throws InterruptedException {
         Element.click(CustomersPage.tableColumnCheckBox, "Check Box of Customer");
         Element.click(CustomersPage.imgButtonCreateAlertOnSelectCustomers,
                 "Image icon:Create Alert on Selected Customers");
-        CreateAlertPageComponents.CreateAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
+        CreateAlertPageComponents.createAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
                 "AML - Suspicious Activity", "United Kingdom", "111111", "", "Cash", "", "", "",
-                "Large cash withdrawal amount(s)", "", "No",""); // parameter modified by BAE
+                "Large cash withdrawal amount(s)", "", "No", ""); // parameter modified by BAE
 
     }
 
     @When("^LinkCustomersToNewAlert$")
-    public void LinkCustomersToNewAlert() throws InterruptedException {
+    public void linkCustomersToNewAlert() throws InterruptedException {
         Element.scrolldown();
         Element.javaScriptClick(CustomersPage.selectAll, "Check Box");
         Element.click(CustomersPage.imgButtonCreateAlertOnSelectCustomers,
                 "Image icon:Create Alert on Selected Customers");
-        CreateAlertPageComponents.CreateAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
+        CreateAlertPageComponents.createAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
                 "AML - Suspicious Activity", "United Kingdom", "111111", "", "Cash", "", "", "",
-                "Large cash withdrawal amount(s)", "", "No","");
+                "Large cash withdrawal amount(s)", "", "No", "");
 
     }
 
     @When("^LinkCustomersToNewAlert Other User Summary Screen$")
-    public void LinkCustomersToNewAlert_Other_User_Summary_Screen() throws InterruptedException {
+    public void linkCustomersToNewAlertOtherUserSummaryScreen() throws InterruptedException {
         WebElement we = driver.findElement(AccountsPage.mouseoverLinkingSingleCaseOrAlert);
         WebElement we1 = driver.findElement(AccountsPage.disableLinkToCurrentAlert);
 
@@ -971,17 +972,15 @@ public class CustomersPageComponents extends Common {
             Thread.sleep(5000);
 
             Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description",
-                    "Alert_Description");
+                    "alertDescription");
             Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
             Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code", "111111");
             Element.click(CreateAlertPage.buttonSave, "Click Save");
             Element.verifyText(CreateAlertPage.labelSuccess, "Verify Alert creation",
                     "CFG-20009 - Workflow action completed.");
-        }
+        } else {
 
-        else {
-
-            if (Element.IsEnabled(AccountsPage.disableLinkToCurrentAlert)) {
+            if (Element.isEnabled(AccountsPage.disableLinkToCurrentAlert)) {
                 Allure.step("Link icon is disabled shown for \"+Constants.CurrentUserRole");
 
             } else {
@@ -993,23 +992,23 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^ClickThroughCustomer$")
-    public void ClickThroughCustomer() {
+    public void clickThroughCustomer() {
         Element.scrolldown();
         Constants.customers = Element.getText(CustomersPage.tableCellCustomerId);
         Element.click(CustomersPage.tableCellCustomerName, "CustomerName " + Constants.customers);
     }
 
     @When("^CreateNewCaseOnCustomerViaCustomerDetails$")
-    public void CreateNewCaseOnCustomerViaCustomerDetails() throws InterruptedException {
+    public void createNewCaseOnCustomerViaCustomerDetails() throws InterruptedException {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
             Element.click(CustomersPage.btn_create_New_Case_On_Customer, "Create New Case On Customer");
-            CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase("Automation Case Name",
+            CreateCasePageComponents.verifyMandatoryFieldsAndCreateCase("Automation Case Name",
                     "Automation Case Discription", "United Kingdom", "AML - Suspicious Activity",
                     "CFG-20009 - Workflow action completed.");
         } else {
-            if (!Element.IsDisplayed(CustomersPage.btn_create_New_Case_On_Customer)) {
+            if (!Element.isDisplayed(CustomersPage.btn_create_New_Case_On_Customer)) {
 
                 Allure.step("Create Case icon is not shown for CurrentUserRole");
                 // CRAFT_Report.LogInfo("Verify the Create Case icon", "Create Case icon is not
@@ -1024,10 +1023,10 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^CreateNewCaseOnCustomerViaCustomerDetails Other User$")
-    public void CreateNewCaseOnCustomerViaCustomerDetails_Other_User() throws InterruptedException {
+    public void createNewCaseOnCustomerViaCustomerDetailsOtherUser() throws InterruptedException {
 
         {
-            if (!Element.IsDisplayed(CustomersPage.btn_create_New_Case_On_Customer)) {
+            if (!Element.isDisplayed(CustomersPage.btn_create_New_Case_On_Customer)) {
 
                 Allure.step("Create Case icon is not shown for CurrentUserRole");
                 // CRAFT_Report.LogInfo("Verify the Create Case icon", "Create Case icon is not
@@ -1042,48 +1041,48 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^CreateNewAlertOnCustomerViaCustomerDetails$")
-    public void CreateNewAlertOnCustomerViaCustomerDetails() throws InterruptedException {
+    public void createNewAlertOnCustomerViaCustomerDetails() throws InterruptedException {
         Element.click(TransactionsPage.linkAlerts, "Alert Tab");
         Element.click(CustomersPage.btn_create_New_Alert_On_Customer, "Create New Case On Customer");
-        CreateAlertPageComponents.CreateAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
+        CreateAlertPageComponents.createAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
                 "AML - Suspicious Activity", "United Kingdom", "223046", "", "Cash", "", "", "",
-                "Large cash withdrawal amount(s)", "", "No","");
+                "Large cash withdrawal amount(s)", "", "No", "");
     }
 
     @When("^OpenCustomer$")
-    public void OpenCustomer() {
-            String name = Element.getText(CustomersPage.tableCellCustomerName);
-            try {
-                String customerid = Element.getText(CustomersPage.tableCellCustomerId);
-                Constants.customers = customerid;
-            } catch (Exception e) {
-                // TODO: handle exception
-            }
-            Element.click(CustomersPage.tableCellCustomerName, "Customer Name " + name);
+    public void openCustomer() {
+        String name = Element.getText(CustomersPage.tableCellCustomerName);
+        try {
+            String customerid = Element.getText(CustomersPage.tableCellCustomerId);
+            Constants.customers = customerid;
+        } catch (Exception e) {
+            // TODO: handle exception
+        }
+        Element.click(CustomersPage.tableCellCustomerName, "Customer Name " + name);
 
     }
 
     @When("^SelectOneCustomerFromSearchResult$")
-    public void SelectOneCustomerFromSearchResult() {
-        WebDriverWait wait =new WebDriverWait(driver,(60));
-        List<WebElement> customer_checkbox_list = Element.GetListOfAllElements(CustomersPage.tableColumnCheckBox);
-        wait.until(ExpectedConditions.visibilityOfAllElements(customer_checkbox_list));
-        List<WebElement> customer_id_list = Element.GetListOfAllElements(CustomersPage.tableCellCustomerId);
-        Constants.customers = customer_id_list.get(0).getText();
-//		Element.javaScriptClick(CustomersPage.table_column_checkBox, "customer_id");
-        Element.javaScriptClickWebElement(customer_checkbox_list.get(0), "customer_id");
+    public void selectOneCustomerFromSearchResult() {
+        WebDriverWait wait = new WebDriverWait(driver, (60));
+        List<WebElement> customerCheckboxList = Element.getListOfAllElements(CustomersPage.tableColumnCheckBox);
+        wait.until(ExpectedConditions.visibilityOfAllElements(customerCheckboxList));
+        List<WebElement> customerIdList = Element.getListOfAllElements(CustomersPage.tableCellCustomerId);
+        Constants.customers = customerIdList.get(0).getText();
+        //Element.javaScriptClick(CustomersPage.table_column_checkBox, "customer_id");
+        Element.javaScriptClickWebElement(customerCheckboxList.get(0), "customer_id");
         System.out.println(Constants.customers);
 
     }
 
     @When("^LinkCustomersToNewCaseForConsents \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void LinkCustomersToNewCaseForConsents(String TypeSubType, String Consent) {
-//--->	Added by BAE    Prasanth  
-        WebDriverWait wait =new WebDriverWait(driver,(60));
+    public void linkCustomersToNewCaseForConsents(String TypeSubType, String Consent) {
+        //Added by BAE    Prasanth
+        WebDriverWait wait = new WebDriverWait(driver, (60));
         wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.imgbuttoon_CreateCaseOnSelectedCustomers));
 
         Element.click(CustomersPage.imgbuttoon_CreateCaseOnSelectedCustomers, "Create case on selected customer(s)");
-        Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", "CASE_DESCRIPTION");
+        Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", "caseDescription");
         Element.select(AllCasesPage.dropdownTypeSubType, "Type_Sub_Type", TypeSubType);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.select(CustomersPage.dropdown_Consent, "Consent", Consent);
@@ -1092,30 +1091,27 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^LinkCustomersToNewAlertForConsents \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void LinkCustomersToNewAlertForConsents(String TypeSubType, String Consent) {
+    public void linkCustomersToNewAlertForConsents(String TypeSubType, String Consent) {
 
-        WebDriverWait wait = new WebDriverWait(driver,(60));
+        WebDriverWait wait = new WebDriverWait(driver, (60));
         wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.imgbuttoon_CreateCaseOnSelectedCustomers));
         Element.scrolldown();
         Element.javaScriptClick(CustomersPage.selectAll, "Check Box");
 
         Element.click(CustomersPage.imgButtonCreateAlertOnSelectCustomers,
                 "Image icon:Create Alert on Selected Customers");
-        Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", "Alert_Description");
+        Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", "alertDescription");
         Element.select(AllCasesPage.dropdownTypeSubType, "Type_Sub_Type", TypeSubType);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code", "111111");
         Element.select(CustomersPage.dropdown_Consent, "Consent", Consent);
         Element.click(CreateCasePage.buttonSave, "Click Save");
-        String alertId=Element.getText(AllAlertsPage.AlertID);
-        if(Constants.alertId.equals(""))
-        {
-            Constants.alertId =alertId;
+        String alertId = Element.getText(AllAlertsPage.AlertID);
+        if (Constants.alertId.equals("")) {
+            Constants.alertId = alertId;
             System.out.println(Constants.alertId);
-        }
-        else
-        {
-            Constants.alertId1 =alertId;
+        } else {
+            Constants.alertId1 = alertId;
             System.out.println(Constants.alertId1);
         }
 
@@ -1127,14 +1123,14 @@ public class CustomersPageComponents extends Common {
     public void searchcustomer(String CustomerID, String CustomerType) throws Throwable {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         } else {
             Assert.assertTrue(false);
         }
         Element.select(CustomersPage.dropdown_CUSTOMER_TYPE, "CustomerType", CustomerType);
         Element.click(CustomersPage.buttonSearch, "Search");
-        WebDriverWait wait =new WebDriverWait(driver,(60));
+        WebDriverWait wait = new WebDriverWait(driver, (60));
         wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.tableCellCustomerName));
         Element.javaScriptClick(CustomersPage.tableCellCustomerName, "Customer");
 
@@ -1142,20 +1138,21 @@ public class CustomersPageComponents extends Common {
 
     @SuppressWarnings("deprecation")
     @When("^Search Customer by\"([^\"]*)\",\"([^\"]*)\"$")
-    public void search_Customer_by(String CUSTOMER_NAME, String CustomerType) throws Throwable {
+    public void searchCustomerBy(String customerName, String CustomerType) throws Throwable {
         Element.click(CustomersPage.buttonClear, "Clear");
-        if (CUSTOMER_NAME.equals("")) {
+        if (customerName.equals("")) {
             Element.enterText(CustomersPage.input_Customer_Name, "Customer Name", Constants.Name);
-        }else {
-        Element.enterText(CustomersPage.input_Customer_Name, "Customer Name", CUSTOMER_NAME);}
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        } else {
+            Element.enterText(CustomersPage.input_Customer_Name, "Customer Name", customerName);
+        }
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         } else {
             Assert.assertTrue(false);
         }
         Element.select(CustomersPage.dropdown_CUSTOMER_TYPE, "CustomerType", CustomerType);
         Element.click(CustomersPage.buttonSearch, "Search");
-        WebDriverWait wait =new WebDriverWait(driver,(60));
+        WebDriverWait wait = new WebDriverWait(driver, (60));
         wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.tableCellCustomerName));
         if (Constants.mainSubject.equalsIgnoreCase("")) {
             Constants.mainSubject = Element.getText(CustomersPage.tableCellCustomerName);
@@ -1164,17 +1161,17 @@ public class CustomersPageComponents extends Common {
         }
         Element.javaScriptClick(CustomersPage.tableCellCustomerName, "Customer");
 
-}
+    }
 
     @When("^Search \"([^\"]*)\",\"([^\"]*)\" & select (\\d+) from that list$")
-    public void search_select_from_that_list(String CUSTOMERID, String CustomerType, int limit) throws Throwable {
+    public void searchSelectFromThatList(String customerid, String CustomerType, int limit) throws Throwable {
         Element.click(CustomersPage.buttonClear, "Clear");
-        Element.enterText(CustomersPage.inputCustomerId, "Customer Name", CUSTOMERID);
-        Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes);
+        Element.enterText(CustomersPage.inputCustomerId, "Customer Name", customerid);
+        Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes);
         Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         Element.select(CustomersPage.dropdown_CUSTOMER_TYPE, "CustomerType", CustomerType);
         Element.click(CustomersPage.buttonSearch, "Search");
-        WebDriverWait wait =new WebDriverWait(driver,(60));
+        WebDriverWait wait = new WebDriverWait(driver, (60));
         Constants.mainSubject = Element.getText(CustomersPage.tableCellCustomerName);
 
         int next = limit / 20;
@@ -1198,12 +1195,12 @@ public class CustomersPageComponents extends Common {
     }
 
     @Then("^verify OtherIdentification is raed only$")
-    public void verify_OtherIdentification_is_raed_only() throws Throwable {
+    public void verifyOtherIdentificationIsRaedOnly() throws Throwable {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.scrolldown();
         Element.click(CustomersPage.img_OtherIdentification, "Image_OtherInformation");
-        boolean btnDelete = Element.IsDisplayed(CustomersPage.editDelete);
-        boolean btnSave = Element.IsDisplayed(CustomersPage.editSave);
+        boolean btnDelete = Element.isDisplayed(CustomersPage.editDelete);
+        boolean btnSave = Element.isDisplayed(CustomersPage.editSave);
         assertTrue(!btnSave && !btnDelete);
         Element.screenShot("C:\\LBGAutomationPack_08Nov\\LBGPackage_16May2022\\target\\ScreenShots\\ReadOnly");
         Element.click(CustomersPage.linkClose, "Close");
@@ -1212,7 +1209,7 @@ public class CustomersPageComponents extends Common {
 
     @SuppressWarnings("deprecation")
     @Then("^Verify Number Field is mandatory in AddPassport popup$")
-    public void verify_Number_Field_is_mandatory_AddPassport_popup() throws Throwable {
+    public void verifyNumberFieldIsMandatoryAddPassportPopup() throws Throwable {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.scrollUp();
         Element.click(CustomersPage.imgAddItem, "Add Item");
@@ -1228,7 +1225,7 @@ public class CustomersPageComponents extends Common {
     }
 
     @Then("^Add passport Details\"([^\"]*)\",\"([^\"]*)\" and Verify$")
-    public void add_passport_Details_and_Verify(String Number, String CountryOfIssue) throws Throwable {
+    public void addPassportDetailsAndVerify(String Number, String CountryOfIssue) throws Throwable {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.link_AddPassport, "AddPassport");
         Element.select(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", CountryOfIssue);
@@ -1244,14 +1241,14 @@ public class CustomersPageComponents extends Common {
     }
 
     @Then("^Add passport Details\"([^\"]*)\",\"([^\"]*)\"$")
-    public void add_passport_Details(String Number, String CountryOfIssue) throws Throwable {
+    public void addPassportDetails(String Number, String CountryOfIssue) throws Throwable {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.link_AddPassport, "AddPassport");
         Element.enterText(CustomersPage.input_Number, "Number", Number);
         Element.selectByValue(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", CountryOfIssue);
-        if (Element.IsDisplayed(CustomersPage.editSave2)) {
+        if (Element.isDisplayed(CustomersPage.editSave2)) {
             Element.javaScriptClick(CustomersPage.editSave2, "Save");
-        }else {
+        } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
         }
         Element.scrolldown();
@@ -1260,26 +1257,27 @@ public class CustomersPageComponents extends Common {
         Constants.number = Number;
         assertEquals(CountryOfIssue, Element.getTextByValue(CustomersPage.editDropdownCountryOfIssueSelected));
         Constants.country = CountryOfIssue;
-        if (Element.IsDisplayed(CustomersPage.editSave2)) {
+        if (Element.isDisplayed(CustomersPage.editSave2)) {
             Element.javaScriptClick(CustomersPage.editSave2, "Save");
-        }else {
+        } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
-        }	}
+        }
+    }
 
     @When("^Add passport Details\"([^\"]*)\",\"([^\"]*)\" and Verify for other Customer$")
-    public void add_passport_Details_and_Verify_for_other_Customer(String Number, String CountryOfIssue)
+    public void addPassportDetailsAndVerifyForOtherCustomer(String Number, String CountryOfIssue)
             throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(CustomersPage.list_CustomersName);
+        List<WebElement> elements = Element.getListOfAllElements(CustomersPage.list_CustomersName);
         for (int k = 1; k <= elements.size(); k++) {
             String text = driver.findElement(By.xpath(
-                    "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
-                            + k + "]"))
+                            "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
+                                    + k + "]"))
                     .getText();
             // System.out.println(text);
             if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath(
-                        "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
-                                + k + "]"))
+                                "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
+                                        + k + "]"))
                         .click();
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
                 Element.click(CustomersPage.imgAddItem, "Add Item");
@@ -1304,17 +1302,17 @@ public class CustomersPageComponents extends Common {
     }
 
     @When("^Add passport Details\"([^\"]*)\",\"([^\"]*)\" and Verify for other Party$")
-    public void add_passport_Details_and_Verify_for_other_Party(String Number, String CountryOfIssue) throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.tableAssociatedParty);
+    public void addPassportDetailsAndVerifyForOtherParty(String Number, String CountryOfIssue) throws Throwable {
+        List<WebElement> elements = Element.getListOfAllElements(AssociatedPartiesPage.tableAssociatedParty);
         for (int k = 1; k <= elements.size(); k++) {
             String text = driver.findElement(By.xpath(
-                    "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
-                            + k + "]"))
+                            "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
+                                    + k + "]"))
                     .getText();
             if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath(
-                        "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
-                                + k + "]"))
+                                "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
+                                        + k + "]"))
                         .click();
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
                 Element.click(CustomersPage.imgAddItem, "Add Item");
@@ -1339,7 +1337,7 @@ public class CustomersPageComponents extends Common {
     }
 
     @Then("^Verify \"([^\"]*)\" is displayed in tree view$")
-    public void verify_is_displayed_in_tree_view(String Number) throws Throwable {
+    public void verifyIsDisplayedInTreeView(String Number) throws Throwable {
         Element.scrolldown();
         String Passport = Element.getText(CustomersPage.treeView_Passport);
         if (Passport.contains(Number)) {
@@ -1352,7 +1350,7 @@ public class CustomersPageComponents extends Common {
 
     @SuppressWarnings("deprecation")
     @Then("^Edit Passport Details\"([^\"]*)\",\"([^\"]*)\" and Verify$")
-    public void edit_Passport_Details_and_Verify(String Number, String CountryOfIssue) throws Throwable {
+    public void editPassportDetailsAndVerify(String Number, String CountryOfIssue) throws Throwable {
         Element.scrolldown();
         Element.click(CustomersPage.imgEditPassport, "EditPassport");
         driver.findElement(By.xpath("//input[@name='NUMBERID']")).clear();
@@ -1366,7 +1364,7 @@ public class CustomersPageComponents extends Common {
     }
 
     @Then("^Edit Passport Details\"([^\"]*)\",\"([^\"]*)\" and Verify error msg$")
-    public void edit_Passport_Details_and_Verify_error_msg(String Number, String CountryOfIssue) throws Throwable {
+    public void editPassportDetailsAndVerifyErrorMsg(String Number, String CountryOfIssue) throws Throwable {
         Element.scrolldown();
         Element.click(CustomersPage.imgEditPassport, "EditPassport");
         driver.findElement(By.xpath("//input[@name='NUMBERID']")).clear();
@@ -1383,82 +1381,78 @@ public class CustomersPageComponents extends Common {
     }
 
     @Then("^Verify mandatory fields in Address popup$")
-    public void verify_mandatory_fields_in_Address_popup() throws Throwable {
+    public void verifyMandatoryFieldsInAddressPopup() throws Throwable {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
         Element.javaScriptClick(CustomersPage.editSave, "Save");
         String text = Element.getText(CustomersPage.errorMsg);
-    //	System.out.println(text);
-        if(!text.contains("CFG-10021 - Address Line 1 is mandatory."))
-        {
+        System.out.println(text);
+        if (!text.contains("CFG-10021 - Address Line 1 is mandatory.")) {
             assertTrue(false);
         }
-        if(!text.contains("CFG-10021 - Address Line 2 is mandatory."))
-        {
+        if (!text.contains("CFG-10021 - Address Line 2 is mandatory.")) {
             assertTrue(false);
         }
 
-        if(!text.contains("CFG-10021 - ZIP/Postal Code is mandatory."))
-        {
+        if (!text.contains("CFG-10021 - ZIP/Postal Code is mandatory.")) {
             assertTrue(false);
         }
-        Constants.currentAddress ="";
-        Constants.currentAddress1 ="";
-        Constants.currentAddress2 ="";
+        Constants.currentAddress = "";
+        Constants.currentAddress1 = "";
+        Constants.currentAddress2 = "";
+    }
+
+    @Then("^Verify AddressLineOne is mandatory$")
+    public void verifyAddressLineOneIsMandatory() throws Throwable {
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
+        Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", "AddressLine2");
+        Element.enterText(CustomersPage.input_Zip, "Zip", "123321");
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
+        String text = Element.getText(CustomersPage.errorMsg);
+        System.out.println(text);
+        if (!text.contains("Address Line 1 is mandatory.")) {
+            assertTrue(false);
         }
 
-@Then("^Verify AddressLineOne is mandatory$")
-public void verify_AddressLineOne_is_mandatory() throws Throwable {
-    Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-    Element.click(CustomersPage.imgAddItem, "Add Item");
-    Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
-    Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", "AddressLine2");
-    Element.enterText(CustomersPage.input_Zip, "Zip", "123321");
-    Element.javaScriptClick(CustomersPage.editSave, "Save");
-    String text = Element.getText(CustomersPage.errorMsg);
-    System.out.println(text);
-    if (!text.contains("Address Line 1 is mandatory.")  ) {
-        assertTrue(false);
     }
 
-}
+    @Then("^Verify AddressLineTwo is mandatory$")
+    public void verifyAddressLineTwoIsMandatory() throws Throwable {
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
+        Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", "AddressLine1");
+        Element.enterText(CustomersPage.input_Zip, "Zip", "123321");
 
-@Then("^Verify AddressLineTwo is mandatory$")
-public void verify_AddressLineTwo_is_mandatory() throws Throwable {
-    Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-    Element.click(CustomersPage.imgAddItem, "Add Item");
-    Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
-    Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", "AddressLine1");
-    Element.enterText(CustomersPage.input_Zip, "Zip", "123321");
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
+        String text = Element.getText(CustomersPage.errorMsg);
+        if (!text.contains("CFG-10021 - Address Line 2 is mandatory.")) {
+            assertTrue(false);
+        }
 
-    Element.javaScriptClick(CustomersPage.editSave, "Save");
-    String text = Element.getText(CustomersPage.errorMsg);
-    if (!text.contains("CFG-10021 - Address Line 2 is mandatory.")  ) {
-        assertTrue(false);
     }
 
-}
+    @Then("^Verify Zip/postal code is mandatory$")
+    public void verifyZipPostalCodeIsMandatory() throws Throwable {
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
+        Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", "AddressLine1");
+        Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", "AddressLine2");
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
+        String text = Element.getText(CustomersPage.errorMsg);
+        if (!text.contains("CFG-10021 - ZIP/Postal Code is mandatory.")) {
+            assertTrue(false);
+        }
 
-@Then("^Verify Zip/postal code is mandatory$")
-public void verify_Zip_postal_code_is_mandatory() throws Throwable {
-    Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-    Element.click(CustomersPage.imgAddItem, "Add Item");
-    Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
-    Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", "AddressLine1");
-    Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", "AddressLine2");
-    Element.javaScriptClick(CustomersPage.editSave, "Save");
-    String text = Element.getText(CustomersPage.errorMsg);
-    if ( !text.contains("CFG-10021 - ZIP/Postal Code is mandatory.")  ) {
-        assertTrue(false);
     }
-
-}
-
 
 
     @Then("^Select \"([^\"]*)\" in CountryOfIssue and Verify Number Field is Nine Digit$")
-    public void select_in_CountryOfIssue_and_Verify_Number_Field_is_Nine_Digit(String CountryOfIssue) throws Throwable {
+    public void selectInCountryOfIssueAndVerifyNumberFieldIsNineDigit(String CountryOfIssue) throws Throwable {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.link_AddPassport, "AddPassport");
         Element.select(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", CountryOfIssue);
@@ -1476,12 +1470,12 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
 
     @SuppressWarnings("deprecation")
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" values present in AddressType$")
-    public void verify_and_values_present_in_AddressType(String arg1, String arg2, String arg3, String arg4,
-            String arg5, String arg6) throws Throwable {
+    public void verifyAndValuesPresentInAddressType(String arg1, String arg2, String arg3, String arg4,
+                                                    String arg5, String arg6) throws Throwable {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.buttonAddAddress, "Add Address");
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='ADDRESS_TYPE_CODE']//option"));
-        String values[] = { arg1, arg2, arg3, arg4, arg5, arg6 };
+        String [] values = {arg1, arg2, arg3, arg4, arg5, arg6};
         int count = 0;
         for (int i = 0; i < elements.size(); i++) {
             for (int j = 0; j < values.length; j++) {
@@ -1497,13 +1491,13 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
         } else {
             assertTrue(false);
         }
-         Constants.type ="";
-         Constants.type1 ="";
-         Constants.type2 ="";
+        Constants.type = "";
+        Constants.type1 = "";
+        Constants.type2 = "";
     }
 
     @When("^Add address details\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\"$")
-    public void add_address_details_and(String CurrentAddress, String AddressLine1,String AddressLine2,String Zip, String Type) throws Throwable {
+    public void addAddressDetailsAnd(String CurrentAddress, String AddressLine1, String AddressLine2, String Zip, String Type) throws Throwable {
         Element.javaScriptClick(CustomersPage.imgAddItem, "Add Item");
         Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
 
@@ -1515,8 +1509,9 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
         Element.click(CustomersPage.editSave, "Save");
 
     }
+
     @Then("^Add address details\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" & cancel$")
-    public void add_address_details_and_cancel(String CurrentAddress, String AddressLine1,String AddressLine2,String Zip, String Type) throws Throwable {
+    public void addAddressDetailsAndCancel(String CurrentAddress, String AddressLine1, String AddressLine2, String Zip, String Type) throws Throwable {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.buttonAddAddress, "Add Address");
 
@@ -1526,55 +1521,51 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
         Element.enterText(CustomersPage.input_Zip, "Zip", Zip);
         Element.select(CustomersPage.dropdownAddAddressType, "Type", Type);
         Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
-        assertFalse(Element.IsDisplayed(CustomersPage.editAddress));
+        assertFalse(Element.isDisplayed(CustomersPage.editAddress));
 
     }
 
 
-
     @Then("^Verify the address detatils\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" & AddressType ddn$")
-    public void verify_the_address_detatils_and_AddressType_ddn(String CurrentAddress, String AddressLine1,String AddressLine2,String Zip, String Type)
+    public void verifyTheAddressDetatilsAndAddressTypeDdn(String CurrentAddress, String AddressLine1, String AddressLine2, String Zip, String Type)
             throws Throwable {
 
-        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.editAddress);
-        String address ="";
-        if(list.size()==1) {
+        List<WebElement> list = Element.getListOfAllElements(CustomersPage.editAddress);
+        String address = "";
+        if (list.size() == 1) {
             Element.javaScriptClick(CustomersPage.editAddress, "edit");
-            Constants.addressLineOne =AddressLine1;
-        }
-        else if(list.size()>1)
-        {
+            Constants.addressLineOne = AddressLine1;
+        } else if (list.size() > 1) {
             Element.javaScriptClick(CustomersPage.editAddress, "edit");
-            address =Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
-            if(!address.equals(AddressLine1))
-            {
+            address = Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
+            if (!address.equals(AddressLine1)) {
                 Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
                 Element.javaScriptClickWebElement(driver.findElement(By.xpath("(//div[@id='dAddresses']//img)[2]")), "edit");
                 //Element.javaScriptClickWebElement(list.get(1), "edit");
 
             }
-            Constants.AddressLineOne1=AddressLine1;
+            Constants.AddressLineOne1 = AddressLine1;
         }
-        address =Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
+        address = Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
         assertEquals(AddressLine1, address);
         assertEquals(CurrentAddress, Element.getText(CustomersPage.editCurrentAddressSelected));
         assertEquals(Type, Element.getText(CustomersPage.editTypeSelected));
-        String address2  = Element.getTextByValue(CustomersPage.inputAddressLine2).trim();
-        String postalCode= Element.getTextByValue(CustomersPage.input_Zip).trim();
+        String address2 = Element.getTextByValue(CustomersPage.inputAddressLine2).trim();
+        String postalCode = Element.getTextByValue(CustomersPage.input_Zip).trim();
         assertEquals(AddressLine2, address2);
         assertEquals(Zip, postalCode);
 
-    if (Constants.type.equals("")) {
-        Constants.type = Type;
-    } else if (Constants.type1.equals("")) {
-        Constants.type1 = Type;
-    } else {
-        Constants.type2 = Type;
-    }
+        if (Constants.type.equals("")) {
+            Constants.type = Type;
+        } else if (Constants.type1.equals("")) {
+            Constants.type1 = Type;
+        } else {
+            Constants.type2 = Type;
+        }
 
 
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='ADDRESS_TYPE_CODE']//option"));
-        String values[] = { "Accommodation", "Home", "Other", "Registered", "Trading", "Unknown" };
+        String [] values = {"Accommodation", "Home", "Other", "Registered", "Trading", "Unknown"};
         int count = 0;
         for (int i = 0; i < elements.size(); i++) {
             for (int j = 0; j < values.length; j++) {
@@ -1592,19 +1583,19 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
     }
 
     @When("^Add address details\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" for other Customer$")
-    public void add_address_details_and_for_other_Customer(String CurrentAddress, String AddressLine1,String AddressLine2,String zip, String Type)
+    public void addAddressDetailsAndForOtherCustomer(String CurrentAddress, String AddressLine1, String AddressLine2, String zip, String Type)
             throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(CustomersPage.list_CustomersName);
+        List<WebElement> elements = Element.getListOfAllElements(CustomersPage.list_CustomersName);
         for (int k = 1; k <= elements.size(); k++) {
             String text = driver.findElement(By.xpath(
-                    "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
-                            + k + "]"))
+                            "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
+                                    + k + "]"))
                     .getText();
             // System.out.println(text);
             if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath(
-                        "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
-                                + k + "]"))
+                                "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
+                                        + k + "]"))
                         .click();
 
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
@@ -1627,18 +1618,18 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
     }
 
     @When("^Add address details\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" for other Party$")
-    public void add_address_details_and_for_other_Party(String CurrentAddress, String AddressLine1,String AddressLine2,String zip, String Type)
+    public void addAddressDetailsAndForOtherParty(String CurrentAddress, String AddressLine1, String AddressLine2, String zip, String Type)
             throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.tableAssociatedParty);
+        List<WebElement> elements = Element.getListOfAllElements(AssociatedPartiesPage.tableAssociatedParty);
         for (int k = 1; k <= elements.size(); k++) {
             String text = driver.findElement(By.xpath(
-                    "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
-                            + k + "]"))
+                            "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
+                                    + k + "]"))
                     .getText();
             // System.out.println(text);
             if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 Element.scrolldown();
-                driver.findElement(By.xpath("(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["+ k + "]")).click();
+                driver.findElement(By.xpath("(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)[" + k + "]")).click();
 
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
                 Element.click(CustomersPage.imgAddItem, "Add Item");
@@ -1659,55 +1650,48 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
 
 
     @Then("^Verify the address detatils\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" & \"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" in Current address ddn$")
-    public void verify_the_address_detatils_and_and_in_Current_address_ddn(String CurrentAddress, String AddressLine1,
-            String AddressLine2,String zip,String Type, String Yes, String No, String Unknown) throws Throwable {
-        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.editAddress);
-        String address ="";
-        if(list.size()==1) {
+    public void verifyTheAddressDetatilsAndAndInCurrentAddressDdn(String CurrentAddress, String AddressLine1,
+                                                                  String AddressLine2, String zip, String Type, String Yes, String No, String Unknown) throws Throwable {
+        List<WebElement> list = Element.getListOfAllElements(CustomersPage.editAddress);
+        String address = "";
+        if (list.size() == 1) {
             Element.javaScriptClick(CustomersPage.editAddress, "edit");
             address = Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
-            Constants.addressLineOne =address;
-            Constants.addressLineTwo =AddressLine2;
-            Constants.number =zip;
-        }
-        else if(list.size()>1)
-        {
+            Constants.addressLineOne = address;
+            Constants.addressLineTwo = AddressLine2;
+            Constants.number = zip;
+        } else if (list.size() > 1) {
             Element.javaScriptClick(CustomersPage.editAddress, "edit");
-            address =Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
-            if(!address.equals(AddressLine1))
-            {
+            address = Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
+            if (!address.equals(AddressLine1)) {
                 Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
                 Element.javaScriptClickWebElement(driver.findElement(By.xpath("(//div[@id='dAddresses']//img)[2]")), "edit");
-            //	Element.javaScriptClickWebElement(list.get(1), "edit");
-                address =Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
+                //Element.javaScriptClickWebElement(list.get(1), "edit");
+                address = Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
             }
-            Constants.AddressLineOne1=address;
+            Constants.AddressLineOne1 = address;
 
         }
-        if (Constants.currentAddress.equals(""))
-        {
+        if (Constants.currentAddress.equals("")) {
             Constants.currentAddress = CurrentAddress;
-            System.out.println("CurrentAddress :"+Constants.currentAddress);
-        }else if(Constants.currentAddress1.equals(""))
-        {
+            System.out.println("CurrentAddress :" + Constants.currentAddress);
+        } else if (Constants.currentAddress1.equals("")) {
             Constants.currentAddress1 = CurrentAddress;
-            System.out.println("CurrentAddress1 :"+Constants.currentAddress1);
-        }
-        else
-        {
+            System.out.println("CurrentAddress1 :" + Constants.currentAddress1);
+        } else {
             Constants.currentAddress2 = CurrentAddress;
-            System.out.println("CurrentAddress2 :"+Constants.currentAddress2);
+            System.out.println("CurrentAddress2 :" + Constants.currentAddress2);
         }
         assertEquals(AddressLine1, address);
         assertEquals(CurrentAddress, Element.getText(CustomersPage.editCurrentAddressSelected));
-        String address2  = Element.getTextByValue(CustomersPage.inputAddressLine2).trim();
-        String postalCode= Element.getTextByValue(CustomersPage.input_Zip).trim();
+        String address2 = Element.getTextByValue(CustomersPage.inputAddressLine2).trim();
+        String postalCode = Element.getTextByValue(CustomersPage.input_Zip).trim();
 
         assertEquals(AddressLine2, address2);
         assertEquals(zip, postalCode);
         assertEquals(Type, Element.getText(CustomersPage.editTypeSelected));
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='CURRENTADDRESS']//option"));
-        String values[] = { Yes, No, Unknown };
+        String [] values = {Yes, No, Unknown};
         int count = 0;
         for (int i = 0; i < elements.size(); i++) {
             for (int j = 0; j < values.length; j++) {
@@ -1731,111 +1715,105 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
     }
 
 
-@Then("^In Edit screen Verify mandatory fields$")
-public void in_Edit_screen_Verify_mandatory_fields() throws Throwable {
-    Element.javaScriptClick(CustomersPage.editAddress, "edit");
-    Element.clearText(CustomersPage.inputAddressLine1);
-    Element.clearText(CustomersPage.inputAddressLine2);
-    Element.clearText(CustomersPage.input_Zip);
-    Element.javaScriptClick(CustomersPage.editSave, "Save");
-    String text = Element.getText(CustomersPage.errorMsg);
-    if(!text.contains("Address Line 1 is mandatory."))
-    {
-        assertTrue(false);
-    }
-    if(!text.contains("Address Line 2 is mandatory."))
-    {
-        assertTrue(false);
-    }
+    @Then("^In Edit screen Verify mandatory fields$")
+    public void inEditScreenVerifyMandatoryFields() throws Throwable {
+        Element.javaScriptClick(CustomersPage.editAddress, "edit");
+        Element.clearText(CustomersPage.inputAddressLine1);
+        Element.clearText(CustomersPage.inputAddressLine2);
+        Element.clearText(CustomersPage.input_Zip);
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
+        String text = Element.getText(CustomersPage.errorMsg);
+        if (!text.contains("Address Line 1 is mandatory.")) {
+            assertTrue(false);
+        }
+        if (!text.contains("Address Line 2 is mandatory.")) {
+            assertTrue(false);
+        }
 
-    if(!text.contains("ZIP/Postal Code is mandatory."))
-    {
-        assertTrue(false);
-    }
+        if (!text.contains("ZIP/Postal Code is mandatory.")) {
+            assertTrue(false);
+        }
 
 
-}
-
-@Then("^In Edit screen Verify AddressLineOne is mandatory$")
-public void in_Edit_screen_Verify_AddressLineOne_is_mandatory() throws Throwable {
-    Element.javaScriptClick(CustomersPage.editAddress, "edit");
-    Element.clearText(CustomersPage.inputAddressLine1);
-    Element.javaScriptClick(CustomersPage.editSave, "Save");
-    String text = Element.getText(CustomersPage.errorMsg);
-    if (text.contains("Address Line 1 is mandatory")  ) {
-        assertTrue(true);
-    } else {
-        assertTrue(false);
     }
 
-}
-
-@Then("^In Edit screen Verify AddressLineTwo is mandatory$")
-public void in_Edit_screen_Verify_AddressLineTwo_is_mandatory() throws Throwable {
-    Element.javaScriptClick(CustomersPage.editAddress, "edit");
-    Element.clearText(CustomersPage.inputAddressLine2);
-    Element.javaScriptClick(CustomersPage.editSave, "Save");
-    String text = Element.getText(CustomersPage.errorMsg);
-    if (text.contains("Address Line 2 is mandatory.") ) {
-        assertTrue(true);
-    } else {
-        assertTrue(false);
-    }
- 
-}
-
-@Then("^In Edit screen Verify Zip/postal code is mandatory$")
-public void in_Edit_screen_Verify_Zip_postal_code_is_mandatory() throws Throwable {
-    Element.javaScriptClick(CustomersPage.editAddress, "edit");
-    Element.clearText(CustomersPage.input_Zip);
-    Element.javaScriptClick(CustomersPage.editSave, "Save");
-    String text = Element.getText(CustomersPage.errorMsg);
-    if ( text.contains("ZIP/Postal Code is mandatory.") ) {
-        assertTrue(true);
-    } else {
-        assertTrue(false);
-    }
-
- 
-}
-
-
-    @SuppressWarnings("deprecation")
-    @Then("^verify \"([^\"]*)\" is not present in tree view$")
-    public void verify_is_not_present_in_tree_view(String Type) throws Throwable {
-        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.Address_treeView);
-        for(int i=0;i<list.size();i++) {
-        String text = list.get(i).getText().trim();
-        System.out.println(text);
-        if (!text.contains(Type)) {
+    @Then("^In Edit screen Verify AddressLineOne is mandatory$")
+    public void inEditScreenVerifyAddressLineOneIsMandatory() throws Throwable {
+        Element.javaScriptClick(CustomersPage.editAddress, "edit");
+        Element.clearText(CustomersPage.inputAddressLine1);
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
+        String text = Element.getText(CustomersPage.errorMsg);
+        if (text.contains("Address Line 1 is mandatory")) {
             assertTrue(true);
         } else {
             assertTrue(false);
         }
+
+    }
+
+    @Then("^In Edit screen Verify AddressLineTwo is mandatory$")
+    public void inEditScreenVerifyAddressLineTwoIsMandatory() throws Throwable {
+        Element.javaScriptClick(CustomersPage.editAddress, "edit");
+        Element.clearText(CustomersPage.inputAddressLine2);
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
+        String text = Element.getText(CustomersPage.errorMsg);
+        if (text.contains("Address Line 2 is mandatory.")) {
+            assertTrue(true);
+        } else {
+            assertTrue(false);
+        }
+
+    }
+
+    @Then("^In Edit screen Verify Zip/postal code is mandatory$")
+    public void inEditScreenVerifyZipPostalCodeIsMandatory() throws Throwable {
+        Element.javaScriptClick(CustomersPage.editAddress, "edit");
+        Element.clearText(CustomersPage.input_Zip);
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
+        String text = Element.getText(CustomersPage.errorMsg);
+        if (text.contains("ZIP/Postal Code is mandatory.")) {
+            assertTrue(true);
+        } else {
+            assertTrue(false);
+        }
+
+
+    }
+
+
+    @SuppressWarnings("deprecation")
+    @Then("^verify \"([^\"]*)\" is not present in tree view$")
+    public void verifyIsNotPresentInTreeView(String Type) throws Throwable {
+        List<WebElement> list = Element.getListOfAllElements(CustomersPage.Address_treeView);
+        for (int i = 0; i < list.size(); i++) {
+            String text = list.get(i).getText().trim();
+            System.out.println(text);
+            if (!text.contains(Type)) {
+                assertTrue(true);
+            } else {
+                assertTrue(false);
+            }
         }
     }
 
     @When("^Edit address detaiils\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\"$")
-    public void edit_address_detaiils_and(String CAddress, String ALine1,String AddressLineTwo,String Zip, String Type,String AddressLine1) throws Throwable {
-        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.editAddress);
-        String address ="";
-        if(list.size()==1) {
+    public void editAddressDetaiilsAnd(String CAddress, String ALine1, String AddressLineTwo, String Zip, String Type, String AddressLine1) throws Throwable {
+        List<WebElement> list = Element.getListOfAllElements(CustomersPage.editAddress);
+        String address = "";
+        if (list.size() == 1) {
             Element.javaScriptClick(CustomersPage.editAddress, "edit");
 
-        }
-        else if(list.size()>1)
-        {
+        } else if (list.size() > 1) {
             Element.javaScriptClick(CustomersPage.editAddress, "edit");
-            address =Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
-            if(!address.equals(AddressLine1))
-            {
+            address = Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
+            if (!address.equals(AddressLine1)) {
                 Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
                 Element.javaScriptClickWebElement(driver.findElement(By.xpath("(//div[@id='dAddresses']//img)[2]")), "edit");
             }
 
         }
 
-        Element.IsDisplayed(CustomersPage.dropdownCurrentAddress);
+        Element.isDisplayed(CustomersPage.dropdownCurrentAddress);
         Element.select(CustomersPage.dropdownCurrentAddress, "CurrentAddress", CAddress);
         Element.enterText(CustomersPage.edit_line1, "AddressLine1", ALine1);
         Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", AddressLineTwo);
@@ -1845,10 +1823,10 @@ public void in_Edit_screen_Verify_Zip_postal_code_is_mandatory() throws Throwabl
     }
 
     @When("^link a New Case\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
-    public void link_a_New_Case(String TypeSubType, String CASE_DESCRIPTION, String Consent) throws Throwable {
+    public void linkANewCase(String TypeSubType, String caseDescription, String Consent) throws Throwable {
         Element.scrolldown();
         Element.click(CustomersPage.btn_create_New_Case_On_Customer, "Link A Case");
-        Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", CASE_DESCRIPTION);
+        Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", caseDescription);
         Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", TypeSubType);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.select(CreateCasePage.dropdownConsent, "Consent Type", Consent);
@@ -1857,12 +1835,12 @@ public void in_Edit_screen_Verify_Zip_postal_code_is_mandatory() throws Throwabl
     }
 
     @Then("^verify \"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" Present in Current Address$")
-    public void verify_and_Present_in_Current_Address(String Yes, String No, String Unknown) throws Throwable {
+    public void verifyAndPresentInCurrentAddress(String Yes, String No, String Unknown) throws Throwable {
 
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.buttonAddAddress, "Add Address");
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='CURRENTADDRESS']//option"));
-        String values[] = { Yes, No, Unknown };
+        String [] values = {Yes, No, Unknown};
         int count = 0;
         for (int i = 0; i < elements.size(); i++) {
             for (int j = 0; j < values.length; j++) {
@@ -1882,7 +1860,7 @@ public void in_Edit_screen_Verify_Zip_postal_code_is_mandatory() throws Throwabl
     }
 
     @Then("^Verify mandatory field in Email address popup$")
-    public void verify_mandatory_field_in_Email_address_popup() throws Throwable {
+    public void verifyMandatoryFieldInEmailAddressPopup() throws Throwable {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.link_AddEmail, "Add Email");
@@ -1896,44 +1874,40 @@ public void in_Edit_screen_Verify_Zip_postal_code_is_mandatory() throws Throwabl
 
     }
 
-@When("^Verify EmailAddress CurrentAddress EmailType ValidTo Cancel Save & validfrom fields are present$")
-public void verify_EmailAddress_CurrentAddress_EmailType_ValidTo_Cancel_Save_validfrom_fields_are_present() throws Throwable {
-    Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-    Element.click(CustomersPage.imgAddItem, "Add Item");
-    Element.click(CustomersPage.link_AddEmail, "Add Email");
-    boolean email = Element.IsDisplayed(CustomersPage.inputEmail);
-    boolean currentAddress = Element.IsDisplayed(CustomersPage.dropdown_CurrentAddressEmail);
-    boolean type = Element.IsDisplayed(CustomersPage.dropdown_EmailType);
-    boolean from = Element.IsDisplayed(CustomersPage.input_ValidFrom);
-    boolean to = Element.IsDisplayed(CustomersPage.input_ValidTo);
-    boolean save = Element.IsDisplayed(CustomersPage.editSave);
-    boolean cancel = Element.IsDisplayed(CustomersPage.buttonCancel);
-    System.out.println(email +" "+ currentAddress +""+ type +""+ from +"" +to +""+ save +""+ cancel );
-    assertTrue(email && currentAddress && type && from && to && save && cancel );
-    Element.javaScriptClick(CustomersPage.buttonCancel,"cancel");
+    @When("^Verify EmailAddress CurrentAddress EmailType ValidTo Cancel Save & validfrom fields are present$")
+    public void verifyEmailAddressCurrentAddressEmailTypeValidToCancelSaveValidfromFieldsArePresent() throws Throwable {
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.link_AddEmail, "Add Email");
+        boolean email = Element.isDisplayed(CustomersPage.inputEmail);
+        boolean currentAddress = Element.isDisplayed(CustomersPage.dropdown_CurrentAddressEmail);
+        boolean type = Element.isDisplayed(CustomersPage.dropdown_EmailType);
+        boolean from = Element.isDisplayed(CustomersPage.input_ValidFrom);
+        boolean to = Element.isDisplayed(CustomersPage.input_ValidTo);
+        boolean save = Element.isDisplayed(CustomersPage.editSave);
+        boolean cancel = Element.isDisplayed(CustomersPage.buttonCancel);
+        System.out.println(email + " " + currentAddress + "" + type + "" + from + "" + to + "" + save + "" + cancel);
+        assertTrue(email && currentAddress && type && from && to && save && cancel);
+        Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
 
-}
-
-@Then("^verify err msg for invalid \"([^\"]*)\"$")
-public void verify_err_msg_for_invalid(String email) throws Throwable {
-    Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-    Element.click(CustomersPage.imgAddItem, "Add Item");
-    Element.click(CustomersPage.link_AddEmail, "Add Email");
-    Element.enterText(CustomersPage.inputEmail, "Email", email);
-    Element.javaScriptClick(CustomersPage.editSave, "Save");
-    String error="WRN5605 - Address should contain an '@' sign and a standard email address format.";
-    if(!Element.getText(CustomersPage.errorMsg).contains(error))
-    {
-        assertTrue(false);
     }
-}
 
-
-
+    @Then("^verify err msg for invalid \"([^\"]*)\"$")
+    public void verifyErrMsgForInvalid(String email) throws Throwable {
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.link_AddEmail, "Add Email");
+        Element.enterText(CustomersPage.inputEmail, "Email", email);
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
+        String error = "WRN5605 - Address should contain an '@' sign and a standard email address format.";
+        if (!Element.getText(CustomersPage.errorMsg).contains(error)) {
+            assertTrue(false);
+        }
+    }
 
 
     @Then("^Verify \"([^\"]*)\" address field is not accepting more than (\\d+) characters$")
-    public void verify_address_field_is_not_accepting_more_than_characters(String email, int limit) throws Throwable {
+    public void verifyAddressFieldIsNotAcceptingMoreThanCharacters(String email, int limit) throws Throwable {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.link_AddEmail, "Add Email");
@@ -1954,71 +1928,67 @@ public void verify_err_msg_for_invalid(String email) throws Throwable {
 
     }
 
-@When("^Add \"([^\"]*)\" Address$")
-public void add_Address(String email) throws Throwable {
-    Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-    Element.click(CustomersPage.imgAddItem, "Add Item");
-    Element.click(CustomersPage.link_AddEmail, "Add Email");
-    Element.enterText(CustomersPage.inputEmail, "Email", email);
-    Element.javaScriptClick(CustomersPage.editSave, "Save");
-}
-
-
-@Then("^Verify \"([^\"]*)\" is present in Edit Email Address$")
-public void verify_is_present_in_Edit_Email_Address(String arg1) throws Throwable {
-    Element.scrolldown();
-    Element.click(CustomersPage.editEmail, "Edit email");
-    assertEquals(arg1,Element.getTextByValue(CustomersPage.inputEmail));
-    Element.javaScriptClick(CustomersPage.editSave, "Save");
-}
-
-@Then("^Verify \"([^\"]*)\" is present in Edit NIN$")
-public void verify_is_present_in_Edit_NIN(String arg1) throws Throwable {
-    Element.scrolldown();
-    Element.click(CustomersPage.editOtherStd, "Edit OtherStd");
-    assertEquals(arg1,Element.getTextByValue(CustomersPage.input_InformationValue));
-    Element.javaScriptClick(CustomersPage.editSave, "Save");
-
-}
-
-@When("^Update invalid \"([^\"]*)\" and verify error msg$")
-public void update_invalid_and_verify_error_msg(String NIN) throws Throwable {
-    Element.scrolldown();
-    Element.javaScriptClick(CustomersPage.editOtherStd, "Edit OtherStd");
-    Element.select(CustomersPage.dropdownInformationType, "InformationType", "National Insurance Number");
-    Element.clearText(CustomersPage.input_InformationValue);
-    Element.enterText(CustomersPage.input_InformationValue, "NIN", NIN);
-    Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
-    String error = Element.getText(CustomersPage.errorMsg);
-    if(!error.contains("WRN5607 - Invalid NI Number provided. A NI Number cannot exceed 9 characters and must be uppercase alphanumeric."))
-    {
-    assertTrue(false);
+    @When("^Add \"([^\"]*)\" Address$")
+    public void addAddress(String email) throws Throwable {
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.link_AddEmail, "Add Email");
+        Element.enterText(CustomersPage.inputEmail, "Email", email);
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
     }
 
 
-}
+    @Then("^Verify \"([^\"]*)\" is present in Edit Email Address$")
+    public void verifyIsPresentInEditEmailAddress(String arg1) throws Throwable {
+        Element.scrolldown();
+        Element.click(CustomersPage.editEmail, "Edit email");
+        assertEquals(arg1, Element.getTextByValue(CustomersPage.inputEmail));
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
+    }
 
-@When("^Update valid \"([^\"]*)\"$")
-public void update_valid(String NIN) throws Throwable {
-    Element.scrolldown();
-    Element.javaScriptClick(CustomersPage.editOtherStd, "Edit OtherStd");
-    Element.select(CustomersPage.dropdownInformationType, "InformationType", "National Insurance Number");
-    Element.clearText(CustomersPage.input_InformationValue);
-    Element.enterText(CustomersPage.input_InformationValue, "NIN", NIN);
-    Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
-    Constants.number =NIN;
-}
+    @Then("^Verify \"([^\"]*)\" is present in Edit NIN$")
+    public void verifyIsPresentInEditNIN(String arg1) throws Throwable {
+        Element.scrolldown();
+        Element.click(CustomersPage.editOtherStd, "Edit OtherStd");
+        assertEquals(arg1, Element.getTextByValue(CustomersPage.input_InformationValue));
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
+
+    }
+
+    @When("^Update invalid \"([^\"]*)\" and verify error msg$")
+    public void updateInvalidAndVerifyErrorMsg(String NIN) throws Throwable {
+        Element.scrolldown();
+        Element.javaScriptClick(CustomersPage.editOtherStd, "Edit OtherStd");
+        Element.select(CustomersPage.dropdownInformationType, "InformationType", "National Insurance Number");
+        Element.clearText(CustomersPage.input_InformationValue);
+        Element.enterText(CustomersPage.input_InformationValue, "NIN", NIN);
+        Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
+        String error = Element.getText(CustomersPage.errorMsg);
+        if (!error.contains("WRN5607 - Invalid NI Number provided. A NI Number cannot exceed 9 characters and must be uppercase alphanumeric.")) {
+            assertTrue(false);
+        }
 
 
+    }
 
+    @When("^Update valid \"([^\"]*)\"$")
+    public void updateValid(String NIN) throws Throwable {
+        Element.scrolldown();
+        Element.javaScriptClick(CustomersPage.editOtherStd, "Edit OtherStd");
+        Element.select(CustomersPage.dropdownInformationType, "InformationType", "National Insurance Number");
+        Element.clearText(CustomersPage.input_InformationValue);
+        Element.enterText(CustomersPage.input_InformationValue, "NIN", NIN);
+        Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
+        Constants.number = NIN;
+    }
 
 
     @When("^Edit Email Address\"([^\"]*)\"$")
-    public void edit_Email_Address(String email) throws Throwable {
+    public void editEmailAddress(String email) throws Throwable {
         Element.scrolldown();
         Element.javaScriptClick(CustomersPage.editEmail, "Edit email");
         Element.clearText(CustomersPage.inputEmail);
-        Element.IsDisplayed(CustomersPage.inputEmail);
+        Element.isDisplayed(CustomersPage.inputEmail);
         Element.enterText(CustomersPage.inputEmail, "Email", email);
         //Element.IsDisplayed(CustomersPage.edit_Save);
         Element.click(CustomersPage.editSave, "Save");
@@ -2027,7 +1997,7 @@ public void update_valid(String NIN) throws Throwable {
     }
 
     @When("^Delete existing data$")
-    public void delete_existing_data() throws Throwable {
+    public void deleteExistingData() throws Throwable {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         List<WebElement> list = driver.findElements(By.xpath("//img[@class='ab-image popupImg']"));
         int n = 1;
@@ -2046,55 +2016,55 @@ public void update_valid(String NIN) throws Throwable {
     }
 
     @When("^Delete existing data after link$")
-    public void delete_existing_data_after_link() throws Throwable {
+    public void deleteExistingDataAfterLink() throws Throwable {
         try {
 
 
-        Element.scrolldown();
-        List<WebElement> elements = Element.GetListOfAllElements(CustomersPage.list_CustomersName);
-        for (int k = 1; k <= elements.size()+1; k++) {
-            String text = driver.findElement(By.xpath(
-                    "(//table[contains(@id,'LBG_EIM_CaseAssociatedCustomers_interactiveListTable')]//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
-                            + k + "]"))
-                    .getText();
-            System.out.println(text);
-            if (!text.equalsIgnoreCase(Constants.mainSubject)) {
-                driver.findElement(By.xpath(
-                        "(//table[contains(@id,'LBG_EIM_CaseAssociatedCustomers_interactiveListTable')]//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
-                                + k + "]"))
-                        .click();
+            Element.scrolldown();
+            List<WebElement> elements = Element.getListOfAllElements(CustomersPage.list_CustomersName);
+            for (int k = 1; k <= elements.size() + 1; k++) {
+                String text = driver.findElement(By.xpath(
+                                "(//table[contains(@id,'LBG_EIM_CaseAssociatedCustomers_interactiveListTable')]//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
+                                        + k + "]"))
+                        .getText();
+                System.out.println(text);
+                if (!text.equalsIgnoreCase(Constants.mainSubject)) {
+                    driver.findElement(By.xpath(
+                                    "(//table[contains(@id,'LBG_EIM_CaseAssociatedCustomers_interactiveListTable')]//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
+                                            + k + "]"))
+                            .click();
 
-                Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-                List<WebElement> list = driver.findElements(By.xpath("//img[@class='ab-image popupImg']"));
-                int n = 1;
-                for (int i = 0; i < list.size(); i++) {
-                    try {
-                        driver.findElement(By.xpath("(//img[@class='ab-image popupImg'])[" + n + "]")).click();
-                        visibilityOfElement(CustomersPage.editDelete);
-                        Element.javaScriptClick(CustomersPage.editDelete, "Delete");
+                    Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
+                    List<WebElement> list = driver.findElements(By.xpath("//img[@class='ab-image popupImg']"));
+                    int n = 1;
+                    for (int i = 0; i < list.size(); i++) {
+                        try {
+                            driver.findElement(By.xpath("(//img[@class='ab-image popupImg'])[" + n + "]")).click();
+                            visibilityOfElement(CustomersPage.editDelete);
+                            Element.javaScriptClick(CustomersPage.editDelete, "Delete");
 
-                    } catch (Exception e) {
-                        n = n + 1;
-                        Element.click(CustomersPage.linkClose, "close");
+                        } catch (Exception e) {
+                            n = n + 1;
+                            Element.click(CustomersPage.linkClose, "close");
+                        }
                     }
-                }
-                Element.click(CustomersPage.backArrow, "backarrow");
-                Element.scrolldown();
+                    Element.click(CustomersPage.backArrow, "backarrow");
+                    Element.scrolldown();
 
+                }
             }
-        }
         } catch (Exception e) {
-        System.out.println("Not Deleted");
+            System.out.println("Not Deleted");
         }
 
     }
 
     @Then("^verify Email is present in tree view \"([^\"]*)\"$")
-    public void verify_Email_is_present_in_tree_view(String email) throws Throwable {
+    public void verifyEmailIsPresentInTreeView(String email) throws Throwable {
         Element.scrolldown();
         String text = Element.getText(CustomersPage.Email_treeView);
         if (text.contains(email)) {
-           assertTrue(true);
+            assertTrue(true);
         } else {
             assertTrue(false);
 
@@ -2104,19 +2074,19 @@ public void update_valid(String NIN) throws Throwable {
 
     // ------------------->created by Muthu BAE
     @When("^Get the GenderValue in Both customers$")
-    public void get_the_GenderValue_in_Both_customers() throws Throwable {
+    public void getTheGenderValueInBothCustomers() throws Throwable {
         Element.scrolldown();
-        List<WebElement> elements = Element.GetListOfAllElements(CustomersPage.list_CustomersName);
+        List<WebElement> elements = Element.getListOfAllElements(CustomersPage.list_CustomersName);
         for (int k = 1; k <= elements.size(); k++) {
             Element.scrolldown();
             String text = driver.findElement(By.xpath(
-                    "(//table[contains(@id,'LBG_EIM_CaseAssociatedCustomers_interactiveListTable')]//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
-                            + k + "]"))
+                            "(//table[contains(@id,'LBG_EIM_CaseAssociatedCustomers_interactiveListTable')]//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
+                                    + k + "]"))
                     .getText();
             System.out.println(text);
             driver.findElement(By.xpath(
-                    "(//table[contains(@id,'LBG_EIM_CaseAssociatedCustomers_interactiveListTable')]//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
-                            + k + "]"))
+                            "(//table[contains(@id,'LBG_EIM_CaseAssociatedCustomers_interactiveListTable')]//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
+                                    + k + "]"))
                     .click();
             Element.javaScriptClick(CustomersPage.tabBiographicalSummary, "Bio");
             Element.scrolldown();
@@ -2137,7 +2107,7 @@ public void update_valid(String NIN) throws Throwable {
     }
 
     @Then("^Verify mandatory fields in PhoneNumber popup$")
-    public void verify_mandatory_fields_in_PhoneNumber_popup() throws Throwable {
+    public void verifyMandatoryFieldsInPhoneNumberPopup() throws Throwable {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.Button_addPhoneNumber, "Add Phone");
@@ -2154,36 +2124,37 @@ public void update_valid(String NIN) throws Throwable {
     }
 
     @Then("^verify \"([^\"]*)\" is not present in phone tree view$")
-    public void verify_is_not_present_in_phone_tree_view(String NumberType) throws Throwable {
+    public void verifyIsNotPresentInPhoneTreeView(String NumberType) throws Throwable {
 
-        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.PhoneTreeView);
-        for(int i=0;i<list.size();i++) {
-        String text = list.get(i).getText().trim();
-        System.out.println(text);
-        if (!text.contains(NumberType)) {
-            assertTrue(true);
-        } else {
-            assertTrue(false);
+        List<WebElement> list = Element.getListOfAllElements(CustomersPage.PhoneTreeView);
+        for (int i = 0; i < list.size(); i++) {
+            String text = list.get(i).getText().trim();
+            System.out.println(text);
+            if (!text.contains(NumberType)) {
+                assertTrue(true);
+            } else {
+                assertTrue(false);
+            }
         }
-        }
-        }
+    }
+
     @Then("^verify \"([^\"]*)\" is not present in DL tree view$")
-    public void verify_is_not_present_in_dl_tree_view(String NumberType) throws Throwable {
+    public void verifyIsNotPresentInDlTreeView(String NumberType) throws Throwable {
 
-        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.DLTreeView);
-        for(int i=0;i<list.size();i++) {
-        String text = list.get(i).getText().trim();
-        System.out.println(text);
-        if (!text.contains(NumberType)) {
-            assertTrue(true);
-        } else {
-            assertTrue(false);
+        List<WebElement> list = Element.getListOfAllElements(CustomersPage.DLTreeView);
+        for (int i = 0; i < list.size(); i++) {
+            String text = list.get(i).getText().trim();
+            System.out.println(text);
+            if (!text.contains(NumberType)) {
+                assertTrue(true);
+            } else {
+                assertTrue(false);
+            }
         }
-        }
-        }
+    }
 
     @When("^Add PhoneNumber details\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
-    public void add_PhoneNumber_details(String Number, String PersonalBusiness, String NumberType)
+    public void addPhoneNumberDetails(String Number, String PersonalBusiness, String NumberType)
             throws Throwable {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.Button_addPhoneNumber, "Add Number");
@@ -2195,19 +2166,19 @@ public void update_valid(String NIN) throws Throwable {
     }
 
     @When("^Add PhoneNumber details\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" for other Customer$")
-    public void add_PhoneNumber_details_and_for_other_Customer(String Number, String PersonalBusiness,
-            String NumberType) throws Throwable {
+    public void addPhoneNumberDetailsAndForOtherCustomer(String Number, String PersonalBusiness,
+                                                         String NumberType) throws Throwable {
 
-        List<WebElement> elements = Element.GetListOfAllElements(CustomersPage.list_CustomersName);
+        List<WebElement> elements = Element.getListOfAllElements(CustomersPage.list_CustomersName);
         for (int k = 1; k <= elements.size(); k++) {
             String text = driver.findElement(By.xpath(
-                    "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
-                            + k + "]"))
+                            "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
+                                    + k + "]"))
                     .getText();
             if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath(
-                        "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
-                                + k + "]"))
+                                "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
+                                        + k + "]"))
                         .click();
 
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
@@ -2226,19 +2197,19 @@ public void update_valid(String NIN) throws Throwable {
     }
 
     @When("^Add PhoneNumber details\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" for other Party$")
-    public void add_PhoneNumber_details_and_for_other_Party(String Number, String PersonalBusiness, String NumberType)
+    public void addPhoneNumberDetailsAndForOtherParty(String Number, String PersonalBusiness, String NumberType)
             throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.tableAssociatedParty);
+        List<WebElement> elements = Element.getListOfAllElements(AssociatedPartiesPage.tableAssociatedParty);
         for (int k = 1; k <= elements.size(); k++) {
             String text = driver.findElement(By.xpath(
-                    "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
-                            + k + "]"))
+                            "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
+                                    + k + "]"))
                     .getText();
             // System.out.println(text);
             if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath(
-                        "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
-                                + k + "]"))
+                                "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
+                                        + k + "]"))
                         .click();
 
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
@@ -2257,23 +2228,20 @@ public void update_valid(String NIN) throws Throwable {
     }
 
     @Then("^Verify the PhoneNumber detatils\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" & \"([^\"]*)\",\"([^\"]*)\" present in Edit Screen$")
-    public void verify_the_PhoneNumber_detatils_and_present_in_Edit_Screen(String Number, String PersonalBusiness,
-            String NumberType, String Fixed, String Mobile) throws Throwable {
-        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.editPhone);
-        String number ="";
-        if(list.size()==1) {
+    public void verifyThePhoneNumberDetatilsAndPresentInEditScreen(String Number, String PersonalBusiness,
+                                                                   String NumberType, String Fixed, String Mobile) throws Throwable {
+        List<WebElement> list = Element.getListOfAllElements(CustomersPage.editPhone);
+        String number = "";
+        if (list.size() == 1) {
             Element.javaScriptClick(CustomersPage.editPhone, "edit");
             number = Element.getTextByValue(CustomersPage.input_phonenumber).trim();
-        }
-        else if(list.size()>1)
-        {
+        } else if (list.size() > 1) {
             Element.javaScriptClick(CustomersPage.editPhone, "edit");
-            number =Element.getTextByValue(CustomersPage.input_phonenumber).trim();
-            if(!number.equals(Number))
-            {
+            number = Element.getTextByValue(CustomersPage.input_phonenumber).trim();
+            if (!number.equals(Number)) {
                 Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
                 Element.javaScriptClickWebElement(list.get(1), "edit");
-                number =Element.getTextByValue(CustomersPage.input_phonenumber).trim();
+                number = Element.getTextByValue(CustomersPage.input_phonenumber).trim();
             }
         }
         assertEquals(Number, number);
@@ -2287,7 +2255,7 @@ public void update_valid(String NIN) throws Throwable {
             Constants.type2 = NumberType;
         }
         List<WebElement> elements = driver.findElements(AssociatedPartiesPage.dropdownNumberType);
-        String values[] = { Fixed, Mobile };
+        String [] values = {Fixed, Mobile};
         int count = 0;
         for (int i = 0; i < elements.size(); i++) {
             for (int j = 0; j < values.length; j++) {
@@ -2305,11 +2273,11 @@ public void update_valid(String NIN) throws Throwable {
     }
 
     @Then("^verify \"([^\"]*)\"and\"([^\"]*)\" Present in NumberType$")
-    public void verify_mandatory_fields_and_Present_in_numbertype(String Fixed, String Mobile) throws Throwable {
+    public void verifyMandatoryFieldsAndPresentInNumbertype(String Fixed, String Mobile) throws Throwable {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.Button_addPhoneNumber, "Add Phone");
         List<WebElement> elements = driver.findElements(AssociatedPartiesPage.dropdownNumberType);
-        String values[] = { Fixed, Mobile };
+        String [] values = {Fixed, Mobile};
         int count = 0;
         for (int i = 0; i < elements.size(); i++) {
             for (int j = 0; j < values.length; j++) {
@@ -2329,18 +2297,18 @@ public void update_valid(String NIN) throws Throwable {
 
         Element.javaScriptClick(CustomersPage.edit_PhoneSave, "Save");
         Constants.type = "";
-        Constants.type1 ="";
+        Constants.type1 = "";
         Constants.type2 = "";
 
     }
 
     @Then("^Verify\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" is present in InformationType$")
-    public void verify_and_is_present_in_InformationType(String CarRegistration, String NationalHealthServiceNumber,
-            String PassIDNumber) throws Throwable {
+    public void verifyAndIsPresentInInformationType(String CarRegistration, String NationalHealthServiceNumber,
+                                                    String PassIDNumber) throws Throwable {
         Element.javaScriptClick(CustomersPage.imgAddItem, "Add Item");
         Element.javaScriptClick(CustomersPage.linkAddOtherStandard, "OtherStandard");
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='STYPE']//option"));
-        String values[] = { CarRegistration, NationalHealthServiceNumber, PassIDNumber };
+        String [] values = {CarRegistration, NationalHealthServiceNumber, PassIDNumber};
         int count = 0;
         for (int i = 0; i < values.length; i++) {
             for (int j = 0; j < elements.size(); j++) {
@@ -2360,128 +2328,120 @@ public void update_valid(String NIN) throws Throwable {
     }
 
     @When("^Add \"([^\"]*)\" and \"([^\"]*)\"$")
-    public void add_and(String InformationType, String Value) throws Throwable {
+    public void addAnd(String InformationType, String Value) throws Throwable {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
         Element.select(CustomersPage.dropdownInformationType, "InformationType", InformationType);
         Element.enterText(CustomersPage.input_InformationValue, "value", Value);
-        Constants.email=Value;
+        Constants.email = Value;
         Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
 
     }
 
-@Then("^Verify \"([^\"]*)\" is present in NIN tree view$")
-public void verify_is_present_in_NIN_tree_view(String NIN) throws Throwable {
-    Element.scrolldown();
-    String text = Element.getText(CustomersPage.treeView_OtherStd);
-    if (text.contains(NIN)) {
-       assertTrue(true);
-    } else {
-        assertTrue(false);
+    @Then("^Verify \"([^\"]*)\" is present in NIN tree view$")
+    public void verifyIsPresentInNINTreeView(String NIN) throws Throwable {
+        Element.scrolldown();
+        String text = Element.getText(CustomersPage.treeView_OtherStd);
+        if (text.contains(NIN)) {
+            assertTrue(true);
+        } else {
+            assertTrue(false);
+
+        }
 
     }
 
-}
+
+    @Then("^Add \"([^\"]*)\" and \"([^\"]*)\" click cancel & verify value is not saved$")
+    public void addAndClickCancelVerifyValueIsNotSaved(String InformationType, String Value) throws Throwable {
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
+        Element.select(CustomersPage.dropdownInformationType, "InformationType", InformationType);
+        Element.enterText(CustomersPage.input_InformationValue, "value", Value);
+        Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
+        assertFalse(Element.isDisplayed(CustomersPage.treeView_OtherStd));
 
 
-
-@Then("^Add \"([^\"]*)\" and \"([^\"]*)\" click cancel & verify value is not saved$")
-public void add_and_click_cancel_verify_value_is_not_saved(String InformationType, String Value) throws Throwable {
-    Element.click(CustomersPage.imgAddItem, "Add Item");
-    Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
-    Element.select(CustomersPage.dropdownInformationType, "InformationType", InformationType);
-    Element.enterText(CustomersPage.input_InformationValue, "value", Value);
-    Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
-    assertFalse( Element.IsDisplayed(CustomersPage.treeView_OtherStd));
-
-
-}
+    }
 
 
     @Then("^Verify NationalInsuranceNumber is mandatory$")
-    public void verify_National_Insurance_Number_is_mandatory() throws Throwable {
+    public void verifyNationalInsuranceNumberIsMandatory() throws Throwable {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
         Element.select(CustomersPage.dropdownInformationType, "InformationType", "National Insurance Number");
         Element.clearText(CustomersPage.input_InformationValue);
         Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
         String error = Element.getText(CustomersPage.errorMsg);
-        if(!error.contains("CFG-10021 - Information Value is mandatory."))
-        {
-        assertTrue(false);
+        if (!error.contains("CFG-10021 - Information Value is mandatory.")) {
+            assertTrue(false);
         }
 
     }
 
-@Then("^Verify error message for invalid\"([^\"]*)\"$")
-public void verify_error_message_for_invalid(String Value) throws Throwable {
-    Element.click(CustomersPage.imgAddItem, "Add Item");
-    Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
-    Element.select(CustomersPage.dropdownInformationType, "InformationType", "National Insurance Number");
-    Element.enterText(CustomersPage.input_InformationValue, "value", Value);
-    Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
-    String error = Element.getText(CustomersPage.errorMsg);
-    if(!error.contains("WRN5607 - Invalid NI Number provided. A NI Number cannot exceed 9 characters and must be uppercase alphanumeric."))
-    {
-    assertTrue(false);
+    @Then("^Verify error message for invalid\"([^\"]*)\"$")
+    public void verifyErrorMessageForInvalid(String Value) throws Throwable {
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
+        Element.select(CustomersPage.dropdownInformationType, "InformationType", "National Insurance Number");
+        Element.enterText(CustomersPage.input_InformationValue, "value", Value);
+        Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
+        String error = Element.getText(CustomersPage.errorMsg);
+        if (!error.contains("WRN5607 - Invalid NI Number provided. A NI Number cannot exceed 9 characters and must be uppercase alphanumeric.")) {
+            assertTrue(false);
+        }
+
     }
-
-}
-
 
 
     @Then("^verify error msg for incorrect \"([^\"]*)\" and \"([^\"]*)\"$")
-    public void verify_error_msg_for_incorrect_and(String InformationType, String Value) throws Throwable {
+    public void verifyErrorMsgForIncorrectAnd(String InformationType, String Value) throws Throwable {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
         Element.select(CustomersPage.dropdownInformationType, "InformationType", InformationType);
         Element.enterText(CustomersPage.input_InformationValue, "value", Value);
         Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
-        String error=Element.getText(CustomersPage.errorMsg);
-        if(!error.contains("WRN5604 - Information Value must not contain strings 'http(s)://', 'ftp(s)://' or 'file://'. Information Value must not exceed 100 characters."))
-        {
+        String error = Element.getText(CustomersPage.errorMsg);
+        if (!error.contains("WRN5604 - Information Value must not contain strings 'http(s)://', 'ftp(s)://' or 'file://'. Information Value must not exceed 100 characters.")) {
             assertTrue(false);
         }
     }
 
 
-@Then("^verify max length of Information value field is (\\d+)$")
-public void verify_max_length_of_Information_value_field_is(int limit) throws Throwable {
-    Element.click(CustomersPage.imgAddItem, "Add Item");
-    Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
-    Element.select(CustomersPage.dropdownInformationType, "InformationType", "Website Address");
-    String value ="Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean ma";
-    if(value.length()>limit) {
-    Element.enterText(CustomersPage.input_InformationValue, "value", value);
-    Element.click(CustomersPage.buttonOtherStandardSave, "Save");
-    }
-    Element.javaScriptClick(CustomersPage.editOtherStd,"OtherStandard");
-    String value2 = Element.getTextByValue(CustomersPage.input_InformationValue);
-    if(value2.length()!=limit)
-    {
-        assertTrue(false);
-    }
-    Element.javaScriptClick(CustomersPage.editDelete, "delete");
-}
-
-@Then("^Edit \"([^\"]*)\" & verify error msg$")
-public void edit_and_verify_error_msg( String Value) throws Throwable {
-    Element.javaScriptClick(CustomersPage.editOtherStd,"OtherStandard");
-    Element.clearText(CustomersPage.input_InformationValue);
-    Element.enterText(CustomersPage.input_InformationValue, "value", Value);
-    Element.click(CustomersPage.buttonOtherStandardSave, "Save");
-    String error=Element.getText(CustomersPage.errorMsg);
-    if(!error.contains("WRN5604 - Information Value must not contain strings 'http(s)://', 'ftp(s)://' or 'file://'. Information Value must not exceed 100 characters."))
-    {
-        assertTrue(false);
+    @Then("^verify max length of Information value field is (\\d+)$")
+    public void verifyMaxLengthOfInformationValueFieldIs(int limit) throws Throwable {
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
+        Element.select(CustomersPage.dropdownInformationType, "InformationType", "Website Address");
+        String value = "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean ma";
+        if (value.length() > limit) {
+            Element.enterText(CustomersPage.input_InformationValue, "value", value);
+            Element.click(CustomersPage.buttonOtherStandardSave, "Save");
+        }
+        Element.javaScriptClick(CustomersPage.editOtherStd, "OtherStandard");
+        String value2 = Element.getTextByValue(CustomersPage.input_InformationValue);
+        if (value2.length() != limit) {
+            assertTrue(false);
+        }
+        Element.javaScriptClick(CustomersPage.editDelete, "delete");
     }
 
-}
+    @Then("^Edit \"([^\"]*)\" & verify error msg$")
+    public void editAndVerifyErrorMsg(String Value) throws Throwable {
+        Element.javaScriptClick(CustomersPage.editOtherStd, "OtherStandard");
+        Element.clearText(CustomersPage.input_InformationValue);
+        Element.enterText(CustomersPage.input_InformationValue, "value", Value);
+        Element.click(CustomersPage.buttonOtherStandardSave, "Save");
+        String error = Element.getText(CustomersPage.errorMsg);
+        if (!error.contains("WRN5604 - Information Value must not contain strings 'http(s)://', 'ftp(s)://' or 'file://'. Information Value must not exceed 100 characters.")) {
+            assertTrue(false);
+        }
 
+    }
 
 
     @Then("^Verify \"([^\"]*)\" is present in IdType under OtherIdentification\"([^\"]*)\"$")
-    public void verify_is_present_in_IdType_under_OtherIdentification(String arg1, String CustomerType)
+    public void verifyIsPresentInIdTypeUnderOtherIdentification(String arg1, String CustomerType)
             throws Throwable {
         if (CustomerType.equalsIgnoreCase("Personal")) {
             Element.click(CustomersPage.imgAddItem, "Add Item");
@@ -2506,7 +2466,7 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
     }
 
     @When("^Add\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" in OtherIdentification\"([^\"]*)\"$")
-    public void add_and_in_OtherIdentification(String IdType, String IdNumber, String IdDetail, String CustomerType)
+    public void addAndInOtherIdentification(String IdType, String IdNumber, String IdDetail, String CustomerType)
             throws Throwable {
         if (CustomerType.equalsIgnoreCase("Personal")) {
             Element.click(CustomersPage.imgAddItem, "Add Item");
@@ -2516,7 +2476,7 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
             Element.enterText(CustomersPage.input_IdNumber, "value", IdNumber);
             Element.enterText(CustomersPage.input_IdDetails, "value", IdDetail);
             Element.click(CustomersPage.editSave, "Save");
-            if (Element.IsDisplayed(AllCasesPage.imgButtonGoBackToCase)) {
+            if (Element.isDisplayed(AllCasesPage.imgButtonGoBackToCase)) {
                 Element.click(AllCasesPage.imgButtonGoBackToCase, "Case Img");
 
             }
@@ -2525,94 +2485,93 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
     }
 
     @Then("^Verify\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" is present in InformationType for other Customer$")
-    public void verify_and_is_present_in_InformationType_for_other_Customer(String arg1, String arg2, String arg3)
+    public void verifyAndIsPresentInInformationTypeForOtherCustomer(String arg1, String arg2, String arg3)
             throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(CustomersPage.list_CustomersName);
+        List<WebElement> elements = Element.getListOfAllElements(CustomersPage.list_CustomersName);
         for (int k = 1; k <= elements.size(); k++) {
-            String text = driver.findElement(By.xpath("(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["+ k + "]")).getText();
+            String text = driver.findElement(By.xpath("(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)[" + k + "]")).getText();
             System.out.println(text);
             if (!text.equalsIgnoreCase(Constants.mainSubject)) {
-                driver.findElement(By.xpath("(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["+ k + "]")).click();
+                driver.findElement(By.xpath("(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)[" + k + "]")).click();
                 break;
-            }}
-                Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
+            }
+        }
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
 
-                Element.click(CustomersPage.imgAddItem, "Add Item");
-                Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
-                List<WebElement> list = driver.findElements(By.xpath("//select[@name='STYPE']//option"));
-                String values[] = { arg1, arg2, arg3 };
-                int count = 0;
-                for (int i = 0; i < values.length; i++) {
-                    for (int j = 0; j < list.size(); j++) {
-                        if (list.get(j).getText().contains(values[i])) {
-                            System.out.println(values[i]);
-                            count++;
-                        }
-
-                    }
-                }
-                if (count == 3) {
-                    assertTrue(true);
-                } else {
-                    assertTrue(false);
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
+        List<WebElement> list = driver.findElements(By.xpath("//select[@name='STYPE']//option"));
+        String [] values = {arg1, arg2, arg3};
+        int count = 0;
+        for (int i = 0; i < values.length; i++) {
+            for (int j = 0; j < list.size(); j++) {
+                if (list.get(j).getText().contains(values[i])) {
+                    System.out.println(values[i]);
+                    count++;
                 }
 
-                Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
+            }
+        }
+        if (count == 3) {
+            assertTrue(true);
+        } else {
+            assertTrue(false);
+        }
 
+        Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
 
 
     }
 
     @Then("^Verify\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" is present in InformationType for other Party$")
-    public void verify_and_is_present_in_InformationType_for_other_Party(String arg1, String arg2, String arg3)
+    public void verifyAndIsPresentInInformationTypeForOtherParty(String arg1, String arg2, String arg3)
             throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.tableAssociatedParty);
+        List<WebElement> elements = Element.getListOfAllElements(AssociatedPartiesPage.tableAssociatedParty);
         for (int k = 1; k <= elements.size(); k++) {
             String text = driver.findElement(By.xpath(
-                    "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
-                            + k + "]"))
+                            "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
+                                    + k + "]"))
                     .getText();
             // System.out.println(text);
             if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath(
-                        "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
-                                + k + "]"))
+                                "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
+                                        + k + "]"))
                         .click();
                 break;
-            }}
-                Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
+            }
+        }
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
 
-                Element.click(CustomersPage.imgAddItem, "Add Item");
-                Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
-                List<WebElement> list = driver.findElements(By.xpath("//select[@name='STYPE']//option"));
-                String values[] = { arg1, arg2, arg3 };
-                int count = 0;
-                for (int i = 0; i < values.length; i++) {
-                    for (int j = 0; j < list.size(); j++) {
-                        if (list.get(j).getText().contains(values[i])) {
-                            System.out.println(values[i]);
-                            count++;
-                        }
-
-                    }
-                }
-                if (count == 3) {
-                    assertTrue(true);
-                } else {
-                    assertTrue(false);
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
+        List<WebElement> list = driver.findElements(By.xpath("//select[@name='STYPE']//option"));
+        String [] values = {arg1, arg2, arg3};
+        int count = 0;
+        for (int i = 0; i < values.length; i++) {
+            for (int j = 0; j < list.size(); j++) {
+                if (list.get(j).getText().contains(values[i])) {
+                    System.out.println(values[i]);
+                    count++;
                 }
 
-                Element.click(CustomersPage.buttonCancel, "Save");
+            }
+        }
+        if (count == 3) {
+            assertTrue(true);
+        } else {
+            assertTrue(false);
+        }
 
-
+        Element.click(CustomersPage.buttonCancel, "Save");
 
 
     }
 
     @SuppressWarnings("deprecation")
     @Then("^Verify User is unable to enter more than (\\d+) charcters in AddressLine Fields and State Field\"([^\"]*)\",\"([^\"]*)\"$")
-    public void verify_User_is_unable_to_enter_more_than_charcters_in_AddressLine_Field(int limit,
-            String CurrentAddress, String Type) throws Throwable {
+    public void verifyUserIsUnableToEnterMoreThanCharctersInAddressLineField(int limit,
+                                                                             String CurrentAddress, String Type) throws Throwable {
         Element.javaScriptClick(CustomersPage.imgAddItem, "Add Item");
         Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
 
@@ -2641,8 +2600,8 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
 
     @SuppressWarnings("deprecation")
     @Then("^Verify User is unable to enter more than (\\d+) charcters in Zip/postal code field\"([^\"]*)\",\"([^\"]*)\"$")
-    public void verify_User_is_unable_to_enter_more_than_charcters_in_Zip_postal_code_field(int limit,
-            String CurrentAddress, String Type) throws Throwable {
+    public void verifyUserIsUnableToEnterMoreThanCharctersInZipPostalCodeField(int limit,
+                                                                               String CurrentAddress, String Type) throws Throwable {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.buttonAddAddress, "Add Address");
         Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", "Address_line1");
@@ -2664,7 +2623,7 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
     }
 
     @Then("^Verify Valid from and To Date Error message\"([^\"]*)\",\"([^\"]*)\"$")
-    public void verify_Valid_from_and_To_Date_Error_message(String CurrentAddress, String Type) throws Throwable {
+    public void verifyValidFromAndToDateErrorMessage(String CurrentAddress, String Type) throws Throwable {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.buttonAddAddress, "Add Address");
         Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", "Address_line1");
@@ -2684,17 +2643,17 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
 
 
     @When("^Make a note of the existing Nationality value$")
-    public void make_a_note_of_the_existing_Nationality_value() throws Throwable {
+    public void makeANoteOfTheExistingNationalityValue() throws Throwable {
 
-        List<WebElement> elements = Element.GetListOfAllElements(CustomersPage.list_CustomersName);
+        List<WebElement> elements = Element.getListOfAllElements(CustomersPage.list_CustomersName);
         for (int k = 1; k <= elements.size(); k++) {
             String subject = driver.findElement(By.xpath(
-                    "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
-                            + k + "]"))
+                            "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
+                                    + k + "]"))
                     .getText();
             driver.findElement(By.xpath(
-                    "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
-                            + k + "]"))
+                            "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
+                                    + k + "]"))
                     .click();
             Element.javaScriptClick(CustomersPage.tabBiographicalSummary, "BiographicalInformation");
             String text = Element.getText(CustomersPage.labelNationality);
@@ -2742,196 +2701,188 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
         }
     }
 
-@Then("^Verify Trade Timestamp,settlement date fields are displayed$")
-public void verify_Trade_Timestamp_settlement_date_fields_are_displayed() throws Throwable {
-    boolean tradeTimeStamp = Element.IsDisplayed(CustomersPage.input_tradeTimeStamp);
-    boolean settlementDate = Element.IsDisplayed(CustomersPage.input_SettlementDate);
-    assertTrue(tradeTimeStamp && settlementDate);
-}
-
-@Then("^Verify Timestamp,settlementdate are displayed in interactive search view$")
-public void verify_Timestamp_settlementdate_are_displayed_in_interactive_search_view() throws Throwable {
-    boolean tradeTimeStamp = Element.IsDisplayed(CustomersPage.filter_TradeTimestampFrom);
-    boolean settlementDate = Element.IsDisplayed(CustomersPage.filter_SettlementDateFrom);
-    assertTrue(tradeTimeStamp && settlementDate);
-
-
-}
-
-
-@Then("^Verify err msg for search without entering any data$")
-public void verify_err_msg_for_search_without_entering_any_data() throws Throwable {
-    Element.click(CustomersPage.buttonSearch, "search");
-    String text = Element.getText(CustomersPage.errorMsg);
-    if(!text.contains(Constants.SearchErrorTrade))
-    {
-        assertTrue(false);
-    }
+    @Then("^Verify Trade Timestamp,settlement date fields are displayed$")
+    public void verifyTradeTimestampSettlementDateFieldsAreDisplayed() throws Throwable {
+        boolean tradeTimeStamp = Element.isDisplayed(CustomersPage.input_tradeTimeStamp);
+        boolean settlementDate = Element.isDisplayed(CustomersPage.input_SettlementDate);
+        assertTrue(tradeTimeStamp && settlementDate);
     }
 
-@Then("^Verify search result for timeStamp from \"([^\"]*)\"$")
-public void verify_search_result_for_timeStamp_from(String from) throws Throwable {
- Element.enterText(CustomersPage.input_tradeTimeStamp, "from", from);
- Element.click(CustomersPage.buttonSearch, "search");
- Element.scrolldown();
- SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");  
- Date date1 = sdf.parse(from);  
-  
- List<WebElement> elements = Element.GetListOfAllElements(CustomersPage.table_TradeTimestamp);
- for (WebElement x : elements) {
-     String[] split = x.getText().trim().split(" ");
-     Date date2 = sdf.parse(split[0]);
-     if(date1.compareTo(date2)>0)
-     {
-        assertTrue(false);
-     }
-}
- 
-}
+    @Then("^Verify Timestamp,settlementdate are displayed in interactive search view$")
+    public void verifyTimestampSettlementdateAreDisplayedInInteractiveSearchView() throws Throwable {
+        boolean tradeTimeStamp = Element.isDisplayed(CustomersPage.filter_TradeTimestampFrom);
+        boolean settlementDate = Element.isDisplayed(CustomersPage.filter_SettlementDateFrom);
+        assertTrue(tradeTimeStamp && settlementDate);
 
 
-@Then("^Verify search result for timeStamp to \"([^\"]*)\"$")
-public void verify_search_result_for_timeStamp_to(String to) throws Throwable {
-    Element.scrollUp();
-    Element.click(CustomersPage.buttonClear, "clear");
-    Element.enterText(CustomersPage.input_tradeTimeStampTo, "to", to);
-    Element.click(CustomersPage.buttonSearch, "search");
-    Element.scrolldown();
-    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");  
-    Date date1 = sdf.parse(to);
+    }
 
-     List<WebElement> elements = Element.GetListOfAllElements(CustomersPage.table_TradeTimestamp);
-     for (WebElement x : elements) {
-         String[] split = x.getText().trim().split(" ");
-         Date date2 = sdf.parse(split[0]);
-         if(date1.compareTo(date2)<0)
-         {
+
+    @Then("^Verify err msg for search without entering any data$")
+    public void verifyErrMsgForSearchWithoutEnteringAnyData() throws Throwable {
+        Element.click(CustomersPage.buttonSearch, "search");
+        String text = Element.getText(CustomersPage.errorMsg);
+        if (!text.contains(Constants.SearchErrorTrade)) {
             assertTrue(false);
-         }
+        }
     }
 
-}
+    @Then("^Verify search result for timeStamp from \"([^\"]*)\"$")
+    public void verifySearchResultForTimeStampFrom(String from) throws Throwable {
+        Element.enterText(CustomersPage.input_tradeTimeStamp, "from", from);
+        Element.click(CustomersPage.buttonSearch, "search");
+        Element.scrolldown();
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        Date date1 = sdf.parse(from);
 
+        List<WebElement> elements = Element.getListOfAllElements(CustomersPage.table_TradeTimestamp);
+        for (WebElement x : elements) {
+            String[] split = x.getText().trim().split(" ");
+            Date date2 = sdf.parse(split[0]);
+            if (date1.compareTo(date2) > 0) {
+                assertTrue(false);
+            }
+        }
 
-@Then("^Verify search result for settlement date from \"([^\"]*)\"$")
-public void verify_search_result_for_settlement_date_from(String from) throws Throwable {
-    Element.scrollUp();
-    Element.click(CustomersPage.buttonClear, "clear");
-    Element.enterText(CustomersPage.input_SettlementDate, "from", from);
-     Element.click(CustomersPage.buttonSearch, "search");
-     Element.scrolldown();
-     SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-     Date date1 = sdf.parse(from);
-
-     List<WebElement> elements = Element.GetListOfAllElements(CustomersPage.table_SettlementDate);
-     for (WebElement x : elements) {
-         String[] split = x.getText().trim().split(" ");
-         Date date2 = sdf.parse(split[0]);
-         if(date1.compareTo(date2)>0)
-         {
-            assertTrue(false);
-         }
     }
 
-}
 
-@Then("^Verify search result for settlement date to \"([^\"]*)\"$")
-public void verify_search_result_for_settlement_date_to(String to) throws Throwable {
-    Element.scrollUp();
-    Element.click(CustomersPage.buttonClear, "clear");
-    Element.enterText(CustomersPage.input_SettlementDateTo, "to", to);
-    Element.click(CustomersPage.buttonSearch, "search");
-    Element.scrolldown();
-    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");  
-    Date date1 = sdf.parse(to);
+    @Then("^Verify search result for timeStamp to \"([^\"]*)\"$")
+    public void verifySearchResultForTimeStampTo(String to) throws Throwable {
+        Element.scrollUp();
+        Element.click(CustomersPage.buttonClear, "clear");
+        Element.enterText(CustomersPage.input_tradeTimeStampTo, "to", to);
+        Element.click(CustomersPage.buttonSearch, "search");
+        Element.scrolldown();
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        Date date1 = sdf.parse(to);
 
-     List<WebElement> elements = Element.GetListOfAllElements(CustomersPage.table_SettlementDate);
-     for (WebElement x : elements) {
-         String[] split = x.getText().trim().split(" ");
-         Date date2 = sdf.parse(split[0]);
-         if(date1.compareTo(date2)<0)
-         {
-            assertTrue(false);
-         }
+        List<WebElement> elements = Element.getListOfAllElements(CustomersPage.table_TradeTimestamp);
+        for (WebElement x : elements) {
+            String[] split = x.getText().trim().split(" ");
+            Date date2 = sdf.parse(split[0]);
+            if (date1.compareTo(date2) < 0) {
+                assertTrue(false);
+            }
+        }
+
     }
 
-}
-@Then("^Verify search result for \"([^\"]*)\",\"([^\"]*)\"$")
-public void verify_search_result_for(String from, String from2) throws Throwable {
-    Element.scrollUp();
-    Element.click(CustomersPage.buttonClear, "clear");
-    Element.enterText(CustomersPage.input_tradeTimeStamp, "from", from);
-    Element.enterText(CustomersPage.input_SettlementDate, "from", from2);
-     Element.click(CustomersPage.buttonSearch, "search");
-     Element.scrolldown();
-     SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-     Date date1 = sdf.parse(from);
-     Date date2 = sdf.parse(from2);
-     List<WebElement> element = Element.GetListOfAllElements(CustomersPage.table_TradeTimestamp);
-     List<WebElement> element1 = Element.GetListOfAllElements(CustomersPage.table_SettlementDate);
-     for (WebElement x : element) {
-         String[] split = x.getText().trim().split(" ");
-         Date date3 = sdf.parse(split[0]);
-         if(date1.compareTo(date3)>0)
-         {
-            assertTrue(false);
-         }
-    }
-     for (WebElement x : element1) {
-         String[] split = x.getText().trim().split(" ");
-         Date date4 = sdf.parse(split[0]);
-         if(date2.compareTo(date4)>0)
-         {
-            assertTrue(false);
-         }
-    }
-}
 
-@Then("^Fileter Trade Timestamp from \"([^\"]*)\"$")
-public void fileter_Trade_Timestamp_from(String from) throws Throwable {
-    Element.scrolldown();
-    Element.enterText(CustomersPage.filter_TradeTimestampFrom, "from", from);
-    Element.clickEnter(CustomersPage.filter_TradeTimestampFrom);
-    Element.click(CustomersPage.button_Done, "Done");
-    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-    Date date1 = sdf.parse(from);
-    List<WebElement> element = Element.GetListOfAllElements(CustomersPage.table_TradeTimestamp);
-     for (WebElement x : element) {
-         String[] split = x.getText().trim().split(" ");
-         Date date2 = sdf.parse(split[0]);
-         if(date1.compareTo(date2)>0)
-         {
-            assertTrue(false);
-         }
-    }
-     Element.clearText(CustomersPage.filter_TradeTimestampFrom);
-     Element.click(CustomersPage.button_Done, "Done");
-}
+    @Then("^Verify search result for settlement date from \"([^\"]*)\"$")
+    public void verifySearchResultForSettlementDateFrom(String from) throws Throwable {
+        Element.scrollUp();
+        Element.click(CustomersPage.buttonClear, "clear");
+        Element.enterText(CustomersPage.input_SettlementDate, "from", from);
+        Element.click(CustomersPage.buttonSearch, "search");
+        Element.scrolldown();
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        Date date1 = sdf.parse(from);
 
-@Then("^Fileter Trade Settlement date from \"([^\"]*)\"$")
-public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
+        List<WebElement> elements = Element.getListOfAllElements(CustomersPage.table_SettlementDate);
+        for (WebElement x : elements) {
+            String[] split = x.getText().trim().split(" ");
+            Date date2 = sdf.parse(split[0]);
+            if (date1.compareTo(date2) > 0) {
+                assertTrue(false);
+            }
+        }
 
-    Element.scrollUp();
-    Element.enterText(CustomersPage.filter_SettlementDateFrom, "from", from);
-    Element.clickEnter(CustomersPage.filter_SettlementDateFrom);
-    Element.click(CustomersPage.button_Done, "Done");
-    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-    Date date1 = sdf.parse(from);
-    List<WebElement> element = Element.GetListOfAllElements(CustomersPage.table_SettlementDate);
-     for (WebElement x : element) {
-         String[] split = x.getText().trim().split(" ");
-         Date date2 = sdf.parse(split[0]);
-         if(date1.compareTo(date2)>0)
-         {
-            assertTrue(false);
-         }
     }
-     Element.clearText(CustomersPage.filter_SettlementDateFrom);
-     Element.click(CustomersPage.button_Done, "Done");
-}
+
+    @Then("^Verify search result for settlement date to \"([^\"]*)\"$")
+    public void verifySearchResultForSettlementDateTo(String to) throws Throwable {
+        Element.scrollUp();
+        Element.click(CustomersPage.buttonClear, "clear");
+        Element.enterText(CustomersPage.input_SettlementDateTo, "to", to);
+        Element.click(CustomersPage.buttonSearch, "search");
+        Element.scrolldown();
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        Date date1 = sdf.parse(to);
+
+        List<WebElement> elements = Element.getListOfAllElements(CustomersPage.table_SettlementDate);
+        for (WebElement x : elements) {
+            String[] split = x.getText().trim().split(" ");
+            Date date2 = sdf.parse(split[0]);
+            if (date1.compareTo(date2) < 0) {
+                assertTrue(false);
+            }
+        }
+
+    }
+
+    @Then("^Verify search result for \"([^\"]*)\",\"([^\"]*)\"$")
+    public void verifySearchResultFor(String from, String from2) throws Throwable {
+        Element.scrollUp();
+        Element.click(CustomersPage.buttonClear, "clear");
+        Element.enterText(CustomersPage.input_tradeTimeStamp, "from", from);
+        Element.enterText(CustomersPage.input_SettlementDate, "from", from2);
+        Element.click(CustomersPage.buttonSearch, "search");
+        Element.scrolldown();
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        Date date1 = sdf.parse(from);
+        Date date2 = sdf.parse(from2);
+        List<WebElement> element = Element.getListOfAllElements(CustomersPage.table_TradeTimestamp);
+        List<WebElement> element1 = Element.getListOfAllElements(CustomersPage.table_SettlementDate);
+        for (WebElement x : element) {
+            String[] split = x.getText().trim().split(" ");
+            Date date3 = sdf.parse(split[0]);
+            if (date1.compareTo(date3) > 0) {
+                assertTrue(false);
+            }
+        }
+        for (WebElement x : element1) {
+            String[] split = x.getText().trim().split(" ");
+            Date date4 = sdf.parse(split[0]);
+            if (date2.compareTo(date4) > 0) {
+                assertTrue(false);
+            }
+        }
+    }
+
+    @Then("^Fileter Trade Timestamp from \"([^\"]*)\"$")
+    public void fileterTradeTimestampFrom(String from) throws Throwable {
+        Element.scrolldown();
+        Element.enterText(CustomersPage.filter_TradeTimestampFrom, "from", from);
+        Element.clickEnter(CustomersPage.filter_TradeTimestampFrom);
+        Element.click(CustomersPage.button_Done, "Done");
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        Date date1 = sdf.parse(from);
+        List<WebElement> element = Element.getListOfAllElements(CustomersPage.table_TradeTimestamp);
+        for (WebElement x : element) {
+            String[] split = x.getText().trim().split(" ");
+            Date date2 = sdf.parse(split[0]);
+            if (date1.compareTo(date2) > 0) {
+                assertTrue(false);
+            }
+        }
+        Element.clearText(CustomersPage.filter_TradeTimestampFrom);
+        Element.click(CustomersPage.button_Done, "Done");
+    }
+
+    @Then("^Fileter Trade Settlement date from \"([^\"]*)\"$")
+    public void fileterTradeSettlementDateFrom(String from) throws Throwable {
+
+        Element.scrollUp();
+        Element.enterText(CustomersPage.filter_SettlementDateFrom, "from", from);
+        Element.clickEnter(CustomersPage.filter_SettlementDateFrom);
+        Element.click(CustomersPage.button_Done, "Done");
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        Date date1 = sdf.parse(from);
+        List<WebElement> element = Element.getListOfAllElements(CustomersPage.table_SettlementDate);
+        for (WebElement x : element) {
+            String[] split = x.getText().trim().split(" ");
+            Date date2 = sdf.parse(split[0]);
+            if (date1.compareTo(date2) > 0) {
+                assertTrue(false);
+            }
+        }
+        Element.clearText(CustomersPage.filter_SettlementDateFrom);
+        Element.click(CustomersPage.button_Done, "Done");
+    }
 
     @When("^Navigate to customer details page from customer search results$")
-    public void Navigate_to_customer_details_page_from_customer_search_results() throws Throwable {
+    public void navigateToCustomerDetailsPageFromCustomerSearchResults() throws Throwable {
         Element.waitFor(1000);
         JavascriptExecutor je = (JavascriptExecutor) driver;
         WebElement tableresults = driver.findElement(By.xpath(CustomersPage.moveToCustomerFromTableTo));
@@ -2941,112 +2892,114 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
     }
 
     @When("^Search for counterparty by organization unit \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void search_for_counterparty_by_organization_unit(String CounterPartyID, String OrgUnit) throws Throwable {
-        Element.IsDisplayed(CustomersPage.subjectTabInCustomerDetail);
+    public void searchForCounterpartyByOrganizationUnit(String CounterPartyID, String OrgUnit) throws Throwable {
+        Element.isDisplayed(CustomersPage.subjectTabInCustomerDetail);
         Element.click(CustomersPage.subjectTabInCustomerDetail, "SubjectTab");
         Element.waitFor(1000);
         Element.click(CustomersPage.counterPartyTabSelect, "CounterPartySearch");
         Element.clearText(CustomersPage.enterCounterPartyID);
         Element.enterText(CustomersPage.enterCounterPartyID, "CounterPartID", CounterPartyID);
-        if (Element.IsDisplayed(CustomersPage.supplementaryAttribute)) {
+        if (Element.isDisplayed(CustomersPage.supplementaryAttribute)) {
             Element.click(CustomersPage.supplementaryAttribute, "Supplementary Attributes plusbutton_");
         }
         Element.select(CustomersPage.selectSupplementaryDropdown, "Org Unit", OrgUnit);
 
         Element.click(CustomersPage.buttonSearch, "Search");
-        if (Element.IsDisplayed(CustomersPage.counterPartyErrorText)) {
+        if (Element.isDisplayed(CustomersPage.counterPartyErrorText)) {
             assertTrue(false);
         }
 
     }
 
     @Then("^Verify no system error message is displayed$")
-    public void verify_no_system_error_message_is_displayed() throws Throwable {
-        if (Element.IsDisplayed(CustomersPage.counterPartyErrorText)) {
+    public void verifyNoSystemErrorMessageIsDisplayed() throws Throwable {
+        if (Element.isDisplayed(CustomersPage.counterPartyErrorText)) {
             assertTrue(false);
         }
     }
 
     @Then("^Verify whether alert is created for the selected customer \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void verify_whether_alert_is_created_for_the_selected_customer(String Alert_Description, String AlertTypeOrSubType, String AlertOrgUnit, String ReportingSortCode) throws InterruptedException {
+    public void verifyWhetherAlertIsCreatedForTheSelectedCustomer(String alertDescription, String AlertTypeOrSubType, String AlertOrgUnit, String ReportingSortCode) throws InterruptedException {
         JavascriptExecutor je = (JavascriptExecutor) driver;
         WebElement tableresults = driver.findElement(By.xpath(CustomersPage.selectCustomerCheckBoxOdd));
         je.executeScript("arguments[0].scrollIntoView(true);", tableresults);
         Element.click(CustomersPage.selectCustomerByCheckBoxOdd, "customer checkbox");
-        String customerName= Element.getText(CustomersPage.getCustomerName);
+        String customerName = Element.getText(CustomersPage.getCustomerName);
+        System.out.println(customerName);
         Element.click(CustomersPage.createAlertOnSelecteCustomer, "create alert on customer");
-        Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", Alert_Description);
+        Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", alertDescription);
         Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", AlertTypeOrSubType);
         Element.select(CreateAlertPage.dropdown_orgnization_unit, "Select Org Unit", AlertOrgUnit);
         Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
         //Element.verifyText(CreateAlertPage.label_WorkFlow_Step_Count, "Verify Work Flow Step", "Workflow step 2 of 2");
         Element.waitFor(2000);
-        Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code",ReportingSortCode);
+        Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code", ReportingSortCode);
         Element.click(CreateAlertPage.buttonSave, "Click Save");
         Element.waitFor(2000);
         Element.verifyText(CreateAlertPage.labelSuccess, "Verify Alert creation",
                 "CFG-20009 - Workflow action completed.");
-        String customerNameInHeader= Element.getText(CustomersPage.getHeaderDetails);
+        String customerNameInHeader = Element.getText(CustomersPage.getHeaderDetails);
         if (customerNameInHeader.contains(customerName)) {
             System.out.println("Financial alert is created for the selected customer.");
             Allure.step("Financial alert is not created for the selected customer");
         } else {
-         fail("Financial alert is not created for the selected customer");
+            fail("Financial alert is not created for the selected customer");
         }
 
     }
 
     @Then("^Verify whether alert is created for the selected associated party \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void verify_whether_alert_is_created_for_the_selected_associated_party(String Alert_Description, String AlertTypeOrSubType, String AlertOrgUnit, String ReportingSortCode) throws InterruptedException {
+    public void verifyWhetherAlertIsCreatedForTheSelectedAssociatedParty(String alertDescription, String AlertTypeOrSubType, String AlertOrgUnit, String ReportingSortCode) throws InterruptedException {
         JavascriptExecutor je = (JavascriptExecutor) driver;
-            WebElement tableresults = driver.findElement(By.xpath(CustomersPage.selectCustomerCheckBoxOdd));
-            je.executeScript("arguments[0].scrollIntoView(true);", tableresults);
-        int totalAP= driver.findElements(CustomersPage.totalAP).size();
+        WebElement tableresults = driver.findElement(By.xpath(CustomersPage.selectCustomerCheckBoxOdd));
+        je.executeScript("arguments[0].scrollIntoView(true);", tableresults);
+        int totalAP = driver.findElements(CustomersPage.totalAP).size();
         String selectCheckBox = null;
         boolean locked = true;
-        for(int i=1; i<=totalAP;i++) {
+        for (int i = 1; i <= totalAP; i++) {
             try {
-                String isLocked= CustomersPage.checkAPlockedState.replaceAll("X", Integer.toString(i));
-                locked =driver.findElement(By.xpath(isLocked)).isDisplayed();
-                if(!locked) {
-                    selectCheckBox= CustomersPage.selectAPByCheckBoxOdd.replaceAll("X", Integer.toString(i));
+                String isLocked = CustomersPage.checkAPlockedState.replaceAll("X", Integer.toString(i));
+                locked = driver.findElement(By.xpath(isLocked)).isDisplayed();
+                if (!locked) {
+                    selectCheckBox = CustomersPage.selectAPByCheckBoxOdd.replaceAll("X", Integer.toString(i));
                     break;
                 }
             } catch (NoSuchElementException e) {
-                    selectCheckBox= CustomersPage.selectAPByCheckBoxOdd.replaceAll("X", Integer.toString(i));
-                    break;
+                selectCheckBox = CustomersPage.selectAPByCheckBoxOdd.replaceAll("X", Integer.toString(i));
+                break;
             }
         }
         By selectCheckBoxBy = By.xpath(selectCheckBox);
         Element.click(selectCheckBoxBy, "customer checkbox");
-        String apName= Element.getText(CustomersPage.getAssPartyName);
+        String apName = Element.getText(CustomersPage.getAssPartyName);
+        System.out.println(apName);
         WebElement alertIcon = driver.findElement(By.xpath(CustomersPage.createAlertAP));
         je.executeScript("arguments[0].scrollIntoView(true);", alertIcon);
         Element.waitFor(1000);
         Element.click(CustomersPage.createAlertOnAP, "create alert on customer");
-        Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", Alert_Description);
+        Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", alertDescription);
         Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", AlertTypeOrSubType);
         Element.select(CreateAlertPage.dropdown_orgnization_unit, "Select Org Unit", AlertOrgUnit);
         Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
         //Element.verifyText(CreateAlertPage.label_WorkFlow_Step_Count, "Verify Work Flow Step", "Workflow step 2 of 2");
         Element.waitFor(2000);
-        Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code",ReportingSortCode);
+        Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code", ReportingSortCode);
         Element.click(CreateAlertPage.buttonSave, "Click Save");
         Element.waitFor(2000);
         Element.verifyText(CreateAlertPage.labelSuccess, "Verify Alert creation",
                 "CFG-20009 - Workflow action completed.");
-        String apNameInHeader= Element.getText(CustomersPage.getHeaderDetails);
+        String apNameInHeader = Element.getText(CustomersPage.getHeaderDetails);
         if (apNameInHeader.contains(apName)) {
             System.out.println("Financial alert is created for the selected assosiated party.");
             Allure.step("Financial alert is not created for the selected assosiated party");
         } else {
-         fail("Financial alert is not created for the selected assosiated party");
+            fail("Financial alert is not created for the selected assosiated party");
         }
 
     }
 
     @When("^Search account by account name \"([^\\\"]*)\"$")
-    public void Search_account_by_account_name(String AccountName) {
+    public void searchAccountByAccountName(String AccountName) {
         Element.click(AccountsPage.buttonClear, "Clear");
         Element.enterText(AccountsPage.inputAccountName, "Enter Account Name", AccountName);
         Element.click(AccountsPage.buttonSearch, "Search");
@@ -3054,7 +3007,7 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
     }
 
     @When("^Search for the assosiated party \"([^\"]*)\",\"([^\"]*)\"$")
-    public void Search_for_the_assosiated_party(String Name, String AssociatedPartyType) throws Throwable {
+    public void searchForTheAssosiatedParty(String Name, String AssociatedPartyType) throws Throwable {
         Element.click(AssociatedPartiesPage.buttonClear, "Clear");
         Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Name", Name);
         visibilityOfElement(AssociatedPartiesPage.plusButtonSupplementaryAttributes);
@@ -3062,268 +3015,272 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
         Element.select(AssociatedPartiesPage.dropdownAssociatedPartyType, "Associated Party Type",
                 AssociatedPartyType);
         Element.click(AssociatedPartiesPage.buttonSearch, "search button");
-        WebDriverWait wait = new WebDriverWait(driver,(60));
+        WebDriverWait wait = new WebDriverWait(driver, (60));
         wait.until(ExpectedConditions.elementToBeClickable(AssociatedPartiesPage.tableCellName));
 
-        if(Constants.mainSubject.equalsIgnoreCase(""))
-        {
-        Constants.mainSubject = Element.getText(AssociatedPartiesPage.tableCellName);
-        }else
-        {
-        Constants.otherCustomer = Element.getText(AssociatedPartiesPage.tableCellName);
+        if (Constants.mainSubject.equalsIgnoreCase("")) {
+            Constants.mainSubject = Element.getText(AssociatedPartiesPage.tableCellName);
+        } else {
+            Constants.otherCustomer = Element.getText(AssociatedPartiesPage.tableCellName);
         }
-        System.out.println("MainSubject "+Constants.mainSubject);
+        System.out.println("MainSubject " + Constants.mainSubject);
 
     }
+
     @Then("^Verify whether alert is created for the selected counterparty \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void verify_whether_alert_is_created_for_the_selected_counterparty(String Alert_Description, String AlertTypeOrSubType, String AlertOrgUnit, String ReportingSortCode) throws InterruptedException {
+    public void verifyWhetherAlertIsCreatedForTheSelectedCounterparty(String alertDescription, String AlertTypeOrSubType, String AlertOrgUnit, String ReportingSortCode) throws InterruptedException {
         JavascriptExecutor je = (JavascriptExecutor) driver;
         WebElement tableresults = driver.findElement(By.xpath(CustomersPage.selectCP));
         je.executeScript("arguments[0].scrollIntoView(true);", tableresults);
         Element.click(CustomersPage.selectCounterParty, "customer checkbox");
-        String cpname= Element.getText(CustomersPage.getCPName);
+        String cpname = Element.getText(CustomersPage.getCPName);
+        System.out.println(cpname);
         Element.click(CustomersPage.createAlertOnSelectedCP, "create alert on customer");
-        Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", Alert_Description);
+        Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", alertDescription);
         Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", AlertTypeOrSubType);
         Element.select(CreateAlertPage.dropdown_orgnization_unit, "Select Org Unit", AlertOrgUnit);
         Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
         Element.waitFor(2000);
-        Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code",ReportingSortCode);
+        Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code", ReportingSortCode);
         Element.click(CreateAlertPage.buttonSave, "Click Save");
 
         Element.waitFor(2000);
         Element.verifyText(CreateAlertPage.labelSuccess, "Verify Alert creation",
                 "CFG-20009 - Workflow action completed.");
-        Element.MouseOver(CustomersPage.subjectDropdown, "subjectTab");
+        Element.mouseOver(CustomersPage.subjectDropdown, "subjectTab");
         Element.click(CustomersPage.counterParySelect, "selectCounterParty");
         Element.waitFor(1000);
-        String cpName= Element.getText(CustomersPage.getCPNameFromTable);
+        String cpName = Element.getText(CustomersPage.getCPNameFromTable);
 
         if (cpName.contains(cpname)) {
             System.out.println("Financial alert is created for the selected counterparty.");
             Allure.step("Financial alert is not created for the selected counterparty");
         } else {
-         fail("Financial alert is not created for the selected counterparty");
+            fail("Financial alert is not created for the selected counterparty");
         }
     }
 
     @Then("^Verify whether alert is created for the selected account \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void verify_whether_alert_is_created_for_the_selected_account(String Alert_Description, String AlertTypeOrSubType, String AlertOrgUnit, String ReportingSortCode) throws InterruptedException {
+    public void verifyWhetherAlertIsCreatedForTheSelectedAccount(String alertDescription, String AlertTypeOrSubType, String AlertOrgUnit, String ReportingSortCode) throws InterruptedException {
         JavascriptExecutor je = (JavascriptExecutor) driver;
         WebElement tableresults = driver.findElement(By.xpath(CustomersPage.selectCP));
         je.executeScript("arguments[0].scrollIntoView(true);", tableresults);
-    int totalAP= driver.findElements(CustomersPage.toalAccounts).size();
-    String selectCheckBox = null;
-    boolean locked = true;
-    for(int i=1; i<=totalAP;i++) {
-        try {
-            String isLocked= CustomersPage.checkAccountLockedState.replaceAll("X", Integer.toString(i));
-            locked =driver.findElement(By.xpath(isLocked)).isDisplayed();
-            if(!locked) {
-                selectCheckBox= CustomersPage.selectAPByCheckBoxOdd.replaceAll("X", Integer.toString(i));
+        int totalAP = driver.findElements(CustomersPage.totalAccounts).size();
+        String selectCheckBox = null;
+        boolean locked = true;
+        for (int i = 1; i <= totalAP; i++) {
+            try {
+                String isLocked = CustomersPage.checkAccountLockedState.replaceAll("X", Integer.toString(i));
+                locked = driver.findElement(By.xpath(isLocked)).isDisplayed();
+                if (!locked) {
+                    selectCheckBox = CustomersPage.selectAPByCheckBoxOdd.replaceAll("X", Integer.toString(i));
+                    break;
+                }
+            } catch (NoSuchElementException e) {
+                selectCheckBox = CustomersPage.selectAPByCheckBoxOdd.replaceAll("X", Integer.toString(i));
                 break;
             }
-        } catch (NoSuchElementException e) {
-                selectCheckBox= CustomersPage.selectAPByCheckBoxOdd.replaceAll("X", Integer.toString(i));
-                break;
         }
-    }
-    By selectCheckBoxBy = By.xpath(selectCheckBox);
-    Element.click(selectCheckBoxBy, "account checkbox");
-    String accIDName= Element.getText(CustomersPage.getAccRefID);
-    WebElement alertIcon = driver.findElement(By.xpath(CustomersPage.createAlertAccID));
-    je.executeScript("arguments[0].scrollIntoView(true);", alertIcon);
-    Element.waitFor(1000);
-    Element.click(CustomersPage.createAlertAccIDIcon, "create alert on customer");
-    Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", Alert_Description);
-    Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", AlertTypeOrSubType);
-    Element.select(CreateAlertPage.dropdown_orgnization_unit, "Select Org Unit", AlertOrgUnit);
-    Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
-    //Element.verifyText(CreateAlertPage.label_WorkFlow_Step_Count, "Verify Work Flow Step", "Workflow step 2 of 2");
-    Element.waitFor(2000);
-    Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code",ReportingSortCode);
-    Element.click(CreateAlertPage.buttonSave, "Click Save");
-    Element.waitFor(2000);
-    Element.verifyText(CreateAlertPage.labelSuccess, "Verify Alert creation",
-            "CFG-20009 - Workflow action completed.");
-    Element.MouseOver(CustomersPage.entityDropDown, "EntityDeopdown");
-    Element.click(CustomersPage.selectAccount, "selectCounterParty");
-    Element.waitFor(4000);
-    String accIDLinked= Element.getText(CustomersPage.getAccIDfromTable);
-    if (accIDLinked.contains(accIDName)) {
-        System.out.println("Financial alert is created for the selected account ID.");
-        Allure.step("Financial alert is not created for the selected account ID");
-    } else {
-     fail("Financial alert is not created for the selected account ID");
-    }
+        By selectCheckBoxBy = By.xpath(selectCheckBox);
+        Element.click(selectCheckBoxBy, "account checkbox");
+        String accIDName = Element.getText(CustomersPage.getAccRefID);
+        System.out.println(accIDName);
+        WebElement alertIcon = driver.findElement(By.xpath(CustomersPage.createAlertAccID));
+        je.executeScript("arguments[0].scrollIntoView(true);", alertIcon);
+        Element.waitFor(1000);
+        Element.click(CustomersPage.createAlertAccIDIcon, "create alert on customer");
+        Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", alertDescription);
+        Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", AlertTypeOrSubType);
+        Element.select(CreateAlertPage.dropdown_orgnization_unit, "Select Org Unit", AlertOrgUnit);
+        Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
+        //Element.verifyText(CreateAlertPage.label_WorkFlow_Step_Count, "Verify Work Flow Step", "Workflow step 2 of 2");
+        Element.waitFor(2000);
+        Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code", ReportingSortCode);
+        Element.click(CreateAlertPage.buttonSave, "Click Save");
+        Element.waitFor(2000);
+        Element.verifyText(CreateAlertPage.labelSuccess, "Verify Alert creation",
+                "CFG-20009 - Workflow action completed.");
+        Element.mouseOver(CustomersPage.entityDropDown, "EntityDeopdown");
+        Element.click(CustomersPage.selectAccount, "selectCounterParty");
+        Element.waitFor(4000);
+        String accIDLinked = Element.getText(CustomersPage.getAccIDfromTable);
+        if (accIDLinked.contains(accIDName)) {
+            System.out.println("Financial alert is created for the selected account ID.");
+            Allure.step("Financial alert is not created for the selected account ID");
+        } else {
+            fail("Financial alert is not created for the selected account ID");
+        }
     }
 
     @When("^Search for the transactions with To date$")
-    public void search_for_the_transactions_with_To_date() {
+    public void searchForTheTransactionsWithToDate() {
         Element.click(TransactionsPage.buttonClear, "Clear");
         Element.waitFor(1000);
         Element.click(CustomersPage.selectTrxView, "selectView");
         Element.click(CustomersPage.selectTrxViewfromDrp, "selectView");
-        Element.click(CustomersPage.trx_value_ToDate,"Date");
-        Element.click(CustomersPage.todayButton,"todayButton");
+        Element.click(CustomersPage.trx_value_ToDate, "Date");
+        Element.click(CustomersPage.todayButton, "todayButton");
         Element.javaScriptClick(TransactionsPage.buttonSearch, "Search");
         Element.waitFor(2000);
         Element.scrolldown();
     }
 
     @Then("^Verify whether alert is created for the selected transaction \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void verify_whether_alert_is_created_for_the_selected_transaction(String Alert_Description, String AlertTypeOrSubType, String AlertOrgUnit, String ReportingSortCode) throws InterruptedException {
+    public void verifyWhetherAlertIsCreatedForTheSelectedTransaction(String alertDescription, String AlertTypeOrSubType, String AlertOrgUnit, String ReportingSortCode) throws InterruptedException {
         JavascriptExecutor je = (JavascriptExecutor) driver;
         WebElement tableresults = driver.findElement(By.xpath(CustomersPage.selectCP));
         je.executeScript("arguments[0].scrollIntoView(true);", tableresults);
-    int totalAP= driver.findElements(CustomersPage.totalTrx).size();
-    String selectCheckBox = null;
-    boolean locked = true;
-    for(int i=1; i<=totalAP;i++) {
-        try {
-            String isLocked= CustomersPage.checkTrxLockedState.replaceAll("X", Integer.toString(i));
-            locked =driver.findElement(By.xpath(isLocked)).isDisplayed();
-        } catch (NoSuchElementException e) {
-                selectCheckBox= CustomersPage.selectAPByCheckBoxOdd.replaceAll("X", Integer.toString(i));
+        int totalAP = driver.findElements(CustomersPage.totalTrx).size();
+        String selectCheckBox = null;
+        boolean locked = true;
+        for (int i = 1; i <= totalAP; i++) {
+            try {
+                String isLocked = CustomersPage.checkTrxLockedState.replaceAll("X", Integer.toString(i));
+                locked = driver.findElement(By.xpath(isLocked)).isDisplayed();
+            } catch (NoSuchElementException e) {
+                selectCheckBox = CustomersPage.selectAPByCheckBoxOdd.replaceAll("X", Integer.toString(i));
                 break;
+            }
         }
-    }
-    By selectCheckBoxBy = By.xpath(selectCheckBox);
-    Element.click(selectCheckBoxBy, "account checkbox");
-    String tRxIDName= Element.getText(CustomersPage.getTrxRefID);
-    WebElement alertIcon = driver.findElement(By.xpath(CustomersPage.createAlertTrx));
-    je.executeScript("arguments[0].scrollIntoView(true);", alertIcon);
-    Element.waitFor(1000);
-    Element.click(CustomersPage.createAlertTrxIcon, "cre ate alert on customer");
-    Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", Alert_Description);
-    Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", AlertTypeOrSubType);
-    Element.select(CreateAlertPage.dropdown_orgnization_unit, "Select Org Unit", AlertOrgUnit);
-    Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
-    //Element.verifyText(CreateAlertPage.label_WorkFlow_Step_Count, "Verify Work Flow Step", "Workflow step 2 of 2");
-    Element.waitFor(2000);
-    Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code",ReportingSortCode);
-    Element.click(CreateAlertPage.buttonSave, "Click Save");
-    Element.waitFor(2000);
-    Element.verifyText(CreateAlertPage.labelSuccess, "Verify Alert creation",
-            "CFG-20009 - Workflow action completed.");
-    Element.MouseOver(CustomersPage.entityDropDown, "EntityDeopdown");
-    Element.click(CustomersPage.selectTrx, "selecttranscation");
-    Element.waitFor(4000);
-    String trxIDLinked= Element.getText(CustomersPage.getTrxIDfromTable);
-    if (trxIDLinked.contains(tRxIDName)) {
-        System.out.println("Financial alert is created for the selected account ID.");
-        Allure.step("Financial alert is not created for the selected account ID");
-    } else {
-     fail("Financial alert is not created for the selected account ID");
-    }
+        By selectCheckBoxBy = By.xpath(selectCheckBox);
+        Element.click(selectCheckBoxBy, "account checkbox");
+        String tRxIDName = Element.getText(CustomersPage.getTrxRefID);
+        System.out.println(tRxIDName);
+        WebElement alertIcon = driver.findElement(By.xpath(CustomersPage.createAlertTrx));
+        je.executeScript("arguments[0].scrollIntoView(true);", alertIcon);
+        Element.waitFor(1000);
+        Element.click(CustomersPage.createAlertTrxIcon, "cre ate alert on customer");
+        Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", alertDescription);
+        Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", AlertTypeOrSubType);
+        Element.select(CreateAlertPage.dropdown_orgnization_unit, "Select Org Unit", AlertOrgUnit);
+        Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
+        //Element.verifyText(CreateAlertPage.label_WorkFlow_Step_Count, "Verify Work Flow Step", "Workflow step 2 of 2");
+        Element.waitFor(2000);
+        Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code", ReportingSortCode);
+        Element.click(CreateAlertPage.buttonSave, "Click Save");
+        Element.waitFor(2000);
+        Element.verifyText(CreateAlertPage.labelSuccess, "Verify Alert creation",
+                "CFG-20009 - Workflow action completed.");
+        Element.mouseOver(CustomersPage.entityDropDown, "EntityDeopdown");
+        Element.click(CustomersPage.selectTrx, "selecttranscation");
+        Element.waitFor(4000);
+        String trxIDLinked = Element.getText(CustomersPage.getTrxIDfromTable);
+        if (trxIDLinked.contains(tRxIDName)) {
+            System.out.println("Financial alert is created for the selected account ID.");
+            Allure.step("Financial alert is not created for the selected account ID");
+        } else {
+            fail("Financial alert is not created for the selected account ID");
+        }
     }
 
     @Then("^Verify whether the downloaded report have the same column order as expected for the alert status$")
-      public void columnOrderForAlertStatus() {
-          String alertStatusList= "Alert Identifier,Alert Date,Alert Type,Sub Type,Orgunit,Customer Id,Customer Name,Alert Status,Last Updated,Assigned To,Assigned By,Created By,Alert Source,Original Score,Alert Score,Alert Age,Due Timestamp,Close Reason,Reporting Sort Code,Previous Status,Division,Branch Name,Account ID,Customer Sort Code,Customer Type,Type,Bureau,Original Organization Unit,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Case ID,Case Status,Disclosure ID,Disclosure Status,FM Book Entity";
-            String[] alertStatuslist= alertStatusList.split(",");
-            List<String> UIDetailViewList = new ArrayList<>(Arrays.asList(alertStatuslist));
-            Element.click(ReportBuilderPage.export_detailView, "ExportDetailView");
-            Element.waitFor(20000);
-            List<String> columnNames = null;
-            List<String> columnNameList =new ArrayList<>();
-             try (BufferedReader br = new BufferedReader(new FileReader("C:\\Users\\Administrator\\Downloads\\- Detailed View.csv"))) {
-                    String line;
-                    if ((line = br.readLine()) != null) {
-                       columnNames = Arrays.asList(line.split(","));
-                        System.out.println("Column Names: " + columnNames);
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-             columnNameList.addAll(columnNames);
-             UIDetailViewList.remove(0);
-             columnNameList.remove(0);
-             boolean isEqual = columnNameList.equals(UIDetailViewList);
-             int i=0;
-             for(String fields:UIDetailViewList) {
-                 String xx=columnNameList.get(i);
-                 if(!fields.equalsIgnoreCase(columnNameList.get(i))) {
-                     System.out.println(fields+" "+columnNameList.get(i));
-                     fail("alert status not as per the order");
-                 }
-                 i++;
-             }
-      }
+    public void columnOrderForAlertStatus() {
+        String alertStatusList = "Alert Identifier,Alert Date,Alert Type,Sub Type,Orgunit,Customer Id,Customer Name,Alert Status,Last Updated,Assigned To,Assigned By,Created By,Alert Source,Original Score,Alert Score,Alert Age,Due Timestamp,Close Reason,Reporting Sort Code,Previous Status,Division,Branch Name,Account ID,Customer Sort Code,Customer Type,Type,Bureau,Original Organization Unit,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Case ID,Case Status,Disclosure ID,Disclosure Status,FM Book Entity";
+        String[] alertStatuslist = alertStatusList.split(",");
+        List<String> UIDetailViewList = new ArrayList<>(Arrays.asList(alertStatuslist));
+        System.out.println(UIDetailViewList);
+        Element.click(ReportBuilderPage.export_detailView, "ExportDetailView");
+        Element.waitFor(20000);
+        List<String> columnNames = null;
+        List<String> columnNameList = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader("C:\\Users\\Administrator\\Downloads\\- Detailed View.csv"))) {
+            String line;
+            if ((line = br.readLine()) != null) {
+                columnNames = Arrays.asList(line.split(","));
+                System.out.println("Column Names: " + columnNames);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        columnNameList.addAll(columnNames);
+        UIDetailViewList.remove(0);
+        columnNameList.remove(0);
+        boolean isEqual = columnNameList.equals(UIDetailViewList);
+        int i = 0;
+        for (String fields : UIDetailViewList) {
+            String xx = columnNameList.get(i);
+            if (!fields.equalsIgnoreCase(columnNameList.get(i))) {
+                System.out.println(fields + " " + columnNameList.get(i));
+                fail("alert status not as per the order");
+            }
+            i++;
+        }
+    }
 
-  @When("^User logsout from the application$")
-  public void UserLogout() {
-      Element.waitFor(2000);
-      Element.click(HomePage.User_Icon, "CustomerIcon");
-      Element.click(HomePage.main_menu_logout, "CustomerIcon");
-      driver.close();
-  }
-  
-  @Then("^Verify whether the downloaded report have the same column order as expected for the case status$")
-  public void columnOrderForCaseStatus() {	  	
-      String caseStatusList= "Case ID,Case Type,Sub Type,Assigned By,Assigned To,Created By,Creation Date,Case Age,Case Reason,Last Updated,Org Unit,Case Status,Due Timestamp,Disclosure Status,Consent Timestamp,Reporting Branch code,Acknowledgment Timestamp,Previous Status,Previous Previous Status,Customer Type,Type,Bureau,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Latest Close Reason,Customer Management Category";
-        String[] caseStatuslist= caseStatusList.split(",");
+    @When("^User logsout from the application$")
+    public void userLogout() {
+        Element.waitFor(2000);
+        Element.click(HomePage.User_Icon, "CustomerIcon");
+        Element.click(HomePage.main_menu_logout, "CustomerIcon");
+        driver.close();
+    }
+
+    @Then("^Verify whether the downloaded report have the same column order as expected for the case status$")
+    public void columnOrderForCaseStatus() {
+        String caseStatusList = "Case ID,Case Type,Sub Type,Assigned By,Assigned To,Created By,Creation Date,Case Age,Case Reason,Last Updated,Org Unit,Case Status,Due Timestamp,Disclosure Status,Consent Timestamp,Reporting Branch code,Acknowledgment Timestamp,Previous Status,Previous Previous Status,Customer Type,Type,Bureau,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Latest Close Reason,Customer Management Category";
+        String[] caseStatuslist = caseStatusList.split(",");
         List<String> UIDetailViewList = new ArrayList<>(Arrays.asList(caseStatuslist));
+        System.out.println(UIDetailViewList);
         Element.click(ReportBuilderPage.export_detailView, "ExportDetailView");
         Element.waitFor(6000);
         List<String> columnNames = null;
-        List<String> columnNameList =new ArrayList<>();
-         try (BufferedReader br = new BufferedReader(new FileReader("C:\\Users\\Administrator\\Downloads\\- Detailed View.csv"))) {
-                String line;
-                if ((line = br.readLine()) != null) {
-                   columnNames = Arrays.asList(line.split(","));
-                    System.out.println("Column Names: " + columnNames);
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
+        List<String> columnNameList = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader("C:\\Users\\Administrator\\Downloads\\- Detailed View.csv"))) {
+            String line;
+            if ((line = br.readLine()) != null) {
+                columnNames = Arrays.asList(line.split(","));
+                System.out.println("Column Names: " + columnNames);
             }
-         columnNameList.addAll(columnNames);
-         UIDetailViewList.remove(0);
-         columnNameList.remove(0);
-         boolean isEqual = columnNameList.equals(UIDetailViewList);
-         int i=0;
-         for(String fields:UIDetailViewList) {
-             String xx=columnNameList.get(i);
-             if(!fields.equalsIgnoreCase(columnNameList.get(i))) {
-                 System.out.println(fields+" "+columnNameList.get(i));
-                 fail("column order not as expected");
-             }
-             i++;
-         }
-  }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        columnNameList.addAll(columnNames);
+        UIDetailViewList.remove(0);
+        columnNameList.remove(0);
+        boolean isEqual = columnNameList.equals(UIDetailViewList);
+        int i = 0;
+        for (String fields : UIDetailViewList) {
+            String xx = columnNameList.get(i);
+            if (!fields.equalsIgnoreCase(columnNameList.get(i))) {
+                System.out.println(fields + " " + columnNameList.get(i));
+                fail("column order not as expected");
+            }
+            i++;
+        }
+    }
 
-  @Then("^Verify whether created alert is displayed in consent alert dashboard$")
-  public void verify_created_alert_in_consent_alert_dashboard() {
-      String alertLink = AllAlertsPage.linkConsentAlertId.replaceAll("X", Constants.alertId);
-      Element.waitFor(2000);
-      By alertIDLink = By.xpath(alertLink);
-      Element.click(alertIDLink,"AlertID displayed");
-      Element.waitFor(1000);
-      String alertDetails = AllAlertsPage.AlertDetailsAlertId.replaceAll("X", Constants.alertId);
-      By alertIDDetails = By.xpath(alertLink);
-      if(!Element.IsDisplayed(alertIDDetails)) {
-          fail("alert details not present");
-      }
-      Element.click(AllAlertsPage.backToconsentAlert, "back navigation");
-      Element.waitFor(1000);
-  }
-  
-  @When("^Export the consent alert dashboard report$")
-  public void export_the_consent_alert_dashboard_report() {	  
+    @Then("^Verify whether created alert is displayed in consent alert dashboard$")
+    public void verifyCreatedAlertInConsentAlertDashboard() {
+        String alertLink = AllAlertsPage.linkConsentAlertId.replaceAll("X", Constants.alertId);
+        Element.waitFor(2000);
+        By alertIDLink = By.xpath(alertLink);
+        Element.click(alertIDLink, "AlertID displayed");
+        Element.waitFor(1000);
+        String alertDetails = AllAlertsPage.AlertDetailsAlertId.replaceAll("X", Constants.alertId);
+        By alertIDDetails = By.xpath(alertLink);
+        if (!Element.isDisplayed(alertIDDetails)) {
+            fail("alert details not present");
+        }
+        Element.click(AllAlertsPage.backToconsentAlert, "back navigation");
+        Element.waitFor(1000);
+    }
+
+    @When("^Export the consent alert dashboard report$")
+    public void exportTheConsentAlertDashboardReport() {
         Element.waitFor(2000);
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-");
-        String formattedDateTime = now.format(formatter);     
-        String fileName = "report_" +  formattedDateTime;
+        String formattedDateTime = now.format(formatter);
+        String fileName = "report_" + formattedDateTime;
         System.out.println(fileName);
-        String filePath = "C:\\Users\\Administrator\\Downloads\\"+fileName;
-        Element.click(ReportBuilderPage.export_consent_report, "ExportConsentDashboard");        
+        String filePath = "C:\\Users\\Administrator\\Downloads\\" + fileName;
+        Element.click(ReportBuilderPage.export_consent_report, "ExportConsentDashboard");
         Element.waitFor(6000);
-        Constants.FilePath = fileName;        
-  }
-  
+        Constants.FilePath = fileName;
+    }
+
     @Then("^Verify the details in the exported csv report$")
-    public void verify_created_alert_details_in_csv_report() throws FileNotFoundException, IOException {
+    public void verifyCreatedAlertDetailsInCsvReport() throws FileNotFoundException, IOException {
         String alertID = Constants.alertId;
         String alertID1 = "\"" + alertID + "\"";
         System.out.println(alertID1);
@@ -3344,7 +3301,7 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
                     boolean alertIDValue = false;
                     boolean custName = false;
                     // Check if each text is present in any line of the CSV file
-                    while ((alertIDValue== false) || (custName== false)) {
+                    while ((alertIDValue == false) || (custName == false)) {
                         String line = br.readLine();
                         if (line == null) {
                             break;
@@ -3373,7 +3330,7 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
     }
 
     @When("Store the alert ID and customer name")
-    public void store_alertID_and_customer_name() {
+    public void storeAlertIDAndCustomerName() {
         String heading = Element.getText(AllAlertsPage.headingText);
         String[] headerAry = heading.split(" ");
         String cusName = headerAry[headerAry.length - 1];
@@ -3385,14 +3342,14 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
     }
 
     @When("^Complte the key action To Be investigated$")
-    public void complte_the_key_action_ToBeInvestigated() {
+    public void complteTheKeyActionToBeInvestigated() {
         Element.click(AllAlertsPage.toBeInvestigateKeyAction, "KeyAction");
         Element.enterText(AllAlertsPage.keyActionComment, "KeyActionComment", "Test");
         Element.click(AllAlertsPage.saveAction, "saveKeyAction");
     }
 
     @When("^Navigate to CB transaction tab and search with \"([^\\\"]*)\"$")
-    public void navigate_to_CB_transaction_and_search_with(String Currency) {
+    public void navigateToCBTransactionAndSearchWith(String Currency) {
         Element.click(CustomersPage.cbTransactionTab, "cbTab");
         Element.waitFor(2000);
         if (Element.IsDisplayed(CustomersPage.searchCBcollapsed)) {
@@ -3416,13 +3373,13 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
     }
 
     @When("^Navigate to account details$")
-    public void Navigate_to_account_details() {
+    public void navigateToAccountDetails() {
         Element.waitFor(2000);
         Element.click(CustomersPage.selectFirstAccount, "select account");
     }
 
     @Then("^Verify no error message is diplayed for the search action$")
-    public void verify_no_error_message_is_diplayed() {
+    public void verifyNoErrorMessageIsDiplayed() {
         Element.waitFor(4000);
         if (Element.IsDisplayed(CustomersPage.CBsearchErrorMessage)) {
             fail("Error message displyaed for the CB search");
@@ -3430,48 +3387,48 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
     }
 
     @When("^Navigate to counterparty details$")
-    public void Navigate_to_counterparty_details() {
+    public void navigateToCounterpartyDetails() {
         Element.waitFor(2000);
         Element.click(CustomersPage.selectFirstCP, "select CP");
     }
 
     @When("^Assign the alert to the \"([^\\\"]*)\", \"([^\\\"]*)\", with \"([^\\\"]*)\" not present in the dropdown$")
-    public void AssignAlertToTheGroup(String Group, String User, String NonGroup) {
+    public void assignAlertToTheGroup(String Group, String User, String NonGroup) {
         Element.waitFor(2000);
         Element.click(CustomersPage.AssignTask, "Assing Task");
         Element.enterText(CustomersPage.EnterAssignComment, "Enter comments", "test");
         Element.click(CustomersPage.saveComment, "save comments");
         List<WebElement> getGroupIdElem = driver.findElements(By.xpath(CustomersPage.getGroupIds));
-        List<String> groupIdNames =new ArrayList<String>();
-        for(WebElement element:getGroupIdElem) {
+        List<String> groupIdNames = new ArrayList<String>();
+        for (WebElement element : getGroupIdElem) {
             groupIdNames.add(element.getText());
         }
-        if(groupIdNames.contains(NonGroup)) {
-            fail(NonGroup+" present in the group id dropdown");
+        if (groupIdNames.contains(NonGroup)) {
+            fail(NonGroup + " present in the group id dropdown");
         }
         Element.select(CustomersPage.selectGroupId, "SelectGroupID", Group);
         Element.click(CustomersPage.searchAssignGroup, "Search Group");
-        String user =CustomersPage.selectUserToAssign.replaceAll("X", User);
-        By selectUser= By.xpath(user);
+        String user = CustomersPage.selectUserToAssign.replaceAll("X", User);
+        By selectUser = By.xpath(user);
         Element.click(selectUser, "Select User");
     }
 
     @Then("^Verify whether alert is assigned to the \"([^\\\"]*)\"$")
-    public void verify_alert_is_assigned_to_the_UserRole(String User) {
+    public void verifyAlertIsAssignedToTheUserRole(String User) {
         Element.waitFor(2000);
         if (Element.IsDisplayed(CustomersPage.expandPeopleAndDates)) {
             Element.click(CustomersPage.expandPeopleAndDates, "People and Date");
         }
-        String assignedTo=Element.getText(CustomersPage.getAssignedToDtls);
-        if(assignedTo.equalsIgnoreCase(User)) {
-            System.out.println("successfully assigned to the user: "+User);
-        }else {
-            fail("Unable to assign alert to the: "+User);
+        String assignedTo = Element.getText(CustomersPage.getAssignedToDtls);
+        if (assignedTo.equalsIgnoreCase(User)) {
+            System.out.println("successfully assigned to the user: " + User);
+        } else {
+            fail("Unable to assign alert to the: " + User);
         }
     }
 
     @When("^Searh for the alert with Alert ID$")
-    public void search_Alert_with_alertID() {
+    public void searchAlertWithAlertID() {
         Element.click(AllAlertsPage.buttonClear, "Clear");
         Element.waitFor(3000);
         Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", Constants.alertId);
@@ -3480,54 +3437,67 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
         Element.waitForProcessingPopup();
     }
 
+    @When("^Searh for the alert with Alert ID \"([^\\\"]*)\"$")
+    public void searchAlertWithAlertID(String FolderName) throws IOException {
+        String filePath = getTestDataJsonPath(FolderName);
+        JsonNode jsonNode = readJsonFile(filePath);
+        String alertID = jsonNode.get("AlertID").asText();
+        Element.click(AllAlertsPage.buttonClear, "Clear");
+        Element.waitFor(3000);
+        Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", alertID);
+        Element.waitFor(3000);
+        Element.click(AllAlertsPage.buttonSearch, "Search");
+        Element.waitForProcessingPopup();
+    }
+
     @Then("^Verify whether alert is assigned to the \"([^\\\"]*)\" in matching alerts$")
-    public void verify_UserRole_InMatahcingAlert(String User) {
+    public void verifyUserRoleInMatahcingAlert(String User) {
         Element.waitFor(2000);
-        String assignedTo=Element.getText(CustomersPage.getAssignedtoDtlsInTable);
-        if(assignedTo.equalsIgnoreCase(User)) {
-            System.out.println("successfully assigned to the user: "+User);
-        }else {
-            fail("Unable to assign alert to the: "+User);
+        String assignedTo = Element.getText(CustomersPage.getAssignedtoDtlsInTable);
+        if (assignedTo.equalsIgnoreCase(User)) {
+            System.out.println("successfully assigned to the user: " + User);
+        } else {
+            fail("Unable to assign alert to the: " + User);
         }
     }
 
     @When("^Assign the case to the \"([^\\\"]*)\", \"([^\\\"]*)\", with \"([^\\\"]*)\" not present in the dropdown$")
-    public void AssignCaseToTheGroup(String Group, String User, String NonGroup) {
+    public void assignCaseToTheGroup(String Group, String User, String NonGroup) {
         Element.waitFor(2000);
         Element.click(CustomersPage.AssignTask, "Assing Task");
         List<WebElement> getGroupIdElem = driver.findElements(By.xpath(CustomersPage.getGroupIds));
-        List<String> groupIdNames =new ArrayList<String>();
-        for(WebElement element:getGroupIdElem) {
+        List<String> groupIdNames = new ArrayList<String>();
+        for (WebElement element : getGroupIdElem) {
             groupIdNames.add(element.getText());
         }
-        if(groupIdNames.contains(NonGroup)) {
-            fail(NonGroup+" present in the group id dropdown");
+        if (groupIdNames.contains(NonGroup)) {
+            fail(NonGroup + " present in the group id dropdown");
         }
         Element.select(CustomersPage.selectGroupId, "SelectGroupID", Group);
         Element.click(CustomersPage.searchAssignGroup, "Search Group");
-        String user =CustomersPage.selectUserToAssign.replaceAll("X", User);
-        By selectUser= By.xpath(user);
+        String user = CustomersPage.selectUserToAssign.replaceAll("X", User);
+        By selectUser = By.xpath(user);
         Element.click(selectUser, "Select User");
         Element.enterText(CustomersPage.EnterAssignComment, "Enter comments", "test");
         Element.click(CustomersPage.saveComment, "save comments");
     }
 
     @Then("^Verify whether case is assigned to the \"([^\\\"]*)\"$")
-    public void verify_case_is_assigned_to_the_UserRole(String User) {
+    public void verifyCaseIsAssignedToTheUserRole(String User) {
         Element.waitFor(2000);
         if (Element.IsDisplayed(CustomersPage.expandCaseManagement)) {
             Element.click(CustomersPage.expandCaseManagement, "Case management");
         }
-        String assignedTo=Element.getText(CustomersPage.getAssignedToDtls);
-        if(assignedTo.equalsIgnoreCase(User)) {
-            System.out.println("successfully assigned to the user: "+User);
-        }else {
-            fail("Unable to assign alert to the: "+User);
+        String assignedTo = Element.getText(CustomersPage.getAssignedToDtls);
+        if (assignedTo.equalsIgnoreCase(User)) {
+            System.out.println("successfully assigned to the user: " + User);
+        } else {
+            fail("Unable to assign alert to the: " + User);
         }
     }
 
     @When("^Search for the case with Case ID$")
-    public void Search_case_with_CaseID() {
+    public void searchCaseWithCaseID() {
         Element.waitFor(2000);
         Element.click(AllCasesPage.clearButton, "Clear ");
         Element.waitFor(2000);
@@ -3537,38 +3507,38 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
     }
 
     @Then("^Verify whether case is assigned to the \"([^\\\"]*)\" in matching cases$")
-    public void verify_case_is_assigned_to_the_UserRole_InMatahcingCases(String User) {
-        verify_UserRole_InMatahcingAlert(User);
+    public void verifyCaseIsAssignedToTheUserRoleInMatahcingCases(String User) {
+        verifyUserRoleInMatahcingAlert(User);
     }
 
     @When("^CreatePersonalAssociatedParty \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
-    public void CreatePersonalAssociatedParty(String AssociatedPartyFirstName, String AssociatedPartyLastName,
-            String AssociatedPartyCategory, String AssociatedPartyOccupation) {
-            Element.click(AssociatedPartiesPage.imgButtonCreateAssociatedParty, "Create Associated Party");
-            Element.javaScriptClick(AssociatedPartiesPage.optionPersonalAssociatedParty,
-                    "Create Personal Associated Party");
-            Element.enterText(AssociatedPartiesPage.inputFirstName, "Associated Party FirstName",
-                    AssociatedPartyFirstName);
-            Element.enterText(AssociatedPartiesPage.inputLastName, "Associated Party LastName",
-                    AssociatedPartyLastName);
-            Element.select(AssociatedPartiesPage.dropdownCategory, "Associated Party category",
-                    AssociatedPartyCategory);
-            Element.enterText(AssociatedPartiesPage.inputAssociatedPartyOccupation, "Associated Party Occupation",
-                    AssociatedPartyOccupation);
-            Random random = new Random();
+    public void createPersonalAssociatedParty(String AssociatedPartyFirstName, String AssociatedPartyLastName,
+                                              String AssociatedPartyCategory, String AssociatedPartyOccupation) {
+        Element.click(AssociatedPartiesPage.imgButtonCreateAssociatedParty, "Create Associated Party");
+        Element.javaScriptClick(AssociatedPartiesPage.optionPersonalAssociatedParty,
+                "Create Personal Associated Party");
+        Element.enterText(AssociatedPartiesPage.inputFirstName, "Associated Party FirstName",
+                AssociatedPartyFirstName);
+        Element.enterText(AssociatedPartiesPage.inputLastName, "Associated Party LastName",
+                AssociatedPartyLastName);
+        Element.select(AssociatedPartiesPage.dropdownCategory, "Associated Party category",
+                AssociatedPartyCategory);
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyOccupation, "Associated Party Occupation",
+                AssociatedPartyOccupation);
+        Random random = new Random();
 
-            int AssociatedPartyTaxNumber = 100000 + random.nextInt(900000);
+        int AssociatedPartyTaxNumber = 100000 + random.nextInt(900000);
 
-            Element.enterText(AssociatedPartiesPage.inputAssociatedPartyTaxNumber, "Associated Party TAX number",
-                    Integer.toString(AssociatedPartyTaxNumber));
-            Constants.taxNo = Integer.toString(AssociatedPartyTaxNumber);
-            System.out.println(AssociatedPartyTaxNumber);
-            Element.click(AssociatedPartiesPage.buttonSave, "Save button");
-            Element.waitForProcessingPopup();
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyTaxNumber, "Associated Party TAX number",
+                Integer.toString(AssociatedPartyTaxNumber));
+        Constants.taxNo = Integer.toString(AssociatedPartyTaxNumber);
+        System.out.println(AssociatedPartyTaxNumber);
+        Element.click(AssociatedPartiesPage.buttonSave, "Save button");
+        Element.waitForProcessingPopup();
     }
 
     @When("^Select the alert from the search results$")
-    public void selectAlertFromResult(){
+    public void selectAlertFromResult() {
         Element.waitFor(4000);
         JavascriptExecutor je = (JavascriptExecutor) driver;
         WebElement tableresults = driver.findElement(By.xpath(CustomersPage.moveAlertID));
@@ -3578,7 +3548,7 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
 
     @When("^Add assosiated party to the alert$")
     public void addAssosiatedParyToTheAlert() {
-        Element.MouseOver(CustomersPage.subjectDropDown, "Subject dropdown");
+        Element.mouseOver(CustomersPage.subjectDropDown, "Subject dropdown");
         Element.click(CustomersPage.OtherAssosiatedParty, "Other Assosiated Party");
         Element.click(CustomersPage.linkAssosiatedParty, "Other Assosiated Party");
         Element.waitFor(2000);
@@ -3591,7 +3561,7 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
     }
 
     @When("^Assign the related alerts to the \"([^\\\"]*)\", \"([^\\\"]*)\", with \"([^\\\"]*)\" not present in the dropdown$")
-    public void AssignRelatedAlertsToTheGroup(String Group, String User, String NonGroup) {
+    public void assignRelatedAlertsToTheGroup(String Group, String User, String NonGroup) {
         Element.waitFor(2000);
         Element.click(CustomersPage.entityDropdown, "Entity Dropdown");
         Element.click(CustomersPage.relatedAlerts, "Related Alerts");
@@ -3599,40 +3569,40 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
         Element.click(CustomersPage.assignButton, "Assign Button");
         Element.waitFor(2000);
         List<WebElement> getGroupIdElem = driver.findElements(By.xpath(CustomersPage.getGroupIds));
-        List<String> groupIdNames =new ArrayList<String>();
-        for(WebElement element:getGroupIdElem) {
+        List<String> groupIdNames = new ArrayList<String>();
+        for (WebElement element : getGroupIdElem) {
             groupIdNames.add(element.getText());
         }
-        if(groupIdNames.contains(NonGroup)) {
-            fail(NonGroup+" present in the group id dropdown");
+        if (groupIdNames.contains(NonGroup)) {
+            fail(NonGroup + " present in the group id dropdown");
         }
         Element.select(CustomersPage.selectGroupId, "SelectGroupID", Group);
         Element.click(CustomersPage.searchAssignGroup, "Search Group");
-        String user =CustomersPage.selectUserToAssign.replaceAll("X", User);
-        By selectUser= By.xpath(user);
+        String user = CustomersPage.selectUserToAssign.replaceAll("X", User);
+        By selectUser = By.xpath(user);
         Element.click(selectUser, "Select User");
         Element.enterText(CustomersPage.EnterAssignComment, "Enter comments", "test");
         Element.click(CustomersPage.saveComment, "save comments");
     }
 
     @Then("^Verify whether related alerts are assigned to the \"([^\\\"]*)\" in matching cases$")
-    public void verify_related_alerts_are_assigned_to_the_UserRole_InMatahcingCases(String User) {
-        verify_UserRole_InMatahcingAlert(User);
+    public void verifyRelatedAlertsAreAssignedToTheUserRoleInMatahcingCases(String User) {
+        verifyUserRoleInMatahcingAlert(User);
     }
 
     @Then("^Verify whether assign action is not present for the alert$")
-    public void assign_action_not_present_for_the_alert() {
+    public void assignActionNotPresentForTheAlert() {
         if (Element.IsDisplayed(CustomersPage.AssignTask)) {
             fail("Assign action is present for the alert");
         }
-        if (Element.IsDisplayed(CustomersPage.assignSearchAlert)) {
+        if (Element.isDisplayed(CustomersPage.assignSearchAlert)) {
             fail("Assign action is present for the alert");
         }
         Allure.step("assign action is not present for the alert");
     }
 
     @When("^Select the matching alerts and assign the alert to the \"([^\\\"]*)\", \"([^\\\"]*)\", with \"([^\\\"]*)\" not present in the dropdown$")
-    public void AssignMatchingAlertToTheGroup(String Group, String User, String NonGroup) {
+    public void assignMatchingAlertToTheGroup(String Group, String User, String NonGroup) {
         Element.waitFor(2000);
         JavascriptExecutor je = (JavascriptExecutor) driver;
         WebElement matchingResults = driver.findElement(By.xpath(CustomersPage.scrollToMatchingAlert));
@@ -3641,83 +3611,83 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
         Element.click(CustomersPage.AssignTask, "Assing Task");
 
         List<WebElement> getGroupIdElem = driver.findElements(By.xpath(CustomersPage.getGroupIds));
-        List<String> groupIdNames =new ArrayList<String>();
-        for(WebElement element:getGroupIdElem) {
+        List<String> groupIdNames = new ArrayList<String>();
+        for (WebElement element : getGroupIdElem) {
             groupIdNames.add(element.getText());
         }
-        if(groupIdNames.contains(NonGroup)) {
-            fail(NonGroup+" present in the group id dropdown");
+        if (groupIdNames.contains(NonGroup)) {
+            fail(NonGroup + " present in the group id dropdown");
         }
         Element.select(CustomersPage.selectGroupId, "SelectGroupID", Group);
         Element.click(CustomersPage.searchAssignGroup, "Search Group");
-        String user =CustomersPage.selectUserToAssign.replaceAll("X", User);
-        By selectUser= By.xpath(user);
+        String user = CustomersPage.selectUserToAssign.replaceAll("X", User);
+        By selectUser = By.xpath(user);
         Element.click(selectUser, "Select User");
         Element.enterText(CustomersPage.EnterAssignComment, "Enter comments", "test");
         Element.click(CustomersPage.saveComment, "save comments");
     }
 
-   @When("^Verify the search results of the case with Case ID, Sub type and Customer name \"([^\\\"]*)\", \"([^\\\"]*)\"$")
-   public void Search_case_with_CaseID_SubType_CustomerName(String Type, String CustomerName) {
+    @When("^Verify the search results of the case with Case ID, Sub type and Customer name \"([^\\\"]*)\", \"([^\\\"]*)\"$")
+    public void searchCaseWithCaseIDSubTypeCustomerName(String Type, String CustomerName) {
         Element.waitFor(2000);
         Element.click(AllCasesPage.clearButton, "Clear ");
         Element.waitFor(2000);
         System.out.println(Constants.getCaseId());
         Element.enterText(AllCasesPage.inputCaseId, "Case ID", Constants.getCaseId());
-        if (Element.IsDisplayed(AllCasesPage.expand_Supplementarty_Link)) {
+        if (Element.isDisplayed(AllCasesPage.expand_Supplementarty_Link)) {
             Element.click(AllCasesPage.expand_Supplementarty_Link, "Link to expand");
         }
         Element.select(AllCasesPage.dropdownTypeSubType, "CustomerType", Type);
         Element.click(AllCasesPage.searchButton, "Search");
         Element.waitFor(2000);
-        if (Element.IsDisplayed(CustomersPage.counterPartyErrorText)) {
-               fail("Error message displayed for the case search");
+        if (Element.isDisplayed(CustomersPage.counterPartyErrorText)) {
+            fail("Error message displayed for the case search");
         }
-        if (!Element.IsDisplayed(AllCasesPage.caseSearchResults)) {
-               fail("No results displayed for case search");
+        if (!Element.isDisplayed(AllCasesPage.caseSearchResults)) {
+            fail("No results displayed for case search");
         }
         Element.click(AllCasesPage.clearButton, "Clear ");
-        if (Element.IsDisplayed(AllCasesPage.expand_LinkedTo_Link)) {
+        if (Element.isDisplayed(AllCasesPage.expand_LinkedTo_Link)) {
             Element.click(AllCasesPage.expand_LinkedTo_Link, "Link to expand");
         }
         Element.enterText(AllCasesPage.inputCustomerName, "Enter customer name", CustomerName);
         Element.click(AllCasesPage.searchButton, "Search");
         Element.waitFor(2000);
-        if (Element.IsDisplayed(CustomersPage.counterPartyErrorText)) {
-               fail("Error message displayed for the case search");
+        if (Element.isDisplayed(CustomersPage.counterPartyErrorText)) {
+            fail("Error message displayed for the case search");
         }
-        if (!Element.IsDisplayed(AllCasesPage.caseSearchResults)) {
-               fail("No results displayed for case search");
+        if (!Element.isDisplayed(AllCasesPage.caseSearchResults)) {
+            fail("No results displayed for case search");
         }
     }
-   
-   @When("^Search customer with \"([^\"]*)\",\"([^\"]*)\" and risk attributes$")
+
+    @When("^Search customer with \"([^\"]*)\",\"([^\"]*)\" and risk attributes$")
     public void searchCustomer(String CustomerID, String CustomerType) throws Throwable {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
-        if (Element.IsDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
+        if (Element.isDisplayed(CustomersPage.plusbutton_Supplementary_Attributes)) {
             Element.click(CustomersPage.plusbutton_Supplementary_Attributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.select(CustomersPage.dropdown_CUSTOMER_TYPE, "CustomerType", CustomerType);
         Element.click(CustomersPage.buttonSearch, "Search");
-        WebDriverWait wait =new WebDriverWait(driver,(60));
+        WebDriverWait wait = new WebDriverWait(driver, (60));
         wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.tableCellCustomerName));
-        Element.IsDisplayed(CustomersPage.tableCellCustomerName);
+        Element.isDisplayed(CustomersPage.tableCellCustomerName);
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
-        if (Element.IsDisplayed(AllCasesPage.cddKycRiskAttributesExpand)) {
+        if (Element.isDisplayed(AllCasesPage.cddKycRiskAttributesExpand)) {
             Element.click(AllCasesPage.cddKycRiskAttributesExpand, "CDD Key Risk attributes plus button");
         }
         Element.select(CustomersPage.pepFlag, "PEP Flag", "Yes");
         Element.select(CustomersPage.sanctionedFlag, "Sanctioned Flag", "Yes");
         Element.click(CustomersPage.buttonSearch, "Search");
-        if (Element.IsDisplayed(CustomersPage.errorText)) {
-               fail("Error message displayed for the customer search");
+        if (Element.isDisplayed(CustomersPage.errorText)) {
+            fail("Error message displayed for the customer search");
         }
     }
-   
-   @When("^Search for Counterparty with \"([^\\\"]*)\", \"([^\\\"]*)\"$")
-    public void SearchByCounterpartyID(String ID, String OrgUnit) {
+
+    @When("^Search for Counterparty with \"([^\\\"]*)\", \"([^\\\"]*)\"$")
+    public void searchByCounterpartyID(String ID, String OrgUnit) {
         Element.click(CustomersPage.buttonClear, "Clear");
         if (ID.equals("")) {
             Element.enterText(CounterPartiesPage.inputCounterpartyId, "Counterparty ID", Constants.originatorId);
@@ -3725,19 +3695,19 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
         } else {
             Element.enterText(CounterPartiesPage.inputCounterpartyId, "Counterparty ID", ID);
         }
-        if (Element.IsDisplayed(AllCasesPage.expandSupplementary)) {
+        if (Element.isDisplayed(AllCasesPage.expandSupplementary)) {
             Element.click(AllCasesPage.expandSupplementary, "expand supplementarty plus button");
         }
         Element.select(AllCasesPage.selectOrgUnit, "Select ORg Unit", OrgUnit);
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.waitForProcessingPopup();
-        if (Element.IsDisplayed(CustomersPage.errorText)) {
-               fail("Error message displayed for the counterparty search");
+        if (Element.isDisplayed(CustomersPage.errorText)) {
+            fail("Error message displayed for the counterparty search");
         }
     }
-   
-   @When("^Search for the assosiated party with \"([^\"]*)\",\"([^\"]*)\" and risk attributes$")
-    public void Search_for_the_assosiated_party_with_risk_attributes(String Name, String AssociatedPartyType) throws Throwable {
+
+    @When("^Search for the assosiated party with \"([^\"]*)\",\"([^\"]*)\" and risk attributes$")
+    public void searchForTheAssosiatedPartyWithRiskAttributes(String Name, String AssociatedPartyType) throws Throwable {
         Element.click(AssociatedPartiesPage.buttonClear, "Clear");
         Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Name", Name);
         visibilityOfElement(AssociatedPartiesPage.plusButtonSupplementaryAttributes);
@@ -3745,24 +3715,24 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
         Element.select(AssociatedPartiesPage.dropdownAssociatedPartyType, "Associated Party Type",
                 AssociatedPartyType);
 
-        if (Element.IsDisplayed(AllCasesPage.cddKycRiskAttributesExpand)) {
+        if (Element.isDisplayed(AllCasesPage.cddKycRiskAttributesExpand)) {
             Element.click(AllCasesPage.cddKycRiskAttributesExpand, "CDD Key Risk attributes plus button");
         }
         Element.select(CustomersPage.pepFlag, "PEP Flag", "Yes");
         Element.select(CustomersPage.sanctionedFlag, "Sanctioned Flag", "Yes");
         Element.click(AssociatedPartiesPage.buttonSearch, "search button");
         Element.waitFor(2000);
-        if (Element.IsDisplayed(CustomersPage.errorText)) {
-               fail("Error message displayed for the customer search");
+        if (Element.isDisplayed(CustomersPage.errorText)) {
+            fail("Error message displayed for the customer search");
         }
     }
-   
-   
+
+
     @When("^Search for the case with Case ID \"([^\\\"]*)\"$")
-    public void Search_case_with_CaseID_FromJson(String FolderName) {
+    public void searchCaseWithCaseIDFromJson(String FolderName) {
         String caseID = null;
         try {
-            String filePath=getTestDataJsonPath(FolderName);
+            String filePath = getTestDataJsonPath(FolderName);
             // Read JSON file into JsonNode
             JsonNode jsonNode = readJsonFile(filePath);
             // Access data
@@ -3776,7 +3746,7 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
         Element.waitFor(2000);
         System.out.println(Constants.getCaseId());
         Element.enterText(AllCasesPage.inputCaseId, "Case ID", caseID);
-        Constants.caseId =caseID;
+        Constants.caseId = caseID;
         Element.click(AllCasesPage.searchButton, "Search");
     }
 
@@ -3788,59 +3758,47 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
 
     }
 
-    @When("^Searh for the alert with Alert ID \"([^\\\"]*)\"$")
-    public void search_Alert_with_alertID(String FolderName) throws IOException {
-        String filePath=getTestDataJsonPath(FolderName);
-        JsonNode jsonNode = readJsonFile(filePath);
-        String alertID = jsonNode.get("AlertID").asText();
-        Element.click(AllAlertsPage.buttonClear, "Clear");
-        Element.waitFor(3000);
-        Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", alertID);
-        Element.waitFor(3000);
-        Element.click(AllAlertsPage.buttonSearch, "Search");
-        Element.waitForProcessingPopup();
-    }
 
     @When("^LinkCustomersToNewCaseFromCustomerDetails \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void LinkCustomersToNewCaseFromCustomerDetails(String SuccessMessage,String CASE_NAME, String CASE_DESCRIPTION,
-            String ORGANIZATION_UNIT, String TypeSubType) throws InterruptedException {
+    public void linkCustomersToNewCaseFromCustomerDetails(String SuccessMessage, String caseName, String caseDescription,
+                                                          String organizationUnit, String TypeSubType) throws InterruptedException {
         Element.click(CreateCasePage.img_CreateCase_icon, "CreateCase");
         Element.waitFor(2000);
-        CreateCasePageComponents createCasePageComponents=new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(CASE_NAME,CASE_DESCRIPTION,ORGANIZATION_UNIT,TypeSubType,SuccessMessage);
-//		Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action Completed Text", SuccessMessage);
+        CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
+        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName, caseDescription, organizationUnit, TypeSubType, SuccessMessage);
+        //Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action Completed Text", SuccessMessage);
 
     }
 
     @When("^Navigate to unlocked customer details page from customer search results$")
-    public void Navigate_to_unlocked_customer_details_page_from_customer_search_results() throws Throwable {
+    public void navigateToUnlockedCustomerDetailsPageFromCustomerSearchResults() throws Throwable {
         Element.waitFor(1000);
-        boolean unlocked=false;
-        int i=1;
+        boolean unlocked = false;
+        int i = 1;
         selectCustomer(i);
         Element.waitFor(1000);
-        unlocked=Element.IsDisplayed(CustomersPage.lockedCustomerMsg);
-        while(unlocked==true) {
+        unlocked = Element.isDisplayed(CustomersPage.lockedCustomerMsg);
+        while (unlocked == true) {
             Element.click(AllAlertsPage.buttonBackLink, "Back");
             Element.waitFor(2000);
             selectCustomer(i);
-            unlocked=Element.IsDisplayed(CustomersPage.lockedCustomerMsg);
+            unlocked = Element.isDisplayed(CustomersPage.lockedCustomerMsg);
             i++;
         }
     }
 
     public void selectCustomer(Integer i) {
         JavascriptExecutor je = (JavascriptExecutor) driver;
-        String moveToCustomer=CustomersPage.moveToCustomerDetails.replaceAll("X", Integer.toString(i));
+        String moveToCustomer = CustomersPage.moveToCustomerDetails.replaceAll("X", Integer.toString(i));
         WebElement tableresults = driver.findElement(By.xpath(moveToCustomer));
         je.executeScript("arguments[0].scrollIntoView(true);", tableresults);
-        String selectCustomer=CustomersPage.selectCustomerFromTableToDtls.replaceAll("X", Integer.toString(i));
-        By selectCustomerName= By.xpath(selectCustomer);
-        Element.click(selectCustomerName,"Select Customer");
+        String selectCustomer = CustomersPage.selectCustomerFromTableToDtls.replaceAll("X", Integer.toString(i));
+        By selectCustomerName = By.xpath(selectCustomer);
+        Element.click(selectCustomerName, "Select Customer");
     }
 
     @Then("^AddNoteToCustomerDetailsAndVerify$")
-    public void AddNoteToCustomerDetailsAndVerify() {
+    public void addNoteToCustomerDetailsAndVerify() {
         Element.javaScriptClick(CustomersPage.contentTabSelect, "contentTab");
         Element.click(CustomersPage.notesTabSelect, "NotesTabSelect");
         Element.click(CustomersPage.addNewNote, "Add Note");
@@ -3852,7 +3810,7 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
     }
 
     @Then("^LinkCustomerToCustomer \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void LinkCustomerToCustomer(String CustomerID, String CustomerCategory,String SuccessMessage) throws InterruptedException {
+    public void linkCustomerToCustomer(String CustomerID, String CustomerCategory, String SuccessMessage) throws InterruptedException {
         Element.javaScriptClick(CustomersPage.subjectTab, "subjectTab");
         Element.click(CustomersPage.customerTab, "customerTab");
         Element.click(CustomersPage.linkAnotheCustomer, "linkAnotheCustomer");
@@ -3866,35 +3824,35 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
     }
 
     @When("^NavigateToCustomerSummaryTab$")
-    public void NavigateToCustomerSummaryTab() {
+    public void navigateToCustomerSummaryTab() {
         Element.waitFor(2000);
         Element.click(CustomersPage.summaryTab, "Summary Tab");
     }
 
     @When("^CreateAlertFromCustomer \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void CreateAlertFromCustomer(String Alert_Description, String AlertTypeOrSubType, String AlertOrgUnit,
-            String ReportingSortCode, String E2E, String Category, String Alert_Reason, String Reported_By,
-            String Alert_Type, String Sub_Category, String Due_Date, String Bureau, String consent) throws InterruptedException {
+    public void createAlertFromCustomer(String alertDescription, String AlertTypeOrSubType, String AlertOrgUnit,
+                                        String ReportingSortCode, String E2E, String Category, String alertReason, String reportedBy,
+                                        String alertType, String subCategory, String dueDate, String Bureau, String consent) throws InterruptedException {
         Element.scrolldown();
         Element.waitFor(2000);
         Element.click(CustomersPage.alertTab, "AlertTab");
         Element.javaScriptClick(CustomersPage.createAlertOnCustomer, "CreateNewAlert");
-        CreateAlertPageComponents.CreateAlertAndVerify(Alert_Description,AlertTypeOrSubType,  AlertOrgUnit,
-                 ReportingSortCode,  E2E,  Category,  Alert_Reason,  Reported_By,
-                 Alert_Type,  Sub_Category,  Due_Date,  Bureau,  consent);
+        CreateAlertPageComponents.createAlertAndVerify(alertDescription, AlertTypeOrSubType, AlertOrgUnit,
+                ReportingSortCode, E2E, Category, alertReason, reportedBy,
+                alertType, subCategory, dueDate, Bureau, consent);
 
     }
 
     @When("^CreateNewAlertFromCustomerMainAction \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void CreateNewAlertFromCustomerMainAction(String Alert_Description, String AlertTypeOrSubType, String AlertOrgUnit,
-            String ReportingSortCode, String E2E, String Category, String Alert_Reason, String Reported_By,
-            String Alert_Type, String Sub_Category, String Due_Date, String Bureau, String consent) throws InterruptedException {
+    public void createNewAlertFromCustomerMainAction(String alertDescription, String AlertTypeOrSubType, String AlertOrgUnit,
+                                                     String ReportingSortCode, String E2E, String Category, String alertReason, String reportedBy,
+                                                     String alertType, String subCategory, String dueDate, String Bureau, String consent) throws InterruptedException {
         Element.scrolldown();
         Element.javaScriptClick(CustomersPage.customerMainAction, "Main Action");
         Element.javaScriptClick(CustomersPage.createNewAlertFromMain, "Create NewAlert FromMain");
-        CreateAlertPageComponents.CreateAlertAndVerify(Alert_Description,AlertTypeOrSubType,  AlertOrgUnit,
-                 ReportingSortCode,  E2E,  Category,  Alert_Reason,  Reported_By,
-                 Alert_Type,  Sub_Category,  Due_Date,  Bureau,  consent);
+        CreateAlertPageComponents.createAlertAndVerify(alertDescription, AlertTypeOrSubType, AlertOrgUnit,
+                ReportingSortCode, E2E, Category, alertReason, reportedBy,
+                alertType, subCategory, dueDate, Bureau, consent);
 
     }
 
@@ -3903,99 +3861,100 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
         Element.waitFor(3000);
         Element.waitForProcessingPopup();
         Element.scrolldown();
-        Element.javaScriptClick(CustomersPage.selectCheckBox,"Select Customer");
+        Element.javaScriptClick(CustomersPage.selectCheckBox, "Select Customer");
     }
 
     @When("^CreateNewAlertFromCustomerMatchResults \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void CreateNewAlertFromCustomerMatchResults(String Alert_Description, String AlertTypeOrSubType, String AlertOrgUnit,
-            String ReportingSortCode, String E2E, String Category, String Alert_Reason, String Reported_By,
-            String Alert_Type, String Sub_Category, String Due_Date, String Bureau, String consent) throws InterruptedException {
+    public void createNewAlertFromCustomerMatchResults(String alertDescription, String AlertTypeOrSubType, String AlertOrgUnit,
+                                                       String ReportingSortCode, String E2E, String Category, String alertReason, String reportedBy,
+                                                       String alertType, String subCategory, String dueDate, String Bureau, String consent) throws InterruptedException {
         Element.scrolldown();
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.createNewAlertFromSelectedCus, "Create NewAlert From Selected Customer");
         Element.waitFor(1000);
-        CreateAlertPageComponents.CreateAlertAndVerify(Alert_Description,AlertTypeOrSubType,  AlertOrgUnit,
-                 ReportingSortCode,  E2E,  Category,  Alert_Reason,  Reported_By,
-                 Alert_Type,  Sub_Category,  Due_Date,  Bureau,  consent);
+        CreateAlertPageComponents.createAlertAndVerify(alertDescription, AlertTypeOrSubType, AlertOrgUnit,
+                ReportingSortCode, E2E, Category, alertReason, reportedBy,
+                alertType, subCategory, dueDate, Bureau, consent);
 
     }
 
     @When("^CreateCaseFromCustomer \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void CreateCaseFromCustomer(String CASE_NAME, String CASE_DESCRIPTION,
-            String ORGANIZATION_UNIT, String TypeSubType, String SuccessMessage) throws InterruptedException {
+    public void createCaseFromCustomer(String caseName, String caseDescription,
+                                       String organizationUnit, String TypeSubType, String SuccessMessage) throws InterruptedException {
         Element.scrolldown();
         Element.javaScriptClick(CustomersPage.caseTabCustomer, "Case Tab");
         Element.javaScriptClick(CustomersPage.createCaseOnCus, "createNewCase");
-        CreateCasePageComponents createCasePageComponents=new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(CASE_NAME,CASE_DESCRIPTION,ORGANIZATION_UNIT,TypeSubType,SuccessMessage);
+        CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
+        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName, caseDescription, organizationUnit, TypeSubType, SuccessMessage);
     }
 
     @When("^CreateNewCaseFromCustomerMainAction \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void CreateNewCaseFromCustomerMainAction(String CASE_NAME, String CASE_DESCRIPTION,
-            String ORGANIZATION_UNIT, String TypeSubType, String SuccessMessage) throws InterruptedException {
+    public void createNewCaseFromCustomerMainAction(String caseName, String caseDescription,
+                                                    String organizationUnit, String TypeSubType, String SuccessMessage) throws InterruptedException {
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.customerMainAction, "Main Action");
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.createNewCaseFromMain, "Create New Case FromMain");
-        CreateCasePageComponents createCasePageComponents=new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(CASE_NAME,CASE_DESCRIPTION,ORGANIZATION_UNIT,TypeSubType,SuccessMessage);
+        CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
+        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName, caseDescription, organizationUnit, TypeSubType, SuccessMessage);
     }
 
     @When("^CreateNewCaseFromCustomerMatchResults \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void CreateNewCaseFromCustomerMatchResults(String CASE_NAME, String CASE_DESCRIPTION,
-            String ORGANIZATION_UNIT, String TypeSubType, String SuccessMessage) throws InterruptedException {
+    public void createNewCaseFromCustomerMatchResults(String caseName, String caseDescription,
+                                                      String organizationUnit, String TypeSubType, String SuccessMessage) throws InterruptedException {
         Element.scrolldown();
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.createNewCaseFromSelectedCus, "Create New Case From Selected Customer");
         Element.waitFor(1000);
-        CreateCasePageComponents createCasePageComponents=new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(CASE_NAME,CASE_DESCRIPTION,ORGANIZATION_UNIT,TypeSubType,SuccessMessage);
+        CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
+        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName, caseDescription, organizationUnit, TypeSubType, SuccessMessage);
     }
 
     @When("^ClickAssignToMeFromSearchResults$")
-    public void ClickAssignToMeFromSearchResults() {
+    public void clickAssignToMeFromSearchResults() {
         Element.scrolldown();
         Element.waitFor(1000);
         Element.click(CustomersPage.assignToMeLink, "AssignToMe");
     }
 
     @Then("^Verify whether the downloaded report have the same column order as expected for the case as data source$")
-      public void columnOrderForCaseStatusNew() {
-          String caseStatusList= "Case ID,Case Type,Sub Type,Creation Date,Case Reason,Case Status,Case Risk,Case Priority,Assigned By,Assigned To,Created By,Org Unit,Last Updated,Case Age,Status Timestamp,Due Timestamp,Latest Close Reason,Previous Status,Previous Previous Status,Pending Days,Current Time in Pending,Wake Up Date,Division,Customer Type,Type,Bureau,HRCM Pending Reason,Category,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Customer Management Category,Latest Decision,Decision Changed?,Latest Pending Reason";
-            String[] caseStatuslist= caseStatusList.split(",");
-            List<String> UIDetailViewList = new ArrayList<>(Arrays.asList(caseStatuslist));
-            Element.click(ReportBuilderPage.export_detailView, "ExportDetailView");
-            Element.waitFor(6000);
-            List<String> columnNames = null;
-            List<String> columnNameList =new ArrayList<>();
-             try (BufferedReader br = new BufferedReader(new FileReader("C:\\Users\\Administrator\\Downloads\\- Detailed View.csv"))) {
-                    String line;
-                    if ((line = br.readLine()) != null) {
-                       columnNames = Arrays.asList(line.split(","));
-                        System.out.println("Column Names: " + columnNames);
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-             columnNameList.addAll(columnNames);
-             UIDetailViewList.remove(0);
-             columnNameList.remove(0);
-             boolean isEqual = columnNameList.equals(UIDetailViewList);
-             int i=0;
-             for(String fields:UIDetailViewList) {
-                 String xx=columnNameList.get(i);
-                 if(!fields.equalsIgnoreCase(columnNameList.get(i))) {
-                     System.out.println(fields+" "+columnNameList.get(i));
-                     fail("column order not as expected");
-                 }
-                 i++;
-             }
-      }
+    public void columnOrderForCaseStatusNew() {
+        String caseStatusList = "Case ID,Case Type,Sub Type,Creation Date,Case Reason,Case Status,Case Risk,Case Priority,Assigned By,Assigned To,Created By,Org Unit,Last Updated,Case Age,Status Timestamp,Due Timestamp,Latest Close Reason,Previous Status,Previous Previous Status,Pending Days,Current Time in Pending,Wake Up Date,Division,Customer Type,Type,Bureau,HRCM Pending Reason,Category,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Customer Management Category,Latest Decision,Decision Changed?,Latest Pending Reason";
+        String[] caseStatuslist = caseStatusList.split(",");
+        List<String> UIDetailViewList = new ArrayList<>(Arrays.asList(caseStatuslist));
+        System.out.println(UIDetailViewList);
+        Element.click(ReportBuilderPage.export_detailView, "ExportDetailView");
+        Element.waitFor(6000);
+        List<String> columnNames = null;
+        List<String> columnNameList = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader("C:\\Users\\Administrator\\Downloads\\- Detailed View.csv"))) {
+            String line;
+            if ((line = br.readLine()) != null) {
+                columnNames = Arrays.asList(line.split(","));
+                System.out.println("Column Names: " + columnNames);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        columnNameList.addAll(columnNames);
+        UIDetailViewList.remove(0);
+        columnNameList.remove(0);
+        boolean isEqual = columnNameList.equals(UIDetailViewList);
+        int i = 0;
+        for (String fields : UIDetailViewList) {
+            String xx = columnNameList.get(i);
+            if (!fields.equalsIgnoreCase(columnNameList.get(i))) {
+                System.out.println(fields + " " + columnNameList.get(i));
+                fail("column order not as expected");
+            }
+            i++;
+        }
+    }
 
     @Then("^Verify no error message is diplayed in tweleve months dashboard$")
-    public void verify_no_error_message_is_diplayed_In12Months_dashbaord() {
+    public void verifyNoErrorMessageIsDiplayedIn12MonthsDashbaord() {
         Element.waitFor(4000);
-        if (Element.IsDisplayed(CustomersPage.errorText)) {
+        if (Element.isDisplayed(CustomersPage.errorText)) {
             fail("Error message displyaed tweleve months dashboard");
         }
     }
