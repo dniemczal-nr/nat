@@ -14,6 +14,8 @@ public class GenAiStepDefs {
     private GenAiOperations genAiOperations;
     private GenAiChat genAiRealTimeChat;
 
+    // DRAFT
+
     @When("I test genAI to generate Case Workflow auto test scenarios from chapter 2.4")
     public void iSetSessionWithGenAi() throws IOException {
         genAiOperations = GenAiOperations.getInstance();

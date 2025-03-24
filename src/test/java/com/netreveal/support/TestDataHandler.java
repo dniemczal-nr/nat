@@ -111,7 +111,7 @@ public class TestDataHandler {
                                 JSONObject entryJson = new JSONObject();
                                 entryJson.put("allMatchData", checkEntry.getAllMatchData());
                                 entryJson.put("checkName", checkEntry.getCheckName());
-                                // Dodaj inne pola
+                                // Add another fields
                                 subjectJson.put("alertCheckEntry_" + (i + 1), entryJson);
                             }
                             return subjectJson.toString();
@@ -761,7 +761,6 @@ public class TestDataHandler {
             DocumentBuilderFactory factory =
                     DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();
-            System.out.println("XML Data: " + xmlData);
 
             StringBuilder xmlStringBuilder = new StringBuilder();
             xmlStringBuilder.append("<?xml version = \"1.0\"?> <class> </class>");

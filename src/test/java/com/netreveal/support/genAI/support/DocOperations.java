@@ -52,6 +52,8 @@ public class DocOperations {
     private static final AtomicInteger idCounter = new AtomicInteger();
     private final String id;
 
+    // DRAFT
+
     @Autowired
     public DocOperations() {
         this.id = "docOperationsInstance_" + idCounter.incrementAndGet();

@@ -11,7 +11,6 @@ public class PdfController {
 
     @GetMapping("/convert-html")
     public ResponseEntity<String> viewConvertedHtml() {
-        System.out.println("hej");
         lastConvertedHtml = null;
         return ResponseEntity.ok(lastConvertedHtml);
     }

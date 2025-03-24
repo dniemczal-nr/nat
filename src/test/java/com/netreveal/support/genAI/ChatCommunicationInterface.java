@@ -3,7 +3,7 @@ package com.netreveal.support.genAI;
 import com.netreveal.support.genAI.chatCooperationStrategies.ChatCooperationStrategy;
 
 /**
- * For now not used, but can be used in future.
+ * For now not used, but can be used in the future.
  * @author Bartosz Galazka (Poznan Office)
  */
 public interface ChatCommunicationInterface {
@@ -12,6 +12,4 @@ public interface ChatCommunicationInterface {
     String receiveFromChat();
 
     public void setResponseStrategy(ChatCooperationStrategy strategy);
-
-
 }

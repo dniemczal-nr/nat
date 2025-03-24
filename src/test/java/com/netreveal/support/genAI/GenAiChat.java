@@ -31,6 +31,8 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @author Bartosz Galazka (Poznan Office)
  */
 public class GenAiChat {
+
+    // DRAFT
     private static final Logger logger = LogManager.getLogger();
     private static final ConcurrentHashMap<String, GenAiChat> instances = new ConcurrentHashMap<>();
     private static final AtomicInteger idCounter = new AtomicInteger();
@@ -214,19 +216,19 @@ public class GenAiChat {
         System.out.println("Start your chat with genAI. Type 'exit' to finish.");
 
         while (true) {
-            // Odczytaj wiadomość z pliku
+            // Read a message from file
             String userMessage = scanForContentAndFlushFileWhenReady(filePath, "ss\n");
             if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
                 System.out.println("You: " + userMessage);
 
-                // Dodaj wiadomość użytkownika do listy
+                // Add message to the user from list
                 chatMessages.add(new ChatRequestUserMessage(userMessage));
-                // Tworzenie opcji do wysłania zapytania
+                // Creating option of sending request
                 ChatCompletionsOptions options = new ChatCompletionsOptions(chatMessages);
                 options.setTemperature(temperature);
-                // Wysłanie wiadomości do modelu i odebranie odpowiedzi
+                // Sending message to the model and receiving response
                 ChatCompletions chatCompletions = client.getChatCompletions("gpt-4o", options);
-                // Wyświetlenie odpowiedzi modelu
+                // Printing model's response
                 StringBuilder responseBuilder = new StringBuilder();
                 for (ChatChoice choice : chatCompletions.getChoices()) {
                     ChatResponseMessage message = choice.getMessage();
@@ -236,10 +238,10 @@ public class GenAiChat {
                 String gptReply = responseBuilder.toString();
                 System.out.println("GPT: " + gptReply);
 
-                // Dodaj odpowiedź GPT do listy wiadomości
+                // Add GPT answer to the messages list
                 chatMessages.add(new ChatRequestAssistantMessage(gptReply));
 
-                // Usuń wiadomość z pliku po przetworzeniu
+                // Remove message after processing
                 removeMessageFromFile(filePath);
             } else {
                 saveChatMessagesToFile(chatMessages, chatHistoryFile.getPath());
@@ -274,18 +276,19 @@ public class GenAiChat {
         File file = new File(filePath);
         try {
             if (file.createNewFile()) {
-                System.out.println("Plik " + filePath + " został utworzony.");
+                System.out.println("File " + filePath + " was created.");
             }
         } catch (IOException e) {
-            System.err.println("Błąd podczas tworzenia pliku: " + e.getMessage());
+            System.err.println("Error while creating a file: " + e.getMessage());
         }
     }
 
     private static void removeMessageFromFile(String filePath) {
-        try (PrintWriter writer = new PrintWriter(new FileWriter(filePath, false))) { // Ustaw false, aby nadpisać plik
-            // Nic nie zapisujemy, aby usunąć wiadomość
+        //set false to override the file
+        try (PrintWriter writer = new PrintWriter(new FileWriter(filePath, false))) {
+            // Nothing is saved to remove message
         } catch (IOException e) {
-            System.err.println("Błąd usuwania wiadomości: " + e.getMessage());
+            System.err.println("Error while removing message: " + e.getMessage());
         }
     }
 
@@ -307,9 +310,9 @@ public class GenAiChat {
 
         try (FileWriter writer = new FileWriter(filePath)) {
             gson.toJson(chatMessages, writer);
-            System.out.println("Zapisano chatMessages do pliku: " + filePath);
+            System.out.println("ChatMessages were sent to the file: " + filePath);
         } catch (IOException e) {
-            System.err.println("Błąd podczas zapisywania do pliku: " + e.getMessage());
+            System.err.println("Error while saving the file: " + e.getMessage());
         }
     }
 }

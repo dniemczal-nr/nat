@@ -33,10 +33,9 @@ public class WorkWithTxtFileStrategy extends ChatCooperationStrategy {
         this.mappedTxtInput = mappedTxtInput;
     }
 
-    //w innej klasie zmieniam csv-ke wejsciową na mapę i z niej biore jeden row -> przekazuje do strategy tutaj -> tutaj operuje
-    // na tym row - tutaj moge brac dowolną wartosc kolumny i przetwarzac jako message dla lub od czata,
-    // doklejac nowe kolumny powstale z odpowiedzi czata i jej obrobki
-
+    //in the different class base csv is changed and one row is taken from it -> passed to strategy here
+    // -> here it is operated - here one can take random value of column and process it as message for or from chat,
+    // add new columns created from chat response and its processing
     private void addOrOverrideRowDataInMappedTxt(String rowId, LinkedHashMap<String, String> newRowData) {
         mappedTxtInput.put(rowId, newRowData);
     }
@@ -173,8 +172,8 @@ public class WorkWithTxtFileStrategy extends ChatCooperationStrategy {
      *               An example of implemented workers method:
      *               {@link #addColumnBasedOnChatAnalysisOfAnotherOne}
      */
-    //nie bedzie wiecej typów wewnatrz BiConsumera, bo csv ma stałą strukturę
-    // - tzn row id oraz mapa z <kolumna, wartosc>
+    //There won't be more types inside BiConsumer, because csv has a fixed structure:
+    // - i.e. row id and map with <column, value>
     public void readTxtMappedDataRowByRowAndDoSomething(BiConsumer<String, LinkedHashMap<String, String>> worker) {
         TestDataHandler.processMap(mappedTxtInput, worker);
     }

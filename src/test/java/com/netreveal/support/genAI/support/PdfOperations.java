@@ -23,6 +23,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -102,19 +103,19 @@ public class PdfOperations {
     public void extractDivFromHtmlAndSaveToNewHtml(String divId, String inputFilePath, String outputFilePath) {
 
         try {
-            // Wczytaj dokument HTML z pliku
+            // Load html document from file
             org.jsoup.nodes.Document doc = Jsoup.parse(new File(inputFilePath), "UTF-8");
 
-            // Znajdź div o id "TableOfContent1"
+            // Find div with id "TableOfContent1"
             Element divElement = doc.getElementById(divId);
 
-            // Sprawdź, czy element został znaleziony
+            // Check if element was found
             if (divElement != null) {
-                // Zapisz całą strukturę div do nowego pliku
+                // Save whole structure to new file
                 Files.write(Paths.get(outputFilePath), divElement.outerHtml().getBytes());
-                System.out.println("Plik został zapisany.");
+                System.out.println("File was saved");
             } else {
-                System.out.println("Nie znaleziono elementu o id 'TableOfContent1'.");
+                System.out.println("Element with id 'TableOfContent1' was not found.");
             }
         } catch (IOException e) {
             e.printStackTrace();

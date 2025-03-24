@@ -25,6 +25,8 @@ import java.util.function.BiConsumer;
  * @author Bartosz Galazka (Poznan Office)
  */
 public class GenAiOperations {
+
+    // DRAFT
     private static GenAiOperations instance;
 
     public GenAiOperations() {
@@ -73,14 +75,14 @@ public class GenAiOperations {
         workWithTxtFileStrategy.setCurrentPrompt("To remind you your role: " + contextPrompt
                 + " So your task: \n" + taskPrompt);
         //workWithTxtFileStrategy.setCheckingPromptAfterResponse();
-        //rozdzielic sobie na wiecej condditionow to - condition na ilosc entry jako 3ci
-        //zmienic format numeracji entry na zagneizdzonego stringa entry_1, entry_2 itd.
+        // divide into more conditions - condition on number of entries as 3rd
+        // change numeration format of entry to nested string entry_1, entry_2 etc.
         workWithTxtFileStrategy.setColumnNameToAnalyzeWithChat("expectedResult");
         workWithTxtFileStrategy.setNewColumnNameToAdd("result");
         BiConsumer<String, LinkedHashMap<String, String>> whatToDoWithMappedTxt
                 = workWithTxtFileStrategy::addColumnBasedOnChatAnalysisOfAnotherOne;
         workWithTxtFileStrategy.readTxtMappedDataRowByRowAndDoSomething(whatToDoWithMappedTxt);
-        String newFileContent = testDataHandler.createCsvFileContentFromMappedData(mappedExpectedResults, ";", true);
+        String newFileContent = testDataHandler.createCsvFileContentFromMappedData(mappedExpectedResults, "|", true);
         Utils utils = new Utils();
         testDataHandler.createNewFile(sourcePath, sourceFileName + utils.getCurrentDateFormatted("dd_MM_YYYY_HH_mm") + ".csv", newFileContent);
     }
@@ -94,12 +96,12 @@ public class GenAiOperations {
 
     private ChatCooperationStrategy strategy;
 
-    // Konstruktor, w którym możemy ustawić domyślną strategię
+    // Constructor, where one can set default strategy
     public GenAiOperations(ChatCooperationStrategy strategy) {
         this.strategy = strategy;
     }
 
-    // Ustawianie nowej strategii w trakcie działania programu
+    // Setting new strategy in the runtime
     public void setStrategy(ChatCooperationStrategy strategy) {
         this.strategy = strategy;
     }
@@ -115,7 +117,7 @@ public class GenAiOperations {
         fileNamesToIgnore.add("ScenarioManagerStepDefs.java");
         fileNamesToIgnore.add("WorkflowConfiguratorStepDefs.java");
         fileNamesToIgnore.add("ApplicationBuilderStepDefs.java");
-        //szukam wszystkich stepow jakie istnieją
+        //Look for all existing steps
         String outputStepsFilesPath =
                 "./testFiles/forGenAiPurposes/featureFilesCreation/stepDefinitionsFilesConcatenated.txt";
         String outputReferenceFeatureFilesPath =
@@ -124,7 +126,7 @@ public class GenAiOperations {
                 "./src/test/java/com/netreveal/glue",
                 ".java",
                 outputStepsFilesPath, fileNamesToIgnore);
-        //szukam przykladowych scenariuszy aby pokazac jak sie je tworzy i co jest istotne
+        //Look for exemplary scenarios and how to create them
         scanToFindAndConcatenateFilesWithExtension(
                 referenceFeatureFilesPath,
                 ".feature",
@@ -223,7 +225,7 @@ public class GenAiOperations {
         fileNamesToIgnore.add("ScenarioManagerStepDefs.java");
         fileNamesToIgnore.add("WorkflowConfiguratorStepDefs.java");
         fileNamesToIgnore.add("ApplicationBuilderStepDefs.java");
-        //szukam wszystkich jakie istnieją stepow
+        //Looking for all exisiting steps
         String outputStepsFilesPath =
                 "./testFiles/forGenAiPurposes/featureFilesCreation/stepDefinitionsFilesConcatenated.txt";
         String outputExampleFeatureFilesPath =
@@ -233,7 +235,7 @@ public class GenAiOperations {
                 ".java",
                 outputStepsFilesPath, fileNamesToIgnore);
 
-        //szukam przykladowych scenariuszy aby pokazac jak sie je tworzy i co jest istotne
+        //Looking for exemplary scenarios to show what is important
         scanToFindAndConcatenateFilesWithExtension(
                 "./src/test/resources/features/projectSpecific/ispT3Project/branch_FR_IMI_CIB/"
                         + "05_workflows/01_SanctionsPepWorkflows/02_CaseWorkflows/02_imiCib",
@@ -244,6 +246,7 @@ public class GenAiOperations {
         String concatenatedSteps = testDataHandler.readLocalFile(outputStepsFilesPath);
         String concatenatedExampleFeatureFiles = testDataHandler.readLocalFile(outputExampleFeatureFilesPath);
         String docContent = docOperations.extractFullTextFromPDF(
+                //TODO: Add file to beast repo or making connection with Sharepoint. For now, it is a local path.
                 "/Users/bartosz.galazka/Library/CloudStorage/OneDrive-SymphonyAI/repos/GenAIspace"
                         + "/DEL-07 Workflow Specification  48-54 2.4 HO CASES.pdf");
         String contextMessage = "You are an assistant who helps me create new "
