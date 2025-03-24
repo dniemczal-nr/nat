@@ -65,7 +65,7 @@ public class AllAlertsPageComponents extends Common {
     @When("^Search Alert by main employee name \"([^\\\"]*)\"$")
     public void searchAlertByMainEmployeeName(String employeeName) throws InterruptedException {
         Element.click(AllAlertsPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
             Element.click(AllAlertsPage.plusButtonLinkedTo, "Linked to expan button");
         }
         Element.enterText(AllAlertsPage.inputMainEmployeeName, "Main_Employee_Name", employeeName);
@@ -76,7 +76,7 @@ public class AllAlertsPageComponents extends Common {
     @When("^Search Alert by Org Unit \"([^\\\"]*)\"$")
     public void searchAlertByOrgUnit(String organizationUnit) throws InterruptedException {
         Element.click(AllAlertsPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expan button");
         }
         Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", "%A%");
@@ -97,9 +97,9 @@ public class AllAlertsPageComponents extends Common {
             Element.enterText(AllAlertsPage.inputCreatedBetweenTo, "Created Between To Date", split[1]);
         } else {
             Element.enterText(AllAlertsPage.inputCreatedBetweenFrom, "Created Between From Date", createdBetween);
-            Element.enterText(AllAlertsPage.inputCreatedBetweenTo, "Created Between To Date", Get.getTodayDate());
+            Element.enterText(AllAlertsPage.inputCreatedBetweenTo, "Created Between To Date", Get.GetTodayDate());
         }
-        if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expan button");
         }
         Element.select(AllAlertsPage.dropdownActiveStatus, "Active/Inactive Status", activeInactive);
@@ -119,7 +119,7 @@ public class AllAlertsPageComponents extends Common {
                 Element.enterText(AllAlertsPage.inputCreatedBetweenTo, "Transaction To Date",
                         createdBetweenSplit[1]);
             }
-            if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+            if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
                 Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expan button");
             }
             Element.select(AllAlertsPage.dropdownTypeOrSubType, "Alert Type", Type);
@@ -140,7 +140,7 @@ public class AllAlertsPageComponents extends Common {
             String activeInactive, String alertStatus) throws ParseException, InterruptedException {
         Element.click(AllAlertsPage.buttonClear, "Clear");
         Element.enterText(AllAlertsPage.inputCreatedBetweenFrom, "Created Between From Date", createdBetween);
-        if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expan button");
         } else {
             Assert.fail("Supplementary Attributes  button not found");
@@ -157,7 +157,7 @@ public class AllAlertsPageComponents extends Common {
     @Then("^Search Alert by source \"([^\\\"]*)\"$")
     public void searchAlertBySource(String alertSource) throws InterruptedException {
         Element.click(AllAlertsPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expan button");
         }
         Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", "%A%");
@@ -165,7 +165,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.buttonSearch, "Search");
         JavascriptExecutor jse = (JavascriptExecutor) driver;
         jse.executeScript("window.scrollBy(0,250)", "");
-        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         List<WebElement> searchTableRows = driver.findElements(AllAlertsPage.tableCellAlertId1);
@@ -189,13 +189,13 @@ public class AllAlertsPageComponents extends Common {
     @Then("^Search Alert by active status \"([^\\\"]*)\"$")
     public void searchAlertByActiveStatus(String createdBetween) throws InterruptedException {
         Element.click(AllAlertsPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expan button");
         }
         Element.enterText(AllAlertsPage.inputCreatedBetweenFrom, "Created From Date", createdBetween);
         Element.select(AllAlertsPage.dropdownActiveStatus, "Active/Inactive Status", "Active");
         Element.click(AllAlertsPage.buttonSearch, "Search");
-        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         List<WebElement> searchTableRows = driver.findElements(AllAlertsPage.tableCellStatus);
@@ -220,13 +220,13 @@ public class AllAlertsPageComponents extends Common {
     @Then("^Search Alert by inactive status \"([^\\\"]*)\"$")
     public void searchAlertByInActiveStatus(String createdBetween) throws InterruptedException {
         Element.click(AllAlertsPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expan button");
         }
         Element.enterText(AllAlertsPage.inputCreatedBetweenFrom, "Created From Date", createdBetween);
         Element.select(AllAlertsPage.dropdownActiveStatus, "Active/Inactive Status", "Inactive");
         Element.click(AllAlertsPage.buttonSearch, "Search");
-        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         List<WebElement> searchTableRows = driver.findElements(AllAlertsPage.tableCellStatus);
@@ -251,7 +251,7 @@ public class AllAlertsPageComponents extends Common {
     @When("^Search Alert by type or subtype \"([^\\\"]*)\"$")
     public void searchAlertByTypeOrSubType(String typeSubType) throws InterruptedException {
         Element.click(AllAlertsPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expan button");
         }
         Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", "%A%");
@@ -263,16 +263,16 @@ public class AllAlertsPageComponents extends Common {
     @Then("^Search Alert by priority$")
     public void searchAlertByPriority() throws InterruptedException {
         Element.click(AllAlertsPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expan button");
         }
         Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", "%A%");
-        if (!Element.isDisplayed(AllAlertsPage.dropdownPriority)) {
+        if (!Element.IsDisplayed(AllAlertsPage.dropdownPriority)) {
             Allure.step("Priority Dropdown field is not shown to the user");
         } else {
             fail("Priority Dropdown field is  shown to the user");
         }
-        if (!Element.isDisplayed(AllAlertsPage.tableCellPriority)) {
+        if (!Element.IsDisplayed(AllAlertsPage.tableCellPriority)) {
             Allure.step("Priority column is not shown to the user");
         } else {
             fail("Priority column is  shown to the user");
@@ -282,7 +282,7 @@ public class AllAlertsPageComponents extends Common {
     @Then("^Search Alert by main employee ID \"([^\\\"]*)\"$")
     public void searchAlertByMainEmployeeId(String employeeId) throws InterruptedException {
         Element.click(AllAlertsPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
             Element.click(AllAlertsPage.plusButtonLinkedTo, "Linked to expand button");
         }
         Element.enterText(AllAlertsPage.inputMainEmployeeId, "Main_Employee_Id", employeeId);
@@ -358,7 +358,7 @@ public class AllAlertsPageComponents extends Common {
             Element.javaScriptClick(AllAlertsPage.buttonSearch, "Search");
             WebDriverWait wait = new WebDriverWait(driver, (30));
             wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popupProcessing1));
-            if (!Element.isDisplayed(AllCasesPage.tableHeaderCreatedOn)) {
+            if (!Element.IsDisplayed(AllCasesPage.tableHeaderCreatedOn)) {
                 Element.click(AllCasesPage.buttonAddRemoveColumns, "+/- Columns");
                 Element.waitFor(1000);
                 Element.click(AllCasesPage.checkboxCreatedOn, "Created On");
@@ -390,7 +390,7 @@ public class AllAlertsPageComponents extends Common {
             throws InterruptedException, IOException, Throwable {
         Element.click(AllAlertsPage.buttonClear, "Clear");
         Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", "%A%");
-        if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expand button");
         }
         Date fromDate;
@@ -429,10 +429,10 @@ public class AllAlertsPageComponents extends Common {
             String alertId = searchTableRows1.get(i).getText();
             Element.javaScriptClickWebElement(searchTableRows1.get(i), "Search result");
             Allure.step("Clicked Alert ID : " + alertId);
-            if (Element.isDisplayed(AllAlertsPage.linkAlertManagement)) {
+            if (Element.IsDisplayed(AllAlertsPage.linkAlertManagement)) {
                 Element.click(AllAlertsPage.linkAlertManagement, "Alert Management");
             }
-            if (Element.isDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
+            if (Element.IsDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
                 Element.click(AllAlertsPage.plusButtonPeopleAndDate, "plus_button_People_And_Date");
             }
             String tableDate = Element.getText(AllAlertsPage.labelClosedOn);
@@ -465,7 +465,7 @@ public class AllAlertsPageComponents extends Common {
             date = scores.split("-");
         }
         int fromScore = Integer.valueOf(date[0]);
-        if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expan button");
         }
         Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", "%A%");
@@ -526,7 +526,7 @@ public class AllAlertsPageComponents extends Common {
         }
         Thread.sleep(2000);
         Element.javaScriptClick(AllAlertsPage.buttonSearch, "Search");
-        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         List<WebElement> searchTableRows = driver.findElements(AllAlertsPage.tableCellAlertId1);
@@ -539,10 +539,10 @@ public class AllAlertsPageComponents extends Common {
             String alertId = searchTableRows1.get(i).getText();
             Element.javaScriptClickWebElement(searchTableRows1.get(i), "search result");
             Allure.step("Successfully clicked Alert");
-            if (Element.isDisplayed(AllAlertsPage.linkAlertManagement)) {
+            if (Element.IsDisplayed(AllAlertsPage.linkAlertManagement)) {
                 Element.click(AllAlertsPage.linkAlertManagement, "Alert Management");
             }
-            if (Element.isDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
+            if (Element.IsDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
                 Element.click(AllAlertsPage.plusButtonPeopleAndDate, "plus_button_People_And_Date");
             }
             String tabledate = Element.getText(AllAlertsPage.labelLastUpdatedOn);
@@ -581,10 +581,10 @@ public class AllAlertsPageComponents extends Common {
             String alertId = searchTableRows1.get(i).getText();
             Element.javaScriptClickWebElement(searchTableRows1.get(i), "result");
             Allure.step("Clicked Alert ID : " + alertId);
-            if (Element.isDisplayed(AllAlertsPage.linkAlertManagement)) {
+            if (Element.IsDisplayed(AllAlertsPage.linkAlertManagement)) {
                 Element.click(AllAlertsPage.linkAlertManagement, "Alert Management");
             }
-            if (Element.isDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
+            if (Element.IsDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
                 Element.click(AllAlertsPage.plusButtonPeopleAndDate, "plus_button_People_And_Date");
             }
             String assignedByName = Element.getText(AllAlertsPage.labelAssignedBy);
@@ -610,7 +610,7 @@ public class AllAlertsPageComponents extends Common {
     public void searchAlertByCustomerId(String customerId) throws InterruptedException {
         Element.click(AllAlertsPage.buttonClear, "Clear");
         try {
-            if (Element.isDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
+            if (Element.IsDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
                 Element.click(AllAlertsPage.plusButtonLinkedTo, "Plus button");
             }
         } catch (Exception e) {
@@ -622,7 +622,7 @@ public class AllAlertsPageComponents extends Common {
         List<WebElement> searchTableRows = driver.findElements(AllAlertsPage.tableCellCustomerName);
         boolean alertFound = false;
         for (int i = 0; i < searchTableRows.size(); i++) {
-            while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+            while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
                 Element.waitFor(1000);
             }
             Element.scrolldown();
@@ -653,7 +653,7 @@ public class AllAlertsPageComponents extends Common {
     public void searchAlertByCustomerName(String customerName) {
         Element.click(AllAlertsPage.buttonClear, "Clear");
         try {
-            if (Element.isDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
+            if (Element.IsDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
                 Element.click(AllAlertsPage.plusButtonLinkedTo, "Plus button");
             }
         } catch (Exception e) {
@@ -668,7 +668,7 @@ public class AllAlertsPageComponents extends Common {
     public void searchAlertByMultipleNameAndVerify(String customerName) {
         Element.click(AllAlertsPage.buttonClear, "Clear");
         try {
-            if (Element.isDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
+            if (Element.IsDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
                 Element.click(AllAlertsPage.plusButtonLinkedTo, "Plus button");
             }
         } catch (Exception e) {
@@ -685,7 +685,7 @@ public class AllAlertsPageComponents extends Common {
     @When("^Search Alert by case ID \"([^\\\"]*)\"$")
     public void searchAlertByCaseId(String caseId) throws InterruptedException, IOException, ParseException, Throwable {
         Element.click(AllAlertsPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
             Element.click(AllAlertsPage.plusButtonLinkedTo, "Plus button");
         }
         if (caseId.startsWith("CaseID")) {
@@ -709,7 +709,7 @@ public class AllAlertsPageComponents extends Common {
             String activeInactive, String alertStatus, String alertDescription, String typeOrSubType)
             throws ParseException, InterruptedException {
         Element.click(AllAlertsPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expan button");
         }
         Element.enterText(AllAlertsPage.inputCreatedBetweenFrom, "Created Between From Date", createdBetween);
@@ -727,7 +727,7 @@ public class AllAlertsPageComponents extends Common {
     @When("^Search five year old alert data$")
     public void searchFiveYearOldAlertData() {
         Element.click(AllAlertsPage.buttonClear, "Clear");
-        Element.enterText(AllAlertsPage.inputCreatedBetweenFrom, "Creation From Date", Get.getFiveYearOldDate());
+        Element.enterText(AllAlertsPage.inputCreatedBetweenFrom, "Creation From Date", Get.GetFiveYearOldDate());
         Element.click(AllAlertsPage.buttonSearch, "Search");
     }
 
@@ -768,11 +768,11 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Open Alert$")
     public void openAlert() {
-        List<WebElement> consentStatus = Element.getListOfAllElements(AllAlertsPage.tableCellConsentStatus);
-        List<WebElement> alertId = Element.getListOfAllElements(AllAlertsPage.tableCellAlertId1);
+        List<WebElement> consentStatus = Element.GetListOfAllElements(AllAlertsPage.tableCellConsentStatus);
+        List<WebElement> alertId = Element.GetListOfAllElements(AllAlertsPage.tableCellAlertId1);
         Constants.alertId = Element.getText(AllAlertsPage.tableCellAlertId);
         try {
-            List<WebElement> Lock = Element.getListOfAllElements(AllAlertsPage.lockSymbol);
+            List<WebElement> Lock = Element.GetListOfAllElements(AllAlertsPage.lockSymbol);
             int locksize = Lock.size();
         } catch (Exception e) {
             e.printStackTrace();
@@ -812,29 +812,29 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Link Alert to new case$")
     public void linkAlertToNewCase() throws InterruptedException {
-        if (Element.isDisplayed(AllAlertsPage.buttonUnlink)) {
+        if (Element.IsDisplayed(AllAlertsPage.buttonUnlink)) {
             unlinkAlertFromCase();
         }
         String actualStatus = Element.getText(AllAlertsPage.valAlertKeyActions).split(":")[0];
         if (actualStatus.equals("New")) {
             CreateAlertPageComponents a = new CreateAlertPageComponents();
-            a.assignAlert("AutomationUAT SupervisorUK");
+            a.AssignAlert("AutomationUAT SupervisorUK");
             linkAlertToNewCase();
         } else if (actualStatus.equals("Triage")) {
-            if (Element.isDisplayed(AllAlertsPage.buttonLinkToNewCase)) {
+            if (Element.IsDisplayed(AllAlertsPage.buttonLinkToNewCase)) {
                 Element.click(AllAlertsPage.buttonLinkToNewCase, "Link alert(s) to a new case");
-            } else if (Element.isDisplayed(AllAlertsPage.buttonLinkAlertToNewCase)) {
+            } else if (Element.IsDisplayed(AllAlertsPage.buttonLinkAlertToNewCase)) {
                 Element.click(AllAlertsPage.buttonLinkAlertToNewCase, "Link To New Case");
             }
             Element.enterText(AllAlertsPage.textAreaComment, "comments", "Test Comments");
-            if (Element.isDisplayed(AllAlertsPage.radioButtonGoToCaseDetails)) {
+            if (Element.IsDisplayed(AllAlertsPage.radioButtonGoToCaseDetails)) {
                 Element.click(AllAlertsPage.radioButtonGoToCaseDetails, "Select Go to case details");
             }
             Element.click(AllAlertsPage.buttonSave, "save");
         } else if (actualStatus.equals("To Be Investigated")) {
-            if (Element.isDisplayed(AllAlertsPage.buttonLinkToNewCaseMass)) {
+            if (Element.IsDisplayed(AllAlertsPage.buttonLinkToNewCaseMass)) {
                 Element.click(AllAlertsPage.buttonLinkToNewCaseMass, "Link alert(s) to a new case");
-            } else if (Element.isDisplayed(AllAlertsPage.buttonLinkAlertToNewCase)) {
+            } else if (Element.IsDisplayed(AllAlertsPage.buttonLinkAlertToNewCase)) {
                 Element.click(AllAlertsPage.buttonLinkAlertToNewCase, "Link To New Case");
                 Element.verifyText(AllAlertsPage.labelSuccessMessage, " Workflow Action",
                         "CFG-20009 - Workflow action completed.");
@@ -848,14 +848,14 @@ public class AllAlertsPageComponents extends Common {
     @When("^Link Alert to new case mass$")
     public void linkAlertToNewCaseMass() throws InterruptedException {
         try {
-            if (Element.isDisplayed(AllAlertsPage.buttonLinkToNewCaseMass)) {
+            if (Element.IsDisplayed(AllAlertsPage.buttonLinkToNewCaseMass)) {
                 Element.click(AllAlertsPage.buttonLinkToNewCaseMass, "Link alert(s) to a new case");
-            } else if (Element.isDisplayed(AllAlertsPage.buttonLinkToNewCase)) {
+            } else if (Element.IsDisplayed(AllAlertsPage.buttonLinkToNewCase)) {
                 Element.click(AllAlertsPage.buttonLinkToNewCase, "Link To New Case");
             }
             Element.enterText(AllAlertsPage.textAreaComment, "comments", "Test Comments");
             Element.click(AllAlertsPage.buttonSave, "save");
-            CreateCasePageComponents.verifyMandatoryFieldsAndCreateCase("Automation Case Name",
+            CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase("Automation Case Name",
                     "Automation Case Description", "United Kingdom", "AML - Suspicious Activity",
                     "CFG-20009 - Workflow action completed.");
         } catch (Exception e) {
@@ -874,7 +874,7 @@ public class AllAlertsPageComponents extends Common {
     public void validateLinkedAlertsFromCase() throws InterruptedException {
         Element.javaScriptClick(AllAlertsPage.imgButtonEntitiesDropdown1, "Entities");
         Element.click(AllAlertsPage.imgButtonCurrentAlerts, "Current Alerts tab");
-        if (Element.isDisplayed(AllAlertsPage.tableCellAlertId)) {
+        if (Element.IsDisplayed(AllAlertsPage.tableCellAlertId)) {
             String[] alerts = Constants.alertId.split(",");
             for (int i = 0; i < alerts.length; i++) {
                 Element.enterText(AllCasesPage.inputFilterAlertId, "Alert Id Filter box", alerts[i]);
@@ -893,13 +893,13 @@ public class AllAlertsPageComponents extends Common {
 
     @Then("^Unlink Alert from current Alert$")
     public void unlinkAlertFromCurrentAlert() throws InterruptedException {
-        if (Element.isDisplayed(AllAlertsPage.tableCellAlertId)) {
+        if (Element.IsDisplayed(AllAlertsPage.tableCellAlertId)) {
             Element.click(AllCasesPage.buttonLoadView, "Load View");
             Element.click(AllCasesPage.buttonResetToDefaultView, "Reset To View");
             String[] alerts = Constants.alertId.split(",");
             for (int i = 0; i < alerts.length; i++) {
                 Element.enterText(AllCasesPage.inputFilterAlertId, "Alert Id Filter box", alerts[i]);
-                while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+                while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
                     Element.waitFor(1000);
                 }
                 String unlinkedalertId = Element.getText(AllAlertsPage.tableCellAlertId);
@@ -907,7 +907,7 @@ public class AllAlertsPageComponents extends Common {
                 JavascriptExecutor executor = (JavascriptExecutor) driver;
                 executor.executeScript("arguments[0].click();", element);
                 Element.waitFor(16000);
-                if (!Element.isDisplayed(AllCasesPage.imgButtonUnlinkAlert)) {
+                if (!Element.IsDisplayed(AllCasesPage.imgButtonUnlinkAlert)) {
                     if (alerts[i].equals(unlinkedalertId)) {
                         Allure.step("Alert " + unlinkedalertId + " is unlinked  from the current case");
                     }
@@ -925,7 +925,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.buttonLinkToExistingCaseMass, "Link To Existing Case");
         Element.enterText(AllCasesPage.inputCaseId, "Case ID", "%C%");
         Element.click(AllCasesPage.searchButton, "Search");
-        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Element.scrolldown();
@@ -937,13 +937,13 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Link Alert to existing case \"([^\\\"]*)\"$")
     public void linkAlertToExistingCase(String successMessage) throws InterruptedException {
-        if (Element.isDisplayed(AllAlertsPage.buttonUnlink)) {
+        if (Element.IsDisplayed(AllAlertsPage.buttonUnlink)) {
             unlinkAlertFromCase();
         }
         String actualStatus = Element.getText(AllAlertsPage.tabAlertKeyActions).split(":")[0];
         if (actualStatus.equals("New")) {
             CreateAlertPageComponents a = new CreateAlertPageComponents();
-            a.assignAlert("AutomationUAT SupervisorUK");
+            a.AssignAlert("AutomationUAT SupervisorUK");
         }
         Actions action = new Actions(driver);
         WebElement collapsibleBtn = AllAlertsPage.tabAlertKeyActions;
@@ -952,7 +952,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.buttonLinkToExistingCase, "Link To Existing Case");
         Element.enterText(AllCasesPage.inputCaseId, "Case ID", "%C%");
         Element.click(AllCasesPage.searchButton, "Search");
-        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Element.scrolldown();
@@ -965,11 +965,11 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Link my Alert to existing case \"([^\\\"]*)\"$")
     public void linkMyAlertsToExistingCase(String caseId) throws IOException, ParseException, Throwable {
-        List<WebElement> myalerts = Element.getListOfAllElements(AllAlertsPage.tableCellStatus);
-        List<WebElement> checkbox = Element.getListOfAllElements(AllAlertsPage.tableCellCheckbox);
-        List<WebElement> alertId = Element.getListOfAllElements(AllAlertsPage.tableCellAlertId1);
-        List<WebElement> consentStatus = Element.getListOfAllElements(AllAlertsPage.tableCellConsentStatus);
-        List<WebElement> Lock = Element.getListOfAllElements(AllAlertsPage.lockSymbol);
+        List<WebElement> myalerts = Element.GetListOfAllElements(AllAlertsPage.tableCellStatus);
+        List<WebElement> checkbox = Element.GetListOfAllElements(AllAlertsPage.tableCellCheckbox);
+        List<WebElement> alertId = Element.GetListOfAllElements(AllAlertsPage.tableCellAlertId1);
+        List<WebElement> consentStatus = Element.GetListOfAllElements(AllAlertsPage.tableCellConsentStatus);
+        List<WebElement> Lock = Element.GetListOfAllElements(AllAlertsPage.lockSymbol);
         int locksize = Lock.size();
         boolean val = false;
         WebElement newEle;
@@ -1007,7 +1007,7 @@ public class AllAlertsPageComponents extends Common {
             Element.enterText(AllCasesPage.inputCaseId, "Case ID", caseId);
         }
         Element.click(AllCasesPage.searchButton, "Search");
-        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         String id = Element.getText(AllCasesPage.tableColumnSelectCase).split(":")[1];
@@ -1018,7 +1018,7 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Link my Alerts to existing case consent \"([^\"]*)\"$")
     public void linkMyAlertsToExistingCaseConsent(String id) throws Throwable {
-        if (Element.isDisplayed(AllAlertsPage.buttonUnlink)) {
+        if (Element.IsDisplayed(AllAlertsPage.buttonUnlink)) {
             unlinkAlertFromCase();
         }
         WebDriverWait wait = new WebDriverWait(driver, (60));
@@ -1036,13 +1036,13 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Link Alert to current case \"([^\\\"]*)\"$")
     public void linkAlertToCurrentCase(String successMessage) throws InterruptedException {
-        if (Element.isDisplayed(AllAlertsPage.buttonUnlink)) {
+        if (Element.IsDisplayed(AllAlertsPage.buttonUnlink)) {
             unlinkAlertFromCase();
         }
         String actualStatus = Element.getText(AllAlertsPage.tabAlertKeyActions).split(":")[0];
         if (actualStatus.equals("New")) {
             CreateAlertPageComponents a = new CreateAlertPageComponents();
-            a.assignAlert("AutomationUAT SupervisorUK");
+            a.AssignAlert("AutomationUAT SupervisorUK");
         }
         Actions action = new Actions(driver);
         WebElement collapsibleBtn = AllAlertsPage.tabAlertKeyActions;
@@ -1057,10 +1057,10 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Link my Alert to current case$")
     public void linkMyAlertToCurrentCase() throws InterruptedException {
-        List<WebElement> myalerts = Element.getListOfAllElements(AllAlertsPage.tableCellStatus);
-        List<WebElement> checkbox = Element.getListOfAllElements(AllAlertsPage.tableCellCheckbox);
-        List<WebElement> alertId = Element.getListOfAllElements(AllAlertsPage.tableCellAlertId1);
-        List<WebElement> consentStatus = Element.getListOfAllElements(AllAlertsPage.tableCellConsentStatus);
+        List<WebElement> myalerts = Element.GetListOfAllElements(AllAlertsPage.tableCellStatus);
+        List<WebElement> checkbox = Element.GetListOfAllElements(AllAlertsPage.tableCellCheckbox);
+        List<WebElement> alertId = Element.GetListOfAllElements(AllAlertsPage.tableCellAlertId1);
+        List<WebElement> consentStatus = Element.GetListOfAllElements(AllAlertsPage.tableCellConsentStatus);
         boolean val = false;
         WebElement newEle;
         int x;
@@ -1088,7 +1088,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.buttonLinkToCurrentCaseMass, "Link selected alert(s) to the current case");
         Element.enterText(AllAlertsPage.textAreaComment, "comments", "Test Comments");
         Element.click(AllAlertsPage.buttonSave, "save");
-        if (Element.isDisplayed(AllAlertsPage.imgButtonCurrentAlerts)) {
+        if (Element.IsDisplayed(AllAlertsPage.imgButtonCurrentAlerts)) {
             Element.click(AllAlertsPage.imgButtonCurrentAlerts, "Open Current Alerts tabt");
         }
         Element.enterText(AllCasesPage.inputFilterAlertId, "Alert ID", Constants.alertId);
@@ -1107,9 +1107,9 @@ public class AllAlertsPageComponents extends Common {
         actions.sendKeys(Keys.ESCAPE);
         actions.build().perform();
         Element.waitFor(2000);
-        List<WebElement> myalerts = Element.getListOfAllElements(AllAlertsPage.tableCellStatus);
-        List<WebElement> checkbox = Element.getListOfAllElements(AllAlertsPage.tableCellCheckbox);
-        List<WebElement> alertId = Element.getListOfAllElements(AllAlertsPage.tableCellRelatedAlertsAlertId);
+        List<WebElement> myalerts = Element.GetListOfAllElements(AllAlertsPage.tableCellStatus);
+        List<WebElement> checkbox = Element.GetListOfAllElements(AllAlertsPage.tableCellCheckbox);
+        List<WebElement> alertId = Element.GetListOfAllElements(AllAlertsPage.tableCellRelatedAlertsAlertId);
         for (int i = 0; i < myalerts.size(); i++) {
             String status = myalerts.get(i).getText();
             if (status.equals("Triage") || status.equals("To Be Investigated") || status.equals("New")) {
@@ -1122,7 +1122,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.buttonLinkToCurrentCaseMass, "Link selected alert(s) to the current case");
         Element.enterText(AllAlertsPage.textAreaComment, "comments", "Test Comments");
         Element.click(AllAlertsPage.buttonSave, "save");
-        if (Element.isDisplayed(AllAlertsPage.imgButtonCurrentAlerts)) {
+        if (Element.IsDisplayed(AllAlertsPage.imgButtonCurrentAlerts)) {
             Element.click(AllAlertsPage.imgButtonCurrentAlerts, "Open Current Alerts tab");
         }
         Element.waitFor(3000);
@@ -1133,7 +1133,7 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Unlink Alert from case$")
     public void unlinkAlertFromCase() throws InterruptedException {
-        if (Element.isDisplayed(AllAlertsPage.buttonUnlink)) {
+        if (Element.IsDisplayed(AllAlertsPage.buttonUnlink)) {
             Element.javaScriptClick(AllAlertsPage.buttonUnlink, "unlink button");
             Element.enterText(AllAlertsPage.textAreaComment, "Comments", "unlinking if it is linked to the case");
             Element.click(AllAlertsPage.buttonSave, "Save Button");
@@ -1167,7 +1167,7 @@ public class AllAlertsPageComponents extends Common {
             Element.enterText(AllAlertsPage.inputCustomerIdFilterBox, "Customer ID", customerId);
             Element.waitForProcessingPopup();
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonLinkCustomerToAlert)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonLinkCustomerToAlert)) {
                 Allure.step("Link icon is not shown");
             } else {
                 fail("Link icon is shown");
@@ -1192,7 +1192,7 @@ public class AllAlertsPageComponents extends Common {
             Element.waitForProcessingPopup();
             Element.verifyText(CustomersPage.tableCellCustomerId, "Customer ID", customerId);
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonLinkCustomerToAlert)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonLinkCustomerToAlert)) {
                 Allure.step("Link icon is not shown");
             } else {
                 fail("Link icon is shown");
@@ -1218,7 +1218,7 @@ public class AllAlertsPageComponents extends Common {
             Element.waitFor(4000);
             Element.verifyText(CustomersPage.tableCellCustomerId, "Customer ID", customerId);
         } else {
-            if (Element.isDisplayed(AllAlertsPage.imgButtonLinkCustomerTreeViewDisabled)) {
+            if (Element.IsDisplayed(AllAlertsPage.imgButtonLinkCustomerTreeViewDisabled)) {
                 Allure.step("Link icon is disabled");
             } else {
                 fail("Link icon is not disabled");
@@ -1233,7 +1233,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.imgButtonSubjectsDropdown, "Subjects");
         Element.click(AllAlertsPage.listDropdownCustomers, "Customers");
         {
-            if (Element.isDisplayed(AllAlertsPage.imgButtonLinkCustomerTreeViewDisabled)) {
+            if (Element.IsDisplayed(AllAlertsPage.imgButtonLinkCustomerTreeViewDisabled)) {
                 Allure.step("Link icon is disabled");
             } else {
                 fail("Link icon is not disabled");
@@ -1249,7 +1249,7 @@ public class AllAlertsPageComponents extends Common {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
-            if (Element.isDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
+            if (Element.IsDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
                 String main = Element.getText(AllAlertsPage.tableCellMakeMainCustomer);
                 if (main.equals("Make Main") && !main.equals("Yes")) {
                     Element.click(AllAlertsPage.tableCellMakeMainCustomer, "Make Main");
@@ -1260,7 +1260,7 @@ public class AllAlertsPageComponents extends Common {
                 Allure.step("Customer Already Main customer for this alert");
             }
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
+            if (!Element.IsDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
                 Allure.step("Make Main hyperlink is not shown or disabled");
             } else {
                 fail("Make Main hyperlink is shown or enabled");
@@ -1273,7 +1273,7 @@ public class AllAlertsPageComponents extends Common {
         Element.javaScriptClick(AllAlertsPage.imgButtonSubjectsDropdown, "Subjects");
         Element.javaScriptClick(AllAlertsPage.listDropdownCustomers, "Customers");
         {
-            if (!Element.isDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
+            if (!Element.IsDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
                 Allure.step("Make Main hyperlink is not shown or disabled");
             } else {
                 fail("Make Main hyperlink is shown or enabled");
@@ -1297,7 +1297,7 @@ public class AllAlertsPageComponents extends Common {
             }
             Element.verifyTextContains(AllCasesPage.labelSuccessMessage, "Success Message", successMessage);
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
+            if (!Element.IsDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
                 Allure.step("Make Main hyperlink is not shown or disabled for \"+Constants.CurrentUserRole");
             } else {
                 fail("Make Main hyperlink is shown or enabled for  \"+Constants.CurrentUserRole");
@@ -1310,7 +1310,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.imgButtonSubjectsDropdown, "Subjects");
         Element.click(AllAlertsPage.listDropdownEmployees, "Employees");
         {
-            if (!Element.isDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
+            if (!Element.IsDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
                 Allure.step("Make Main hyperlink is not shown or disabled for \"+Constants.CurrentUserRole");
             } else {
                 fail("Make Main hyperlink is shown or enabled for  \"+Constants.CurrentUserRole");
@@ -1351,7 +1351,7 @@ public class AllAlertsPageComponents extends Common {
             executor.executeScript("arguments[0].click();", element);
             Thread.sleep(5000);
         } else {
-            if (Element.isDisplayed(AllAlertsPage.imgButtonUnlinkDisabled)) {
+            if (Element.IsDisplayed(AllAlertsPage.imgButtonUnlinkDisabled)) {
                 Allure.step("unlink icon is not shown or disabled for \"+Constants.CurrentUserRole");
             } else {
                 fail("unlink icon is shown or enabled for  \"+Constants.CurrentUserRole");
@@ -1367,7 +1367,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.listDropdownCustomers, "Customers");
         Element.waitForProcessingPopup();
         {
-            if (Element.isDisplayed(AllAlertsPage.imgButtonUnlinkDisabled)) {
+            if (Element.IsDisplayed(AllAlertsPage.imgButtonUnlinkDisabled)) {
                 Allure.step("unlink icon is not shown or disabled for \"+Constants.CurrentUserRole");
             } else {
                 fail("unlink icon is shown or enabled for  \"+Constants.CurrentUserRole");
@@ -1392,7 +1392,7 @@ public class AllAlertsPageComponents extends Common {
             Element.enterText(AllAlertsPage.inputEmplopyeeIdFilterBox, "Customer ID", employeeId);
             Element.verifyText(AllAlertsPage.tableCellEmployeeId, "Employee ID", employeeId);
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonLinkEmployeesToAlert)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonLinkEmployeesToAlert)) {
                 Allure.step("Link icon is disabled/not shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Link icon is not disabled for  \"+Constants.CurrentUserRole");
@@ -1408,7 +1408,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.listDropdownEmployees, "Employees");
         Element.waitForProcessingPopup();
         {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonLinkEmployeesToAlert)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonLinkEmployeesToAlert)) {
                 Allure.step("Link icon is disabled/not shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Link icon is not disabled for  \"+Constants.CurrentUserRole");
@@ -1429,13 +1429,13 @@ public class AllAlertsPageComponents extends Common {
             Element.waitFor(2000);
             Element.verifyText(AllAlertsPage.tableCellEmployeeId, "Employee ID", employeeId);
             Element.javaScriptClick(AllAlertsPage.imgButtonUnlink, "unlink");
-            if (!Element.isDisplayed(AllAlertsPage.tableCellEmployeeId)) {
+            if (!Element.IsDisplayed(AllAlertsPage.tableCellEmployeeId)) {
                 Allure.step("Employee " + employeeId + "successfully unlinked from the alert");
             } else {
                 fail("Employee " + employeeId + "not successfully unlinked from the alert");
             }
         } else {
-            if (Element.isDisplayed(AllAlertsPage.imgButtonUnlinkDisabled)) {
+            if (Element.IsDisplayed(AllAlertsPage.imgButtonUnlinkDisabled)) {
                 Allure.step("unlink icon is disabled/not shown");
             } else {
                 fail("unlink icon is not disabled");
@@ -1450,7 +1450,7 @@ public class AllAlertsPageComponents extends Common {
         Element.javaScriptClick(AllAlertsPage.imgButtonSubjectsDropdown, "Subjects");
         Element.click(AllAlertsPage.listDropdownEmployees, "Employees");
         {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonLinkEmployeesToAlert)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonLinkEmployeesToAlert)) {
                 Allure.step("unlink icon is disabled/not shown");
             } else {
                 fail("unlink icon is not disabled");
@@ -1474,11 +1474,11 @@ public class AllAlertsPageComponents extends Common {
             Element.click(AccountsPage.tableCellAccountId1, "Account Number");
             Element.verifyTextContains(AllCasesPage.labelSuccessMessage, "Success Message", successMessage);
             Element.enterText(AllAlertsPage.inputAccountFilterBox, "Account Number", accountNumber);
-            while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+            while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
                 Element.waitFor(1000);
             }
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonLinkAccountToAlert)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonLinkAccountToAlert)) {
                 Allure.step("\"Link icon is not shown");
             } else {
                 fail("Link icon is shown");
@@ -1493,7 +1493,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.imgButtonEntitiesDropdown, "Entities");
         Element.click(AllAlertsPage.listDropdownAccounts, "Accounts");
         {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonLinkAccountToAlert)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonLinkAccountToAlert)) {
                 Allure.step("\"Link icon is not shown");
             } else {
                 fail("Link icon is shown");
@@ -1518,7 +1518,7 @@ public class AllAlertsPageComponents extends Common {
             Element.click(TransactionsPage.imgButtonLinkToCurrentAlert, "Link to current Alert");
             Element.verifyText(AllCasesPage.labelSuccessMessage, "Success Message", successMessage);
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonLinkTransactionToAlert)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonLinkTransactionToAlert)) {
                 Allure.step("Link icon is not shown");
             } else {
                 fail("Link icon is shown");
@@ -1533,7 +1533,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.imgButtonEntitiesDropdown, "Entities");
         Element.click(AllAlertsPage.listDropdownTransactions, "Transactions");
         {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonLinkTransactionToAlert)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonLinkTransactionToAlert)) {
                 Allure.step("Link icon is not shown");
             } else {
                 fail("Link icon is shown");
@@ -1561,7 +1561,7 @@ public class AllAlertsPageComponents extends Common {
             Element.verifyText(CreateAlertPage.labelSuccess, "Verify Alert creation",
                     "CFG-20009 - Workflow action completed.");
         } else {
-            if (Element.isEnabled(AccountsPage.disableLinkToNewAlert)) {
+            if (Element.IsEnabled(AccountsPage.disableLinkToNewAlert)) {
                 Allure.step("Link icon is disabled shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Link icon is not disabled for  \"+Constants.CurrentUserRole");
@@ -1594,7 +1594,7 @@ public class AllAlertsPageComponents extends Common {
         Element.javaScriptClick(AllAlertsPage.listDropdownTransactions, "Transactions");
         Element.waitForProcessingPopup();
         {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonLinkTransactionToAlert)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonLinkTransactionToAlert)) {
                 Allure.step("unlink icon is not shown or disabled for \"+Constants.CurrentUserRole");
             } else {
                 fail("unlink icon is shown or enabled for  \"+Constants.CurrentUserRole");
@@ -1611,7 +1611,7 @@ public class AllAlertsPageComponents extends Common {
         String[] accounts = Constants.accounts.split("\\|");
         for (int i = 0; i < accounts.length; i++) {
             Element.enterText(AllAlertsPage.inputAccountFilterBox, "Account ID", accounts[i]);
-            while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+            while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
                 Element.waitFor(1000);
             }
             Element.verifyText(AccountsPage.tableCellAccountId1, "Account ID", accounts[i]);
@@ -1640,7 +1640,7 @@ public class AllAlertsPageComponents extends Common {
         Element.javaScriptClick(AllAlertsPage.listDropdownAccounts1, "Accounts");
         Element.waitForProcessingPopup();
         {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonLinkAccountToAlert)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonLinkAccountToAlert)) {
                 Allure.step("unlink icon is not shown or disabled for \"+Constants.CurrentUserRole");
             } else {
                 fail("unlink icon is shown or enabled for  \"+Constants.CurrentUserRole");
@@ -1676,7 +1676,7 @@ public class AllAlertsPageComponents extends Common {
             Element.click(AssociatedPartiesPage.tableCellName, "Associated Party Name");
             Element.verifyTextContains(AllCasesPage.labelSuccessMessage, "Success Message", successMessage);
         } else {
-            if (Element.isDisplayed(AllAlertsPage.imgButtonLinkDisabled)) {
+            if (Element.IsDisplayed(AllAlertsPage.imgButtonLinkDisabled)) {
                 Allure.step("Link icon is disabled shown for " + Constants.currentUserRole);
             } else {
                 fail("Link icon is not disabled for " + Constants.currentUserRole);
@@ -1692,7 +1692,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.listDropdownOtherAssociatedParties, "Other Associated Parties");
         Element.waitForProcessingPopup();
         {
-            if (Element.isDisplayed(AllAlertsPage.imgButtonLinkDisabled)) {
+            if (Element.IsDisplayed(AllAlertsPage.imgButtonLinkDisabled)) {
                 Allure.step("Link icon is disabled shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Link icon is not disabled for  \"+Constants.CurrentUserRole");
@@ -1720,7 +1720,7 @@ public class AllAlertsPageComponents extends Common {
             Element.verifyText(CreateAlertPage.labelSuccess, "Verify Alert creation",
                     "CFG-20009 - Workflow action completed.");
         } else {
-            if (Element.isEnabled(AccountsPage.disableLinkToNewAlert)) {
+            if (Element.IsEnabled(AccountsPage.disableLinkToNewAlert)) {
                 Allure.step("Link icon is disabled shown for \"+Constants.CurrentUserRole");
 
             } else {
@@ -1767,7 +1767,7 @@ public class AllAlertsPageComponents extends Common {
         String[] parties = Constants.associatedPartyName.split(",");
         for (int i = 0; i < parties.length; i++) {
             Element.enterText(AllAlertsPage.inputAssociatedPartyNameFilterBox, "Associated Party Name", parties[i]);
-            while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+            while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
                 Element.waitFor(1000);
             }
             Element.verifyText(AssociatedPartiesPage.tableCellName, "Associated Parties", parties[i]);
@@ -1779,7 +1779,7 @@ public class AllAlertsPageComponents extends Common {
         String status = Element.getText(AllAlertsPage.tabAlertKeyActions).split(":")[0];
         if (status.equals("Alert QA") || status.equals("Under Investigation")) {
             if (Constants.currentUserRole.equals("QualityCheckingUK") || Constants.currentUserRole.equals("InvestigatorL2UK")) {
-                if (Element.isDisplayed(AllAlertsPage.buttonClose)) {
+                if (Element.IsDisplayed(AllAlertsPage.buttonClose)) {
                     Element.click(AllAlertsPage.buttonClose, "Close ");
                     Element.enterText(AllAlertsPage.textAreaComment, "Coomments", "Closing this to test the close ");
                     Element.select(AllAlertsPage.dropdownReason, "Reason", "Decision agreed following QA Review");
@@ -1791,7 +1791,7 @@ public class AllAlertsPageComponents extends Common {
                 }
             }
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.buttonClose)) {
+            if (!Element.IsDisplayed(AllAlertsPage.buttonClose)) {
                 Allure.step("Close button not shown to the user");
             } else {
                 fail("Close button  shown to the user");
@@ -1822,7 +1822,7 @@ public class AllAlertsPageComponents extends Common {
             if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                     || Constants.currentUserRole.equals("SupervisorUK")
                     || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
-                List<WebElement> associatedparties = Element.getListOfAllElements(AssociatedPartiesPage.tableCellName1);
+                List<WebElement> associatedparties = Element.GetListOfAllElements(AssociatedPartiesPage.tableCellName1);
                 Element.enterText(AllAlertsPage.inputAssociatedPartyNameFilterBox, "Associated Party Name",
                         associatedPartyName);
                 Element.waitForProcessingPopup();
@@ -1831,9 +1831,9 @@ public class AllAlertsPageComponents extends Common {
                 int oldcountofassociatedparties = associatedparties.size();
                 int newcountofassociatedparties = 0;
                 Element.waitForProcessingPopup();
-                if (Element.isDisplayed(AssociatedPartiesPage.tableCellName)) {
+                if (Element.IsDisplayed(AssociatedPartiesPage.tableCellName)) {
                     List<WebElement> newassociatedparties = Element
-                            .getListOfAllElements(AssociatedPartiesPage.tableCellName1);
+                            .GetListOfAllElements(AssociatedPartiesPage.tableCellName1);
                     newcountofassociatedparties = newassociatedparties.size();
                 }
                 if (newcountofassociatedparties < oldcountofassociatedparties) {
@@ -1843,7 +1843,7 @@ public class AllAlertsPageComponents extends Common {
                     fail("Associated Party " + associatedPartyName + " not successfully unlinked from the alert");
                 }
             } else {
-                if (Element.isDisplayed(AllAlertsPage.imgButtonUnlinkDisabled)) {
+                if (Element.IsDisplayed(AllAlertsPage.imgButtonUnlinkDisabled)) {
                     Allure.step("unlink icon is not shown or disabled for " + Constants.currentUserRole);
                 } else {
                     fail("unlink icon is shown or enabled for  " + Constants.currentUserRole);
@@ -1860,7 +1860,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.listDropdownOtherAssociatedParties, "Other Associated Parties");
         Element.waitForProcessingPopup();
         {
-            if (Element.isDisplayed(AllAlertsPage.imgButtonUnlinkDisabled)) {
+            if (Element.IsDisplayed(AllAlertsPage.imgButtonUnlinkDisabled)) {
                 Allure.step("unlink icon is not shown or disabled for \"+Constants.CurrentUserRole");
             } else {
                 fail("unlink icon is shown or enabled for  \"+Constants.CurrentUserRole");
@@ -1870,14 +1870,14 @@ public class AllAlertsPageComponents extends Common {
 
     @Then("^Reopen Alert$")
     public void reopenAlert() throws InterruptedException {
-        if (Element.isDisplayed(AllAlertsPage.linkToolbarAlertId)) {
+        if (Element.IsDisplayed(AllAlertsPage.linkToolbarAlertId)) {
             Element.click(AllAlertsPage.linkToolbarAlertId, "Link AlertID");
         }
         String status = Element.getText(AllAlertsPage.valAlertKeyActions).split(":")[0];
         if (status.equals("Closed Non Suspicious")) {
             if (Constants.currentUserRole.equals("FrontLineManagerUK")
                     || Constants.currentUserRole.equals("TeamManagerUK")) {
-                if (Element.isDisplayed(AllAlertsPage.buttonReopen)) {
+                if (Element.IsDisplayed(AllAlertsPage.buttonReopen)) {
                     Element.click(AllAlertsPage.buttonReopen, "Reopen ");
                     Element.enterText(AllAlertsPage.textAreaComment, "Comments",
                             "Reopening this to test the reopen feature");
@@ -1889,7 +1889,7 @@ public class AllAlertsPageComponents extends Common {
             } else if (Constants.currentUserRole.equals("InvestigatorL1UK")
                     || Constants.currentUserRole.equals("InvestigatorL2UK")
                     || Constants.currentUserRole.equals("SupervisorUK")) {
-                if (Element.isDisplayed(AllAlertsPage.buttonReopen)) {
+                if (Element.IsDisplayed(AllAlertsPage.buttonReopen)) {
                     fail("ReOpen button shown to the user");
                 } else {
                     Allure.step("ReOpen button not shown to the user");
@@ -1897,7 +1897,7 @@ public class AllAlertsPageComponents extends Common {
             }
         } else if (status.equals("Alert QA")) {
             if (Constants.currentUserRole.equals("QualityCheckingUK")) {
-                if (Element.isDisplayed(AllAlertsPage.buttonReopen)) {
+                if (Element.IsDisplayed(AllAlertsPage.buttonReopen)) {
                     Element.click(AllAlertsPage.buttonReopen, "Reopen ");
                     Element.enterText(AllAlertsPage.textAreaComment, "Comments",
                             "Reopening this to test the reopen feature");
@@ -1910,7 +1910,7 @@ public class AllAlertsPageComponents extends Common {
                 }
             } else if (Constants.currentUserRole.equals("FrontLineManagerUK")
                     || Constants.currentUserRole.equals("TeamManagerUK")) {
-                if (Element.isDisplayed(AllAlertsPage.buttonReopen)) {
+                if (Element.IsDisplayed(AllAlertsPage.buttonReopen)) {
                     fail("ReOpen button shown to the user");
                 } else {
                     Allure.step("ReOpen button not shown to the user");
@@ -1945,7 +1945,7 @@ public class AllAlertsPageComponents extends Common {
     @Then("^Search Alert by case name \"([^\\\"]*)\"$")
     public void searchAlertByCaseName(String caseName) throws InterruptedException {
         Element.click(AllAlertsPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
             Element.click(AllAlertsPage.plusButtonLinkedTo, "Plus button");
         }
         Element.enterText(AllAlertsPage.inputCaseName, "Case Name", caseName);
@@ -1959,7 +1959,6 @@ public class AllAlertsPageComponents extends Common {
             Allure.step("Click Customer Name");
             String name = Element.getTextByValue(CreateCasePage.inputCaseName);
             if (caseName.equals(name)) {
-                //empty block
             } else {
                 alertFound = false;
             }
@@ -1976,13 +1975,13 @@ public class AllAlertsPageComponents extends Common {
 
     @Then("^Edit Alert$")
     public void editAlert() {
-        String date = Get.getFutureDateOnly();
+        String date = Get.GetFutureDateOnly();
         if (Constants.alertId.contains("ASM")) {
             Element.click(AllAlertsPage.linkAlertManagement, "Alert Management");
             Element.enterText(AllAlertsPage.inputDueDate, "Due Date", date);
             Element.click(AllAlertsPage.buttonSaveAlertDetails, "Save");
             String editedDuedate = Element.getTextByValue(AllAlertsPage.inputDueDate);
-            if (editedDuedate.equals(Get.getFutureDate())) {
+            if (editedDuedate.equals(Get.GetFutureDate())) {
                 Allure.step("Due date updated successfully");
             } else {
                 fail("Due date not updated successfully");
@@ -2033,7 +2032,7 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Search my Alerts by status \"([^\\\"]*)\"$")
     public void searchMyAlertsByStatus(String alertStatus) throws InterruptedException {
-        if (Element.isDisplayed(AllAlertsPage.minMaxButtonSearchMyAlerts1)) {
+        if (Element.IsDisplayed(AllAlertsPage.minMaxButtonSearchMyAlerts1)) {
             Element.click(AllAlertsPage.minMaxButtonSearchMyAlerts1, "Maximize icon");
         }
         Element.click(AllAlertsPage.buttonClear, "Clear");
@@ -2046,9 +2045,9 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Select Alert from My Alerts$")
     public void selectAlertFromMyAlerts() throws InterruptedException {
-        List<WebElement> myAlerts = Element.getListOfAllElements(AllAlertsPage.tableCellStatus);
-        List<WebElement> checkbox = Element.getListOfAllElements(AllAlertsPage.tableCellCheckbox);
-        List<WebElement> alertId = Element.getListOfAllElements(AllAlertsPage.tableCellAlertId1);
+        List<WebElement> myAlerts = Element.GetListOfAllElements(AllAlertsPage.tableCellStatus);
+        List<WebElement> checkbox = Element.GetListOfAllElements(AllAlertsPage.tableCellCheckbox);
+        List<WebElement> alertId = Element.GetListOfAllElements(AllAlertsPage.tableCellAlertId1);
         for (int i = 0; i < myAlerts.size(); i++) {
             String status = myAlerts.get(i).getText();
             if (!status.equals("Linked") && !status.equals("Linked")) {
@@ -2061,11 +2060,11 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Select three Alerts \"([^\\\"]*)\"$")
     public void selectThreeAlerts(String alertId) {
-        List<WebElement> checkboxList = Element.getListOfAllElements(AllAlertsPage.tableCellCheckbox);
-        List<WebElement> alertIdList = Element.getListOfAllElements(AllAlertsPage.tableCellAlertId1);
-        List<WebElement> consentStatus = Element.getListOfAllElements(AllAlertsPage.tableCellConsentStatus);
+        List<WebElement> checkboxList = Element.GetListOfAllElements(AllAlertsPage.tableCellCheckbox);
+        List<WebElement> alertIdList = Element.GetListOfAllElements(AllAlertsPage.tableCellAlertId1);
+        List<WebElement> consentStatus = Element.GetListOfAllElements(AllAlertsPage.tableCellConsentStatus);
         try {
-            List<WebElement> Lock = Element.getListOfAllElements(AllAlertsPage.lockSymbol);
+            List<WebElement> Lock = Element.GetListOfAllElements(AllAlertsPage.lockSymbol);
             String[] split = alertId.split(",");
             int locksize = Lock.size();
         } catch (Exception e) {
@@ -2105,8 +2104,8 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Select one Alert \"([^\\\"]*)\"$")
     public void selectOneAlert(String alertId) {
-        List<WebElement> checkboxList = Element.getListOfAllElements(AllAlertsPage.tableCellCheckbox);
-        List<WebElement> alertIdList = Element.getListOfAllElements(AllAlertsPage.tableCellAlertId1);
+        List<WebElement> checkboxList = Element.GetListOfAllElements(AllAlertsPage.tableCellCheckbox);
+        List<WebElement> alertIdList = Element.GetListOfAllElements(AllAlertsPage.tableCellAlertId1);
         Constants.alertId = "";
         for (int i = 0; i < 2; i++) {
             String id = alertIdList.get(i).getText();
@@ -2154,7 +2153,7 @@ public class AllAlertsPageComponents extends Common {
             Element.verifyText(CreateAlertPage.labelSuccess, "Workflow Action",
                     "CFG-20009 - Workflow action completed.");
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonSendNotification)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonSendNotification)) {
                 Allure.step("Notification icon is not shown \"+Constants.CurrentUserRole");
             } else {
                 fail("Notification icon is shown to \"+Constants.CurrentUserRole");
@@ -2178,7 +2177,7 @@ public class AllAlertsPageComponents extends Common {
                     Constants.notificationMessage);
             Element.click(NotificationPage.buttonSend, "Send");
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonSendNotification)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonSendNotification)) {
                 Allure.step("Notification icon is not shown \"+Constants.CurrentUserRole");
             } else {
                 fail("Notification icon is shown to \"+Constants.CurrentUserRole");
@@ -2202,7 +2201,7 @@ public class AllAlertsPageComponents extends Common {
                     Constants.notificationMessage);
             Element.click(NotificationPage.buttonSend, "Send");
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonSendNotification)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonSendNotification)) {
                 Allure.step("Notification icon is not shown \"+Constants.CurrentUserRole");
             } else {
                 fail("Notification icon is shown to \"+Constants.CurrentUserRole");
@@ -2226,7 +2225,7 @@ public class AllAlertsPageComponents extends Common {
                     Constants.notificationMessage);
             Element.click(NotificationPage.buttonSend, "Send");
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonSendNotification)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonSendNotification)) {
                 Allure.step("Notification icon is not shown \"+Constants.CurrentUserRole");
             } else {
                 fail("Notification icon is shown to \"+Constants.CurrentUserRole");
@@ -2237,7 +2236,7 @@ public class AllAlertsPageComponents extends Common {
     @Then("^Send notification other user$")
     public void sendNotificationOtherUser() throws InterruptedException {
         {
-            if (!Element.isDisplayed(AllAlertsPage.imgButtonSendNotification)) {
+            if (!Element.IsDisplayed(AllAlertsPage.imgButtonSendNotification)) {
                 Allure.step("Notification icon is not shown \"+Constants.CurrentUserRole");
             } else {
                 fail("Notification icon is shown to \"+Constants.CurrentUserRole");
@@ -2250,7 +2249,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(HomePage.buttonRefresh1, "Refresh");
         Element.click(NotificationPage.imgButtonMyNotifications, "My Notifications ");
         List<WebElement> notificationTexts = Element
-                .getListOfAllElements(NotificationPage.tableCellNotificationText1);
+                .GetListOfAllElements(NotificationPage.tableCellNotificationText1);
         boolean received = true;
         for (int i = 0; i < notificationTexts.size(); i++) {
             String text = notificationTexts.get(i).getText();
@@ -2285,7 +2284,7 @@ public class AllAlertsPageComponents extends Common {
                 fail("Linked As Value not changed to Referential Information");
             }
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.buttonLinkedAsSaveButton)) {
+            if (!Element.IsDisplayed(AllAlertsPage.buttonLinkedAsSaveButton)) {
                 Allure.step("Save button is not shown or disabled for \"+Constants.CurrentUserRole");
             } else {
                 fail("Save button is shown or enabled for  \"+Constants.CurrentUserRole");
@@ -2314,7 +2313,7 @@ public class AllAlertsPageComponents extends Common {
                 fail("Linked As Value not changed to Referential Information");
             }
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.buttonLinkedAsSaveButton)) {
+            if (!Element.IsDisplayed(AllAlertsPage.buttonLinkedAsSaveButton)) {
                 Allure.step("Save button is not shown or disabled for \"+Constants.CurrentUserRole");
             } else {
                 fail("Save button is shown or enabled for  \"+Constants.CurrentUserRole");
@@ -2331,7 +2330,7 @@ public class AllAlertsPageComponents extends Common {
         Element.waitForProcessingPopup();
         Element.click(AllAlertsPage.tableCellLinkedAsBubble, "Linked As Column bubble");
         {
-            if (!Element.isDisplayed(AllAlertsPage.buttonLinkedAsSaveButton)) {
+            if (!Element.IsDisplayed(AllAlertsPage.buttonLinkedAsSaveButton)) {
                 Allure.step("Save button is not shown or disabled for \"+Constants.CurrentUserRole");
             } else {
                 fail("Save button is shown or enabled for  \"+Constants.CurrentUserRole");
@@ -2359,7 +2358,7 @@ public class AllAlertsPageComponents extends Common {
                 fail("Linked As Value not changed to Referential Information");
             }
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.buttonLinkedAsSaveButton)) {
+            if (!Element.IsDisplayed(AllAlertsPage.buttonLinkedAsSaveButton)) {
                 Allure.step("Save button is not shown or disabled for \"+Constants.CurrentUserRole");
             } else {
                 fail("Save button is shown or enabled for  \"+Constants.CurrentUserRole");
@@ -2376,7 +2375,7 @@ public class AllAlertsPageComponents extends Common {
         Element.waitForProcessingPopup();
         Element.click(AllAlertsPage.tableCellLinkedAsBubble, "Linked As Column bubble");
         {
-            if (!Element.isDisplayed(AllAlertsPage.buttonLinkedAsSaveButton)) {
+            if (!Element.IsDisplayed(AllAlertsPage.buttonLinkedAsSaveButton)) {
                 Allure.step("Save button is not shown or disabled for \"+Constants.CurrentUserRole");
             } else {
                 fail("Save button is shown or enabled for  \"+Constants.CurrentUserRole");
@@ -2422,7 +2421,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.imgButtonSubjectsDropdown, "Subjects");
         Element.click(AllAlertsPage.listDropdownOtherAssociatedParties, "Other Associated Party");
         {
-            if (Element.isDisplayed(AssociatedPartiesPage.buttonCreateNewAssociatedPartyDisabled)) {
+            if (Element.IsDisplayed(AssociatedPartiesPage.buttonCreateNewAssociatedPartyDisabled)) {
                 Allure.step("Create Associated party button is disabled for \"+Constants.CurrentUserRole");
             } else {
                 fail("Create Associated party button is not disabled for \"+Constants.CurrentUserRole");
@@ -2443,7 +2442,7 @@ public class AllAlertsPageComponents extends Common {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK")) {
-            if (!Element.isDisplayed(TaskPage.tableCellDescription)) {
+            if (!Element.IsDisplayed(TaskPage.tableCellDescription)) {
                 AllCasesPageComponents alert = new AllCasesPageComponents();
                 description = alert.createTask("CFG-20009 - Workflow action completed.");
             } else {
@@ -2453,7 +2452,7 @@ public class AllAlertsPageComponents extends Common {
                 Element.click(TaskPage.imgButtonLinkAlert, "Link img ");
                 Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", Constants.alertId);
                 Element.click(AllAlertsPage.buttonSearch, "Search");
-                while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+                while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
                     Element.waitFor(1000);
                 }
                 String alertId = "";
@@ -2462,7 +2461,7 @@ public class AllAlertsPageComponents extends Common {
                 Element.waitFor(2000);
                 openAlert();
                 Element.click(AllAlertsPage.imgButtonTasks, "Tasks");
-                List<WebElement> tasks = Element.getListOfAllElements(TaskPage.tableCellDescription1);
+                List<WebElement> tasks = Element.GetListOfAllElements(TaskPage.tableCellDescription1);
                 boolean found = false;
                 String actualDescription = null;
                 for (int i = 0; i < tasks.size(); i++) {
@@ -2482,7 +2481,7 @@ public class AllAlertsPageComponents extends Common {
             description = Element.getText(TaskPage.tableCellDescription);
             Element.click(TaskPage.tableCellDescription, "Task Discription " + description);
             Element.click(TaskPage.linkLinkToAlerts, "Link To Alert");
-            if (!Element.isDisplayed(TaskPage.imgButtonLinkAlert)) {
+            if (!Element.IsDisplayed(TaskPage.imgButtonLinkAlert)) {
                 Allure.step("Link Alert button not shown ");
             } else {
                 fail("Link Alert button is shown to \"+Constants.CurrentUserRole");
@@ -2497,15 +2496,15 @@ public class AllAlertsPageComponents extends Common {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK")) {
-            if (!Element.isDisplayed(TaskPage.tableCellDescription)) {
+            if (!Element.IsDisplayed(TaskPage.tableCellDescription)) {
                 AllCasesPageComponents alert = new AllCasesPageComponents();
                 description = alert.createTask("CFG-20009 - Workflow action completed.");
             } else {
                 description = Element.getText(TaskPage.tableCellDescription);
                 Element.click(TaskPage.tableCellUnlink, "Unink Icon of  " + description);
                 boolean found = false;
-                if (Element.isDisplayed(TaskPage.tableCellDescription)) {
-                    List<WebElement> tasks = Element.getListOfAllElements(TaskPage.tableCellDescription1);
+                if (Element.IsDisplayed(TaskPage.tableCellDescription)) {
+                    List<WebElement> tasks = Element.GetListOfAllElements(TaskPage.tableCellDescription1);
                     String actualDescription = null;
                     for (int i = 0; i < tasks.size(); i++) {
                         actualDescription = tasks.get(i).getText();
@@ -2522,7 +2521,7 @@ public class AllAlertsPageComponents extends Common {
                 }
             }
         } else {
-            if (Element.isDisplayed(TaskPage.tableCellUnlinkDisabled)) {
+            if (Element.IsDisplayed(TaskPage.tableCellUnlinkDisabled)) {
                 Allure.step("unlink task button is disabled");
             } else {
                 fail("unlink task button is enabled");
@@ -2534,7 +2533,7 @@ public class AllAlertsPageComponents extends Common {
     public void getCustomerAccountTransactionDetailsFromAlert() {
         Element.click(AllAlertsPage.imgButtonSubjectsDropdown, "Subject Tab");
         Element.click(AllAlertsPage.listDropdownCustomers, "Customers");
-        List<WebElement> customerlist = Element.getListOfAllElements(AllAlertsPage.tableCellCustomerId1);
+        List<WebElement> customerlist = Element.GetListOfAllElements(AllAlertsPage.tableCellCustomerId1);
         for (int i = 0; i < customerlist.size(); i++) {
             if (customerlist.size() == 1) {
                 Constants.customers = customerlist.get(i).getText();
@@ -2545,7 +2544,7 @@ public class AllAlertsPageComponents extends Common {
         Allure.step("Customer IDs Captured.");
         Element.click(AllAlertsPage.imgButtonEntitiesDropdown, "Entities Tab");
         Element.click(AllAlertsPage.listDropdownAccounts, "Accounts");
-        List<WebElement> accountsList = Element.getListOfAllElements(AllAlertsPage.tableCellAccountId1);
+        List<WebElement> accountsList = Element.GetListOfAllElements(AllAlertsPage.tableCellAccountId1);
         for (int i = 0; i < accountsList.size(); i++) {
             if (accountsList.size() == 1) {
                 Constants.accounts = accountsList.get(i).getText();
@@ -2556,7 +2555,7 @@ public class AllAlertsPageComponents extends Common {
         Allure.step("Account IDs Captured.");
         Element.click(AllAlertsPage.imgButtonEntitiesDropdown, "Entities Tab");
         Element.click(AllAlertsPage.listDropdownTransactions, "Transactions");
-        List<WebElement> transactionList = Element.getListOfAllElements(AllAlertsPage.tableCellTransactionId1);
+        List<WebElement> transactionList = Element.GetListOfAllElements(AllAlertsPage.tableCellTransactionId1);
         for (int i = 0; i < transactionList.size(); i++) {
             if (transactionList.size() == 1) {
                 Constants.transactions = transactionList.get(i).getText();
@@ -2618,7 +2617,7 @@ public class AllAlertsPageComponents extends Common {
     @Then("^QA review$")
     public void qaReview() throws InterruptedException {
         if (Constants.currentUserRole.equals("QualityCheckingUK") || Constants.currentUserRole.equals("QAUK")) {
-            if (Element.isDisplayed(AllAlertsPage.buttonQaReview)) {
+            if (Element.IsDisplayed(AllAlertsPage.buttonQaReview)) {
                 try {
                     Element.click(AllAlertsPage.buttonQaReview, "QA Review ");
                     Element.enterText(AllAlertsPage.textAreaComment, "Comments",
@@ -2631,7 +2630,7 @@ public class AllAlertsPageComponents extends Common {
                 fail("QA Review button not shown to the user");
             }
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.buttonQaReview)) {
+            if (!Element.IsDisplayed(AllAlertsPage.buttonQaReview)) {
                 Allure.step("QA Review button not shown to the user " + Constants.currentUserRole);
             }
         }
@@ -2640,7 +2639,7 @@ public class AllAlertsPageComponents extends Common {
     @Then("^QA review other user$")
     public void qaReviewOtherUser() throws InterruptedException {
         {
-            if (!Element.isDisplayed(AllAlertsPage.buttonQaReview)) {
+            if (!Element.IsDisplayed(AllAlertsPage.buttonQaReview)) {
                 Allure.step("QA Review button not shown to the user");
             } else {
                 fail("QA Review button  shown to the user");
@@ -2670,14 +2669,14 @@ public class AllAlertsPageComponents extends Common {
             JavascriptExecutor executor = (JavascriptExecutor) driver;
             executor.executeScript("arguments[0].click();", element);
             Element.waitFor(6000);
-            if (!Element.isDisplayed(AccountsPage.tableCellAccountId1)
-                    && !Element.isDisplayed(AllAlertsPage.imgButtonUnlink)) {
+            if (!Element.IsDisplayed(AccountsPage.tableCellAccountId1)
+                    && !Element.IsDisplayed(AllAlertsPage.imgButtonUnlink)) {
                 Allure.step("successfully unlinked from the alert");
             } else {
                 fail("not successfully unlinked from the alert");
             }
         } else {
-            if (Element.isDisplayed(AllAlertsPage.imgButtonUnlinkDisabled)) {
+            if (Element.IsDisplayed(AllAlertsPage.imgButtonUnlinkDisabled)) {
                 Allure.step("unlink icon is not shown or disabled");
             } else {
                 fail("unlink icon is shown or enabled");
@@ -2709,19 +2708,19 @@ public class AllAlertsPageComponents extends Common {
             }
             Element.enterText(AllAlertsPage.inputAssociatedPartyNameFilterBox, "Associated Party Name",
                     Constants.associatedPartyName);
-            while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+            while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
                 Element.waitFor(1000);
             }
             Element.verifyText(AssociatedPartiesPage.tableCellName, "Associated Party Name",
                     Constants.associatedPartyName);
         } else if (Constants.currentUserRole.equals("Readonly")) {
-            if (Element.isDisplayed(AssociatedPartiesPage.buttonCreateNewAssociatedPartyDisabled)) {
+            if (Element.IsDisplayed(AssociatedPartiesPage.buttonCreateNewAssociatedPartyDisabled)) {
                 Allure.step("Create Associated party button is disabled");
             } else {
                 fail("Create Associated party button is not disabled");
             }
         } else {
-            if (Element.isDisplayed(AssociatedPartiesPage.buttonSaveDisabled)) {
+            if (Element.IsDisplayed(AssociatedPartiesPage.buttonSaveDisabled)) {
                 Allure.step("Submit button is disabled");
             } else {
                 fail("Submit button is not disabled");
@@ -2735,7 +2734,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.inputCreatedBetweenTo, "Created To Date");
         Element.click(AllAlertsPage.buttonCalendarToday, "Today");
         Element.click(AllAlertsPage.buttonSearch, "Search");
-        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Element.enterText(AllAlertsPage.tableFilterDescription, "Description", "Automation Alert%");
@@ -2779,7 +2778,7 @@ public class AllAlertsPageComponents extends Common {
                     Element.click(AllAlertsPage.buttonLinkToExistingCase, "Link To Existing Case");
                     Element.enterText(AllCasesPage.inputCaseId, "Case Identifier", caseId);
                     Element.click(AllCasesPage.searchButton, "Search");
-                    while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+                    while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
                         Element.waitFor(1000);
                     }
                     Element.click(AllCasesPage.tableColumnSelectCase, "Select Case");
@@ -2961,9 +2960,9 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Open Alert consent$")
     public void openAlertConsent() {
-        List<WebElement> consentStatus = Element.getListOfAllElements(AllAlertsPage.tableCellConsentStatus);
-        List<WebElement> alertId = Element.getListOfAllElements(AllAlertsPage.tableCellAlertId1);
-        List<WebElement> Lock = Element.getListOfAllElements(AllAlertsPage.lockSymbol);
+        List<WebElement> consentStatus = Element.GetListOfAllElements(AllAlertsPage.tableCellConsentStatus);
+        List<WebElement> alertId = Element.GetListOfAllElements(AllAlertsPage.tableCellAlertId1);
+        List<WebElement> Lock = Element.GetListOfAllElements(AllAlertsPage.lockSymbol);
         Constants.alertId = Element.getText(AllAlertsPage.tableCellAlertId);
         int locksize = Lock.size();
         boolean val = false;
@@ -3011,9 +3010,9 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Open Alert consent pre event$")
     public void openAlertConsentPreEvent() {
-        List<WebElement> consentStatus = Element.getListOfAllElements(AllAlertsPage.tableCellConsentStatus);
-        List<WebElement> alertId = Element.getListOfAllElements(AllAlertsPage.tableCellAlertId1);
-        List<WebElement> Lock = Element.getListOfAllElements(AllAlertsPage.lockSymbol);
+        List<WebElement> consentStatus = Element.GetListOfAllElements(AllAlertsPage.tableCellConsentStatus);
+        List<WebElement> alertId = Element.GetListOfAllElements(AllAlertsPage.tableCellAlertId1);
+        List<WebElement> Lock = Element.GetListOfAllElements(AllAlertsPage.lockSymbol);
         Constants.alertId = Element.getText(AllAlertsPage.tableCellAlertId);
         int locksize = Lock.size();
         JavascriptExecutor je = (JavascriptExecutor) driver;
@@ -3048,7 +3047,7 @@ public class AllAlertsPageComponents extends Common {
         List<WebElement> searchTableRows = driver.findElements(AllAlertsPage.tableCellConsentAlertId1);
         boolean alertFound = false;
         for (int i = 0; i < searchTableRows.size(); i++) {
-            while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+            while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
                 Element.waitFor(1000);
             }
             String alertId = searchTableRows.get(i).getText();
@@ -3099,7 +3098,7 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Print Alert Details$")
     public void printAlertDetails() throws Throwable {
-        Element.mouseOver(AllCasesPage.imgButtonSubjectsDropdown, "Subject");
+        Element.MouseOver(AllCasesPage.imgButtonSubjectsDropdown, "Subject");
         Element.click(AllAlertsPage.imgPrint, "print");
         String text = Element.getText(AllCasesPage.labelSuccessMessage);
         if (text.contains("CFG-20009 - Workflow action completed.")) {
@@ -3115,20 +3114,20 @@ public class AllAlertsPageComponents extends Common {
         Element.scrolldown();
         Element.javaScriptClick(AllAlertsPage.tableCellAlertId, "AlertID");
         if (Constants.alertType.equalsIgnoreCase("AML - Financial Markets")) {
-            assertTrue(Element.isDisplayed(AllAlertsPage.tabTradeSummary));
+            assertTrue(Element.IsDisplayed(AllAlertsPage.tabTradeSummary));
             Element.click(AllAlertsPage.tabTradeSummary, "TradeSummary");
         } else if (Constants.alertType.equalsIgnoreCase("AML - Correspondent Banking")) {
-            assertFalse(Element.isDisplayed(AllAlertsPage.tabTradeSummary));
+            assertFalse(Element.IsDisplayed(AllAlertsPage.tabTradeSummary));
         }
     }
 
     @When("^My open Alert status \"([^\"]*)\"$")
     public void myOpenAlertStatus(String value) throws Throwable {
-        if (Element.isDisplayed(AllAlertsPage.inputAlertId)) {
+        if (Element.IsDisplayed(AllAlertsPage.inputAlertId)) {
             Element.enterText(AllAlertsPage.inputAlertId, "AlertId", "A%");
             Element.click(AllDisclosuresPage.buttonSearch, "search");
         }
-        if (Element.isDisplayed(CustomersPage.tabAssociatedInformation)) {
+        if (Element.IsDisplayed(CustomersPage.tabAssociatedInformation)) {
             Element.scrolldown();
             Element.click(CustomersPage.tabAlerts, "Alert");
         }
@@ -3146,7 +3145,7 @@ public class AllAlertsPageComponents extends Common {
 
     @Then("^Verify my open Alert status dropdown values$")
     public void verifyMyOpenAlertStatusDropdownValues() throws Throwable {
-        if (!Element.isDisplayed(AllAlertsPage.dropdownStatus)) {
+        if (!Element.IsDisplayed(AllAlertsPage.dropdownStatus)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary");
         }
         Element.select(AllAlertsPage.dropdownActiveStatus, "Active", "Active");
@@ -3159,7 +3158,6 @@ public class AllAlertsPageComponents extends Common {
             actualValues.add(option.getText());
         }
         if (actualValues.equals(expectedValues)) {
-            //empty block
         } else {
             assertFalse(true);
         }
@@ -3177,7 +3175,6 @@ public class AllAlertsPageComponents extends Common {
             actualValues1.add(option.getText());
         }
         if (actualValues1.equals(expectedValues1)) {
-            //empty block
         } else {
             assertFalse(true);
         }
@@ -3185,7 +3182,7 @@ public class AllAlertsPageComponents extends Common {
 
     @Then("^Verify Alert status \"([^\"]*)\"$")
     public void verifyAlertStatus(String alertStatus) throws Throwable {
-        if (!Element.isDisplayed(AllAlertsPage.tableCellStatus1)) {
+        if (!Element.IsDisplayed(AllAlertsPage.tableCellStatus1)) {
             Element.click(AllCasesPage.imgButtonEntitiesDropdown, "Entites");
             Element.click(AllCasesPage.tabCurrentAlert, "current Alert");
             Element.click(AllAlertsPage.tableCellAlertId, "AlertDetails");
@@ -3212,8 +3209,8 @@ public class AllAlertsPageComponents extends Common {
     @Then("^Assign to me \"([^\"]*)\"$")
     public void assignToMe(String successMessage) throws Throwable {
         if (driver.findElement(By.xpath("(//td[@class=' ASSIGNED_TO'])[2]")).isDisplayed()) {
-            List<WebElement> consentStatus = Element.getListOfAllElements(AllCasesPage.tableCellCaseConsentStatus1);
-            List<WebElement> assignedto = Element.getListOfAllElements(By.xpath("//td[@class=' ASSIGNED_TO']"));
+            List<WebElement> consentStatus = Element.GetListOfAllElements(AllCasesPage.tableCellCaseConsentStatus1);
+            List<WebElement> assignedto = Element.GetListOfAllElements(By.xpath("//td[@class=' ASSIGNED_TO']"));
             JavascriptExecutor je = (JavascriptExecutor) driver;
             int x;
             for (int i = 0; i < consentStatus.size(); i++) {
@@ -3241,7 +3238,7 @@ public class AllAlertsPageComponents extends Common {
         } else {
             assertTrue(consent1.equalsIgnoreCase(consent));
         }
-        if (Element.isDisplayed(AllAlertsPage.plusButtonPeopleAndDates)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonPeopleAndDates)) {
             Element.click(AllAlertsPage.plusButtonPeopleAndDates, "PeopleAndDates");
         }
         try {
@@ -3249,7 +3246,6 @@ public class AllAlertsPageComponents extends Common {
             if (consent1.equals("Not a Consent")) {
                 assertEquals(consent, "");
             } else if (assignedTo.equals(" ") || assignedTo.equals("")) {
-                //empty block
             } else {
                 assertTrue(assignedTo.equalsIgnoreCase(assignedTo));
             }
@@ -3269,7 +3265,6 @@ public class AllAlertsPageComponents extends Common {
         for (WebElement text : DdnReason) {
             String actual = text.getText();
             if (Expected.contains(actual)) {
-                //empty block
             } else {
                 assertFalse("Option not found ", true);
             }
@@ -3290,8 +3285,8 @@ public class AllAlertsPageComponents extends Common {
 
     @Then("^Verify create new Alert icon values$")
     public void verifyCreateNewAlertIconValues() throws Throwable {
-        Element.mouseOver(CreateAlertPage.buttonQuickCreateAlertHomePage, "Quick Create Alert Icon");
-        List<WebElement> elements = Element.getListOfAllElements(By.xpath(
+        Element.MouseOver(CreateAlertPage.buttonQuickCreateAlertHomePage, "Quick Create Alert Icon");
+        List<WebElement> elements = Element.GetListOfAllElements(By.xpath(
                 "//span[contains(@id,'LBG_EIM_HomePageButtonSectionLBG_AML')]|//span[contains(@id,'_CreateAlert')]"));
         List<String> actualValues = new ArrayList<>();
         for (WebElement element : elements) {
@@ -3307,8 +3302,8 @@ public class AllAlertsPageComponents extends Common {
     public void verifyCreateAlertOnSelectedCustomersIconValues() throws Throwable {
         Element.scrolldown();
         Element.click(CustomersPage.tabAlerts, "Alert");
-        Element.mouseOver(CustomersPage.buttonCreateAlertOnCustomer, "Quick Create Alert Icon");
-        List<WebElement> elements = Element.getListOfAllElements(
+        Element.MouseOver(CustomersPage.buttonCreateAlertOnCustomer, "Quick Create Alert Icon");
+        List<WebElement> elements = Element.GetListOfAllElements(
                 By.xpath("//a[contains(@id,'CustomerAlerts_Alert')]//span[contains(text(),'AML - ')]"));
         List<String> actualValues = new ArrayList<>();
         for (WebElement element : elements) {
@@ -3325,8 +3320,8 @@ public class AllAlertsPageComponents extends Common {
         try {
             Element.scrolldown();
             Element.click(CounterPartiesPage.tabAlert, "Alert");
-            Element.mouseOver(CounterPartiesPage.buttonCreateAlertOnCounterparty, "Quick Create Alert Icon");
-            List<WebElement> elements = Element.getListOfAllElements(
+            Element.MouseOver(CounterPartiesPage.buttonCreateAlertOnCounterparty, "Quick Create Alert Icon");
+            List<WebElement> elements = Element.GetListOfAllElements(
                     By.xpath("//a[contains(@id,'EIM_EntityDetails_ToolbarLBG_AML_')]//span[contains(text(),'AML')]"));
             List<String> actualValues = new ArrayList<>();
             for (WebElement element : elements) {
@@ -3345,8 +3340,8 @@ public class AllAlertsPageComponents extends Common {
     public void verifyCreateAlertOnSelectedAccountIconValues() throws Throwable {
         Element.scrolldown();
         Element.click(CounterPartiesPage.tabAlert, "Alert");
-        Element.mouseOver(AccountsPage.imgButtonCreateAlertForSelectedAccounts, "Quick Create Alert Icon");
-        List<WebElement> elements = Element.getListOfAllElements(
+        Element.MouseOver(AccountsPage.imgButtonCreateAlertForSelectedAccounts, "Quick Create Alert Icon");
+        List<WebElement> elements = Element.GetListOfAllElements(
                 By.xpath("//a[contains(@id,'LBG_EIM_InvestigatAlertLinkAccounts')]//span[contains(text(),'AML')]"));
         List<String> actualValues = new ArrayList<>();
         for (WebElement element : elements) {
@@ -3376,11 +3371,11 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Verify search for Alerts matching Alerts fields$")
     public void verifySearchForAlertsMatchingAlertsFields() throws Throwable {
-        if (!Element.isDisplayed(AllAlertsPage.fieldReportingSortCode)) {
+        if (!Element.IsDisplayed(AllAlertsPage.fieldReportingSortCode)) {
             Element.click(AllAlertsPage.buttonResetViewToDefault, "ResetViewToDefault");
             Element.click(AllAlertsPage.buttonResetToDefaultView, "ResetToDefaultView");
         }
-        if (Element.isDisplayed(AllAlertsPage.fieldReportingSortCode)) {
+        if (Element.IsDisplayed(AllAlertsPage.fieldReportingSortCode)) {
             Allure.step("All Fields are displayed");
         } else {
             fail("Reporting Sort Fieled is not displayed");
@@ -3389,12 +3384,12 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Verify search for Alerts by accounts or scenario matching Alerts fields$")
     public void verifySearchForAlertsByAccountsOrScenarioMatchingAlertsFields() throws Throwable {
-        if (!Element.isDisplayed(AllAlertsPage.fieldReportingSortCode)) {
+        if (!Element.IsDisplayed(AllAlertsPage.fieldReportingSortCode)) {
             Element.click(AllAlertsPage.buttonSelectToClearOrHideShowFilters, "Clear Filter");
             Element.click(AllAlertsPage.buttonClearFilters, "Clear");
         }
-        if (Element.isDisplayed(AllAlertsPage.fieldAlertStatus) && Element.isDisplayed(AllAlertsPage.labelCreatedOn)
-                && Element.isDisplayed(AllAlertsPage.labelAssignedTo)) {
+        if (Element.IsDisplayed(AllAlertsPage.fieldAlertStatus) && Element.IsDisplayed(AllAlertsPage.labelCreatedOn)
+                && Element.IsDisplayed(AllAlertsPage.labelAssignedTo)) {
             Allure.step("AlertsByAccountsOrScenario MatchingAlerts Fields is displayed");
         } else {
             fail("AlertsByAccountsOrScenario MatchingAlerts Fields is not displayed");
@@ -3403,7 +3398,7 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Close key action is not displayed$")
     public void closeKeyActionIsNotDisplayed() throws Throwable {
-        if (!Element.isDisplayed(AllAlertsPage.buttonClose)) {
+        if (!Element.IsDisplayed(AllAlertsPage.buttonClose)) {
             Allure.step("Close Key action is not displayed");
         } else {
             fail("Close Key action is displayed");
@@ -3422,11 +3417,11 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.buttonClear, "Clear");
         Thread.sleep(3000);
         Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", alertId);
-        if (Element.isDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
             Element.click(AllAlertsPage.plusButtonLinkedTo, "Linked to expand button");
         }
         Element.enterText(AllAlertsPage.inputMainCustomerName, "Main Customer Name", customerName);
-        if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expand button");
         }
         Constants.alertType = alertTypeOrSubType;
@@ -3456,7 +3451,7 @@ public class AllAlertsPageComponents extends Common {
                 abcc.click();
             }
             String checkCp = AllAlertsPage.textCounterparty.getText();
-            if (Element.isDisplayed(AllAlertsPage.linkUserLocked)) {
+            if (Element.IsDisplayed(AllAlertsPage.linkUserLocked)) {
                 Element.click(AllAlertsPage.buttonBackLink, "Back");
             } else {
                 if (checkCp.contains("CounterParty")) {
@@ -3491,7 +3486,6 @@ public class AllAlertsPageComponents extends Common {
                 Element.click(AllAlertsPage.buttonSaveConsent, "SaveConsent");
                 String checkCp2 = AllAlertsPage.textNilConsent.getText();
                 if (checkCp2.isEmpty()) {
-                    //empty block
                 } else {
                     fail("Consent Value not getting updated");
                 }
@@ -3516,11 +3510,11 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.buttonClear, "Clear");
         Thread.sleep(3000);
         Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", Constants.alertId);
-        if (Element.isDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonLinkedTo)) {
             Element.click(AllAlertsPage.plusButtonLinkedTo, "Linked to expan button");
         }
         Element.enterText(AllAlertsPage.inputCaseId, "Case ID", Constants.caseId);
-        if (Element.isDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllAlertsPage.plusButtonSupplementaryAttributes, "Supplementary Attributes expan button");
         }
         Constants.alertType = alertTypeOrSubType;
@@ -3538,7 +3532,7 @@ public class AllAlertsPageComponents extends Common {
         } else {
             fail("Alert search resutls are not displayed");
         }
-        if (Element.isDisplayed(CustomersPage.counterPartyErrorText)) {
+        if (Element.IsDisplayed(CustomersPage.counterPartyErrorText)) {
             fail("Error message displayed for the alert search");
         }
     }
@@ -3695,7 +3689,6 @@ public class AllAlertsPageComponents extends Common {
         String[] expectedColumnArray = expectedColumn.split(",");
         List<String> expectedColumnList =  new ArrayList<>(Arrays.asList(expectedColumnArray));
         if ((columns.get(0)).contains(expectedColumnList.get(0))) {
-            //empty block
         } else {
             fail("First Column is not same.");
         }
@@ -3703,7 +3696,6 @@ public class AllAlertsPageComponents extends Common {
         expectedColumnList.remove(0);
         boolean isEqual = columns.equals(expectedColumnList);
         if (isEqual) {
-            //empty block
         } else {
             fail("Column order are not same.");
         }
@@ -3716,7 +3708,6 @@ public class AllAlertsPageComponents extends Common {
         Element.waitFor(2000);
         String alertIdFromHeader = Element.getText(AllAlertsPage.alertDetailsHeader);
         if (alertIdFromHeader.contains(alertId)) {
-            //empty block
         } else {
             fail("Not Navigated to alert details from dashboard");
         }
@@ -3730,7 +3721,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.todayButton, "TodayButton");
         Element.click(AllAlertsPage.buttonSearch, "Search Button");
         Element.waitFor(2000);
-        if (!Element.isDisplayed(AllAlertsPage.noRowsFound)) {
+        if (!Element.IsDisplayed(AllAlertsPage.noRowsFound)) {
             fail("Error message displayed for the alert search");
         }
     }
@@ -3742,7 +3733,6 @@ public class AllAlertsPageComponents extends Common {
         Element.waitFor(2000);
         String caseIdFromHeader = Element.getText(AllAlertsPage.alertDetailsHeader);
         if (caseIdFromHeader.contains(caseId)) {
-            //empty block
         } else {
             fail("Not Navigated to case details from dashboard");
         }
@@ -3785,7 +3775,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.selectCheckBox, "Checkbox");
         Element.click(AllAlertsPage.createNewAlertFromCUstomer, "Create New Alert");
         CreateAlertPageComponents createAlert = new CreateAlertPageComponents();
-        createAlert.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit, reportingSortCode, e2e,
+        createAlert.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit, reportingSortCode, e2e,
                 category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau, consent);
     }
 
@@ -3816,7 +3806,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.selectCheckBox, "Checkbox");
         Element.click(AllAlertsPage.createNewAlertFromTransaction, "Create New Alert");
         CreateAlertPageComponents createAlert = new CreateAlertPageComponents();
-        createAlert.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit, reportingSortCode, e2e,
+        createAlert.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit, reportingSortCode, e2e,
                 category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau, consent);
     }
 
@@ -3846,7 +3836,7 @@ public class AllAlertsPageComponents extends Common {
         } else {
             Element.enterText(CounterPartiesPage.inputCounterpartyId, "Counterparty ID", id);
         }
-        if (Element.isDisplayed(AllCasesPage.expandSupplementary)) {
+        if (Element.IsDisplayed(AllCasesPage.expandSupplementary)) {
             Element.click(AllCasesPage.expandSupplementary, "expand supplementary plus button");
         }
         Element.select(AllCasesPage.selectOrgUnit, "Select Org Unit", orgUnit);
@@ -3893,7 +3883,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.selectCheckBox, "Checkbox");
         Element.click(AllAlertsPage.createNewAlertFromSelectCards, "Create New Alert");
         CreateAlertPageComponents createAlert = new CreateAlertPageComponents();
-        createAlert.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit, reportingSortCode, e2e,
+        createAlert.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit, reportingSortCode, e2e,
                 category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau, consent);
     }
 
@@ -4016,12 +4006,11 @@ public class AllAlertsPageComponents extends Common {
 
     @Then("^Verify whether the Alert details are loaded without any error message$")
     public void verifyAlertDetailsLoadedWithoutErrorMessage() {
-        if (Element.isDisplayed(CustomersPage.counterPartyErrorText)) {
+        if (Element.IsDisplayed(CustomersPage.counterPartyErrorText)) {
             assertTrue(false);
         }
         String Header = Element.getText(AllAlertsPage.alertDetailsHeader);
         if (Header.contains("AML - Manual SAR Alert")) {
-            //empty block
         } else {
             fail("Not Navigated to alert details");
         }
@@ -4031,7 +4020,7 @@ public class AllAlertsPageComponents extends Common {
     public void verifyQueueCountInManualSarAlertsDashboardDecreasedByOne() {
         Element.waitFor(2000);
         Element.scrolldown();
-        if (Element.isDisplayed(AllAlertsPage.personalToBeInvestigatedgraph)) {
+        if (Element.IsDisplayed(AllAlertsPage.personalToBeInvestigatedgraph)) {
             Element.click(AllAlertsPage.personalToBeInvestigatedgraph, "personalToBeInvestigatedgraph type graph");
             Element.waitFor(2000);
             String totalAlertOfTypeToBeInvestigated = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
@@ -4111,7 +4100,7 @@ public class AllAlertsPageComponents extends Common {
     @Then("^Verify no error message is displayed$")
     public void verifyNoErrorMessageIsDisplayed() {
         Element.waitFor(2000);
-        if (!Element.isDisplayed(AllAlertsPage.linkConsentErrorMsg)) {
+        if (!Element.IsDisplayed(AllAlertsPage.linkConsentErrorMsg)) {
             fail("AlertNotLinked");
         } else {
             Allure.step("AlertLinked");
@@ -4121,7 +4110,7 @@ public class AllAlertsPageComponents extends Common {
     @Then("^Verify error message is displayed$")
     public void verifyErrorMessageIsDisplayed() {
         Element.waitFor(2000);
-        if (Element.isDisplayed(AllAlertsPage.linkConsentErrorMsg)) {
+        if (Element.IsDisplayed(AllAlertsPage.linkConsentErrorMsg)) {
             fail("AlertNotLinked");
         } else {
             Allure.step("AlertLinked");
@@ -4204,12 +4193,12 @@ public class AllAlertsPageComponents extends Common {
         int i = 1;
         selectAlert(i);
         Element.waitFor(1000);
-        unlocked = Element.isDisplayed(AllAlertsPage.lockedMsg);
+        unlocked = Element.IsDisplayed(AllAlertsPage.lockedMsg);
         while (unlocked == true) {
             Element.click(AllAlertsPage.buttonBackLink, "Back");
             Element.waitFor(2000);
             selectAlert(i);
-            unlocked = Element.isDisplayed(AllAlertsPage.lockedMsg);
+            unlocked = Element.IsDisplayed(AllAlertsPage.lockedMsg);
             i++;
         }
     }
@@ -4232,7 +4221,7 @@ public class AllAlertsPageComponents extends Common {
 
     @Then("^Verify error message CGF-81002 is not displayed$")
     public void verifyErrorMsgIsNotDisplayed() {
-        if (Element.isDisplayed(AllAlertsPage.errorMsg)) {
+        if (Element.IsDisplayed(AllAlertsPage.errorMsg)) {
             Allure.step("Error message displayed on selecting case id from alert management tab");
         }
     }

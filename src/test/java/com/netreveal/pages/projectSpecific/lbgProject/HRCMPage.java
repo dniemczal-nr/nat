@@ -87,18 +87,18 @@ public class HRCMPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "")
     public static WebElement checkbox_Dormant_Flag;
 
-    // --->17thMay 2022 BAE
-    @FindBy(xpath = "//*[contains(@id, 'Audit')]")
-    public static WebElement buttonAudit;
+	// --->17thMay 2022 BAE
+	@FindBy(xpath = "//*[contains(@id, 'Audit')]")
+	public static WebElement buttonAudit;
 
     @FindBy(xpath = "//select[contains(@id, '__ACTION')]")
     public static WebElement dropdown_Action;
 
-    @FindBy(xpath = "//button[text()=\"Today\"]")
-    public static WebElement inputPerformedBetweenToday;
+	@FindBy(xpath = "//button[text()=\"Today\"]")
+	public static WebElement inputPerformedBetweenToday;
 
-    @FindBy(xpath = "//*[contains(@title,'To')]")
-    public static WebElement inputPerformedBetweenTo;
+	@FindBy(xpath = "//*[contains(@title,'To')]")
+	public static WebElement inputPerformedBetweenTo;
 
     @FindBy(xpath = "//tr[contains(@id, 'row0')]/td[2]")
     public static WebElement label_AuditLog_Action;

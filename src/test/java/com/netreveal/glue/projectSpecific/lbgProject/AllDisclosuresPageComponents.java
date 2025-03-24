@@ -28,7 +28,6 @@ import java.util.List;
 import java.util.concurrent.TimeoutException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -50,7 +49,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
         Element.enterText(AllDisclosuresPage.inputCaseName, "Case Name", caseName);
         Element.click(AllDisclosuresPage.buttonSearch, "Search");
-        Reusable.verifySerachResultsInTable(AllDisclosuresPage.tableColumnCaseName, caseName, "Case Name",
+        Reusable.VerifySerachResultsInTable(AllDisclosuresPage.tableColumnCaseName, caseName, "Case Name",
                 "Disclosure");
     }
 
@@ -76,7 +75,7 @@ public class AllDisclosuresPageComponents extends Common {
     public void searchDisclosureByDisclosureStatus(String disclosureStatus, String createdBetween)
             throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseId, "Case ID", "C%");
@@ -93,13 +92,13 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Search disclosure by created by \"([^\\\"]*)\"$")
     public void searchDisclosureByCreatedBy(String disclosureCreatedBy) throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseName, "Case Name", "% %");
         Element.enterText(AllDisclosuresPage.inputCreatedBy, "Created By", disclosureCreatedBy);
         Element.click(AllDisclosuresPage.buttonSearch, "Search");
-        Reusable.verifySerachResultsInTable(AllDisclosuresPage.tableColumnCreatedBy, disclosureCreatedBy,
+        Reusable.VerifySerachResultsInTable(AllDisclosuresPage.tableColumnCreatedBy, disclosureCreatedBy,
                 "Created By", "Disclosure");
         Element.click(HomePage.buttonBack, "Back");
     }
@@ -107,13 +106,13 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Search disclosure by created by L1UK \"([^\\\"]*)\"$")
     public void searchDisclosureByCreatedByL1Uk(String disclosureCreatedBy) throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseId, "Case id", "%C%");
         Element.enterText(AllDisclosuresPage.inputCreatedBy, "Created By", disclosureCreatedBy);
         Element.click(AllDisclosuresPage.buttonSearch, "Search");
-        Reusable.verifySerachResultsInTable(AllDisclosuresPage.tableColumnCreatedBy, disclosureCreatedBy,
+        Reusable.VerifySerachResultsInTable(AllDisclosuresPage.tableColumnCreatedBy, disclosureCreatedBy,
                 "Created By", "Disclosure");
         Element.click(HomePage.buttonBack, "Back");
     }
@@ -121,13 +120,13 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Search disclosure by updated by \"([^\\\"]*)\"$")
     public void searchDisclosureByUpdatedBy(String disclosureUpdatedBy) throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseId, "Case ID", "%C%");
         Element.enterText(AllDisclosuresPage.inputLastUpdatedBy, "Actioned By", disclosureUpdatedBy);
         Element.click(AllDisclosuresPage.buttonSearch, "Search");
-        Reusable.verifySerachResultsInTable(AllDisclosuresPage.tableColumnLastUpdatedBy, disclosureUpdatedBy,
+        Reusable.VerifySerachResultsInTable(AllDisclosuresPage.tableColumnLastUpdatedBy, disclosureUpdatedBy,
                 "Actioned By", "Disclosure");
         Element.click(HomePage.buttonBack, "Back");
     }
@@ -135,13 +134,13 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Search disclosure by assigned to \"([^\\\"]*)\"$")
     public void searchDisclosureByAssignedTo(String disclosureAssignedTo) throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseId, "Case ID", "%C%");
         Element.enterText(AllDisclosuresPage.inputAssignedTo, "Assigned To", disclosureAssignedTo);
         Element.click(AllDisclosuresPage.buttonSearch, "Search");
-        Reusable.verifySerachResultsInTable(AllDisclosuresPage.table_column_Assigned_To, disclosureAssignedTo,
+        Reusable.VerifySerachResultsInTable(AllDisclosuresPage.table_column_Assigned_To, disclosureAssignedTo,
                 "Assigned To", "Disclosure");
         Element.click(HomePage.buttonBack, "Back");
     }
@@ -149,14 +148,14 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Search disclosure by SAR type \"([^\\\"]*)\"$")
     public void searchDisclosureBySarType(String sarType) throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseId, "Case ID", "%C%");
         Element.select(AllDisclosuresPage.dropdownSarType, " SAR Type:", sarType);
         Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Element.waitForProcessingPopup();
-        Reusable.verifySerachResultsInTable(AllDisclosuresPage.tableColumnSarType, "NCA", " SAR Type:",
+        Reusable.VerifySerachResultsInTable(AllDisclosuresPage.tableColumnSarType, "NCA", " SAR Type:",
                 "Disclosure");
         Element.click(HomePage.buttonBack, "Back");
     }
@@ -164,7 +163,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Search disclosure by Org Unit \"([^\\\"]*)\"$")
     public void searchDisclosureByOrgUnit(String orgUnit) throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseId, "Case ID", "%c%");
@@ -199,7 +198,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Search disclosure by type \"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void searchDisclosureByType(String typeSubType, String disclosureStatus) throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseId, "Case ID", "%C%");
@@ -236,20 +235,20 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Search disclosure by subject name \"([^\\\"]*)\"$")
     public void searchDisclosureBySubjectName(String disclosureSubjectName) throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseId, "Case ID", "%C%");
         Element.enterText(AllDisclosuresPage.inputSubjectName, " Subject Name", disclosureSubjectName);
         Element.click(AllDisclosuresPage.buttonSearch, "Search");
-        Reusable.verifySerachResultsInTable(AllDisclosuresPage.tableColumnSubjectName, disclosureSubjectName,
+        Reusable.VerifySerachResultsInTable(AllDisclosuresPage.tableColumnSubjectName, disclosureSubjectName,
                 "Subject Name", "Disclosure");
     }
 
     @Then("^Search disclosure by subject ID \"([^\\\"]*)\"$")
     public void searchDisclosureBySubjectId(String disclosureSubjectId) throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseName, "Case Name", "% %");
@@ -267,7 +266,7 @@ public class AllDisclosuresPageComponents extends Common {
                 if (Element.IsDisplayed(AllDisclosuresPage.expandButtonSubject)) {
                     Element.click(AllDisclosuresPage.expandButtonSubject, "Subject Expand");
                 }
-                List<WebElement> subjects = Element.getListOfAllElements(AllDisclosuresPage.linkSubjects);
+                List<WebElement> subjects = Element.GetListOfAllElements(AllDisclosuresPage.linkSubjects);
                 String subjectName = "";
                 for (int j = 0; j < subjects.size(); j++) {
                     subjectName = subjectName + subjects.get(j).getText() + " ";
@@ -293,7 +292,7 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Search disclosure by consent required flag$")
     public void searchDisclosureByConsentRequiredFlag() throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseId, "Case Name", "%C%");
@@ -306,12 +305,12 @@ public class AllDisclosuresPageComponents extends Common {
             String action = searchTableRows.get(i).getText();
             if (action.equals("Edit")) {
                 Element.javaScriptClickWebElement(searchTableRows.get(i), "Edit");
-                if (Element.isDisplayed(AllDisclosuresPage.expandButtonReportingDetailsReason)) {
+                if (Element.IsDisplayed(AllDisclosuresPage.expandButtonReportingDetailsReason)) {
                     Element.click(AllDisclosuresPage.expandButtonReportingDetailsReason,
                             "Reporting Details and Reason expand icon");
                 }
                 Element.click(AllDisclosuresPage.linkReportDetails, "Report Details");
-                if (Element.isSelected(AllDisclosuresPage.checkboxConsentRequired)) {
+                if (Element.IsSelected(AllDisclosuresPage.checkboxConsentRequired)) {
                     Allure.step("Check box checked for Consent required");
                 } else {
                     typeFound = false;
@@ -331,7 +330,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Search disclosure by account ID \"([^\\\"]*)\"$")
     public void searchDisclosureByAccountId(String disclosureAccountId) throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseId, "Case ID", "%C%");
@@ -346,7 +345,7 @@ public class AllDisclosuresPageComponents extends Common {
             if (action.equals("Edit")) {
                 Element.javaScriptClickWebElement(searchTableRows.get(i), "Edit");
                 Element.scrolldown();
-                if (Element.isDisplayed(AllDisclosuresPage.expandButtonAccounts)) {
+                if (Element.IsDisplayed(AllDisclosuresPage.expandButtonAccounts)) {
                     Element.scrolldown();
                     Element.click(AllDisclosuresPage.expandButtonAccounts, "Accounts Expand");
                 }
@@ -376,7 +375,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Search disclosure by sort code \"([^\\\"]*)\"$")
     public void searchDisclosureBySortCode(String bankSortCode) throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseId, "Case ID", "%c%");
@@ -398,14 +397,13 @@ public class AllDisclosuresPageComponents extends Common {
             String action = searchTableRows1.get(i).getText();
             if (action.equals("Edit")) {
                 Element.javaScriptClickWebElement(searchTableRows1.get(i), "Edit");
-                if (Element.isDisplayed(AllDisclosuresPage.expandButtonReportingSource)) {
+                if (Element.IsDisplayed(AllDisclosuresPage.expandButtonReportingSource)) {
                     Element.click(AllDisclosuresPage.expandButtonReportingSource, "Reporting Source");
                 }
                 Element.click(AllDisclosuresPage.linkReportingSource, "Reporting Source");
                 String sortCode = Element.getTextByValue(AllDisclosuresPage.dropdownBranchSortCode);
                 Allure.step("Actual Sort code:\"+sortCode");
                 if (sortCode.equals(bankSortCode)) {
-                    //empty block
                 } else {
                     typeFound = false;
                 }
@@ -439,7 +437,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(AllAlertsPage.buttonSearch, "Search");
         WebDriverWait wait = new WebDriverWait(driver, (30));
         wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popupProcessing));
-        Reusable.verifyDatesInSerachResultsTable(AllDisclosuresPage.tableColumnDateCreated, createdBetween,
+        Reusable.VerifyDatesInSerachResultsTable(AllDisclosuresPage.tableColumnDateCreated, createdBetween,
                 "Created Between", "Disclosure ");
     }
 
@@ -457,7 +455,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(AllAlertsPage.buttonSearch, "Search");
         WebDriverWait wait = new WebDriverWait(driver, (30));
         wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popupProcessing));
-        Reusable.verifyDatesInSerachResultsTable(AllDisclosuresPage.tableColumnDateUpdated, updatedBetween,
+        Reusable.VerifyDatesInSerachResultsTable(AllDisclosuresPage.tableColumnDateUpdated, updatedBetween,
                 "Updated Between", "Disclosure ");
     }
 
@@ -487,7 +485,7 @@ public class AllDisclosuresPageComponents extends Common {
     public void previewDisclosure(String successMessage) {
         Element.click(AllDisclosuresPage.tableColumnPreview, "View");
         Element.verifyText(AllDisclosuresPage.labelSuccessMessage, "Success Message", successMessage);
-        Element.isPresent(AllDisclosuresPage.buttonPreview, "Preview");
+        Element.IsPresent(AllDisclosuresPage.buttonPreview, "Preview");
         Element.click(AllDisclosuresPage.buttonPreview, "Preview");
     }
 
@@ -514,7 +512,7 @@ public class AllDisclosuresPageComponents extends Common {
     public void validateSubjectDetails(String customerType, String knownLeaInterest, String leaInterestLocation)
             throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
-        if (Element.isDisplayed(AllDisclosuresPage.dropdownCounterpartyType)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.dropdownCounterpartyType)) {
             Element.select(AllDisclosuresPage.dropdownCounterpartyType, "LABEL", customerType);
             Element.click(AllDisclosuresPage.buttonUpdate, "Update");
         }
@@ -552,13 +550,13 @@ public class AllDisclosuresPageComponents extends Common {
         if (Element.IsDisplayed(AllDisclosuresPage.expandButtonSubject)) {
             Element.click(AllDisclosuresPage.expandButtonSubject, "Subject Expand button");
         }
-        List<WebElement> otherinfolist1 = Element.getListOfAllElements(AllDisclosuresPage.linkMainSubjectOtherInfo);
+        List<WebElement> otherinfolist1 = Element.GetListOfAllElements(AllDisclosuresPage.linkMainSubjectOtherInfo);
         for (int i = 0; i < otherinfolist1.size(); i++) {
             if (Element.IsDisplayed(AllDisclosuresPage.expandButtonSubject)) {
                 Element.click(AllDisclosuresPage.expandButtonSubject, "Subject Expand button");
             }
             List<WebElement> otherinfolist = Element
-                    .getListOfAllElements(AllDisclosuresPage.linkMainSubjectOtherInfo);
+                    .GetListOfAllElements(AllDisclosuresPage.linkMainSubjectOtherInfo);
             String infotext = otherinfolist.get(i).getText();
             otherinfolist.get(i).click();
             Allure.step("Click \"+infotext, \"Clicked \"+infotext");
@@ -569,14 +567,14 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Validate subject account \"([^\\\"]*)\"$")
     public void validateSubjectAccount(String successMessage) throws InterruptedException {
-        if (Element.isDisplayed(AllDisclosuresPage.expandButtonAccounts)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.expandButtonAccounts)) {
             Element.click(AllDisclosuresPage.expandButtonAccounts, "Account and Transaction Expand button");
         }
         Element.Wait(AllDisclosuresPage.imgButtonAddAccount);
         Element.click(AllDisclosuresPage.imgButtonAddAccount, "Add Account icon");
-        Element.click(AllDisclosuresPage.checkboxAccountsTable, "Select Account");
+        Element.click(AllDisclosuresPage.checkbox_Accounts_table, "Select Account");
         Element.click(AllDisclosuresPage.buttonSelectCheckedAccounts, "Select Checked Accounts");
-        if (Element.isDisplayed(AllDisclosuresPage.expandButtonAccounts)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.expandButtonAccounts)) {
             Element.click(AllDisclosuresPage.expandButtonAccounts, "Account and Transaction Expand button");
         }
         Element.click(AllDisclosuresPage.linkAccounts, "Account");
@@ -587,20 +585,20 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Validate subject transaction \"([^\\\"]*)\"$")
     public void validateSubjectTransaction(String successMessage) throws InterruptedException {
-        if (Element.isDisplayed(AllDisclosuresPage.expandButtonAccounts)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.expandButtonAccounts)) {
             Element.click(AllDisclosuresPage.expandButtonAccounts, "Account and Transaction Expand button");
         }
         Element.Wait(AllDisclosuresPage.imgButtonAddTransaction);
         Element.click(AllDisclosuresPage.imgButtonAddTransaction, "Add Transaction icon");
         Element.click(AllDisclosuresPage.checkboxTransactionsTable, "Select Transaction");
         Element.click(AllDisclosuresPage.buttonSelectCheckedTransactions, "Select Checked Transactions");
-        if (Element.isDisplayed(AllDisclosuresPage.expandButtonAccounts)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.expandButtonAccounts)) {
             Element.click(AllDisclosuresPage.expandButtonAccounts, "Account and Transaction Expand button");
         }
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonAccountFolder)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonAccountFolder)) {
             Element.click(AllDisclosuresPage.plusButtonAccountFolder, "plus button accounts");
         }
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonAccountFolder)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonAccountFolder)) {
             Element.click(AllDisclosuresPage.plusButtonAccountFolder, "plus button accounts");
         }
         Element.click(AllDisclosuresPage.linkTransactions, "Transactions");
@@ -611,7 +609,7 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Validate subject add manual transaction \"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void validateSubjectAddManualTransaction(String accountNumber, String successMessage)
             throws InterruptedException {
-        if (Element.isDisplayed(AllDisclosuresPage.expandButtonAccounts)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.expandButtonAccounts)) {
             Element.click(AllDisclosuresPage.expandButtonAccounts, "Account and Transaction Expand button");
         }
         Element.Wait(AllDisclosuresPage.imgButtonAddTransaction);
@@ -628,7 +626,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Validate subject reporting details and reason \"([^\\\"]*)\"$")
     public void validateSubjectReportingDetailsAndReason(String successMessage) throws InterruptedException {
-        if (Element.isDisplayed(AllDisclosuresPage.expandButtonReportingDetailsReason)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.expandButtonReportingDetailsReason)) {
             Element.click(AllDisclosuresPage.expandButtonReportingDetailsReason,
                     "Reporting Details and Reason Expand button");
         }
@@ -637,7 +635,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(AllDisclosuresPage.radioTerrorismAct2000, "Terrorism_Act_2000 Radio button");
         Element.click(AllDisclosuresPage.buttonValidateAndSave, "Validate and Save");
         Element.verifyText(AllDisclosuresPage.labelSuccessMessage, "Success Message", successMessage);
-        if (Element.isDisplayed(AllDisclosuresPage.expandButtonReportingDetailsReason)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.expandButtonReportingDetailsReason)) {
             Element.click(AllDisclosuresPage.expandButtonReportingDetailsReason,
                     "Reporting Details and Reason Expand button");
         }
@@ -699,8 +697,8 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(AllDisclosuresPage.buttonSave, "Save");
         Element.verifyText(AllDisclosuresPage.labelSuccessMessage, "Success Message", successMessage);
         List<WebElement> caseDisclosuresStatus = Element
-                .getListOfAllElements(AllCasesPage.tableCellDisclosureStatus);
-        List<WebElement> caseDisclosures = Element.getListOfAllElements(AllCasesPage.tableCellDisclosureId);
+                .GetListOfAllElements(AllCasesPage.tableCellDisclosureStatus);
+        List<WebElement> caseDisclosures = Element.GetListOfAllElements(AllCasesPage.tableCellDisclosureId);
         for (int i = 0; i < caseDisclosures.size(); i++) {
             String caseDiscId = caseDisclosures.get(i).getText();
             String status = caseDisclosuresStatus.get(i).getText();
@@ -742,7 +740,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Resend NCA file and verify \"([^\\\"]*)\"$")
     public void resendNcaFileAndVerify(String successMessage) throws IOException {
-        List<WebElement> resendList = Element.getListOfAllElements(AllDisclosuresPage.tableColumnResend);
+        List<WebElement> resendList = Element.GetListOfAllElements(AllDisclosuresPage.tableColumnResend);
         Constants.disclosureId = driver.findElement(By.xpath("//*[@id='LBG_DISC_DisclosuresSubmitted_1row0']/td[3]"))
                 .getText();
         resendList.get(0).click();
@@ -761,8 +759,8 @@ public class AllDisclosuresPageComponents extends Common {
         Element.waitFor(2000);
         Element.verifyText(AllDisclosuresPage.labelSuccessMessage, "Success Message", successMessage);
         List<WebElement> caseDisclosuresStatus = Element
-                .getListOfAllElements(AllCasesPage.tableCellDisclosureStatus);
-        List<WebElement> caseDisclosures = Element.getListOfAllElements(AllCasesPage.tableCellDisclosureId);
+                .GetListOfAllElements(AllCasesPage.tableCellDisclosureStatus);
+        List<WebElement> caseDisclosures = Element.GetListOfAllElements(AllCasesPage.tableCellDisclosureId);
         for (int i = 0; i < caseDisclosures.size(); i++) {
             String caseDiscId = caseDisclosures.get(i).getText();
             String status = caseDisclosuresStatus.get(i).getText();
@@ -779,20 +777,20 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Send disclosure file to NCA \"([^\\\"]*)\"$")
     public void sendDisclosureFileToNca(String successMessage) {
         Element.scrollRight();
-        if (Element.isDisplayed(AllDisclosuresPage.linkSubmitDisclosure)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.linkSubmitDisclosure)) {
             Element.javaScriptClick(AllDisclosuresPage.linkSubmitDisclosure, "SubmitDisclosure");
         } else {
             Element.javaScriptClick(AllDisclosuresPage.linkManuallySubmitFile, "ManuallySubmitFile");
             Element.javaScriptClick(AllDisclosuresPage.buttonConfirm, "confirm");
         }
-        if (Element.isDisplayed(AllDisclosuresPage.linkSendFile)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.linkSendFile)) {
             Element.javaScriptClick(AllDisclosuresPage.linkSendFile, "link_SendFile");
         }
         Element.javaScriptClick(By.xpath("(//*[text()='View'])[2]"), "view");
         Element.javaScriptClick(AllDisclosuresPage.buttonPreview, "Preview");
-        Element.isDisplayed(AllDisclosuresPage.labelSuccessMessage);
+        Element.IsDisplayed(AllDisclosuresPage.labelSuccessMessage);
         Element.verifyText(AllDisclosuresPage.labelSuccessMessage, "Success Message", successMessage);
-        if (Element.isDisplayed(AllDisclosuresPage.buttonCancel)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.buttonCancel)) {
             Element.click(AllDisclosuresPage.buttonCancel, "cancel");
         }
     }
@@ -801,14 +799,14 @@ public class AllDisclosuresPageComponents extends Common {
     @SuppressWarnings("deprecation")
     @Then("^Verify disclosures status field \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\"$")
     public void verifyDisclosuresStatusField(String status1, String status2, String status3, String status4, String status5,
-                                             String status6) throws Throwable {
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+            String status6) throws Throwable {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         } else {
             Assert.assertTrue(false);
         }
-        String[] text = {status1, status2, status3, status4, status5, status6};
-        List<WebElement> status = Element.getListOfAllElements(AllDisclosuresPage.dropdownStatusList);
+        String[] text = { status1, status2, status3, status4, status5, status6 };
+        List<WebElement> status = Element.GetListOfAllElements(AllDisclosuresPage.dropdownStatusList);
         int count = 0;
         for (int i = 0; i < text.length; i++) {
             for (int j = 0; j < status.size(); j++) {
@@ -833,17 +831,17 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.scrolldown();
         Element.scrolldown();
-        Element.isDisplayed(AllDisclosuresPage.tableColumnDisclosureStatus);
+        Element.IsDisplayed(AllDisclosuresPage.tableColumnDisclosureStatus);
         Assert.assertEquals(status, Element.getText(AllDisclosuresPage.tableColumnDisclosureStatus));
     }
 
     @When("^Validate subject details for other customer \"([^\"]*)\"$")
     public void validateSubjectDetailsForOtherCustomer(String type) throws Throwable {
         try {
-            List<WebElement> list = Element.getListOfAllElements(AllDisclosuresPage.linkOtherSubject);
+            List<WebElement> list = Element.GetListOfAllElements(AllDisclosuresPage.linkOtherSubject);
             for (int i = 0; i < list.size(); i++) {
                 Element.javaScriptClickWebElement(list.get(i), "Other Subject Name");
-                if (Element.isDisplayed(AllDisclosuresPage.dropdownCounterpartyType)) {
+                if (Element.IsDisplayed(AllDisclosuresPage.dropdownCounterpartyType)) {
                     Element.select(AllDisclosuresPage.dropdownCounterpartyType, "LABEL", type);
                     Element.click(AllDisclosuresPage.buttonUpdate, "Update");
                 }
@@ -897,7 +895,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Validate address details for other customer$")
     public void validateAddressDetailsForOtherCustomer() throws Throwable {
         Element.scrolldown();
-        List<WebElement> list = Element.getListOfAllElements(AllDisclosuresPage.linkOtherSubjectAddress);
+        List<WebElement> list = Element.GetListOfAllElements(AllDisclosuresPage.linkOtherSubjectAddress);
         for (int i = 0; i < list.size(); i++) {
             Element.javaScriptClickWebElement(list.get(i), "Address");
             Element.enterText(AllDisclosuresPage.inputPostalCode, "ZipCode", "111");
@@ -908,7 +906,7 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Validate reporting details \"([^\"]*)\"$")
     public void validateReportingDetails(String requestDefence) throws Throwable {
         Element.scrolldown();
-        Element.isDisplayed(AllDisclosuresPage.linkReportDetails);
+        Element.IsDisplayed(AllDisclosuresPage.linkReportDetails);
         Element.click(AllDisclosuresPage.linkReportDetails, "Report Details");
         Element.enterText(AllDisclosuresPage.inputAddressLine1, "address line1", "Test Address Line1");
         Element.enterText(AllDisclosuresPage.inputAddressLine2, "address line2", "Test Address Line2");
@@ -920,7 +918,7 @@ public class AllDisclosuresPageComponents extends Common {
                 Element.select(AllDisclosuresPage.dropdownRequestDefence, "Request Defence", requestDefence);
             }
             Element.scrolldown();
-            Element.isDisplayed(AllDisclosuresPage.buttonRelatedReports);
+            Element.IsDisplayed(AllDisclosuresPage.buttonRelatedReports);
             String text = driver.findElement(By.xpath("//span[text()='Related Reports']//preceding-sibling::*"))
                     .getAttribute("title");
             if (text.equals("Expand")) {
@@ -1014,7 +1012,7 @@ public class AllDisclosuresPageComponents extends Common {
     @SuppressWarnings("deprecation")
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" are present and update \"([^\"]*)\" in disclosure \"([^\"]*)\",\"([^\"]*)\"$")
     public void verifyValuesPresentAndUpdateInDisclosure(String yes, String no, String unknown, String currentAddress,
-                                                         String address, String address1) throws Throwable {
+            String address, String address1) throws Throwable {
         List<WebElement> elements = driver.findElements(AllDisclosuresPage.linkMainSubjectAddress);
         WebDriverWait wait = new WebDriverWait(driver, (30));
         wait.until(ExpectedConditions.visibilityOfAllElements(elements));
@@ -1042,7 +1040,7 @@ public class AllDisclosuresPageComponents extends Common {
                     assertTrue(false);
                 }
                 List<WebElement> ddn = driver.findElements(By.xpath("//select[@name='CURRENT_ADDRESS']//option"));
-                String[] values = {yes, no, unknown};
+                String[] values = { yes, no, unknown };
                 int count = 0;
                 for (int j = 0; j < ddn.size(); j++) {
                     for (int k = 0; k < values.length; k++) {
@@ -1114,7 +1112,7 @@ public class AllDisclosuresPageComponents extends Common {
     @SuppressWarnings("deprecation")
     @Then("^Verify updated current address in disclosure is not reflected in customer screen \"([^\"]*)\",\"([^\"]*)\"$")
     public void verifyUpdatedCurrentAddressInDisclosureIsNotReflectedInCustomerScreen(String currentAddress,
-                                                                                      String party) throws Throwable {
+            String party) throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgButtonGoBackToCase, "Case");
         if (!party.equals("Customer")) {
             WebElement we = driver.findElement(AllCasesPage.imgButtonSubjectsDropdown);
@@ -1143,9 +1141,9 @@ public class AllDisclosuresPageComponents extends Common {
                 Element.javaScriptClickWebElement(element, "Customer");
             }
             Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-            if (Element.isDisplayed(CustomersPage.editAddress)) {
+            if (Element.IsDisplayed(CustomersPage.editAddress)) {
                 if (customer.equalsIgnoreCase(Constants.mainSubject)) {
-                    List<WebElement> elements = Element.getListOfAllElements(CustomersPage.editAddress);
+                    List<WebElement> elements = Element.GetListOfAllElements(CustomersPage.editAddress);
                     for (int i = 1; i <= elements.size(); i++) {
                         driver.findElement(By.xpath("(//div[@id='dAddresses']//img)[" + i + "]")).click();
                         if (Constants.addressLineOne.equalsIgnoreCase(
@@ -1180,7 +1178,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify updated address in disclosure is not reflected in customer screen \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
     public void verifyUpdatedAddressInDisclosureIsNotReflectedInCustomerScreen(String addAddressLine1,
-                                                                               String addAddressLine2, String inputZip, String party) throws Throwable {
+            String addAddressLine2, String inputZip, String party) throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgButtonGoBackToCase, "Case");
         if (!party.equals("Customer")) {
             WebElement we = driver.findElement(AllCasesPage.imgButtonSubjectsDropdown);
@@ -1202,7 +1200,7 @@ public class AllDisclosuresPageComponents extends Common {
             Element.javaScriptClickWebElement(element, "Customer");
         }
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-        Element.isDisplayed(CustomersPage.editAddress);
+        Element.IsDisplayed(CustomersPage.editAddress);
         Element.javaScriptClick(CustomersPage.editAddress, "edit Address");
         assertNotSame(Constants.addressLineOne, Element.getTextByValue(CustomersPage.inputAddressLine1));
         Element.enterText(CustomersPage.inputAddressLine1, "AddAddress_line1", addAddressLine1);
@@ -1221,7 +1219,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify updated address type in disclosure is not reflected in customer screen \"([^\"]*)\",\"([^\"]*)\"$")
     public void verifyUpdatedAddressTypeInDisclosureIsNotReflectedInCustomerScreen(String addressType,
-                                                                                   String party) throws Throwable {
+            String party) throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgButtonGoBackToCase, "Case");
         if (!party.equals("Customer")) {
             WebElement we = driver.findElement(AllCasesPage.imgButtonSubjectsDropdown);
@@ -1251,9 +1249,9 @@ public class AllDisclosuresPageComponents extends Common {
                 Element.javaScriptClickWebElement(element, "Customer");
             }
             Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-            if (Element.isDisplayed(CustomersPage.editAddress)) {
+            if (Element.IsDisplayed(CustomersPage.editAddress)) {
                 if (customer.equalsIgnoreCase(Constants.mainSubject)) {
-                    List<WebElement> elements = Element.getListOfAllElements(CustomersPage.editAddress);
+                    List<WebElement> elements = Element.GetListOfAllElements(CustomersPage.editAddress);
                     for (int i = 1; i <= elements.size(); i++) {
                         driver.findElement(By.xpath("(//div[@id='dAddresses']//img)[" + i + "]")).click();
                         if (Constants.addressLineOne.equalsIgnoreCase(
@@ -1328,7 +1326,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.scrolldown();
         String actual;
         String addressLine1;
-        List<WebElement> elements = Element.getListOfAllElements(AllDisclosuresPage.linkMainSubjectAddress);
+        List<WebElement> elements = Element.GetListOfAllElements(AllDisclosuresPage.linkMainSubjectAddress);
         for (int i = 1; i <= elements.size(); i++) {
             Element.javaScriptClickWebElement(
                     driver.findElement(By.xpath("(//div[contains(@id,'Main Subject/Addresses')]//div//a)[" + i + "]")),
@@ -1351,7 +1349,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" are present and update \"([^\"]*)\" for other customer$")
     public void verifyValuesPresentAndUpdateForOtherCustomer(String yes, String no, String unknown,
-                                                             String currentAddress) throws Throwable {
+            String currentAddress) throws Throwable {
         Element.scrolldown();
         List<WebElement> elements = driver.findElements(AllDisclosuresPage.linkOtherSubjectAddress);
         WebDriverWait wait = new WebDriverWait(driver, (30));
@@ -1371,7 +1369,7 @@ public class AllDisclosuresPageComponents extends Common {
                 Element.select(AllDisclosuresPage.dropdownCurrentAddress, "Current Address", currentAddress);
                 Constants.currentAddress2 = currentAddress;
                 List<WebElement> ddn = driver.findElements(By.xpath("//select[@name='CURRENT_ADDRESS']//option"));
-                String[] values = {yes, no, unknown};
+                String[] values = { yes, no, unknown };
                 int count = 0;
                 for (int j = 0; j < ddn.size(); j++) {
                     for (int k = 0; k < values.length; k++) {
@@ -1413,7 +1411,7 @@ public class AllDisclosuresPageComponents extends Common {
                 Element.select(AllDisclosuresPage.dropdownAddressType, "AddressType", addressType);
                 Constants.type2 = addressType;
                 List<WebElement> ddn = driver.findElements(AllDisclosuresPage.dropdownAddressTypeOption);
-                String[] values = {accommodation, home, other, registered, trading, unknown};
+                String[] values = { accommodation, home, other, registered, trading, unknown };
                 int count = 0;
                 for (int j = 0; j < ddn.size(); j++) {
                     for (int k = 0; k < values.length; k++) {
@@ -1430,7 +1428,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify error message in reason validation for more than (\\d+) and minimum (\\d+) characters in narrative field$")
     public void verifyErrorMessageInReasonValidationForMoreThanAndMinimumCharactersInNarrativeField(int max,
-                                                                                                    int min) throws Throwable {
+            int min) throws Throwable {
         Element.select(AllDisclosuresPage.dropdownSummaryReason, "SummaryReason", "Other");
         Element.click(AllDisclosuresPage.inputGlossaryOfTerms, "Glossary Codes");
         Element.click(AllDisclosuresPage.cssDropdownOptionBenefitFraud, "Benefit_Fraud");
@@ -1476,7 +1474,7 @@ public class AllDisclosuresPageComponents extends Common {
         assertTrue(actual.contains(
                 "WRN5712 - Free Text Memo Field Box can only contain ASCII characters 0 - 127 (& excluding characters 9,10,12,13,26,34,92,124)")
                 | actual.contains(
-                "WRN5712 - Free Text Memo Field Box can only contain ASCII characters 0 - 127 (& excluding characters 10,13,26,124"));
+                        "WRN5712 - Free Text Memo Field Box can only contain ASCII characters 0 - 127 (& excluding characters 10,13,26,124"));
     }
 
     @Then("^Save without case narrative and verify error message$")
@@ -1534,7 +1532,7 @@ public class AllDisclosuresPageComponents extends Common {
     @SuppressWarnings("deprecation")
     @When("^Validate email field is not accepting more than (\\d+) characters in other information \"([^\"]*)\"$")
     public void validateEmailFieldIsNotAcceptingMoreThanCharactersInOtherInformation(int characterLimit,
-                                                                                     String email) throws Throwable {
+            String email) throws Throwable {
         Element.click(AllDisclosuresPage.linkMainSubjectOtherInfo, "Email Validation");
         String disclosureEmail = Element.getTextByValue(AllDisclosuresPage.inputInformationValue);
         Assert.assertEquals(Constants.email, disclosureEmail);
@@ -1624,7 +1622,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.scrolldown();
         Element.scrolldown();
-        Element.isDisplayed(CustomersPage.editEmail);
+        Element.IsDisplayed(CustomersPage.editEmail);
         Element.click(CustomersPage.editEmail, "edit");
         visibilityOfElement(CustomersPage.editDelete);
         Assert.assertNotSame(Constants.email, Element.getText(CustomersPage.inputEmail));
@@ -1653,7 +1651,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.scrolldown();
         Element.scrolldown();
-        Element.isDisplayed(CustomersPage.editEmail);
+        Element.IsDisplayed(CustomersPage.editEmail);
         Element.click(CustomersPage.editEmail, "edit");
         visibilityOfElement(CustomersPage.editDelete);
         Assert.assertNotSame(Constants.email, Element.getText(CustomersPage.inputEmail));
@@ -1699,16 +1697,16 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Verify car registration, NHS number, Pass ID, utility bill / bank statement links are not present$")
     public void verifyCarRegistrationNhsNumberPassIdUtilityBillBankStatementLinksAreNotPresent()
             throws Throwable {
-        boolean car = Element.isDisplayed(AllDisclosuresPage.linkCar);
-        boolean passId = Element.isDisplayed(AllDisclosuresPage.linkPassId);
-        boolean nhs = Element.isDisplayed(AllDisclosuresPage.linkNhs);
-        boolean utility = Element.isDisplayed(AllDisclosuresPage.linkOther);
+        boolean car = Element.IsDisplayed(AllDisclosuresPage.linkCar);
+        boolean passId = Element.IsDisplayed(AllDisclosuresPage.linkPassId);
+        boolean nhs = Element.IsDisplayed(AllDisclosuresPage.linkNhs);
+        boolean utility = Element.IsDisplayed(AllDisclosuresPage.linkOther);
         assertFalse(car && passId && nhs && utility);
     }
 
     @Then("^Verify website address link is present under other information$")
     public void verifyWebsiteAddressLinkIsPresentUnderOtherInformation() throws Throwable {
-        boolean Website = Element.isDisplayed(AllDisclosuresPage.linkWebsiteAddress);
+        boolean Website = Element.IsDisplayed(AllDisclosuresPage.linkWebsiteAddress);
         assertTrue(Website);
     }
 
@@ -1756,16 +1754,16 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Verify car registration, NHS number, Pass ID, utility bill / bank statement links are not present for other customer$")
     public void verifyCarRegistrationNhsNumberPassIdUtilityBillBankStatementLinksAreNotPresentForOtherCustomer()
             throws Throwable {
-        boolean car = Element.isDisplayed(AllDisclosuresPage.linkCar1);
-        boolean PassId = Element.isDisplayed(AllDisclosuresPage.linkPassId1);
-        boolean NHS = Element.isDisplayed(AllDisclosuresPage.linkNhs1);
-        boolean Utility = Element.isDisplayed(AllDisclosuresPage.linkOther1);
+        boolean car = Element.IsDisplayed(AllDisclosuresPage.linkCar1);
+        boolean PassId = Element.IsDisplayed(AllDisclosuresPage.linkPassId1);
+        boolean NHS = Element.IsDisplayed(AllDisclosuresPage.linkNhs1);
+        boolean Utility = Element.IsDisplayed(AllDisclosuresPage.linkOther1);
         assertFalse(car && PassId && NHS && Utility);
     }
 
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"and\"([^\"]*)\" gender values in dropdown and update for main customer \"([^\"]*)\"$")
     public void verifyAndGenderValuesInDropdownAndUpdateForMainCustomer(String gender1, String gender2, String gender3,
-                                                                        String gender4, String genderUpdated) throws Throwable {
+            String gender4, String genderUpdated) throws Throwable {
         Element.scrolldown();
         Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='GENDER_CODE']//option"));
@@ -1777,7 +1775,7 @@ public class AllDisclosuresPageComponents extends Common {
                 }
             }
         }
-        String[] exp = {gender1, gender2, gender3, gender4};
+        String[] exp = { gender1, gender2, gender3, gender4 };
         int count = 0;
         for (int i = 0; i < elements.size(); i++) {
             for (int j = 0; j < exp.length; j++) {
@@ -1804,7 +1802,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"and\"([^\"]*)\" gender values in dropdown and update for other customer \"([^\"]*)\"$")
     public void verifyAndGenderValuesInDropdownAndUpdateForOtherCustomer(String gender1, String gender2, String gender3,
-                                                                         String gender4, String genderUpdated) throws Throwable {
+            String gender4, String genderUpdated) throws Throwable {
         Element.scrolldown();
         Element.javaScriptClick(AllDisclosuresPage.linkOtherSubject, "Other Subject Name");
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='GENDER_CODE']//option"));
@@ -1816,7 +1814,7 @@ public class AllDisclosuresPageComponents extends Common {
                 }
             }
         }
-        String[] exp = {gender1, gender2, gender3, gender4};
+        String[] exp = { gender1, gender2, gender3, gender4 };
         int count = 0;
         for (int i = 0; i < elements.size(); i++) {
             for (int j = 0; j < exp.length; j++) {
@@ -1899,17 +1897,17 @@ public class AllDisclosuresPageComponents extends Common {
                     Element.enterText(AllDisclosuresPage.inputBalanceDateTime, "Date", "10/11/2022");
                 } else if (Element.IsDisplayed(AllDisclosuresPage.inputInformationValue)) {
                     Element.enterText(AllDisclosuresPage.inputInformationValue, "InformationValue", "123456");
-                } else if (Element.isDisplayed(AllDisclosuresPage.dropdownNumberType)) {
+                } else if (Element.IsDisplayed(AllDisclosuresPage.dropdownNumberType)) {
                     Element.select(AllDisclosuresPage.dropdownNumberType, "Type", "Mobile");
                     Element.enterText(AllDisclosuresPage.inputNumber, "value", "123321");
-                } else if (Element.isDisplayed(AllDisclosuresPage.linkStep3B)) {
+                } else if (Element.IsDisplayed(AllDisclosuresPage.linkStep3B)) {
                     Element.enterText(AllDisclosuresPage.inputOriginalAmount, "Amount", "12000");
                     Element.enterText(AllDisclosuresPage.inputTransactionDate, "Date", "10/01/2022");
                     Element.select(AllDisclosuresPage.dropdownOriginationCurrency, "Currency", "Euro");
                     Element.select(AllDisclosuresPage.dropdownTransactionType, "TransactionType", "Unknown");
                     Element.select(AllDisclosuresPage.dropdownCreditDebitCode, "Debit/Credit", "Debit");
                     Element.selectByIndex(AllDisclosuresPage.dropdownOtherPartySubject, "OtherPartySubject", 2);
-                } else if (Element.isDisplayed(By.xpath("//a[contains(@id,'EditAddressDetails')]"))) {
+                } else if (Element.IsDisplayed(By.xpath("//a[contains(@id,'EditAddressDetails')]"))) {
                     Element.enterText(AllDisclosuresPage.inputAddressLine1, "add1", "111");
                     Element.enterText(AllDisclosuresPage.inputAddressLine2, "ZipCode", "111");
                     Element.select(AllDisclosuresPage.dropdownCountry, "Country", "Zambia");
@@ -1934,14 +1932,13 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Validate other information other than passport details$")
     public void validateOtherInformationOtherThanPassportDetails() throws Throwable {
-        List<WebElement> list = Element.getListOfAllElements(AllDisclosuresPage.linkValidate);
+        List<WebElement> list = Element.GetListOfAllElements(AllDisclosuresPage.linkValidate);
         for (int i = 0; i < list.size(); i++) {
             int count = i + 1;
             driver.findElement(By.xpath("(//div[contains(@id,'Main Subject/Other Information')]//a)[" + count + "]"))
                     .click();
-            if (Element.isDisplayed(AllDisclosuresPage.dropdownCountryOfIssue)) {
-                //empty block
-            } else if (Element.isDisplayed(AllDisclosuresPage.dropdownNumberType)) {
+            if (Element.IsDisplayed(AllDisclosuresPage.dropdownCountryOfIssue)) {
+            } else if (Element.IsDisplayed(AllDisclosuresPage.dropdownNumberType)) {
                 Element.selectByIndex(AllDisclosuresPage.dropdownNumberType, "ddn", 2);
                 Element.click(AllDisclosuresPage.buttonValidateAndSave, "Validatesave");
             } else {
@@ -1965,7 +1962,7 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifyPassportInformationIsDisplayedUnderOtherInformationOnTreeViewForBothCustomers()
             throws Throwable {
         Element.scrolldown();
-        boolean mainPassport = Element.isDisplayed(AllDisclosuresPage.linkPassport);
+        boolean mainPassport = Element.IsDisplayed(AllDisclosuresPage.linkPassport);
         assertTrue(mainPassport);
         Element.javaScriptClick(AllDisclosuresPage.linkPassport, "Passport");
     }
@@ -1974,7 +1971,7 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifyPassportInformationIsDisplayedUnderOtherInformationOnTreeViewForOtherCustomer()
             throws Throwable {
         Element.scrolldown();
-        boolean otherPassport = Element.isDisplayed(AllDisclosuresPage.linkPassport1);
+        boolean otherPassport = Element.IsDisplayed(AllDisclosuresPage.linkPassport1);
         assertTrue(otherPassport);
         Element.javaScriptClick(AllDisclosuresPage.linkPassport1, "Passport");
     }
@@ -1988,7 +1985,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Verify country of issue / nationality field is present with populated value \"([^\"]*)\"$")
     public void verifyCountryOfIssueNationalityFieldIsPresentWithPopulatedValue(String customer)
             throws Throwable {
-        boolean ddn = Element.isDisplayed(AllDisclosuresPage.dropdownCountryOfIssue);
+        boolean ddn = Element.IsDisplayed(AllDisclosuresPage.dropdownCountryOfIssue);
         assertTrue(ddn);
         String actual = Element.getTextByValue(AllDisclosuresPage.dropdownCountryOfIssueSelected);
         String actual1 = Element.getTextByValue(AllDisclosuresPage.inputInformationValue);
@@ -2003,7 +2000,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify country of issue / nationality field is empty for IFS customer$")
     public void verifyCountryOfIssueNationalityFieldIsEmptyForIfsCustomer() throws Throwable {
-        boolean ddn = Element.isDisplayed(AllDisclosuresPage.dropdownCountryOfIssue);
+        boolean ddn = Element.IsDisplayed(AllDisclosuresPage.dropdownCountryOfIssue);
         assertTrue(ddn);
         String actual = Element.getTextByValue(AllDisclosuresPage.dropdownCountryOfIssueSelected);
         assertEquals("", actual);
@@ -2062,7 +2059,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify updated country of issue in disclosure is not reflected in customer screen \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
     public void verifyUpdatedCountryOfIssueInDisclosureIsNotReflectedInCustomerScreen(String number,
-                                                                                      String countryOfIssue, String party) throws Throwable {
+            String countryOfIssue, String party) throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgButtonGoBackToCase, "Case");
         if (!party.equals("Customer")) {
             WebElement we = driver.findElement(AllCasesPage.imgButtonSubjectsDropdown);
@@ -2128,11 +2125,11 @@ public class AllDisclosuresPageComponents extends Common {
         Element.scrolldown();
         Element.click(CustomersPage.img_OtherIdentification, "OtherIdentification");
         String number = driver.findElement(By.xpath(
-                        "//div[@id='EIM_ViewAssociatedInformationOtherIdent']//table//tr[2]//td//span[@class='ab-value ab-read-only ab-text-field']"))
+                "//div[@id='EIM_ViewAssociatedInformationOtherIdent']//table//tr[2]//td//span[@class='ab-value ab-read-only ab-text-field']"))
                 .getText().trim();
         assertNotSame(Constants.number, number);
         String country = driver.findElement(By.xpath(
-                        "//div[@id='EIM_ViewAssociatedInformationOtherIdent']//table//tr[4]//td//span[@class='pairRight fieldspan_EIM_OtherIdentIssuingCountryRO ']"))
+                "//div[@id='EIM_ViewAssociatedInformationOtherIdent']//table//tr[4]//td//span[@class='pairRight fieldspan_EIM_OtherIdentIssuingCountryRO ']"))
                 .getText();
         assertNotSame(Constants.country, country);
         Element.javaScriptClick(CustomersPage.linkClose, "Close");
@@ -2228,14 +2225,14 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify \"([^\"]*)\" and \"([^\"]*)\" values are present and update \"([^\"]*)\" in disclosure \"([^\"]*)\",\"([^\"]*)\"$")
     public void verifyValuesArePresentAndUpdateInDisclosure(String fixed, String mobile, String numberType, String number,
-                                                            String number1) throws Throwable {
+            String number1) throws Throwable {
         List<WebElement> elements = Element
-                .getListOfAllElements(By.xpath("//a[contains(text(),'Fixed')]|//a[contains(text(),'Mobile')]"));
+                .GetListOfAllElements(By.xpath("//a[contains(text(),'Fixed')]|//a[contains(text(),'Mobile')]"));
         for (int i = 1; i <= elements.size(); i++) {
             Element.scrolldown();
             driver.findElement(By.xpath("(//a[contains(text(),'Fixed')]|//a[contains(text(),'Mobile')])[" + i + "]"))
                     .click();
-            String[] values = {"", fixed, mobile};
+            String[] values = { "", fixed, mobile };
             List<WebElement> options = driver.findElements(By.xpath("//select[@name='PHONE_TYPE_CODE']//option"));
             int count = 0;
             for (int j = 0; j < options.size(); j++) {
@@ -2266,11 +2263,11 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify \"([^\"]*)\" and \"([^\"]*)\" values are present and update \"([^\"]*)\" in disclosure for other customer$")
     public void verifyValuesArePresentAndUpdateInDisclosureForOtherCustomer(String fixed, String mobile,
-                                                                            String numberType) throws Throwable {
+            String numberType) throws Throwable {
         Element.scrolldown();
         Element.click(AllDisclosuresPage.linkPhone, "Mobile");
         List<WebElement> options = driver.findElements(By.xpath("//select[@name='PHONE_TYPE_CODE']//option"));
-        String[] values = {"", fixed, mobile};
+        String[] values = { "", fixed, mobile };
         int count = 0;
         for (int j = 0; j < options.size(); j++) {
             for (int k = 0; k < values.length; k++) {
@@ -2320,7 +2317,7 @@ public class AllDisclosuresPageComponents extends Common {
             Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
             Element.scrolldown();
             Element.scrolldown();
-            if (Element.isDisplayed(CustomersPage.editPhone)) {
+            if (Element.IsDisplayed(CustomersPage.editPhone)) {
                 if (customer.equalsIgnoreCase(Constants.mainSubject)) {
                     driver.findElement(By.xpath("//div[@id='dPhones']//img")).click();
                     assertNotSame(Constants.type, Element.getText(CustomersPage.numberTypeSelected));
@@ -2373,7 +2370,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.scrolldown();
         Element.scrolldown();
-        if (Element.isDisplayed(CustomersPage.editOtherStd)) {
+        if (Element.IsDisplayed(CustomersPage.editOtherStd)) {
             Element.javaScriptClick(CustomersPage.editOtherStd, "Edit OtherStd");
             assertNotSame(Constants.number, Element.getText(CustomersPage.inputInformationValue));
             Element.clearText(CustomersPage.inputInformationValue);
@@ -2421,7 +2418,7 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifyDefenceRequestDetailsHyperlinkIsNotPresent() throws Throwable {
         Element.scrolldown();
         Element.scrolldown();
-        boolean DRD = Element.isDisplayed(AllDisclosuresPage.linkDefenceRequestDetail);
+        boolean DRD = Element.IsDisplayed(AllDisclosuresPage.linkDefenceRequestDetail);
         if (!DRD) {
             Assert.assertEquals("N/A - Request Defence or Threshold Variation not equal to DAML/DATF",
                     Element.getText(AllDisclosuresPage.textDropdown));
@@ -2438,7 +2435,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(AllDisclosuresPage.linkReportDetails, "Report Details");
         List<WebElement> Elements = driver
                 .findElements(By.xpath("//select[@id='LBG_DISC_ReportDetails__REQ_DEF_THSH_VAR']//option"));
-        String[] expected = {ddnValue1, ddnValue2, ddnValue3, ddnValue4};
+        String[] expected = { ddnValue1, ddnValue2, ddnValue3, ddnValue4 };
         int count = 0;
         for (int i = 0; i < Elements.size(); i++) {
             for (int j = 0; j < expected.length; j++) {
@@ -2495,7 +2492,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.javaScriptClick(AllDisclosuresPage.buttonValidateAndSave, "Validate and Save");
         Element.scrolldown();
         Element.scrolldown();
-        boolean linkDrd = Element.isDisplayed(AllDisclosuresPage.linkDefenceRequestDetail);
+        boolean linkDrd = Element.IsDisplayed(AllDisclosuresPage.linkDefenceRequestDetail);
         if (drd.equalsIgnoreCase("DAML") || drd.equalsIgnoreCase("DATF")) {
             if (linkDrd) {
                 assertTrue(true);
@@ -2566,7 +2563,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Validate defence request details \"([^\"]*)\"$")
     public void validateDefenceRequestDetails(String type) throws Throwable {
-        if (Element.isDisplayed(AllDisclosuresPage.linkDefenceRequestDetail)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.linkDefenceRequestDetail)) {
             Element.scrolldown();
             Element.scrolldown();
             try {
@@ -2596,16 +2593,16 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifyKnownLeaInterestAndLeaInterestLocationIsPresentInMainSubject() throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
         Element.scrolldown();
-        boolean knownLeaYes = Element.isDisplayed(AllDisclosuresPage.radioKnownLeaYes);
-        boolean knownLeaNo = Element.isDisplayed(AllDisclosuresPage.radioKnownLeaNo);
-        boolean dropdownLea = Element.isDisplayed(AllDisclosuresPage.dropdownLea);
+        boolean knownLeaYes = Element.IsDisplayed(AllDisclosuresPage.radioKnownLeaYes);
+        boolean knownLeaNo = Element.IsDisplayed(AllDisclosuresPage.radioKnownLeaNo);
+        boolean dropdownLea = Element.IsDisplayed(AllDisclosuresPage.dropdownLea);
         Assert.assertTrue(knownLeaYes && knownLeaNo && dropdownLea);
     }
 
     @Then("^Verify known LEA interest is set to no and LEA interest location is null$")
     public void verifyKnownLeaInterestIsSetToNoAndLeaInterestLocationIsNull() throws Throwable {
-        boolean knownLeaNo = Element.isSelected(AllDisclosuresPage.radioKnownLeaNo);
-        boolean knownLeaYes = Element.isDisplayed(AllDisclosuresPage.radioKnownLeaYes);
+        boolean knownLeaNo = Element.IsSelected(AllDisclosuresPage.radioKnownLeaNo);
+        boolean knownLeaYes = Element.IsDisplayed(AllDisclosuresPage.radioKnownLeaYes);
         String text = driver.findElement(By.xpath("//select[@name='LEA_INTEREST_LOCATION']//option[@selected]"))
                 .getText();
         if (knownLeaYes && knownLeaNo && text.equals("")) {
@@ -2619,7 +2616,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" values are present in LEA interest location dropdown$")
     public void verifyValuesArePresentInLeaInterestLocationDropdown(String ddnValue1, String ddnValue2, String ddnValue3)
             throws Throwable {
-        String[] expected = {ddnValue1, ddnValue2, ddnValue3};
+        String[] expected = { ddnValue1, ddnValue2, ddnValue3 };
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='LEA_INTEREST_LOCATION']//option"));
         int count = 0;
         for (int i = 0; i < expected.length; i++) {
@@ -2636,7 +2633,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Verify error message when LEA interest location dropdown is set to null \"([^\"]*)\"$")
     public void verifyErrorMessageWhenLeaInterestLocationDropdownIsSetToNull(String customerType)
             throws Throwable {
-        if (Element.isDisplayed(AllDisclosuresPage.dropdownCounterpartyType)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.dropdownCounterpartyType)) {
             Element.select(AllDisclosuresPage.dropdownCounterpartyType, "LABEL", customerType);
         }
         Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
@@ -2661,9 +2658,9 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifyKnownLeaInterestAndLeaInterestLocationIsNotPresentInOtherSubject() throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.linkOtherSubject, "Other Subject Name");
         Element.scrolldown();
-        boolean knownLeaYes = Element.isDisplayed(AllDisclosuresPage.radioKnownLeaYes);
-        boolean knownLeaNo = Element.isDisplayed(AllDisclosuresPage.radioKnownLeaNo);
-        boolean dropdownLea = Element.isDisplayed(AllDisclosuresPage.dropdownLea);
+        boolean knownLeaYes = Element.IsDisplayed(AllDisclosuresPage.radioKnownLeaYes);
+        boolean knownLeaNo = Element.IsDisplayed(AllDisclosuresPage.radioKnownLeaNo);
+        boolean dropdownLea = Element.IsDisplayed(AllDisclosuresPage.dropdownLea);
         Assert.assertFalse(knownLeaYes && knownLeaNo && dropdownLea);
         Element.click(AllDisclosuresPage.buttonValidateAndSave1, "Validate and Save");
     }
@@ -2674,7 +2671,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.scrolldown();
         Element.scrolldown();
         Element.click(AllDisclosuresPage.linkDefenceRequestDetail, "DRD");
-        if (!Element.isSelected(AllDisclosuresPage.checkboxArranging)) {
+        if (!Element.IsSelected(AllDisclosuresPage.checkboxArranging)) {
             Element.javaScriptClick(AllDisclosuresPage.checkboxArranging, "Arranging");
         }
         Element.javaScriptClick(AllDisclosuresPage.radioFundsToOverseasNo, "No");
@@ -2684,42 +2681,37 @@ public class AllDisclosuresPageComponents extends Common {
         Element.select(AllDisclosuresPage.dropdownDestinationType, "DestinationType", destinationType);
         switch (destinationType) {
             case "Address": {
-                boolean addressLine1 = Element.isEnabled(AllDisclosuresPage.inputAddressLine1);
-                boolean addressLine2 = Element.isEnabled(AllDisclosuresPage.inputAddressLine2);
+                boolean addressLine1 = Element.IsEnabled(AllDisclosuresPage.inputAddressLine1);
+                boolean addressLine2 = Element.IsEnabled(AllDisclosuresPage.inputAddressLine2);
                 Element.scrolldown();
-                boolean country = Element.isEnabled(AllDisclosuresPage.dropdownCountry);
-                boolean addressLine3 = Element.isEnabled(AllDisclosuresPage.inputAddressLine3);
-                boolean city = Element.isEnabled(AllDisclosuresPage.inputCity);
-                boolean zip = Element.isEnabled(AllDisclosuresPage.inputZip);
+                boolean country = Element.IsEnabled(AllDisclosuresPage.dropdownCountry);
+                boolean addressLine3 = Element.IsEnabled(AllDisclosuresPage.inputAddressLine3);
+                boolean city = Element.IsEnabled(AllDisclosuresPage.inputCity);
+                boolean zip = Element.IsEnabled(AllDisclosuresPage.inputZip);
                 assertTrue(addressLine1 && addressLine2 && addressLine3 && city && zip && country);
                 break;
             }
             case "Account": {
                 Element.scrolldown();
-                boolean financialInstitution = Element.isEnabled(AllDisclosuresPage.inputFinancialInstitution);
-                boolean accountName = Element.isEnabled(AllDisclosuresPage.inputAccountName);
-                boolean accountNumber = Element.isEnabled(AllDisclosuresPage.inputAccountNumber);
-                boolean sortCode = Element.isEnabled(AllDisclosuresPage.inputSortCode);
-                boolean iban = Element.isEnabled(AllDisclosuresPage.inputIban);
+                boolean financialInstitution = Element.IsEnabled(AllDisclosuresPage.inputFinancialInstitution);
+                boolean accountName = Element.IsEnabled(AllDisclosuresPage.inputAccountName);
+                boolean accountNumber = Element.IsEnabled(AllDisclosuresPage.inputAccountNumber);
+                boolean sortCode = Element.IsEnabled(AllDisclosuresPage.inputSortCode);
+                boolean iban = Element.IsEnabled(AllDisclosuresPage.inputIban);
                 Element.scrolldown();
-                boolean bic = Element.isEnabled(AllDisclosuresPage.inputBic);
-                boolean buildingSocietyRollNum = Element.isEnabled(AllDisclosuresPage.inputBuildingSocietyRollNum);
-                boolean customerReferenceNum = Element.isEnabled(AllDisclosuresPage.inputOtherAccountRef);
-                boolean otherAccountRef = Element.isEnabled(AllDisclosuresPage.inputOtherAccountRef);
-                boolean cryptoAssetLocation = Element.isEnabled(AllDisclosuresPage.inputCryptoAssetLocation);
+                boolean bic = Element.IsEnabled(AllDisclosuresPage.inputBic);
+                boolean buildingSocietyRollNum = Element.IsEnabled(AllDisclosuresPage.inputBuildingSocietyRollNum);
+                boolean customerReferenceNum = Element.IsEnabled(AllDisclosuresPage.inputOtherAccountRef);
+                boolean otherAccountRef = Element.IsEnabled(AllDisclosuresPage.inputOtherAccountRef);
+                boolean cryptoAssetLocation = Element.IsEnabled(AllDisclosuresPage.inputCryptoAssetLocation);
                 break;
             }
             case "Description": {
                 Element.scrolldown();
                 Element.scrolldown();
-                boolean destinationDescription = Element.isEnabled(AllDisclosuresPage.inputDestinationDescription);
+                boolean destinationDescription = Element.IsEnabled(AllDisclosuresPage.inputDestinationDescription);
                 assertTrue(destinationDescription);
-                break;
             }
-            default: {
-                throw new IllegalArgumentException("Unexpected destinationType: " + destinationType);
-            }
-
         }
     }
 
@@ -2739,15 +2731,12 @@ public class AllDisclosuresPageComponents extends Common {
                 break;
             case "Description":
                 expected = "WRNDISC022 - Destination Description is mandatory";
-                break;
-            default:
-                throw new IllegalArgumentException("Unexpected destinationType: " + destinationType);
         }
     }
 
     @When("^Validate maximum length for field \"([^\"]*)\"$")
     public void validateMaximumLengthForField(String destinationType) throws Throwable {
-        if (!Element.isSelected(AllDisclosuresPage.checkboxArranging)) {
+        if (!Element.IsSelected(AllDisclosuresPage.checkboxArranging)) {
             Element.javaScriptClick(AllDisclosuresPage.checkboxArranging, "Arranging");
         }
         Element.javaScriptClick(AllDisclosuresPage.radioFundsToOverseasNo, "No");
@@ -2757,11 +2746,11 @@ public class AllDisclosuresPageComponents extends Common {
         Element.select(AllDisclosuresPage.dropdownDestinationType, "DestinationType", DestinationType);
         switch (destinationType) {
             case "Address": {
-                final boolean addressLine1 = driver.findElement(AllDisclosuresPage.inputAddressLine1).getAttribute("maxlength")
+                boolean addressLine1 = driver.findElement(AllDisclosuresPage.inputAddressLine1).getAttribute("maxlength")
                         .equals("50");
-                final boolean addressLine2 = driver.findElement(AllDisclosuresPage.inputAddressLine2).getAttribute("maxlength")
+                boolean addressLine2 = driver.findElement(AllDisclosuresPage.inputAddressLine2).getAttribute("maxlength")
                         .equals("50");
-                final boolean addressLine3 = driver.findElement(AllDisclosuresPage.inputAddressLine3).getAttribute("maxlength")
+                boolean addressLine3 = driver.findElement(AllDisclosuresPage.inputAddressLine3).getAttribute("maxlength")
                         .equals("50");
                 Element.enterText(AllDisclosuresPage.inputAddressLine1, "AddressLine1", "AddressLine");
                 Element.enterText(AllDisclosuresPage.inputAddressLine2, "AddressLine2", "AddressLine");
@@ -2812,10 +2801,6 @@ public class AllDisclosuresPageComponents extends Common {
                 assertTrue(destinationDescription);
                 Element.enterText(AllDisclosuresPage.inputDestinationDescription, "destinationDescription",
                         "destinationDescription");
-                break;
-            }
-            default: {
-                throw new IllegalArgumentException("Unexpected destinationType: " + destinationType);
             }
         }
         Element.scrolldown();
@@ -2824,7 +2809,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify error message for account number, sort code, IBAN, BIC fields$")
     public void verifyErrorMessageForAccountNumberSortCodeIbanBicFields() throws Throwable {
-        if (!Element.isSelected(AllDisclosuresPage.checkboxArranging)) {
+        if (!Element.IsSelected(AllDisclosuresPage.checkboxArranging)) {
             Element.javaScriptClick(AllDisclosuresPage.checkboxArranging, "Arranging");
         }
         Element.javaScriptClick(AllDisclosuresPage.radioFundsToOverseasNo, "No");
@@ -2852,7 +2837,7 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifyConsentRequiredFieldIsNotPresent() throws Throwable {
         Element.scrolldown();
         Element.click(AllDisclosuresPage.linkReportDetails, "Report Details");
-        if (Element.isDisplayed(By.xpath("//*[text()='consent required']"))) {
+        if (Element.IsDisplayed(By.xpath("//*[text()='consent required']"))) {
             assertTrue(false);
         } else {
             assertTrue(true);
@@ -2861,27 +2846,27 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify \"([^\"]*)\" field is present$")
     public void verifyRequestDefenceFieldIsPresent() throws Throwable {
-        assertTrue(Element.isDisplayed(AllDisclosuresPage.dropdownRequestDefence));
+        assertTrue(Element.IsDisplayed(AllDisclosuresPage.dropdownRequestDefence));
     }
 
     @Then("^Verify \"([^\"]*)\" field is present in disclosure$")
     public void verifyAliastOfMainSubjectFieldIsPresentInDisclosure() throws Throwable {
         for (int i = 1; i <= 2; i++) {
             Element.click(By.xpath("(//*[contains(text(),') ***VALIDATE***')])[" + i + "]"), "othersub");
-            if (Element.isDisplayed(AllDisclosuresPage.dropdownCounterpartyType)) {
+            if (Element.IsDisplayed(AllDisclosuresPage.dropdownCounterpartyType)) {
                 Element.select(AllDisclosuresPage.dropdownCounterpartyType, "CounterParty Type", "Non-Personal");
                 Element.click(AllDisclosuresPage.buttonUpdate, "Button_Update");
             }
-            if (Element.isSelected(AllDisclosuresPage.radioNoAliasOfMainCorporate)) {
-                if (Element.isSelected(AllDisclosuresPage.radioNoAliasOfMainCorporate)) {
+            if (Element.IsSelected(AllDisclosuresPage.radioNoAliasOfMainCorporate)) {
+                if (Element.IsSelected(AllDisclosuresPage.radioNoAliasOfMainCorporate)) {
                     assertTrue(true);
                     Element.select(AllDisclosuresPage.dropdownSubjectStatus, "Subject Status", "Suspect");
                     Element.enterText(AllDisclosuresPage.inputCompanyName, "Company Name", "Test");
                 } else {
                     assertTrue(false);
                 }
-            } else if (Element.isSelected(AllDisclosuresPage.radioYesAliasOfMainPersonal)) {
-                if (Element.isSelected(AllDisclosuresPage.radioYesAliasOfMainPersonal)) {
+            } else if (Element.IsSelected(AllDisclosuresPage.radioYesAliasOfMainPersonal)) {
+                if (Element.IsSelected(AllDisclosuresPage.radioYesAliasOfMainPersonal)) {
                     assertTrue(true);
                     Element.enterText(AllDisclosuresPage.inputForename1, "First Name", "Other");
                     Element.select(AllDisclosuresPage.dropdownSubjectStatus, "Subject Status", "Suspect");
@@ -2909,13 +2894,13 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"\\,\"([^\"]*)\" and \"([^\"]*)\" present$")
     public void verifyValuesArePresent(String arranging, String concerned, String funding, String insuring,
-                                       String Possession) throws Throwable {
+            String Possession) throws Throwable {
         Element.scrolldown();
         visibilityOfElement(AllDisclosuresPage.linkDefenceRequestDetail);
         Element.javaScriptClick(AllDisclosuresPage.linkDefenceRequestDetail, "Link");
         List<WebElement> prohibitedActsLink = driver
                 .findElements(By.xpath("//div[contains(@id,'API_Prohibited_Acts_NCA')]//tr//span[1]//label"));
-        String[] expected = {arranging, concerned, funding, insuring, possession};
+        String[] expected = { arranging, concerned, funding, insuring, possession };
         for (int i = 0; i < prohibitedActsLink.size(); i++) {
             int n = i + 1;
             WebElement actuala = driver
@@ -2939,7 +2924,7 @@ public class AllDisclosuresPageComponents extends Common {
                 By.xpath("//*[@id='LBG_DISC_API_Step4_EditDefenceRequest_DAML__LBG_DISC_API_Prohibited_Acts_NCA']//tr"));
         List<WebElement> prohibitedActsLink = driver
                 .findElements(By.xpath("//div[contains(@id,'API_Prohibited_Acts_NCA')]//tr//span[1]//label"));
-        String[] expected = {arranging, concerned, funding};
+        String[] expected = { arranging, concerned, funding };
         for (int i = 0; i < prohibitedActsLink.size(); i++) {
             int n = i + 1;
             WebElement actuala = driver.findElement(
@@ -2956,7 +2941,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Verify \"([^\"]*)\" is present and after submit \"([^\"]*)\" action is present$")
     public void verifyValueIsPresentAfterSubmitActionIsPresent(String expectedSubmitText, String expectedActionStatus) throws Throwable {
-        if (Element.isDisplayed(AllDisclosuresPage.linkSubmitDisclosure)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.linkSubmitDisclosure)) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -3013,10 +2998,10 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify Alert audit details \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
     public void verifyAlertAuditDetails(String action, String comment, String performedBy, String from, String to,
-                                        String reason) throws Throwable {
+            String reason) throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.tableColumnCaseId, "id");
         Element.javaScriptClick(CustomersPage.tabEntities, "Entities");
-        if (Element.isDisplayed(CustomersPage.tabCurrentAlerts)) {
+        if (Element.IsDisplayed(CustomersPage.tabCurrentAlerts)) {
             Element.javaScriptClick(CustomersPage.tabCurrentAlerts, "Current_Alerts");
             Element.javaScriptClick(AllAlertsPage.tableCellAlertId, "Alert_ID");
         }
@@ -3051,7 +3036,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify disclosure audit details \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
     public void verifyDisclosureAuditDetails(String action, String commentBeforeId, String commentAfterId, String from, String to,
-                                             String reason, String performedBy) throws Throwable {
+            String reason, String performedBy) throws Throwable {
         Element.click(CustomersPage.backArrow, "BackArrow");
         Element.click(CustomersPage.backArrow, "BackArrow");
         Element.scrolldown();
@@ -3084,7 +3069,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Verify \"([^\"]*)\" field is not present in disclosure$")
     public void verifyFieldIsNotPresentInDisclosure() throws Throwable {
         Element.click(By.xpath("(//*[contains(text(),') ***VALIDATE***')])[2]"), "mainSub");
-        if (Element.isDisplayed(AllDisclosuresPage.verifyRelatedField)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.verifyRelatedField)) {
             assertTrue(false);
         } else {
             assertTrue(true);
@@ -3096,10 +3081,10 @@ public class AllDisclosuresPageComponents extends Common {
         for (int i = 1; i <= 2; i++) {
             Element.click(By.xpath("(//*[contains(text(),') ***VALIDATE***')])[" + i + "]"), "othersub");
         }
-        if (Element.isSelected(AllDisclosuresPage.radioNoAliasOfMainCorporate)) {
+        if (Element.IsSelected(AllDisclosuresPage.radioNoAliasOfMainCorporate)) {
             Element.click(AllDisclosuresPage.radioYesAliasOfMainCorporate, "yes");
             Element.click(AllDisclosuresPage.buttonValidateAndSave, "validate");
-        } else if (Element.isSelected(AllDisclosuresPage.radioYesAliasOfMainPersonal)) {
+        } else if (Element.IsSelected(AllDisclosuresPage.radioYesAliasOfMainPersonal)) {
             Element.click(AllDisclosuresPage.radioNoAliasOfMainPersonal, "No");
             Element.click(AllDisclosuresPage.buttonValidateAndSave, "validate");
         }
@@ -3153,18 +3138,18 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifyUpdatedValuesInDisclosureAreNotReflectedInCounterpartySummary() throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         Element.scrolldown();
-        if (!Element.isDisplayed(By.xpath("//*[text()='" + Constants.mainSubject + "']"))) {
+        if (!Element.IsDisplayed(By.xpath("//*[text()='" + Constants.mainSubject + "']"))) {
             Element.click(CaseDetailsPage.tabAssociatecParties, "Tab_AssociatecParties");
         }
         Element.javaScriptClick(By.xpath("//*[text()='" + Constants.mainSubject + "']"), "customer");
         Element.click(CustomersPage.subject, "subject");
-        if (Element.isDisplayed(By.xpath("(//td[contains(@class,'TYPE')])[1]"))) {
+        if (Element.IsDisplayed(By.xpath("(//td[contains(@class,'TYPE')])[1]"))) {
             String cust3 = Element.getText(By.xpath("(//td[contains(@class,'TYPE')])[1]"));
             String cust4 = Element.getText(By.xpath("(//td[contains(@class,'TYPE')])[2]"));
             assertEquals("Unknown", cust3);
             assertEquals("Unknown", cust4);
         } else if (Element
-                .isDisplayed(By.xpath("(//td[contains(@class,'cell_LBG_EIM__LinkedCounterparty_LinkedAs')])[1]"))) {
+                .IsDisplayed(By.xpath("(//td[contains(@class,'cell_LBG_EIM__LinkedCounterparty_LinkedAs')])[1]"))) {
             String cust1 = Element
                     .getText(By.xpath("(//td[contains(@class,'cell_LBG_EIM__LinkedCounterparty_LinkedAs')])[1]"));
             String cust2 = Element
@@ -3179,11 +3164,11 @@ public class AllDisclosuresPageComponents extends Common {
         for (int i = 1; i <= 2; i++) {
             Element.click(By.xpath("(//*[contains(text(),') ***VALIDATE***')])[" + i + "]"), "othersub");
             if (i == 1) {
-                if (Element.isDisplayed(AllDisclosuresPage.dropdownCounterpartyType)) {
+                if (Element.IsDisplayed(AllDisclosuresPage.dropdownCounterpartyType)) {
                     Element.select(AllDisclosuresPage.dropdownCounterpartyType, "CounterParty Type", "Non-Personal");
                     Element.click(AllDisclosuresPage.buttonUpdate, "Button_Update");
                 }
-                if (Element.isSelected(AllDisclosuresPage.radioNoAliasOfMainCorporate)) {
+                if (Element.IsSelected(AllDisclosuresPage.radioNoAliasOfMainCorporate)) {
                     assertTrue(true);
                     Element.select(AllDisclosuresPage.dropdownSubjectStatus, "Subject Status", "Suspect");
                     Element.enterText(AllDisclosuresPage.inputCompanyName, "Company Name", "Test");
@@ -3191,15 +3176,15 @@ public class AllDisclosuresPageComponents extends Common {
                     assertTrue(false);
                 }
             } else if (i == 2) {
-                if (Element.isDisplayed(AllDisclosuresPage.dropdownCounterpartyType)) {
+                if (Element.IsDisplayed(AllDisclosuresPage.dropdownCounterpartyType)) {
                     Element.select(AllDisclosuresPage.dropdownCounterpartyType, "CounterParty Type", "Non-Personal");
                     Element.click(AllDisclosuresPage.buttonUpdate, "Button_Update");
                 }
-                if (Element.isSelected(AllDisclosuresPage.radioNoAliasOfMainCorporate)) {
+                if (Element.IsSelected(AllDisclosuresPage.radioNoAliasOfMainCorporate)) {
                     assertTrue(true);
                     Element.select(AllDisclosuresPage.dropdownSubjectStatus, "Subject Status", "Suspect");
                     Element.enterText(AllDisclosuresPage.inputCompanyName, "Company Name", "Test");
-                } else if (Element.isSelected(AllDisclosuresPage.radioNoAliasOfMainPersonal)) {
+                } else if (Element.IsSelected(AllDisclosuresPage.radioNoAliasOfMainPersonal)) {
                     assertTrue(true);
                     Element.enterText(AllDisclosuresPage.inputForename1, "First Name", "Other");
                     Element.select(AllDisclosuresPage.dropdownSubjectStatus, "Subject Status", "Suspect");
@@ -3240,7 +3225,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Verify all related report fields are present$")
     public void verifyAllRelatedReportFieldsArePresent() throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.relatedReport, "RelatedReport");
-        List<WebElement> RelatedField = Element.getListOfAllElements(AllDisclosuresPage.relatedReportFields20);
+        List<WebElement> RelatedField = Element.GetListOfAllElements(AllDisclosuresPage.relatedReportFields20);
         assertTrue(RelatedField.size() == 20);
         Element.javaScriptClick(AllDisclosuresPage.radioTerrorismAct2000, "Terrorism_Act_2000 Radio button");
         Element.scrolldown();
@@ -3284,7 +3269,7 @@ public class AllDisclosuresPageComponents extends Common {
         }
         List<WebElement> findElements = driver.findElements(By.xpath("//input[contains(@name,'PREVIOUS_URN')]"));
         for (int i = 1; i < findElements.size(); i++) {
-            Element.enterText(By.id("LBG_DISC_ReportDetails__LBG_DISC_API_RelatedReportID_" + i), "RelatedReport",
+            Element.enterText(By.id("LBG_DISC_ReportDetails__LBG_DISC_API_RelatedReportID_" + i ), "RelatedReport",
                     num);
         }
         Element.click(AllDisclosuresPage.buttonValidateAndSave, "ValidateAndSave");
@@ -3296,7 +3281,7 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifyPepAndPepTypeFieldsArePresent(String arg1, String arg2) throws Throwable {
         Element.click(AllDisclosuresPage.editPep, "Edit_PEP");
         Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
-        assertTrue(Element.isEnabled(AllDisclosuresPage.dropdownPepType));
+        assertTrue(Element.IsEnabled(AllDisclosuresPage.dropdownPepType));
     }
 
     @Then("^Verify Is PEP and PEP UK or Overseas fields are displayed for \"([^\"]*)\"$")
@@ -3307,9 +3292,9 @@ public class AllDisclosuresPageComponents extends Common {
         } else {
             Element.click(AllDisclosuresPage.linkOtherSubject, "othersub");
         }
-        boolean isPepNo = Element.isDisplayed(AllDisclosuresPage.radioIsPepNo);
-        boolean isPepYes = Element.isDisplayed(AllDisclosuresPage.radioIsPepYes);
-        boolean dropdownPepType = Element.isDisplayed(AllDisclosuresPage.dropdownPepType);
+        boolean isPepNo = Element.IsDisplayed(AllDisclosuresPage.radioIsPepNo);
+        boolean isPepYes = Element.IsDisplayed(AllDisclosuresPage.radioIsPepYes);
+        boolean dropdownPepType = Element.IsDisplayed(AllDisclosuresPage.dropdownPepType);
         assertTrue(isPepNo && isPepYes && dropdownPepType);
     }
 
@@ -3350,7 +3335,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\" dropdown values are present in edit$")
     public void verifyDropdownValuesArePresentInEdit() throws Throwable {
         List<WebElement> dropDown = driver.findElements(By.xpath("//select[@name='ASSOC_PARTY_PEP_TYPE']//option"));
-        String[] expected = {"Domestic", "Overseas"};
+        String[] expected = { "Domestic", "Overseas" };
         int count = 0;
         for (int i = 0; i < dropDown.size(); i++) {
             for (int j = 0; j < expected.length; j++) {
@@ -3368,7 +3353,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify error message when Is PEP is selected as \"([^\"]*)\" and PEP UK or Overseas dropdown as \"([^\"]*)\" for \"([^\"]*)\"$")
     public void verifyErrorMessageWhenIsPepIsSelectedAsAndPepUkOrOverseasDropdownAsFor(String isPepSelection, String ddn,
-                                                                                       String subject) throws Throwable {
+            String subject) throws Throwable {
         if (subject.equalsIgnoreCase("MainSubject")) {
             Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
             Element.enterText(AllDisclosuresPage.inputFirstName, "First Name", "Main");
@@ -3400,7 +3385,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify \"([^\"]*)\" when Is PEP is selected as \"([^\"]*)\" and PEP UK or Overseas dropdown as \"([^\"]*)\" for \"([^\"]*)\"$")
     public void verifyMessageWhenIsPepIsSelectedAsAndPepUkOrOverseasDropdownAsFor(String successMessage, String isPepSelection,
-                                                                                  String ddn, String subject) throws Throwable {
+            String ddn, String subject) throws Throwable {
         if (subject.equalsIgnoreCase("MainSubject")) {
             Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
             Element.enterText(AllDisclosuresPage.inputFirstName, "First Name", "Main");
@@ -3418,7 +3403,7 @@ public class AllDisclosuresPageComponents extends Common {
         } else {
             Element.javaScriptClick(AllDisclosuresPage.radioIsPepNo, "No");
         }
-        Element.isDisplayed(AllDisclosuresPage.dropdownPepType);
+        Element.IsDisplayed(AllDisclosuresPage.dropdownPepType);
         Element.select(AllDisclosuresPage.dropdownPepType, "PEPType", ddn);
         Element.click(AllDisclosuresPage.buttonValidateAndSave, "validate");
         String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
@@ -3471,18 +3456,18 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Remove (\\d+) other parties from disclosure$")
     public void removeOtherPartiesFromDisclosure(int limit) throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.imgButtonEditAdditionalSubject, "EditAdditionalSubject");
-        Element.isDisplayed(AllDisclosuresPage.checkboxAdditionalSubject);
-        List<WebElement> list = Element.getListOfAllElements(AllDisclosuresPage.checkboxAdditionalSubject);
+        Element.IsDisplayed(AllDisclosuresPage.checkboxAdditionalSubject);
+        List<WebElement> list = Element.GetListOfAllElements(AllDisclosuresPage.checkboxAdditionalSubject);
         for (int i = 0; i < limit; i++) {
             Element.javaScriptClickWebElement(list.get(i), "Parties");
         }
         Element.scrolldown();
         Element.javaScriptClick(AllDisclosuresPage.buttonNextPage, "NextPage");
-        Element.isDisplayed(CustomersPage.checkboxCustomerAll);
+        Element.IsDisplayed(CustomersPage.checkboxCustomerAll);
         Element.javaScriptClick(CustomersPage.checkboxCustomerAll, "CustomerList");
         Element.scrolldown();
         Element.javaScriptClick(AllDisclosuresPage.buttonNextPage, "NextPage");
-        Element.isDisplayed(CustomersPage.checkboxCustomerAll);
+        Element.IsDisplayed(CustomersPage.checkboxCustomerAll);
         Element.javaScriptClick(CustomersPage.checkboxCustomerAll, "CustomerList");
         Element.scrolldown();
         Element.javaScriptClick(AllDisclosuresPage.buttonSelectCheckedSubjects, "SelectCheckedSubject");
@@ -3491,16 +3476,16 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Add other party to disclosure$")
     public void addOtherPartyToDisclosure() throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.imgButtonEditAdditionalSubject, "EditAdditionalSubject");
-        Element.isDisplayed(AllDisclosuresPage.checkboxAdditionalSubject);
+        Element.IsDisplayed(AllDisclosuresPage.checkboxAdditionalSubject);
         Element.scrolldown();
         Element.javaScriptClick(AllDisclosuresPage.buttonPage1, "page1");
-        Element.isDisplayed(CustomersPage.checkboxCustomerAll);
+        Element.IsDisplayed(CustomersPage.checkboxCustomerAll);
         Element.javaScriptClick(CustomersPage.checkboxCustomerAll, "CustomerList");
         Element.javaScriptClick(AllDisclosuresPage.checkboxAdditionalSubject, "customer");
         Element.scrolldown();
         Element.scrolldown();
         Element.javaScriptClick(AllDisclosuresPage.buttonNextPage, "NextPage");
-        Element.isDisplayed(CustomersPage.checkboxCustomerAll);
+        Element.IsDisplayed(CustomersPage.checkboxCustomerAll);
         Element.javaScriptClick(CustomersPage.checkboxCustomerAll, "CustomerList");
         Element.scrolldown();
         Element.scrolldown();
@@ -3514,9 +3499,9 @@ public class AllDisclosuresPageComponents extends Common {
         } else {
             Element.javaScriptClick(AllDisclosuresPage.linkOtherSubject, "OtherSubject");
         }
-        boolean nationality = Element.isDisplayed(AllDisclosuresPage.dropdownNationality);
-        boolean nationality2 = Element.isDisplayed(AllDisclosuresPage.dropdownNationality2);
-        boolean nationality3 = Element.isDisplayed(AllDisclosuresPage.dropdownNationality3);
+        boolean nationality = Element.IsDisplayed(AllDisclosuresPage.dropdownNationality);
+        boolean nationality2 = Element.IsDisplayed(AllDisclosuresPage.dropdownNationality2);
+        boolean nationality3 = Element.IsDisplayed(AllDisclosuresPage.dropdownNationality3);
         assertTrue(nationality && nationality3 && nationality2);
     }
 
@@ -3597,7 +3582,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.buttonAddDrivingLicense, "Add DrivingLicense");
-        if (Element.isDisplayed(CustomersPage.editSave2)) {
+        if (Element.IsDisplayed(CustomersPage.editSave2)) {
             Element.javaScriptClick(CustomersPage.editSave2, "Save");
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -3622,7 +3607,7 @@ public class AllDisclosuresPageComponents extends Common {
         } else {
             Constants.number1 = Number;
         }
-        if (Element.isDisplayed(CustomersPage.editSave2)) {
+        if (Element.IsDisplayed(CustomersPage.editSave2)) {
             Element.javaScriptClick(CustomersPage.editSave2, "Save");
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -3647,7 +3632,7 @@ public class AllDisclosuresPageComponents extends Common {
         }
         Element.enterText(CustomersPage.inputDrivingLicenseNumber, "Number", Number);
         Element.selectByValue(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", countryOfIssue);
-        if (Element.isDisplayed(CustomersPage.editSave2)) {
+        if (Element.IsDisplayed(CustomersPage.editSave2)) {
             Element.javaScriptClick(CustomersPage.editSave2, "Save");
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -3657,7 +3642,7 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Verify edit other information item driving License text is present$")
     public void verifyEditOtherInformationItemDrivingLicenseTextIsPresent() throws Throwable {
         List<WebElement> elements = Element
-                .getListOfAllElements(By.xpath("(//div[contains(@id,'Other Information')]//a)"));
+                .GetListOfAllElements(By.xpath("(//div[contains(@id,'Other Information')]//a)"));
         for (int i = 1; i <= elements.size(); i++) {
             elements.get(i).click();
             String text = Element.getText(By.xpath("//a[text()='Edit Other Information Item - Driving License']"));
@@ -3681,7 +3666,7 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Verify duplicate values are not present in \"([^\"]*)\"$")
     public void verifyDuplicateValuesAreNotPresentIn(String arg1) throws Throwable {
         List<WebElement> elements = Element
-                .getListOfAllElements(By.xpath("(//div[contains(@id,'Other Information')]//a)"));
+                .GetListOfAllElements(By.xpath("(//div[contains(@id,'Other Information')]//a)"));
         for (int a = 1; a <= elements.size(); a++) {
             driver.findElement(By.xpath("(//div[contains(@id,'Other Information')]//a)[" + a + "]")).click();
             Select select = new Select(driver.findElement(CustomersPage.dropdownCountryOfIssue));
@@ -3798,7 +3783,7 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifySummaryReasonDropdownFieldIsPresent() throws Throwable {
         Element.scrolldown();
         Element.click(AllDisclosuresPage.linkReasons, "Reason");
-        assertTrue(Element.isDisplayed(AllDisclosuresPage.dropdownSummaryReason));
+        assertTrue(Element.IsDisplayed(AllDisclosuresPage.dropdownSummaryReason));
     }
 
     @Then("^Verify summary reason dropdown field is mandatory field$")
@@ -3813,7 +3798,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify new \"([^\"]*)\" subsection is present$")
     public void verifyNewSubsectionIsPresent(String arg1) throws Throwable {
-        assertTrue(Element.isDisplayed(By.xpath("//*[text()='Criminal / Terrorist Properties']")));
+        assertTrue(Element.IsDisplayed(By.xpath("//*[text()='Criminal / Terrorist Properties']")));
     }
 
     @Then("^Verify \"([^\"]*)\" button is present and verify \"([^\"]*)\"$")
@@ -3911,7 +3896,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.scrolldown();
         Element.click(AllDisclosuresPage.buttonAddCriminalTerroristProperty, "AddCriminalTerroristProperty");
         List<WebElement> options = driver.findElements(By.xpath("//select[@name='LOCATION_TYPE']//option"));
-        String[] expected = {"", ddValue1, ddValue2, ddValue3};
+        String[] expected = { "", ddValue1, ddValue2, ddValue3 };
         for (WebElement we : options) {
             boolean match = false;
             for (int i = 0; i < expected.length; i++) {
@@ -4148,7 +4133,7 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifyLocationTypeFieldIsNotEditable() throws Throwable {
         Element.scrolldown();
         Element.click(AllDisclosuresPage.linkEditTerrorist, "EditTerrorist");
-        assertTrue(!Element.isEnabled(AllDisclosuresPage.dropdownLocationType));
+        assertTrue(!Element.IsEnabled(AllDisclosuresPage.dropdownLocationType));
     }
 
     @Then("^Verify non-mandatory field as non-mandatory$")
@@ -4548,7 +4533,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.javaScriptClick(AllDisclosuresPage.radioFundsToOverseasYes, "FundToOverseas");
         Element.click(AllDisclosuresPage.buttonValidateAndSave, "save");
         Element.click(AllDisclosuresPage.buttonAddCriminalTerroristProperty, "Add");
-        assertTrue(!Element.isDisplayed(AllDisclosuresPage.linkEditTerrorist));
+        assertTrue(!Element.IsDisplayed(AllDisclosuresPage.linkEditTerrorist));
         Element.verifyText(AllDisclosuresPage.inputPropertyDescription, "propertyDes", "");
         Element.verifyText(AllDisclosuresPage.inputPropertyValue, "propertyDes", "");
         Element.select(AllDisclosuresPage.dropdownPropertyCurrency, "PropertyCurrency", "Dalasi");
@@ -4606,7 +4591,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(CustomersPage.linkAddOtherStandard, "AddOtherStandard");
         Element.select(CustomersPage.dropdownInformationType, "InformationType", "Taxpayer ID number");
         Element.enterText(CustomersPage.inputInformationValue, "InformationValue", informationValue1);
-        if (Element.isDisplayed(CustomersPage.editSave2)) {
+        if (Element.IsDisplayed(CustomersPage.editSave2)) {
             Element.javaScriptClick(CustomersPage.editSave2, "Save");
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -4627,7 +4612,7 @@ public class AllDisclosuresPageComponents extends Common {
                 Element.enterText(CustomersPage.inputInformationValue, "value", informationValue1);
                 Constants.type2 = informationValue1;
             }
-            if (Element.isDisplayed(CustomersPage.editSave2)) {
+            if (Element.IsDisplayed(CustomersPage.editSave2)) {
                 Element.javaScriptClick(CustomersPage.editSave2, "Save");
             } else {
                 Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -4638,7 +4623,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Verify tax details \"([^\"]*)\" null value$")
     public void verifyTaxDetailsNullValue(String arg1) throws Throwable {
         Element.clearText(CustomersPage.inputInformationValue);
-        if (Element.isDisplayed(CustomersPage.editSave2)) {
+        if (Element.IsDisplayed(CustomersPage.editSave2)) {
             Element.javaScriptClick(CustomersPage.editSave2, "Save");
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -4679,7 +4664,7 @@ public class AllDisclosuresPageComponents extends Common {
         } else {
             Constants.type2 = informationValue1;
         }
-        if (Element.isDisplayed(CustomersPage.editSave2)) {
+        if (Element.IsDisplayed(CustomersPage.editSave2)) {
             Element.javaScriptClick(CustomersPage.editSave2, "Save");
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -4693,7 +4678,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Verify tax details \"([^\"]*)\" value is (\\d+) characters long$")
     public void verifyTaxDetailsValueIsCharactersLong(String arg1, int characterLimit) throws Throwable {
         Element.enterText(CustomersPage.inputInformationValue, "InformationValue", arg1);
-        if (Element.isDisplayed(CustomersPage.editSave2)) {
+        if (Element.IsDisplayed(CustomersPage.editSave2)) {
             Element.javaScriptClick(CustomersPage.editSave2, "Save");
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -4708,8 +4693,8 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Verify \"([^\"]*)\" link is present$")
     public void verifyLinkIsPresent(String arg1) throws Throwable {
-        if (Element.isDisplayed(AllDisclosuresPage.linkOtherInformation1)
-                && Element.isDisplayed(AllDisclosuresPage.linkOtherInformation2)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.linkOtherInformation1)
+                && Element.IsDisplayed(AllDisclosuresPage.linkOtherInformation2)) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -4726,9 +4711,9 @@ public class AllDisclosuresPageComponents extends Common {
             } else if (i == 2) {
                 assertEquals(Constants.type2, Element.getTextByValue(CustomersPage.inputInformationValue));
             }
-            Element.isPresent(AllDisclosuresPage.inputInformationValue, "value");
-            Element.isPresent(AllDisclosuresPage.inputFurtherInformation, "further");
-            Element.isPresent(By.xpath("//*[text()='Information Type']"), "Text");
+            Element.IsPresent(AllDisclosuresPage.inputInformationValue, "value");
+            Element.IsPresent(AllDisclosuresPage.inputFurtherInformation, "further");
+            Element.IsPresent(By.xpath("//*[text()='Information Type']"), "Text");
         }
     }
 
@@ -4760,7 +4745,7 @@ public class AllDisclosuresPageComponents extends Common {
             Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
             Element.scrolldown();
             Element.scrolldown();
-            Element.isDisplayed(CustomersPage.editOtherStd);
+            Element.IsDisplayed(CustomersPage.editOtherStd);
             Element.click(CustomersPage.editOtherStd, "edit");
             visibilityOfElement(CustomersPage.editDelete);
             if (i == 0) {
@@ -4769,7 +4754,7 @@ public class AllDisclosuresPageComponents extends Common {
                 Assert.assertNotSame(Constants.type2, Element.getTextByValue(CustomersPage.inputInformationValue));
             }
             Element.enterText(CustomersPage.inputInformationValue, "value", "1111111");
-            if (Element.isDisplayed(CustomersPage.editSave2)) {
+            if (Element.IsDisplayed(CustomersPage.editSave2)) {
                 Element.javaScriptClick(CustomersPage.editSave2, "Save");
             } else {
                 Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -4805,7 +4790,7 @@ public class AllDisclosuresPageComponents extends Common {
         if (itemName.equals("Official ID Card")) {
             Element.select(CustomersPage.dropdownNationality, "Nationality", "India");
         }
-        if (Element.isDisplayed(CustomersPage.editSave2)) {
+        if (Element.IsDisplayed(CustomersPage.editSave2)) {
             Element.javaScriptClick(CustomersPage.editSave2, "Save");
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -4820,11 +4805,11 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Verify whether above created fields are present or not \"([^\"]*)\",\"([^\"]*)\"$")
     public void verifyWhetherAboveCreatedFieldsArePresentOrNot(String customerType, String arg2) throws Throwable {
         if (customerType.equals("Personal")) {
-            assertTrue(Element.isDisplayed(AllDisclosuresPage.linkOtherInformation1)
-                    && Element.isDisplayed(AllDisclosuresPage.linkOtherInformation2));
+            assertTrue(Element.IsDisplayed(AllDisclosuresPage.linkOtherInformation1)
+                    && Element.IsDisplayed(AllDisclosuresPage.linkOtherInformation2));
         } else {
-            assertTrue(!Element.isDisplayed(AllDisclosuresPage.linkOtherInformation1)
-                    && !Element.isDisplayed(AllDisclosuresPage.linkOtherInformation2));
+            assertTrue(!Element.IsDisplayed(AllDisclosuresPage.linkOtherInformation1)
+                    && !Element.IsDisplayed(AllDisclosuresPage.linkOtherInformation2));
         }
     }
 
@@ -4832,7 +4817,7 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifyDrivingLicenseInformationIsDisplayedUnderOtherInformationOnTreeViewForBothCustomers()
             throws Throwable {
         Element.scrolldown();
-        boolean dL = Element.isDisplayed(AllDisclosuresPage.linkDrivingLicense);
+        boolean dL = Element.IsDisplayed(AllDisclosuresPage.linkDrivingLicense);
         assertTrue(dL);
         Element.javaScriptClick(AllDisclosuresPage.linkDrivingLicense, "Passport");
     }
@@ -4841,7 +4826,7 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifyDrivingLicenseInformationIsDisplayedUnderOtherInformationOnTreeViewforAssociatedParty()
             throws Throwable {
         Element.scrolldown();
-        boolean dL = Element.isDisplayed(AllDisclosuresPage.linkDrivingLicense2);
+        boolean dL = Element.IsDisplayed(AllDisclosuresPage.linkDrivingLicense2);
         assertTrue(dL);
         Element.javaScriptClick(AllDisclosuresPage.linkDrivingLicense2, "Passport");
     }
@@ -4938,7 +4923,7 @@ public class AllDisclosuresPageComponents extends Common {
         } else {
             Element.click(AllDisclosuresPage.linkEditMainPartyManualTransaction, "Edit");
         }
-        String[] exp = {"", "Credit", "Debit"};
+        String[] exp = { "", "Credit", "Debit" };
         List<WebElement> options = driver.findElements(AllDisclosuresPage.dropdownCreditDebitCode);
         for (WebElement we : options) {
             boolean match = false;
@@ -4968,7 +4953,7 @@ public class AllDisclosuresPageComponents extends Common {
         } else {
             Element.click(AllDisclosuresPage.linkEditMainPartyManualTransaction, "Edit");
         }
-        String[] exp = {"", Constants.mainSubject + "; Main Subject", "Unknown/Not relevant to the Suspicion"};
+        String[] exp = { "", Constants.mainSubject + "; Main Subject", "Unknown/Not relevant to the Suspicion" };
         List<WebElement> options = driver.findElements(By.xpath("//select[@name='OTHER_PARTY_SUBJECT']//option"));
         for (WebElement we : options) {
             boolean match = false;
@@ -4998,7 +4983,7 @@ public class AllDisclosuresPageComponents extends Common {
         } else if (operationMode.equalsIgnoreCase("Add")) {
             Element.click(AllDisclosuresPage.linkEditMainPartyManualTransaction, "Add");
         }
-        assertTrue(Element.isDisplayed(By.xpath("//span[text()='" + sectionName + "']")));
+        assertTrue(Element.IsDisplayed(By.xpath("//span[text()='" + sectionName + "']")));
     }
 
     @When("^Delete main party in \"([^\"]*)\"$")
@@ -5007,7 +4992,7 @@ public class AllDisclosuresPageComponents extends Common {
         List<WebElement> Link = driver.findElements(By.xpath("//a[contains(text(),'M-TXN')]"));
         for (int i = 0; i < Link.size() + 1; i++) {
             int num = Link.size();
-            if (Element.isDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[2]"))) {
+            if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[2]"))) {
                 Element.scrolldown();
                 Element.scrolldown();
                 Element.click(AllDisclosuresPage.linkEditMainPartyManualTransaction, "Edit");
@@ -5055,7 +5040,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Export to csv \"([^\"]*)\" and verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" values$")
     public void exportToCsvAndVerifyValues(String fileName, String action, String commentPart1, String commentPart2, String fromStatus,
-                                           String toStatus, String reason, String performedBy) throws Throwable {
+            String toStatus, String reason, String performedBy) throws Throwable {
         try {
             File fileLocation = new File("C:\\Users\\Administrator\\Downloads");
             File[] totalFiles = fileLocation.listFiles();
@@ -5088,7 +5073,8 @@ public class AllDisclosuresPageComponents extends Common {
             assertTrue(false);
         }
         assertEquals(reason, row[3].trim());
-        if (!fromStatus.equalsIgnoreCase(row[4].trim())) {
+        if (!fromStatus.equalsIgnoreCase(row[4].trim()))
+        {
             assertTrue(false);
         }
         assertTrue(row[5].trim().contains(toStatus));
@@ -5100,7 +5086,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Export to csv \"([^\"]*)\" and verify disclosure \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\\\"([^\\\"]*)\\\" values$")
     public void exportToCsvAndVerifyDisclosureValues(String fileName, String action, String commentPart1, String commentPart2,
-                                                     String fromStatus, String toStatus, String reason, String performedBy) throws Throwable {
+            String fromStatus, String toStatus, String reason, String performedBy) throws Throwable {
         try {
             File fileLocation = new File("C:\\Users\\Administrator\\Downloads");
             File[] totalFiles = fileLocation.listFiles();
@@ -5186,7 +5172,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Verify further information is non-mandatory field and its length is (\\d+) \"([^\"]*)\",\"([^\"]*)\"$")
     public void verifyFurtherInformationIsNonMandatoryFieldAndItsLengthIs(int length, String type,
-                                                                          String successMessage) throws Throwable {
+            String successMessage) throws Throwable {
         if (type.equals("Personal")) {
             Element.enterText(AllDisclosuresPage.inputFirstName, "First Name", "Other");
             Element.select(AllDisclosuresPage.dropdownSubjectStatus, "Subject Status", "Suspect");
@@ -5215,13 +5201,13 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Verify other party subject ID is not present in main customer$")
     public void verifyOtherPartySubjectIdIsNotPresentInMainCustomer() throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
-        boolean id = Element.isDisplayed(AllDisclosuresPage.labelOtherPartySubjectId);
+        boolean id = Element.IsDisplayed(AllDisclosuresPage.labelOtherPartySubjectId);
         assertFalse(id);
     }
 
     @When("^Verify further information is non-mandatory field and its length is (\\d+) \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" for other customer$")
     public void verifyFurtherInformationIsNonMandatoryFieldAndItsLengthIsForOtherCustomer(int length,
-                                                                                          String customerType, String successMessage, String knownLeaInterest, String LeaInterestLocation)
+            String customerType, String successMessage, String knownLeaInterest, String LeaInterestLocation)
             throws Throwable {
         if (customerType.equals("Personal")) {
             Element.enterText(AllDisclosuresPage.inputFirstName, "First Name", "Main");
@@ -5245,9 +5231,9 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Verify \"([^\"]*)\" dropdown and its values cannot be \"([^\"]*)\" and verify dropdown values$")
     public void verifyTxnTypeDropdownAndItsValuesCannotBeAndVerifyDropdownValues(String dropdownName, String dropdownValue) throws Throwable {
-        String[] exp = {"", "Cash", "Cheque", "Credit Crd", "Crypto", "Currency", "Draft", "Elec Trsfr", "Loan",
+        String[] exp = { "", "Cash", "Cheque", "Credit Crd", "Crypto", "Currency", "Draft", "Elec Trsfr", "Loan",
                 "Mixed", "Mortgage", "On-Line", "Other", "Policy", "Purchase", "Shre Trsfr", "Smart Card", "Travel Chq",
-                "Unknown", "Wire Trsfr"};
+                "Unknown", "Wire Trsfr" };
         List<WebElement> options = driver.findElements(By.xpath("//select[@name='NCA_TXN_TYPE_CODE']//option"));
         boolean match = false;
         for (WebElement we : options) {
@@ -5380,7 +5366,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Verify \"([^\"]*)\" dropdown cannot be \"([^\"]*)\" and verify dropdown values in \"([^\"]*)\",\"([^\"]*)\"$")
     public void verifyDropdownCreditDebitCannotBeAndVerifyDropdownValuesInActionAndStep(String creditDebit, String fieldValue, String actionType,
-                                                                                        String step) throws Throwable {
+            String step) throws Throwable {
         if (step.equalsIgnoreCase("3b")) {
             Element.click(AllDisclosuresPage.linkStep3B, "3b");
         } else if (step.equalsIgnoreCase("3a")) {
@@ -5398,7 +5384,7 @@ public class AllDisclosuresPageComponents extends Common {
                 Element.click(AllDisclosuresPage.linkEditMainPartyManualTransaction, "EditManual");
             }
         }
-        String[] exp = {"", "Credit", "Debit"};
+        String[] exp = { "", "Credit", "Debit" };
         List<WebElement> options = driver.findElements(AllDisclosuresPage.dropdownCreditDebitCode);
         boolean match = false;
         for (WebElement we : options) {
@@ -5440,8 +5426,8 @@ public class AllDisclosuresPageComponents extends Common {
                 Element.click(AllDisclosuresPage.linkEditMainPartyManualTransaction, "EditManual");
             }
         }
-        String[] exp = {"", "Hscripts; Main Subject", "UT_CUS_191_NAME; Associated",
-                "Unknown/Not relevant to the Suspicion"};
+        String[] exp = { "", "Hscripts; Main Subject", "UT_CUS_191_NAME; Associated",
+                "Unknown/Not relevant to the Suspicion" };
         List<WebElement> options = driver.findElements(By.xpath("//select[@name='OTHER_PARTY_SUBJECT']//option"));
         for (WebElement we : options) {
             boolean match = false;
@@ -5466,7 +5452,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Verify \"([^\"]*)\" non-editable field$")
     public void verifyOtherPartySubjectIdNonEditableField(String otherPartySubjectId) throws Throwable {
-        assertTrue(Element.isDisplayed(By.xpath("//*[text()='Other Party Subject ID']")));
+        assertTrue(Element.IsDisplayed(By.xpath("//*[text()='Other Party Subject ID']")));
     }
 
     @When("^Verify updated \"([^\"]*)\" value reflected in edit$")
@@ -5708,11 +5694,11 @@ public class AllDisclosuresPageComponents extends Common {
                 }
             }
             if (i == 1) {
-                assertTrue(Element.isDisplayed(By.xpath("//*[text()='" + field1 + "']")));
+                assertTrue(Element.IsDisplayed(By.xpath("//*[text()='" + field1 + "']")));
             } else if (i == 2) {
-                assertTrue(Element.isDisplayed(By.xpath("//*[text()='" + field2 + "']")));
+                assertTrue(Element.IsDisplayed(By.xpath("//*[text()='" + field2 + "']")));
             } else if (i == 3) {
-                assertTrue(Element.isDisplayed(By.xpath("//*[text()='" + field3 + "']")));
+                assertTrue(Element.IsDisplayed(By.xpath("//*[text()='" + field3 + "']")));
             }
         }
     }
@@ -5722,9 +5708,9 @@ public class AllDisclosuresPageComponents extends Common {
         Element.scrolldown();
         Element.scrolldown();
         if (sectionName.contains("Step 3B: Main Party Manual Transaction")) {
-            assertTrue(Element.isDisplayed(By.xpath("(//div[@id='LBG_DISC_API_AutoMainPartyTrans']//div//div)[4]//a")));
+            assertTrue(Element.IsDisplayed(By.xpath("(//div[@id='LBG_DISC_API_AutoMainPartyTrans']//div//div)[4]//a")));
         } else {
-            assertTrue(Element.isDisplayed(By.xpath("//*[contains(text(),'" + sectionName + "')]")));
+            assertTrue(Element.IsDisplayed(By.xpath("//*[contains(text(),'" + sectionName + "')]")));
         }
     }
 
@@ -6204,16 +6190,16 @@ public class AllDisclosuresPageComponents extends Common {
                 Element.click(AllDisclosuresPage.linkEditMainPartyManualTransaction, "EditManual");
             }
         }
-        assertTrue(Element.isDisplayed(By.xpath("//*[text()='" + sectionName + "']")));
+        assertTrue(Element.IsDisplayed(By.xpath("//*[text()='" + sectionName + "']")));
     }
 
     @When("^Verify \"([^\"]*)\" section contains \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" fields")
     public void verifySectionContainsFields(String sectionName, String fieldName1, String fieldName2, String fieldName3, String fieldName4, String fieldName5,
-                                            String fieldName6, String fieldName7, String fieldName8, String fieldName9, String fieldName10, String fieldName11, String fieldName12)
+            String fieldName6, String fieldName7, String fieldName8, String fieldName9, String fieldName10, String fieldName11, String fieldName12)
             throws Throwable {
         List<WebElement> Labels = driver.findElements(By.xpath("//label[contains(@for,'ManualMainPartyTransaction')]"));
         if (sectionName.equalsIgnoreCase("MainPartyAccountInformation")) {
-            String[] Expected = {fieldName1, fieldName2, fieldName3, fieldName4, fieldName5, fieldName6, fieldName7, fieldName8, fieldName9, fieldName10, fieldName11, fieldName12};
+            String[] Expected = { fieldName1, fieldName2, fieldName3, fieldName4, fieldName5, fieldName6, fieldName7, fieldName8, fieldName9, fieldName10, fieldName11, fieldName12 };
             for (int i = 0; i <= 11; i++) {
                 int k = i + 12;
                 String text = Element.getText(By.xpath("(//label[contains(@for,'MainParty')])[" + k + "]"));
@@ -6224,7 +6210,7 @@ public class AllDisclosuresPageComponents extends Common {
                 }
             }
         } else if (sectionName.equalsIgnoreCase("Main Party Manual Account")) {
-            String[] Expected = {fieldName1, fieldName2, fieldName3, fieldName4, fieldName5, fieldName6, fieldName7, fieldName8, fieldName9, fieldName10, fieldName11, fieldName12};
+            String[] Expected = { fieldName1, fieldName2, fieldName3, fieldName4, fieldName5, fieldName6, fieldName7, fieldName8, fieldName9, fieldName10, fieldName11, fieldName12 };
             for (int i = 0; i <= 11; i++) {
                 int k = i + 1;
                 String text = Element.getText(By.xpath("(//label[contains(@for,'MainParty')])[" + k + "]"));
@@ -6235,7 +6221,7 @@ public class AllDisclosuresPageComponents extends Common {
                 }
             }
         } else if (sectionName.equalsIgnoreCase("Other Party Account Information")) {
-            String[] Expected = {fieldName1, fieldName2, fieldName3, fieldName4, fieldName5, fieldName6, fieldName7, fieldName8, fieldName9, fieldName10, fieldName11, fieldName12};
+            String[] Expected = { fieldName1, fieldName2, fieldName3, fieldName4, fieldName5, fieldName6, fieldName7, fieldName8, fieldName9, fieldName10, fieldName11, fieldName12 };
             for (int j = 24; j <= Expected.length; j++) {
                 String text = Element
                         .getText(By.xpath("(//label[contains(@for,'AddManualMainPartyTransaction')])[" + j + "]"));
@@ -6250,13 +6236,13 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Verify \"([^\"]*)\" dropdown and verify values$")
     public void verifyTypeDropdownAndVerifyValues(String typeDropdown) throws Throwable {
-        String[] exp = {"", "Type 1 FI Name, Acc. Name, Acc. No. and Sort Code",
+        String[] exp = { "", "Type 1 FI Name, Acc. Name, Acc. No. and Sort Code",
                 "Type 2 FI Name, Acc. Name and Customer Ref. No.",
                 "Type 3 FI Name, Acc. Name, Acc. No., Sort Code and Customer Ref No.",
                 "Type 4 FI Name, Acc. Name, Building Soc. Roll No., Sort Code (opt.) and Acc. No. (opt.)",
                 "Type 5 FI Name, Acc. Name, IBAN, BIC (opt.) and Customer Ref. No. (opt.)",
                 "Type 6 Other Acc. Ref., FI Name (opt.) and Acc. Name (opt.)",
-                "Type 7 Crypto Wallet Address and Crypto Coin"};
+                "Type 7 Crypto Wallet Address and Crypto Coin" };
         List<WebElement> options = driver.findElements(By.xpath("//select[@name='TYPE_MP']//option"));
         for (WebElement we : options) {
             boolean match = false;
@@ -6274,30 +6260,30 @@ public class AllDisclosuresPageComponents extends Common {
         Element.select(AllDisclosuresPage.dropdownTypeMainParty, "Type", type);
         if (type.equalsIgnoreCase("Type 1 FI Name, Acc. Name, Acc. No. and Sort Code")) {
             Element.selectByIndex(AllDisclosuresPage.dropdownTypeMainParty, "Type", 1);
-            if (Element.isEnabled(AllDisclosuresPage.inputAccountNameMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputAccountNumberMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputFinancialInstituationNameMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputSortCodeMainParty)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputAccountNameMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputAccountNumberMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputFinancialInstituationNameMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputSortCodeMainParty)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         } else if (type.equalsIgnoreCase("Type 2 FI Name, Acc. Name and Customer Ref. No.")) {
             Element.selectByIndex(AllDisclosuresPage.dropdownTypeMainParty, "Type", 2);
-            if (Element.isEnabled(AllDisclosuresPage.inputAccountNameMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputCustomerRefNumMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputFinancialInstituationNameMainParty)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputAccountNameMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputCustomerRefNumMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputFinancialInstituationNameMainParty)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         } else if (type.equalsIgnoreCase("Type 3 FI Name, Acc. Name, Acc. No., Sort Code and Customer Ref No.")) {
             Element.selectByIndex(AllDisclosuresPage.dropdownTypeMainParty, "Type", 3);
-            if (Element.isEnabled(AllDisclosuresPage.inputAccountNameMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputAccountNumberMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputCustomerRefNumMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputSortCodeMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputFinancialInstituationNameMainParty)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputAccountNameMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputAccountNumberMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputCustomerRefNumMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputSortCodeMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputFinancialInstituationNameMainParty)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
@@ -6305,49 +6291,49 @@ public class AllDisclosuresPageComponents extends Common {
         } else if (type.equalsIgnoreCase(
                 "Type 4 FI Name, Acc. Name, Building Soc. Roll No., Sort Code (opt.) and Acc. No. (opt.)")) {
             Element.selectByIndex(AllDisclosuresPage.dropdownTypeMainParty, "Type", 4);
-            if (Element.isEnabled(AllDisclosuresPage.inputAccountNameMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputAccountNumberMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputFinancialInstituationNameMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputSortCodeMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputBuildngSocietyRollNumMainParty)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputAccountNameMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputAccountNumberMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputFinancialInstituationNameMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputSortCodeMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputBuildngSocietyRollNumMainParty)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         } else if (type.equalsIgnoreCase("Type 5 FI Name, Acc. Name, IBAN, BIC (opt.) and Customer Ref. No. (opt.)")) {
             Element.selectByIndex(AllDisclosuresPage.dropdownTypeMainParty, "Type", 5);
-            if (Element.isEnabled(AllDisclosuresPage.inputAccountNameMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputCustomerRefNumMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputFinancialInstituationNameMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputIbanMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputBicMainParty)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputAccountNameMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputCustomerRefNumMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputFinancialInstituationNameMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputIbanMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputBicMainParty)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         } else if (type.equalsIgnoreCase("Type 6 Other Acc. Ref., FI Name (opt.) and Acc. Name (opt.)")) {
             Element.selectByIndex(AllDisclosuresPage.dropdownTypeMainParty, "Type", 6);
-            if (Element.isEnabled(AllDisclosuresPage.inputAccountNameMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputOtherAccRefMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputFinancialInstituationNameMainParty)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputAccountNameMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputOtherAccRefMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputFinancialInstituationNameMainParty)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         } else if (type.equalsIgnoreCase("Type 7 Crypto Wallet Address and Crypto Coin")) {
             Element.selectByIndex(AllDisclosuresPage.dropdownTypeMainParty, "Type", 7);
-            if (Element.isEnabled(AllDisclosuresPage.inputCryptoWalletAddressMainParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputCryptoCoinMainParty)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputCryptoWalletAddressMainParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputCryptoCoinMainParty)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         } else if (type.equalsIgnoreCase("Type 1 Acc. No., Sort Code, FI Name (opt.) and Acc. Name (opt.)")) {
             Element.selectByIndex(AllDisclosuresPage.dropdownTypeOtherParty, "Type", 1);
-            if (Element.isEnabled(AllDisclosuresPage.inputAccountNameOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputAccountNumberOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputFinancialInstitutionNameOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputSortCodeOtherParty)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputAccountNameOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputAccountNumberOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputFinancialInstitutionNameOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputSortCodeOtherParty)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
@@ -6355,20 +6341,20 @@ public class AllDisclosuresPageComponents extends Common {
         } else if (type.equalsIgnoreCase(
                 "Type 2 Customer Ref. No. Acc. Name (opt.), Acc. No. (opt.), Sort Code (opt.), FI Name (opt.)")) {
             Element.selectByIndex(AllDisclosuresPage.dropdownTypeOtherParty, "Type", 2);
-            if (Element.isEnabled(AllDisclosuresPage.inputAccountNameOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputAccountNumberOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputCustomerRefNumOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputSortCodeOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputFinancialInstitutionNameOtherParty)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputAccountNameOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputAccountNumberOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputCustomerRefNumOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputSortCodeOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputFinancialInstitutionNameOtherParty)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         } else if (type.equalsIgnoreCase("Type 3 Building Soc. Roll No, Acc. Name (opt.), FI Name (opt.)")) {
             Element.selectByIndex(AllDisclosuresPage.dropdownTypeOtherParty, "Type", 3);
-            if (Element.isEnabled(AllDisclosuresPage.inputAccountNameOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputBuildingSocietyRollNumOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputFinancialInstitutionNameOtherParty)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputAccountNameOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputBuildingSocietyRollNumOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputFinancialInstitutionNameOtherParty)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
@@ -6376,28 +6362,28 @@ public class AllDisclosuresPageComponents extends Common {
         } else if (type.equalsIgnoreCase(
                 "Type 4 IBAN, BIC (Opt.), Acc. Name (opt.), FI Name (opt.), Customer Ref. No. (opt.)")) {
             Element.selectByIndex(AllDisclosuresPage.dropdownTypeOtherParty, "Type", 4);
-            if (Element.isEnabled(AllDisclosuresPage.inputAccountNameOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputCustomerRefNumOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputFinancialInstitutionNameOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputIbanOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputBicOtherParty)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputAccountNameOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputCustomerRefNumOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputFinancialInstitutionNameOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputIbanOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputBicOtherParty)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         } else if (type.equalsIgnoreCase("Type 5 Other Acc. Ref., Acc. Name (opt.), FI Name (opt.)")) {
             Element.selectByIndex(AllDisclosuresPage.dropdownTypeOtherParty, "Type", 5);
-            if (Element.isEnabled(AllDisclosuresPage.inputAccountNameOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputOtherAccRefOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputFinancialInstitutionNameOtherParty)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputAccountNameOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputOtherAccRefOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputFinancialInstitutionNameOtherParty)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         } else if (type.equalsIgnoreCase("Type 6 Crypto Wallet, Crypto Coin")) {
             Element.selectByIndex(AllDisclosuresPage.dropdownTypeOtherParty, "Type", 6);
-            if (Element.isEnabled(AllDisclosuresPage.inputCryptoWalletAddressOtherParty)
-                    && Element.isEnabled(AllDisclosuresPage.inputCryptoCoinOtherParty)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputCryptoWalletAddressOtherParty)
+                    && Element.IsEnabled(AllDisclosuresPage.inputCryptoCoinOtherParty)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
@@ -6674,7 +6660,7 @@ public class AllDisclosuresPageComponents extends Common {
                 String related = Element.getText(By.xpath("//td[@class=' LINKED_AS']"));
                 if (!related.equalsIgnoreCase(value1)) {
                     Element.click(By.xpath(
-                                    "//a[@id='popup_LBG_EIM_CustomerAssociatedCustomersrow0__EIM_CusAssocCus_LinkedAs_1__LBG_EIM_ChangeCustomerToCustomerAssociation']//img"),
+                            "//a[@id='popup_LBG_EIM_CustomerAssociatedCustomersrow0__EIM_CusAssocCus_LinkedAs_1__LBG_EIM_ChangeCustomerToCustomerAssociation']//img"),
                             "Edit");
                     Element.select(By.xpath("//select[@name='RELATED_AS']"), "DdnRelated", value1);
                     Element.click(By.xpath("(//span[text()='Save'])[2]"), "save");
@@ -6683,7 +6669,7 @@ public class AllDisclosuresPageComponents extends Common {
                 String related = Element.getText(By.xpath("(//td[@class=' LINKED_AS'])[2]"));
                 if (!related.equalsIgnoreCase(value1)) {
                     Element.click(By.xpath(
-                                    "//a[@id='popup_LBG_EIM_CustomerAssociatedCustomersrow1__EIM_CusAssocCus_LinkedAs_1__LBG_EIM_ChangeCustomerToCustomerAssociation']//img"),
+                            "//a[@id='popup_LBG_EIM_CustomerAssociatedCustomersrow1__EIM_CusAssocCus_LinkedAs_1__LBG_EIM_ChangeCustomerToCustomerAssociation']//img"),
                             "Edit");
                     Element.select(By.xpath("//select[@name='RELATED_AS']"), "DdnRelated", value1);
                     Element.click(By.xpath("(//span[text()='Save'])[2]"), "save");
@@ -6692,7 +6678,7 @@ public class AllDisclosuresPageComponents extends Common {
                 String related = Element.getText(By.xpath("//td[@class=' LINKED_AS']"));
                 if (!related.equalsIgnoreCase(value2)) {
                     Element.click(By.xpath(
-                                    "//a[@id='popup_LBG_EIM_CustomerAssociatedCustomersrow0__EIM_CusAssocCus_LinkedAs_1__LBG_EIM_ChangeCustomerToCustomerAssociation']//img"),
+                            "//a[@id='popup_LBG_EIM_CustomerAssociatedCustomersrow0__EIM_CusAssocCus_LinkedAs_1__LBG_EIM_ChangeCustomerToCustomerAssociation']//img"),
                             "Edit");
                     Element.select(By.xpath("//select[@name='RELATED_AS']"), "DdnRelated", value2);
                     Element.click(By.xpath("(//span[text()='Save'])[2]"), "save");
@@ -6701,7 +6687,7 @@ public class AllDisclosuresPageComponents extends Common {
                 String related = Element.getText(By.xpath("(//td[@class=' LINKED_AS'])[2]"));
                 if (!related.equalsIgnoreCase(value2)) {
                     Element.click(By.xpath(
-                                    "//a[@id='popup_LBG_EIM_CustomerAssociatedCustomersrow1__EIM_CusAssocCus_LinkedAs_1__LBG_EIM_ChangeCustomerToCustomerAssociation']//img"),
+                            "//a[@id='popup_LBG_EIM_CustomerAssociatedCustomersrow1__EIM_CusAssocCus_LinkedAs_1__LBG_EIM_ChangeCustomerToCustomerAssociation']//img"),
                             "Edit");
                     Element.select(By.xpath("//select[@name='RELATED_AS']"), "DdnRelated", value2);
                     Element.click(By.xpath("(//span[text()='Save'])[2]"), "save");
@@ -6728,11 +6714,11 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Delete all main party in \"([^\"]*)\",\"([^\"]*)\"$")
     public void deleteAllMainPartyInActionAndStep(String actionType, String step) throws Throwable {
         Element.scrolldown();
-        if (Element.isDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[2]"))) {
+        if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[2]"))) {
             List<WebElement> Link = driver.findElements(By.xpath("//a[contains(text(),'M-TXN')]"));
             for (int i = 0; i < Link.size() + 1; i++) {
                 int num = Link.size();
-                if (Element.isDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[2]"))) {
+                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[2]"))) {
                     Element.scrolldown();
                     Element.scrolldown();
                     Element.click(AllDisclosuresPage.linkEditMainPartyManualTransaction, "Edit");
@@ -6741,12 +6727,12 @@ public class AllDisclosuresPageComponents extends Common {
                 }
             }
         }
-        if (Element.isDisplayed(By.xpath("(//div[@id='LBG_DISC_API_ManualMainPartyAcc']//div//div//div//a)[2]"))) {
+        if (Element.IsDisplayed(By.xpath("(//div[@id='LBG_DISC_API_ManualMainPartyAcc']//div//div//div//a)[2]"))) {
             List<WebElement> Link2 = driver
                     .findElements(By.xpath("//div[@id='LBG_DISC_API_ManualMainPartyAcc']//div//div//div//a"));
             for (int i = 0; i < Link2.size() + 1; i++) {
                 if (Element
-                        .isDisplayed(By.xpath("(//div[@id='LBG_DISC_API_ManualMainPartyAcc']//div//div//div//a)[2]"))) {
+                        .IsDisplayed(By.xpath("(//div[@id='LBG_DISC_API_ManualMainPartyAcc']//div//div//div//a)[2]"))) {
                     Element.scrolldown();
                     Element.scrolldown();
                     Element.click(AllDisclosuresPage.editStep3CMainPartyManualAccounts, "Edit");
@@ -6778,11 +6764,11 @@ public class AllDisclosuresPageComponents extends Common {
     public void deleteMainPartyInActionAndStep(String actionType, String step) throws Throwable {
         Element.scrolldown();
         if (step.equalsIgnoreCase("3D")) {
-            if (Element.isDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[2]"))) {
+            if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[2]"))) {
                 List<WebElement> Link = driver.findElements(By.xpath("//a[contains(text(),'M-TXN')]"));
                 for (int i = 0; i < Link.size() + 1; i++) {
                     int num = Link.size();
-                    if (Element.isDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[2]"))) {
+                    if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[2]"))) {
                         Element.scrolldown();
                         Element.scrolldown();
                         Element.click(AllDisclosuresPage.linkEditMainPartyManualTransaction, "Edit");
@@ -6793,11 +6779,11 @@ public class AllDisclosuresPageComponents extends Common {
                 }
             }
         }
-        if (Element.isDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[3]"))) {
+        if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[3]"))) {
             List<WebElement> Link2 = driver.findElements(By.xpath("//a[contains(text(),'M-TXN')]"));
             for (int i = 0; i < Link2.size() + 1; i++) {
                 int num = Link2.size();
-                if (Element.isDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[3]"))) {
+                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'M-TXN')])[3]"))) {
                     Element.scrolldown();
                     Element.scrolldown();
                     Element.click(AllDisclosuresPage.linkEditMainPartyManualTransaction, "Edit");
@@ -6807,12 +6793,12 @@ public class AllDisclosuresPageComponents extends Common {
                 }
             }
         }
-        if (Element.isDisplayed(By.xpath("(//div[@id='LBG_DISC_API_ManualMainPartyAcc']//div//div//div//a)[3]"))) {
+        if (Element.IsDisplayed(By.xpath("(//div[@id='LBG_DISC_API_ManualMainPartyAcc']//div//div//div//a)[3]"))) {
             List<WebElement> Link2 = driver
                     .findElements(By.xpath("//div[@id='LBG_DISC_API_ManualMainPartyAcc']//div//div//div//a"));
             for (int i = 0; i < Link2.size() + 1; i++) {
                 if (Element
-                        .isDisplayed(By.xpath("(//div[@id='LBG_DISC_API_ManualMainPartyAcc']//div//div//div//a)[3]"))) {
+                        .IsDisplayed(By.xpath("(//div[@id='LBG_DISC_API_ManualMainPartyAcc']//div//div//div//a)[3]"))) {
                     Element.scrolldown();
                     Element.scrolldown();
                     Element.click(AllDisclosuresPage.editStep3CMainPartyManualAccounts, "Edit");
@@ -6889,7 +6875,7 @@ public class AllDisclosuresPageComponents extends Common {
     public void fieldsArePresent(String fieldName1, String fieldName2, String fieldName3, String fieldName4, String fieldName5,
                                  String fieldName6, String fieldName7, String fieldName8, String fieldName9, String fieldName10, String fieldName11) throws Throwable {
         List<WebElement> Label = driver.findElements(By.xpath("//*[contains(@for,'AddManualMainPartyTransaction')]"));
-        String[] Expected = {"", fieldName1, fieldName2, fieldName3, fieldName4, fieldName5, fieldName6, fieldName7, fieldName8, fieldName9, fieldName10, fieldName11};
+        String[] Expected = { "", fieldName1, fieldName2, fieldName3, fieldName4, fieldName5, fieldName6, fieldName7, fieldName8, fieldName9, fieldName10, fieldName11 };
         for (int i = 1; i <= 11; i++) {
             String text = Element.getText(By.xpath("(//*[contains(@for,'MainPartyTransaction')])[" + i + "]"));
             if (Expected[i].equals(text)) {
@@ -7004,7 +6990,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.enterText(AllDisclosuresPage.inputBalanceDateTime, "Date", "26/09/2022");
         Element.select(AllDisclosuresPage.dropdownAccountCurrency, "AccCurrency", "Gold");
         if (dropdownName.equalsIgnoreCase("ForeignPaymentSent")) {
-            String[] exp = {"No", "Yes", "Unknown"};
+            String[] exp = { "No", "Yes", "Unknown" };
             WebElement dropdown = driver.findElement(AllDisclosuresPage.dropdownForeignPaymentSent);
             Select select = new Select(dropdown);
             List<WebElement> options = select.getOptions();
@@ -7014,7 +7000,7 @@ public class AllDisclosuresPageComponents extends Common {
             Element.select(AllDisclosuresPage.dropdownForeignPaymentSent, "Sent", "Yes");
             Element.click(AllDisclosuresPage.buttonValidateAndSave, "Save");
         } else if (dropdownName.equalsIgnoreCase("ForeignPaymentReceived")) {
-            String[] exp = {"No", "Yes", "Unknown"};
+            String[] exp = { "No", "Yes", "Unknown" };
             WebElement dropdown = driver.findElement(AllDisclosuresPage.dropdownForeignPaymentReceived);
             Select select = new Select(dropdown);
             List<WebElement> options = select.getOptions();
@@ -7095,7 +7081,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.select(AllDisclosuresPage.dropdownAccountCurrency, "AccCurrency", "Gold");
         Element.enterText(AllDisclosuresPage.inputTurnoverSuspicion, "201Number", "12345678");
         Element.click(AllDisclosuresPage.buttonCancel, "cancel");
-        assertTrue(!Element.isDisplayed(By.xpath("(//div[contains(@id,'ManualMainPartyAcc')]//div//div//div//a)[2]")));
+        assertTrue(!Element.IsDisplayed(By.xpath("(//div[contains(@id,'ManualMainPartyAcc')]//div//div//div//a)[2]")));
     }
 
     @When("^Add \"([^\"]*)\" fields values$")
@@ -7188,12 +7174,12 @@ public class AllDisclosuresPageComponents extends Common {
             Element.scrolldown();
             Element.click(AllDisclosuresPage.buttonAddCriminalTerroristProperty, "Add");
             Element.select(AllDisclosuresPage.dropdownLocationType, "locationType", dropdownValue);
-            if (Element.isEnabled(AllDisclosuresPage.inputAddressLine1)
-                    && Element.isEnabled(AllDisclosuresPage.inputAddressLine2)
-                    && Element.isEnabled(AllDisclosuresPage.inputAddressLine3)
-                    && Element.isEnabled(AllDisclosuresPage.dropdownAddCountry)
-                    && Element.isEnabled(AllDisclosuresPage.inputZip)
-                    && Element.isEnabled(AllDisclosuresPage.inputCity)) {
+            if (Element.IsEnabled(AllDisclosuresPage.inputAddressLine1)
+                    && Element.IsEnabled(AllDisclosuresPage.inputAddressLine2)
+                    && Element.IsEnabled(AllDisclosuresPage.inputAddressLine3)
+                    && Element.IsEnabled(AllDisclosuresPage.dropdownAddCountry)
+                    && Element.IsEnabled(AllDisclosuresPage.inputZip)
+                    && Element.IsEnabled(AllDisclosuresPage.inputCity)) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
@@ -7305,7 +7291,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Verify \"([^\"]*)\" section tree view is displayed$")
     public void verifySectionTreeViewIsDisplayed(String sectionName) throws Throwable {
-        if (Element.isDisplayed(AllDisclosuresPage.editStep3AMainPartyAccounts)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.editStep3AMainPartyAccounts)) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -7333,7 +7319,7 @@ public class AllDisclosuresPageComponents extends Common {
         String TurnOverPeriod = Element.getTextByValue(AllDisclosuresPage.inputTurnoverPeriod);
         String CreditTurnOver = Element.getTextByValue(AllDisclosuresPage.input3ACreditTurnover);
         String DebitTurnOver = Element.getTextByValue(AllDisclosuresPage.input3ADebitTurnover);
-        if (!TurnOverPeriod.equals("") && !CreditTurnOver.equals("") && !DebitTurnOver.equals("")) {
+        if (!TurnOverPeriod.equals("")  && !CreditTurnOver.equals("") && !DebitTurnOver.equals("")) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -7364,7 +7350,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Get disclosure ID$")
     public void getDisclosureId() throws Throwable {
-        if (Element.isDisplayed(AllDisclosuresPage.tableCellDisclosureIdDisclosureDetails)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.tableCellDisclosureIdDisclosureDetails)) {
             String DisclosureId = Element.getText(AllDisclosuresPage.tableCellDisclosureIdDisclosureDetails);
             Constants.disclosureId = DisclosureId;
         } else {
@@ -7377,7 +7363,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Edit disclosure$")
     public void editDisclosure() throws Throwable {
-        if (!Element.isDisplayed(AllDisclosuresPage.buttonEdit)) {
+        if (!Element.IsDisplayed(AllDisclosuresPage.buttonEdit)) {
             Element.click(AllCasesPage.tableColumnCaseId, "case id");
             Element.click(AllCasesPage.imgButtonContentDropdown, "case id");
         }
@@ -7525,7 +7511,7 @@ public class AllDisclosuresPageComponents extends Common {
         assertEquals(Constants.type, ddnvalue);
         assertEquals(Constants.genderByValue1, value);
         assertEquals(Constants.country, Nationalityvalue);
-        if (Element.isDisplayed(CustomersPage.editSave2)) {
+        if (Element.IsDisplayed(CustomersPage.editSave2)) {
             Element.javaScriptClick(CustomersPage.editSave2, "Save");
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -7537,7 +7523,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.linkAddOtherStandard, "AddOtherStandard");
         Element.select(CustomersPage.dropdownInformationType, "InformationType", "Mandate");
-        if (!Element.isDisplayed(CustomersPage.dropdownNationality)) {
+        if (!Element.IsDisplayed(CustomersPage.dropdownNationality)) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -7549,7 +7535,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.linkAddOtherStandard, "AddOtherStandard");
         Element.select(CustomersPage.dropdownInformationType, "InformationType", "Official ID Card");
-        if (Element.isDisplayed(CustomersPage.dropdownNationality)) {
+        if (Element.IsDisplayed(CustomersPage.dropdownNationality)) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -7562,7 +7548,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(CustomersPage.linkAddOtherStandard, "AddOtherStandard");
         Element.select(CustomersPage.dropdownInformationType, "InformationType", "Official ID Card");
         Element.enterText(CustomersPage.inputInformationValue, "Value", "12345678");
-        if (Element.isDisplayed(CustomersPage.editSave2)) {
+        if (Element.IsDisplayed(CustomersPage.editSave2)) {
             Element.javaScriptClick(CustomersPage.editSave2, "Save");
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -7584,7 +7570,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.select(CustomersPage.dropdownNationality, "Nationality", "India");
         Element.enterText(CustomersPage.inputInformationValue, "51Value",
                 "123456789012345678901234567890123456789012345678901");
-        if (Element.isDisplayed(CustomersPage.editSave2)) {
+        if (Element.IsDisplayed(CustomersPage.editSave2)) {
             Element.javaScriptClick(CustomersPage.editSave2, "Save");
         } else {
             Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -7660,7 +7646,7 @@ public class AllDisclosuresPageComponents extends Common {
             assertNotEquals(Constants.country, nationalityValue);
             Element.select(CustomersPage.dropdownNationality, "Nationality", "Iceland");
             Element.enterText(CustomersPage.inputInformationValue, "Value", "333333");
-            if (Element.isDisplayed(CustomersPage.editSave2)) {
+            if (Element.IsDisplayed(CustomersPage.editSave2)) {
                 Element.javaScriptClick(CustomersPage.editSave2, "Save");
             } else {
                 Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -7722,7 +7708,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.click(CustomersPage.editSave, "Save");
         Element.click(CustomersPage.editAddress, "edit");
         Element.click(CustomersPage.buttonCopy, "Copy");
-        if (Element.isDisplayed(By.xpath("(//div[@id='dAddresses']//img)[2]"))) {
+        if (Element.IsDisplayed(By.xpath("(//div[@id='dAddresses']//img)[2]"))) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -7732,7 +7718,7 @@ public class AllDisclosuresPageComponents extends Common {
     @SuppressWarnings("deprecation")
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" values present and update \"([^\"]*)\"$")
     public void verifyValuesPresentAndUpdate(String accommodation, String home, String other, String registered,
-                                             String trading, String unknown, String addressType) throws Throwable {
+            String trading, String unknown, String addressType) throws Throwable {
         List<WebElement> elements = driver.findElements(AllDisclosuresPage.linkMainSubjectAddress);
         WebDriverWait wait = new WebDriverWait(driver, (30));
         wait.until(ExpectedConditions.visibilityOfAllElements(elements));
@@ -7761,7 +7747,7 @@ public class AllDisclosuresPageComponents extends Common {
                     assertTrue(false);
                 }
                 List<WebElement> ddn = driver.findElements(AllDisclosuresPage.dropdownAddressTypeOption);
-                String[] values = {accommodation, home, other, registered, trading, unknown};
+                String[] values = { accommodation, home, other, registered, trading, unknown };
                 int count = 0;
                 for (int j = 0; j < ddn.size(); j++) {
                     for (int k = 0; k < values.length; k++) {
@@ -7780,9 +7766,9 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifyAndDropdownValuesArePresent(String empty, String overseas, String domestic)
             throws Throwable {
         Element.scrolldown();
-        Element.isDisplayed(AllDisclosuresPage.dropdownPepType);
+        Element.IsDisplayed(AllDisclosuresPage.dropdownPepType);
         List<WebElement> dropDown = driver.findElements(AllDisclosuresPage.dropdownPepTypeSelected);
-        String[] exp = {empty, overseas, domestic};
+        String[] exp = { empty, overseas, domestic };
         for (WebElement we : dropDown) {
             boolean match = false;
             for (int i = 0; i < exp.length; i++) {
@@ -7814,12 +7800,12 @@ public class AllDisclosuresPageComponents extends Common {
         Element.scrolldown();
         Element.waitFor(2000);
         Element.click(AllDisclosuresPage.addItemsImg, "Add item");
-        Element.enterText(AllDisclosuresPage.properyDesc, "Property description", "Test");
-        Element.enterText(AllDisclosuresPage.propertyValue, "Property value", "213123");
-        Element.select(AllDisclosuresPage.properyCurrency, "Currency", "Afghani");
-        Element.select(AllDisclosuresPage.locationType, "Location Type", "Description");
+        Element.enterText(AllDisclosuresPage.properyDesc, "Property description","Test");
+        Element.enterText(AllDisclosuresPage.propertyValue, "Property value","213123");
+        Element.select(AllDisclosuresPage.properyCurrency, "Currency","Afghani");
+        Element.select(AllDisclosuresPage.locationType, "Location Type","Description");
         Element.waitFor(1000);
-        Element.enterText(AllDisclosuresPage.locationDes, "Location Description", "Test");
+        Element.enterText(AllDisclosuresPage.locationDes, "Location Description","Test");
         Element.click(AllDisclosuresPage.saveProperty, "Save");
         Element.waitFor(2000);
         Element.click(AllDisclosuresPage.validateAndSave, "validateAndSave");
@@ -7876,9 +7862,9 @@ public class AllDisclosuresPageComponents extends Common {
         String trx = AllDisclosuresPage.txnDisclosureDetails.replaceAll("X", txnId);
         By trxLink = By.xpath(trx);
         Element.click(trxLink, "AddCriminalTerroristProperty");
-        boolean info = Element.isDisplayed(AllDisclosuresPage.mainPartyTxn);
-        info = Element.isDisplayed(AllDisclosuresPage.mainAccountInfo);
-        info = Element.isDisplayed(AllDisclosuresPage.otherPartyAccountInfo);
+        boolean info = Element.IsDisplayed(AllDisclosuresPage.mainPartyTxn);
+        info = Element.IsDisplayed(AllDisclosuresPage.mainAccountInfo);
+        info = Element.IsDisplayed(AllDisclosuresPage.otherPartyAccountInfo);
         if (info) {
             Allure.step("Main party transaction details displayed");
         } else {
@@ -7905,9 +7891,9 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Enter and save the manual transaction details \"([^\\\"]*)\"$")
     public void manualTxnDetails(String successMessage) {
         Element.click(AllDisclosuresPage.addManualTrx, "AddManualTrx");
-        boolean info = Element.isDisplayed(AllDisclosuresPage.mainPartyManualTrx);
-        boolean info1 = Element.isDisplayed(AllDisclosuresPage.mainAccountInfo);
-        boolean info2 = Element.isDisplayed(AllDisclosuresPage.otherPartyAccountInfo);
+        boolean info = Element.IsDisplayed(AllDisclosuresPage.mainPartyManualTrx);
+        boolean info1 = Element.IsDisplayed(AllDisclosuresPage.mainAccountInfo);
+        boolean info2 = Element.IsDisplayed(AllDisclosuresPage.otherPartyAccountInfo);
         if (info && info1 && info2) {
             Allure.step("Manual transaction details displayed");
         } else {
@@ -7936,7 +7922,7 @@ public class AllDisclosuresPageComponents extends Common {
     @Then("^Search disclosure by disclosure status SAR type case ID \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void searchDisclosureByDisclosureStatusSARTypeCaseID(String disclosureStatus, String caseId, String sarType) throws InterruptedException {
         Element.click(AllDisclosuresPage.buttonClear, "Clear");
-        if (Element.isDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
+        if (Element.IsDisplayed(AllDisclosuresPage.plusButtonSupplementaryAttributes)) {
             Element.click(AllDisclosuresPage.plusButtonSupplementaryAttributes, "SUPPLEMENTARY ATTRIBUTES plus button");
         }
         Element.enterText(AllDisclosuresPage.inputCaseId, "Case ID", caseId);
@@ -8040,13 +8026,13 @@ public class AllDisclosuresPageComponents extends Common {
     }
 
     @Then("^Verify further information field in main party transactions \"([^\\\"]*)\", \"([^\\\"]*)\"$")
-    public void verifyFurtherInformationFieldInMainPartyTransactions(String txnId1, String txnId2) {
-        String[] txnID = {txnId1, txnId2};
-        for (int i = 0; i <= 1; i++) {
+    public void verifyFurtherInformationFieldInMainPartyTransactions(String txnId1,String txnId2) {
+        String[] txnID = {txnId1,txnId2};
+        for (int i = 0;i <= 1;i++) {
             String txn = AllDisclosuresPage.txnDisclosureDetails.replaceAll("X", txnID[i]);
             By txnLink = By.xpath(txn);
             Element.click(txnLink, "AddCriminalTerroristProperty");
-            Element.isDisplayed(AllDisclosuresPage.furtherInformationLabel);
+            Element.IsDisplayed(AllDisclosuresPage.furtherInformationLabel);
             String text = Element.getText(AllDisclosuresPage.getFurtherInformation);
             i = i + 1;
             String expected = "Further Information" + " " + i;
@@ -8057,9 +8043,9 @@ public class AllDisclosuresPageComponents extends Common {
                 Allure.step("Further Information details are not displayed correctly");
             }
             i = i - 1;
-            boolean info = Element.isDisplayed(AllDisclosuresPage.mainPartyTxn);
-            info = Element.isDisplayed(AllDisclosuresPage.mainAccountInfo);
-            info = Element.isDisplayed(AllDisclosuresPage.otherPartyAccountInfo);
+            boolean info = Element.IsDisplayed(AllDisclosuresPage.mainPartyTxn);
+            info = Element.IsDisplayed(AllDisclosuresPage.mainAccountInfo);
+            info = Element.IsDisplayed(AllDisclosuresPage.otherPartyAccountInfo);
             if (info) {
                 Allure.step("Main party transaction details displayed");
             } else {
@@ -8072,6 +8058,6 @@ public class AllDisclosuresPageComponents extends Common {
     public void verifyNoteInformationInMainPartyTransaction() {
         Element.scrolldown();
         Element.waitFor(1000);
-        Element.isDisplayed(AllDisclosuresPage.mainPartyTrxNoteOne);
+        Element.IsDisplayed(AllDisclosuresPage.mainPartyTrxNoteOne);
     }
 }

@@ -34,10 +34,9 @@ public class Element extends Common {
                 JavascriptExecutor je = (JavascriptExecutor) driver;
                 je.executeScript("arguments[0].scrollIntoView(true);", element);
                 text = element.getText();
-                if (text.equals(expectedText)) {
+                if (text.equals(expectedText))
                     found = true;
-                    break;
-                }
+                break;
             } catch (StaleElementReferenceException e) {
                 // TODO: handle exception
             } catch (Exception e) {
@@ -234,7 +233,7 @@ public class Element extends Common {
         Element.waitFor(1000);
     }
 
-    public static List<WebElement> getListOfAllElements(By by) {
+    public static List<WebElement> GetListOfAllElements(By by) {
         WebDriverWait wait = new WebDriverWait(driver, (20));
         wait.ignoring(NoSuchElementException.class).ignoring(ElementNotInteractableException.class)
                 .ignoring(StaleElementReferenceException.class)
@@ -242,7 +241,7 @@ public class Element extends Common {
         return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(by));
     }
 
-    public static List<WebElement> getListOfAllElements(WebElement webElement) {
+    public static List<WebElement> GetListOfAllElements(WebElement webElement) {
         WebDriverWait wait = new WebDriverWait(driver, (20));
         wait.ignoring(NoSuchElementException.class).ignoring(ElementNotInteractableException.class)
                 .ignoring(StaleElementReferenceException.class)
@@ -306,9 +305,7 @@ public class Element extends Common {
             attempts++;
         }
         if (found) {
-            //empty block
         } else {
-            //empty block
         }
     }
 
@@ -487,7 +484,7 @@ public class Element extends Common {
                 text = element.getCssValue("color");
                 break;
             } catch (StaleElementReferenceException e) {
-                //empty block
+
             } catch (Exception e) {
                 waitFor(2000);
             }
@@ -502,7 +499,7 @@ public class Element extends Common {
         return String.format("#%02X%02X%02X", r, g, b);
     }
 
-    public static boolean isDisplayed(WebElement element) {
+    public static boolean IsDisplayed(WebElement element) {
         try {
             WebDriverWait wait = new WebDriverWait(driver, 5);
             wait.ignoring(NoSuchElementException.class)
@@ -515,7 +512,7 @@ public class Element extends Common {
         }
     }
 
-    public static boolean isDisplayed(By by) {
+    public static boolean IsDisplayed(By by) {
         try {
             WebDriverWait wait = new WebDriverWait(driver, 5);
             wait.ignoring(NoSuchElementException.class)
@@ -528,7 +525,7 @@ public class Element extends Common {
         }
     }
 
-    public static boolean isEnabled(WebElement element) {
+    public static boolean IsEnabled(WebElement element) {
         boolean found = false;
         for (int i = 0; i < 2; i++) {
             try {
@@ -545,7 +542,7 @@ public class Element extends Common {
         return found;
     }
 
-    public static boolean isSelected(WebElement element) {
+    public static boolean IsSelected(WebElement element) {
         boolean found = true;
         for (int i = 0; i < 2; i++) {
             try {
@@ -563,7 +560,7 @@ public class Element extends Common {
 
     }
 
-    public static void isPresent(WebElement element, String label) {
+    public static void IsPresent(WebElement element, String label) {
         int attempts = 0;
         while (attempts < 2) {
             try {
@@ -579,7 +576,7 @@ public class Element extends Common {
         }
     }
 
-    public static void isPresentAndMandatory(WebElement element, String label) {
+    public static void IsPresentAndMandatory(WebElement element, String label) {
         int attempts = 0;
         String color = "";
         while (attempts < 2) {
@@ -603,7 +600,7 @@ public class Element extends Common {
         }
     }
 
-    public static void wait(WebElement element) {
+    public static void Wait(WebElement element) {
         int attempts = 0;
         while (attempts < 2) {
             try {
@@ -685,12 +682,12 @@ public class Element extends Common {
     }
 
     /// In release 2.3.1 -
-    public static void mouseOver(WebElement element, String label) {
+    public static void MouseOver(WebElement element, String label) {
         Actions actions = new Actions(driver);
         actions.moveToElement(element).build().perform();
     }
 
-    public static void mouseOverForMenu(WebElement element, String label) {
+    public static void MouseOverForMenu(WebElement element, String label) {
         String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, element);
     }
@@ -813,7 +810,7 @@ public class Element extends Common {
         }
     }
 
-    public String getExcelRow() throws IOException {
+    public String GetExcelRow() throws IOException {
         WebDriver driver = new ChromeDriver();
         String filePath = "///path/to/your/excel..file.xlsx";
         try (FileInputStream fileInputStream = new FileInputStream(filePath)) {

@@ -20,11 +20,11 @@ public class AccountsPageComponents extends Common {
         Element.click(AccountsPage.buttonClear, "Clear");
         Element.enterText(AccountsPage.inputAccountNumber, "Enter Account Number", accountNumber);
         Element.click(AccountsPage.buttonSearch, "Search");
-        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Element.scrolldown();
-        Reusable.verifySerachResultsInTable(AccountsPage.tableCellAccountId1, accountNumber, "Account ID", "Accounts");
+        Reusable.VerifySerachResultsInTable(AccountsPage.tableCellAccountId1, accountNumber, "Account ID", "Accounts");
     }
 
     @When("^Search Account by Account Name \"([^\\\"]*)\"$")
@@ -33,7 +33,7 @@ public class AccountsPageComponents extends Common {
         Element.enterText(AccountsPage.inputAccountName, "Enter Account Name", accountName);
         Element.click(AccountsPage.buttonSearch, "Search");
         Element.scrolldown();
-        Reusable.verifySerachResultsInTable(AccountsPage.tableCellAccountName, accountName, "Account Name",
+        Reusable.VerifySerachResultsInTable(AccountsPage.tableCellAccountName, accountName, "Account Name",
                 "Accounts");
     }
 
@@ -43,7 +43,7 @@ public class AccountsPageComponents extends Common {
         Element.enterText(AccountsPage.inputCustomerName, "Enter Customer_Name", customerName);
         Element.click(AccountsPage.buttonSearch, "Search");
         Element.scrolldown();
-        Reusable.verifySerachResultsInTable(AccountsPage.table_cell_CustomerName, customerName, "Customer Name",
+        Reusable.VerifySerachResultsInTable(AccountsPage.table_cell_CustomerName, customerName, "Customer Name",
                 "Accounts");
     }
 
@@ -59,16 +59,16 @@ public class AccountsPageComponents extends Common {
         Element.click(AccountsPage.buttonClear, "Clear");
         Element.enterText(AccountsPage.inputBranchName, "Enter Branch_Name", branchName);
         Element.click(AccountsPage.buttonSearch, "Search");
-        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Element.scrolldown();
-        List<WebElement> accountsList = Element.getListOfAllElements(AccountsPage.tableCellAccountId);
+        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
         for (int i = 0; i < accountsList.size(); i++) {
-            while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+            while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
                 Element.waitFor(1000);
             }
-            accountsList = Element.getListOfAllElements(AccountsPage.tableCellAccountId);
+            accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
             String accId = accountsList.get(i).getText();
             Element.javaScriptClickWebElement(accountsList.get(i), "Account Id " + accId);
             Element.click(AccountsPage.imgButtonViewFullDetails, "View Full Details");
@@ -89,12 +89,12 @@ public class AccountsPageComponents extends Common {
         Element.waitForProcessingPopup1();
         Element.scrolldown();
         boolean tax = false;
-        List<WebElement> accountsList = Element.getListOfAllElements(AccountsPage.tableCellAccountId);
+        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
         for (int i = 0; i < accountsList.size(); i++) {
-            accountsList = Element.getListOfAllElements(AccountsPage.tableCellAccountId);
+            accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
             String accId = accountsList.get(i).getText();
             Element.javaScriptClickWebElement(accountsList.get(i), "Account Id " + accId);
-            if (!Element.isDisplayed(CustomersPage.lockedNotification)) {
+            if (!Element.IsDisplayed(CustomersPage.lockedNotification)) {
                 Element.click(AccountsPage.imgButtonViewFullDetails, "View Full Details");
                 String relManagerName = Element.getText(AccountsPage.labelSortCode);
                 if (relManagerName.contains(bankSortCode.replaceAll("%", ""))) {
@@ -123,9 +123,9 @@ public class AccountsPageComponents extends Common {
         Element.click(AccountsPage.buttonSearch, "Search");
         Element.scrolldown();
         WebDriverWait wait = new WebDriverWait(driver, (30));
-        List<WebElement> accountsList = Element.getListOfAllElements(AccountsPage.tableCellAccountId);
+        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
         for (int i = 0; i < accountsList.size(); i++) {
-            accountsList = Element.getListOfAllElements(AccountsPage.tableCellAccountId);
+            accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
             String accId = accountsList.get(i).getText();
             Element.javaScriptClickWebElement(accountsList.get(i), "Account Id " + accId);
             Element.click(AccountsPage.imgButtonViewFullDetails, "View Full Details");
@@ -139,12 +139,12 @@ public class AccountsPageComponents extends Common {
     public void searchAccountByAccountType(String bankSortCode, String accountType) throws InterruptedException {
         Element.click(AccountsPage.buttonClear, "Clear");
         Element.enterText(AccountsPage.inputSortCode, "Enter Sort_Code", bankSortCode);
-        if (Element.isDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
+        if (Element.IsDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
             Element.click(AccountsPage.plusButtonOtherAccountAttributes, "Click Plus button");
         }
         Element.select(AccountsPage.dropdownAccountType, "Enter Account_Type", accountType);
         Element.click(AccountsPage.buttonSearch, "Search");
-        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Element.scrolldown();
@@ -154,7 +154,7 @@ public class AccountsPageComponents extends Common {
 
     @When("^Search Account by Organization Unit \"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void searchAccountByOrganizationUnit(String accountNumber, String organizationUnit) throws InterruptedException {
-        if (Element.isDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
+        if (Element.IsDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
             Element.click(AccountsPage.plusButtonOtherAccountAttributes, "Click Plus button");
         }
         Element.click(AccountsPage.buttonClear, "Clear");
@@ -162,9 +162,9 @@ public class AccountsPageComponents extends Common {
         Element.select(AccountsPage.dropdownOrganizationUnit, "Enter organizationUnit", organizationUnit);
         Element.click(AccountsPage.buttonSearch, "Search");
         Element.scrolldown();
-        List<WebElement> accountsList = Element.getListOfAllElements(AccountsPage.tableCellAccountId);
+        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
         for (int i = 0; i < accountsList.size(); i++) {
-            accountsList = Element.getListOfAllElements(AccountsPage.tableCellAccountId);
+            accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
             String accId = accountsList.get(i).getText();
             Element.javaScriptClickWebElement(accountsList.get(i), "Account Id " + accId);
             Element.click(AccountsPage.imgButtonViewFullDetails, "View Full Details");
@@ -179,18 +179,18 @@ public class AccountsPageComponents extends Common {
     public void searchAccountByOpenFor(String bankSortCode, String openFor) throws InterruptedException {
         Element.click(AccountsPage.buttonClear, "Clear");
         Element.enterText(AccountsPage.inputSortCode, "Enter Sort_Code", bankSortCode);
-        if (Element.isDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
+        if (Element.IsDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
             Element.click(AccountsPage.plusButtonOtherAccountAttributes, "Click Plus button");
         }
         Element.select(AccountsPage.dropdownOpenFor, "Enter Open_For", openFor);
         Element.click(AccountsPage.buttonSearch, "Search");
-        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(9000);
         }
         Element.scrolldown();
-        List<WebElement> accountsList = Element.getListOfAllElements(AccountsPage.tableCellAccountId);
+        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
         for (int i = 0; i < accountsList.size(); i++) {
-            accountsList = Element.getListOfAllElements(AccountsPage.tableCellAccountId);
+            accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
             String accId = accountsList.get(i).getText();
             Element.javaScriptClickWebElement(accountsList.get(i), "Account Id " + accId);
             Element.verifyText(AccountsPage.labelOpenFor, "Open_For", openFor);
@@ -202,7 +202,7 @@ public class AccountsPageComponents extends Common {
 
     @When("^Search Account by Dormant Flag \"([^\\\"]*)\"$")
     public void searchAccountByDormantFlag(String accountNumber) throws InterruptedException {
-        if (Element.isDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
+        if (Element.IsDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
             Element.click(AccountsPage.plusButtonOtherAccountAttributes, "Click Plus button");
         }
         Element.click(AccountsPage.buttonClear, "Clear");
@@ -210,13 +210,13 @@ public class AccountsPageComponents extends Common {
         Element.click(AccountsPage.checkboxDormantFlag, "Dormant Flag ");
         Element.click(AccountsPage.buttonSearch, "Search");
         Element.scrolldown();
-        Reusable.verifySerachResultsInTable(AccountsPage.tableCellDormantAccount, "Y", "Account Type", "Accounts");
+        Reusable.VerifySerachResultsInTable(AccountsPage.tableCellDormantAccount, "Y", "Account Type", "Accounts");
     }
 
     @When("^Select three accounts from search result$")
     public void selectThreeAccountsFromSearchResult() {
-        List<WebElement> accountCheckboxList = Element.getListOfAllElements(CustomersPage.tableColumnCheckbox1);
-        List<WebElement> accountIdList = Element.getListOfAllElements(AccountsPage.tableCellAccountId);
+        List<WebElement> accountCheckboxList = Element.GetListOfAllElements(CustomersPage.tableColumnCheckbox1);
+        List<WebElement> accountIdList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
         Constants.accounts = "";
         for (int i = 0; i < 3; i++) {
             String accountId = accountIdList.get(i).getText();
@@ -230,14 +230,14 @@ public class AccountsPageComponents extends Common {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK")) {
-            if (Element.isDisplayed(AccountsPage.imgButtonLinkSelectedAccountsToCurrentCase)) {
+            if (Element.IsDisplayed(AccountsPage.imgButtonLinkSelectedAccountsToCurrentCase)) {
                 Allure.step("Link to Current Case Icon is disabled");
                 Element.javaScriptClick(AccountsPage.imgButtonLinkSelectedAccountsToCurrentCase, "Link to case");
             } else {
                 fail("Link to Current Case Icon is not disabled");
             }
         } else {
-            if (!Element.isDisplayed(AccountsPage.imgButtonLinkSelectedAccountsToCurrentCase)) {
+            if (!Element.IsDisplayed(AccountsPage.imgButtonLinkSelectedAccountsToCurrentCase)) {
                 Allure.step("Link to  Current Case icon is not shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Link to  Current Case icon is shown for \"+Constants.CurrentUserRole");
@@ -250,8 +250,8 @@ public class AccountsPageComponents extends Common {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK")) {
-            if (Element.isDisplayed(AccountsPage.imgButtonLinkToCase)) {
-                Element.mouseOver(AccountsPage.imgButtonLinkToCase, "MainActionButton");
+            if (Element.IsDisplayed(AccountsPage.imgButtonLinkToCase)) {
+                Element.MouseOver(AccountsPage.imgButtonLinkToCase, "MainActionButton");
                 Element.click(AccountsPage.dropdownLinkAccToCurrentCase,"Link to Current Case");
                 Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", "CFG-20009 - Workflow action completed.");
                 Allure.step("Link to Current case is completed successfully");
@@ -259,7 +259,7 @@ public class AccountsPageComponents extends Common {
                 fail("Link to Current Case is not completed");
             }
         } else {
-            if (!Element.isDisplayed(AccountsPage.dropdownLinkAccToCurrentCase)) {
+            if (!Element.IsDisplayed(AccountsPage.dropdownLinkAccToCurrentCase)) {
                 Allure.step("Link to  Current Case icon is not shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Link to  Current Case icon is shown for \"+Constants.CurrentUserRole");
@@ -287,7 +287,7 @@ public class AccountsPageComponents extends Common {
     @Then("^Link accounts to current alert Other User$")
     public void linkAccountsToCurrentAlertOtherUser() throws InterruptedException {
         {
-            if (!Element.isDisplayed(AccountsPage.imgButtonLinkSelectedAccountsToCurrentAlert)) {
+            if (!Element.IsDisplayed(AccountsPage.imgButtonLinkSelectedAccountsToCurrentAlert)) {
                 Allure.step("Link to  Current Alert icon is not shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Link to  Current Alert icon is shown for  \"+Constants.CurrentUserRole");
@@ -310,7 +310,7 @@ public class AccountsPageComponents extends Common {
             ((JavascriptExecutor)driver).executeScript("arguments[0].click();",we1);
             Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", successMessage);
         } else {
-            if (!Element.isDisplayed(AccountsPage.imgButtonCreateCaseForSelectedAccounts)) {
+            if (!Element.IsDisplayed(AccountsPage.imgButtonCreateCaseForSelectedAccounts)) {
                 Allure.step("Create Case icon is not shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Create Case icon is shown for  \"+Constants.CurrentUserRole");
@@ -335,7 +335,7 @@ public class AccountsPageComponents extends Common {
             Element.click(CreateCasePage.buttonSave, "Click Save");
             Element.verifyText(CreateCasePage.labelSuccessMessage, "Verify Success Message", "CFG-20009 - Workflow action completed.");
         } else {
-            if (Element.isEnabled(AccountsPage.disableLinkToNewCase)) {
+            if (Element.IsEnabled(AccountsPage.disableLinkToNewCase)) {
                 Allure.step("Link icon is disabled shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Link icon is not disabled for  \"+Constants.CurrentUserRole");
@@ -361,7 +361,7 @@ public class AccountsPageComponents extends Common {
             Element.click(CreateAlertPage.buttonSave, "Click Save");
             Element.verifyText(CreateAlertPage.labelSuccess, "Verify Alert creation", "CFG-20009 - Workflow action completed.");
         } else {
-            if (Element.isEnabled(AccountsPage.disableLinkToNewAlert)) {
+            if (Element.IsEnabled(AccountsPage.disableLinkToNewAlert)) {
                 Allure.step("Link icon is disabled shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Link icon is not disabled for  \"+Constants.CurrentUserRole");
@@ -379,7 +379,7 @@ public class AccountsPageComponents extends Common {
             Element.click(AccountsPage.optionCreateAlertAmlManualSAR, "AML - Manual SAR");
             Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", successMessage);
         } else {
-            if (!Element.isDisplayed(AccountsPage.imgButtonCreateAlertForSelectedAccounts)) {
+            if (!Element.IsDisplayed(AccountsPage.imgButtonCreateAlertForSelectedAccounts)) {
                 Allure.step("Create Alert icon is not shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Create Alert icon is shown for  \"+Constants.CurrentUserRole");
@@ -399,7 +399,7 @@ public class AccountsPageComponents extends Common {
             Element.click(AllCasesPage.tableColumnSelectCase, "Select Case");
             Element.verifyText(AllAlertsPage.labelSuccessMessage, " Workflow Action", successMessage);
         } else {
-            if (!Element.isDisplayed(AccountsPage.imgButtonLinkSelectedAccountsToExistingCase)) {
+            if (!Element.IsDisplayed(AccountsPage.imgButtonLinkSelectedAccountsToExistingCase)) {
                 Allure.step("Link to existing Case icon is not shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Link to existing Case icon is shown");
@@ -413,11 +413,11 @@ public class AccountsPageComponents extends Common {
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
             Element.click(AccountsPage.accountDetailsCreateCase, "Create Case on this Account");
-            CreateCasePageComponents.verifyMandatoryFieldsAndCreateCase("Automation Case Name",
+            CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase("Automation Case Name",
                     "Automation Case Discription", "United Kingdom", "AML - Suspicious Activity",
                     "CFG-20009 - Workflow action completed.");
         } else {
-            if (!Element.isDisplayed(AccountsPage.accountDetailsCreateCase)) {
+            if (!Element.IsDisplayed(AccountsPage.accountDetailsCreateCase)) {
                 Allure.step("Create Case icon is not shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Create Case icon is shown");
@@ -428,7 +428,7 @@ public class AccountsPageComponents extends Common {
     @Then("^Create Case from account details Other User$")
     public void createCaseFromAccountDetailsOtherUser() throws InterruptedException {
         {
-            if (!Element.isDisplayed(AccountsPage.accountDetailsCreateCase)) {
+            if (!Element.IsDisplayed(AccountsPage.accountDetailsCreateCase)) {
                 Allure.step("Create Case icon is not shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Create Case icon is shown");
@@ -443,11 +443,11 @@ public class AccountsPageComponents extends Common {
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
             Element.click(TransactionsPage.linkAlerts, "Alerts Tab");
             Element.click(AccountsPage.accountDetailsCreateAlert, "Create an Alert on this Account");
-            CreateAlertPageComponents.createAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
+            CreateAlertPageComponents.CreateAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
                     "AML - Suspicious Activity", "United Kingdom", "111111", "", "Cash", "", "", "",
                     "Large cash withdrawal amount(s)", "", "No","");
         } else {
-            if (!Element.isDisplayed(AccountsPage.accountDetailsCreateAlert)) {
+            if (!Element.IsDisplayed(AccountsPage.accountDetailsCreateAlert)) {
                 Allure.step("Create Alert icon is not shown for \"+Constants.CurrentUserRole");
             } else {
                 fail("Create Alert icon is shown for  \"+Constants.CurrentUserRole");
@@ -471,18 +471,18 @@ public class AccountsPageComponents extends Common {
     public void searchAccountBy(String BranchName, String accountType) throws InterruptedException {
         Element.click(AccountsPage.buttonClear, "Clear");
         Element.enterText(AccountsPage.inputBranchName, "Enter Branch_Name", BranchName);
-        if (Element.isDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
+        if (Element.IsDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
             Element.click(AccountsPage.plusButtonOtherAccountAttributes, "Click Plus button");
         }
         Element.select(AccountsPage.dropdownAccountType, "Enter Account_Type", accountType);
         Element.click(AccountsPage.buttonSearch, "Search");
-        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Element.scrolldown();
         Reusable.verifySearchResultsInTableIgnoreCase(AccountsPage.tableCellAccountType, accountType, "Account Type",
                 "Accounts");
-        if (Element.isDisplayed(CustomersPage.errorText)) {
+        if (Element.IsDisplayed(CustomersPage.errorText)) {
             fail("Error message displayed for the counterparty search");
         }
     }
@@ -494,7 +494,7 @@ public class AccountsPageComponents extends Common {
             throws InterruptedException {
         Element.javaScriptClick(CustomersPage.alertTabCp, "Alert Tab");
         Element.javaScriptClick(CustomersPage.createAlertOnAccount, "New Alert");
-        CreateAlertPageComponents.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
+        CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
                 reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
@@ -508,7 +508,7 @@ public class AccountsPageComponents extends Common {
         Element.javaScriptClick(CustomersPage.customerMainAction, "Main Action");
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.createNewAlertFromMain, "Create NewAlert FromMain");
-        CreateAlertPageComponents.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
+        CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
                 reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
@@ -528,7 +528,7 @@ public class AccountsPageComponents extends Common {
             throws InterruptedException {
         Element.waitFor(1000);
         Element.javaScriptClick(AccountsPage.createAlertOnSelectedAccount, "Create NewAlert From Selected Account");
-        CreateAlertPageComponents.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
+        CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
                 reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
@@ -539,7 +539,7 @@ public class AccountsPageComponents extends Common {
         Element.waitFor(2000);
         Element.scrolldown();
         Element.javaScriptClick(CustomersPage.createCaseAcnt, "createNewCase");
-        CreateCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
+        CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 
     @When("^Create new Case from account through main action \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -549,7 +549,7 @@ public class AccountsPageComponents extends Common {
         Element.javaScriptClick(CustomersPage.customerMainAction, "Main Action");
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.createNewCaseFromMain, "Create New Case FromMain");
-        CreateCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
+        CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 
     @When("^Create new Case from selected account \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -559,6 +559,6 @@ public class AccountsPageComponents extends Common {
         Element.waitFor(1000);
         Element.javaScriptClick(AccountsPage.createCaseOnSelectedAccount, "Create New Case From Selected Account");
         Element.waitFor(1000);
-        CreateCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
+        CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 }

@@ -50,8 +50,8 @@ public class AdministrationPageComponents extends Common {
         assertEquals(label1, parameter);
         assertEquals(label2, value);
         assertEquals(label3, description);
-        boolean save = Element.isDisplayed(AdminstrationPage.buttonSave);
-        boolean close = Element.isDisplayed(AdminstrationPage.buttonClose);
+        boolean save = Element.IsDisplayed(AdminstrationPage.buttonSave);
+        boolean close = Element.IsDisplayed(AdminstrationPage.buttonClose);
         assertTrue(save && close);
         Element.javaScriptClick(AdminstrationPage.buttonClose, "close");
     }
@@ -74,7 +74,7 @@ public class AdministrationPageComponents extends Common {
         Constants.number = Element.getText(AdminstrationPage.tableReportId);
         Element.click(AdminstrationPage.buttonDelete, "Delete");
         Element.click(AdminstrationPage.buttonOk, "ok");
-        List<WebElement> list = Element.getListOfAllElements(AdminstrationPage.tableReportId1);
+        List<WebElement> list = Element.GetListOfAllElements(AdminstrationPage.tableReportId1);
         boolean flag = true;
         for (WebElement x : list) {
             if (x.getText().equals(Constants.number)) {

@@ -31,57 +31,57 @@ public class HomePage extends CommonNetRevealPage<com.netreveal.pages.HomePage> 
 
     /**********************Menu items***********************************************************************************/
 
-    @FindBy(id = "home.page")
-    public static WebElement main_menu_Home_Page;
+        @FindBy(id = "home.page")
+        public static WebElement main_menu_Home_Page;
 
-    @FindBy(id = "change.password")
-    public static WebElement main_menu_Change_Pwd;
+        @FindBy(id = "change.password")
+        public static WebElement main_menu_Change_Pwd;
 
-    @FindBy(xpath = "//*[@id='menu_0.li0']/a")
-    public static WebElement User_Icon;
+        @FindBy(xpath = "//*[@id='menu_0.li0']/a")
+        public static WebElement User_Icon;
 
-    @FindBy(xpath = "//*[@id='cbp_logout']")
-    public static WebElement main_menu_logout;
+        @FindBy(xpath = "//*[@id='cbp_logout']")
+        public static WebElement main_menu_logout;
 
-    @FindBy(xpath = "//a[contains(@title,'Home')]")
-    public static WebElement Home_Button;
+        @FindBy(xpath = "//a[contains(@title,'Home')]")
+        public static WebElement Home_Button;
 
-    // My Work
-    @FindBy(xpath = "//*[@id='menu-item_my_work_path']")
-    public static WebElement main_menu_My_Work;
+        // My Work
+        @FindBy(xpath = "//*[@id='menu-item_my_work_path']")
+        public static WebElement main_menu_My_Work;
 
-    @FindBy(xpath = "//*[@id='menu-item_my_work_path_menu-item_my_alerts_path']")
-    public static WebElement mainMenuMyAlerts;
+        @FindBy(xpath = "//*[@id='menu-item_my_work_path_menu-item_my_alerts_path']")
+        public static WebElement mainMenuMyAlerts;
 
-    @FindBy(xpath = "//*[@id='menu-item_my_work_path_menu-item_my_alerts_path_menu-item_my_activealerts_path']/a")
-    public static WebElement main_menu_My_Active_Alerts;
+        @FindBy(xpath = "//*[@id='menu-item_my_work_path_menu-item_my_alerts_path_menu-item_my_activealerts_path']/a")
+        public static WebElement main_menu_My_Active_Alerts;
 
-    @FindBy(xpath = "//*[contains(@id,'my_active_cases')]//a")
-    public static WebElement main_menu_My_Active_Cases;
+        @FindBy(xpath = "//*[contains(@id,'my_active_cases')]//a")
+        public static WebElement main_menu_My_Active_Cases;
 
-    @FindBy(xpath = "//*[@id='menu-item_my_work_path_menu-item_my_alerts_path_menu-item_create_alert_path']/a")
-    public static WebElement main_menu_Create_Alerts;
+        @FindBy(xpath = "//*[@id='menu-item_my_work_path_menu-item_my_alerts_path_menu-item_create_alert_path']/a")
+        public static WebElement main_menu_Create_Alerts;
 
-    @FindBy(xpath = "//*[@id='menu-item_my_work_path_menu-item_my_cases_path']")
-    public static WebElement main_menu_My_Cases;
+        @FindBy(xpath = "//*[@id='menu-item_my_work_path_menu-item_my_cases_path']")
+        public static WebElement main_menu_My_Cases;
 
-    @FindBy(xpath = "//*[@id='menu-item_my_work_path_menu-item_my_cases_path_menu-item_create_case_path']/a")
-    public static WebElement main_menu_Create_Case;
+        @FindBy(xpath = "//*[@id='menu-item_my_work_path_menu-item_my_cases_path_menu-item_create_case_path']/a")
+        public static WebElement main_menu_Create_Case;
 
-    @FindBy(id = "menu-item.my_work.path:menu-item.my_delegated_tasks.path")
-    public static WebElement main_menu_My_Delegated_Task;
+        @FindBy(id = "menu-item.my_work.path:menu-item.my_delegated_tasks.path")
+        public static WebElement main_menu_My_Delegated_Task;
 
-    @FindBy(id = "menu-item.my_work.path:menu-item.my_delegated_tasks.path:menu-item.daily_view.path")
-    public static WebElement main_menu_My_Delegated_Task_Daily_view;
+        @FindBy(id = "menu-item.my_work.path:menu-item.my_delegated_tasks.path:menu-item.daily_view.path")
+        public static WebElement main_menu_My_Delegated_Task_Daily_view;
 
-    @FindBy(id = "menu-item.my_work.path:menu-item.my_minor_groups.path")
-    public static WebElement main_menu_My_Minor_Groups;
+        @FindBy(id = "menu-item.my_work.path:menu-item.my_minor_groups.path")
+        public static WebElement main_menu_My_Minor_Groups;
 
-    @FindBy(xpath = "//a[contains(@id,'create_minor_group')]")
-    public static WebElement main_menu_Create_Minor_Group;
+        @FindBy(xpath = "//a[contains(@id,'create_minor_group')]")
+        public static WebElement main_menu_Create_Minor_Group;
 
-    @FindBy(xpath = "//a[text()='My Open Cases']")
-    public static WebElement tabMyOpenCases;
+        @FindBy(xpath = "//a[text()='My Open Cases']")
+        public static WebElement tabMyOpenCases;
 
 
     //Group work

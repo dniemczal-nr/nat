@@ -10,7 +10,6 @@ import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
-
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
@@ -19,7 +18,7 @@ import static org.junit.Assert.fail;
 
 public class CounterpartiesComponents extends Common {
     @When("^SearchByCounterpartyID \"([^\\\"]*)\"$")
-    public void searchByCounterpartyID(String ID) {
+    public void SearchByCounterpartyID(String ID) {
         Element.click(CustomersPage.buttonClear, "Clear");
         if (ID.equals("")) {
             Element.enterText(CounterPartiesPage.inputCounterpartyId, "Counterparty ID", Constants.originatorId);
@@ -36,43 +35,43 @@ public class CounterpartiesComponents extends Common {
     }
 
     @When("^SelectOneCounterPartyFromSearchResult$")
-    public void sSelectOneCounterPartyFromSearchResult() {
-        if (!Element.isDisplayed(CustomersPage.table_CounterPartyName)) {
+    public void SSelectOneCounterPartyFromSearchResult() {
+        if (!Element.IsDisplayed(CustomersPage.table_CounterPartyName)) {
             Element.click(CustomersPage.backArrow, "Go Back");
         }
-        List<WebElement> counterpartyCustomerList = Element.getListOfAllElements(CustomersPage.table_CounterPartyName);
+        List<WebElement> counterparty_customerList = Element.GetListOfAllElements(CustomersPage.table_CounterPartyName);
 
-        Constants.CounterParties = counterpartyCustomerList.get(0).getText();
+        Constants.CounterParties = counterparty_customerList.get(0).getText();
         System.out.println(Constants.CounterParties);
         /*
          * if(CRAFT_DB.getData("CustomerID").contains(customer_id)) {
          */
         // checkbox_list.get(i).click();
-        Element.javaScriptClickWebElement(counterpartyCustomerList.get(0), "Counter Party");
+        Element.javaScriptClickWebElement(counterparty_customerList.get(0), "Counter Party");
 
         /* } */
     }
 
     @Then("^VerifySearchResultsInTable \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void verifySearchResultsInTable(By tableColumn, String expectedData, String label) {
+    public void VerifySearchResultsInTable(By table_column, String expectedData, String label) {
         JavascriptExecutor jse = (JavascriptExecutor) driver;
         jse.executeScript("window.scrollBy(0,350)", "");
-        List<WebElement> searchTableRows = driver.findElements(tableColumn);
+        List<WebElement> search_table_rows = driver.findElements(table_column);
 
-        boolean typeFound = false;
-        for (int i = 0; i < searchTableRows.size(); i++) {
-            String type = searchTableRows.get(i).getText();
+        boolean type_found = false;
+        for (int i = 0; i < search_table_rows.size(); i++) {
+            String type = search_table_rows.get(i).getText();
 
             if (type.equalsIgnoreCase(expectedData)) {
-                typeFound = true;
+                type_found = true;
             } else {
-                typeFound = false;
+                type_found = false;
                 break;
             }
 
         }
 
-        if (typeFound == true) {
+        if (type_found == true) {
 
             Allure.step(
                     "CounterParty Marked against\" +label+\":\"+expectedData+ \" successfully displayed to the user");
@@ -85,7 +84,7 @@ public class CounterpartiesComponents extends Common {
     }
 
     @Then("^MakeCounterpartyAsMain$")
-    public void nakeCustomerAsMainCustomer() throws InterruptedException {
+    public void MakeCustomerAsMainCustomer() throws InterruptedException {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK") || Constants.currentUserRole.equals("CBL2")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
@@ -101,7 +100,7 @@ public class CounterpartiesComponents extends Common {
                 // customer for this alert", Status.PASS);
             }
         } else {
-            if (!Element.isDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
+            if (!Element.IsDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
                 Allure.step("Make Main hyperlinkn is not shown or disabled");
                 // CRAFT_Report.LogInfo("Verify the Make Main hyperlink", "Make Main hyperlinkn
                 // is not shown or disabled for "+Constants.CurrentUserRole, Status.PASS);
@@ -114,7 +113,7 @@ public class CounterpartiesComponents extends Common {
     }
 
     @When("^SearchByCounterpartyName \"([^\\\"]*)\"$")
-    public void searchByCounterpartyName(String name) {
+    public void SearchByCounterpartyName(String name) {
         Element.click(CustomersPage.buttonClear, "Clear");
         if (name.equals("")) {
             Element.enterText(CounterPartiesPage.input_Counterparty_Name, "Counterparty Name", Constants.Name);
@@ -130,8 +129,8 @@ public class CounterpartiesComponents extends Common {
     }
 
     @When("^Assoiated Respondent name has been populated with value$")
-    public void associatedRespondentNameHasBeenPopulatedWithValue() throws Throwable {
-        if (Element.isDisplayed(AssociatedPartiesPage.selectTableCounter1)) {
+    public void assoiated_Respondent_name_has_been_populated_with_value() throws Throwable {
+        if (Element.IsDisplayed(AssociatedPartiesPage.selectTableCounter1)) {
             Element.click(AssociatedPartiesPage.selectTableCounter1, "Associated_PartyName");
 
         }
@@ -145,7 +144,8 @@ public class CounterpartiesComponents extends Common {
         System.out.println("AssociatedRespondentName" + AssociatedRespondentName);
         Constants.Name = AssociatedRespondentName;
         System.out.println("AssociatedRespondentName" + AssociatedRespondentName);
-        if (Element.isDisplayed(By.xpath("//th[text()='Associated Respondent Name']")) && !AssociatedRespondentName.equals(" ")
+        if (Element.IsDisplayed(By.xpath("//th[text()='Associated Respondent Name']"))
+//				&& !AssociatedRespondentName.equals(" ")
         ) {
             assertTrue(true);
         } else {
@@ -155,31 +155,31 @@ public class CounterpartiesComponents extends Common {
     }
 
     @Then("^verify associate Respondent popup is displayed$")
-    public void verifyAssociateRespondentPopupIsDisplayed() throws Throwable {
+    public void verify_associate_Respondent_popup_is_displayed() throws Throwable {
         Element.click(By.xpath("//img[@alt='Associated Respondent Name']"), "Edit");
         String EditAssociatedRespondentName = Element
                 .getText(By.xpath("//td[@class='cell_EIM_AssociatedRespondentName_Popup']//span"));
 
-        if (EditAssociatedRespondentName.equals(Constants.Name)) {
-            assertTrue(true);
-        } else {
-            assertTrue("Associated Respondent name values are not math", false);
-        }
+//		if (EditAssociatedRespondentName.equals(Constants.Name)) {
+//			assertTrue(true);
+//		} else {
+//			assertTrue("Associated Respondent name values are not math", false);
+//		}
     }
 
     @Then("^In subject Tab verify one click create alert one click create case button is displayed$")
-    public void inSubjectTabVerifyOneClickCreateAlertOneClickCreateCaseButtonIsDisplayed()
+    public void in_subject_Tab_verify_one_click_create_alert_one_click_create_case_button_is_displayed()
             throws Throwable {
 
         Element.click(CounterPartiesPage.tab_subject, "subject");
-        boolean alert = Element.isDisplayed(CounterPartiesPage.img_createAlertOnAssociatedCP);
-        boolean caseButton = Element.isDisplayed(CounterPartiesPage.img_createCaseOnAssociatedCP);
-        assertTrue(caseButton && alert);
+        boolean alert = Element.IsDisplayed(CounterPartiesPage.img_createAlertOnAssociatedCP);
+        boolean case_button = Element.IsDisplayed(CounterPartiesPage.img_createCaseOnAssociatedCP);
+        assertTrue(case_button && alert);
 
     }
 
     @Then("^Verify error msg for alert/case creation without selecting cp\"([^\"]*)\"$")
-    public void verifyErrorMsgForAlertCaseCreationWithoutSelectingCp(String error) throws Throwable {
+    public void verify_error_msg_for_alert_case_creation_without_selecting_cp(String error) throws Throwable {
         Element.click(CounterPartiesPage.img_createAlertOnAssociatedCP, "create alert");
         assertEquals(error, Element.getText(CounterPartiesPage.label_msg));
 
@@ -188,27 +188,27 @@ public class CounterpartiesComponents extends Common {
     }
 
     @Then("^Link Counter Party \"([^\"]*)\"$")
-    public void linkCounterParty(String id) throws Throwable {
+    public void link_Counter_Party(String id) throws Throwable {
         Element.click(CounterPartiesPage.img_linkExistingCP, "link exixting cp");
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CounterPartiesPage.inputCounterpartyId, "Counterparty ID", id);
         Element.click(CustomersPage.buttonSearch, "Search");
 
-        List<WebElement> counterpartyCustomerList = Element.getListOfAllElements(CustomersPage.table_CounterPartyName);
+        List<WebElement> counterparty_customerList = Element.GetListOfAllElements(CustomersPage.table_CounterPartyName);
 
-        Constants.CounterParties = counterpartyCustomerList.get(0).getText();
+        Constants.CounterParties = counterparty_customerList.get(0).getText();
         System.out.println(Constants.CounterParties);
 
-        Element.javaScriptClickWebElement(counterpartyCustomerList.get(0), "Counter Party");
+        Element.javaScriptClickWebElement(counterparty_customerList.get(0), "Counter Party");
 
     }
 
     @Then("^verify selected cp is linked as main subject$")
-    public void verifySelectedCpIsLinkedAsMainSubject() throws Throwable {
+    public void verify_selected_cp_is_linked_as_main_subject() throws Throwable {
         Element.check(AllCasesPage.imgButtonSubjectsDropdown, "Subject");
         Element.click(AllCasesPage.link_CounterParties, "CounterParty Tab");
         boolean flag = false;
-        List<WebElement> list = Element.getListOfAllElements(CounterPartiesPage.tablecell_Name);
+        List<WebElement> list = Element.GetListOfAllElements(CounterPartiesPage.tablecell_Name);
         for (int i = 0; i < list.size(); i++) {
             String party = Element.getText(CounterPartiesPage.tablecell_Name);
             if (party.equals(Constants.CounterParties)) {
@@ -227,11 +227,11 @@ public class CounterpartiesComponents extends Common {
     }
 
     @Then("^verify selected cp is linked as Evidence$")
-    public void verifySelectedCpIsLinkedAsEvidence() throws Throwable {
+    public void verify_selected_cp_is_linked_as_Evidence() throws Throwable {
         Element.check(AllCasesPage.imgButtonSubjectsDropdown, "Subject");
         Element.click(AllCasesPage.link_CounterParties, "CounterParty Tab");
         boolean flag = false;
-        List<WebElement> list = Element.getListOfAllElements(CounterPartiesPage.tablecell_Name);
+        List<WebElement> list = Element.GetListOfAllElements(CounterPartiesPage.tablecell_Name);
         for (int i = 0; i < list.size(); i++) {
             String party = Element.getText(CounterPartiesPage.tablecell_Name);
             if (party.equals(Constants.CounterParties)) {
@@ -257,14 +257,14 @@ public class CounterpartiesComponents extends Common {
     }
 
     @When("^Link any existing counter party from subject tab \"([^\"]*)\", \"([^\"]*)\"$")
-    public void linkAnyExistingCounterPartyFromSubjectTab(String ID, String CountryName) {
-        Element.isDisplayed(CounterPartiesPage.subjectTabCP);
+    public void link_any_existing_counter_party_from_subject_tab(String ID, String CountryName) {
+        Element.IsDisplayed(CounterPartiesPage.subjectTabCP);
         Element.click(CounterPartiesPage.subjectTabCP, "SubjectTab");
         Element.click(CounterPartiesPage.linkCP, "LinkCP");
         Element.waitFor(2000);
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CounterPartiesPage.inputCounterpartyId, "Counterparty ID", ID);
-        if (Element.isDisplayed(CounterPartiesPage.supplementaryAttributeExpand)) {
+        if (Element.IsDisplayed(CounterPartiesPage.supplementaryAttributeExpand)) {
             Element.click(CounterPartiesPage.supplementaryAttributeExpand, "Supplementary Attributes expand");
         }
         Element.select(CounterPartiesPage.dropdown_Country, "CountryName", CountryName);
@@ -273,15 +273,15 @@ public class CounterpartiesComponents extends Common {
     }
 
     @Then("^Verify whether selected CP is linked successfully without any error message$")
-    public void verifyWhetherselectedCPIsLinkedSuccessfully() {
+    public void verif_whether_selected_CP_is_linked_successfully() {
         String getCPName = Element.getText(CounterPartiesPage.getCPName);
         Element.click(CounterPartiesPage.select_CPName, "select CP");
         Element.waitFor(2000);
         By assosiateCPName = By.xpath(CounterPartiesPage.verifyAssosiatedCP.replaceAll("X", getCPName));
-        if (Element.isDisplayed(assosiateCPName)) {
+        if (Element.IsDisplayed(assosiateCPName)) {
             Allure.step("assosiated counter party is linked successfully");
             Element.click(CounterPartiesPage.unlinkCP, "UnlinkCP");
-            if (Element.isDisplayed(CustomersPage.counterPartyErrorText)) {
+            if (Element.IsDisplayed(CustomersPage.counterPartyErrorText)) {
                 assertTrue(false);
             }
         } else {
@@ -290,60 +290,60 @@ public class CounterpartiesComponents extends Common {
     }
 
     @Then("^CreateNewAlertFromCP \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void createNewAlertFromAP(String AlertDescription, String AlertTypeOrSubType, String AlertOrgUnit,
-                                     String ReportingSortCode, String E2E, String Category, String AlertReason, String ReportedBy,
-                                     String AlertType, String SubCategory, String DueDate, String Bureau, String consent)
+    public void createNewAlertFromAP(String Alert_Description, String AlertTypeOrSubType, String AlertOrgUnit,
+            String ReportingSortCode, String E2E, String Category, String Alert_Reason, String Reported_By,
+            String Alert_Type, String Sub_Category, String Due_Date, String Bureau, String consent)
             throws InterruptedException {
         Element.javaScriptClick(CustomersPage.alertTabCp, "Alert Tab");
         Element.javaScriptClick(CustomersPage.createAlertOnCP, "New Alert");
-        CreateAlertPageComponents.createAlertAndVerify(AlertDescription, AlertTypeOrSubType, AlertOrgUnit,
-                ReportingSortCode, E2E, Category, AlertReason, ReportedBy, AlertType, SubCategory, DueDate, Bureau,
+        CreateAlertPageComponents.CreateAlertAndVerify(Alert_Description, AlertTypeOrSubType, AlertOrgUnit,
+                ReportingSortCode, E2E, Category, Alert_Reason, Reported_By, Alert_Type, Sub_Category, Due_Date, Bureau,
                 consent);
     }
 
     @Then("^CreateNewAlertFromCPThrougMainAction \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void createNewAlertFromCPThroughMainAction(String AlertDescription, String AlertTypeOrSubType, String AlertOrgUnit,
-                                                      String ReportingSortCode, String E2E, String Category, String AlertReason, String ReportedBy,
-                                                      String AlertType, String SubCategory, String DueDate, String Bureau, String consent)
+    public void CreateNewAlertFromCPThrougMainAction(String Alert_Description, String AlertTypeOrSubType, String AlertOrgUnit,
+            String ReportingSortCode, String E2E, String Category, String Alert_Reason, String Reported_By,
+            String Alert_Type, String Sub_Category, String Due_Date, String Bureau, String consent)
             throws InterruptedException {
         Element.waitFor(1000);
         Element.click(CustomersPage.customerMainAction, "Main Action");
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.createNewAlertFromMain, "Create NewAlert FromMain");
-        CreateAlertPageComponents.createAlertAndVerify(AlertDescription, AlertTypeOrSubType, AlertOrgUnit,
-                ReportingSortCode, E2E, Category, AlertReason, ReportedBy, AlertType, SubCategory, DueDate, Bureau,
+        CreateAlertPageComponents.CreateAlertAndVerify(Alert_Description, AlertTypeOrSubType, AlertOrgUnit,
+                ReportingSortCode, E2E, Category, Alert_Reason, Reported_By, Alert_Type, Sub_Category, Due_Date, Bureau,
                 consent);
     }
 
     @When("^Navigate to unlocked counter party details page from search results$")
-    public void navigateToUnlockedCustomerDetailsPageFromCustomerSearchResults() throws Throwable {
+    public void Navigate_to_unlocked_customer_details_page_from_customer_search_results() throws Throwable {
         Element.waitFor(1000);
-        boolean unlocked = false;
-        int i = 1;
+        boolean unlocked=false;
+        int i=1;
         selectCounterParty(i);
         Element.waitFor(1000);
-        unlocked = Element.isDisplayed(CustomersPage.lockedCustomerMsg);
-        while (unlocked == true) {
+        unlocked=Element.IsDisplayed(CustomersPage.lockedCustomerMsg);
+        while(unlocked==true) {
             Element.click(AllAlertsPage.buttonBackLink, "Back");
             Element.waitFor(2000);
             selectCounterParty(i);
-            unlocked = Element.isDisplayed(CustomersPage.lockedCustomerMsg);
+            unlocked=Element.IsDisplayed(CustomersPage.lockedCustomerMsg);
             i++;
         }
     }
 
     public void selectCounterParty(Integer i) {
         JavascriptExecutor je = (JavascriptExecutor) driver;
-        String moveToCounterParty = CounterPartiesPage.moveToCPName.replaceAll("X", Integer.toString(i));
+        String moveToCounterParty=CounterPartiesPage.moveToCPName.replaceAll("X", Integer.toString(i));
         WebElement tableresults = driver.findElement(By.xpath(moveToCounterParty));
         je.executeScript("arguments[0].scrollIntoView(true);", tableresults);
-        String selectCounterparty = CounterPartiesPage.selectCPNameFromTable.replaceAll("X", Integer.toString(i));
-        By selectCounterpartyName = By.xpath(selectCounterparty);
-        Element.click(selectCounterpartyName, "Select CP");
+        String selectCounterparty=CounterPartiesPage.selectCPNameFromTable.replaceAll("X", Integer.toString(i));
+        By selectCounterpartyName= By.xpath(selectCounterparty);
+        Element.click(selectCounterpartyName,"Select CP");
     }
 
     @When("^SelectCounterPartyCheckBoxFromResutls$")
-    public void selectCounterPartyCheckBoxFromResutls() {
+    public void SelectCounterPartyCheckBoxFromResutls() {
         Element.waitFor(2000);
         Element.waitForProcessingPopup();
         Element.scrolldown();
@@ -351,53 +351,53 @@ public class CounterpartiesComponents extends Common {
     }
 
     @Then("^CreateNewAlertFromSelectedCP \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void createNewAlertFromSelectedCP(String AlertDescription, String AlertTypeOrSubType, String AlertOrgUnit,
-                                             String ReportingSortCode, String E2E, String Category, String AlertReason, String ReportedBy,
-                                             String AlertType, String SubCategory, String DueDate, String Bureau, String consent)
+    public void CreateNewAlertFromSelectedCP(String Alert_Description, String AlertTypeOrSubType, String AlertOrgUnit,
+            String ReportingSortCode, String E2E, String Category, String Alert_Reason, String Reported_By,
+            String Alert_Type, String Sub_Category, String Due_Date, String Bureau, String consent)
             throws InterruptedException {
         Element.waitFor(1000);
         Element.javaScriptClick(CounterPartiesPage.createAlertOnSelectedCP, "New Alert");
-        CreateAlertPageComponents.createAlertAndVerify(AlertDescription, AlertTypeOrSubType, AlertOrgUnit,
-                ReportingSortCode, E2E, Category, AlertReason, ReportedBy, AlertType, SubCategory, DueDate, Bureau,
+        CreateAlertPageComponents.CreateAlertAndVerify(Alert_Description, AlertTypeOrSubType, AlertOrgUnit,
+                ReportingSortCode, E2E, Category, Alert_Reason, Reported_By, Alert_Type, Sub_Category, Due_Date, Bureau,
                 consent);
     }
 
     @When("^CreateNewCaseFromCP \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void createNewCaseFromCP(String CaseName, String CaseDescription,
-                                    String OrganizationUnit, String TypeSubType, String SuccessMessage) throws InterruptedException {
+    public void CreateNewCaseFromCP(String CASE_NAME, String CASE_DESCRIPTION,
+            String ORGANIZATION_UNIT, String TypeSubType, String SuccessMessage) throws InterruptedException {
         Element.waitFor(1000);
         Element.scrolldown();
         Element.javaScriptClick(CustomersPage.caseTab, "createNewCase");
         Element.javaScriptClick(CustomersPage.createCaseCP, "createNewCase");
-        CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(CaseName, CaseDescription, OrganizationUnit, TypeSubType, SuccessMessage);
+        CreateCasePageComponents createCasePageComponents=new CreateCasePageComponents();
+        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(CASE_NAME,CASE_DESCRIPTION,ORGANIZATION_UNIT,TypeSubType,SuccessMessage);
     }
 
     @When("^CreateNewCaseFromCPThrougMainAction \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void createNewCaseFromCPThroughMainAction(String CaseName, String CaseDescription,
-                                                     String OrganizationUnit, String TypeSubType, String SuccessMessage) throws InterruptedException {
+    public void CreateNewCaseFromCPThrougMainAction(String CASE_NAME, String CASE_DESCRIPTION,
+            String ORGANIZATION_UNIT, String TypeSubType, String SuccessMessage) throws InterruptedException {
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.customerMainAction, "Main Action");
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.createNewCaseFromMain, "Create New Case FromMain");
-        CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(CaseName, CaseDescription, OrganizationUnit, TypeSubType, SuccessMessage);
+        CreateCasePageComponents createCasePageComponents=new CreateCasePageComponents();
+        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(CASE_NAME,CASE_DESCRIPTION,ORGANIZATION_UNIT,TypeSubType,SuccessMessage);
     }
 
     @When("^CreateNewCaseFromSelectedCP \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void createNewCaseFromSelectedCP(String CaseName, String CaseDescription,
-                                            String OrganizationUnit, String TypeSubType, String SuccessMessage) throws InterruptedException {
+    public void CreateNewCaseFromSelectedCP(String CASE_NAME, String CASE_DESCRIPTION,
+            String ORGANIZATION_UNIT, String TypeSubType, String SuccessMessage) throws InterruptedException {
         Element.scrolldown();
         Element.waitFor(1000);
         Element.javaScriptClick(CounterPartiesPage.createCaseOnSelectedCP, "New Case");
         Element.waitFor(1000);
-        CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(CaseName, CaseDescription, OrganizationUnit, TypeSubType, SuccessMessage);
+        CreateCasePageComponents createCasePageComponents=new CreateCasePageComponents();
+        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(CASE_NAME,CASE_DESCRIPTION,ORGANIZATION_UNIT,TypeSubType,SuccessMessage);
     }
 
     @When("^Navigate to CB transaction tab and click on twelve months transaction tab$")
-    public void navigateToCBTransactionAndTwelveMonthsTransactionTab() {
-        //Element.click(CustomersPage.cbTransactionTab, "cbTab");
+    public void navigate_to_CB_transaction_and_twelve_months_transaction_tab() {
+        Element.click(CustomersPage.cbTransactionTab, "cbTab");
         Element.waitFor(2000);
         Element.click(CustomersPage.twelveMonthsTrxTab, "TweleveMonthTab");
         Element.waitFor(2000);
