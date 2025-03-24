@@ -2505,7 +2505,7 @@ public class CustomersPageComponents extends Common {
         Element.click(CustomersPage.createAlertOnSelecteCustomer, "create alert on customer");
         Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", alertDescription);
         Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", alertTypeOrSubType);
-        Element.select(CreateAlertPage.dropdownOrgnizationUnit, "Select Org Unit", alertOrgUnit);
+        Element.select(CreateAlertPage.dropdownOrganizationUnit, "Select Org Unit", alertOrgUnit);
         Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
         Element.waitFor(2000);
         Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code",reportingSortCode);
@@ -2526,7 +2526,7 @@ public class CustomersPageComponents extends Common {
         JavascriptExecutor je = (JavascriptExecutor) driver;
         WebElement tableResults = driver.findElement(By.xpath(CustomersPage.selectCustomerCheckBoxOdd));
         je.executeScript("arguments[0].scrollIntoView(true);", tableResults);
-        int totalAP = driver.findElements(CustomersPage.totalAP).size();
+        int totalAP = driver.findElements(CustomersPage.totalAp).size();
         String selectCheckbox = null;
         boolean locked = true;
         for (int i = 1; i <= totalAP ;i++) {
@@ -2551,7 +2551,7 @@ public class CustomersPageComponents extends Common {
         Element.click(CustomersPage.createAlertOnAp, "create alert on customer");
         Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", alertDescription);
         Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", alertTypeOrSubType);
-        Element.select(CreateAlertPage.dropdownOrgnizationUnit, "Select Org Unit", alertOrgUnit);
+        Element.select(CreateAlertPage.dropdownOrganizationUnit, "Select Org Unit", alertOrgUnit);
         Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
         Element.waitFor(2000);
         Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code",reportingSortCode);
@@ -2604,7 +2604,7 @@ public class CustomersPageComponents extends Common {
         Element.click(CustomersPage.createAlertOnSelectedCp, "create alert on customer");
         Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", alertDescription);
         Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", alertTypeOrSubType);
-        Element.select(CreateAlertPage.dropdownOrgnizationUnit, "Select Org Unit", alertOrgUnit);
+        Element.select(CreateAlertPage.dropdownOrganizationUnit, "Select Org Unit", alertOrgUnit);
         Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
         Element.waitFor(2000);
         Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code",reportingSortCode);
@@ -2653,7 +2653,7 @@ public class CustomersPageComponents extends Common {
         Element.click(CustomersPage.createAlertAccIdIcon, "create alert on customer");
         Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", alertDescription);
         Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", alertTypeOrSubType);
-        Element.select(CreateAlertPage.dropdownOrgnizationUnit, "Select Org Unit", alertOrgUnit);
+        Element.select(CreateAlertPage.dropdownOrganizationUnit, "Select Org Unit", alertOrgUnit);
         Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
         Element.waitFor(2000);
         Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code",reportingSortCode);
@@ -2711,7 +2711,7 @@ public class CustomersPageComponents extends Common {
         Element.click(CustomersPage.createAlertTxnIcon, "cre ate alert on customer");
         Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", alertDescription);
         Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", alertTypeOrSubType);
-        Element.select(CreateAlertPage.dropdownOrgnizationUnit, "Select Org Unit", alertOrgUnit);
+        Element.select(CreateAlertPage.dropdownOrganizationUnit, "Select Org Unit", alertOrgUnit);
         Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
         Element.waitFor(2000);
         Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code",reportingSortCode);
@@ -3065,7 +3065,7 @@ public class CustomersPageComponents extends Common {
     @When("^Add associated party to Alert$")
     public void addAssociatedPartyToAlert() {
         Element.MouseOver(CustomersPage.subjectDropdown, "Subject dropdown");
-        Element.click(CustomersPage.OtherAssociatedParty, "Other Associated Party");
+        Element.click(CustomersPage.otherAssociatedParty, "Other Associated Party");
         Element.click(CustomersPage.linkAssociatedParty, "Other Associated Party");
         Element.waitFor(2000);
         Element.click(AllCasesPage.clearButton, "Clear ");
@@ -3081,7 +3081,7 @@ public class CustomersPageComponents extends Common {
         Element.waitFor(2000);
         Element.click(CustomersPage.entityDropdown, "Entity Dropdown");
         Element.click(CustomersPage.relatedAlerts, "Related Alerts");
-        Element.click(CustomersPage.selectAllAlert, "Select All alerts");
+        Element.click(CustomersPage.selectAllAlerts, "Select All alerts");
         Element.click(CustomersPage.assignButton, "Assign Button");
         Element.waitFor(2000);
         List<WebElement> getGroupIdElem = driver.findElements(By.xpath(CustomersPage.getGroupIds));
@@ -3175,7 +3175,7 @@ public class CustomersPageComponents extends Common {
         }
     }
    
-   @When("^Search customer with customer ID \"([^\"]*)\", customer type \"([^\"]*)\" and risk attributes$")
+    @When("^Search customer with customer ID \"([^\"]*)\", customer type \"([^\"]*)\" and risk attributes$")
     public void searchForCustomerWithRiskAttributes(String customerId, String customerType) throws Throwable {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", customerId);
@@ -3336,7 +3336,7 @@ public class CustomersPageComponents extends Common {
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", customerId);
         Element.select(CustomersPage.selectCategory, "Customer Category", customerCategory);
         Element.click(CustomersPage.buttonSearch, "Search");
-        Element.click(CustomersPage.selectCutomer, "select Customer");
+        Element.click(CustomersPage.selectCustomer, "select Customer");
         Element.waitFor(2000);
         Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", successMessage);
     }

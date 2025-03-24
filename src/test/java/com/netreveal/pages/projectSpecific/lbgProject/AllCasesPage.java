@@ -32,8 +32,8 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     @FindBy(name = "CLOSED_TIMESTAMP_TO")
     public static WebElement inputClosedBetweenTo;
 
-    @FindBy(xpath = "//div/button[text()='Today']") // new xpath added by BAE
-    public static WebElement input_Todays_Date;
+    @FindBy(xpath = "//div/button[text()='Today']")
+    public static WebElement inputTodaysDate;
 
     @FindBy(name = "CUSTOMER_NAME")
     public static WebElement inputCustomerName;
@@ -57,22 +57,22 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement inputDescription;
 
     @FindBy(name = "DOCUMENT_NAME")
-    public static WebElement input_Document_Name;
+    public static WebElement inputDocumentName;
 
     @FindBy(name = "DOCUMENT_URL")
     public static WebElement inputDocumentUrl;
 
     @FindBy(xpath = "//label[@class='btn btn-sm btn-primary']")
-    public static WebElement input_Document_Path;
+    public static WebElement inputDocumentPath;
 
     @FindBy(name = "LBG_PENDING_DATE")
-    public static WebElement input_Pending_Date;
+    public static WebElement inputPendingDate;
 
     @FindBy(xpath = "//textarea[@name='CASE_NARRATIVE']")
     public static WebElement inputNarrative;
 
     @FindBy(xpath = "//input[contains(@id,'ListCase_Description')]")
-    public static WebElement input_Filter_Description;
+    public static WebElement inputFilterDescription;
 
     @FindBy(xpath = "//td/input[contains(@id,'CaseID')or contains(@id,'CaseId')]")
     public static WebElement inputFilterCaseId;
@@ -93,16 +93,16 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement inputAssociatedPartyNameFilterBox;
 
     @FindBy(name = "MESSAGE_BODY")
-    public static WebElement input_Email_Body;
+    public static WebElement inputEmailBody;
 
     @FindBy(name = "USER_EMAIL")
-    public static WebElement input_Email_To;
+    public static WebElement inputEmailTo;
 
     @FindBy(name = "SUBJECT")
-    public static WebElement input_Email_Subject;
+    public static WebElement inputEmailSubject;
 
     @FindBy(name = "INVESTIGATION_LENGTH_TO")
-    public static WebElement input_Age_T0;
+    public static WebElement inputAgeTo;
 
     @FindBy(xpath = "//input[@title='Status']")
     public static WebElement inputStatusDropdown;
@@ -120,7 +120,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement dropdownOrgUnit;
 
     @FindBy(name = "PRIORITY")
-    public static WebElement dropdown_Priority;
+    public static WebElement dropdownPriority;
 
     @FindBy(name = "RISK")
     public static WebElement dropdownRisk;
@@ -165,7 +165,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement buttonLinkedAsSaveButtonDisabled;
 
     @FindBy(xpath = "//button[span='Close']")
-    public static WebElement btn_addNote_Close;
+    public static WebElement buttonAddNoteClose;
 
     @FindBy(xpath = ".//*[contains(@src,'spellcheck.png') and contains(@id,'NotesField_spellcheck')]")
     public static WebElement buttonAddNoteSpellCheck;
@@ -207,16 +207,16 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement buttonSave;
 
     @FindBy(xpath = "//button[text()='Today']")
-    public static WebElement button_Today;
+    public static WebElement buttonToday;
 
     @FindBy(xpath = "//span[text()='Show Selected Day']")
-    public static WebElement button_show_selected_Day;
+    public static WebElement buttonShowSelectedDay;
 
     @FindBy(xpath = "//span[text()='Alternate identifier']")
     public static WebElement buttonAlternateId;
 
     @FindBy(xpath = "//span[text()='Description']")
-    public static WebElement button_Description;
+    public static WebElement buttonDescription;
 
     @FindBy(xpath = "//span[text()='Organization Unit']")
     public static WebElement buttonOrgUnit;
@@ -225,7 +225,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement buttonLoadView;
 
     @FindBy(xpath = "//*[@id='ToolTables_LBG_EIM_AlertEntitiesRelatedAlerts_1_interactiveListTable_0']")
-    public static WebElement button_Load_View1;
+    public static WebElement buttonLoadView1;
 
     @FindBy(xpath = "//*[@id='ui-datepicker-div']/div[contains(@class,'buttonpane')]/button[text()='Today']") // new xpath added by BAE
     public static WebElement buttonCalendarToday;
@@ -273,13 +273,13 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement buttonResetToDefaultView;
 
     @FindBy(xpath = "//a[text()='Next']")
-    public static WebElement button_Next;
+    public static WebElement buttonNext;
 
     @FindBy(xpath = "//*[@id='LBG_EIM_LinkedTo_3_1']")
     public static WebElement expandButtonLinkedTo;
 
     @FindBy(xpath = "//a[contains(@id,'AssignmentAttributes')]/img[contains(@src,'plus.gif')]")
-    public static WebElement expandbutton_Assignment;
+    public static WebElement expandButtonAssignment;
 
     @FindBy(xpath = "//a[contains(@id,'CaseDetails')]")
     public static WebElement expandButtonOtherAttributes;
@@ -288,7 +288,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement buttonAddRemoveColumns;
 
     @FindBy(xpath = "//img[@alt='Link Customer']")
-    public static WebElement imgbutton_Link_Customer;
+    public static WebElement imgButtonLinkCustomer;
 
     @FindBy(xpath = "//span[text()='Subjects']//img")
     public static WebElement imgButtonSubjectsDropdown;
@@ -330,10 +330,10 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement imgButtonAttachFiles;
 
     @FindBy(id = "EIM_EditAlertAttachment__EIM_SelectFiles-file-input")
-    public static WebElement imgbutton_File_Upload;
+    public static WebElement imgButtonFileUpload;
 
     @FindBy(xpath = "//td[contains(@class,'Delete')]/a")
-    public static WebElement imgbutton_Delete;
+    public static WebElement imgButtonDelete;
 
     @FindBy(xpath = "//img[contains(@title,'Delete Attachment')]")
     public static WebElement imgButtonDelete1;
@@ -342,7 +342,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement imgButtonTasks;
 
     @FindBy(xpath = "//img[@alt='My Tasks']")
-    public static WebElement imgbutton_MyTask;
+    public static WebElement imgButtonMyTasks;
 
     @FindBy(xpath = "//img[@alt='Create New Task' or @alt='Create new task']")
     public static WebElement imgButtonNewTask;
@@ -354,7 +354,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement imgButtonLinkToExistingMinorGroup;
 
     @FindBy(xpath = "//img[contains(@src,'cal')]")
-    public static WebElement imgbutton_Calendar_Icon;
+    public static WebElement imgButtonCalendarIcon;
 
     @FindBy(xpath = ".//img[@alt='Link another Case to this task']")
     public static WebElement imgButtonLinkAnotherCaseToTask;
@@ -378,7 +378,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement imgButtonRefresh;
 
     @FindBy(id = "LBG_EIM_ListAssociatedPartiesMatching_interactiveListTable_next")
-    public static WebElement btn_NextPage;
+    public static WebElement buttonNextPage;
 
     @FindBy(xpath = "//td[contains(@class,'CONSENT')]")
     public static WebElement tableCellCaseConsentStatus;
@@ -386,13 +386,13 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static By tableCellCaseConsentStatus1 = By.xpath("//td[contains(@class,'CONSENT')]");
 
     @FindBy(xpath = "//table[contains(@id,'AllCasesSearchResults')]//tbody/tr")
-    public static WebElement tablerow_All_Cases;
+    public static WebElement tableRowAllCases;
 
     @FindBy(xpath = "//table[contains(@id,'AllCasesSearchResults')]//tbody//td[contains(@class,'check')]/input")
     public static WebElement tableColumnCheckbox;
 
     @FindBy(xpath = ".//td[contains(@class,'CASE_IDENTIFIER')]/a")
-    public static WebElement table_colum_Lock;
+    public static WebElement tableColumnLock;
 
     @FindBy(xpath = "//td[contains(@class,'ALTERNATE_CASE_ID')]")
     public static WebElement tableColumnAlternateId;
@@ -430,7 +430,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = ".//td[contains(@class,'SELECT_CASE')]/a")
     public static WebElement tableColumnSelectCase;
 
-    public static By tableColumnSelectCase1 =By.xpath(".//td[contains(@class,'SELECT_CASE')]/a");
+    public static By tableColumnSelectCase1 = By.xpath(".//td[contains(@class,'SELECT_CASE')]/a");
 
     @FindBy(xpath = "//td[contains(@class,' PREVIOUS_STATUS')]")
     public static WebElement tableColumnPreviousStatus;
@@ -499,7 +499,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement tableCellDisclosureStatus;
 
     @FindBy(xpath = "//td[contains(@class,'Disc_Action')]/a")
-    public static WebElement table_cell_Disclosure_Action;
+    public static WebElement tableCellDisclosureAction;
 
     @FindBy(xpath = "//img[@alt='Unlink Customer from Case']")
     public static WebElement tableCellCustomerUnlink;
@@ -508,7 +508,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement tableCellAccountUnlink;
 
     @FindBy(xpath = "//img[@alt='Unlink this transaction from case']")
-    public static WebElement table_cell_transaction_Unlink;
+    public static WebElement tableCellTransactionUnlink;
 
     @FindBy(xpath = "//img[@alt='Unlink Employee from Case']")
     public static WebElement tableCellEmployeeUnlink;
@@ -541,13 +541,13 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement tableRelatedCasesCaseId;
 
     @FindBy(xpath = "//td[contains(@class,'SOURCE_URL')]/a")
-    public static WebElement table_RelatedCases_Unlink;
+    public static WebElement tableRelatedCasesUnlink;
 
     @FindBy(xpath = "//table[contains(@id,'AttachedFile')]//tr[contains(@id,'row')]")
-    public static WebElement table_AttachedFiles_Rows;
+    public static WebElement tableAttachedFilesRows;
 
     @FindBy(xpath = "//th[contains(@class,'DiscViewPreview')]/a")
-    public static WebElement table_header_AttachedFiles_Name;
+    public static WebElement tableHeaderAttachedFilesName;
 
     @FindBy(xpath = "//td[contains(@class,'Date')]")
     public static WebElement tableCellAttachedFileDate;
@@ -556,25 +556,25 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement tableCellAttachedFileName;
 
     @FindBy(xpath = "//td[contains(@class,'TaskDaily')]/a")
-    public static WebElement table_cell_Task_Description;
+    public static WebElement tableCellTaskDescription;
 
     @FindBy(xpath = "//td[contains(@class,'UNLINK')]/a")
-    public static WebElement table_cell_Task_Cases_Unlink;
+    public static WebElement tableCellTaskCasesUnlink;
 
     @FindBy(xpath = "//td[contains(@class, 'EmailMessageBody')]/td")
-    public static WebElement table_cell_Email_EmailPreview;
+    public static WebElement tableCellEmailEmailPreview;
 
     @FindBy(xpath = "//*[contains(@id, 'ContentEmail')]/td[2]")
     public static WebElement tableCellEmailAuthor;
 
     @FindBy(xpath = "//*[@id='LBG_AML_AssociatedPartySummary_CasesEIM_AssociatedPartyCase_CreateCaseLink_11_spanicon']/img")
-    public static WebElement Createcase_Asso;
+    public static WebElement createCaseAsso;
 
     @FindBy(xpath = "//div[@class='btn-toolbar cs-toolbar cs-navbar-toolbar-primary']/..//div//h1")
     public static WebElement headCaseId;
 
     @FindBy(xpath = "//span[contains(@class,'AccountName') and contains(@class,'Right') ]")
-    public static WebElement label_Account_Name;
+    public static WebElement labelAccountName;
 
     @FindBy(xpath = "//span[text()='Entities']//img")
     public static WebElement labelEntities;
@@ -604,7 +604,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement linkEmployee;
 
     @FindBy(xpath = "//a[contains(text(),'Assoc Party:')]")
-    public static WebElement link_Assoc_Party;
+    public static WebElement linkAssociatedParty;
 
     @FindBy(xpath = "//div[contains(@id,'Accounts')]//a|//a[text()='Accounts']")
     public static WebElement linkAccounts;
@@ -691,7 +691,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement listDropdownCustomers;
 
     @FindBy(xpath = "//*[@id='LBG_EIM_CaseEmployeestab']")
-    public static WebElement listDropdownEmployess;
+    public static WebElement listDropdownEmployees;
 
     @FindBy(xpath = "//*[@id='LBG_EIM_Case_OtherAssociatedPartiestab']")
     public static WebElement listDropdownAssociatedParties;
@@ -727,7 +727,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement labelSortCaseNumber;
 
     @FindBy(xpath = "//a[text()='Other Associated Parties']")
-    public static WebElement other_assosiated_party;
+    public static WebElement otherAssociatedParties;
 
     public static String selectCase = "//*[text()='X']";
 
@@ -755,7 +755,10 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static String getCardListCount = "//table[contains(@id,'CaseEntitiesCard')]//tbody//tr";
 
     @FindBy(xpath = "//table[contains(@id,'CaseEntitiesCard')]//tbody//tr[1]//input[contains(@name,'checkedRow')]//parent::td")
-    public static WebElement selctCheckBox;
+    public static WebElement selectCheckbox;
+
+    @FindBy(xpath = "(//table//tr//tbody//input[@type='checkbox']//parent::td)[1]")
+    public static WebElement selectCheckbox1;
 
     @FindBy(xpath = "//table[contains(@id,'CaseEntitiesCard')]//tbody//tr[1]//td//img[@title='Unlink Card from Case']")
     public static WebElement unLinkCard;
@@ -772,9 +775,6 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//img[contains(@alt,'Create a new case on selected card')]")
     public static WebElement newCaseFromCard;
 
-    @FindBy(xpath = "(//table//tr//tbody//input[@type='checkbox']//parent::td)[1]")
-    public static WebElement selectCheckkBox;
-
     @FindBy(xpath = "//span[@class='SectionDivider ' and text()='Case Management']")
     public static WebElement customerManSec;
 
@@ -782,7 +782,7 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement customerManSecExpand;
 
     @FindBy(xpath = "//a[contains(@title,'Go back to Case')][1]")
-    public static WebElement caseDeatails;
+    public static WebElement caseDetails;
 
     @FindBy(xpath = "//td[contains(@class,'DISC_DiscStatus')]/span")
     public static WebElement disclosureStatus;
@@ -799,7 +799,4 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//img[@alt='Create a new case on customer']")
     public static WebElement createNewCaseOnCustomer;
 
-
-
 }
-

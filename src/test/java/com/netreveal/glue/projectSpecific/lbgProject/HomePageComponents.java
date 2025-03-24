@@ -344,7 +344,7 @@ public class HomePageComponents extends Common {
         Element.click(HomePage.mainMenuIcon, "Menu");
         Element.click(HomePage.mainMenuWorkflowConfigurator, "WorkflowConfigurator");
         Element.click(HomePage.mainMenuWorkflows, "WorkFlows");
-        Element.IsDisplayed(WorkFlowConfigurator.labelFilter);
+        Element.IsDisplayed(WorkflowConfigurator.labelFilter);
     }
 
     @When("^Navigate to administration -> queuing and routing -> manage subscribers$")

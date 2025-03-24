@@ -8,8 +8,6 @@ import org.openqa.selenium.support.FindBy;
 
 public class TaskPage extends CommonNetRevealPage<HomePage> {
 
-
-
     //text area
     @FindBy(name = "DESCRIPTION")
     public static WebElement textAreaDescription;
@@ -36,7 +34,7 @@ public class TaskPage extends CommonNetRevealPage<HomePage> {
 
     // img button
     @FindBy(xpath = "//img[@alt='Delete']")
-    public static WebElement imgbutton_Delete;
+    public static WebElement imgButtonDelete;
 
     @FindBy(xpath = "//img[@alt='Link another Alert to the Task']")
     public static WebElement imgButtonLinkAlert;
@@ -61,31 +59,30 @@ public class TaskPage extends CommonNetRevealPage<HomePage> {
 
     // checkbox
     @FindBy(xpath = "//td/input[@type='checkbox']")
-    public static WebElement checkbox_tasks;
+    public static WebElement checkboxTasks;
 
     // link
     @FindBy(xpath = "//a[text()='Linked To Alert(s)']")
     public static WebElement linkLinkToAlerts;
 
     @FindBy(xpath = "//span[text()='Mark as Done']")
-    public static WebElement link_MarkAs_Done;
+    public static WebElement linkMarkAsDone;
 
     @FindBy(xpath = "//span[text()='Mark as To Do']")
-    public static WebElement link_Mark_As_ToDo;
+    public static WebElement linkMarkAsToDo;
 
     @FindBy(xpath = "//span[contains(@id,'TaskReturn')]")
-    public static WebElement link_Task_Return_To_Previous_Screen;
+    public static WebElement linkTaskReturnToPreviousScreen;
 
     // dropdown
     @FindBy(name = "STATUS_ID")
     public static WebElement dropdownStatus;
 
     @FindBy(name = "REMINDER")
-    public static WebElement dropdown_Reminder;
+    public static WebElement dropdownReminder;
 
     // label
     @FindBy(xpath = "//div[@class='nodata']")
     public static WebElement labelNoRow;
-
 
 }

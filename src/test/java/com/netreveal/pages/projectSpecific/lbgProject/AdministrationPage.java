@@ -7,7 +7,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.WebElement;
 
-public class AdminstrationPage extends CommonNetRevealPage<HomePage> {
+public class AdministrationPage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "//select[@name='DISCLOSURE_FILING_TYPE']")
     public static WebElement dropdownParameterFillingValue;

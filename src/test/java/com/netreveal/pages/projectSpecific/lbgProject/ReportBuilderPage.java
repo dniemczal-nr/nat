@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class ReportBuilderPage extends CommonNetRevealPage<HomePage> {
+
     // Tabs
     @FindBy(xpath = "//a[text()='Summary View']")
     public static WebElement tabSummaryView;

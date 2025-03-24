@@ -2,41 +2,41 @@ package com.netreveal.glue.projectSpecific.lbgProject.testData;
 
 public class TestData {
 
-    String AssociatedPartyName;
-    String AssociatedPartyFirstName;
-    String AssociatedPartyLastName;
-    String AssociatedPartyTaxNumber;
+    String associatedPartyName;
+    String associatedPartyFirstName;
+    String associatedPartyLastName;
+    String associatedPartyTaxNumber;
 
     public String getAssociatedPartyName() {
-        return AssociatedPartyName;
+        return associatedPartyName;
     }
 
     public void setAssociatedPartyName(String AssociatedPartyName) {
-        this.AssociatedPartyName = AssociatedPartyName;
+        this.associatedPartyName = AssociatedPartyName;
     }
 
     public String getAssociatedPartyFirstName() {
-        return AssociatedPartyFirstName;
+        return associatedPartyFirstName;
     }
 
     public void setAssociatedPartyFirstName(String AssociatedPartyFirstName) {
-        this.AssociatedPartyFirstName = AssociatedPartyFirstName;
+        this.associatedPartyFirstName = AssociatedPartyFirstName;
     }
 
     public String getAssociatedPartyLastName() {
-        return AssociatedPartyLastName;
+        return associatedPartyLastName;
     }
 
     public void setAssociatedPartyLastName(String AssociatedPartyLastName) {
-        this.AssociatedPartyLastName = AssociatedPartyLastName;
+        this.associatedPartyLastName = AssociatedPartyLastName;
     }
 
     public String getAssociatedPartyTaxNumber() {
-        return AssociatedPartyTaxNumber;
+        return associatedPartyTaxNumber;
     }
 
     public void setAssociatedPartyTaxNumber(String AssociatedPartyTaxNumber) {
-        this.AssociatedPartyTaxNumber = AssociatedPartyTaxNumber;
+        this.associatedPartyTaxNumber = AssociatedPartyTaxNumber;
     }
 
 }

@@ -31,7 +31,7 @@ public class CreateCasePageComponents extends Common {
             Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", caseName);
             Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", caseDescription);
             Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", typeSubType);
-            Element.select(CreateCasePage.dropdownOrgnizationUnit, "Select Organization Unit", organizationUnit);
+            Element.select(CreateCasePage.dropdownOrganizationUnit, "Select Organization Unit", organizationUnit);
             Element.click(CreateCasePage.buttonContinue, "Click Continue");
             Element.click(CreateCasePage.buttonSave, "Click Save");
             String headerText = Element.getText(CreateCasePage.headerText);
@@ -57,7 +57,7 @@ public class CreateCasePageComponents extends Common {
         Element.enterText(CreateCasePage.inputDueDate, "Due Date", dueDate);
         Element.select(CreateCasePage.dropdownCategory, "Category", category);
         Element.select(CreateCasePage.dropdownSubCategory, "Sub Category", subCategory);
-        Element.select(CreateCasePage.dropdownOrgnizationUnit, "Org unit", orgUnit);
+        Element.select(CreateCasePage.dropdownOrganizationUnit, "Org unit", orgUnit);
         Element.select(CreateCasePage.updatedCaseType, "Type", type);
         Element.click(CreateCasePage.buttonUpdateCaseDetails, "Update Case Details");
         String updatedCaseName = Element.getTextByValue(CreateCasePage.inputCaseName1);
@@ -66,7 +66,7 @@ public class CreateCasePageComponents extends Common {
         String updatedDueDate = Element.getTextByValue(CreateCasePage.inputDueDate);
         String updatedCategory = Element.getSelectedDropdownValue(CreateCasePage.dropdownCategory);
         String updatedSubCategory = Element.getSelectedDropdownValue(CreateCasePage.dropdownSubCategory);
-        String updatedOrgUnit = Element.getSelectedDropdownValue(CreateCasePage.dropdownOrgnizationUnit);
+        String updatedOrgUnit = Element.getSelectedDropdownValue(CreateCasePage.dropdownOrganizationUnit);
         String updatedCaseType = Element.getSelectedDropdownValue(CreateCasePage.updatedCaseType);
         if (caseName.equals(updatedCaseName) && caseDescription.equals(updatedCaseDescription)
                 && alternativeId.equals(updatedAlternativeId) && dueDate.equals(updatedDueDate)
@@ -177,7 +177,7 @@ public class CreateCasePageComponents extends Common {
         Element.enterText(CreateCasePage.inputCaseName, "Enter Case Name", caseName);
         Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", caseDescription);
         Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", typeSubType);
-        Element.select(CreateCasePage.dropdownOrgnizationUnit, "Select Organization Unit", organizationUnit);
+        Element.select(CreateCasePage.dropdownOrganizationUnit, "Select Organization Unit", organizationUnit);
         Element.enterText(CreateCasePage.inputAlternativeIdentifier, "Alternative Identifier", alternativeIdentifier);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.verifyText(CreateCasePage.labelWorkflowStepCount, "Verify Work Flow Step", "Workflow step 2 of 2");
@@ -318,7 +318,7 @@ public class CreateCasePageComponents extends Common {
         Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", caseName);
         Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", caseDescription);
         Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", typeSubType);
-        Element.select(CreateCasePage.dropdownOrgnizationUnit, "Select Organization Unit", organizationUnit);
+        Element.select(CreateCasePage.dropdownOrganizationUnit, "Select Organization Unit", organizationUnit);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.waitFor(1000);
         Element.click(CreateCasePage.buttonSave, "buttonSave");
@@ -342,7 +342,7 @@ public class CreateCasePageComponents extends Common {
             Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", caseName);
             Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", caseDescription);
             Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", typeSubType);
-            Element.select(CreateCasePage.dropdownOrgnizationUnit, "Select Organization Unit", organizationUnit);
+            Element.select(CreateCasePage.dropdownOrganizationUnit, "Select Organization Unit", organizationUnit);
             Element.click(CreateCasePage.buttonContinue, "Click Continue");
             Element.select(CreateCasePage.dropdownConsent, "Consent Type", "Consent");
             Element.click(CreateCasePage.buttonSave, "Click Save");
@@ -374,7 +374,7 @@ public class CreateCasePageComponents extends Common {
         Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", caseName);
         Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", caseDescription);
         Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", typeSubType);
-        Element.select(CreateCasePage.dropdownOrgnizationUnit, "Select Organization Unit", organizationUnit);
+        Element.select(CreateCasePage.dropdownOrganizationUnit, "Select Organization Unit", organizationUnit);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.click(CreateCasePage.buttonSave, "Click Save");
     }

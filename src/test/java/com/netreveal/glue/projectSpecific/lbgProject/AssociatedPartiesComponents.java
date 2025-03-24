@@ -1015,7 +1015,7 @@ public class AssociatedPartiesComponents extends Common {
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.waitFor(2000);
         Element.scrolldown();
-        Element.click(CustomersPage.selectCutomer, "select Customer");
+        Element.click(CustomersPage.selectCustomer, "select Customer");
         Element.waitFor(2000);
         Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", successMessage);
     }

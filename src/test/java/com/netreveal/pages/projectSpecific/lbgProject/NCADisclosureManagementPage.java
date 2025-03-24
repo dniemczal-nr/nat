@@ -6,6 +6,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.WebElement;
 
 public class NCADisclosureManagementPage extends CommonNetRevealPage<HomePage> {
+
     @FindBy(xpath = "//a[text()='Technical Submission Failure']")
     public static WebElement tabTechnicalSubmissionFailure;
 

@@ -599,12 +599,12 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: Workflow - Manage Customer Actions for " S_EIC_CA_001 "status code
     Given User logs into NetReveal LbgDevUser
     When Navigate to workflow configurator -> workflows
-    And Filter Elements by "<ElementCode>"
-    And Navigate to Edit Status Code
-    Then Verify "<Appliction>","<Application1>","<Code>","<Name>","<ResourceKey>" values
+    And Filter elements by element code "<ElementCode>"
+    And Navigate to edit status code
+    Then Verify "<Application>","<Application1>","<Code>","<Name>","<ResourceKey>" values are available
 
     Examples: 
-      | ElementCode  | Appliction                                       | Application1                                     | Code         | Name                                           | ResourceKey                                                   |
+      | ElementCode  | Application                                       | Application1                                     | Code         | Name                                           | ResourceKey                                                   |
       | S_EIC_CA_001 | EIM Enhanced Investigation Capability 01 MVP LBG | EIM Enhanced Investigation Capability 01 MVP LBG | S_EIC_CA_001 | Customer Management Decisioning - Not Reported | status.CustomerManagementDecisioning_NotReported.resource-key |
 
   #--------------------->Author Prasanth BAE
@@ -612,12 +612,12 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: Workflow - Manage Customer Actions for " S_EIC_CA_002 "status code
     Given User logs into NetReveal LbgDevUser
     When Navigate to workflow configurator -> workflows
-    And Filter Elements by "<ElementCode>"
-    And Navigate to Edit Status Code
-    Then Verify "<Appliction>","<Application1>","<Code>","<Name>","<ResourceKey>" values
+    And Filter elements by element code "<ElementCode>"
+    And Navigate to edit status code
+    Then Verify "<Application>","<Application1>","<Code>","<Name>","<ResourceKey>" values are available
 
     Examples: 
-      | ElementCode  | Appliction                                       | Application1                                     | Code         | Name                                       | ResourceKey                                                |
+      | ElementCode  | Application                                       | Application1                                     | Code         | Name                                       | ResourceKey                                                |
       | S_EIC_CA_002 | EIM Enhanced Investigation Capability 01 MVP LBG | EIM Enhanced Investigation Capability 01 MVP LBG | S_EIC_CA_002 | Customer Management Decisioning - Reported | status.CustomerManagementDecisioning_Reported.resource-key |
 
   #--------------------->Author Prasanth BAE
@@ -625,14 +625,14 @@ Feature: Validate the navigations of Netreveal application
   Scenario: Workflow - MVP Inactive Statuses_1
     Given User logs into NetReveal LbgDevUser
     When Navigate to workflow configurator -> workflows
-    Then Verify "S_EIC_AL_003","Linked Closed - No Exits" available
-    And Verify "S_EIC_AL_004","Linked Closed - Exits" available
-    And Verify "S_EIC_AL_005","Linked Reported - No Exits" available
-    And Verify "S_EIC_AL_006","Linked Reported - Exits" available
-    And Verify "S_EIC_CA_003","Closed - No Exits" available
-    And Verify "S_EIC_CA_004","Closed - Exits" available
-    And Verify "S_EIC_CA_005","Reported and Closed - No Exits" available
-    And Verify "S_EIC_CA_006","Reported and Closed - Exits" available
+    Then Verify element code "S_EIC_AL_003" and element name "Linked Closed - No Exits" available
+    And Verify element code "S_EIC_AL_004" and element name "Linked Closed - Exits" available
+    And Verify element code "S_EIC_AL_005" and element name "Linked Reported - No Exits" available
+    And Verify element code "S_EIC_AL_006" and element name "Linked Reported - Exits" available
+    And Verify element code "S_EIC_CA_003" and element name "Closed - No Exits" available
+    And Verify element code "S_EIC_CA_004" and element name "Closed - Exits" available
+    And Verify element code "S_EIC_CA_005" and element name "Reported and Closed - No Exits" available
+    And Verify element code "S_EIC_CA_006" and element name "Reported and Closed - Exits" available
 
   #--------------------->Author Prasanth BAE
   #pre-requisite

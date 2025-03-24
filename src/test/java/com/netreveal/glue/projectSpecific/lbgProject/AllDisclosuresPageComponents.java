@@ -715,7 +715,7 @@ public class AllDisclosuresPageComponents extends Common {
     @When("^Rework disclosure and change step 1 \"([^\\\"]*)\"$")
     public void reworkDisclosureAndChangeStep1(String successMessage) throws InterruptedException {
         Element.scrolldown();
-        Element.javaScriptClick(AllDisclosuresPage.tableColoumnActionRework, "Search Result");
+        Element.javaScriptClick(AllDisclosuresPage.tableColumnActionRework, "Search Result");
         if (Element.IsDisplayed(AllDisclosuresPage.expandButtonSubject)) {
             Element.click(AllDisclosuresPage.expandButtonSubject, "Subject Expand button");
         }
@@ -3111,7 +3111,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.scrolldown();
         Element.javaScriptClick(By.xpath("//a[text()='" + Constants.mainSubject + "']"), "linkassociated1");
         Element.click(CustomersPage.subjects, "subject");
-        Element.click(CaseDetailsPage.tabAssociatecParties, "associatedparties");
+        Element.click(CaseDetailsPage.tabAssociatedParties, "associatedparties");
         for (int i = 1; i <= 2; i++) {
             String text = driver
                     .findElement(By.xpath("(//td[@class='LINKED_ASSOCIATED_PARTY_NAME sorting_1']//a)[" + i + "]"))
@@ -3139,7 +3139,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         Element.scrolldown();
         if (!Element.IsDisplayed(By.xpath("//*[text()='" + Constants.mainSubject + "']"))) {
-            Element.click(CaseDetailsPage.tabAssociatecParties, "Tab_AssociatecParties");
+            Element.click(CaseDetailsPage.tabAssociatedParties, "Tab_AssociatecParties");
         }
         Element.javaScriptClick(By.xpath("//*[text()='" + Constants.mainSubject + "']"), "customer");
         Element.click(CustomersPage.subjects, "subject");
@@ -7800,9 +7800,9 @@ public class AllDisclosuresPageComponents extends Common {
         Element.scrolldown();
         Element.waitFor(2000);
         Element.click(AllDisclosuresPage.addItemsImg, "Add item");
-        Element.enterText(AllDisclosuresPage.properyDesc, "Property description","Test");
+        Element.enterText(AllDisclosuresPage.propertyDesc, "Property description","Test");
         Element.enterText(AllDisclosuresPage.propertyValue, "Property value","213123");
-        Element.select(AllDisclosuresPage.properyCurrency, "Currency","Afghani");
+        Element.select(AllDisclosuresPage.propertyCurrency, "Currency","Afghani");
         Element.select(AllDisclosuresPage.locationType, "Location Type","Description");
         Element.waitFor(1000);
         Element.enterText(AllDisclosuresPage.locationDes, "Location Description","Test");
@@ -7890,7 +7890,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Enter and save the manual transaction details \"([^\\\"]*)\"$")
     public void manualTxnDetails(String successMessage) {
-        Element.click(AllDisclosuresPage.addManualTrx, "AddManualTrx");
+        Element.click(AllDisclosuresPage.addManualTxn, "AddManualTrx");
         boolean info = Element.IsDisplayed(AllDisclosuresPage.mainPartyManualTrx);
         boolean info1 = Element.IsDisplayed(AllDisclosuresPage.mainAccountInfo);
         boolean info2 = Element.IsDisplayed(AllDisclosuresPage.otherPartyAccountInfo);
@@ -7903,8 +7903,8 @@ public class AllDisclosuresPageComponents extends Common {
         Element.select(AllDisclosuresPage.currencyCode, "CurrencyCode", "Afghani");
         Element.click(AllDisclosuresPage.postingDate, "LocatiopostingDatenType");
         Element.click(AllDisclosuresPage.postingDateNow, "Now Button");
-        Element.select(AllDisclosuresPage.selectTyepCode, "Type Code", "Cash");
-        Element.select(AllDisclosuresPage.credtiDebit, "Type Code", "Credit");
+        Element.select(AllDisclosuresPage.selectTypeCode, "Type Code", "Cash");
+        Element.select(AllDisclosuresPage.creditDebit, "Type Code", "Credit");
         Element.select(AllDisclosuresPage.otherPartySub, "OtherPartySub", "Unknown/Not relevant to the Suspicion");
         Element.click(AllDisclosuresPage.buttonValidateAndSave1, "ValidateAndSave");
         Element.waitFor(1000);
@@ -7913,7 +7913,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Delete disclosure \"([^\\\"]*)\"$")
     public void deleteDisclosure(String successMessage) {
-        Element.click(AllDisclosuresPage.delDisclosureBTN, "Delete Disclosure");
+        Element.click(AllDisclosuresPage.deleteDisclosureButton, "Delete Disclosure");
         Element.click(AllDisclosuresPage.confirmDelete, "Conform Disclosure");
         Element.waitFor(1000);
         Element.verifyText(AllAlertsPage.labelSuccessMessage, " Workflow Action", successMessage);
@@ -8006,7 +8006,7 @@ public class AllDisclosuresPageComponents extends Common {
         Element.scrolldown();
         Element.scrolldown();
         Element.scrollRight();
-        Element.javaScriptClick(AllDisclosuresPage.viewDisHyperLink, "viewHyperLink");
+        Element.javaScriptClick(AllDisclosuresPage.viewDiscHyperlink, "viewHyperLink");
     }
 
     @When("^Click on the document name in files tab$")

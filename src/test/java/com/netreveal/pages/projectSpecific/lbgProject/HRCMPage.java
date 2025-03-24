@@ -7,7 +7,6 @@ import org.openqa.selenium.WebElement;
 
 public class HRCMPage extends CommonNetRevealPage<HomePage> {
 
-
     //button
     @FindBy(name = "ACCOUNT_SOURCE_REF_ID")
     public static WebElement inputAccountNumber;
@@ -101,4 +100,5 @@ public class HRCMPage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "//tr[contains(@id, 'row0')]/td[2]")
     public static WebElement labelAuditLogAction;
+
 }

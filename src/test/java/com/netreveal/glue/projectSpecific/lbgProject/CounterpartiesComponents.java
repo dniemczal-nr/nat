@@ -162,7 +162,7 @@ public class CounterpartiesComponents extends Common {
             String party = Element.getText(CounterpartiesPage.tableCellName);
             if (party.equals(Constants.counterparties)) {
                 flag = true;
-                assertEquals("Yes", Element.getText(CounterpartiesPage.table_IsMain));
+                assertEquals("Yes", Element.getText(CounterpartiesPage.tableIsMain));
                 break;
             }
         }
@@ -217,7 +217,7 @@ public class CounterpartiesComponents extends Common {
         String getCPName = Element.getText(CounterpartiesPage.getCpName);
         Element.click(CounterpartiesPage.selectCpName, "select CP");
         Element.waitFor(2000);
-        By assosiateCPName = By.xpath(CounterpartiesPage.verifyAssosiatedCP.replaceAll("X", getCPName));
+        By assosiateCPName = By.xpath(CounterpartiesPage.verifyAssociatedCp.replaceAll("X", getCPName));
         if (Element.IsDisplayed(assosiateCPName)) {
             Allure.step("associated counterparty is linked successfully");
             Element.click(CounterpartiesPage.unlinkCp, "UnlinkCP");
@@ -287,7 +287,7 @@ public class CounterpartiesComponents extends Common {
         Element.waitFor(2000);
         Element.waitForProcessingPopup();
         Element.scrolldown();
-        Element.javaScriptClick(CounterpartiesPage.selectCPcheckbox, "Select checkbox");
+        Element.javaScriptClick(CounterpartiesPage.selectCpCheckbox, "Select checkbox");
     }
 
     @Then("^Create new Alert from selected counterparty \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")

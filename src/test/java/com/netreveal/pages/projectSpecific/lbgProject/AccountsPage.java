@@ -28,9 +28,6 @@ public class AccountsPage extends CommonNetRevealPage<HomePage> {
     @FindBy(name = "SORT_CODE")
     public static WebElement inputSortCode;
 
-    @FindBy(name = "RELATIONSHIP_MANAGER")
-    public static WebElement input_Relationship_Manager;
-
     // Buttons
     @FindBy(xpath = "//a[span='Clear']")
     public static WebElement buttonClear;
@@ -49,10 +46,10 @@ public class AccountsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement disableLinkToNewCase;
 
     @FindBy(xpath = "//*[@title='Link entity to current case']")
-    public static WebElement Disable_LinkToCurrentCase;
+    public static WebElement disableLinkToCurrentCase;
 
     @FindBy(xpath = "//*[@title='Link entity to existing case']")
-    public static WebElement Disable_LinkToExistingCase;
+    public static WebElement disableLinkToExistingCase;
 
     @FindBy(xpath = "//*[@title='Link entity to new alert']")
     public static WebElement disableLinkToNewAlert;
@@ -65,7 +62,7 @@ public class AccountsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement imgButtonLinkSelectedAccountsToCurrentCase;
 
     @FindBy(xpath = "//*[@id=\"LBG_EIM_SearchAccountResultsEIM_AlertEntitiesAccounts_LinkToExistingCase_13_spanicon\"]/img")
-    public static WebElement imgbuttoon_LinkSelectedAccountsToCurrentCase1;
+    public static WebElement imgButtonLinkSelectedAccountsToCurrentCase1;
 
     @FindBy(xpath = "//span/img[@alt='Link selected account(s) to the current alert']")
     public static WebElement imgButtonLinkSelectedAccountsToCurrentAlert;
@@ -124,7 +121,7 @@ public class AccountsPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a")
     public static WebElement tableCellAccountId1;
 
-    public static By tableCellAccountId =By.xpath("//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a");
+    public static By tableCellAccountId = By.xpath("//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a");
 
     @FindBy(xpath = "//td[contains(@class,'ACCOUNT_TYPE')]")
     public static WebElement tableCellAccountType;
@@ -149,10 +146,10 @@ public class AccountsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement accountDetailsCreateAlert;
 
     @FindBy(xpath = "//*[@id='LBG_AML_SubjectAccountCasesEIM_SubjectAccountCasesCreateCaseAndLink_12_dd_icon']")
-    public static WebElement account_details_Create_Case_dropdown;
+    public static WebElement accountDetailsCreateCaseDropdown;
 
     @FindBy(xpath = "//*[@id='LBG_AML_SubjectAccountCasesLBG_AML_SubjectAccountCasesCreateCaseAndLinkOneClick_ManualSAR_1EIM_SubjectAccountCasesCreateCaseAndLink_140']")
-    public static WebElement account_details_Create_Case_ManualSAR;
+    public static WebElement accountDetailsCreateCaseManualSar;
 
     // Dropdowns Link to Current Case
     @FindBy(id = "EIM_EntityDetails_ToolbarEIM_Toolbar_LinkEntityToCurrentCase_1LBG_EIM_Toolbar_MainActionButton20")
@@ -178,4 +175,3 @@ public class AccountsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement createCaseOnSelectedAccount;
 
 }
-

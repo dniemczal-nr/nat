@@ -1725,7 +1725,7 @@ public class NCADisclosureManagement extends Common {
     @When("^Search queue name \"([^\"]*)\" and verify in manage queues$")
     public void searchQueueNameAndVerifyInManageQueues(String queueName) throws Throwable {
         Element.enterText(By.xpath("//input[@name='QUEUE_NAME']"), "QUEUE_NAME", queueName);
-        Element.select(AdminstrationPage.dropdownEntity, "Entity", "Alert Queue");
+        Element.select(AdministrationPage.dropdownEntity, "Entity", "Alert Queue");
         Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Element.verifyText(By.xpath("//td[contains(@class,'queue_name')]//span"), "QUEUE_NAME", queueName);
     }
@@ -1743,8 +1743,8 @@ public class NCADisclosureManagement extends Common {
 
     @Then("^Verify queue details completed expression \"([^\"]*)\"$")
     public void verifyQueueDetailsCompletedExpression(String query) throws Throwable {
-        Element.click(AdminstrationPage.tableQueueName, "QueueName");
-        String expression = Element.getText(AdminstrationPage.completedExpression);
+        Element.click(AdministrationPage.tableQueueName, "QueueName");
+        String expression = Element.getText(AdministrationPage.completedExpression);
         if (query.contains("Query")) {
             Constants.query = query;
             Constants.queryDetails = true;
@@ -1757,10 +1757,10 @@ public class NCADisclosureManagement extends Common {
 
     @Then("^Verify queue details \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
     public void verifyQueueDetails(String queueName, String entity, String type, String expression) throws Throwable {
-        String QueueName = Element.getTextByValue(AdminstrationPage.inputQueueName);
-        String Description = Element.getText(AdminstrationPage.inputDescription);
-        String Entity = Element.getText(AdminstrationPage.selectedDropdownEntity);
-        final String Type = Element.getText(AdminstrationPage.selectedDropdownType);
+        String QueueName = Element.getTextByValue(AdministrationPage.inputQueueName);
+        String Description = Element.getText(AdministrationPage.inputDescription);
+        String Entity = Element.getText(AdministrationPage.selectedDropdownEntity);
+        final String Type = Element.getText(AdministrationPage.selectedDropdownType);
         final String field = Element.getText(By.xpath("//select[@name='CM_ENTITY_FIELD_ID']//option[@selected]"));
         String sort = Element.getText(By.xpath("//select[@name='SORT_DIRECTION']//option[@selected]"));
         String queueSize = Element.getText(By.xpath("//span[@class='pairRight fieldspan_wqr_queue_size_field ']//span"));

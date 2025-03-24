@@ -11,7 +11,7 @@ public class CreateCasePage extends CommonNetRevealPage<HomePage> {
     public static WebElement headerText;
 
     @FindBy(className = "pairLeft")
-    public static WebElement one_of_two_step;
+    public static WebElement oneOfTwoStep;
 
     // input
     @FindBy(name = "ALTERNATE_CASE_ID")
@@ -24,30 +24,30 @@ public class CreateCasePage extends CommonNetRevealPage<HomePage> {
     public static WebElement inputCaseName1;
 
     @FindBy(xpath = "//*[@id='LBG_EIM_CreateCase_2__LBG_EIM_NameCreateCase_1']")
-    public static WebElement input_case_name2;
+    public static WebElement inputCaseName2;
 
     @FindBy(name = "DUE_DATE")
     public static WebElement inputDueDate;
 
     // text area
     @FindBy(xpath = "//*[@id='LBG_EIM_CreateCase_1__LBG_EIM_DescriptionCreateCase']")
-    public static WebElement text_area_case_description;
+    public static WebElement textAreaCaseDescription;
 
     @FindBy(xpath = "//*[@name='CASE_DESCRIPTION']")
     public static WebElement textAreaCaseDescription1;
 
     @FindBy(xpath = "//span[contains(@class,'pairRight fieldspan_LBG_AML_CaseAge_RO_v32 ')]")
-    public static WebElement text_area_case_age;
+    public static WebElement textAreaCaseAge;
 
     // dropdown
     @FindBy(name = "DOMAIN_ID")
     public static WebElement dropdownTypeSubType;
 
     @FindBy(name = "ORGANIZATION_UNIT")
-    public static WebElement dropdownOrgnizationUnit;
+    public static WebElement dropdownOrganizationUnit;
 
     @FindBy(name = "CASE_RISK")
-    public static WebElement dropdown_CASE_RISK;
+    public static WebElement dropdownCaseRisk;
 
     @FindBy(name = "DOM_REP_REASON_CODE_PARENT")
     public static WebElement dropdownCategory;
@@ -57,9 +57,6 @@ public class CreateCasePage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(name = "BUREAU")
     public static WebElement dropdownBureau;
-
-    @FindBy(name = "CONSENT")
-    public static WebElement dropdown_Consent;
 
     // button
     @FindBy(xpath = "//a[@title='Create New Case' and @class='menuClickPoint']")
@@ -93,6 +90,9 @@ public class CreateCasePage extends CommonNetRevealPage<HomePage> {
     // NCA changes
     @FindBy(xpath = "//select[@name='CONSENT']")
     public static WebElement dropdownConsent;
+
+    @FindBy(name = "CONSENT")
+    public static WebElement dropdownConsent2;
 
     @FindBy(xpath = "//img[@alt='Create case on selected customer(s)']")
     public static WebElement imgCreateCaseOnCustomer;

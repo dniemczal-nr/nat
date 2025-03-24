@@ -7,11 +7,12 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public  class NotificationPage extends CommonNetRevealPage<HomePage> {
-        // text area
+
+    // text area
     @FindBy(name = "NOTIFICATION")
     public static WebElement textAreaNotificationMessage;
 
-        // button
+    // button
     @FindBy(xpath = "//span[text()='Send']")
     public static WebElement buttonSend;
 
@@ -33,20 +34,20 @@ public  class NotificationPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//span[contains(@id,'MarkUnread')]")
     public static WebElement buttonMarkAsUnread;
 
-        // img button
+    // img button
     @FindBy(xpath = "//img[contains(@alt,'My Notifications')]")
     public static WebElement imgButtonMyNotifications;
 
-        // table
+    // table
     @FindBy(xpath = "//td[contains(@class,'Notification')]/a")
     public static WebElement tableCellNotificationText;
 
     @FindBy(xpath = "//td[contains(@class,'Status')]")
     public static WebElement tableCellStatus;
 
-        // Delete
+    // Delete
     @FindBy(xpath = "//*[@title=\"Deleted Items\"]")
-    public static WebElement imgbutton_DeleteItems;
+    public static WebElement imgButtonDeleteItems;
 
     public static By tableCellNotificationText1 = By.xpath("//td[contains(@class,'Notification')]/a");
 

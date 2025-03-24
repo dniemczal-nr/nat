@@ -9,7 +9,7 @@ import org.openqa.selenium.WebElement;
 public class CaseDetailsPage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(name = "ORGANIZATION_UNIT")
-    public static WebElement dropdown_Org_Unit;
+    public static WebElement dropdownOrgUnit;
 
     @FindBy(xpath = "//select[contains(@name,'ORG')]/option[@selected='selected']")
     public static WebElement dropdownOrgUnitSelected;
@@ -22,10 +22,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement labelTypeOrSubType;
 
     @FindBy(xpath = "//a[text()='Customers']")
-    public static WebElement Tab_Customer;
+    public static WebElement tabCustomers;
 
     @FindBy(xpath = "//a[text()='Other Associated Parties']")
-    public static WebElement tabAssociatecParties;
+    public static WebElement tabAssociatedParties;
 
     @FindBy(xpath = "//a[contains(@id,'CaseManagement')]")
     public static WebElement expandCaseManagement;

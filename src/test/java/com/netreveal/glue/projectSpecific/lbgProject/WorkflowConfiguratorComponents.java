@@ -6,89 +6,67 @@ import org.junit.Assert;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-//import com.netreveal.pageobjects.WorkFlowConfigurator;
-//import com.netreveal.resuable.Element;
-//
-//import commonFunctions.Common;
-//import cucumber.api.java.en.Then;
-//import cucumber.api.java.en.When;
-
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+public class WorkflowConfiguratorComponents extends Common {
 
-public class WorkflowConfiguratorComponents extends Common{
-@When("^Navigate to Edit Status Code$")
-public void navigate_to_Edit_Status_Code() throws Throwable {
-    Element.click(WorkFlowConfigurator.tab_statusCode, "StatusCode");
-    Element.click(WorkFlowConfigurator.table_statusCodes_code,"status code");
+    @When("^Navigate to edit status code$")
+    public void navigateToEditStatusCode() throws Throwable {
+        Element.click(WorkflowConfigurator.tabStatusCode, "StatusCode");
+        Element.click(WorkflowConfigurator.tableStatusCodesCode,"status code");
+    }
 
+    @When("^Filter elements by element code \"([^\"]*)\"$")
+    public void filterElementsBy(String elementCode) throws Throwable {
+        Element.click(WorkflowConfigurator.buttonClear, "clear");
+        Element.enterText(WorkflowConfigurator.inputElementCode, "ElementCode", elementCode);
+        Element.click(WorkflowConfigurator.buttonFilter, "Filter");
+    }
 
-}
-@When("^Filter Elements by \"([^\"]*)\"$")
-public void filter_Elements_by(String arg1) throws Throwable {
-    Element.click(WorkFlowConfigurator.button_Clear, "clear");
-    Element.enterText(WorkFlowConfigurator.input_ElementCode, "ElementCode", arg1);
-    Element.click(WorkFlowConfigurator.button_Filter, "Filter");
+    @Then("^Verify element code \"([^\"]*)\" and element name \"([^\"]*)\" available$")
+    public void verifyElementCodeAndElementNameAvailable(String elementCode, String elementName) throws Throwable {
+        Element.click(WorkflowConfigurator.buttonClear, "clear");
+        Element.enterText(WorkflowConfigurator.inputElementCode, "ElementCode", elementCode);
+        Element.enterText(WorkflowConfigurator.inputElementName, "Elementstatus", elementName);
+        Element.click(WorkflowConfigurator.buttonFilter, "Filter");
+        Element.click(WorkflowConfigurator.tabStatusCode, "StatusCode");
+        List<WebElement> statusCode = Element.GetListOfAllElements(WorkflowConfigurator.tableStatusCodesCode);
+        Assert.assertTrue(statusCode.size() >= 1);
+    }
 
-
-}
-
-@Then("^Verify \"([^\"]*)\",\"([^\"]*)\" available$")
-public void verify_available(String arg1, String arg2) throws Throwable {
-    Element.click(WorkFlowConfigurator.button_Clear, "clear");
-    Element.enterText(WorkFlowConfigurator.input_ElementCode, "ElementCode", arg1);
-    Element.enterText(WorkFlowConfigurator.input_ElementName, "Elementstatus", arg2);
-    Element.click(WorkFlowConfigurator.button_Filter, "Filter");
-
-    Element.click(WorkFlowConfigurator.tab_statusCode, "StatusCode");
-    List<WebElement> statusCode = Element.GetListOfAllElements(WorkFlowConfigurator.table_statusCodes_code);
-    Assert.assertTrue(statusCode.size()>=1);
-
-}
-
-
-@SuppressWarnings("deprecation")
-@Then("^Verify the status codes \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\"$")
-public void verify_the_status_codes_and(String arg1, String arg2, String arg3, String arg4) throws Throwable {
-    Element.click(WorkFlowConfigurator.tab_statusCode, "StatusCode");
-    WebDriverWait wait = new WebDriverWait(driver, (60));
-    wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(WorkFlowConfigurator.table_statusCodes_code));
-    List<WebElement> statusCode = Element.GetListOfAllElements(WorkFlowConfigurator.table_statusCodes_code);
-    String expected[] = { arg1, arg2, arg3, arg4 };
-    int count = 0;
-    for (int i = 0; i < statusCode.size(); i++) {
-        for (int j = 0; j < expected.length; j++) {
-            if (statusCode.get(i).getText().equalsIgnoreCase(expected[j])) {
-                System.out.println(expected[j]);
-                count++;
+    @SuppressWarnings("deprecation")
+    @Then("^Verify status codes \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" are available$")
+    public void verifyStatusCodesAvailable(String statusCode1, String statusCode2, String statusCode3, String statusCode4) throws Throwable {
+        Element.click(WorkflowConfigurator.tabStatusCode, "StatusCode");
+        WebDriverWait wait = new WebDriverWait(driver, (60));
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(WorkflowConfigurator.tableStatusCodesCode));
+        List<WebElement> statusCode = Element.GetListOfAllElements(WorkflowConfigurator.tableStatusCodesCode);
+        String[] expected = { statusCode1, statusCode2, statusCode3, statusCode4 };
+        int count = 0;
+        for (int i = 0; i < statusCode.size(); i++) {
+            for (int j = 0; j < expected.length; j++) {
+                if (statusCode.get(i).getText().equalsIgnoreCase(expected[j])) {
+                    count++;
+                }
             }
-
+        }
+        if (count == 4) {
+            Assert.assertTrue(true);
+        } else {
+            Assert.assertTrue(false);
         }
     }
-    if (count == 4) {
-        Assert.assertTrue(true);
-    } else {
-        Assert.assertTrue(false);
+
+    @Then("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" values are available$")
+    public void verifyValuesAreAvailable(String applicationLabel, String applicationDropdown, String code, String name, String resourceKey) throws Throwable {
+        Assert.assertEquals(applicationLabel,Element.getText(WorkflowConfigurator.labelApplication));
+        Assert.assertEquals(applicationDropdown,Element.getSelectedDropdownValue(WorkflowConfigurator.dropdownApplication));
+        Assert.assertEquals(code,Element.getTextByValue(WorkflowConfigurator.inputCode));
+        Assert.assertEquals(name,Element.getTextByValue(WorkflowConfigurator.inputName));
+        Assert.assertEquals(resourceKey,Element.getTextByValue(WorkflowConfigurator.inputResourceKey));
     }
-}
-
-
-@Then("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" values$")
-public void verify_values(String arg1, String arg2, String arg3, String arg4, String arg5) throws Throwable {
-    Assert.assertEquals(arg1,Element.getText(WorkFlowConfigurator.label_Application));
-    Assert.assertEquals(arg2,Element.getSelectedDropdownValue(WorkFlowConfigurator.ddn_Application));
-    Assert.assertEquals(arg3,Element.getTextByValue(WorkFlowConfigurator.input_code));
-    Assert.assertEquals(arg4,Element.getTextByValue(WorkFlowConfigurator.input_name));
-    Assert.assertEquals(arg5,Element.getTextByValue(WorkFlowConfigurator.input_resource_key));
- 
-}
-
-
-
-
 }

@@ -16,8 +16,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC002-Ability for NetReveal to provide a number of associated workflow statuses once disclosure submitted-2
     Given User logs into NetReveal LbgDevUser
     When Navigate to workflow configurator -> workflows
-    And Filter Elements by "<ElementCode>"
-    Then Verify the status codes "S_DISC_API_117","S_DISC_API_119","S_DISC_API_120" and "S_DISC_API_121"
+    And Filter elements by element code "<ElementCode>"
+    Then Verify status codes "S_DISC_API_117","S_DISC_API_119","S_DISC_API_120","S_DISC_API_121" are available
 
     Examples: 
       | ElementCode  |

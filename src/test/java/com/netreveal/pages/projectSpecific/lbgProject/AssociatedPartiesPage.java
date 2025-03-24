@@ -1,7 +1,5 @@
 package com.netreveal.pages.projectSpecific.lbgProject;
 
-
-
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.HomePage;
 import org.openqa.selenium.By;
@@ -9,12 +7,8 @@ import org.openqa.selenium.WebElement;
 
 import org.openqa.selenium.support.FindBy;
 
-
-//import com.netreveal.resuable.Constants;
-//import com.netreveal.resuable.Element;
-
-
 public class AssociatedPartiesPage extends CommonNetRevealPage<HomePage> {
+
     @FindBy(xpath = "//a[text()='Associated Party (Personal) Summary']|//a[text()='Other Associated Parties']")
     public static WebElement tabAssociatedParty;
 
@@ -22,7 +16,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement tabsSubject;
 
     /*****************************************Input Field Objects*******************************************************************/
-// Core Attributes input fields
+    // Core Attributes input fields
     @FindBy(name = "ASSOCIATED_PARTY_NAME")
     public static WebElement inputAssociatedPartyName;
 
@@ -220,7 +214,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//a[span='AML - Manual SAR' and contains(@id,'AssociatedParty_CreateAlert')]")
     public static WebElement optionCreateAlertAmlManualSar;
 
-    // DropDown
+    // Dropdown
     @FindBy(name = "PARTY_TYPE_CODE")
     public static WebElement dropdownAssociatedPartyType;
 

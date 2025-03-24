@@ -42,7 +42,7 @@ public class AllAlertsPageComponents extends Common {
         Thread.sleep(3000);
         if (alertId.contains("AlertID")) {
             Constants.alertDetails = true;
-            JsonHandling.readJSON();
+            JsonHandling.readJson();
             Thread.sleep(2000);
             Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", Constants.getAlertId());
             alertId = Constants.getAlertId();
@@ -343,7 +343,7 @@ public class AllAlertsPageComponents extends Common {
                         format.format(toDate));
             } else {
                 Constants.createdDatesDetails = true;
-                JsonHandling.readJSON();
+                JsonHandling.readJson();
                 Thread.sleep(2000);
                 Element.enterText(AllAlertsPage.inputCreatedBetweenFrom, "Created Between From Date",
                         Constants.getCreatedFrom());
@@ -405,7 +405,7 @@ public class AllAlertsPageComponents extends Common {
             Element.enterText(AllAlertsPage.inputClosedBetweenTo, "Closed Between To Date", format.format(toDate));
         } else {
             Constants.createdDatesDetails = true;
-            JsonHandling.readJSON();
+            JsonHandling.readJson();
             Thread.sleep(2000);
             Element.enterText(AllAlertsPage.inputClosedBetweenFrom, "Closed Between From Date",
                     Constants.getCreatedFrom());
@@ -513,7 +513,7 @@ public class AllAlertsPageComponents extends Common {
                     format.format(toDate));
         } else {
             Constants.createdDatesDetails = true;
-            JsonHandling.readJSON();
+            JsonHandling.readJson();
             Thread.sleep(2000);
             Element.enterText(AllAlertsPage.inputLastUpdatedBetweenFrom, "Last Updated Between From Date",
                     Constants.getCreatedFrom());
@@ -689,7 +689,7 @@ public class AllAlertsPageComponents extends Common {
         if (caseId.startsWith("CaseID")) {
             Constants.caseId = caseId;
             Constants.caseDetails = true;
-            JsonHandling.readJSON();
+            JsonHandling.readJson();
             Element.enterText(AllCasesPage.inputCaseId, "Case ID", Constants.getCaseId());
             caseId = Constants.getCaseId();
         } else if (!caseId.equals("")) {
@@ -999,7 +999,7 @@ public class AllAlertsPageComponents extends Common {
         if (caseId.startsWith("CaseID")) {
             Constants.caseId = caseId;
             Constants.caseDetails = true;
-            JsonHandling.readJSON();
+            JsonHandling.readJson();
             Element.enterText(AllCasesPage.inputCaseId, "Case ID", Constants.getCaseId());
         } else if (!caseId.equals(" ")) {
             Element.enterText(AllCasesPage.inputCaseId, "Case ID", caseId);
@@ -1664,7 +1664,7 @@ public class AllAlertsPageComponents extends Common {
                         associatedPartyName);
             } else {
                 Constants.apDetails = true;
-                JsonHandling.readJSON();
+                JsonHandling.readJson();
                 String associatedPartyName = Constants.getAssociatedPartyFirstName() + " "
                         + Constants.getAssociatedPartyLastName();
                 Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Associated Party Name",
@@ -1736,7 +1736,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.listDropdownOtherAssociatedParties, "Other Associated Parties");
         Element.click(AllAlertsPage.imgButtonLinkAssociatedPartyTreeView, "Link Associated Party");
         Constants.apDetails = true;
-        JsonHandling.readJSON();
+        JsonHandling.readJson();
         String associatedPartyName = null;
         if (associatedPartyFirstName.equals("")) {
             associatedPartyName = Constants.getAssociatedPartyFirstName() + " "
@@ -2751,7 +2751,7 @@ public class AllAlertsPageComponents extends Common {
                 Constants.alertId = Constants.alertId + AlertID + ",";
             }
         }
-        JsonHandling.writeJSON();
+        JsonHandling.writeJson();
     }
 
     @Then("^Link Alerts to cases created by automation \"([^\"]*)\"$")
@@ -2812,7 +2812,7 @@ public class AllAlertsPageComponents extends Common {
             for (int i = 3; i < 5; i++) {
                 Constants.alertId = "AlertID " + i;
                 Constants.alertDetails = true;
-                JsonHandling.readJSON();
+                JsonHandling.readJson();
                 String alertId = Constants.getAlertId();
                 detailsFound = true;
                 Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", alertId);
@@ -2848,7 +2848,7 @@ public class AllAlertsPageComponents extends Common {
             for (int i = 5; i < 9; i++) {
                 Constants.alertId = "AlertID " + i;
                 Constants.alertDetails = true;
-                JsonHandling.readJSON();
+                JsonHandling.readJson();
                 String alertId = Constants.getAlertId();
                 detailsFound = true;
                 Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", alertId);
@@ -2884,7 +2884,7 @@ public class AllAlertsPageComponents extends Common {
             for (int i = 9; i < 13; i++) {
                 Constants.alertId = "AlertID " + i;
                 Constants.alertDetails = true;
-                JsonHandling.readJSON();
+                JsonHandling.readJson();
                 String alertId = Constants.getAlertId();
                 detailsFound = true;
                 Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", alertId);
@@ -2929,7 +2929,7 @@ public class AllAlertsPageComponents extends Common {
             for (int i = 11; i < 13; i++) {
                 Constants.alertId = "AlertID " + i;
                 Constants.alertDetails = true;
-                JsonHandling.readJSON();
+                JsonHandling.readJson();
                 String alertId = Constants.getAlertId();
                 detailsFound = true;
                 Element.enterText(AllAlertsPage.inputAlertId, "Alert ID", alertId);
@@ -3575,16 +3575,16 @@ public class AllAlertsPageComponents extends Common {
         if (graph.equalsIgnoreCase("ConsentAlertsDashboard")) {
             Element.scrolldown();
             String intialAlertCount = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
-            Element.click(AllAlertsPage.graphSecPersonalyCustomerType, "Customer type graph");
+            Element.click(AllAlertsPage.graphSecPersonalCustomerType, "Customer type graph");
             Element.waitFor(2000);
             String alertCountAfterUpdate = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
             if (!intialAlertCount.equalsIgnoreCase(alertCountAfterUpdate)) {
                 Allure.step("Values are getting updated by graph selection");
-                Element.click(AllAlertsPage.resetCustomerTyperChart, "Reset Customer type graph");
+                Element.click(AllAlertsPage.resetCustomerTypeChart, "Reset Customer type graph");
                 String alertCountAfterUpdateTwo = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
                 if (intialAlertCount.equalsIgnoreCase(alertCountAfterUpdateTwo)) {
                     Allure.step("Values are getting updated by graph selection");
-                    Element.click(AllAlertsPage.resetCustomerTyperChart, "Reset Customer type graph");
+                    Element.click(AllAlertsPage.resetCustomerTypeChart, "Reset Customer type graph");
                 } else {
                     fail("Values are not getting filtered by selecting the graph section");
                 }
@@ -3620,11 +3620,11 @@ public class AllAlertsPageComponents extends Common {
             String alertFMCountAfterUpdate = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
             if (!initialFMAlertCount.equalsIgnoreCase(alertFMCountAfterUpdate)) {
                 Allure.step("Values are getting updated by graph selection");
-                Element.click(AllAlertsPage.resetCustomerTyperChart, "Reset Customer type graph");
+                Element.click(AllAlertsPage.resetCustomerTypeChart, "Reset Customer type graph");
                 String alertFMCountAfterUpdateTwo = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
                 if (initialFMAlertCount.equalsIgnoreCase(alertFMCountAfterUpdateTwo)) {
                     Allure.step("Values are getting updated by graph selection");
-                    Element.click(AllAlertsPage.resetCustomerTyperChart, "Reset Customer type graph");
+                    Element.click(AllAlertsPage.resetCustomerTypeChart, "Reset Customer type graph");
                 } else {
                     fail("Values are not getting filtered by selecting the graph section");
                 }

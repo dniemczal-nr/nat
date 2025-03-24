@@ -26,7 +26,7 @@ public class CreateAlertPageComponents extends Common {
         Constants.alertTypeOrSubType = alertTypeOrSubType;
         Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", alertDescription);
         Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", alertTypeOrSubType);
-        Element.select(CreateAlertPage.dropdownOrgnizationUnit, "Select Org Unit", alertOrgUnit);
+        Element.select(CreateAlertPage.dropdownOrganizationUnit, "Select Org Unit", alertOrgUnit);
         Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
         Element.verifyText(CreateAlertPage.labelWorkflowStepCount, "Verify Workflow Step", "Workflow step 2 of 2");
         File file = new File("./Test.txt");
@@ -350,7 +350,7 @@ public class CreateAlertPageComponents extends Common {
         Element.verifyTextareaText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description",
                 alertDescription);
         Element.verifyText(AllAlertsPage.labelTypeSubType, "Select Type/Sub Type", alertTypeOrSubType);
-        Element.verifyTextContains(CreateAlertPage.dropdownOrgnizationUnit, "Select Org Unit", alertOrgUnit);
+        Element.verifyTextContains(CreateAlertPage.dropdownOrganizationUnit, "Select Org Unit", alertOrgUnit);
         Element.verifyTextContains(CreateAlertPage.dropdownConsent, "Verify Consent = Not Applicable",
                 "Not Applicable");
         Element.verifyTextContains(CreateAlertPage.dropdownBureau, "Verify Bureau Value", bureau);

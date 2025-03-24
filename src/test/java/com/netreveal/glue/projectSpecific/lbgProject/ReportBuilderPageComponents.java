@@ -16,13 +16,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-
 import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -90,15 +88,15 @@ public class ReportBuilderPageComponents extends Common {
             String name = Table.get(i).getText();
             if (DataSource.equalsIgnoreCase("Cases")) {
                 assertTrue(name.contains("Case Identifier") && name.contains("Case ID")
-                        && name.contains("Case Status")&& name.contains("Case Type")
-                        && name.contains("Customer Type")&& name.contains("Customer Management Category"));
-            }else if (DataSource.equalsIgnoreCase("Alerts")) {
+                        && name.contains("Case Status") && name.contains("Case Type")
+                        && name.contains("Customer Type") && name.contains("Customer Management Category"));
+            } else if (DataSource.equalsIgnoreCase("Alerts")) {
                 assertTrue(name.contains("Alert Identifier") && name.contains("Alert Type")
                         && name.contains("Customer Name")
                         &&   name.contains("Disclosure ID")
                         && name.contains("Disclosure Status") && name.contains("Customer ID")
-                        && name.contains("Account ID")&& name.contains("Customer Type"));
-            }else if (DataSource.equalsIgnoreCase("Consent Cases")) {
+                        && name.contains("Account ID") && name.contains("Customer Type"));
+            } else if (DataSource.equalsIgnoreCase("Consent Cases")) {
                 assertTrue(name.contains("Previous Status") && name.contains("Previous Previous Status"));
             }
         }
@@ -112,7 +110,6 @@ public class ReportBuilderPageComponents extends Common {
         Element.click(ReportBuilderPage.tabSummaryView, "Summary view");
         boolean summary = Element.IsDisplayed(ReportBuilderPage.textNoRow);
         assertFalse(summary);
-
         Element.click(ReportBuilderPage.tabDetailedView, "Detailed view");
         boolean detail = Element.IsDisplayed(ReportBuilderPage.textNoRow);
         assertFalse(detail);
@@ -131,8 +128,7 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @When("^Generate the report with the set criterias \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\"$")
-    public void generate_the_report_with_the_set_criterias (String Channel, String DataSource, String xAxis, String yAxis, String GraphType) {
-//		Element.click(ReportBuilderPage.link_Cuurent_Report, "Current Report");
+    public void generate_the_report_with_the_set_criterias(String Channel, String DataSource, String xAxis, String yAxis, String GraphType) {
         Element.select(ReportBuilderPage.dropdownChannel, "Channel", Channel);
         Element.select(ReportBuilderPage.dropdownDataSource, "Data Source", DataSource);
         Element.select(ReportBuilderPage.dropdownDimension, "Dimension", xAxis);
@@ -141,12 +137,11 @@ public class ReportBuilderPageComponents extends Common {
         Element.click(ReportBuilderPage.buttonPlot, "Plot");
 
     }
+
     private static void deleteFile(Path path) {
         try {
             Files.delete(path);
-            System.out.println("Deleted file: " + path.toString());
         } catch (IOException e) {
-            System.err.println("Error deleting file: " + path.toString());
             e.printStackTrace();
         }
     }
@@ -154,66 +149,62 @@ public class ReportBuilderPageComponents extends Common {
     @When("^Delete the previously downloaded detail view reports$")
     public void delete_the_previously_downloaded_detail_view_reports() {
         String directoryPath = "C:\\Users\\Administrator\\Downloads";
-         String fileNameToDelete = "Detailed View";
-         try {
-                Files.walk(Paths.get(directoryPath))
+        String fileNameToDelete = "Detailed View";
+        try {
+            Files.walk(Paths.get(directoryPath))
                      .filter(path -> path.getFileName().toString().contains(fileNameToDelete))
                      .forEach(ReportBuilderPageComponents::deleteFile);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @When("^Navigate to detail view tab and export the report$")
     public void navigate_to_detail_view_tab_and_export_the_report() {
         Element.click(ReportBuilderPage.detailedViewTab, "DetailTab");
         Element.waitFor(2000);
-
     }
 
     @When("^Verify whether the downloaded report have the same column order as UI$")
     public void verify_whether_the_downloaded_report_have_the_same_column_order_as_UI() {
         List<String> UIDetailViewList = new ArrayList<>();
-        List<WebElement> detailViewColumns =driver.findElements(ReportBuilderPage.uiDetailedViewRow);
-        for(WebElement headerColumn:detailViewColumns) {
+        List<WebElement> detailViewColumns = driver.findElements(ReportBuilderPage.uiDetailedViewRow);
+        for (WebElement headerColumn:detailViewColumns) {
             UIDetailViewList.add(headerColumn.getText());
         }
         Element.click(ReportBuilderPage.exportDetailView, "ExportDetailView");
         Element.waitFor(6000);
         List<String> columnNames = null;
-        List<String> columnNameList =new ArrayList<>();
-         try (BufferedReader br = new BufferedReader(new FileReader("C:\\Users\\Administrator\\Downloads\\- Detailed View.csv"))) {
-                String line;
-                if ((line = br.readLine()) != null) {
-                   columnNames = Arrays.asList(line.split(","));
-                    System.out.println("Column Names: " + columnNames);
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
+        List<String> columnNameList = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader("C:\\Users\\Administrator\\Downloads\\- Detailed View.csv"))) {
+            String line;
+            if ((line = br.readLine()) != null) {
+                columnNames = Arrays.asList(line.split(","));
             }
-         columnNameList.addAll(columnNames);
-         UIDetailViewList.remove(0);
-         columnNameList.remove(0);
-         boolean isEqual = columnNameList.equals(UIDetailViewList);
-         if (isEqual) {
-             System.out.println("Column order is the same.");
-         } else {
-             fail("assosiated counter party is not linked successfully");
-         }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        columnNameList.addAll(columnNames);
+        UIDetailViewList.remove(0);
+        columnNameList.remove(0);
+        boolean isEqual = columnNameList.equals(UIDetailViewList);
+        if (isEqual) {
+        } else {
+            fail("assosiated counter party is not linked successfully");
+        }
     }
 
     @When("^Delete the previously downloaded consent alert dashboard report$")
     public void delete_the_previously_downloaded_reports() {
         String directoryPath = "C:\\Users\\Administrator\\Downloads";
-        String fileNameToDelete1="report_";
-
-         try {
-                Files.walk(Paths.get(directoryPath))
-                     .filter(path -> path.getFileName().toString().contains(fileNameToDelete1))
-                     .forEach(ReportBuilderPageComponents::deleteFile);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+        String fileNameToDelete1 = "report_";
+        try {
+            Files.walk(Paths.get(directoryPath))
+                    .filter(path -> path.getFileName().toString().contains(fileNameToDelete1))
+                    .forEach(ReportBuilderPageComponents::deleteFile);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @When("^On Detailed View tab verify all the columns are displayed$")
@@ -225,11 +216,10 @@ public class ReportBuilderPageComponents extends Common {
             UIDetailViewList.add(headerColumn.getText().replaceAll("\\s", ""));
         }
         String detailView = "Alert Identifier, Alert Date, Alert Type, Sub Type, Orgunit, Customer Id, Customer Name, Alert Status, Last Updated, Assigned To, Assigned By, Created By, Alert Source, Original Score, Alert Score, Alert Age, Due Timestamp, Close Reason, Reporting Sort Code, Previous Status, Division, Branch Name, Account ID, Customer Sort Code, Customer Type, Type, Bureau, Original Organization Unit, Consent, Initial Consent Timestamp, Latest Consent Timestamp, Case ID, Case Status, Disclosure ID, Disclosure Status, FM Book Entity";
-        detailView=detailView.replaceAll("\\s", "");
+        detailView = detailView.replaceAll("\\s", "");
         String[] detailviewArray = detailView.split(",");
         List<String> DetailViewList =  new ArrayList<>(Arrays.asList(detailviewArray));
         if ((UIDetailViewList.get(0)).contains(DetailViewList.get(0))) {
-            System.out.println("First Column is the same.");
         } else {
             fail("First Column is not same.");
         }
@@ -237,8 +227,6 @@ public class ReportBuilderPageComponents extends Common {
         DetailViewList.remove(0);
         boolean isEqual = UIDetailViewList.equals(DetailViewList);
         if (isEqual) {
-            System.out.println("Column order is the same.");
-
         } else {
             fail("Column order are not same.");
         }
@@ -253,11 +241,10 @@ public class ReportBuilderPageComponents extends Common {
             UISummaryViewList.add(headerColumn.getText().replaceAll("\\s", ""));
         }
         String summaryView = "AlertQA, CloseRequested, ClosedNonSuspicious, Linked, LinkedClosed-Exits, LinkedClosed-NoExits, LinkedDAMLReported, LinkedDAMLReported-NoExits, LinkedReported-NoExits, Linked-Reported, New, ToBeInvestigated, Triage, Total";
-        summaryView=summaryView.replaceAll("\\s", "");
+        summaryView = summaryView.replaceAll("\\s", "");
         String[] summaryViewArray = summaryView.split(",");
         List<String> SummaryViewList =  new ArrayList<>(Arrays.asList(summaryViewArray));
         if ((UISummaryViewList.get(0)).contains(SummaryViewList.get(0))) {
-            System.out.println("First Column is the same.");
         } else {
             fail("First Column is not same.");
         }
@@ -265,8 +252,6 @@ public class ReportBuilderPageComponents extends Common {
         SummaryViewList.remove(0);
         boolean isEqual = UISummaryViewList.equals(UISummaryViewList);
         if (isEqual) {
-            System.out.println("Column order is the same.");
-
         } else {
             fail("Column order are not same.");
         }
@@ -275,14 +260,14 @@ public class ReportBuilderPageComponents extends Common {
     @When("^Delete the previously downloaded summary view reports$")
     public void delete_the_previously_downloaded_summary_view_reports() {
         String directoryPath = "C:\\Users\\Administrator\\Downloads";
-         String fileNameToDelete = "Summary View";
-         try {
-                Files.walk(Paths.get(directoryPath))
+        String fileNameToDelete = "Summary View";
+        try {
+            Files.walk(Paths.get(directoryPath))
                      .filter(path -> path.getFileName().toString().contains(fileNameToDelete))
                      .forEach(ReportBuilderPageComponents::deleteFile);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @When("^Navigate to summary view tab and export the report$")
@@ -292,46 +277,42 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @Then("^Verify whether the downloaded summary view report have the same column order as expected for the alert status$")
-      public void columnOrderForSummaryViewAlertStatus() {
+        public void columnOrderForSummaryViewAlertStatus() {
         String summaryView = "AlertQA, CloseRequested, ClosedNonSuspicious, Linked, LinkedClosed, LinkedClosed-Exits, LinkedClosed-NoExits, LinkedDAMLReported-Exits, LinkedDAMLReported-NoExits, LinkedReported-Exits, New, ToBeInvestigated, Triage, Total";
-        summaryView=summaryView.replaceAll("\\s", "");
+        summaryView = summaryView.replaceAll("\\s", "");
         String[] summaryViewArray = summaryView.split(",");
         List<String> SummaryViewList =  new ArrayList<>(Arrays.asList(summaryViewArray));
-            Element.click(ReportBuilderPage.exportSummaryView, "ExportDetailView");
-            Element.waitFor(25000);
-            List<String> columnNames = null;
-            List<String> columnNameList =new ArrayList<>();
-            List<String> columnNameListOne =new ArrayList<>();
-             try (BufferedReader br = new BufferedReader(new FileReader("C:\\Users\\Administrator\\Downloads\\- Summary View.csv"))) {
-                    String line;
-                    if ((line = br.readLine()) != null) {
-                       columnNames = Arrays.asList(line.split(","));
-                        System.out.println("Column Names: " + columnNames);
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-
-             columnNameList.addAll(columnNames);
-             columnNameList.remove(0);
-             for(String name:columnNameList) {
-                  columnNameListOne.add(name.replaceAll("\\s", "").replace("\"", ""));
-              }
-             if ((SummaryViewList.get(0)).contains(columnNameListOne.get(0))) {
-                    System.out.println("First Column is the same.");
-                } else {
-                    fail("First Column is not same.");
-                }
-             boolean isEqual = columnNameListOne.equals(SummaryViewList);
-             int i=0;
-             for(String fields:SummaryViewList) {
-                 if(!fields.equalsIgnoreCase(columnNameListOne.get(i))) {
-                     System.out.println(fields+" "+columnNameListOne.get(i));
-                     fail("alert status not as per the order");
-                 }
-                 i++;
-             }
-      }
+        Element.click(ReportBuilderPage.exportSummaryView, "ExportDetailView");
+        Element.waitFor(25000);
+        List<String> columnNames = null;
+        List<String> columnNameList = new ArrayList<>();
+        List<String> columnNameListOne = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader("C:\\Users\\Administrator\\Downloads\\- Summary View.csv"))) {
+            String line;
+            if ((line = br.readLine()) != null) {
+                columnNames = Arrays.asList(line.split(","));
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        columnNameList.addAll(columnNames);
+        columnNameList.remove(0);
+        for (String name:columnNameList) {
+            columnNameListOne.add(name.replaceAll("\\s", "").replace("\"", ""));
+        }
+        if ((SummaryViewList.get(0)).contains(columnNameListOne.get(0))) {
+        } else {
+            fail("First Column is not same.");
+        }
+        boolean isEqual = columnNameListOne.equals(SummaryViewList);
+        int i = 0;
+        for (String fields:SummaryViewList) {
+            if (!fields.equalsIgnoreCase(columnNameListOne.get(i))) {
+                fail("alert status not as per the order");
+            }
+            i++;
+        }
+    }
 
     @When("^On Detailed View tab verify all the columns are displayed \"([^\\\"]*)\"$")
     public void detailedReportColumnsVerify(String DataSource) {
@@ -341,30 +322,29 @@ public class ReportBuilderPageComponents extends Common {
         for (WebElement headerColumn : detailViewColumns) {
             UIDetailViewList.add(headerColumn.getText().replaceAll("\\s", ""));
         }
-        String detailView=null;
-        if(DataSource.equalsIgnoreCase("Consent Alerts")) {
-             detailView = "Alert Number,Alert Created Date,Alert Closed Date,Alert Creator,Personal / Business,Alert Assignee,Alert Domain,Reporting Area,Sort Code,Account Number,Account Name,Account Balance";
+        String detailView = null;
+        if (DataSource.equalsIgnoreCase("Consent Alerts")) {
+            detailView = "Alert Number,Alert Created Date,Alert Closed Date,Alert Creator,Personal / Business,Alert Assignee,Alert Domain,Reporting Area,Sort Code,Account Number,Account Name,Account Balance";
         }
-        if(DataSource.equalsIgnoreCase("Cases")) {
-             detailView = "Case ID,Case Type,Sub Type,Creation Date,Case Reason,Case Status,Case Risk,Case Priority,Assigned By,Assigned To,Created By,Org Unit,Last Updated,Case Age,Status Timestamp,Due Timestamp,Latest Close Reason,Previous Status,Previous Previous Status,Pending Days,Current Time in Pending,Wake Up Date,Division,Customer Type,Type,Bureau,HRCM Pending Reason,Category,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Customer Management Category";
+        if (DataSource.equalsIgnoreCase("Cases")) {
+            detailView = "Case ID,Case Type,Sub Type,Creation Date,Case Reason,Case Status,Case Risk,Case Priority,Assigned By,Assigned To,Created By,Org Unit,Last Updated,Case Age,Status Timestamp,Due Timestamp,Latest Close Reason,Previous Status,Previous Previous Status,Pending Days,Current Time in Pending,Wake Up Date,Division,Customer Type,Type,Bureau,HRCM Pending Reason,Category,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Customer Management Category";
         }
-        if(DataSource.equalsIgnoreCase("Cases HRCM")) {
-             detailView = "Case Identifier,Case Type,Sub Type,Creation Date,Case Reason,Case Status,Assigned By,Assigned To,Created By,Org Unit,Last Updated,Case Age,Status Timestamp,Due Date,Latest Close Reason,Previous Status,Pending Days,Current Time in Pending,Wake Up Date,Division,Customer Type,Type,Bureau,HRCM Pending Reason,Category,Previous Previous Status,Current HRCM Tab,Sent to Risk Review?,Sent for Sign Off?";
+        if (DataSource.equalsIgnoreCase("Cases HRCM")) {
+            detailView = "Case Identifier,Case Type,Sub Type,Creation Date,Case Reason,Case Status,Assigned By,Assigned To,Created By,Org Unit,Last Updated,Case Age,Status Timestamp,Due Date,Latest Close Reason,Previous Status,Pending Days,Current Time in Pending,Wake Up Date,Division,Customer Type,Type,Bureau,HRCM Pending Reason,Category,Previous Previous Status,Current HRCM Tab,Sent to Risk Review?,Sent for Sign Off?";
         }
-        if(DataSource.equalsIgnoreCase("Consent Cases")) {
-             detailView = "Case Number,Case Created Date,Case Completed Date,Case Reason,Personal / Business,Case Assignee,Case Domain,Case Completed Status,QA Flag,Moratorium Ends,Customer Management Category,Status,Previous Status,Previous Previous Status";
+        if (DataSource.equalsIgnoreCase("Consent Cases")) {
+            detailView = "Case Number,Case Created Date,Case Completed Date,Case Reason,Personal / Business,Case Assignee,Case Domain,Case Completed Status,QA Flag,Moratorium Ends,Customer Management Category,Status,Previous Status,Previous Previous Status";
         }
-        if(DataSource.equalsIgnoreCase("Cases MI Reports")) {
+        if (DataSource.equalsIgnoreCase("Cases MI Reports")) {
             detailView = "Case ID,Case Type,Sub Type,Assigned By,Assigned To,Created By,Creation Date,Case Age,Case Reason,Last Updated,Org Unit,Case Status,Due Timestamp,Disclosure Status,Consent Timestamp,Reporting Branch Code,Acknowledgment Timestamp,Previous Status,Previous Previous Status,Customer Type,Type,Bureau,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Latest Close Reason,Customer Management Category";
         }
-        if(DataSource.equalsIgnoreCase("Alerts")) {
-             detailView = "Alert Identifier, Alert Date, Alert Type, Sub Type, Orgunit, Customer Id, Customer Name, Alert Status, Last Updated, Assigned To, Assigned By, Created By, Alert Source, Original Score, Alert Score, Alert Age, Due Timestamp, Close Reason, Reporting Sort Code, Previous Status, Division, Branch Name, Account ID, Customer Sort Code, Customer Type, Type, Bureau, Original Organization Unit, Consent, Initial Consent Timestamp, Latest Consent Timestamp, Case ID, Case Status, Disclosure ID, Disclosure Status, FM Book Entity";
+        if (DataSource.equalsIgnoreCase("Alerts")) {
+            detailView = "Alert Identifier, Alert Date, Alert Type, Sub Type, Orgunit, Customer Id, Customer Name, Alert Status, Last Updated, Assigned To, Assigned By, Created By, Alert Source, Original Score, Alert Score, Alert Age, Due Timestamp, Close Reason, Reporting Sort Code, Previous Status, Division, Branch Name, Account ID, Customer Sort Code, Customer Type, Type, Bureau, Original Organization Unit, Consent, Initial Consent Timestamp, Latest Consent Timestamp, Case ID, Case Status, Disclosure ID, Disclosure Status, FM Book Entity";
         }
-        detailView=detailView.replaceAll("\\s", "");
+        detailView = detailView.replaceAll("\\s", "");
         String[] detailviewArray = detailView.split(",");
         List<String> DetailViewList =  new ArrayList<>(Arrays.asList(detailviewArray));
         if ((UIDetailViewList.get(0)).contains(DetailViewList.get(0))) {
-            System.out.println("First Column is the same.");
         } else {
             fail("First Column is not same.");
         }
@@ -372,8 +352,6 @@ public class ReportBuilderPageComponents extends Common {
         DetailViewList.remove(0);
         boolean isEqual = UIDetailViewList.equals(DetailViewList);
         if (isEqual) {
-            System.out.println("Column order is the same.");
-
         } else {
             fail("Column order are not same.");
         }
@@ -387,25 +365,24 @@ public class ReportBuilderPageComponents extends Common {
         for (WebElement headerColumn : summaryViewColumns) {
             UISummaryViewList.add(headerColumn.getText().replaceAll("\\s", ""));
         }
-        String summaryView=null;
-        if(DataSource.equalsIgnoreCase("Consent Alerts")) {
-         summaryView = "AML - Correspondent Banking,AML - Financial Markets,AML - Manual SAR,AML - Suspicious Activity,Total";
+        String summaryView = null;
+        if (DataSource.equalsIgnoreCase("Consent Alerts")) {
+            summaryView = "AML - Correspondent Banking,AML - Financial Markets,AML - Manual SAR,AML - Suspicious Activity,Total";
         }
-        if(DataSource.equalsIgnoreCase("Cases")) {
-             summaryView = "AML Decision Complete - Closed,AML Decision Complete - DAML Granted - Reported and Closed,AML Decision Complete - Reported and Closed,Case QA,Close Requested,Closed,Closed - Exits,Closed - No Exits,Customer Management Decisioning - DAML Granted,Customer Management Decisioning - Not Reported,Customer Management Decisioning - Not Reported Pending Exit,Customer Management Decisioning - Reported,Customer Management Decisioning - Reported Pending Exit,DAML Awaiting Decision,DAML Granted - Reported and Closed,DAML Granted - Reported and Closed - No Exits,DAML Requested,Disclosure in Progress,Reported and Closed,Reported and Closed - No Exits,Under Investigation,Total";
+        if (DataSource.equalsIgnoreCase("Cases")) {
+            summaryView = "AML Decision Complete - Closed,AML Decision Complete - DAML Granted - Reported and Closed,AML Decision Complete - Reported and Closed,Case QA,Close Requested,Closed,Closed - Exits,Closed - No Exits,Customer Management Decisioning - DAML Granted,Customer Management Decisioning - Not Reported,Customer Management Decisioning - Not Reported Pending Exit,Customer Management Decisioning - Reported,Customer Management Decisioning - Reported Pending Exit,DAML Awaiting Decision,DAML Granted - Reported and Closed,DAML Granted - Reported and Closed - No Exits,DAML Requested,Disclosure in Progress,Reported and Closed,Reported and Closed - No Exits,Under Investigation,Total";
         }
-        if(DataSource.equalsIgnoreCase("Cases HRCM")) {
+        if (DataSource.equalsIgnoreCase("Cases HRCM")) {
             summaryView = "CaseQA, Total";
         }
-        if(DataSource.equalsIgnoreCase("Consent Cases")) {
+        if (DataSource.equalsIgnoreCase("Consent Cases")) {
             summaryView = "AML - Financial Markets,AML - Manual SAR,AML - Suspicious Activity,Total";
         }
-        summaryView=summaryView.replaceAll("\\s", "");
+        summaryView = summaryView.replaceAll("\\s", "");
         String[] summaryViewArray = summaryView.split(",");
         UISummaryViewList.remove(0);
         List<String> SummaryViewList =  new ArrayList<>(Arrays.asList(summaryViewArray));
         if ((UISummaryViewList.get(0)).contains(SummaryViewList.get(0))) {
-            System.out.println("First Column is the same.");
         } else {
             fail("First Column is not same.");
         }
@@ -413,7 +390,6 @@ public class ReportBuilderPageComponents extends Common {
         SummaryViewList.remove(0);
         boolean isEqual = UISummaryViewList.equals(UISummaryViewList);
         if (isEqual) {
-            System.out.println("Column order is the same.");
         } else {
             fail("Column order are not same.");
         }
@@ -423,7 +399,6 @@ public class ReportBuilderPageComponents extends Common {
     public void searchChannel(String Channel) {
         Element.waitFor(1000);
         Element.javaScriptClick(ReportBuilderPage.savedReportTab, "Saved Reports");
-//		Element.click(ReportBuilderPage.saved_report_tab, "Saved Reports");
         Element.waitFor(2000);
         Element.select(ReportBuilderPage.selectChannel, "Channel", Channel);
         Element.click(ReportBuilderPage.searchChannel, "Search Button");
@@ -442,10 +417,10 @@ public class ReportBuilderPageComponents extends Common {
     @Then("^Verify whether expected graphs are displayed$")
     public void FMAlertDashboardGraphs() {
         Element.waitFor(2000);
-        String graphs="Queue Name, Status, Previous Status, Customer Type, Alert Frequency Type Totals, FM Book Entity, Age in Days";
-        graphs=graphs.replaceAll("\\s", "");
-        String[] graphArray=graphs.split(",");
-        List<String> expectedGraphs=new ArrayList<>(Arrays.asList(graphArray));
+        String graphs = "Queue Name, Status, Previous Status, Customer Type, Alert Frequency Type Totals, FM Book Entity, Age in Days";
+        graphs = graphs.replaceAll("\\s", "");
+        String[] graphArray = graphs.split(",");
+        List<String> expectedGraphs = new ArrayList<>(Arrays.asList(graphArray));
         List<String> actualGraphs = new ArrayList<>();
         List<WebElement> graphsList = driver.findElements(ReportBuilderPage.fmDashboardGraphs);
         for (WebElement graph : graphsList) {
@@ -453,8 +428,6 @@ public class ReportBuilderPageComponents extends Common {
         }
         boolean isEqual = actualGraphs.equals(expectedGraphs);
         if (isEqual) {
-            System.out.println("Graphs in FM dashboard are displayed.");
-
         } else {
             fail("Graphs in FM dashboard are displayed");
         }
@@ -491,7 +464,6 @@ public class ReportBuilderPageComponents extends Common {
         Element.waitFor(2000);
         String alertIDFromHeader = Element.getText(AllAlertsPage.alertDetailsHeader);
         if (alertIDFromHeader.contains(alertID)) {
-            System.out.println("Navigated to alert details from dashboard");
         } else {
             fail("Not Navigated to alert details from dashboard");
         }
@@ -514,7 +486,6 @@ public class ReportBuilderPageComponents extends Common {
         Element.waitFor(2000);
         String CustomerIDFromHeader = Element.getText(AllAlertsPage.alertDetailsHeader);
         if (CustomerIDFromHeader.contains(cutomerID)) {
-            System.out.println("Navigated to customer details from dashboard");
         } else {
             fail("Not Navigated to customer details from dashboard");
         }
@@ -523,17 +494,16 @@ public class ReportBuilderPageComponents extends Common {
 
     @When("^Export the FM alert dashboard report$")
       public void export_the_FM_alert_dashboard_report() {
-            Element.waitFor(2000);
-            LocalDateTime now = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-");
-            String formattedDateTime = now.format(formatter);
-            String fileName = "report_" +  formattedDateTime;
-            System.out.println(fileName);
-            String filePath = "C:\\Users\\Administrator\\Downloads\\"+fileName;
-            Element.click(ReportBuilderPage.dashboardReportExportImg, "ExportDashboard");
-            Element.waitFor(6000);
-            Constants.filePath = fileName;
-      }
+        Element.waitFor(2000);
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-");
+        String formattedDateTime = now.format(formatter);
+        String fileName = "report_" +  formattedDateTime;
+        String filePath = "C:\\Users\\Administrator\\Downloads\\" + fileName;
+        Element.click(ReportBuilderPage.dashboardReportExportImg, "ExportDashboard");
+        Element.waitFor(6000);
+        Constants.filePath = fileName;
+    }
 
     @Then("^Verify the case status in detail view reports tab \"([^\\\"]*)\"$")
     public void caseStatusInDetailViewReport(String status) {
@@ -541,26 +511,20 @@ public class ReportBuilderPageComponents extends Common {
         Element.click(ReportBuilderPage.descendingSort, "Descending");
         Element.waitFor(1000);
         String caseStatus = ReportBuilderPage.caseStatusDvReport.replaceAll("X", Constants.caseId);
-//		String caseStatus = ReportBuilderPage.caseStatusDVReport.replaceAll("X", "C240101748");
         JavascriptExecutor je = (JavascriptExecutor) driver;
         je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(caseStatus)));
         String caseStatusUI = driver.findElement(By.xpath(caseStatus)).getText();
         if (caseStatusUI.equalsIgnoreCase(status)) {
-            System.out.println("Case status matched in report");
             Allure.step("Case status matched in report");
         } else {
-            System.out.println("Case status not matched in report");
             fail("Case status not matched in report");
         }
     }
 
     @Then("^Verify whether the downloaded report have the same case status \"([^\\\"]*)\"$")
     public void caseStatusInDVReportFile(String status) {
-        //Element.click(ReportBuilderPage.export_detailView, "ExportDetailView");
-        //Element.waitFor(6000);
         int[] columnIndices = { 0, 5 };
         String[] searchData = { Constants.caseId, status };
-//		String[] searchData = { "C240101741", status };
         boolean found = false;
         try (BufferedReader br = new BufferedReader(
                 new FileReader("C:\\Users\\Administrator\\Downloads\\- Detailed View.csv"))) {
@@ -570,7 +534,6 @@ public class ReportBuilderPageComponents extends Common {
                 rowNumber++;
                 String[] columns = line.split(",");
                 if (areDataPresent(columns, columnIndices, searchData)) {
-                    System.out.println("Data found in row " + rowNumber + ": " + line);
                     break;
                 }
             }
@@ -584,8 +547,6 @@ public class ReportBuilderPageComponents extends Common {
             int columnIndex = columnIndices[i];
             String rowData = removeSpecialCharactersAndSpaces(row[columnIndex]);
             String searchDataTrimmed = removeSpecialCharactersAndSpaces(searchData[i]);
-            //System.out.println("Debug: row[" + columnIndex + "]: '" + rowData + "'");
-            //System.out.println("Debug: searchData[" + i + "]: '" + searchDataTrimmed + "'");
             if (!rowData.equalsIgnoreCase(searchDataTrimmed)) {
                 return false;
             }
@@ -599,10 +560,7 @@ public class ReportBuilderPageComponents extends Common {
 
     @Then("^Verify whether the downloaded report have the latest decision \"([^\\\"]*)\"$")
     public void latestDecisionInDVReportFile(String decision) {
-    //	Element.click(ReportBuilderPage.export_detailView, "ExportDetailView");
-        //Element.waitFor(6000);
         int[] columnIndices = { 0, 32 };
-//		String[] searchData = { "C240101741", decision };
         String[] searchData = { Constants.caseId, decision };
         boolean found = false;
         try (BufferedReader br = new BufferedReader(
@@ -613,7 +571,6 @@ public class ReportBuilderPageComponents extends Common {
                 rowNumber++;
                 String[] columns = line.split(",");
                 if (areDataPresent(columns, columnIndices, searchData)) {
-                    System.out.println("Data found in row " + rowNumber + ": " + line);
                     break;
                 }
             }
@@ -625,38 +582,27 @@ public class ReportBuilderPageComponents extends Common {
     @Then("^Verify the latest decision in detail view reports tab \"([^\\\"]*)\"$")
     public void latestDecisionInDetailViewReport(String decision) {
         Element.waitFor(2000);
-        //Element.click(ReportBuilderPage.descendingSort, "Descending");
         Element.waitFor(1000);
-//		String latestDescision = ReportBuilderPage.latestDecisionDVReport.replaceAll("X", "C240101748");
         String latestDescision = ReportBuilderPage.latestDecisionDvReport.replaceAll("X", Constants.caseId);
         JavascriptExecutor je = (JavascriptExecutor) driver;
         je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(latestDescision)));
         String decisionUI = driver.findElement(By.xpath(latestDescision)).getText();
-        boolean decisionUIresult=decisionUI.trim().equals("");
-        if(decision.isEmpty()) {
+        boolean decisionUIresult = decisionUI.trim().equals("");
+        if (decision.isEmpty()) {
             if (decisionUIresult) {
-                System.out.println("decision matched in report");
                 Allure.step("decision matched in report");
             } else {
-                System.out.println("decision not matched in report");
                 fail("decision not matched in report");
             }
-        }else {
+        } else {
             if (decisionUI.equalsIgnoreCase(decision)) {
-                System.out.println("decision matched in report");
                 Allure.step("decision matched in report");
-            } else {
-                System.out.println("decision not matched in report");
-                //fail("decision not matched in report");
             }
         }
-
     }
 
     @Then("^Verify whether the downloaded report have the decision changed \"([^\\\"]*)\"$")
     public void decisionChangeInDVReportFile(String decision) {
-        //Element.click(ReportBuilderPage.export_detailView, "ExportDetailView");
-        //Element.waitFor(6000);
         int[] columnIndices = { 0, 33 };
         String[] searchData = { Constants.caseId, decision };
         boolean found = false;
@@ -668,7 +614,6 @@ public class ReportBuilderPageComponents extends Common {
                 rowNumber++;
                 String[] columns = line.split(",");
                 if (areDataPresent(columns, columnIndices, searchData)) {
-                    System.out.println("Data found in row " + rowNumber + ": " + line);
                     break;
                 }
             }
@@ -680,30 +625,24 @@ public class ReportBuilderPageComponents extends Common {
     @Then("^Verify the decision changed status in detail view reports tab \"([^\\\"]*)\"$")
     public void decisionChangedInDetailViewReport(String decision) {
         Element.waitFor(2000);
-        //Element.click(ReportBuilderPage.descendingSort, "Descending");
         Element.waitFor(1000);
-//		String decisionChanged = ReportBuilderPage.decisionChangeDVReport.replaceAll("X", "C240101748");
         String decisionChanged = ReportBuilderPage.decisionChangeDvReport.replaceAll("X", Constants.caseId);
         JavascriptExecutor je = (JavascriptExecutor) driver;
         je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(decisionChanged)));
         String caseStatusUI = driver.findElement(By.xpath(decisionChanged)).getText();
-        boolean decisionUIresult=caseStatusUI.trim().equals("");
-        if(decision.isEmpty()) {
+        boolean decisionUIresult = caseStatusUI.trim().equals("");
+        if (decision.isEmpty()) {
             if (decisionUIresult) {
-                System.out.println("decision matched in report");
                 Allure.step("decision matched in report");
             } else {
-                System.out.println("decision not matched in report");
                 fail("decision not matched in report");
             }
-        }else {
-        if (caseStatusUI.equalsIgnoreCase(decision)) {
-            System.out.println("decision matched in report");
-            Allure.step("decision matched in report");
         } else {
-            System.out.println("decision not matched in report");
-            fail("decision not matched in report");
-        }
+            if (caseStatusUI.equalsIgnoreCase(decision)) {
+                Allure.step("decision matched in report");
+            } else {
+                fail("decision not matched in report");
+            }
         }
     }
 
@@ -711,37 +650,29 @@ public class ReportBuilderPageComponents extends Common {
     @Then("^Verify the latest pending reason in detail view reports tab \"([^\\\"]*)\"$")
     public void latestPedingReasonInDetailViewReport(String pendingReason) {
         Element.waitFor(2000);
-        //Element.click(ReportBuilderPage.descendingSort, "Descending");
         Element.waitFor(1000);
-//		String reason = ReportBuilderPage.latestPendingReasonDVReport.replaceAll("X", "C240101748");
         String reason = ReportBuilderPage.latestPendingReasonDvReport.replaceAll("X", Constants.caseId);
         JavascriptExecutor je = (JavascriptExecutor) driver;
         je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(reason)));
         String reasonUI = driver.findElement(By.xpath(reason)).getText();
-        boolean reasonUIresult=reasonUI.trim().equals("");
-        if(pendingReason.isEmpty()) {
+        boolean reasonUIresult = reasonUI.trim().equals("");
+        if (pendingReason.isEmpty()) {
             if (reasonUIresult) {
-                System.out.println("reason matched in report");
                 Allure.step("reason matched in report");
             } else {
-                System.out.println("reason not matched in report");
                 fail("reason not matched in report");
             }
-        }else {
-        if (reasonUI.equalsIgnoreCase(pendingReason)) {
-            System.out.println("decision matched in report");
-            Allure.step("decision matched in report");
         } else {
-            System.out.println("decision not matched in report");
-            fail("decision not matched in report");
-        }
+            if (reasonUI.equalsIgnoreCase(pendingReason)) {
+                Allure.step("decision matched in report");
+            } else {
+                fail("decision not matched in report");
+            }
         }
     }
 
     @Then("^Verify whether the downloaded report have the latest peding reason \"([^\\\"]*)\"$")
     public void leatestPendingReasonInDVReportFile(String decision) {
-        //Element.click(ReportBuilderPage.export_detailView, "ExportDetailView");
-        //Element.waitFor(6000);
         int[] columnIndices = { 0, 34 };
         String[] searchData = { Constants.caseId, decision };
         boolean found = false;
@@ -753,7 +684,6 @@ public class ReportBuilderPageComponents extends Common {
                 rowNumber++;
                 String[] columns = line.split(",");
                 if (areDataPresent(columns, columnIndices, searchData)) {
-                    System.out.println("Data found in row " + rowNumber + ": " + line);
                     break;
                 }
             }
@@ -766,20 +696,18 @@ public class ReportBuilderPageComponents extends Common {
     public void reportingSortCodeInDetailView() {
         Element.click(ReportBuilderPage.tabDetailedView, "Detail view");
         List<String> UIDetailViewList = new ArrayList<>();
-        List<WebElement> detailViewColumns =driver.findElements(ReportBuilderPage.uiDetailedViewRow);
-        for(WebElement headerColumn:detailViewColumns) {
+        List<WebElement> detailViewColumns = driver.findElements(ReportBuilderPage.uiDetailedViewRow);
+        for (WebElement headerColumn:detailViewColumns) {
             UIDetailViewList.add(headerColumn.getText());
         }
-        int sortCodeIndex=UIDetailViewList.indexOf("Reporting Sort Code");
-        int originalScore=UIDetailViewList.indexOf("Original Score");
-        int alertAge=UIDetailViewList.indexOf("Alert Age");
-        if(originalScore+1==sortCodeIndex) {
-            if(alertAge-1==sortCodeIndex) {
-                System.out.println("Reporting Sort Code column displayed between *Original Score* and *Alert Age* column.");
+        int sortCodeIndex = UIDetailViewList.indexOf("Reporting Sort Code");
+        int originalScore = UIDetailViewList.indexOf("Original Score");
+        int alertAge = UIDetailViewList.indexOf("Alert Age");
+        if (originalScore + 1 == sortCodeIndex) {
+            if (alertAge - 1 == sortCodeIndex) {
                 Allure.step("Reporting Sort Code column displayed between *Original Score* and *Alert Age* column.");
             }
-        }else {
-            System.out.println("Reporting Sort Code column not displayed between *Original Score* and *Alert Age* column.");
+        } else {
             fail("Reporting Sort Code not column displayed between *Original Score* and *Alert Age* column.");
         }
     }
@@ -794,10 +722,8 @@ public class ReportBuilderPageComponents extends Common {
         je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(disID)));
         String caseStatusUI = driver.findElement(By.xpath(disID)).getText();
         if (caseStatusUI.equalsIgnoreCase(Constants.disclosureId)) {
-            System.out.println("Disclosure ID matched in report");
             Allure.step("Disclosure ID matched in report");
         } else {
-            System.out.println("Disclosure ID not matched in report");
             fail("Disclosure ID status not matched in report");
         }
     }
@@ -805,24 +731,20 @@ public class ReportBuilderPageComponents extends Common {
     @Then("^Verify the subject details in detail view reports tab \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void SubDetailsInDetailViewReport(String AssociatedPartyFirstName, String AssociatedPartyLastName, String SubjectID) {
         Element.waitFor(2000);
-        String subName = ReportBuilderPage.subNameIdDvReport.replaceAll("X", AssociatedPartyFirstName+" "+AssociatedPartyLastName);
+        String subName = ReportBuilderPage.subNameIdDvReport.replaceAll("X", AssociatedPartyFirstName + " " + AssociatedPartyLastName);
         String subID = ReportBuilderPage.subIdIdDvReport.replaceAll("X", SubjectID);
         JavascriptExecutor je = (JavascriptExecutor) driver;
         je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(subName)));
         String subNameUI = driver.findElement(By.xpath(subName)).getText();
         String subIDUI = driver.findElement(By.xpath(subID)).getText();
-        if (subNameUI.equalsIgnoreCase(AssociatedPartyFirstName+" "+AssociatedPartyLastName)) {
-            System.out.println("Sub Name matched in report");
+        if (subNameUI.equalsIgnoreCase(AssociatedPartyFirstName + " " + AssociatedPartyLastName)) {
             Allure.step("Sub Name matched in report");
         } else {
-            System.out.println("Sub Name not matched in report");
             fail("Sub Name not matched in report");
         }
         if (subIDUI.equalsIgnoreCase(SubjectID)) {
-            System.out.println("Sub ID matched in report");
             Allure.step("Sub ID matched in report");
         } else {
-            System.out.println("Sub ID not matched in report");
             fail("Sub ID not matched in report");
         }
     }
@@ -831,6 +753,5 @@ public class ReportBuilderPageComponents extends Common {
     public void navigate_to_detail_view_tab() {
         Element.click(ReportBuilderPage.detailedViewTab, "DetailTab");
         Element.waitFor(2000);
-
     }
 }
