@@ -250,8 +250,10 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Verify if Compliance Investigator cannot perform anything from Release/Reject Requested
+    And I hove over Key Actions button
     And I select key action type: "<Action2>"
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
+    And I hove over Key Actions button
     And I select key action type: "Investigation Required"
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
 
