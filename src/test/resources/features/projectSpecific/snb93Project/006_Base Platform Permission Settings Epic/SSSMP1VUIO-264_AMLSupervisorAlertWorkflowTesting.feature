@@ -219,28 +219,35 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Release" is not present on Alert Details Page
 
 
-  #Scenario Outline: Verify if AML Supervisor can perform Reject and Release actions
-  #This below can be uncommented and modified once https://netreveal.atlassian.net/browse/SSSMP1VUIO-1061 is done
-#    When I log into NetReveal as "aml_supervisor"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Alerts"
-#    And I click button with label: "Select View"
-#    And I click on link with text: "Watch List Manager"
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "<Alerts>" on all alerts page
-#    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-#    And I filter results by "Status" column with "<Status>" value
-#    And I select the first not locked Wlm Alert on the All Alerts Page
+  Scenario Outline: Verify if AML Supervisor can perform Reject actions
+  This below can be uncommented and modified once https://netreveal.atlassian.net/browse/SSSMP1VUIO-1061 is done
+    When I log into NetReveal as "aml_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "<Alerts>" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I filter results by "Status" column with "<Status>" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+#    #execute Reject action
+#    And I hove over Key Actions button
+#    And I select key action type: "Reject"
+#    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+#    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+#    And I click radio button with label: "Stay on this alert"
+#    And I click button with label: "Save"
 #    And I wait here for: "5" seconds
-#    And I select key action type: "<Action>"
-#    And ???
-#    And I logout
-#
-#    Examples:
-#      | Alerts | Domain | Status            | Action  |
-#      | W%     | AML    | Reject Requested  | Reject  |
-#      | W%     | AML    | Release Requested | Release |
+#    And I click button with label: "Confirm"
+#    And I assert that Alert status is "Rejected"
+    And I logout
+
+    Examples:
+      | Alerts | Domain | Status            |
+      | W%     | AML    | Reject Requested  |
 
 
   #Scenario: Verify if AML Supervisor can perform Exclude action from the Release Requested and from Released statuses.
