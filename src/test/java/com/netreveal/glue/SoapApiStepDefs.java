@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.util.Config;
 import io.cucumber.java.en.When;
 
 import javax.xml.soap.MessageFactory;
@@ -8,14 +9,17 @@ import javax.xml.soap.SOAPConnection;
 import javax.xml.soap.SOAPConnectionFactory;
 import javax.xml.soap.SOAPMessage;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Base64;
 
+import static com.google.common.truth.Truth.assertThat;
+
 public class SoapApiStepDefs {
 
-    @When("I send SOAP messages via SOAP API from file {string}")
+    @When("I send messages via SOAP API from file {string}")
     public void iSendSoapMessagesViaSOAPApiFromFile(String messagesFileName) {
         try {
             // Read the entire SOAP message from the file
@@ -25,27 +29,19 @@ public class SoapApiStepDefs {
             SOAPMessage soapMessage = createSOAPRequest(soapMessageContent);
 
             // Add Basic Auth header
-            addBasicAuthHeader(soapMessage, "admin", "bQFUtUKTMeyYWcZGJAbpnA==");
-
-            // Print the request for debugging
-            System.out.println("Request SOAP Message:");
-            soapMessage.writeTo(System.out);
-            System.out.println();
+            addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
 
             // Create a SOAP Connection
             SOAPConnectionFactory soapConnectionFactory = SOAPConnectionFactory.newInstance();
 
             SOAPConnection soapConnection = soapConnectionFactory.createConnection();
             // The endpoint URL
-            String url = "http://rbiv92.qa2.rt.1.fs.caws.local:8080/netreveal/services/ServicesManagerPort";
+            String url = Config.getSoapServerHost();
 
             // Send the SOAP message and receive the response
             SOAPMessage soapResponse = soapConnection.call(soapMessage, url);
 
-            // Print the response
-            System.out.println("Response SOAP Message:");
-            soapResponse.writeTo(System.out);
-            System.out.println();
+            assertThat(containsTradeFinance(soapMessage)).isTrue();
 
             // Close the connection
             soapConnection.close();
@@ -77,6 +73,22 @@ public class SoapApiStepDefs {
         MimeHeaders headers = soapMessage.getMimeHeaders();
         headers.addHeader("Authorization", "Basic " + authEncoded);
     }
+
+    public static boolean containsTradeFinance(SOAPMessage soapResponse) {
+        try {
+            // Use a ByteArrayOutputStream to capture the SOAP message as a string
+            ByteArrayOutputStream stream = new ByteArrayOutputStream();
+            soapResponse.writeTo(stream);
+            String message = new String(stream.toByteArray(), "utf-8");
+
+            // Check if the message contains the target string
+            return message.contains("TRADE_FINANCE");
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
 
     private String readMessagesFromFile(String filename) {
         try {

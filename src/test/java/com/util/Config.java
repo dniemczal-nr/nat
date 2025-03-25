@@ -361,4 +361,20 @@ public class Config {
         return getProperty(sWlmImiCibInputQueueName, false);
     }
 
+    public static String getSoapUsername() {
+        return getProperty(sSoapUsername, false);
+    }
+
+    public static String getSoapPassword() {
+        return getProperty(sSoapPassword, false);
+    }
+
+    public static String getSoapServerHost() {
+        return getProperty(sSoapServerHost, false);
+    }
+
+    public static String getPulsarServerHost() {
+        return getProperty(sPulsarServerHost, false);
+    }
+
 }

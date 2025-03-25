@@ -92,4 +92,8 @@ public class Constants {
     public static final String sMqUserPassword = "mqUserPassword";
     public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
     public static final String sMqServerHost = "mqServerHost";
+    public static final String sSoapUsername = "soapUsername";
+    public static final String sSoapPassword = "soapPassword";
+    public static final String sSoapServerHost = "soapServerHost";
+    public static final String sPulsarServerHost = "pulsarServerHost";
 }
