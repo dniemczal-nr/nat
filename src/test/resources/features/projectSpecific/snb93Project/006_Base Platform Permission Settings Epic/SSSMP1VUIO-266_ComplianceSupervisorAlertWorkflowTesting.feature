@@ -23,19 +23,20 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
- #2 Perform initial assign action for the alert
+  # Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                          | DROPDOWN FIELD NAME |
-      | Compliance Investigator Group                  | GROUP_ID            |
+      | VALUE                          | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group  | GROUP_ID            |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Information" is not present on Alert Details Page
+    And I assert that Key Action "Request Reject" is not present on Alert Details Page
 
     Examples:
-      | users                 | Alerts    |  Domain     |
-      | Compliance_supervisor | W%        |  Compliance |
+      | users                 | Alerts    | Domain      |
+      | Compliance_supervisor | W%        | Compliance  |
 
   Scenario Outline: 2 - Negative test for Compliance Supervisor from Information Requested status
     When I log into NetReveal as "admin"
@@ -250,44 +251,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Compliance_supervisor  | Request Reject  | Reject Requested   | Reject            |  W%        |  Compliance |
 
   Scenario Outline: 6 - Negative test for Compliance Supervisor from Compliance Confirmation
-    When I log into NetReveal as "<users>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | %W%        |
-      | Active/Inactive | Active     |
-      | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "Compliance" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
-  #Execute Assign action
-    And I select key action type: "Assign"
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    Then I assert that Alert status is "Under Investigation"
-  #Execute Request Escalation action
-    When I hove over Key Actions button
-    And I select key action type: "Request Escalation"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
-    Then I assert that Alert status is "Escalation Requested"
-  #Execute Escalate to Compliance action
-    When I select key action type: "Escalate to Compliance"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
-    Then I assert that Alert status is "Compliance Confirmation"
-    And I assert that Key Action "Request Reject" is not present on Alert Details Page
-    And I assert that Key Action "Request Release" is not present on Alert Details Page
-    And I assert that Key Action "Request Information" is not present on Alert Details Page
-
-    Examples:
-      | users                  |
-      | Compliance_supervisor  |
-
-  Scenario Outline: 7 - Positive test Compliance Investigation Required for Compliance Supervisor from Reject Requested, Release Requested status
-    When I log into NetReveal as "admin"
+    Given I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
@@ -298,19 +262,68 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
-    #Execute Assign action
+  # Execute Assign action
+    And I select key action type: "Assign"
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Alert status is "Under Investigation"
+  # Execute Request Escalation action
+    And I select key action type: "Request Escalation"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    Then I assert that Alert status is "Escalation Requested"
+  # Execute Escalate to Compliance action
+    And I select key action type: "Escalate to Compliance"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    Then I assert that Alert status is "Compliance Confirmation"
+    And I logout
+  # Login as Compliance Supervisor and perform assertions
+    And I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "<Alerts>" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "Compliance" value
+    And I filter results by "Status" column with "Compliance Confirmation" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+  # Assert negative actions are not present
+    And I assert that Key Action "Request Reject" is not present on Alert Details Page
+    And I assert that Key Action "Request Release" is not present on Alert Details Page
+    And I assert that Key Action "Request Information" is not present on Alert Details Page
+
+    Examples:
+      | users                  | Alerts    | Domain     |
+      | Compliance_supervisor  | W%        | Compliance |
+
+  Scenario Outline: 7 - Positive test Compliance Investigation Required for Compliance Supervisor from Reject Requested, Release Requested status
+    Given I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "<Alerts>" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I filter results by "Status" column with "New" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+  # Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
-        #MAKING REQUEST RELEASE ACTION ON ALERT
+  # Making request action on alert
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
     And I logout
-    #login as Compliance Supervisor
+  # Login as Compliance Supervisor
     And I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -322,7 +335,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
-    #Execute Investigation Required action
+  # Execute Investigation Required action
     And I select key action type: "Compliance Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -331,6 +344,6 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     Then I assert that Alert status is "Compliance Confirmation"
 
     Examples:
-      | users                  | Action          | Status             |  Alerts    |  Domain     |
-      | Compliance_supervisor  | Request Release | Release Requested  |  W%        |  Compliance |
-      | Compliance_supervisor  | Request Reject  | Reject Requested   |  W%        |  Compliance |
+      | users                  | Action          | Status             | Alerts    | Domain     |
+      | Compliance_supervisor  | Request Release | Release Requested  | W%        | Compliance |
+      | Compliance_supervisor  | Request Reject  | Reject Requested   | W%        | Compliance |
