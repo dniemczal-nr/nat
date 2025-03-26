@@ -13,10 +13,10 @@ Feature: 01 Processing batch files for AML regression set
     And I insert file "<filename>" from "<filepath>" with correct end of day into directory
 
     Examples:
-      | filename                           | filepath                                     |
-      | CUSTOMERS_YYYYMMDD.txt             | .testFiles/alexbank/aml/scenarios/ALEXBANKCB |
-      | ACCOUNTS_YYYYMMDD.txt              | .testFiles/alexbank/aml/scenarios/ALEXBANKCB |
-      | CUSTOMER_ACCOUNT_LINK_YYYYMMDD.txt | .testFiles/alexbank/aml/scenarios/ALEXBANKCB |
-      | TRANSACTIONS_YYYYMMDD.txt          | .testFiles/alexbank/aml/scenarios/ALEXBANKCB |
-      | COUNTRY_ORG_YYYYMMDD.txt           | .testFiles/alexbank/aml/scenarios/ALEXBANKCB |
-      | TRANSACTION_TYPE_YYYYMMDD.txt      | .testFiles/alexbank/aml/scenarios/ALEXBANKCB |
+      | filename                           | filepath                                      |
+      | CUSTOMERS_YYYYMMDD.txt             | .testFiles/alexbank/aml/scenarios/ALEXBANKCB/ |
+      | ACCOUNTS_YYYYMMDD.txt              | .testFiles/alexbank/aml/scenarios/ALEXBANKCB/ |
+      | CUSTOMER_ACCOUNT_LINK_YYYYMMDD.txt | .testFiles/alexbank/aml/scenarios/ALEXBANKCB/ |
+      | TRANSACTIONS_YYYYMMDD.txt          | .testFiles/alexbank/aml/scenarios/ALEXBANKCB/ |
+      | COUNTRY_ORG_YYYYMMDD.txt           | .testFiles/alexbank/aml/scenarios/ALEXBANKCB/ |
+      | TRANSACTION_TYPE_YYYYMMDD.txt      | .testFiles/alexbank/aml/scenarios/ALEXBANKCB/ |
