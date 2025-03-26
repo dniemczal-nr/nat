@@ -1,4 +1,4 @@
-package com.adhoc.mxread;
+package com.adhoc.mx.mxread;
 
 class MessageFileInformation {
     String messageType;

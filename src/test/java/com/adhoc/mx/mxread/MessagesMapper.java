@@ -1,4 +1,4 @@
-package com.adhoc.mxread;
+package com.adhoc.mx.mxread;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;

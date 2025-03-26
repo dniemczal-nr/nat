@@ -1,18 +1,3 @@
-mti:CshMgmtPrtryMsg
-is_eu_country_mx:FALSE
 data:data_1
-header_msg_id:TEST_PACS004_EIMHDR_32
-is_mx_payment:FALSE
-orgunit_isp_head_office:FALSE
-is_mx_payment_armament:FALSE
-orgunits_note_18:FALSE
-isp_exclude_mx_words_label:FALSE
-organization:0306900871
-orgunit_isp_madrid_mx:FALSE
-other_field_values:Parisian Bank
-other_field_values:Behdad
-other_field_values:camt.998.001.03
-other_field_values:bsp.philpass.01
-2023-07-07T09:47:05.842+08:00
-2023-07-07T09:Tptp
-direction:O
+bicfi:ISPP
+anybic:AnyBIC

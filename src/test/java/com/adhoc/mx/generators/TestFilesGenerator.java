@@ -1,7 +1,13 @@
 package com.adhoc.mx.generators;
 
+import com.netreveal.glue.StepDefs;
+import com.netreveal.glue.WatchlistManagerStepDefs;
+import com.netreveal.pages.menuItems.watchlistManager.SendTestMessageWlmPage;
+import com.netreveal.support.CommonDataHolder;
+import com.netreveal.support.FileReaderSupport;
+
 public class TestFilesGenerator {
-    private String[] GenerateTestFilesGenerateTestFiles = {"camt027/message2_1.xml",
+    private static String[] GenerateTestFilesGenerateTestFiles = {"camt027/message2_1.xml",
             "camt027/message2_2.xml",
             "camt027/message2_3.xml",
             "camt027/message2_4.xml",
@@ -19,14 +25,6 @@ public class TestFilesGenerator {
             "camt106/message2_3.xml",
             "camt107/message2_1.xml",
             "camt998/message2_1.xml",
-            "camt998/message_isoNamespace01.xml",
-            "camt998/message_isoNamespace03.xml",
-            "camt998/message_noNamespace.xml",
-            "camt998/message_swiftNamespace02.xml",
-            "camt998/message_swiftNamespace02_noSchemaLocation.xml",
-            "camt998/message_swiftNamespace03.xml",
-            "camt998/message_swiftNamespace03_noSchemaLocation.xml",
-            "camt998/message_swiftNamespace03_noSchemaLocation_broken.xml",
             "head001/message2_1.xml",
             "head001/message2_2.xml",
             "pacs003/message2_1.xml",
@@ -41,5 +39,31 @@ public class TestFilesGenerator {
             "pain001/message2_1.xml",
             "pain008/message2_1.xml",
     };
+
+    public static void main(String[] args) {
+        // mvn
+        System.setProperty("browser", "chrome");
+        System.setProperty("application.environment", "QA2");
+        System.setProperty("application.hostname", "ui-lb.qa2.ispwlm.fs.caws.local");
+        System.setProperty("customBrowserImpl", "com.util.ChromeOptionsImpl");
+        System.out.println("Starting message sending process. Please wait...");
+        StepDefs defs = new StepDefs();
+        defs.iOpenNetRevealEnvironment();
+        defs.iLogIntoNetRevealAs("admin");
+        defs.iAmOnMainMenu();
+        defs.iOpenMenuItem("Watchlist Manager->Test Message");
+        WatchlistManagerStepDefs watchlistManagerStepDefs = new WatchlistManagerStepDefs();
+        watchlistManagerStepDefs.iChangeTheDataSourceOnTestMessageScreenTo("GenericTransaction");
+        for (String message : GenerateTestFilesGenerateTestFiles) {
+            String content = FileReaderSupport.read(message);
+            SendTestMessageWlmPage sendTestMessageWlmPage;
+            sendTestMessageWlmPage = SendTestMessageWlmPage.initSendTestMessageWlmPage();
+            sendTestMessageWlmPage.enterSwiftMessageToTextArea(content);
+            watchlistManagerStepDefs.iSubmitTheTestMessageWlm();
+            watchlistManagerStepDefs.iReadAndRememberAllOfTheParsedFields();
+            System.out.println("Message " + message);
+            System.out.println(CommonDataHolder.getInstance().getParsedFields());
+        }
+    }
 
 }

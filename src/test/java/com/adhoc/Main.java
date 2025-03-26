@@ -6,11 +6,6 @@ import com.netreveal.support.FileWriterSupport;
 import java.util.ArrayList;
 
 public class Main {
-//    public static void main(String[] args) {
-//        MessagesMapper messagesMapper = new MessagesMapper();
-//        messagesMapper.main();
-//    }
-
     public static void main(String[] args) {
         String content = FileReaderSupport.read("to_filter");
         String[] lines = content.split("\n");

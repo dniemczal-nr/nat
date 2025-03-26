@@ -328,6 +328,21 @@
             <MsgDefIdr>Related MsgDefIdr</MsgDefIdr>
             <CreDt>2023-10-10T10:00:00</CreDt>
         </Rltd>
+        <SplmtryData>
+            <Envlp>
+                <AnyBIC>ABCDUS33123</AnyBIC>
+            </Envlp>
+        </SplmtryData>
+        <SplmtryData>
+            <Envlp>
+                <BICFI>ABCDUS33123</BICFI>
+            </Envlp>
+        </SplmtryData>
+        <SplmtryData>
+            <Envlp>
+                <LEI>5493001KJTIIGC8Y1R12</LEI>
+            </Envlp>
+        </SplmtryData>
     </AppHdr>
     <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.004.001.13">
         <PmtRtr>

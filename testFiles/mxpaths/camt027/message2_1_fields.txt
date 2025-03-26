@@ -12,6 +12,7 @@ garnishee_name:Some Grnshee name
 garnishee_name:Some CrctDtls Grnshee Name
 additional_remittance_information:additional_remittance_information
 creditor_schema_name:Some yet another name
+bicfi:ISPP
 creditor_schema_name:Some other name
 instruction_information:Verify account status before proceeding instruction_information /InstrInf$
 debtor_agent_name:debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgt/FinInstnId/Nm

@@ -54,6 +54,12 @@ public class WatchlistManagerStepDefs {
         sendTestMessageWlmPage = SendTestMessageWlmPage.initSendTestMessageWlmPage();
         sendTestMessageWlmPage.readAndRememberAllParsedFields();
     }
+    
+    @Then("I read and print all of the parsed fields")
+    public void iReadAndPrintAllOfTheParsedFields() {
+        sendTestMessageWlmPage = SendTestMessageWlmPage.initSendTestMessageWlmPage();
+        sendTestMessageWlmPage.readAndPrintAllParsedFields();
+    }
 
     @Then("I verify that the expected fields are present")
     public void iVerifyThatTheExpectedFieldsArePresent(List<String> expectedFieldTable) {

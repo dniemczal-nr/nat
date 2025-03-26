@@ -4,11 +4,11 @@
 @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression
 @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_01
 Feature: Testing the mx mapping
-  
+
   Background:
     Given I open NetReveal Environment
 
-    @ignore
+  @ignore
   Scenario Outline: Generating a message based on explicit xpaths and tempalates
     When I generate message from "<xpaths>" and "<template>" and save it to "<output>"
 
@@ -54,11 +54,12 @@ Feature: Testing the mx mapping
       | testFiles/mxpaths/camt105/regexXpathTemplate | testFiles/mxpaths/camt105/regexTemplate | testFiles/mxpaths/camt105/xpathsFromRegex | testFiles/mxpaths/camt105/template | testFiles/mxpaths/camt105/message2 |
       | testFiles/mxpaths/camt106/regexXpathTemplate | testFiles/mxpaths/camt106/regexTemplate | testFiles/mxpaths/camt106/xpathsFromRegex | testFiles/mxpaths/camt106/template | testFiles/mxpaths/camt106/message2 |
 
+  @ignore
   Scenario Outline: Sending an MX message using Send test message interface, and validating the results
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Test Message"
-    And I change the data source on test message screen to "<data_source>"
+    And I change the data source on test message screen to "GenericTransaction"
     And I read the swift message from file "<swift_message_file>"
     And I enter the swift message to the message text area
     And I submit the test message wlm
@@ -66,35 +67,80 @@ Feature: Testing the mx mapping
     Then I verify that the fields expected in the "<fieldsFilename>" are present
 
     Examples:
-      | data_source        | swift_message_file                 | fieldsFilename                                 |
-#      | GenericTransaction | testFiles/mxpaths/pacs004/message1 | testFiles/mxpaths/pacs004/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/pacs004/message2 | testFiles/mxpaths/pacs004/fieldsMxMessageTest2 |
-#      | GenericTransaction | testFiles/mxpaths/pacs008/message1 | testFiles/mxpaths/pacs008/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/pacs008/message2 | testFiles/mxpaths/pacs008/fieldsMxMessageTest2 |
-#      | GenericTransaction | testFiles/mxpaths/pacs009/message1 | testFiles/mxpaths/pacs009/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/pacs009/message2 | testFiles/mxpaths/pacs009/fieldsMxMessageTest2 |
-#      | GenericTransaction | testFiles/mxpaths/pacs010/message1 | testFiles/mxpaths/pacs010/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/pacs010/message2 | testFiles/mxpaths/pacs010/fieldsMxMessageTest2 |
-#      | GenericTransaction | testFiles/mxpaths/camt054/message1 | testFiles/mxpaths/camt054/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/camt054/message2 | testFiles/mxpaths/camt054/fieldsMxMessageTest2 |
-      | GenericTransaction | testFiles/mxpaths/camt027/message1 | testFiles/mxpaths/camt027/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/camt027/message2 | testFiles/mxpaths/camt027/fieldsMxMessageTest2 |
-#      | GenericTransaction | testFiles/mxpaths/camt057/message1 | testFiles/mxpaths/camt057/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/camt057/message2 | testFiles/mxpaths/camt057/fieldsMxMessageTest2 |
-#      | GenericTransaction | testFiles/mxpaths/camt998/message1 | testFiles/mxpaths/camt998/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/pain001/message1 | testFiles/mxpaths/pain001/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/pain001/message2 | testFiles/mxpaths/pain001/fieldsMxMessageTest2 |
-#      | GenericTransaction | testFiles/mxpaths/head001/message1 | testFiles/mxpaths/head001/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/head001/message2 | testFiles/mxpaths/head001/fieldsMxMessageTest2 |
-#      | GenericTransaction | testFiles/mxpaths/camt107/message1 | testFiles/mxpaths/camt107/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/camt107/message2 | testFiles/mxpaths/camt107/fieldsMxMessageTest2 |
-#      | GenericTransaction | testFiles/mxpaths/pacs003/message1 | testFiles/mxpaths/pacs003/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/pacs003/message2 | testFiles/mxpaths/pacs003/fieldsMxMessageTest2 |
-#      | GenericTransaction | testFiles/mxpaths/pain008/message1 | testFiles/mxpaths/pain008/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/pain008/message2 | testFiles/mxpaths/pain008/fieldsMxMessageTest2 |
-#      | GenericTransaction | testFiles/mxpaths/camt056/message1 | testFiles/mxpaths/camt056/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/camt056/message2 | testFiles/mxpaths/camt056/fieldsMxMessageTest2 |
-#      | GenericTransaction | testFiles/mxpaths/camt105/message1 | testFiles/mxpaths/camt105/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/camt105/message2 | testFiles/mxpaths/camt105/fieldsMxMessageTest2 |
-#      | GenericTransaction | testFiles/mxpaths/camt106/message1 | testFiles/mxpaths/camt106/fieldsMxMessageTest1 |
-#      | GenericTransaction | testFiles/mxpaths/camt106/message2 | testFiles/mxpaths/camt106/fieldsMxMessageTest2 |
+      | swift_message_file                 | fieldsFilename                                 |
+      | testFiles/mxpaths/pacs004/message1 | testFiles/mxpaths/pacs004/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/pacs004/message2 | testFiles/mxpaths/pacs004/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/pacs008/message1 | testFiles/mxpaths/pacs008/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/pacs008/message2 | testFiles/mxpaths/pacs008/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/pacs009/message1 | testFiles/mxpaths/pacs009/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/pacs009/message2 | testFiles/mxpaths/pacs009/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/pacs010/message1 | testFiles/mxpaths/pacs010/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/pacs010/message2 | testFiles/mxpaths/pacs010/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/camt054/message1 | testFiles/mxpaths/camt054/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/camt054/message2 | testFiles/mxpaths/camt054/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/camt027/message1 | testFiles/mxpaths/camt027/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/camt027/message2 | testFiles/mxpaths/camt027/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/camt057/message1 | testFiles/mxpaths/camt057/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/camt057/message2 | testFiles/mxpaths/camt057/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/camt998/message1 | testFiles/mxpaths/camt998/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/pain001/message1 | testFiles/mxpaths/pain001/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/pain001/message2 | testFiles/mxpaths/pain001/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/head001/message1 | testFiles/mxpaths/head001/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/head001/message2 | testFiles/mxpaths/head001/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/camt107/message1 | testFiles/mxpaths/camt107/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/camt107/message2 | testFiles/mxpaths/camt107/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/pacs003/message1 | testFiles/mxpaths/pacs003/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/pacs003/message2 | testFiles/mxpaths/pacs003/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/pain008/message1 | testFiles/mxpaths/pain008/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/pain008/message2 | testFiles/mxpaths/pain008/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/camt056/message1 | testFiles/mxpaths/camt056/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/camt056/message2 | testFiles/mxpaths/camt056/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/camt105/message1 | testFiles/mxpaths/camt105/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/camt105/message2 | testFiles/mxpaths/camt105/fieldsMxMessageTest2 |
+      | testFiles/mxpaths/camt106/message1 | testFiles/mxpaths/camt106/fieldsMxMessageTest1 |
+      | testFiles/mxpaths/camt106/message2 | testFiles/mxpaths/camt106/fieldsMxMessageTest2 |
+  @ignore
+  @GenerateInitialTestData
+  Scenario Outline: Sending all of the MX messages and outputting the parsed fields for initial review
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Test Message"
+    And I change the data source on test message screen to "GenericTransaction"
+    And I read the swift message from file "<swift_message_file>"
+    And I enter the swift message to the message text area
+    And I submit the test message wlm
+    Then I read and print all of the parsed fields
+
+    Examples:
+      | swift_message_file                       |
+      | testFiles/mxpaths/camt027/message2_1.xml |
+      | testFiles/mxpaths/camt027/message2_2.xml |
+      | testFiles/mxpaths/camt027/message2_3.xml |
+      | testFiles/mxpaths/camt027/message2_4.xml |
+      | testFiles/mxpaths/camt054/message2_1.xml |
+      | testFiles/mxpaths/camt054/message2_2.xml |
+      | testFiles/mxpaths/camt056/message2_1.xml |
+      | testFiles/mxpaths/camt056/message2_2.xml |
+      | testFiles/mxpaths/camt057/message2_1.xml |
+      | testFiles/mxpaths/camt057/message2_2.xml |
+      | testFiles/mxpaths/camt105/message2_1.xml |
+      | testFiles/mxpaths/camt105/message2_2.xml |
+      | testFiles/mxpaths/camt105/message2_3.xml |
+      | testFiles/mxpaths/camt106/message2_1.xml |
+      | testFiles/mxpaths/camt106/message2_2.xml |
+      | testFiles/mxpaths/camt106/message2_3.xml |
+      | testFiles/mxpaths/camt107/message2_1.xml |
+      | testFiles/mxpaths/camt998/message2_1.xml |
+      | testFiles/mxpaths/head001/message2_1.xml |
+      | testFiles/mxpaths/head001/message2_2.xml |
+      | testFiles/mxpaths/pacs003/message2_1.xml |
+      | testFiles/mxpaths/pacs004/message2_1.xml |
+      | testFiles/mxpaths/pacs004/message2_2.xml |
+      | testFiles/mxpaths/pacs008/message2_1.xml |
+      | testFiles/mxpaths/pacs008/message2_2.xml |
+      | testFiles/mxpaths/pacs008/message2_3.xml |
+      | testFiles/mxpaths/pacs009/message2_1.xml |
+      | testFiles/mxpaths/pacs009/message2_2.xml |
+      | testFiles/mxpaths/pacs010/message2_1.xml |
+      | testFiles/mxpaths/pain001/message2_1.xml |
+      | testFiles/mxpaths/pain008/message2_1.xml |

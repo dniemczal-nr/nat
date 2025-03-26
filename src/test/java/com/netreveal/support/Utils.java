@@ -110,8 +110,13 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void putTextIntoField(WebElement element, String text) {
-        waits.waitForElementVisibility(element);
-        element.sendKeys(text);
+        // waits.waitForElementVisibility(element);
+        // element.sendKeys(text);
+        try {
+            waits.waitForSeconds("3");
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         if (!element.getText().contains(text)) {
             putTextIntoFieldUsingJavascript(element, text);
         }

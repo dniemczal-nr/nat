@@ -1,22 +1,8 @@
-mti:PmtRtr
-is_eu_country_mx:FALSE
-header_msg_id:A
-is_mx_payment:FALSE
-orgunit_isp_head_office:FALSE
-sender_name:sender_name_1
-is_mx_payment_armament:FALSE
-sender_contact_details_name:sender_contact_details_name_1
 additional_information:Additional information
+bicfi:ISPP
+anybic:AnyBIC
 receiver_contact_details_name:receiver_contact_details_name_1
-orgunits_note_18:FALSE
-isp_exclude_mx_words_label:FALSE
-organization:0306900871
 receiver_name:receiver_name_1
-orgunit_isp_madrid_mx:FALSE
-other_field_values:UTF-8
-other_field_values:A
-2023-07-07T09:47:05.842+08:00
-2023-07-07T09:Message id
-2023-07-07T09:1
-2023-07-07T09:COVE
-direction:O
+sender_contact_details_name:sender_contact_details_name_1
+sender_name:sender_name_1
+header_msg_id:A

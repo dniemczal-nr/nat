@@ -1,38 +1,18 @@
-mti:ChrgsPmtReq
-is_eu_country_mx:FALSE
-charges_agent_name:charges_agent_name_1
-charges_agent_name:charges_agent_name_2
-charges_agent_name:charges_agent_name_9
-charges_agent_name:charges_agent_name_10
-charges_agent_name:charges_agent_name_11
-charges_agent_name:charges_agent_name_12
-header_msg_id:TEST_PACS004_EIMHDR_32
-is_mx_payment:FALSE
-orgunit_isp_head_office:FALSE
-is_mx_payment_armament:FALSE
 charge_requestor_name:charge_requestor_name_1
+bicfi:ISPP
 charge_requestor_name:charge_requestor_name_2
 charge_requestor_name:charge_requestor_name_7
 charge_requestor_name:charge_requestor_name_8
-debtor_agent_acc_iban:IR00000000000000000000
-identification:Type property
-orgunits_note_18:FALSE
-isp_exclude_mx_words_label:FALSE
-organization:0306900871
-debtor_agent_acc_name:debtor_agent_acc_name_2
-orgunit_isp_madrid_mx:FALSE
 charges_agent_account_name:charges_agent_account_name_1
 charges_agent_account_name:charges_agent_account_name_5
 charges_agent_account_name:charges_agent_account_name_6
+charges_agent_name:charges_agent_name_1
+charges_agent_name:charges_agent_name_10
+charges_agent_name:charges_agent_name_11
+charges_agent_name:charges_agent_name_12
+charges_agent_name:charges_agent_name_2
+charges_agent_name:charges_agent_name_9
+debtor_agent_acc_iban:IR00000000000000000000
+debtor_agent_acc_name:debtor_agent_acc_name_2
 debtor_agent_name:debtor_agent_name_6
 debtor_agent_name:debtor_agent_name_7
-other_field_values:Parisian Bank
-other_field_values:Behdad
-other_field_values:camt.106.001.02
-other_field_values:bsp.philpass.01
-2023-07-07T09:47:05.842+08:00
-2023-07-07T09:Message identification
-2023-07-07T09:Message id
-2023-07-07T09:USD
-2023-07-07T09:0.12
-direction:O

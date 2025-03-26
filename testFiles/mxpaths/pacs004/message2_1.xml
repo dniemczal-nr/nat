@@ -456,6 +456,16 @@
             </SplmtryData>
             <SplmtryData>
                 <Envlp>
+                    <Sgntr>signature</Sgntr>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <Envlp>
+                    <Ustrd>unstructured</Ustrd>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <Envlp>
                     <AddtlEntryInf>additional_entry_information</AddtlEntryInf>
                 </Envlp>
             </SplmtryData>
