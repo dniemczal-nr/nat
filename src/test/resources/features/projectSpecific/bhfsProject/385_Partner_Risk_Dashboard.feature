@@ -23,6 +23,7 @@ Feature: Project Specific - 385 - Partner Risk Dashboard
     And I click element by text: "Search"
     And I wait for end of the processing
     And I wait for end of the processing
+    And I wait for end of the processing
 #    Then I see text: "Count of Partners" in: ""
     And I see text: "Count of Prospect Partners (Not Rejected)" in: ""
     And I see text: "Count of Retail Partners (Not Rejected)" in: ""

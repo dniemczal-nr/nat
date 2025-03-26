@@ -31,6 +31,7 @@ Feature: Project Specific - 389 - Partner PEP Dashboard
     And I click element by text: "Search"
     And I wait for end of the processing
     And I wait for end of the processing
+    And I wait for end of the processing
     And I see text: "Count of PEP Related Matches" in: ""
     And I see text: "Count of PEPs" in: ""
 #    And I see text: "Matches by PEP Country of Residence" in: ""

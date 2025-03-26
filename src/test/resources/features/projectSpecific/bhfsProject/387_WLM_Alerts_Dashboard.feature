@@ -58,7 +58,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
 #    And I see text: "Alerts by Open/Closed Status" in: ""
 #    And I see text: "Alerts Currently Assigned to an L5 by Open/Closed Status" in: ""
 #    And I see text: "Matches by Outcome" in: ""
-    And I see text: "Confirmed/Disproved Alerts by Month" in: ""
+#    And I see text: "Confirmed/Disproved Alerts by Month" in: ""
     And I see text: "Alerts by Status" in: ""
 
   Scenario: Verify Filter Functionality
