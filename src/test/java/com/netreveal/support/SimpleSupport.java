@@ -4,12 +4,12 @@ import com.netreveal.support.glue.LoginHelper;
 import com.netreveal.support.pages.*;
 import io.qameta.allure.Step;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class SimpleSupport {
 
@@ -215,5 +215,120 @@ public class SimpleSupport {
     @Step
     public LoginHelper getLoginHelper() {
         return new LoginHelper();
+    }
+
+    public String generateReportOfFailures(List<String[]> data, String[] headerColumns) {
+        StringBuilder report = new StringBuilder();
+
+        // Determine the column widths based on header and data
+        int[] columnWidths = calculateColumnWidths(data, headerColumns);
+
+        // Build the format strings based on calculated widths
+        String headerFooterFormat = buildHeaderFooterFormat(columnWidths);
+        String rowFormat = buildRowFormat(columnWidths);
+
+        // Append headers with the specified format
+        report.append(String.format(headerFooterFormat));
+        report.append(String.format(rowFormat, (Object[]) headerColumns));
+        report.append(String.format(headerFooterFormat));
+
+        // Append data rows
+        for (String[] row : data) {
+            report.append(String.format(rowFormat, (Object[]) row));
+        }
+
+        // Append footer
+        report.append(String.format(headerFooterFormat));
+
+        return report.toString();
+    }
+
+    private static int[] calculateColumnWidths(List<String[]> data, String[] headerColumns) {
+        int[] columnWidths = new int[headerColumns.length];
+
+        // Initialize with header lengths
+        for (int i = 0; i < headerColumns.length; i++) {
+            columnWidths[i] = headerColumns[i].length();
+        }
+
+        // Calculate the maximum width needed for each column
+        for (String[] row : data) {
+            for (int i = 0; i < row.length; i++) {
+                if (row[i].length() > columnWidths[i]) {
+                    columnWidths[i] = row[i].length();
+                }
+            }
+        }
+        // Add padding
+        for (int i = 0; i < columnWidths.length; i++) {
+            columnWidths[i] += 2; // Add some padding
+        }
+
+        return columnWidths;
+    }
+
+    private static String buildRowFormat(int[] columnWidths) {
+        StringBuilder formatBuilder = new StringBuilder();
+        formatBuilder.append('|');
+        for (int width : columnWidths) {
+            formatBuilder.append(" %-").append(width).append("s |");
+        }
+        formatBuilder.append("%n");
+        return formatBuilder.toString();
+    }
+
+    private static String buildHeaderFooterFormat(int[] columnWidths) {
+        StringBuilder formatBuilder = new StringBuilder();
+        formatBuilder.append('+');
+        for (int width : columnWidths) {
+            for (int i = 0; i < width + 2; i++) { // +2 for padding around content
+                formatBuilder.append('-');
+            }
+            formatBuilder.append('+');
+        }
+        formatBuilder.append("%n");
+        return formatBuilder.toString();
+    }
+
+    public String[] findRiskModelEntry(List<String[]> riskModelData, String orgUnit, String custType, String custRisk) {
+        for (String[] riskModelEntry : riskModelData) {
+            String modelOrgUnit = riskModelEntry[0];
+            String modelCustType = riskModelEntry[1];
+            String risk = riskModelEntry[2];
+
+            if (modelOrgUnit.equals(orgUnit) && modelCustType.equals(custType)
+                    && risk.equals(custRisk)) {
+                return riskModelEntry;
+            }
+        }
+        return null; // No matching risk model entry found
+    }
+
+    public List<String[]> readCsv(String filePath) throws IOException {
+        List<String[]> data = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            String line;
+
+            // Read and ignore the header line
+            br.readLine();
+
+            // Read each line from the CSV file
+            while ((line = br.readLine()) != null) {
+                String[] values = line.split("\\|");
+
+                // Optionally check if the line has at least a certain number of columns
+                if (values.length < 3) {
+                    continue; // skip if the line does not have enough values
+                }
+
+                // Process and trim each value if necessary
+                for (int i = 0; i < values.length; i++) {
+                    values[i] = values[i].replaceAll("\"", "").trim();
+                }
+
+                data.add(values);
+            }
+        }
+        return data;
     }
 }

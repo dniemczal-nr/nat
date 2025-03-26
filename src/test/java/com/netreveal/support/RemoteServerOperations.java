@@ -10,8 +10,11 @@ import org.apache.logging.log4j.Logger;
 import java.io.*;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Vector;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class RemoteServerOperations {
 
@@ -26,6 +29,7 @@ public class RemoteServerOperations {
     private Utils utils = new Utils();
 
     private static RemoteServerOperations instance;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     public static RemoteServerOperations getInstance() {
         if (instance == null) {
@@ -63,6 +67,41 @@ public class RemoteServerOperations {
             logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
         } catch (JSchException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    public boolean isEnvelopeZipLogFilePresentOnBatchServer() {
+        return waitForFileInRemoteDirectory(Config.getAcquisitionWaitingFolderOnBatchServerPath(),
+                "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip.log",
+                3);
+    }
+
+    public boolean isEnvelopeZipFlagLogFilePresentOnBatchServer() throws SftpException {
+        return waitForFileInRemoteDirectory(Config.getAcquisitionWaitingFolderOnBatchServerPath(),
+                "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip.flag.log",
+                3);
+    }
+
+    public String getLatestEndofdayFromEnvelopeLogFiles() throws SftpException {
+        sftpChannel.cd(Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        Vector<ChannelSftp.LsEntry> files = sftpChannel.ls(Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        ChannelSftp.LsEntry[] fileArray = files.stream()
+                .filter(entry -> entry.getFilename().startsWith("envelope_") && entry.getFilename().contains(".flag"))
+                .sorted(Comparator.comparing(entry -> entry.getFilename()
+                        .replaceAll(".*_(\\d{8})\\..*", "$1"))).toArray(ChannelSftp.LsEntry[]::new);
+
+        if (fileArray.length == 0) {
+            throw new RuntimeException("No files found with the given pattern.");
+        }
+
+        String latestFilename = fileArray[fileArray.length - 1].getFilename();
+        String regex = "envelope_(\\d{8})";
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(latestFilename);
+        if (matcher.find()) {
+            return matcher.group(1);
+        } else {
+            return null;
         }
     }
 

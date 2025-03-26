@@ -11,6 +11,7 @@ import io.cucumber.java.en.When;
 
 import java.io.File;
 
+import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class RemoteServerStepDefs {
@@ -95,6 +96,40 @@ public class RemoteServerStepDefs {
         } else {
             scenarioDataContainer.putValue("customersFilePutWithSuccess", "false");
         }
+    }
+
+    @When("I put flag test file from directory {string} into a waiting folder")
+    public void iPutFlagTestFileFromDirectoryIntoWaitingFolder(String fileName) throws SftpException {
+        String testFileLocalPath = testDataHandler.getBatchFlagTestFile(fileName).getPath();
+        remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionWaitingFolderOnBatchServerPath(),
+                "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip.flag",
+                3);
+    }
+
+    @When("I put test file from directory {string} into a waiting folder")
+    public void iPutTestFileFromDirectoryIntoWaitingFolder(String fileName) throws SftpException {
+        String testFileLocalPath = testDataHandler.getBatchTestFile(fileName).getPath();
+        remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionWaitingFolderOnBatchServerPath(),
+                fileName, 3);
+    }
+
+    @When("I create flag test file in directory {string}")
+    public void iCreateFlagTestFileInDirectory(String directoryName) {
+        testDataHandler.createEmptyFlagFile(directoryName);
+    }
+
+    @Then("I assert that envelope_.zip.log file is created on waiting folder")
+    public void iAssertThatEnvelopeZipLogFileIsCreatedOnWaitingFolder() {
+        assertThat(remoteServerOperations.isEnvelopeZipLogFilePresentOnBatchServer()).isTrue();
+    }
+
+    @Then("I assert that envelope_.zip.flag.log file is created on waiting folder")
+    public void iAssertThatEnvelopeFlagZipLogFileIsCreatedOnWaitingFolder() throws SftpException {
+        assertThat(remoteServerOperations.isEnvelopeZipFlagLogFilePresentOnBatchServer()).isTrue();
     }
 
     @When("I put file {string} from {string} local test files into {string} remote server folder")

@@ -2,6 +2,7 @@ package com.netreveal.support;
 
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.util.Config;
+import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.w3c.dom.Document;
@@ -12,11 +13,12 @@ import org.xml.sax.SAXException;
 import java.io.*;
 
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
+import java.nio.file.*;
 import java.util.*;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -826,6 +828,241 @@ public class TestDataHandler {
             codesTranslated.add(value3);
         }
         return codesTranslated;
+    }
+
+    public void renameAllFilesInDirectoryByRemovingEnvelopEndOfDayPlusOne(String directoryName) {
+        String path = Config.getBatchTestFilesPath() + File.separator + directoryName;
+        File directory = new File(path);
+        File[] files = directory.listFiles();
+        if (files != null) {
+            for (File file : files) {
+                if (file.isFile()) {
+                    String fileName = file.getName();
+                    String newFileName = fileName.replaceAll("_\\d{8}", "_");
+                    if (!fileName.equals(newFileName)) {
+                        File newFile = new File(path, newFileName);
+                        if (file.renameTo(newFile)) {
+                            Log.info("Renamed: " + fileName + " to " + newFileName);
+                        } else {
+                            Log.info("Failed to rename: " + fileName);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public File getBatchTestFile(String directoryName) {
+        logger.info("File name: " + "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne")
+                + ".zip");
+        return new File(Config.getBatchTestFilesPath() + File.separator + directoryName + File.separator
+                + "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip");
+    }
+
+    public File getBatchFlagTestFile(String directoryName) {
+        logger.info("File name: " + "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne")
+                + ".zip.flag");
+        return new File(Config.getBatchTestFilesPath() + File.separator + directoryName + File.separator
+                + "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip.flag");
+    }
+
+    public void createEmptyFlagFile(String directoryName) {
+        String fileName = "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip.flag";
+        String directoryPath = Config.getBatchTestFilesPath() + File.separator + directoryName;
+        File file = new File(directoryPath, fileName);
+
+        try {
+            if (file.createNewFile()) {
+                logger.info("File created: " + fileName);
+            } else {
+                logger.info("File already exists: " + fileName);
+            }
+        } catch (IOException e) {
+            System.err.println("An error occurred while creating the file.");
+            e.printStackTrace();
+        }
+    }
+
+    public void incrementCustomerIdCddDetectionFile(String inputType) throws IOException {
+        String fileName;
+        switch (inputType.toLowerCase()) {
+            case "batch":
+                fileName = "CddDetection_batch.csv";
+                break;
+            case "realtime":
+                fileName = "CddDetection_realtime.csv";
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid input type. Please use 'batch' or 'realtime'");
+        }
+        String filePath = Config.getDetectionTestFilesPath() + File.separator + fileName;
+        incrementData(Paths.get(filePath));
+    }
+
+    public void incrementIdsInBatchFiles(String directoryName) throws IOException {
+        String filePath = Config.getBatchTestFilesPath() + File.separator + directoryName;
+        DirectoryStream<Path> directoryStream = Files.newDirectoryStream(Paths.get(filePath));
+        for (Path path : directoryStream) {
+            if (Files.isRegularFile(path)) {
+                incrementData(path);
+            }
+        }
+    }
+
+    public void incrementCustomerIdInMessageFile(String fileName) throws IOException {
+        String filePath = Config.getRealTimeMessagesFolderPath() + File.separator + fileName;
+        incrementData(Paths.get(filePath));
+    }
+
+    public void incrementData(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
+        List<String> updatedLines = new ArrayList<>();
+        Pattern pattern = Pattern.compile("(TA_(.*?)-\\d+)");
+
+        for (String line : lines) {
+            Matcher matcher = pattern.matcher(line);
+            StringBuffer updatedLine = new StringBuffer();
+            while (matcher.find()) {
+                String matchedString = matcher.group(1);
+                Pattern numberPattern = Pattern.compile("-(\\d+)");
+                Matcher numberMatcher = numberPattern.matcher(matchedString);
+                if (numberMatcher.find()) {
+                    // Get the current number and increment it
+                    int number = Integer.parseInt(numberMatcher.group(1));
+                    int newNumber = number + 1;
+
+                    // Construct the new string
+                    String newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
+
+                    // Stricts, because maximum customerId and accountId is 32 and transaction is 40 characters
+                    if ((newString.length() > 31 && !(newString.contains("TXN"))) || (newString.length() > 39
+                            && newString.contains("TXN"))) {
+                        newNumber = 0;
+                        newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
+                        logger.info("Due to exceeding of 32 characters for customer id or account id or 40 characters "
+                                + "for transaction id, incremented number has been reseted to 0. "
+                                + "Please clean database");
+                    }
+                    matcher.appendReplacement(updatedLine, newString);
+                }
+            }
+            matcher.appendTail(updatedLine);
+            // Add the updated line to the list
+            updatedLines.add(updatedLine.toString());
+        }
+        // Write the updated lines to a new file (or overwrite the existing one)
+        Files.write(path, updatedLines);
+        logger.info("File " + path.getFileName() + " updated successfully.");
+    }
+
+    public String getCustomerIdFromMessageData(String fileName) throws IOException {
+        String filePath = Config.getRealTimeMessagesFolderPath() + File.separator + fileName;
+        String fileContent = new String(Files.readAllBytes(Paths.get(filePath)));
+        Pattern pattern = Pattern.compile("(TA_(.*?)-\\d+)");
+        Matcher matcher = pattern.matcher(fileContent);
+        if (matcher.find()) {
+            return matcher.group(1);
+        } else {
+            return null;
+        }
+    }
+    public boolean deleteEnvelopeFileFromLocalBatchDirectory(String directoryName) {
+        Path filePath = Paths.get(Config.getBatchTestFilesPath() + File.separator + directoryName,
+                "envelope_.zip");
+        try {
+            return Files.deleteIfExists(filePath);
+        } catch (IOException e) {
+            System.err.println("An error occurred while trying to delete the file: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean deleteEnvelopeFlagFileFromLocalBatchDirectory(String directoryName) {
+        Path filePath = Paths.get(Config.getBatchTestFilesPath() + File.separator + directoryName,
+                "envelope_.zip.flag");
+        try {
+            return Files.deleteIfExists(filePath);
+        } catch (IOException e) {
+            System.err.println("An error occurred while trying to delete the file: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public void changeTimestampInCustomerFile(String directoryName) {
+        String filePath = Config.getBatchTestFilesPath() + File.separator + directoryName + File.separator
+                + "CUSTOMERS_.txt";
+        try {
+            String content = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
+            String oldTimestamp = content.substring(0, 14); // Extract the first 14 characters
+            String updatedContent = content.replaceFirst(oldTimestamp, scenarioDataContainer
+                    .getValue("envelopEndofdayPlusOne") + "000000");
+            Files.write(Paths.get(filePath), updatedContent.getBytes(StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void packAllFilesInTheDirectory(String directoryName) throws IOException {
+        String zipFileName = "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip";
+        String path = Config.getBatchTestFilesPath() + File.separator + directoryName;
+        File directory = new File(path);
+        File zipFile = new File(path, zipFileName);
+        FileOutputStream fos = new FileOutputStream(zipFile);
+        ZipOutputStream zos = new ZipOutputStream(fos);
+        File[] files = directory.listFiles();
+        if (files != null) {
+            for (File file : files) {
+                if (file.isFile() && !file.getName().equals(zipFileName)) {
+                    FileInputStream fis = new FileInputStream(file);
+                    ZipEntry zipEntry = new ZipEntry(file.getName());
+                    zos.putNextEntry(zipEntry);
+
+                    byte[] bytes = new byte[1024];
+                    int length;
+                    while ((length = fis.read(bytes)) >= 0) {
+                        zos.write(bytes, 0, length);
+                    }
+                    fis.close();
+                }
+            }
+            zos.finish();
+            zos.closeEntry();
+            zos.close();
+        }
+    }
+
+    public void renameAllFilesInDirectoryByAddingEnvelopEndOfDayPlusOne(String directoryName) {
+        String path = Config.getBatchTestFilesPath() + File.separator + directoryName;
+        File directory = new File(path);
+        File[] files = directory.listFiles();
+        if (files != null) {
+            for (File file : files) {
+                if (file.isFile()) {
+                    String fileName = file.getName();
+                    int dotIndex = fileName.lastIndexOf('.');
+
+                    if (dotIndex != -1) {
+                        // Extract the base name and extension
+                        String baseName = fileName.substring(0, dotIndex);
+                        String extension = fileName.substring(dotIndex);
+
+                        // Construct the new file name
+                        String newFileName = baseName + scenarioDataContainer.getValue("envelopEndofdayPlusOne")
+                                + extension;
+
+                        Path source = file.toPath();
+                        Path destination = new File(directory, newFileName).toPath();
+
+                        try {
+                            // Rename the file
+                            Files.move(source, destination, StandardCopyOption.REPLACE_EXISTING);
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                }
+            }
+        }
     }
 
     public boolean doesAllMatchDataContainExpectedWatchlistFieldsNames(String allMatchData, String subjectId) {

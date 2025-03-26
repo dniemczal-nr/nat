@@ -9,6 +9,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -89,6 +90,65 @@ public class DatabaseStepDefs {
     public void iGetFromDbAndStoreTheDateOfTheLastQaBuildFromDb() {
         String date = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
         scenarioDataContainer.putValue("dateOfLastQaBuild", date);
+    }
+
+    @Then("I check if risk was scored in accordance with Risk Model for customers from {string} CddDetection.csv file")
+    public void iCheckIfRiskWasScoredInAccordanceWithRiskModelForCustomersFromCddDetectionCsvFile(String inputType)
+            throws IOException {
+        databaseDataHandler.checkIfRiskModelWasAssignedCorrectly(inputType);
+    }
+
+    @Then("I check if generation of CDD alerts is in accordance with Risk Model for customers from "
+            + "{string} CddDetection.csv file")
+    public void iCheckIfGenerationOfCddAlertsIsInAccordanceWithRiskModelForCustomersFromCddDetectionCsvFile(
+            String inputType) throws IOException {
+        databaseDataHandler.checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(inputType);
+    }
+
+    @Then("I check if CDD alert was created with correct domain using {string} CddDetection.csv file")
+    public void iCheckIfCddAlertWasCreatedWithCorrectDomainUsingCddDetectionCsvFile(String inputType)
+            throws IOException {
+        databaseDataHandler.checkIfCddAlertWasGeneratedWithCorrectDomain(inputType);
+    }
+
+    @When("I get list of customers with generated CDD alerts")
+    public void iGetListOfCustomersWithGeneratedCddAlerts() throws IOException {
+        databaseDataHandler.addCustomerToListOfCustomersWithCddAlertsList();
+    }
+
+    @Then("I check AML detections amount with file {string}")
+    public void iCheckAmlDetectionsAmountWithFile(String fileName) throws IOException {
+        databaseDataHandler.checkDetectionsAmount(fileName);
+    }
+
+    @Then("I assert that there are at least one transaction in file {string}")
+    public void iAssertThatThereAreAtLeastOneTransactionForScenarioNameWithVariant(String fileName) throws IOException {
+        databaseDataHandler.checkTransactionsAmountForScenarioNameAndVariant(fileName);
+    }
+
+    @Then("I assert that alert is generated based on file {string}")
+    public void iAssertThatAlertIsGeneratedBasedOnFile(String fileName) throws IOException {
+        databaseDataHandler.checkNumberOfGeneratedAlertsForSmbd(fileName);
+    }
+
+    @Then("I assert that alert is not generated for scenario name {string} with variant {string} and customer")
+    public void iAssertThatAlertIsNotGeneratedForScenarioNameWithVariantAndCustomer(String scenarioName,
+                                                                                    String scenarioVariant) {
+        //alert_header table
+        assertThat(databaseDataHandler
+                .getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariantOnlyFromLastSmbdRun(
+                        scenarioName, scenarioVariant)).isEqualTo(0);
+    }
+
+    @Given("I check if there are no undeleted calendar signals to proceed batch processing")
+    public void iCheckIfThereAreNoUndeletedCalendarSignalsToProceedBatchProcessing() {
+        assertThat(databaseDataHandler.getNumberUndeletedCalendarSignals()).isEqualTo(0);
+    }
+
+    @Then("I assert that aml alerts have correct alert text")
+    public void iAssertThatAmlAlertsHaveCorrectAlertText() throws IOException {
+        //alert_header table
+        databaseDataHandler.compareActualAlertTextWithAlertTextFromAmlDetectionPositiveFile();
     }
 
     @Given("I assert that WORLDCHECK WATCHLIST has already been imported after the last QA build")
