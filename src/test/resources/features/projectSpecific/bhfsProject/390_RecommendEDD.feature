@@ -24,6 +24,7 @@ Feature: Project Specific - 390 - EDD - Recommend EDD
       | Status               | New                       |
     And I select the first not locked alert on All Alerts Page
     When I select key action "Assign to me" on Alert Details Page
+    When I select key action "Assign to me" on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
