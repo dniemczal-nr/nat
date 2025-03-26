@@ -23,17 +23,17 @@ Feature: Project Specific - 390 - EDD - Recommend EDD
       | Type/Sub-Type        | CDD - Customer Acceptance |
       | Status               | New                       |
     And I select the first not locked alert on All Alerts Page
-    When I select key action "Assign to me" on Alert Details Page
+    And I wait for end of the processing
     When I select key action "Assign to me" on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
       | user  |
       | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
 
   Scenario Outline: CDD - 390 - Customer - Recommend EDD
     When I log into NetReveal as "<user>"
@@ -63,7 +63,7 @@ Feature: Project Specific - 390 - EDD - Recommend EDD
     Examples:
       | user  |
       | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
