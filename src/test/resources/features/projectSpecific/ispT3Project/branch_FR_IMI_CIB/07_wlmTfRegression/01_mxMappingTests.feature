@@ -14,22 +14,22 @@ Feature: Testing the mx mapping
 
     Examples:
       | template                           | xpaths                           | output                             |
-#      | testFiles/mxpaths/pacs004/template | testFiles/mxpaths/pacs004/xpaths | testFiles/mxpaths/pacs004/message1 |
-#      | testFiles/mxpaths/pacs008/template | testFiles/mxpaths/pacs008/xpaths | testFiles/mxpaths/pacs008/message1 |
-#      | testFiles/mxpaths/pacs009/template | testFiles/mxpaths/pacs009/xpaths | testFiles/mxpaths/pacs009/message1 |
-#      | testFiles/mxpaths/pacs010/template | testFiles/mxpaths/pacs010/xpaths | testFiles/mxpaths/pacs010/message1 |
-#      | testFiles/mxpaths/camt054/template | testFiles/mxpaths/camt054/xpaths | testFiles/mxpaths/camt054/message1 |
+      | testFiles/mxpaths/pacs004/template | testFiles/mxpaths/pacs004/xpaths | testFiles/mxpaths/pacs004/message1 |
+      | testFiles/mxpaths/pacs008/template | testFiles/mxpaths/pacs008/xpaths | testFiles/mxpaths/pacs008/message1 |
+      | testFiles/mxpaths/pacs009/template | testFiles/mxpaths/pacs009/xpaths | testFiles/mxpaths/pacs009/message1 |
+      | testFiles/mxpaths/pacs010/template | testFiles/mxpaths/pacs010/xpaths | testFiles/mxpaths/pacs010/message1 |
+      | testFiles/mxpaths/camt054/template | testFiles/mxpaths/camt054/xpaths | testFiles/mxpaths/camt054/message1 |
       | testFiles/mxpaths/camt027/template | testFiles/mxpaths/camt027/xpaths | testFiles/mxpaths/camt027/message1 |
-#      | testFiles/mxpaths/camt057/template | testFiles/mxpaths/camt057/xpaths | testFiles/mxpaths/camt057/message1 |
-#      | testFiles/mxpaths/camt998/template | testFiles/mxpaths/camt998/xpaths | testFiles/mxpaths/camt998/message1 |
-#      | testFiles/mxpaths/pain001/template | testFiles/mxpaths/pain001/xpaths | testFiles/mxpaths/pain001/message1 |
-#      | testFiles/mxpaths/head001/template | testFiles/mxpaths/head001/xpaths | testFiles/mxpaths/head001/message1 |
-#      | testFiles/mxpaths/camt107/template | testFiles/mxpaths/camt107/xpaths | testFiles/mxpaths/camt107/message1 |
-#      | testFiles/mxpaths/pacs003/template | testFiles/mxpaths/pacs003/xpaths | testFiles/mxpaths/pacs003/message1 |
-#      | testFiles/mxpaths/pain008/template | testFiles/mxpaths/pain008/xpaths | testFiles/mxpaths/pain008/message1 |
-#      | testFiles/mxpaths/camt056/template | testFiles/mxpaths/camt056/xpaths | testFiles/mxpaths/camt056/message1 |
-#      | testFiles/mxpaths/camt105/template | testFiles/mxpaths/camt105/xpaths | testFiles/mxpaths/camt105/message1 |
-#      | testFiles/mxpaths/camt106/template | testFiles/mxpaths/camt106/xpaths | testFiles/mxpaths/camt106/message1 |
+      | testFiles/mxpaths/camt057/template | testFiles/mxpaths/camt057/xpaths | testFiles/mxpaths/camt057/message1 |
+      | testFiles/mxpaths/camt998/template | testFiles/mxpaths/camt998/xpaths | testFiles/mxpaths/camt998/message1 |
+      | testFiles/mxpaths/pain001/template | testFiles/mxpaths/pain001/xpaths | testFiles/mxpaths/pain001/message1 |
+      | testFiles/mxpaths/head001/template | testFiles/mxpaths/head001/xpaths | testFiles/mxpaths/head001/message1 |
+      | testFiles/mxpaths/camt107/template | testFiles/mxpaths/camt107/xpaths | testFiles/mxpaths/camt107/message1 |
+      | testFiles/mxpaths/pacs003/template | testFiles/mxpaths/pacs003/xpaths | testFiles/mxpaths/pacs003/message1 |
+      | testFiles/mxpaths/pain008/template | testFiles/mxpaths/pain008/xpaths | testFiles/mxpaths/pain008/message1 |
+      | testFiles/mxpaths/camt056/template | testFiles/mxpaths/camt056/xpaths | testFiles/mxpaths/camt056/message1 |
+      | testFiles/mxpaths/camt105/template | testFiles/mxpaths/camt105/xpaths | testFiles/mxpaths/camt105/message1 |
+      | testFiles/mxpaths/camt106/template | testFiles/mxpaths/camt106/xpaths | testFiles/mxpaths/camt106/message1 |
 
   @ignore
   Scenario Outline: Generating xpaths based on regex and xpath template
@@ -54,7 +54,7 @@ Feature: Testing the mx mapping
       | testFiles/mxpaths/camt105/regexXpathTemplate | testFiles/mxpaths/camt105/regexTemplate | testFiles/mxpaths/camt105/xpathsFromRegex | testFiles/mxpaths/camt105/template | testFiles/mxpaths/camt105/message2 |
       | testFiles/mxpaths/camt106/regexXpathTemplate | testFiles/mxpaths/camt106/regexTemplate | testFiles/mxpaths/camt106/xpathsFromRegex | testFiles/mxpaths/camt106/template | testFiles/mxpaths/camt106/message2 |
 
-  @ignore
+
   Scenario Outline: Sending an MX message using Send test message interface, and validating the results
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -67,40 +67,43 @@ Feature: Testing the mx mapping
     Then I verify that the fields expected in the "<fieldsFilename>" are present
 
     Examples:
-      | swift_message_file                 | fieldsFilename                                 |
-      | testFiles/mxpaths/pacs004/message1 | testFiles/mxpaths/pacs004/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/pacs004/message2 | testFiles/mxpaths/pacs004/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/pacs008/message1 | testFiles/mxpaths/pacs008/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/pacs008/message2 | testFiles/mxpaths/pacs008/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/pacs009/message1 | testFiles/mxpaths/pacs009/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/pacs009/message2 | testFiles/mxpaths/pacs009/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/pacs010/message1 | testFiles/mxpaths/pacs010/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/pacs010/message2 | testFiles/mxpaths/pacs010/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/camt054/message1 | testFiles/mxpaths/camt054/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/camt054/message2 | testFiles/mxpaths/camt054/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/camt027/message1 | testFiles/mxpaths/camt027/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/camt027/message2 | testFiles/mxpaths/camt027/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/camt057/message1 | testFiles/mxpaths/camt057/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/camt057/message2 | testFiles/mxpaths/camt057/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/camt998/message1 | testFiles/mxpaths/camt998/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/pain001/message1 | testFiles/mxpaths/pain001/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/pain001/message2 | testFiles/mxpaths/pain001/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/head001/message1 | testFiles/mxpaths/head001/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/head001/message2 | testFiles/mxpaths/head001/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/camt107/message1 | testFiles/mxpaths/camt107/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/camt107/message2 | testFiles/mxpaths/camt107/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/pacs003/message1 | testFiles/mxpaths/pacs003/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/pacs003/message2 | testFiles/mxpaths/pacs003/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/pain008/message1 | testFiles/mxpaths/pain008/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/pain008/message2 | testFiles/mxpaths/pain008/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/camt056/message1 | testFiles/mxpaths/camt056/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/camt056/message2 | testFiles/mxpaths/camt056/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/camt105/message1 | testFiles/mxpaths/camt105/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/camt105/message2 | testFiles/mxpaths/camt105/fieldsMxMessageTest2 |
-      | testFiles/mxpaths/camt106/message1 | testFiles/mxpaths/camt106/fieldsMxMessageTest1 |
-      | testFiles/mxpaths/camt106/message2 | testFiles/mxpaths/camt106/fieldsMxMessageTest2 |
+      | swift_message_file     | fieldsFilename                |
+      | camt027/message2_1.xml | camt027/message2_1_fields.txt |
+      | camt027/message2_2.xml | camt027/message2_2_fields.txt |
+      | camt027/message2_3.xml | camt027/message2_3_fields.txt |
+      | camt027/message2_4.xml | camt027/message2_4_fields.txt |
+      | camt054/message2_1.xml | camt054/message2_1_fields.txt |
+      | camt054/message2_2.xml | camt054/message2_2_fields.txt |
+      | camt056/message2_1.xml | camt056/message2_1_fields.txt |
+      | camt056/message2_2.xml | camt056/message2_2_fields.txt |
+      | camt057/message2_1.xml | camt057/message2_1_fields.txt |
+      | camt057/message2_2.xml | camt057/message2_2_fields.txt |
+      | camt105/message2_1.xml | camt105/message2_1_fields.txt |
+      | camt105/message2_2.xml | camt105/message2_2_fields.txt |
+      | camt105/message2_3.xml | camt105/message2_3_fields.txt |
+      | camt106/message2_1.xml | camt106/message2_1_fields.txt |
+      | camt106/message2_2.xml | camt106/message2_2_fields.txt |
+      | camt106/message2_3.xml | camt106/message2_3_fields.txt |
+      | camt107/message2_1.xml | camt107/message2_1_fields.txt |
+      | camt998/message2_1.xml | camt998/message2_1_fields.txt |
+      | head001/message2_1.xml | head001/message2_1_fields.txt |
+      | head001/message2_2.xml | head001/message2_2_fields.txt |
+      | pacs003/message2_1.xml | pacs003/message2_1_fields.txt |
+      | pacs004/message2_1.xml | pacs004/message2_1_fields.txt |
+      | pacs004/message2_2.xml | pacs004/message2_2_fields.txt |
+      | pacs008/message2_1.xml | pacs008/message2_1_fields.txt |
+      | pacs008/message2_2.xml | pacs008/message2_2_fields.txt |
+      | pacs008/message2_3.xml | pacs008/message2_3_fields.txt |
+      | pacs009/message2_1.xml | pacs009/message2_1_fields.txt |
+      | pacs009/message2_2.xml | pacs009/message2_2_fields.txt |
+      | pacs010/message2_1.xml | pacs010/message2_1_fields.txt |
+      | pain001/message2_1.xml | pain001/message2_1_fields.txt |
+      | pain008/message2_1.xml | pain008/message2_1_fields.txt |
+
+
   @ignore
   @GenerateInitialTestData
+  @ignore
   Scenario Outline: Sending all of the MX messages and outputting the parsed fields for initial review
     When I log into NetReveal as "admin"
     And I am on Main Menu
