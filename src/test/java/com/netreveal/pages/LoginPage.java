@@ -63,6 +63,10 @@ public class LoginPage extends BasePage<LoginPage> {
         return new LoginPage().get(website);
     }
 
+    public void refreshPage() {
+        driver.navigate().refresh();
+    }
+
     public String getLoginButtonText() {
         return loginButton.getText();
     }

@@ -23,6 +23,7 @@ public class StepDefs {
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
         loginPage = LoginPage.open(getLoginURL());
+        loginPage.refreshPage();
     }
 
     @Then("^I assert that I am on the NetReveal LoginPage$")
