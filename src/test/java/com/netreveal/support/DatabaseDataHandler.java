@@ -17,11 +17,11 @@ import java.util.*;
 
 public class DatabaseDataHandler {
     private static final Logger logger = LogManager.getLogger();
+    private static DatabaseDataHandler instance;
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private Utils utils = new Utils();
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
     private SimpleSupport simpleSupport;
-    private static DatabaseDataHandler instance;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private HashSet<Orgunit> orgunits;
 
@@ -141,9 +141,11 @@ public class DatabaseDataHandler {
 
         String conditions = "";
         conditions = phantomAlertCheckEntry.getAlertId() != null ? conditions + " and alert_identifier = '"
-                + phantomAlertCheckEntry.getAlertId() + "'\n" : conditions;
+                + phantomAlertCheckEntry.getAlertId() + "'\n" :
+                conditions;
         conditions = phantomAlertCheckEntry.getStatus() != null ? conditions + " and ws.name = '"
-                + phantomAlertCheckEntry.getStatus() + "'\n" : conditions;
+                + phantomAlertCheckEntry.getStatus() + "'\n" :
+                conditions;
         conditions = phantomAlertCheckEntry.getNumberOfMatches() != null ? conditions + " and wl_counts = "
                 + phantomAlertCheckEntry.getNumberOfMatches() + "\n" : conditions;
         conditions = phantomAlertCheckEntry.getActionInAuditLog() != null ? conditions
@@ -821,7 +823,8 @@ public class DatabaseDataHandler {
                 + "and source_system = 'WLM BATCH'\n"
                 + "and lower(ah.batch_name) not like '%batchwatch%'\n"
                 + "and lower(ah.batch_name) like '%" + fullOrDelta + "%'\n"
-                + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
+                + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate
+                + "'";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
@@ -891,7 +894,8 @@ public class DatabaseDataHandler {
                 + "where AH.subject_id in (" + inCondition + ")\n"
                 + "and source_system = 'WLM BATCH'\n"
                 + "and lower(ah.batch_name) like '%batchwatch%'\n"
-                + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
+                + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate
+                + "'";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
@@ -1039,26 +1043,37 @@ public class DatabaseDataHandler {
         return orgunits;
     }
 
-    public void setOrgunits(HashSet<Orgunit> orgunits) {
-        this.orgunits = orgunits;
+    public boolean isListImportedLately(String listName) {
+        String queryImported = String.format(
+                "select "
+                        + "case when count(1) <> '0' then 'True' else 'False' end as IS_IMPORTED "
+                        + "from list_definition "
+                        + "where list_definition_name = '%s' "
+                        + "and import_start_timestamp > current_timestamp - 0.15 "
+                        + "and import_completed_timestamp > import_start_timestamp",
+                listName);
+        boolean isImportedLately = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported,
+                "IS_IMPORTED"));
+        logger.info("is imported lately: " + isImportedLately);
+        return isImportedLately;
     }
 
     public HashSet<Group> getRolesFromResults(String orgunit) throws SQLException {
         String query = String.format(
                 "select gr.name groupname, d.name domainname, org.orgunit_code orgname, rl.name rolename "
-                + "from grp_org_dom_role_relations rela, "
-                + "groups gr, "
-                + "roles rl, "
-                + "domains d, "
-                + "organization_units org "
-                + "where gr.id = rela.group_id "
-                + "and rl.id = rela.role_id "
-                + "and org.id = rela.organization_id "
-                + "and gr.deleted = 'N' "
-                + "and rl.deleted = 'N' "
-                + "and org.orgunit_code = '%s' "
-                + "and ldap_sync = 'Y' "
-                + "and d.id = rela.domain_id", orgunit);
+                        + "from grp_org_dom_role_relations rela, "
+                        + "groups gr, "
+                        + "roles rl, "
+                        + "domains d, "
+                        + "organization_units org "
+                        + "where gr.id = rela.group_id "
+                        + "and rl.id = rela.role_id "
+                        + "and org.id = rela.organization_id "
+                        + "and gr.deleted = 'N' "
+                        + "and rl.deleted = 'N' "
+                        + "and org.orgunit_code = '%s' "
+                        + "and ldap_sync = 'Y' "
+                        + "and d.id = rela.domain_id", orgunit);
         HashSet<Group> configuredGroups = new HashSet<>();
         netRevealDatabase.loadQueryResultSet(query);
         ResultSet resultSet = netRevealDatabase.getQueryResultSet();
@@ -1068,5 +1083,20 @@ public class DatabaseDataHandler {
                     resultSet.getString(4)));
         }
         return configuredGroups;
+    }
+
+    public boolean isListImportedWithErrors(String listName) {
+        String queryForError = String.format(
+                "select "
+                        + "case when count(1) <> '0' then 'True' else 'False' end as ERROR "
+                        + "from list_definition "
+                        + "where list_definition_name = '%s' "
+                        + "and import_state <> '-5'",
+                listName);
+        boolean isImportedWithErrors = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryForError,
+                "ERROR"));
+        logger.info("is imported with errors: " + isImportedWithErrors);
+        logger.info("is imported with errors: " + isImportedWithErrors);
+        return isImportedWithErrors;
     }
 }

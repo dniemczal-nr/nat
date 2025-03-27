@@ -12,6 +12,7 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Scanner;
 import java.util.Vector;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -171,10 +172,24 @@ public class RemoteServerOperations {
         }
     }
 
-    public void putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) throws SftpException {
-        sftpChannel.cd(remoteDirectoryPath);
-        sftpChannel.put(sourceFilePath, remoteDirectoryPath);
-        logger.info("Remote Server Connection: {}", "Put file in a remote directory - SUCCESS");
+    public String putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) {
+        try {
+            sftpChannel.cd(remoteDirectoryPath);
+            InputStream inputStream = sftpChannel.get(remoteDirectoryPath + "/" + sourceFilePath);
+            logger.info("Remote Server Connection: {}", "Write file to remote directory - SUCCESS");
+            return readRemoteFile(inputStream);
+        } catch (SftpException e) {
+            throw new RuntimeException(e.getMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    
+    private String readRemoteFile(InputStream inputStream) throws IOException {
+        Scanner s = new Scanner(inputStream);
+        String result = s.hasNext() ? s.next() : "";
+        inputStream.close();
+        return result;
     }
 
     public String readFileFromRemoteDirectory(String fileName, String remoteDirectoryPath) {

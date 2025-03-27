@@ -34,7 +34,12 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     private WebElement secondLastAction;
     @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditAction') and not(contains(@class, 'Date'))])[3]/span")
     private WebElement thirdLastAction;
-
+    @FindBy(xpath = "//td[contains(@class, 'cell_EIM_AuditFromStatus')]")
+    private WebElement lastFromAlertStatus;
+    @FindBy(xpath = "//td[contains(@class, 'cell_EIM_AuditToStatus')]")
+    private WebElement lastToAlertStatus;
+    @FindBy(xpath = "//td[contains(@class, 'cell_SNB_WLM_Domain')]")
+    private WebElement domainValue;
     @FindBy(xpath = "//button[contains(text(), 'Done')]")
     private WebElement doneButton;
 
@@ -55,6 +60,18 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
 
     public String getLastReason() {
         return lastReason.getText();
+    }
+
+    public String getLastFromAlertStatus() {
+        return lastFromAlertStatus.getText();
+    }
+
+    public String getLastToAlertStatus() {
+        return lastToAlertStatus.getText();
+    }
+
+    public String getDomainAlertStatus() {
+        return domainValue.getText();
     }
 
     public String getLastAction() {

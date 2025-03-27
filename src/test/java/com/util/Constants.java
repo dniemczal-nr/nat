@@ -27,11 +27,11 @@ public class Constants {
     public static final String sRestApiUrlToGetToken = "restApiUrlToGetToken";
     public static final String sRestApiUrlToProcessRtMessage = "restApiUrlToProcessRtMessage";
 
-    public static final String sSvnTestDataDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/allianz__allianzgc/testData";
+    public static final String sSvnTestDataDirectory = "svnRepositoryTestData";
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSvnTestUsersDirectory = sSvnTestDataDirectory + "/QA/TestUsers";
-    public static final String sSvnRealTimeTestMessagesDirectory = sSvnTestDataDirectory + "/QA/WLM/ZIC-329";
+    public static final String sSvnRealTimeTestMessagesDirectory = "svnRepositoryTestData";
     public static final String sSvnCustomersFileDirectory = sSvnTestDataDirectory + "/QA/WLM/ZIC-329";
     public static final String sSvnBatchwatchCustomersFileDirectory = sSvnTestDataDirectory
             + "/QA/WLM/ZIC-329/BATCHWATCH_DETECTION";
@@ -132,4 +132,17 @@ public class Constants {
     public static final String sWatchlistTestFilesPath = "/watchlist/worldcheck";
     public static final String sTemporaryDataFolderPath = "/temporaryData";
     public static final String sCustomerTemplateBatch = "20220701000000|0306900871-NAT_W_QA3_001|0306900791|NAT_W_QA3_001||||||JOINT STOCK COMPANY ALFA-BANK||||||||||||||||FR|FR|FR||||||||||||C|ACTIVE||||||||||||||||||||||||123456789||||||||||||||||||||||||||||||||||||||||||||||BdT|||||||||||||||||||||||||||||||\n";
+    public static final String sMqPort = "mqPort";
+    public static final String sWlmImiCibOutputOneQueueName = "wlmImiCibOutputOneQueueName";
+    public static final String sWlmHoOutputOneQueueName = "wlmHoOutputOneQueueName";
+    public static final String sMqChannel = "mqChannel";
+    public static final String sQManager = "qManager";
+    public static final String sMqUserId = "mqUserId";
+    public static final String sMqUserPassword = "mqUserPassword";
+    public static final String sMqServerHost = "mqServerHost";
+    public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
+    public static final String sAppTestEnvironment = "application.environment";
+    public static final String sApplicationHostName = "application.hostname";
+    public static final int DEFAULT_WAIT_INTERVAL_IN_SECONDS = 30;
+
 }

@@ -147,6 +147,10 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void scrollPageDown() {
+        driver.findElement(By.cssSelector("body")).sendKeys(Keys.CONTROL, Keys.END);
+    }
+
     public String getDateFormatted(String date, String oldPattern, String newPattern) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(oldPattern);
         SimpleDateFormat newSimpleDateFormat = new SimpleDateFormat(newPattern);

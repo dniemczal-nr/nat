@@ -128,4 +128,11 @@ public class SshStepDefs {
         String fullHostname = Config.getFullHostname(hostname);
         this.response = remoteServerOperations.sendSshCommand(username, fullHostname, port, privateKeyPath, command);
     }
+    
+    @When("I open connection with the \"([^\"]*)\" and send the command from file \"([^\"]*)\"$")
+    public void iOpenConnectionWithTheAndSendTheCommandFromFile(String hostname, String commandPath) {
+        String fullHostname = Config.getFullHostname(hostname);
+        String command = TestDataHandler.getInstance().readLocalFile(commandPath);
+        this.response = remoteServerOperations.sendSshCommand(username, fullHostname, port, privateKeyPath, command);
+    }
 }

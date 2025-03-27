@@ -14,6 +14,9 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.addArguments("--disable-dev-shm-usage");
         chromeOptions.setExperimentalOption("useAutomationExtension", false);
         chromeOptions.addArguments("disable-infobars");
+        chromeOptions.addArguments("ignore-ssl-errors=yes");
+        chromeOptions.addArguments("ignore-certificate-errors");
+        chromeOptions.addArguments("allow-running-insecure-content");
         chromeOptions.addArguments("--force-device-scale-factor=1");
         chromeOptions.addArguments("--high-dpi-support=0.5");
         chromeOptions.addArguments("--window-size=2880,1200");

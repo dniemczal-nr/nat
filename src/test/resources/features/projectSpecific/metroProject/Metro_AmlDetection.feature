@@ -7,7 +7,7 @@
 Feature: Test for AML detection
 
   # Remark for creating of test data: customers id have to consist of number of scenario and number of testing variant
-  # i.e. SS001_P1, DS01a_N2 etc. 
+  # i.e. SS001_P1, DS01a_N2 etc.
 
   Scenario Outline: Checking transactions
     Then I assert that there are at least one transaction in file "AmlDetection_<fileName>.csv"

@@ -103,6 +103,13 @@ public class Waits extends BasePage<Waits> {
         Thread.sleep(1000 * Integer.parseInt(time));
     }
 
+    public void waitForSeconds(int defaultWaitIntervalInSeconds) {
+        try {
+            waitForSeconds( Integer.toString(defaultWaitIntervalInSeconds));
+        } catch (InterruptedException ignored) {
+        }
+    }
+
     public void waitForProcessingToFinish(WebElement processingField) {
         try {
             waitForElementVisibility(processingField, 5);
@@ -134,6 +141,14 @@ public class Waits extends BasePage<Waits> {
             } else {
                 throw e;
             }
+        }
+    }
+
+    public void waitForMilliseconds(int i) {
+        try {
+            new WebDriverWait(driver, 60).wait(i);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
     }
 }

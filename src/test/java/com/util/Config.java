@@ -1,14 +1,10 @@
 package com.util;
 
-import java.io.File;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.net.URLClassLoader;
-import java.util.Locale;
-import java.util.ResourceBundle;
+import java.io.*;
+import java.net.*;
+import java.util.*;
 
 import static com.util.Constants.*;
-import static com.util.Constants.sEnvironmentDependentDataFolderPath;
 
 public class Config {
 
@@ -150,6 +146,10 @@ public class Config {
         return getEnvironmentFolderPath() + sRtAlertsHistoryFilesPath;
     }
 
+    public static String getRealTimeMessagesFolderPath() {
+        return getEnvironmentFolderPath() + sRealTimeMessagesFolderPath;
+    }
+
     public static String getStandardListsFolderPath() {
         return getEnvironmentFolderPath() + sStandardListsFolderPath;
     }
@@ -204,10 +204,6 @@ public class Config {
 
     public static String getAttachmentsTestFilesFolderPath() {
         return sAttachmentsTestFilesFolderPath;
-    }
-
-    public static String getRealTimeMessagesFolderPath() {
-        return sRealTimeMessagesFolderPath;
     }
 
     public static String getProjectName() {
@@ -308,7 +304,7 @@ public class Config {
     }
 
     public static String getSvnRealTimeTestMessagesDirectory() {
-        return sSvnRealTimeTestMessagesDirectory;
+        return getProperty(sSvnRealTimeTestMessagesDirectory,false);
     }
 
     public static String getSvnWatchlistFileDirectory() {
@@ -334,7 +330,7 @@ public class Config {
     }
 
     public static String getSvnTestDataDirectory() {
-        return sSvnTestDataDirectory;
+        return getProperty(sSvnTestDataDirectory, false);
     }
 
     public static String getSvnRunAmlScriptDirectory() {
@@ -421,8 +417,46 @@ public class Config {
         switch (host) {
             case "BATCH":
                 return getBatchServerHost(0);
+            case "MQ":
+                return getMqServerHost();
             default:
                 return null;
         }
+    }
+
+    private static String getMqServerHost() {
+        return getProperty(sMqServerHost, false);
+    }
+
+    public static String getMqPort() {
+        return getProperty(sMqPort, false);
+    }
+
+    public static String getWlmImiCibOutputOneQueueName() {
+        return getProperty(sWlmImiCibOutputOneQueueName, false);
+    }
+
+    public static String getWlmHoOutputOneQueueName() {
+        return getProperty(sWlmHoOutputOneQueueName, false);
+    }
+
+    public static String getMqChannel() {
+        return getProperty(sMqChannel, false);
+    }
+
+    public static String getQManager() {
+        return getProperty(sQManager, false);
+    }
+
+    public static String getMqUserId() {
+        return getProperty(sMqUserId, false);
+    }
+
+    public static String getMqUserPassword() {
+        return getProperty(sMqUserPassword, false);
+    }
+
+    public static String getWlmImiCibInputQueueName() {
+        return getProperty(sWlmImiCibInputQueueName, false);
     }
 }

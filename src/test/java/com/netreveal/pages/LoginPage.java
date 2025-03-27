@@ -63,6 +63,10 @@ public class LoginPage extends BasePage<LoginPage> {
         return new LoginPage().get(website);
     }
 
+    public void refreshPage() {
+        driver.navigate().refresh();
+    }
+
     public String getLoginButtonText() {
         return loginButton.getText();
     }
@@ -81,7 +85,10 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     private boolean wasLoginSuccessful() {
-        return !utils.isElementPresent(By.xpath("//div[@role = 'alert']"));
+        if (!utils.isElementPresent(By.xpath("//div[@role = 'alert']")) && utils.isElementPresent(By.xpath("//img[@title = 'SymphonyAI: NetReveal']"))) {
+            return true;
+        }
+        return false;
     }
 
     public void loginToNetRevealISP(String username, int tries) {
