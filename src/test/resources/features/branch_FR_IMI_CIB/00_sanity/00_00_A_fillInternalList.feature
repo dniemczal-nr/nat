@@ -65,3 +65,12 @@ Feature: 00 A WLM Import Internal lists
 #      | Internal List CFT              |
 #      | List_of_subjects_with_Note_18  |
 #      | Moodys Watchlist               |
+
+  @prep_worldchek
+  Scenario: I insert the worldcheck list with the values for TF tests
+    Given I set connection with BATCH server
+    And I check the number of full screening signals today and store it
+    When I set SFTP Channel connection with BATCH server
+    And I copy file "testFiles/ispt3/background/workflow_IMICIB/_wcmtmx.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
+    And I copy file "testFiles/ispt3/background/workflow_IMICIB/flag.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
+    Then I wait to have increased number of deleted full screening signals than stored for "1800" seconds

@@ -1,0 +1,2822 @@
+  And I read the swift message from file "testFiles/mxpaths/camt027/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{debtor_agent_iban:IR00000000000000000004
+ ultimate_creditor_name:Google
+ ultimate_creditor_name:Google INQ
+ instructing_reimbursement_agent_iban:IR00000000000000000005
+ instructing_reimbursement_agent_iban:IR00000000000000000001
+ invoicee_name:Some Invcee name
+ invoicee_name:Some CrctDtls Invcee Name
+ under_creditor_agent_account_name:creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm
+ province_of_birth:province_of_birth /PrvcOfBirth$
+ identification:ID001 Some id CS123456789 identification /Id$
+ garnishee_name:Some Grnshee name
+ garnishee_name:Some CrctDtls Grnshee Name
+ additional_remittance_information:additional_remittance_information
+ creditor_schema_name:Some yet another name
+ creditor_schema_name:Some other name
+ instruction_information:Verify account status before proceeding instruction_information /InstrInf$
+ debtor_agent_name:debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgt/FinInstnId/Nm
+ debtor_agent_name:debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgt/BrnchId/Nm
+ debtor_agent_name:debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgtAcct/Nm]
+ debtor_name:[Authstn name of debtor
+ debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/FinInstnId/Nm
+ debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/BrnchId/Nm
+ creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm]
+ instruction_for_debtor_agent:instruction_for_debtor_agent /InstrForDbtrAgt$
+ creditor_agent_iban:IR00000000000000000002
+ mti:ClmNonRct
+ creditor_agent_name:[creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgt/FinInstnId/Nm
+ creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgt/BrnchId/Nm]
+ original_debtor_agent_name:[debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/FinInstnId/Nm
+ debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/BrnchId/Nm]
+ instructing_reimbursement_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m
+ instructing_reimbursement_agent_name
+ instructing_reimbursement_agent_name_1]
+ orgunit_isp_madrid_mx:FALSE
+ debtor_iban:IR00000000000000000003
+ original_creditor_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m]
+ settlement_account_iban:IR00000000000000000005
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence /CtryOfRes$
+ signature:signature /Sgntr$
+ 3rd_reimbursement_agent_iban:IR00000000000000000005
+ description:description /Desc$
+ ultimate_debtor_name:[Authstn name of U debtor
+ debtor_name /Undrlyg/Initn/OrgnlTxRef/UltmtDbtr/Agt/FinInstnId/Nm
+ debtor_name /Undrlyg/Initn/OrgnlTxRef/UltmtDbtr/Agt/BrnchId/Nm]
+ is_mx_payment:FALSE
+ instructed_reimbursement_agent_iban:[IR00000000000000000005
+ IR00000000000000000000]
+ 3rd_reimbursement_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m]
+ assignee_name:[assignee_name /Assgnmt/Assgne/Agt/FinInstnId/Nm
+ assignee_name /Assgnmt/Assgne/Agt/BrnchId/Nm]
+ electronic_address:electronic_address /ElctrncAdr$
+ orgunits_note_18:FALSE
+ additional_notification_information:additional_notification_information
+ unstructured:additional_entry_information
+ country_of_birth:country_of_birth /CtryOfBirth$
+ creditor_name:[creditor_name /Case/Cretr/Pty/Nm
+ creditor_name /Case/Cretr/Pty/CtctDtls/Nm
+ Creditor Inc.
+ Creditor Inkorporated
+ Name name]
+ instructed_reimbursement_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m
+ instructed_reimbursement_agent_name
+ instructing_reimbursement_agent_name_2]
+ creditor_iban:DE89370400440532013000
+ original_creditor_schema_name:[Some yet another name
+ original_creditor_schema_name123123ctDtls/Nm]
+ settlement_account_name:original_creditor_agent_name123m
+ direction:O
+ original_debtor_name:[original_debtor_name_123
+ Original dbtor name
+ original_debtor_namein initn]
+ address_line:address_line /Ctry$ address_line /CtrySubDvsn$ address_line /Dept$ address_line /DstrctNm$ address_line /Flr$ address_line /PstBx$ address_line /PstCd$ address_line /Room$ address_line /StrtNm$ address_line /SubDept$ address_line /TwnLctnNm$ address_line /TwnNm$ address_line address_line /BldgNb$ address_line /BldgNm$
+ invoicer_name:[Some Invcr name
+ Some CrctDtls Invcr Name]
+ garnishment_administrator_name:[Some Grnshmt Admstr Name
+ Some CrctDtls Grnshmt Admstr Name]
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ assigner_name:[assigner_name /Assgnmt/Assgnr/Agt/FinInstnId/Nm
+ assigner_name /Assgnmt/Assgnr/Agt/BrnchId/Nm]
+ is_mx_payment_armament:FALSE
+ additional_information:additional_information
+ additional_transaction_information:additional_transaction_information
+ original_debtor_agent_acc_name:creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.027.001.10
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ 2024-03-15T14:30:00
+ false
+ MSG20240315001
+ camt.054.001.08
+ EUR
+ 1500.00
+ 2024-03-18T00:00:00
+ CLRG
+ Some random text
+ true
+ HOLD
+ Additional Information
+ additional_entry_information
+ city_of_birth /CityOfBirth$]}
+  And I read the swift message from file "testFiles/mxpaths/camt027/message2_2.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{debtor_agent_iban:IR00000000000000000004
+ ultimate_creditor_name:[Google
+ Google INQ]
+ instructing_reimbursement_agent_iban:[IR00000000000000000005
+ IR00000000000000000001]
+ invoicee_name:[Some Invcee name
+ Some CrctDtls Invcee Name]
+ under_creditor_agent_account_name:creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm
+ province_of_birth:province_of_birth /PrvcOfBirth$
+ identification:ID001 CS123456789 identification /Id$
+ garnishee_name:[Some Grnshee name
+ Some CrctDtls Grnshee Name]
+ additional_remittance_information:additional_remittance_information
+ creditor_schema_name:[Some yet another name
+ Some other name]
+ instruction_information:Verify account status before proceeding instruction_information /InstrInf$
+ debtor_agent_name:[debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgt/FinInstnId/Nm
+ debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgt/BrnchId/Nm
+ debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgtAcct/Nm]
+ debtor_name:[Authstn name of debtor
+ debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/FinInstnId/Nm
+ debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/BrnchId/Nm
+ creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm]
+ instruction_for_debtor_agent:instruction_for_debtor_agent /InstrForDbtrAgt$
+ creditor_agent_iban:IR00000000000000000002
+ mti:ClmNonRct
+ creditor_agent_name:[creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgt/FinInstnId/Nm
+ creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgt/BrnchId/Nm]
+ original_debtor_agent_name:[debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/FinInstnId/Nm
+ debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/BrnchId/Nm]
+ instructing_reimbursement_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m
+ instructing_reimbursement_agent_name
+ instructing_reimbursement_agent_name_1]
+ orgunit_isp_madrid_mx:FALSE
+ debtor_iban:IR00000000000000000003
+ original_creditor_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m]
+ settlement_account_iban:IR00000000000000000005
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence /CtryOfRes$
+ signature:signature /Sgntr$
+ 3rd_reimbursement_agent_iban:IR00000000000000000005
+ description:description /Desc$
+ ultimate_debtor_name:[Authstn name of U debtor
+ debtor_name /Undrlyg/Initn/OrgnlTxRef/UltmtDbtr/Agt/FinInstnId/Nm
+ debtor_name /Undrlyg/Initn/OrgnlTxRef/UltmtDbtr/Agt/BrnchId/Nm]
+ is_mx_payment:FALSE
+ instructed_reimbursement_agent_iban:[IR00000000000000000005
+ IR00000000000000000000]
+ 3rd_reimbursement_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m]
+ assignee_name:[cree Vlad
+ creditor_name Vladdy]
+ electronic_address:electronic_address /ElctrncAdr$
+ orgunits_note_18:FALSE
+ additional_notification_information:additional_notification_information
+ unstructured:additional_entry_information
+ country_of_birth:country_of_birth /CtryOfBirth$
+ creditor_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m
+ Creditor Inc.
+ Creditor Inkorporated
+ Name name]
+ instructed_reimbursement_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m
+ instructed_reimbursement_agent_name
+ instructing_reimbursement_agent_name_2]
+ creditor_iban:DE89370400440532013000
+ original_creditor_schema_name:[Some yet another name
+ original_creditor_schema_name123123ctDtls/Nm]
+ settlement_account_name:original_creditor_agent_name123m
+ direction:O
+ original_debtor_name:[original_debtor_name_123
+ Original dbtor name
+ original_debtor_namein initn]
+ address_line:address_line /Ctry$ address_line /CtrySubDvsn$ address_line /Dept$ address_line /DstrctNm$ address_line /Flr$ address_line /PstBx$ address_line /PstCd$ address_line /Room$ address_line /StrtNm$ address_line /SubDept$ address_line /TwnLctnNm$ address_line /TwnNm$ address_line address_line /BldgNb$ address_line /BldgNm$
+ invoicer_name:[Some Invcr name
+ Some CrctDtls Invcr Name]
+ garnishment_administrator_name:[Some Grnshmt Admstr Name
+ Some CrctDtls Grnshmt Admstr Name]
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ assigner_name:[cree Vlad
+ creditor_name Vladdy]
+ is_mx_payment_armament:FALSE
+ additional_information:additional_information
+ additional_transaction_information:additional_transaction_information
+ original_debtor_agent_acc_name:creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.027.001.10
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ 2024-03-15T14:30:00
+ false
+ MSG20240315001
+ camt.054.001.08
+ CLRG
+ Some random text
+ true
+ HOLD
+ Additional Information
+ additional_entry_information
+ city_of_birth /CityOfBirth$]}
+  And I read the swift message from file "testFiles/mxpaths/camt027/message2_3.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{debtor_agent_iban:IR00000000000000000004
+ ultimate_creditor_name:[Some differente equation
+ Fifty minutes]
+ instructing_reimbursement_agent_iban:[IR00000000000000000005
+ IR00000000000000000001]
+ invoicee_name:[Some Invcee name
+ Some CrctDtls Invcee Name]
+ under_creditor_agent_account_name:creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm
+ province_of_birth:province_of_birth /PrvcOfBirth$
+ identification:ID001 Some id CS123456789 identification /Id$
+ garnishee_name:[Some Grnshee name
+ Some CrctDtls Grnshee Name]
+ additional_remittance_information:additional_remittance_information
+ creditor_schema_name:[Some yet another name
+ Some other name]
+ instruction_information:Verify account status before proceeding instruction_information /InstrInf$
+ debtor_agent_name:[debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgt/FinInstnId/Nm
+ debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgt/BrnchId/Nm
+ debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgtAcct/Nm]
+ debtor_name:[Authstn name of debtor
+ Some differential equation
+ Fifteen minutes
+ creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm]
+ instruction_for_debtor_agent:instruction_for_debtor_agent /InstrForDbtrAgt$
+ creditor_agent_iban:IR00000000000000000002
+ mti:ClmNonRct
+ creditor_agent_name:[creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgt/FinInstnId/Nm
+ creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgt/BrnchId/Nm]
+ original_debtor_agent_name:[debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/FinInstnId/Nm
+ debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/BrnchId/Nm]
+ instructing_reimbursement_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m
+ instructing_reimbursement_agent_name
+ instructing_reimbursement_agent_name_1]
+ orgunit_isp_madrid_mx:FALSE
+ debtor_iban:IR00000000000000000003
+ original_creditor_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m]
+ settlement_account_iban:IR00000000000000000005
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence /CtryOfRes$
+ signature:signature /Sgntr$
+ 3rd_reimbursement_agent_iban:IR00000000000000000005
+ description:description /Desc$
+ ultimate_debtor_name:[Authstn name of U debtor
+ Some differente equation
+ Fifty minutes]
+ is_mx_payment:FALSE
+ instructed_reimbursement_agent_iban:[IR00000000000000000005
+ IR00000000000000000000]
+ 3rd_reimbursement_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m]
+ assignee_name:[assignee_name /Assgnmt/Assgne/Agt/FinInstnId/Nm
+ assignee_name /Assgnmt/Assgne/Agt/BrnchId/Nm]
+ electronic_address:electronic_address /ElctrncAdr$
+ orgunits_note_18:FALSE
+ additional_notification_information:additional_notification_information
+ unstructured:additional_entry_information
+ country_of_birth:country_of_birth /CtryOfBirth$
+ creditor_name:[creditor_name /Case/Cretr/Pty/Nm
+ creditor_name /Case/Cretr/Pty/CtctDtls/Nm
+ Financial institution identification name
+ FinBraIdName
+ Name name]
+ instructed_reimbursement_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m
+ instructed_reimbursement_agent_name
+ instructing_reimbursement_agent_name_2]
+ creditor_iban:DE89370400440532013000
+ original_creditor_schema_name:[Some yet another name
+ original_creditor_schema_name123123ctDtls/Nm]
+ settlement_account_name:original_creditor_agent_name123m
+ direction:O
+ original_debtor_name:[original_debtor_name_123
+ Original dbtor name
+ original_debtor_namein initn]
+ address_line:address_line /Ctry$ address_line /CtrySubDvsn$ address_line /Dept$ address_line /DstrctNm$ address_line /Flr$ address_line /PstBx$ address_line /PstCd$ address_line /Room$ address_line /StrtNm$ address_line /SubDept$ address_line /TwnLctnNm$ address_line /TwnNm$ address_line address_line /BldgNb$ address_line /BldgNm$
+ invoicer_name:[Some Invcr name
+ Some CrctDtls Invcr Name]
+ garnishment_administrator_name:[Some Grnshmt Admstr Name
+ Some CrctDtls Grnshmt Admstr Name]
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ assigner_name:[assigner_name /Assgnmt/Assgnr/Agt/FinInstnId/Nm
+ assigner_name /Assgnmt/Assgnr/Agt/BrnchId/Nm]
+ is_mx_payment_armament:FALSE
+ additional_information:additional_information
+ additional_transaction_information:additional_transaction_information
+ original_debtor_agent_acc_name:creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.027.001.10
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ 2024-03-15T14:30:00
+ false
+ MSG20240315001
+ camt.054.001.08
+ EUR
+ 1500.00
+ 2024-03-18T00:00:00
+ CLRG
+ Some random text
+ true
+ HOLD
+ Additional Information
+ additional_entry_information
+ city_of_birth /CityOfBirth$]}
+  And I read the swift message from file "testFiles/mxpaths/camt027/message2_4.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{debtor_agent_iban:IR00000000000000000004
+ ultimate_creditor_name:[cree Vlad
+ creditor_name Vladdy]
+ instructing_reimbursement_agent_iban:[IR00000000000000000005
+ IR00000000000000000001]
+ invoicee_name:[Some Invcee name
+ Some CrctDtls Invcee Name]
+ under_creditor_agent_account_name:creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm
+ province_of_birth:province_of_birth /PrvcOfBirth$
+ identification:ID001 CS123456789 identification /Id$
+ garnishee_name:[Some Grnshee name
+ Some CrctDtls Grnshee Name]
+ additional_remittance_information:additional_remittance_information
+ creditor_schema_name:[Some yet another name
+ Some other name]
+ instruction_information:Verify account status before proceeding instruction_information /InstrInf$
+ debtor_agent_name:[debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgt/FinInstnId/Nm
+ debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgt/BrnchId/Nm
+ debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgtAcct/Nm]
+ debtor_name:[Authstn name of debtor
+ cree Vlad
+ creditor_name Vladdy
+ creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm]
+ instruction_for_debtor_agent:instruction_for_debtor_agent /InstrForDbtrAgt$
+ creditor_agent_iban:IR00000000000000000002
+ mti:ClmNonRct
+ creditor_agent_name:[creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgt/FinInstnId/Nm
+ creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgt/BrnchId/Nm]
+ original_debtor_agent_name:[debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/FinInstnId/Nm
+ debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/BrnchId/Nm]
+ instructing_reimbursement_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m
+ instructing_reimbursement_agent_name
+ instructing_reimbursement_agent_name_1]
+ orgunit_isp_madrid_mx:FALSE
+ debtor_iban:IR00000000000000000003
+ original_creditor_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m]
+ settlement_account_iban:IR00000000000000000005
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence /CtryOfRes$
+ signature:signature /Sgntr$
+ 3rd_reimbursement_agent_iban:IR00000000000000000005
+ description:description /Desc$
+ ultimate_debtor_name:[Authstn name of U debtor
+ cree Vlad
+ creditor_name Vladdy]
+ is_mx_payment:FALSE
+ instructed_reimbursement_agent_iban:[IR00000000000000000005
+ IR00000000000000000000]
+ 3rd_reimbursement_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m]
+ assignee_name:[cree Vlad
+ creditor_name Vladdy]
+ electronic_address:electronic_address /ElctrncAdr$
+ orgunits_note_18:FALSE
+ additional_notification_information:additional_notification_information
+ unstructured:additional_entry_information
+ country_of_birth:country_of_birth /CtryOfBirth$
+ creditor_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m
+ Good.
+ Better?
+ Name name]
+ instructed_reimbursement_agent_name:[original_creditor_agent_name123
+ original_creditor_agent_name123m
+ instructed_reimbursement_agent_name
+ instructing_reimbursement_agent_name_2]
+ creditor_iban:DE89370400440532013000
+ original_creditor_schema_name:[Some yet another name
+ original_creditor_schema_name123123ctDtls/Nm]
+ settlement_account_name:original_creditor_agent_name123m
+ direction:O
+ original_debtor_name:[original_debtor_name_123
+ Original dbtor name
+ original_debtor_namein initn]
+ address_line:address_line /Ctry$ address_line /CtrySubDvsn$ address_line /Dept$ address_line /DstrctNm$ address_line /Flr$ address_line /PstBx$ address_line /PstCd$ address_line /Room$ address_line /StrtNm$ address_line /SubDept$ address_line /TwnLctnNm$ address_line /TwnNm$ address_line address_line /BldgNb$ address_line /BldgNm$
+ invoicer_name:[Some Invcr name
+ Some CrctDtls Invcr Name]
+ garnishment_administrator_name:[Some Grnshmt Admstr Name
+ Some CrctDtls Grnshmt Admstr Name]
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ assigner_name:[cree Vlad
+ creditor_name Vladdy]
+ is_mx_payment_armament:FALSE
+ additional_information:additional_information
+ additional_transaction_information:additional_transaction_information
+ original_debtor_agent_acc_name:creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ additional_entry_information:additional_entry_information
+ city_of_birth:city_of_birth /CityOfBirth$
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.027.001.10
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ 2024-03-15T14:30:00
+ false
+ MSG20240315001
+ camt.054.001.08
+ CLRG
+ Some random text
+ true
+ HOLD
+ Additional Information]}
+  And I read the swift message from file "testFiles/mxpaths/camt054/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{ultimate_creditor_name:ultimate_creditor_name_3
+ notification_account_owner_contact_details_name:notification_account_owner_contact_details_name_1
+ receiving_agent_name:[receiving_agent_name_2
+ receiving_agent_name_1]
+ invoicee_name:invoicee_name_1
+ sender_name:sender_name_1
+ notification_account_owner_name:notification_account_owner_name_1
+ related_remittance_information_address_name:related_remittance_information_address_name_1
+ province_of_birth:province_of_birth
+ identification:Elton John Text identification identification
+ invoicer_contact_details_name:invoicer_contact_details_name_1
+ receiver_contact_details_name:receiver_contact_details_name_1
+ initiating_party_contact_details_name:initiating_party_contact_details_name_1
+ additional_remittance_information:additional_remittance_information
+ notification_account_name:notification_account_name_1
+ related_party_debtor_acc_name:related_party_debtor_acc_name_1
+ delivering_agent_name:[delivering_agent_name_2
+ delivering_agent_name_1]
+ creditor_agent_branch_name:creditor_agent_branch_name_1
+ instruction_information:Instruction_Information
+ debtor_agent_name:[debtor_agent_name_2
+ debtor_agent_name_1]
+ issuing_agent_name:[issuing_agent_name_2
+ issuing_agent_name_1]
+ ultimate_debtor_authorisation_name:ultimate_debtor_authorisation_name_1
+ remittance_garnish_adm_contact_details_name:remittance_garnish_adm_contact_details_name_1
+ debtor_name:debtor_name_1
+ instructed_agent_name:[instructed_agent_name_2
+ instructed_agent_name_1]
+ instruction_for_debtor_agent:Instruction_For_Debtor_Agent
+ proprietary_name:proprietary_name_3
+ mti:BkToCstmrDbtCdtNtfctn
+ invoicee_contact_details_name:invoicee_contact_details_name_1
+ creditor_agent_name:creditor_agent_name_1
+ proprietary_agent_name:[proprietary_agent_name_2
+ proprietary_agent_name_1]
+ proprietary_contact_details_name:proprietary_contact_details_name_1
+ ultimate_debtor_contact_details_name:ultimate_debtor_contact_details_name_1
+ remittance_garnishee_contact_details_name:remittance_garnishee_contact_details_name_1
+ remittance_originator_contact_details_name:remittance_originator_contact_details_name_1
+ prepaid_account_name:prepaid_account_name_1
+ remittance_garnish_adm_name:remittance_garnish_adm_name_1
+ remittance_garnishee_name:remittance_garnishee_name_1
+ instructing_agent_name:[instructing_agent_name_2
+ instructing_agent_name_1]
+ orgunit_isp_madrid_mx:FALSE
+ initiating_party_name:initiating_party_name_3
+ safe_keeping_account_name:safe_keeping_account_name_1
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ signature:signature
+ trading_party_name:trading_party_name_3
+ description:description
+ ultimate_debtor_name:ultimate_debtor_name_3
+ is_mx_payment:FALSE
+ ultimate_creditor_contact_details_name:ultimate_creditor_contact_details_name_1
+ electronic_address:electronic_address
+ orgunits_note_18:FALSE
+ debtor_contact_details_name:debtor_contact_details_name_1
+ additional_notification_information:additional_notification_information
+ settlement_place_name:[settlement_place_name_2
+ settlement_place_name_1]
+ unstructured:unstructured
+ country_of_birth:country_of_birth
+ creditor_name:creditor_name_1
+ related_account_name:related_account_name_1
+ receiver_name:receiver_name_1
+ trading_party_contact_details_name:trading_party_contact_details_name_1
+ direction:O
+ intermediary_agent_name:[intermediary_agent_name_2
+ intermediary_agent_name_1
+ intermediary_agent_name_4
+ intermediary_agent_name_3
+ intermediary_agent_name_6
+ intermediary_agent_name_5]
+ remittance_originator_name:remittance_originator_name_1
+ address_line:Address random street address_line
+ invoicer_name:invoicer_name_1
+ creditor_account_name:creditor_account_name_1
+ creditor_contact_details_name:creditor_contact_details_name_1
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ debtor_authorisation_name:[debtor_authorisation_name_1
+ debtor_authorisation_name_2]
+ sender_branch_name:sender_branch_name_1
+ additional_information:additional_information
+ additional_transaction_information:additional_transaction_information
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ additional_entry_information:additional_entry_information
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.054.001.12
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Coffee.ID
+ Entry Reference
+ USD
+ 29.01
+ CRDT
+ Some property
+ Custom property
+ Msome textM
+ Tippo Uno
+ POST
+ CdOrPrtryPrtryPrtry:)]}
+  And I read the swift message from file "testFiles/mxpaths/camt054/message2_2.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{ultimate_creditor_name:[ultimate_creditor_name_2
+ ultimate_creditor_name_1]
+ notification_account_owner_contact_details_name:notification_account_owner_contact_details_name_1
+ receiving_agent_name:[receiving_agent_name_2
+ receiving_agent_name_1]
+ invoicee_name:invoicee_name_1
+ sender_name:sender_name_1
+ notification_account_owner_name:notification_account_owner_name_1
+ related_remittance_information_address_name:related_remittance_information_address_name_1
+ province_of_birth:province_of_birth
+ identification:Elton John Text identification identification
+ invoicer_contact_details_name:invoicer_contact_details_name_1
+ receiver_contact_details_name:receiver_contact_details_name_1
+ additional_remittance_information:additional_remittance_information
+ notification_account_name:notification_account_name_1
+ related_party_debtor_acc_name:related_party_debtor_acc_name_1
+ delivering_agent_name:[delivering_agent_name_2
+ delivering_agent_name_1]
+ creditor_agent_branch_name:creditor_agent_branch_name_1
+ instruction_information:Instruction_Information
+ debtor_agent_name:[debtor_agent_name_4
+ debtor_agent_name_3
+ debtor_agent_name_2
+ debtor_agent_name_1]
+ issuing_agent_name:[issuing_agent_name_2
+ issuing_agent_name_1]
+ ultimate_debtor_authorisation_name:ultimate_debtor_authorisation_name_1
+ remittance_garnish_adm_contact_details_name:remittance_garnish_adm_contact_details_name_1
+ instructed_agent_name:[instructed_agent_name_2
+ instructed_agent_name_1]
+ instruction_for_debtor_agent:Instruction_For_Debtor_Agent
+ proprietary_name:[proprietary_name_2
+ proprietary_name_1]
+ mti:BkToCstmrDbtCdtNtfctn
+ invoicee_contact_details_name:invoicee_contact_details_name_1
+ creditor_agent_name:[creditor_agent_name_3
+ creditor_agent_name_2
+ creditor_agent_name_1]
+ proprietary_agent_name:[proprietary_agent_name_2
+ proprietary_agent_name_1]
+ remittance_garnishee_contact_details_name:remittance_garnishee_contact_details_name_1
+ remittance_originator_contact_details_name:remittance_originator_contact_details_name_1
+ prepaid_account_name:prepaid_account_name_1
+ remittance_garnish_adm_name:remittance_garnish_adm_name_1
+ remittance_garnishee_name:remittance_garnishee_name_1
+ instructing_agent_name:[instructing_agent_name_2
+ instructing_agent_name_1]
+ orgunit_isp_madrid_mx:FALSE
+ initiating_party_name:[initiating_party_name_2
+ initiating_party_name_1]
+ safe_keeping_account_name:safe_keeping_account_name_1
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ signature:signature
+ trading_party_name:[trading_party_name_2
+ trading_party_name_1]
+ description:description
+ ultimate_debtor_name:[ultimate_debtor_name_2
+ ultimate_debtor_name_1]
+ is_mx_payment:FALSE
+ electronic_address:electronic_address
+ orgunits_note_18:FALSE
+ additional_notification_information:additional_notification_information
+ settlement_place_name:[settlement_place_name_2
+ settlement_place_name_1]
+ unstructured:unstructured
+ country_of_birth:country_of_birth
+ related_account_name:related_account_name_1
+ receiver_name:receiver_name_1
+ direction:O
+ intermediary_agent_name:[intermediary_agent_name_2
+ intermediary_agent_name_1
+ intermediary_agent_name_4
+ intermediary_agent_name_3
+ intermediary_agent_name_6
+ intermediary_agent_name_5]
+ remittance_originator_name:remittance_originator_name_1
+ address_line:Address random street address_line
+ invoicer_name:invoicer_name_1
+ creditor_account_name:creditor_account_name_1
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ debtor_authorisation_name:[debtor_authorisation_name_1
+ debtor_authorisation_name_2]
+ sender_branch_name:sender_branch_name_1
+ additional_information:additional_information
+ additional_transaction_information:additional_transaction_information
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ additional_entry_information:additional_entry_information
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.054.001.12
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Coffee.ID
+ Entry Reference
+ USD
+ 29.01
+ CRDT
+ Some property
+ Custom property
+ Msome textM
+ Tippo Uno
+ POST
+ CdOrPrtryPrtryPrtry:)]}
+  And I read the swift message from file "testFiles/mxpaths/camt056/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{debtor_agent_iban:IR00000000000000000000
+ ultimate_creditor_name:[ultimate_creditor_name_1
+ ultimate_creditor_name_2]
+ instructing_reimbursement_agent_iban:IR00000000000000000000
+ invoicee_name:[invoicee_name_1
+ invoicee_name_2]
+ debtor_account_name:debtor_account_name_1
+ province_of_birth:province_of_birth
+ identification:CaseAssignment Id Case identification Identification f case Identification of case Id identification
+ garnishee_name:[garnishee_name_1
+ garnishee_name_2]
+ additional_remittance_information:additional_remittance_information
+ creditor_schema_name:[creditor_schema_name_1
+ creditor_schema_name_2]
+ debtor_agent_name:[debtor_agent_name_3
+ debtor_agent_name_4]
+ debtor_name:[debtor_name_1
+ debtor_name_2
+ debtor_name_3
+ debtor_name_4]
+ creditor_agent_iban:IR00000000000000000000
+ mti:FIToFIPmtCxlReq
+ creditor_agent_name:[creditor_agent_name_1
+ creditor_agent_name_2]
+ creditor_agent_account_name:[creditor_agent_account_name_1
+ creditor_agent_account_name_2]
+ instructing_reimbursement_agent_name:[instructing_reimbursement_agent_name_1
+ instructing_reimbursement_agent_name_2
+ instructing_reimbursement_agent_name_3]
+ orgunit_isp_madrid_mx:FALSE
+ debtor_iban:IR00000000000000000000
+ settlement_account_iban:IR00000000000000000000
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ 3rd_reimbursement_agent_iban:IR00000000000000000000
+ description:description
+ ultimate_debtor_name:[ultimate_debtor_name_1
+ ultimate_debtor_name_2]
+ is_mx_payment:FALSE
+ instructed_reimbursement_agent_iban:IR00000000000000000000
+ 3rd_reimbursement_agent_name:[3rd_reimbursement_agent_name_1
+ 3rd_reimbursement_agent_name_2
+ 3rd_reimbursement_agent_name_3]
+ assignee_name:[assignee_name_1
+ assignee_name_2
+ assignee_name_5
+ assignee_name_6]
+ orgunits_note_18:FALSE
+ originator_name:[originator_name_1
+ originator_name_2
+ originator_name_3
+ originator_name_4]
+ unstructured:unstructured
+ country_of_birth:country_of_birth
+ creditor_name:[creditor_name_1
+ creditor_name_2]
+ instructed_reimbursement_agent_name:[instructed_reimbursement_agent_name_1
+ instructed_reimbursement_agent_name_2
+ instructed_reimbursement_agent_name_3]
+ creditor_iban:IR00000000000000000000
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ settlement_account_name:settlement_account_name_1
+ direction:O
+ address_line:address_line
+ invoicer_name:[invoicer_name_1
+ invoicer_name_2]
+ garnishment_administrator_name:[garnishment_administrator_name_1
+ garnishment_administrator_name_2]
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ assigner_name:[assigner_name_1
+ assigner_name_2
+ assigner_name_5
+ assigner_name_6]
+ is_mx_payment_armament:FALSE
+ additional_information:additional_information
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ creator_name:[creator_name_1
+ creator_name_2
+ creator_name_5
+ creator_name_6
+ creator_name_9
+ creator_name_10]
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.056.001.11
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Original Msg Identifier
+ Original Msg Name Identifier
+ CLRG
+ Mandate Identification
+ Property
+ address_line]}
+  And I read the swift message from file "testFiles/mxpaths/camt056/message2_2.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{debtor_agent_iban:IR00000000000000000000
+ ultimate_creditor_name:[ultimate_creditor_name_3
+ ultimate_creditor_name_4]
+ instructing_reimbursement_agent_iban:IR00000000000000000000
+ invoicee_name:[invoicee_name_1
+ invoicee_name_2]
+ debtor_account_name:debtor_account_name_1
+ province_of_birth:province_of_birth
+ identification:CaseAssignment Id Case identification Identification f case Identification of case Id identification
+ garnishee_name:[garnishee_name_1
+ garnishee_name_2]
+ additional_remittance_information:additional_remittance_information
+ creditor_schema_name:[creditor_schema_name_1
+ creditor_schema_name_2]
+ debtor_agent_name:[debtor_agent_name_1
+ debtor_agent_name_2
+ debtor_agent_name_3
+ debtor_agent_name_4]
+ debtor_name:[debtor_name_1
+ debtor_name_2]
+ creditor_agent_iban:IR00000000000000000000
+ mti:FIToFIPmtCxlReq
+ creditor_agent_name:[creditor_agent_name_1
+ creditor_agent_name_2
+ creditor_agent_name_3
+ creditor_agent_name_4]
+ creditor_agent_account_name:[creditor_agent_account_name_1
+ creditor_agent_account_name_2]
+ instructing_reimbursement_agent_name:[instructing_reimbursement_agent_name_1
+ instructing_reimbursement_agent_name_2
+ instructing_reimbursement_agent_name_3]
+ orgunit_isp_madrid_mx:FALSE
+ debtor_iban:IR00000000000000000000
+ settlement_account_iban:IR00000000000000000000
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ 3rd_reimbursement_agent_iban:IR00000000000000000000
+ description:description
+ ultimate_debtor_name:[ultimate_debtor_name_3
+ ultimate_debtor_name_4]
+ is_mx_payment:FALSE
+ instructed_reimbursement_agent_iban:IR00000000000000000000
+ 3rd_reimbursement_agent_name:[3rd_reimbursement_agent_name_1
+ 3rd_reimbursement_agent_name_2
+ 3rd_reimbursement_agent_name_3]
+ assignee_name:[assignee_name_3
+ assignee_name_4
+ assignee_name_5
+ assignee_name_6]
+ orgunits_note_18:FALSE
+ originator_name:[originator_name_1
+ originator_name_2
+ originator_name_3
+ originator_name_4]
+ unstructured:unstructured
+ country_of_birth:country_of_birth
+ instructed_reimbursement_agent_name:[instructed_reimbursement_agent_name_1
+ instructed_reimbursement_agent_name_2
+ instructed_reimbursement_agent_name_3]
+ creditor_iban:IR00000000000000000000
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ settlement_account_name:settlement_account_name_1
+ direction:O
+ address_line:address_line
+ invoicer_name:[invoicer_name_1
+ invoicer_name_2]
+ garnishment_administrator_name:[garnishment_administrator_name_1
+ garnishment_administrator_name_2]
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ assigner_name:[assigner_name_3
+ assigner_name_4
+ assigner_name_5
+ assigner_name_6]
+ is_mx_payment_armament:FALSE
+ additional_information:additional_information
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ creator_name:[creator_name_3
+ creator_name_4
+ creator_name_7
+ creator_name_8
+ creator_name_11
+ creator_name_12]
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.056.001.11
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Original Msg Identifier
+ Original Msg Name Identifier
+ CLRG
+ Mandate Identification
+ Property]}
+  And I read the swift message from file "testFiles/mxpaths/camt057/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ signature:signature
+ msg_sender_name:[msg_sender_name_1
+ msg_sender_name_2]
+ description:description
+ ultimate_debtor_name:ultimate_debtor_name_1
+ is_mx_payment:FALSE
+ invoicee_name:[invoicee_name_1
+ invoicee_name_2]
+ related_account_iban:IR00000000000000000000
+ electronic_address:electronic_address
+ account_iban:IR00000000000000000000
+ province_of_birth:province_of_birth
+ identification:Notification identifier Id of item identification
+ orgunits_note_18:FALSE
+ garnishee_name:[garnishee_name_1
+ garnishee_name_2]
+ additional_remittance_information:additional_remittance_information
+ account_owner_name:[account_owner_name_1
+ account_owner_name_2
+ account_owner_name_5
+ account_owner_name_6]
+ additional_notification_information:additional_notification_information
+ account_name:[account_name_1
+ account_name_2]
+ unstructured:unstructured
+ country_of_birth:country_of_birth
+ related_account_name:[related_account_name_1
+ related_account_name_2]
+ garnishment_admin_name:[garnishment_admin_name_1
+ garnishment_admin_name_2]
+ instruction_information:Instruction_Information
+ debtor_agent_name:[debtor_agent_name_1
+ debtor_agent_name_2
+ debtor_agent_name_3
+ debtor_agent_name_4]
+ direction:O
+ intermediary_agent_name:[intermediary_agent_name_1
+ intermediary_agent_name_2
+ intermediary_agent_name_3
+ intermediary_agent_name_4]
+ debtor_name:[debtor_name_1
+ debtor_name_2
+ debtor_name_5
+ debtor_name_6
+ debtor_name_9]
+ address_line:Marcowa Wola address_line
+ instruction_for_debtor_agent:Instruction_For_Debtor_Agent
+ invoicer_name:[invoicer_name_1
+ invoicer_name_2]
+ mti:NtfctnToRcv
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ acct_servicer_name:[acct_servicer_name_1
+ acct_servicer_name_2
+ acct_servicer_name_3
+ acct_servicer_name_4]
+ additional_information:additional_information
+ additional_transaction_information:additional_transaction_information
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ remittance_information_name:remittance_information_name_1
+ additional_entry_information:additional_entry_information
+ orgunit_isp_madrid_mx:FALSE
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.057.001.08
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Id grphdr
+ USD
+ 1024.64
+ EMAL
+ Property]}
+  And I read the swift message from file "testFiles/mxpaths/camt057/message2_2.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ signature:signature
+ msg_sender_name:[msg_sender_name_3
+ msg_sender_name_4]
+ description:description
+ ultimate_debtor_name:ultimate_debtor_name_1
+ is_mx_payment:FALSE
+ invoicee_name:[invoicee_name_1
+ invoicee_name_2]
+ related_account_iban:IR00000000000000000000
+ electronic_address:electronic_address
+ account_iban:IR00000000000000000000
+ province_of_birth:province_of_birth
+ identification:Notification identifier Id of item identification
+ orgunits_note_18:FALSE
+ garnishee_name:[garnishee_name_1
+ garnishee_name_2]
+ additional_remittance_information:additional_remittance_information
+ account_owner_name:[account_owner_name_3
+ account_owner_name_4
+ account_owner_name_7
+ account_owner_name_8]
+ additional_notification_information:additional_notification_information
+ account_name:[account_name_1
+ account_name_2]
+ unstructured:unstructured
+ country_of_birth:country_of_birth
+ related_account_name:[related_account_name_1
+ related_account_name_2]
+ garnishment_admin_name:[garnishment_admin_name_1
+ garnishment_admin_name_2]
+ instruction_information:Instruction_Information
+ debtor_agent_name:[debtor_agent_name_1
+ debtor_agent_name_2
+ debtor_agent_name_3
+ debtor_agent_name_4]
+ direction:O
+ intermediary_agent_name:[intermediary_agent_name_1
+ intermediary_agent_name_2
+ intermediary_agent_name_3
+ intermediary_agent_name_4]
+ debtor_name:[debtor_name_3
+ debtor_name_4
+ debtor_name_7
+ debtor_name_8
+ debtor_name_9]
+ address_line:Marcowa Wola address_line
+ instruction_for_debtor_agent:Instruction_For_Debtor_Agent
+ invoicer_name:[invoicer_name_1
+ invoicer_name_2]
+ mti:NtfctnToRcv
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ acct_servicer_name:[acct_servicer_name_1
+ acct_servicer_name_2
+ acct_servicer_name_3
+ acct_servicer_name_4]
+ additional_information:additional_information
+ additional_transaction_information:additional_transaction_information
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ remittance_information_name:remittance_information_name_1
+ additional_entry_information:additional_entry_information
+ orgunit_isp_madrid_mx:FALSE
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.057.001.08
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Id grphdr
+ USD
+ 1024.64
+ EMAL
+ Property]}
+  And I read the swift message from file "testFiles/mxpaths/camt105/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{address_line:address_line
+ charges_account_owner_name:[charges_account_owner_name_1
+ charges_account_owner_name_2
+ charges_account_owner_name_3
+ charges_account_owner_name_4]
+ mti:ChrgsPmtNtfctn
+ is_eu_country_mx:FALSE
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ is_mx_payment:FALSE
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ charge_requestor_name:[charge_requestor_name_1
+ charge_requestor_name_2
+ charge_requestor_name_3
+ charge_requestor_name_4]
+ additional_information:additional_information
+ debtor_agent_acc_iban:IR00000000000000000000
+ identification:identification
+ orgunits_note_18:FALSE
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ charges_account_name:[charges_account_name_1
+ charges_account_name_2]
+ orgunit_isp_madrid_mx:FALSE
+ instruction_information:instruction_information
+ debtor_agent_name:[debtor_agent_name_1
+ debtor_agent_name_2
+ debtor_agent_name_3]
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.105.001.02
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message Id
+ Some id
+ PLN
+ 22.50]
+ direction:O}
+  And I read the swift message from file "testFiles/mxpaths/camt105/message2_2.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{address_line:address_line
+ charges_account_owner_name:[charges_account_owner_name_1
+ charges_account_owner_name_2
+ charges_account_owner_name_5
+ charges_account_owner_name_6
+ charges_account_owner_name_7
+ charges_account_owner_name_8]
+ mti:ChrgsPmtNtfctn
+ is_eu_country_mx:FALSE
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ is_mx_payment:FALSE
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ charge_requestor_name:[charge_requestor_name_1
+ charge_requestor_name_2
+ charge_requestor_name_5
+ charge_requestor_name_6]
+ additional_information:additional_information
+ debtor_agent_acc_iban:IR00000000000000000000
+ identification:identification
+ orgunits_note_18:FALSE
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ charges_account_name:[charges_account_name_1
+ charges_account_name_3
+ charges_account_name_4]
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ orgunit_isp_madrid_mx:FALSE
+ instruction_information:instruction_information
+ debtor_agent_name:[debtor_agent_name_4
+ debtor_agent_name_5]
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.105.001.02
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message Id
+ Message id
+ GBP
+ 123.99]
+ direction:O}
+  And I read the swift message from file "testFiles/mxpaths/camt105/message2_3.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{address_line:address_line
+ charges_account_owner_name:[charges_account_owner_name_1
+ charges_account_owner_name_2
+ charges_account_owner_name_9
+ charges_account_owner_name_10
+ charges_account_owner_name_11
+ charges_account_owner_name_12]
+ mti:ChrgsPmtNtfctn
+ is_eu_country_mx:FALSE
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ is_mx_payment:FALSE
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ charge_requestor_name:[charge_requestor_name_1
+ charge_requestor_name_2
+ charge_requestor_name_7
+ charge_requestor_name_8]
+ additional_information:additional_information
+ debtor_agent_acc_iban:IR00000000000000000000
+ identification:Property identification identification
+ orgunits_note_18:FALSE
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ charges_account_name:[charges_account_name_1
+ charges_account_name_5
+ charges_account_name_6]
+ debtor_agent_acc_name:debtor_agent_acc_name_2
+ orgunit_isp_madrid_mx:FALSE
+ instruction_information:instruction_information
+ debtor_agent_name:[debtor_agent_name_6
+ debtor_agent_name_7]
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.105.001.02
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message Id
+ Message id
+ USD
+ 312.12]
+ direction:O}
+  And I read the swift message from file "testFiles/mxpaths/camt106/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{address_line:address_line
+ mti:ChrgsPmtReq
+ is_eu_country_mx:FALSE
+ charges_agent_name:[charges_agent_name_1
+ charges_agent_name_2
+ charges_agent_name_3
+ charges_agent_name_4]
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ is_mx_payment:FALSE
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ charge_requestor_name:[charge_requestor_name_1
+ charge_requestor_name_2
+ charge_requestor_name_3
+ charge_requestor_name_4]
+ additional_information:additional_information
+ debtor_agent_acc_iban:IR00000000000000000000
+ identification:identification
+ orgunits_note_18:FALSE
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ orgunit_isp_madrid_mx:FALSE
+ instruction_information:instruction_information
+ charges_agent_account_name:[charges_agent_account_name_1
+ charges_agent_account_name_2]
+ debtor_agent_name:[debtor_agent_name_1
+ debtor_agent_name_2
+ debtor_agent_name_3]
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.106.001.02
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message identification
+ Message in the bottle
+ RUB
+ 123000.12
+ additional_entry_information
+ additional_notification_information
+ additional_transaction_information
+ additional_remittance_information
+ AnyBIC
+ city_of_birth
+ country_of_birth
+ country_of_residence
+ description
+ electronic_address
+ instruction_for_debtor_agent
+ ISIN
+ province_of_birth
+ signature
+ unstructured]
+ direction:O}
+  And I read the swift message from file "testFiles/mxpaths/camt106/message2_2.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{mti:ChrgsPmtReq
+ is_eu_country_mx:FALSE
+ charges_agent_name:[charges_agent_name_1
+ charges_agent_name_2
+ charges_agent_name_5
+ charges_agent_name_6
+ charges_agent_name_7
+ charges_agent_name_8]
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ is_mx_payment:FALSE
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ charge_requestor_name:[charge_requestor_name_1
+ charge_requestor_name_2
+ charge_requestor_name_5
+ charge_requestor_name_6]
+ debtor_agent_acc_iban:IR00000000000000000000
+ orgunits_note_18:FALSE
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ orgunit_isp_madrid_mx:FALSE
+ charges_agent_account_name:[charges_agent_account_name_1
+ charges_agent_account_name_3
+ charges_agent_account_name_4]
+ debtor_agent_name:[debtor_agent_name_4
+ debtor_agent_name_5]
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.106.001.02
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message identification
+ NOK
+ 14.22]
+ direction:O}
+  And I read the swift message from file "testFiles/mxpaths/camt106/message2_3.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{mti:ChrgsPmtReq
+ is_eu_country_mx:FALSE
+ charges_agent_name:[charges_agent_name_1
+ charges_agent_name_2
+ charges_agent_name_9
+ charges_agent_name_10
+ charges_agent_name_11
+ charges_agent_name_12]
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ is_mx_payment:FALSE
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ charge_requestor_name:[charge_requestor_name_1
+ charge_requestor_name_2
+ charge_requestor_name_7
+ charge_requestor_name_8]
+ debtor_agent_acc_iban:IR00000000000000000000
+ identification:Type property
+ orgunits_note_18:FALSE
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ debtor_agent_acc_name:debtor_agent_acc_name_2
+ orgunit_isp_madrid_mx:FALSE
+ charges_agent_account_name:[charges_agent_account_name_1
+ charges_agent_account_name_5
+ charges_agent_account_name_6]
+ debtor_agent_name:[debtor_agent_name_6
+ debtor_agent_name_7]
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.106.001.02
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message identification
+ Message id
+ USD
+ 0.12]
+ direction:O}
+  And I read the swift message from file "testFiles/mxpaths/camt107/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{payer_acc_name:payer_account_name_1
+ is_eu_country_mx:FALSE
+ country_of_residence:bar
+ drawer_agent_acc_name:drawer_agent_acc_name_1
+ payer_contact_details_name:payer_contact_details_name_1
+ is_mx_payment:FALSE
+ province_of_birth:bar
+ identification:bar
+ orgunits_note_18:FALSE
+ payee_acc_name:payee_acc_name_1
+ country_of_birth:bar
+ direction:O
+ address_line:bar
+ mti:ChqPresntmntNtfctn
+ payer_account_name:payer_account_name_1
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ drawer_agent_name:[drawer_agent_name_1
+ drawer_agent_name_2]
+ payee_contact_details_name:payee_contact_details_name_1
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ payee_name:payee_name_1
+ payer_bic11:HBUKGB4106W
+ orgunit_isp_madrid_mx:FALSE
+ payee_bic11:HBUKGB4106W
+ payer_name:payer_name_1
+ city_of_birth:bar
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.107.001.02
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message Id
+ 1
+ 2023-07-07
+ NOK
+ 7.11]}
+  And I read the swift message from file "testFiles/mxpaths/camt998/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{mti:CshMgmtPrtryMsg
+ is_eu_country_mx:FALSE
+ data:data_1
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ is_mx_payment:FALSE
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ orgunits_note_18:FALSE
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ orgunit_isp_madrid_mx:FALSE
+ other_field_values:[Parisian Bank
+ Behdad
+ camt.998.001.03
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Tptp]
+ direction:O}
+  And I read the swift message from file "testFiles/mxpaths/head001/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{mti:PmtRtr
+ is_eu_country_mx:FALSE
+ header_msg_id:A
+ is_mx_payment:FALSE
+ orgunit_isp_head_office:FALSE
+ sender_name:sender_name_1
+ is_mx_payment_armament:FALSE
+ sender_contact_details_name:sender_contact_details_name_1
+ additional_information:Additional information
+ receiver_contact_details_name:receiver_contact_details_name_1
+ orgunits_note_18:FALSE
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ receiver_name:receiver_name_1
+ orgunit_isp_madrid_mx:FALSE
+ other_field_values:[UTF-8
+ A
+ 2023-07-07T09:47:05.842+08:00
+ Message id
+ 1
+ COVE]
+ direction:O}
+  And I read the swift message from file "testFiles/mxpaths/head001/message2_2.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{related_sender_name:Related From Organization
+ is_eu_country_mx:FALSE
+ country_of_residence:US
+ is_mx_payment:FALSE
+ sender_name:Organization Name
+ sender_contact_details_name:Contact Name
+ province_of_birth:Province of Birth
+ identification:ABCD Organisation ID Person ID OtherContactID EFGH Fin Other ID Branch ID IJKL LMNO Market Practice ID
+ receiver_contact_details_name:Receiver details contact name
+ related_sender_branch_name:Branch related name
+ orgunits_note_18:FALSE
+ country_of_birth:US
+ receiver_name:Recipient Organization
+ direction:O
+ address_line:Department Sub Department Street Name 1234 Building Name Floor Post Box Room Postal Code Town Name Town Location Name District Name Country Subdivision US Address Line 1 Address Line 2 Contact Department Fin Department Fin Sub Department Fin Street 4321 Fin Building Fin Floor Fin Box Fin Room Fin Postal Fin Town Fin Location Fin District Fin Subdivision Fin Address Line 1 Fin Address Line 2 Branch Department Branch Sub Department Branch Street 5678 Branch Building Branch Floor Branch Box Branch Room Branch Postal Branch Town Branch Location Branch District Branch Subdivision Branch Address Line 1 Branch Address Line 2
+ mti:PmtRtr
+ related_receiver_branch_name:Branch to related name
+ related_sender_contact_details_name:Related from ctctdtlsnm
+ header_msg_id:Business Message Identifier
+ related_receiver_financial_institution_name:Fi rel to name
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ sender_branch_name:Branch Name
+ sender_financial_institution_name:Financial Institution Name
+ receiver_branch_name:Branch Name
+ related_receiver_name:Related to Organization
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ related_sender_financial_institution_name:Fi rel name
+ receiver_financial_institution_name:Financial Institution Name
+ related_receiver_contact_details_name:Related to ctctdtlsnm
+ orgunit_isp_madrid_mx:FALSE
+ city_of_birth:City of Birth
+ other_field_values:[UTF-8
+ ADDR
+ Issuer Name
+ Scheme Name
+ Care Of
+ Unit Number
+ 1
+ Proprietary Scheme Name
+ Organisational Issuer
+ 1980-01-01
+ 2
+ Proprietary Scheme Name for Person
+ Person Issuer
+ MADM
+ +1-555-555-5555
+ http://contacturl.com
+ contact@example.com
+ Business
+ Job Title
+ Responsibility
+ Chanl
+ MAIL
+ 123
+ Clearing System Name
+ Member ID
+ HOME
+ FinIssuer
+ FinScheme
+ Fin Unit
+ 3
+ Proprietary Scheme
+ Fin Issuer
+ DLVY
+ BranchIssuer
+ BranchScheme
+ Branch Unit
+ MBOX
+ Recipient Issuer
+ Recipient Scheme
+ Message Definition Identifier
+ Business Service
+ Registry
+ 2023-10-11T15:00:00
+ 2023-10-12T15:00:00
+ COPY
+ false
+ NORM
+ Related BizMsgIdr
+ Related MsgDefIdr
+ 2023-10-10T10:00:00
+ Message id
+ 2023-07-07T09:47:05.842+08:00
+ COVE]}
+  And I read the swift message from file "testFiles/mxpaths/pacs003/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{interbank_settlement_currency:[USD
+ NOK]
+ charges_agent_name:[charges_agent_name_1
+ charges_agent_name_2]
+ remittance_tax_ultimate_debtor_authorization:remittance_tax_ultimate_debtor_authorization_1
+ ultimate_creditor_name:ultimate_creditor_name_1
+ invoicee_name:invoicee_name_1
+ debtor_account_name:debtor_account_name_1
+ province_of_birth:province_of_birth
+ identification:identification
+ invoicer_contact_details_name:invoicer_contact_details_name_1
+ garnishee_name:[garnishee_name_1
+ garnishee_name_2]
+ additional_remittance_information:additional_remittance_information
+ creditor_schema_name:[creditor_schema_name_1
+ creditor_schema_name_2]
+ remittance_location_name:remittance_location_name_1
+ instruction_information:instruction_information
+ debtor_agent_name:[debtor_agent_name_1
+ debtor_agent_name_2]
+ debtor_name:debtor_name_1
+ instructed_agent_name:[instructed_agent_name_2
+ instructed_agent_name_1
+ instructed_agent_name_4
+ instructed_agent_name_3]
+ instruction_for_debtor_agent:instruction_for_debtor_agent
+ mti:FIToFICstmrDrctDbt
+ remittance_tax_debtor_authorization:remittance_tax_debtor_authorization_1
+ original_creditor_agent_acc_name:original_creditor_agent_acc_name_1
+ invoicee_contact_details_name:invoicee_contact_details_name_1
+ creditor_agent_name:[creditor_agent_name_1
+ creditor_agent_name_2]
+ creditor_agent_account_name:creditor_agent_account_name_1
+ ultimate_debtor_contact_details_name:ultimate_debtor_contact_details_name_1
+ original_debtor_acc_name:original_debtor_acc_name_1
+ original_debtor_agent_name:[original_debtor_agent_name_1
+ original_debtor_agent_name_2]
+ initiator_name:initiator_name_1
+ instructing_agent_name:[instructing_agent_name_2
+ instructing_agent_name_1
+ instructing_agent_name_4
+ instructing_agent_name_3]
+ orgunit_isp_madrid_mx:FALSE
+ original_creditor_agent_name:[original_creditor_agent_name_1
+ original_creditor_agent_name_2]
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ signature:signature
+ description:description
+ ultimate_debtor_name:ultimate_debtor_name_1
+ is_mx_payment:FALSE
+ ultimate_creditor_contact_details_name:ultimate_creditor_contact_details_name_1
+ electronic_address:electronic_address
+ orgunits_note_18:FALSE
+ debtor_contact_details_name:debtor_contact_details_name_1
+ unstructured:unstructured
+ country_of_birth:country_of_birth
+ creditor_name:creditor_name_1
+ initiator_contact_details_name:initiator_contact_details_name_1
+ original_creditor_schema_name:original_creditor_schema_name_1
+ regulatory_reporting_authority_name:regulatory_reporting_authority_name_1
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ garnishment_admin_name:garnishment_admin_name_1
+ settlement_account_name:settlement_account_name_1
+ intermediary_agent_account_name:[intermediary_agent_account_name_1
+ intermediary_agent_account_name_2
+ intermediary_agent_account_name_3]
+ direction:O
+ intermediary_agent_name:[intermediary_agent_name_1
+ intermediary_agent_name_4
+ intermediary_agent_name_2
+ intermediary_agent_name_5
+ intermediary_agent_name_3
+ intermediary_agent_name_6]
+ original_debtor_name:[original_debtor_name_1
+ original_debtor_name_2]
+ address_line:Las Vegas address_line
+ invoicer_name:invoicer_name_1
+ creditor_account_name:creditor_account_name_1
+ creditor_contact_details_name:creditor_contact_details_name_1
+ garnishment_administrator_name:garnishment_administrator_name_1
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ additional_information:additional_information
+ original_debtor_agent_acc_name:original_debtor_agent_acc_name_1
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ pacs.003.001.11
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message identification
+ 1
+ 22.10
+ INDA
+ E2EIdentification
+ 10.22
+ CRED
+ PLN
+ 4.99
+ original_creditor_schema_name_2
+ EDIC
+ Property]}
+  And I read the swift message from file "testFiles/mxpaths/pacs004/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{interbank_settlement_currency:[USD
+ NOK]
+ debtor_agent_iban:IR00000000000000000000
+ remittance_tax_ultimate_debtor_authorization:remittance_tax_ultimate_debtor_authorization_1
+ return_reason_info_originator_contact_name:return_reason_info_originator_contact_name_1
+ ultimate_creditor_name:[ultimate_creditor_name_6
+ ultimate_creditor_name_4]
+ instructing_reimbursement_agent_iban:IR00000000000000000000
+ remittance_invoicer_name:[remittance_invoicer_name_2
+ remittance_invoicer_name_1]
+ debtor_account_name:debtor_account_name_1
+ province_of_birth:province_of_birth
+ identification:identification
+ initiating_party_contact_details_name:initiating_party_contact_details_name_1
+ additional_remittance_information:additional_remittance_information
+ instruction_information:instruction_information
+ debtor_agent_name:[debtor_agent_name_8
+ debtor_agent_name_7
+ debtor_agent_name_2
+ debtor_agent_name_6
+ debtor_agent_name_5]
+ original_settlement_account_name:original_settlement_account_name_1
+ instructed_agent_name:[instructed_agent_name_2
+ instructed_agent_name_1]
+ instruction_for_debtor_agent:instruction_for_debtor_agent
+ creditor_agent_iban:IR00000000000000000000
+ mti:PmtRtr
+ remittance_tax_debtor_authorization:remittance_tax_debtor_authorization_1
+ creditor_agent_name:[creditor_agent_name_6
+ creditor_agent_name_5
+ creditor_agent_name_4
+ creditor_agent_name_3]
+ creditor_agent_account_name:creditor_agent_account_name_1
+ instructing_reimbursement_agent_acc_name:[instructing_reimbursement_agent_acc_name_1
+ instructing_reimbursement_agent_acc_name_2]
+ remittance_invoicee_name:[remittance_invoicee_name_2
+ remittance_invoicee_name_1]
+ ultimate_debtor_contact_details_name:[ultimate_debtor_contact_details_name_1
+ ultimate_debtor_contact_details_name_2]
+ chrgs_bearer_agent_name:[chrgs_bearer_agent_name_2
+ chrgs_bearer_agent_name_1]
+ remittance_garnish_adm_name:[remittance_garnish_adm_name_2
+ remittance_garnish_adm_name_1]
+ remittance_garnishee_name:[remittance_garnishee_name_2
+ remittance_garnishee_name_1]
+ instructing_agent_name:[instructing_agent_name_2
+ instructing_agent_name_1]
+ instructing_reimbursement_agent_name:[instructing_reimbursement_agent_name_2
+ instructing_reimbursement_agent_name_1
+ instructing_reimbursement_agent_name_3
+ instructing_reimbursement_agent_name_5
+ instructing_reimbursement_agent_name_4]
+ orgunit_isp_madrid_mx:FALSE
+ debtor_iban:IR00000000000000000000
+ initiating_party_name:initiating_party_name_3
+ settlement_account_iban:IR00000000000000000000
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ 3rd_reimbursement_agent_iban:IR00000000000000000000
+ description:description
+ ultimate_debtor_name:[ultimate_debtor_name_6
+ ultimate_debtor_name_3]
+ is_mx_payment:FALSE
+ instructed_reimbursement_agent_iban:IR00000000000000000000
+ ultimate_creditor_contact_details_name:[ultimate_creditor_contact_details_name_2
+ ultimate_creditor_contact_details_name_1]
+ previous_instructing_agent_name:[previous_instructing_agent_name_5
+ previous_instructing_agent_name_2
+ previous_instructing_agent_name_1
+ previous_instructing_agent_name_3
+ previous_instructing_agent_name_4]
+ 3rd_reimbursement_agent_name:[3rd_reimbursement_agent_name_2
+ 3rd_reimbursement_agent_name_1
+ 3rd_reimbursement_agent_name_4
+ 3rd_reimbursement_agent_name_3]
+ electronic_address:electronic_address
+ credit_party_name:[credit_party_name_2
+ credit_party_name_1]
+ orgunits_note_18:FALSE
+ debtor_contact_details_name:[debtor_contact_details_name_1
+ debtor_contact_details_name_2]
+ additional_notification_information:additional_notification_information
+ header_instd_agent_name:[header_instd_agent_name_2
+ header_instd_agent_name_1]
+ header_instg_agent_name:[header_instg_agent_name_2
+ header_instg_agent_name_1]
+ country_of_birth:country_of_birth
+ creditor_name:[creditor_name_5
+ creditor_name_2
+ creditor_name_1]
+ instructed_reimbursement_agent_name:[instructed_reimbursement_agent_name_1
+ instructed_reimbursement_agent_name_2
+ instructed_reimbursement_agent_name_3
+ instructed_reimbursement_agent_name_4]
+ creditor_iban:IR00000000000000000000
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ settlement_account_name:settlement_account_name_1
+ direction:O
+ intermediary_agent_name:[intermediary_agent_name_6
+ intermediary_agent_name_7
+ intermediary_agent_name_1
+ intermediary_agent_name_3
+ intermediary_agent_name_2
+ intermediary_agent_name_5
+ intermediary_agent_name_4]
+ address_line:address_line
+ creditor_account_name:creditor_account_name_1
+ creditor_contact_details_name:creditor_contact_details_name_1
+ 3rd_reimbursement_agent_acc_name:[3rd_reimbursement_agent_acc_name_1
+ 3rd_reimbursement_agent_acc_name_2]
+ instructed_reimbursement_agent_acc_name:[instructed_reimbursement_agent_acc_name_1
+ instructed_reimbursement_agent_acc_name_2]
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ return_reason_originator_name:[return_reason_originator_name_2
+ return_reason_originator_name_1]
+ additional_information:additional_information
+ additional_transaction_information:additional_transaction_information
+ return_reason_info_originator_name:return_reason_info_originator_name_1
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ additional_entry_information:additional_entry_information
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ pacs.004.001.13
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message identifier
+ 512
+ 19.66
+ INDA
+ Message identification
+ Original message name
+ 23.11
+ NOK
+ 23.10
+ USD
+ 123.11
+ COVE
+ Identifier
+ Property]}
+  And I read the swift message from file "testFiles/mxpaths/pacs004/message2_2.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{interbank_settlement_currency:[USD
+ NOK]
+ debtor_agent_iban:IR00000000000000000000
+ remittance_tax_ultimate_debtor_authorization:remittance_tax_ultimate_debtor_authorization_1
+ return_reason_info_originator_contact_name:return_reason_info_originator_contact_name_1
+ ultimate_creditor_name:[ultimate_creditor_name_1
+ ultimate_creditor_name_5
+ ultimate_creditor_name_3
+ ultimate_creditor_name_2]
+ instructing_reimbursement_agent_iban:IR00000000000000000000
+ remittance_invoicer_name:[remittance_invoicer_name_2
+ remittance_invoicer_name_1]
+ debtor_account_name:debtor_account_name_1
+ province_of_birth:province_of_birth
+ identification:identification
+ additional_remittance_information:additional_remittance_information
+ instruction_information:instruction_information
+ debtor_agent_name:[debtor_agent_name_4
+ debtor_agent_name_3
+ debtor_agent_name_8
+ debtor_agent_name_7
+ debtor_agent_name_1
+ debtor_agent_name_6
+ debtor_agent_name_5]
+ original_settlement_account_name:original_settlement_account_name_1
+ debtor_name:debtor_name_1
+ instructed_agent_name:[instructed_agent_name_2
+ instructed_agent_name_1]
+ instruction_for_debtor_agent:instruction_for_debtor_agent
+ creditor_agent_iban:IR00000000000000000000
+ mti:PmtRtr
+ remittance_tax_debtor_authorization:remittance_tax_debtor_authorization_1
+ creditor_agent_name:[creditor_agent_name_6
+ creditor_agent_name_5
+ creditor_agent_name_4
+ creditor_agent_name_3
+ creditor_agent_name_2
+ creditor_agent_name_1]
+ creditor_agent_account_name:creditor_agent_account_name_1
+ instructing_reimbursement_agent_acc_name:[instructing_reimbursement_agent_acc_name_1
+ instructing_reimbursement_agent_acc_name_2]
+ remittance_invoicee_name:[remittance_invoicee_name_2
+ remittance_invoicee_name_1]
+ chrgs_bearer_agent_name:[chrgs_bearer_agent_name_2
+ chrgs_bearer_agent_name_1]
+ remittance_garnish_adm_name:[remittance_garnish_adm_name_2
+ remittance_garnish_adm_name_1]
+ remittance_garnishee_name:[remittance_garnishee_name_2
+ remittance_garnishee_name_1]
+ instructing_agent_name:[instructing_agent_name_2
+ instructing_agent_name_1]
+ instructing_reimbursement_agent_name:[instructing_reimbursement_agent_name_2
+ instructing_reimbursement_agent_name_1
+ instructing_reimbursement_agent_name_3
+ instructing_reimbursement_agent_name_5
+ instructing_reimbursement_agent_name_4]
+ orgunit_isp_madrid_mx:FALSE
+ debtor_iban:IR00000000000000000000
+ initiating_party_name:[initiating_party_name_2
+ initiating_party_name_1]
+ settlement_account_iban:IR00000000000000000000
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ 3rd_reimbursement_agent_iban:IR00000000000000000000
+ description:description
+ ultimate_debtor_name:[ultimate_debtor_name_1
+ ultimate_debtor_name_5
+ ultimate_debtor_name_2
+ ultimate_debtor_name_4]
+ is_mx_payment:FALSE
+ instructed_reimbursement_agent_iban:IR00000000000000000000
+ previous_instructing_agent_name:[previous_instructing_agent_name_2
+ previous_instructing_agent_name_1
+ previous_instructing_agent_name_3
+ previous_instructing_agent_name_4]
+ 3rd_reimbursement_agent_name:[3rd_reimbursement_agent_name_2
+ 3rd_reimbursement_agent_name_1
+ 3rd_reimbursement_agent_name_4
+ 3rd_reimbursement_agent_name_3]
+ electronic_address:electronic_address
+ credit_party_name:[credit_party_name_2
+ credit_party_name_1]
+ orgunits_note_18:FALSE
+ additional_notification_information:additional_notification_information
+ header_instd_agent_name:[header_instd_agent_name_2
+ header_instd_agent_name_1]
+ header_instg_agent_name:[header_instg_agent_name_2
+ header_instg_agent_name_1]
+ country_of_birth:country_of_birth
+ creditor_name:[creditor_name_4
+ creditor_name_3]
+ instructed_reimbursement_agent_name:[instructed_reimbursement_agent_name_1
+ instructed_reimbursement_agent_name_2
+ instructed_reimbursement_agent_name_3
+ instructed_reimbursement_agent_name_4]
+ creditor_iban:IR00000000000000000000
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ settlement_account_name:settlement_account_name_1
+ direction:O
+ intermediary_agent_name:[intermediary_agent_name_6
+ intermediary_agent_name_7
+ intermediary_agent_name_1
+ intermediary_agent_name_3
+ intermediary_agent_name_2
+ intermediary_agent_name_5
+ intermediary_agent_name_4]
+ address_line:address_line
+ creditor_account_name:creditor_account_name_1
+ 3rd_reimbursement_agent_acc_name:[3rd_reimbursement_agent_acc_name_1
+ 3rd_reimbursement_agent_acc_name_2]
+ instructed_reimbursement_agent_acc_name:[instructed_reimbursement_agent_acc_name_1
+ instructed_reimbursement_agent_acc_name_2]
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ return_reason_originator_name:[return_reason_originator_name_2
+ return_reason_originator_name_1]
+ additional_information:additional_information
+ additional_transaction_information:additional_transaction_information
+ return_reason_info_originator_name:return_reason_info_originator_name_1
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ additional_entry_information:additional_entry_information
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ pacs.004.001.13
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message identifier
+ 512
+ 19.66
+ INDA
+ Message identification
+ Original message name
+ 23.11
+ NOK
+ 23.10
+ USD
+ 123.11
+ COVE
+ Identifier
+ Property]}
+  And I read the swift message from file "testFiles/mxpaths/pacs008/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{interbank_settlement_currency:[USD
+ NOK]
+ instructions:[instructions_1
+ instructions_2]
+ charges_agent_name:[charges_agent_name_2
+ charges_agent_name_1]
+ debtor_agent_iban:IR00000000000000000000
+ remittance_tax_ultimate_debtor_authorization:remittance_tax_ultimate_debtor_authorization_1
+ ultimate_creditor_name:[ultimate_creditor_name_2
+ ultimate_creditor_name_1]
+ instructing_reimb_agent_account_name:instructing_reimb_agent_account_name_1
+ invoicee_name:invoicee_name_1
+ debtor_account_name:debtor_account_name_1
+ province_of_birth:province_of_birth
+ identification:Other ID debtor_account_1 debtor_account_2 creditor_account_1 creditor_account_2 identification
+ invoicer_contact_details_name:invoicer_contact_details_name_1
+ debtor_lei:LEI
+ additional_remittance_information:Additional_Remittance_Information
+ remittance_location_name:remittance_location_name_1
+ instruction_information:instructions_1 instructions_2 Instruction_Information
+ debtor_agent_name:[debtor_agent_name_2
+ debtor_agent_name_1]
+ debtor_name:debtor_name_1
+ instructed_reimb_agent_name:[instructed_reimb_agent_name_2
+ instructed_reimb_agent_name_1]
+ instructed_agent_name:[instructed_agent_name_4
+ instructed_agent_name_3
+ instructed_agent_name_2
+ instructed_agent_name_1]
+ instruction_for_debtor_agent:Instruction_For_Debtor_Agent
+ creditor_agent_iban:IR00000000000000000000
+ mti:FIToFICstmrCdtTrf
+ remittance_tax_debtor_authorization:remittance_tax_debtor_authorization_1
+ debtor_building_number:7123
+ creditor_lei:ABCD1234WXYZ6789QW01
+ invoicee_contact_details_name:invoicee_contact_details_name_1
+ ultimate_debtor_lei:ABCD1234WXYZ6789QW01
+ garnishment_administrator_contact_details_name:garnishment_administrator_contact_details_name_1
+ creditor_agent_name:[creditor_agent_name_2
+ creditor_agent_name_1]
+ creditor_agent_account_name:creditor_agent_account_name_1
+ remittance_garnishee_contact_details_name:remittance_garnishee_contact_details_name_1
+ ultimate_creditor_lei:ABCD1234WXYZ6789QW01
+ debtor_address_line:debtor_address_line_1
+ initiator_name:initiator_name_1
+ remittance_garnishee_name:remittance_garnishee_name_1
+ instructing_agent_name:[instructing_agent_name_4
+ instructing_agent_name_3
+ instructing_agent_name_2
+ instructing_agent_name_1]
+ orgunit_isp_madrid_mx:FALSE
+ settlement_account_iban:IR00000000000000000000
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ signature:Signature
+ 3rd_reimbursement_agent_iban:IR00000000000000000000
+ description:description
+ instructed_reimb_agent_account_name:instructed_reimb_agent_account_name_1
+ is_mx_payment:TRUE
+ header_settlement_account_name:header_settlement_account_name_1
+ ultimate_creditor_contact_details_name:[ultimate_creditor_contact_details_name_2
+ ultimate_creditor_contact_details_name_1]
+ previous_instructing_agent_name:[previous_instructing_agent_name_2
+ previous_instructing_agent_name_1
+ previous_instructing_agent_name_4
+ previous_instructing_agent_name_3
+ previous_instructing_agent_name_6
+ previous_instructing_agent_name_5]
+ 3rd_reimbursement_agent_name:[3rd_reimbursement_agent_name_2
+ 3rd_reimbursement_agent_name_1]
+ electronic_address:electronic_address
+ orgunits_note_18:FALSE
+ debtor_contact_details_name:debtor_contact_details_name_1
+ additional_notification_information:Additional_Notification_Information
+ unstructured:unstructured
+ country_of_birth:country_of_birth
+ creditor_name:creditor_name_1
+ intermediary_agent_iban:IR00000000000000000000
+ debtor_address_street:debtor_address_street_1
+ initiator_contact_details_name:initiator_contact_details_name_1
+ regulatory_reporting_authority_name:regulatory_reporting_authority_name_1
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ intermediary_agent_account_name:[intermediary_agent_account_name_1
+ intermediary_agent_account_name_2
+ intermediary_agent_account_name_3]
+ direction:O
+ intermediary_agent_name:[intermediary_agent_name_2
+ intermediary_agent_name_1
+ intermediary_agent_name_4
+ intermediary_agent_name_3
+ intermediary_agent_name_6
+ intermediary_agent_name_5]
+ instructing_reimb_agent_name:[instructing_reimb_agent_name_2
+ instructing_reimb_agent_name_1]
+ address_line:debtor_address_street_1 7123 dbtr_post_1 debtor_town_name_1 PL debtor_address_line_1 Address Line Zgierz address_line
+ invoicer_name:invoicer_name_1
+ creditor_account_name:creditor_account_name_1
+ creditor_contact_details_name:creditor_contact_details_name_1
+ 3rd_reimbursement_agent_acc_name:3rd_reimbursement_agent_acc_name_1
+ garnishment_administrator_name:garnishment_administrator_name_1
+ debtor_city_name:PL
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ debtor_authorisation_name:debtor_authorisation_name_1
+ previous_instructing_agent_acc_name:[previous_instructing_agent_acc_name_1
+ previous_instructing_agent_acc_name_2
+ previous_instructing_agent_acc_name_3]
+ additional_information:Additional_Information
+ debtor_town_name:debtor_town_name_1
+ additional_transaction_information:Additional_Transaction_Information
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ additional_entry_information:Additional_Entry_Information
+ debtor_postalcode:dbtr_post_1
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ pacs.008.001.12
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message id
+ 801
+ 77.16
+ CLRG
+ Payment e2e id
+ 81.90
+ CRED
+ EUR
+ 123.09
+ FAXI
+ Property]}
+  And I read the swift message from file "testFiles/mxpaths/pacs008/message2_2.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{interbank_settlement_currency:[USD
+ NOK]
+ instructions:[instructions_1
+ instructions_2]
+ charges_agent_name:[charges_agent_name_2
+ charges_agent_name_1]
+ debtor_agent_iban:IR00000000000000000000
+ remittance_tax_ultimate_debtor_authorization:remittance_tax_ultimate_debtor_authorization_1
+ ultimate_creditor_name:[ultimate_creditor_name_2
+ ultimate_creditor_name_1]
+ instructing_reimb_agent_account_name:instructing_reimb_agent_account_name_1
+ invoicee_name:invoicee_name_1
+ debtor_account_name:debtor_account_name_1
+ province_of_birth:province_of_birth
+ identification:Identifier debtor_account_2 creditor_account_2 identification
+ invoicer_contact_details_name:invoicer_contact_details_name_1
+ additional_remittance_information:Additional_Remittance_Information
+ remittance_location_name:remittance_location_name_1
+ instruction_information:instructions_1 instructions_2 Instruction_Information
+ debtor_agent_name:[debtor_agent_name_2
+ debtor_agent_name_1]
+ debtor_name:debtor_name_1
+ instructed_reimb_agent_name:[instructed_reimb_agent_name_2
+ instructed_reimb_agent_name_1]
+ instructed_agent_name:[instructed_agent_name_4
+ instructed_agent_name_3
+ instructed_agent_name_2
+ instructed_agent_name_1]
+ instruction_for_debtor_agent:Instruction_For_Debtor_Agent
+ creditor_agent_iban:IR00000000000000000000
+ mti:FIToFICstmrCdtTrf
+ remittance_tax_debtor_authorization:remittance_tax_debtor_authorization_1
+ debtor_building_number:7123
+ creditor_lei:ABCD1234WXYZ6789QW01
+ invoicee_contact_details_name:invoicee_contact_details_name_1
+ ultimate_debtor_lei:ABCD1234WXYZ6789QW01
+ garnishment_administrator_contact_details_name:garnishment_administrator_contact_details_name_1
+ creditor_agent_name:[creditor_agent_name_2
+ creditor_agent_name_1]
+ creditor_agent_account_name:creditor_agent_account_name_1
+ debtor_identification_scheme_text:debtor_identification_scheme_1
+ remittance_garnishee_contact_details_name:remittance_garnishee_contact_details_name_1
+ issuer_debtor_identification:Issuer
+ ultimate_creditor_lei:ABCD1234WXYZ6789QW01
+ debtor_address_line:debtor_address_line_1
+ initiator_name:initiator_name_1
+ remittance_garnishee_name:remittance_garnishee_name_1
+ instructing_agent_name:[instructing_agent_name_4
+ instructing_agent_name_3
+ instructing_agent_name_2
+ instructing_agent_name_1]
+ orgunit_isp_madrid_mx:FALSE
+ debtor_iban:IR00000000000000000000
+ debtor_unique_identification:Identifier
+ settlement_account_iban:IR00000000000000000000
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ signature:Signature
+ 3rd_reimbursement_agent_iban:IR00000000000000000000
+ description:description
+ instructed_reimb_agent_account_name:instructed_reimb_agent_account_name_1
+ is_mx_payment:TRUE
+ header_settlement_account_name:header_settlement_account_name_1
+ ultimate_creditor_contact_details_name:[ultimate_creditor_contact_details_name_2
+ ultimate_creditor_contact_details_name_1]
+ previous_instructing_agent_name:[previous_instructing_agent_name_2
+ previous_instructing_agent_name_1
+ previous_instructing_agent_name_4
+ previous_instructing_agent_name_3
+ previous_instructing_agent_name_6
+ previous_instructing_agent_name_5]
+ 3rd_reimbursement_agent_name:[3rd_reimbursement_agent_name_2
+ 3rd_reimbursement_agent_name_1]
+ electronic_address:electronic_address
+ orgunits_note_18:FALSE
+ debtor_contact_details_name:debtor_contact_details_name_1
+ additional_notification_information:Additional_Notification_Information
+ unstructured:unstructured
+ country_of_birth:PL country_of_birth
+ creditor_name:creditor_name_1
+ intermediary_agent_iban:IR00000000000000000000
+ creditor_iban:IR00000000000000000000
+ debtor_address_street:debtor_address_street_1
+ initiator_contact_details_name:initiator_contact_details_name_1
+ regulatory_reporting_authority_name:regulatory_reporting_authority_name_1
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ intermediary_agent_account_name:[intermediary_agent_account_name_1
+ intermediary_agent_account_name_2
+ intermediary_agent_account_name_3]
+ direction:O
+ intermediary_agent_name:[intermediary_agent_name_2
+ intermediary_agent_name_1
+ intermediary_agent_name_4
+ intermediary_agent_name_3
+ intermediary_agent_name_6
+ intermediary_agent_name_5]
+ instructing_reimb_agent_name:[instructing_reimb_agent_name_2
+ instructing_reimb_agent_name_1]
+ address_line:debtor_address_street_1 7123 dbtr_post_1 debtor_town_name_1 PL debtor_address_line_1 Zgierz address_line
+ invoicer_name:invoicer_name_1
+ creditor_account_name:creditor_account_name_1
+ creditor_contact_details_name:creditor_contact_details_name_1
+ 3rd_reimbursement_agent_acc_name:3rd_reimbursement_agent_acc_name_1
+ garnishment_administrator_name:garnishment_administrator_name_1
+ debtor_city_name:PL
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ debtor_authorisation_name:debtor_authorisation_name_1
+ previous_instructing_agent_acc_name:[previous_instructing_agent_acc_name_1
+ previous_instructing_agent_acc_name_2
+ previous_instructing_agent_acc_name_3]
+ additional_information:Additional_Information
+ debtor_town_name:debtor_town_name_1
+ additional_transaction_information:Additional_Transaction_Information
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ additional_entry_information:Additional_Entry_Information
+ debtor_postalcode:dbtr_post_1
+ city_of_birth:Poznan city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ pacs.008.001.12
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message id
+ 801
+ 77.16
+ CLRG
+ Payment e2e id
+ 81.90
+ CRED
+ EUR
+ 123.09
+ 01-02-2025
+ FAXI
+ Property]}
+  And I read the swift message from file "testFiles/mxpaths/pacs008/message2_3.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{interbank_settlement_currency:[USD
+ NOK]
+ instructions:[instructions_1
+ instructions_2]
+ charges_agent_name:[charges_agent_name_2
+ charges_agent_name_1]
+ debtor_agent_iban:IR00000000000000000000
+ remittance_tax_ultimate_debtor_authorization:remittance_tax_ultimate_debtor_authorization_1
+ ultimate_creditor_name:[ultimate_creditor_name_2
+ ultimate_creditor_name_1]
+ instructing_reimb_agent_account_name:instructing_reimb_agent_account_name_1
+ invoicee_name:invoicee_name_1
+ debtor_account_name:debtor_account_name_1
+ province_of_birth:province_of_birth
+ identification:Identifier Other identification debtor_account_2 creditor_account_2 identification
+ invoicer_contact_details_name:invoicer_contact_details_name_1
+ additional_remittance_information:Additional_Remittance_Information
+ remittance_location_name:remittance_location_name_1
+ instruction_information:instructions_1 instructions_2 Instruction_Information
+ debtor_agent_name:[debtor_agent_name_2
+ debtor_agent_name_1]
+ debtor_name:debtor_name_1
+ instructed_reimb_agent_name:[instructed_reimb_agent_name_2
+ instructed_reimb_agent_name_1]
+ instructed_agent_name:[instructed_agent_name_4
+ instructed_agent_name_3
+ instructed_agent_name_2
+ instructed_agent_name_1]
+ instruction_for_debtor_agent:Instruction_For_Debtor_Agent
+ creditor_agent_iban:IR00000000000000000000
+ mti:FIToFICstmrCdtTrf
+ remittance_tax_debtor_authorization:remittance_tax_debtor_authorization_1
+ debtor_building_number:7123
+ creditor_lei:ABCD1234WXYZ6789QW01
+ invoicee_contact_details_name:invoicee_contact_details_name_1
+ ultimate_debtor_lei:ABCD1234WXYZ6789QW01
+ garnishment_administrator_contact_details_name:garnishment_administrator_contact_details_name_1
+ creditor_agent_name:[creditor_agent_name_2
+ creditor_agent_name_1]
+ creditor_agent_account_name:creditor_agent_account_name_1
+ remittance_garnishee_contact_details_name:remittance_garnishee_contact_details_name_1
+ issuer_debtor_identification:Issuer
+ debtor_identification_scheme_coded:ABBA
+ ultimate_creditor_lei:ABCD1234WXYZ6789QW01
+ debtor_address_line:debtor_address_line_1
+ initiator_name:initiator_name_1
+ remittance_garnishee_name:remittance_garnishee_name_1
+ instructing_agent_name:[instructing_agent_name_4
+ instructing_agent_name_3
+ instructing_agent_name_2
+ instructing_agent_name_1]
+ orgunit_isp_madrid_mx:FALSE
+ debtor_unique_identification:Identifier
+ settlement_account_iban:IR00000000000000000000
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ signature:Signature
+ 3rd_reimbursement_agent_iban:IR00000000000000000000
+ description:description
+ instructed_reimb_agent_account_name:instructed_reimb_agent_account_name_1
+ is_mx_payment:TRUE
+ header_settlement_account_name:header_settlement_account_name_1
+ ultimate_creditor_contact_details_name:[ultimate_creditor_contact_details_name_2
+ ultimate_creditor_contact_details_name_1]
+ previous_instructing_agent_name:[previous_instructing_agent_name_2
+ previous_instructing_agent_name_1
+ previous_instructing_agent_name_4
+ previous_instructing_agent_name_3
+ previous_instructing_agent_name_6
+ previous_instructing_agent_name_5]
+ 3rd_reimbursement_agent_name:[3rd_reimbursement_agent_name_2
+ 3rd_reimbursement_agent_name_1]
+ electronic_address:electronic_address
+ orgunits_note_18:FALSE
+ debtor_contact_details_name:debtor_contact_details_name_1
+ additional_notification_information:Additional_Notification_Information
+ unstructured:unstructured
+ country_of_birth:PL country_of_birth
+ creditor_name:creditor_name_1
+ intermediary_agent_iban:IR00000000000000000000
+ creditor_iban:IR00000000000000000000
+ debtor_address_street:debtor_address_street_1
+ initiator_contact_details_name:initiator_contact_details_name_1
+ regulatory_reporting_authority_name:regulatory_reporting_authority_name_1
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ intermediary_agent_account_name:[intermediary_agent_account_name_1
+ intermediary_agent_account_name_2
+ intermediary_agent_account_name_3]
+ direction:O
+ intermediary_agent_name:[intermediary_agent_name_2
+ intermediary_agent_name_1
+ intermediary_agent_name_4
+ intermediary_agent_name_3
+ intermediary_agent_name_6
+ intermediary_agent_name_5]
+ instructing_reimb_agent_name:[instructing_reimb_agent_name_2
+ instructing_reimb_agent_name_1]
+ address_line:debtor_address_street_1 7123 dbtr_post_1 debtor_town_name_1 PL debtor_address_line_1 Zgierz address_line
+ invoicer_name:invoicer_name_1
+ creditor_account_name:creditor_account_name_1
+ creditor_contact_details_name:creditor_contact_details_name_1
+ 3rd_reimbursement_agent_acc_name:3rd_reimbursement_agent_acc_name_1
+ garnishment_administrator_name:garnishment_administrator_name_1
+ debtor_city_name:PL
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ debtor_authorisation_name:debtor_authorisation_name_1
+ previous_instructing_agent_acc_name:[previous_instructing_agent_acc_name_1
+ previous_instructing_agent_acc_name_2
+ previous_instructing_agent_acc_name_3]
+ additional_information:Additional_Information
+ debtor_town_name:debtor_town_name_1
+ additional_transaction_information:Additional_Transaction_Information
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ additional_entry_information:Additional_Entry_Information
+ debtor_postalcode:dbtr_post_1
+ city_of_birth:Poznan city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ pacs.008.001.12
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message id
+ 801
+ 77.16
+ CLRG
+ Payment e2e id
+ 81.90
+ CRED
+ EUR
+ 123.09
+ 01-02-2025
+ FAXI
+ Property]}
+  And I read the swift message from file "testFiles/mxpaths/pacs009/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{interbank_settlement_currency:USD
+ ultimate_creditor_name:[ultimate_creditor_name_2
+ ultimate_creditor_name_1]
+ province_of_birth:province_of_birth
+ identification:Proxy id Identifier identification
+ additional_remittance_information:additional_remittance_information
+ instruction_information:instructions_1 instructions_2 instructions_3 Instruction_Information
+ under_prev_instructing_agent_account_name:[under_prev_instructing_agent_account_name_1
+ under_prev_instructing_agent_account_name_2
+ under_prev_instructing_agent_account_name_3]
+ debtor_agent_name:[debtor_agent_name_2
+ debtor_agent_name_1]
+ under_remittance_garnishee_contact_details_name:under_remittance_garnishee_contact_details_name_1
+ debtor_name:[debtor_name_2
+ debtor_name_1]
+ instructed_agent_name:[instructed_agent_name_4
+ instructed_agent_name_3
+ instructed_agent_name_2
+ instructed_agent_name_1]
+ instruction_for_debtor_agent:Instruction_For_Debtor_Agent
+ creditor_agent_iban:IR00000000000000000000
+ under_remittance_tax_ultimate_debtor_authorization:under_remittance_tax_ultimate_debtor_authorization_1
+ under_initiator_contact_details_name:under_initiator_contact_details_name_1
+ under_creditor_name:under_creditor_name_1
+ creditor_agent_account_name:creditor_agent_account_name_1
+ debtor_address_line:debtor_address_line_3
+ previous_instructing_agent_iban:IR00000000000000000000
+ instructing_reimbursement_agent_name:[instructing_reimbursement_agent_name_2
+ instructing_reimbursement_agent_name_1]
+ debtor_unique_identification:Identifier
+ under_tax_debtor_authorization:under_tax_debtor_authorization_1
+ settlement_account_iban:IR00000000000000000000
+ is_eu_country_mx:FALSE
+ under_intermediary_agent_account_name:[under_intermediary_agent_account_name_1
+ under_intermediary_agent_account_name_2
+ under_intermediary_agent_account_name_3]
+ signature:signature
+ 3rd_reimbursement_agent_iban:IR00000000000000000000
+ previous_instructing_agent_name:[previous_instructing_agent_name_2
+ previous_instructing_agent_name_1
+ previous_instructing_agent_name_4
+ previous_instructing_agent_name_3
+ previous_instructing_agent_name_6
+ previous_instructing_agent_name_5]
+ electronic_address:electronic_address
+ header_instg_agent_name:[header_instg_agent_name_2
+ header_instg_agent_name_1]
+ country_of_birth:country_of_birth
+ instructed_reimbursement_agent_name:[instructed_reimbursement_agent_name_2
+ instructed_reimbursement_agent_name_1]
+ creditor_iban:IR00000000000000000000
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ intermediary_agent_name:[intermediary_agent_name_2
+ intermediary_agent_name_1
+ intermediary_agent_name_4
+ intermediary_agent_name_3
+ intermediary_agent_name_6
+ intermediary_agent_name_5]
+ under_remittance_garnishee_name:under_remittance_garnishee_name_1
+ 3rd_reimbursement_agent_acc_name:3rd_reimbursement_agent_acc_name_1
+ under_debtor_contact_details_name:under_debtor_contact_details_name_1
+ debtor_city_name:PL
+ header_msg_id:TEST_PACS009_EIMHDR_32
+ under_ultimate_creditor_name:under_ultimate_creditor_name_1
+ under_debtor_agent_name:[under_debtor_agent_name_2
+ under_debtor_agent_name_1]
+ is_mx_payment_armament:FALSE
+ under_ultimate_debtor_name:under_ultimate_debtor_name_1
+ previous_instructing_agent_acc_name:[previous_instructing_agent_acc_name_1
+ previous_instructing_agent_acc_name_2
+ previous_instructing_agent_acc_name_3]
+ under_ultimate_debtor_contact_details_name:under_ultimate_debtor_contact_details_name_1
+ additional_information:additional_information
+ debtor_town_name:debtor_town_name_1
+ additional_transaction_information:additional_transaction_information
+ organization:0306900871
+ additional_entry_information:additional_entry_information
+ debtor_postalcode:dcode_1
+ instructions:[instructions_1
+ instructions_2]
+ debtor_agent_iban:IR00000000000000000000
+ under_debtor_account_name:under_debtor_account_name_1
+ under_ultimate_creditor_contact_details_name:under_ultimate_creditor_contact_details_name_1
+ instructing_reimbursement_agent_iban:IR00000000000000000000
+ under_creditor_contact_details_name:under_creditor_contact_details_name_1
+ under_remittance_invoicee_name:under_remittance_invoicee_name_1
+ debtor_account_name:debtor_account_name_1
+ under_creditor_agent_account_name:under_creditor_agent_account_name_1
+ under_creditor_agent_name:[under_creditor_agent_name_2
+ under_creditor_agent_name_1]
+ under_debtor_name:under_debtor_name_1
+ under_debtor_agent_account_name:under_debtor_agent_account_name_1
+ under_creditor_account_name:under_creditor_account_name_1
+ under_prev_instructing_agent_name:[under_prev_instructing_agent_name_2
+ under_prev_instructing_agent_name_1
+ under_prev_instructing_agent_name_4
+ under_prev_instructing_agent_name_3
+ under_prev_instructing_agent_name_6
+ under_prev_instructing_agent_name_5]
+ under_remittance_invoicee_contact_details_name:under_remittance_invoicee_contact_details_name_1
+ under_remittance_garnish_adm_contact_details_name:under_remittance_garnish_adm_contact_details_name_1
+ mti:FICdtTrf
+ debtor_building_number:bldgnmb_1
+ creditor_agent_name:[creditor_agent_name_2
+ creditor_agent_name_1]
+ under_remittance_invoicer_name:under_remittance_invoicer_name_1
+ instructing_reimbursement_agent_acc_name:instructing_reimbursement_agent_acc_name_1
+ instructing_agent_name:[instructing_agent_name_2
+ instructing_agent_name_1]
+ orgunit_isp_madrid_mx:FALSE
+ debtor_iban:IR00000000000000000000
+ country_of_residence:country_of_residence
+ description:description
+ ultimate_debtor_name:[ultimate_debtor_name_2
+ ultimate_debtor_name_1]
+ is_mx_payment:TRUE
+ instructed_reimbursement_agent_iban:IR00000000000000000000
+ 3rd_reimbursement_agent_name:[3rd_reimbursement_agent_name_2
+ 3rd_reimbursement_agent_name_1]
+ under_initiator_name:under_initiator_name_1
+ orgunits_note_18:FALSE
+ additional_notification_information:additional_notification_information
+ under_remittance_garnish_adm_name:under_remittance_garnish_adm_name_1
+ unstructured:unstructured
+ creditor_name:[creditor_name_2
+ creditor_name_1]
+ intermediary_agent_iban:IR00000000000000000000
+ debtor_address_street:debtor_address_street_1
+ settlement_account_name:settlement_account_name_1
+ intermediary_agent_account_name:[intermediary_agent_account_name_1
+ intermediary_agent_account_name_2
+ intermediary_agent_account_name_3]
+ direction:O
+ address_line:instructing_reimb_address_line_1 instructing_reimb_branch_address_line_1 instructed_reimb_address_line_1 instructed_reimb_branch_address_line_1 3rd_reimb_agent_address_line_1 3rd_reimb_agent_branch_address_line_1 instructing_agent_address_line_1 instructing_agent_branch_address_line_1 instructed_agent_address_line_1 instructed_agent_branch_address_line_1 previous_instr_agent_address_line_1 previous_instr_agent_branch_address_line_1 previous_instr_agent_address_line_2 previous_instr_agent_branch_address_line_2 previous_instr_agent_address_line_3 previous_instr_agent_branch_address_line_3 instructing_agent_address_line_2 instructing_agent_branch_address_line_2 instructing_agent_address_line_3 instructing_agent_branch_address_line_3 intermediate_agent_address_line_1 intermediate_agent_branch_address_line_1 intermediate_agent_address_line_2 intermediate_agent_branch_address_line_2 intermediate_agent_address_line_3 intermediate_agent_branch_address_line_3 ultimate_debtor_address_line_1 ultimate_debtor_branch_address_line_1 debtor_address_line_2 debtor_branch_address_line_1 debtor_agent_address_line_1 debtor_agent_branch_address_line_1 creditor_agent_address_line_1 creditor_agent_branch_address_line_1 creditor_address_line_1 creditor_branch_address_line_1 ultimate_creditor_address_line_1 ultimate_creditor_branch_address_line_1 ultimate_debtor_address_line_2 initiating_party_address_line_1 debtor_address_street_1 bldgnmb_1 dcode_1 debtor_town_name_1 PL debtor_address_line_3 debtor_agent_address_line_2 debtor_agent_branch_address_line_2 previous_instr_agent_address_line_4 previous_instr_agent_branch_address_line_4 previous_instr_agent_address_line_5 previous_instr_agent_branch_address_line_5 previous_instr_agent_address_line_6 previous_instr_agent_branch_address_line_6 intermediate_agent_address_line_4 intermediate_agent_branch_address_line_4 intermediate_agent_address_line_5 intermediate_agent_branch_address_line_5 intermediate_agent_address_line_6 intermediate_agent_branch_address_line_6 creditor_agent_address_line_2 creditor_agent_branch_address_line_2 creditor_address_line_2 ultimate_creditor_address_line_2 invoicer_address_line_1 invoicee_address_line_1 garnishee_address_line_1 garnishement_admin_address_line_1 address_line
+ creditor_account_name:creditor_account_name_1
+ instructed_reimbursement_agent_acc_name:instructed_reimbursement_agent_acc_name_1
+ orgunit_isp_head_office:FALSE
+ under_intermediary_agent_name:[under_intermediary_agent_name_2
+ under_intermediary_agent_name_1
+ under_intermediary_agent_name_4
+ under_intermediary_agent_name_3
+ under_intermediary_agent_name_6
+ under_intermediary_agent_name_5]
+ isp_exclude_mx_words_label:FALSE
+ under_remittance_invoicer_contact_details_name:under_remittance_invoicer_contact_details_name_1
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ pacs.009.001.11
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message Identifier
+ 123
+ 17.88
+ INGA
+ E2E Id of pmt
+ NOK
+ 888.19
+ debtor_gidentification_scheme_1
+ Property]
+ under_remittance_tax_debtor_authorization:under_remittance_tax_debtor_authorization_1}
+  And I read the swift message from file "testFiles/mxpaths/pacs009/message2_2.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{interbank_settlement_currency:USD
+ instructions:[instructions_1
+ instructions_2]
+ ultimate_creditor_name:[ultimate_creditor_name_2
+ ultimate_creditor_name_1]
+ under_debtor_account_name:under_debtor_account_name_1
+ under_ultimate_creditor_contact_details_name:under_ultimate_creditor_contact_details_name_1
+ under_creditor_contact_details_name:under_creditor_contact_details_name_1
+ under_remittance_invoicee_name:under_remittance_invoicee_name_1
+ debtor_account_name:debtor_account_name_1
+ under_creditor_agent_account_name:under_creditor_agent_account_name_1
+ under_creditor_agent_name:[under_creditor_agent_name_2
+ under_creditor_agent_name_1]
+ province_of_birth:Province province_of_birth
+ under_debtor_name:under_debtor_name_1
+ identification:Other id Other Id Proxy identification Identifier
+ under_debtor_agent_account_name:under_debtor_agent_account_name_1
+ additional_remittance_information:additional_remittance_information
+ under_creditor_account_name:under_creditor_account_name_1
+ under_prev_instructing_agent_name:[under_prev_instructing_agent_name_2
+ under_prev_instructing_agent_name_1
+ under_prev_instructing_agent_name_4
+ under_prev_instructing_agent_name_3
+ under_prev_instructing_agent_name_6
+ under_prev_instructing_agent_name_5]
+ under_remittance_invoicee_contact_details_name:under_remittance_invoicee_contact_details_name_1
+ instruction_information:instructions_1 instructions_2 instructions_3 Instruction_Information
+ under_prev_instructing_agent_account_name:[under_prev_instructing_agent_account_name_1
+ under_prev_instructing_agent_account_name_2
+ under_prev_instructing_agent_account_name_3]
+ debtor_agent_name:[debtor_agent_name_2
+ debtor_agent_name_1]
+ under_remittance_garnish_adm_contact_details_name:under_remittance_garnish_adm_contact_details_name_1
+ under_remittance_garnishee_contact_details_name:under_remittance_garnishee_contact_details_name_1
+ debtor_name:[debtor_name_2
+ debtor_name_1]
+ instructed_agent_name:[instructed_agent_name_4
+ instructed_agent_name_3
+ instructed_agent_name_2
+ instructed_agent_name_1]
+ instruction_for_debtor_agent:Instruction_For_Debtor_Agent
+ mti:FICdtTrf
+ debtor_building_number:bldgnmb_1
+ under_remittance_tax_ultimate_debtor_authorization:under_remittance_tax_ultimate_debtor_authorization_1
+ under_initiator_contact_details_name:under_initiator_contact_details_name_1
+ under_creditor_name:under_creditor_name_1
+ creditor_agent_name:[creditor_agent_name_2
+ creditor_agent_name_1]
+ under_remittance_invoicer_name:under_remittance_invoicer_name_1
+ creditor_agent_account_name:creditor_agent_account_name_1
+ instructing_reimbursement_agent_acc_name:instructing_reimbursement_agent_acc_name_1
+ debtor_address_line:debtor_address_line_3
+ instructing_agent_name:[instructing_agent_name_2
+ instructing_agent_name_1]
+ instructing_reimbursement_agent_name:[instructing_reimbursement_agent_name_2
+ instructing_reimbursement_agent_name_1]
+ orgunit_isp_madrid_mx:FALSE
+ debtor_unique_identification:Identifier
+ under_tax_debtor_authorization:under_tax_debtor_authorization_1
+ is_eu_country_mx:FALSE
+ under_intermediary_agent_account_name:[under_intermediary_agent_account_name_1
+ under_intermediary_agent_account_name_2
+ under_intermediary_agent_account_name_3]
+ country_of_residence:country_of_residence
+ signature:signature
+ description:description
+ ultimate_debtor_name:[ultimate_debtor_name_2
+ ultimate_debtor_name_1]
+ is_mx_payment:TRUE
+ previous_instructing_agent_name:[previous_instructing_agent_name_2
+ previous_instructing_agent_name_1
+ previous_instructing_agent_name_4
+ previous_instructing_agent_name_3
+ previous_instructing_agent_name_6
+ previous_instructing_agent_name_5]
+ 3rd_reimbursement_agent_name:[3rd_reimbursement_agent_name_2
+ 3rd_reimbursement_agent_name_1]
+ electronic_address:electronic_address
+ under_initiator_name:under_initiator_name_1
+ orgunits_note_18:FALSE
+ additional_notification_information:additional_notification_information
+ header_instg_agent_name:[header_instg_agent_name_2
+ header_instg_agent_name_1]
+ under_remittance_garnish_adm_name:under_remittance_garnish_adm_name_1
+ unstructured:unstructured
+ country_of_birth:PL country_of_birth
+ creditor_name:[creditor_name_2
+ creditor_name_1]
+ instructed_reimbursement_agent_name:[instructed_reimbursement_agent_name_2
+ instructed_reimbursement_agent_name_1]
+ debtor_address_street:debtor_address_street_1
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ settlement_account_name:settlement_account_name_1
+ intermediary_agent_account_name:[intermediary_agent_account_name_1
+ intermediary_agent_account_name_2
+ intermediary_agent_account_name_3]
+ direction:O
+ intermediary_agent_name:[intermediary_agent_name_2
+ intermediary_agent_name_1
+ intermediary_agent_name_4
+ intermediary_agent_name_3
+ intermediary_agent_name_6
+ intermediary_agent_name_5]
+ under_remittance_garnishee_name:under_remittance_garnishee_name_1
+ address_line:instructing_reimb_address_line_1 instructing_reimb_branch_address_line_1 instructed_reimb_address_line_1 instructed_reimb_branch_address_line_1 3rd_reimb_agent_address_line_1 3rd_reimb_agent_branch_address_line_1 instructing_agent_address_line_1 instructing_agent_branch_address_line_1 instructed_agent_address_line_1 instructed_agent_branch_address_line_1 previous_instr_agent_address_line_1 previous_instr_agent_branch_address_line_1 previous_instr_agent_address_line_2 previous_instr_agent_branch_address_line_2 previous_instr_agent_address_line_3 previous_instr_agent_branch_address_line_3 instructing_agent_address_line_2 instructing_agent_branch_address_line_2 instructing_agent_address_line_3 instructing_agent_branch_address_line_3 intermediate_agent_address_line_1 intermediate_agent_branch_address_line_1 intermediate_agent_address_line_2 intermediate_agent_branch_address_line_2 intermediate_agent_address_line_3 intermediate_agent_branch_address_line_3 ultimate_debtor_address_line_1 ultimate_debtor_branch_address_line_1 debtor_address_line_2 debtor_branch_address_line_1 debtor_agent_address_line_1 debtor_agent_branch_address_line_1 creditor_agent_address_line_1 creditor_agent_branch_address_line_1 creditor_address_line_1 creditor_branch_address_line_1 ultimate_creditor_address_line_1 ultimate_creditor_branch_address_line_1 ultimate_debtor_address_line_2 initiating_party_address_line_1 debtor_address_street_1 bldgnmb_1 dcode_1 debtor_town_name_1 PL debtor_address_line_3 debtor_agent_address_line_2 debtor_agent_branch_address_line_2 previous_instr_agent_address_line_4 previous_instr_agent_branch_address_line_4 previous_instr_agent_address_line_5 previous_instr_agent_branch_address_line_5 previous_instr_agent_address_line_6 previous_instr_agent_branch_address_line_6 intermediate_agent_address_line_4 intermediate_agent_branch_address_line_4 intermediate_agent_address_line_5 intermediate_agent_branch_address_line_5 intermediate_agent_address_line_6 intermediate_agent_branch_address_line_6 creditor_agent_address_line_2 creditor_agent_branch_address_line_2 creditor_address_line_2 ultimate_creditor_address_line_2 invoicer_address_line_1 invoicee_address_line_1 garnishee_address_line_1 garnishement_admin_address_line_1 address_line
+ creditor_account_name:creditor_account_name_1
+ 3rd_reimbursement_agent_acc_name:3rd_reimbursement_agent_acc_name_1
+ instructed_reimbursement_agent_acc_name:instructed_reimbursement_agent_acc_name_1
+ under_debtor_contact_details_name:under_debtor_contact_details_name_1
+ debtor_city_name:PL
+ header_msg_id:TEST_PACS009_EIMHDR_32
+ under_ultimate_creditor_name:under_ultimate_creditor_name_1
+ orgunit_isp_head_office:FALSE
+ under_debtor_agent_name:[under_debtor_agent_name_2
+ under_debtor_agent_name_1]
+ is_mx_payment_armament:FALSE
+ under_ultimate_debtor_name:under_ultimate_debtor_name_1
+ previous_instructing_agent_acc_name:[previous_instructing_agent_acc_name_1
+ previous_instructing_agent_acc_name_2
+ previous_instructing_agent_acc_name_3]
+ under_ultimate_debtor_contact_details_name:under_ultimate_debtor_contact_details_name_1
+ additional_information:additional_information
+ debtor_town_name:debtor_town_name_1
+ additional_transaction_information:additional_transaction_information
+ under_intermediary_agent_name:[under_intermediary_agent_name_2
+ under_intermediary_agent_name_1
+ under_intermediary_agent_name_4
+ under_intermediary_agent_name_3
+ under_intermediary_agent_name_6
+ under_intermediary_agent_name_5]
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ additional_entry_information:additional_entry_information
+ debtor_postalcode:dcode_1
+ under_remittance_invoicer_contact_details_name:under_remittance_invoicer_contact_details_name_1
+ city_of_birth:Lodz city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ pacs.009.001.11
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Message Identifier
+ 123
+ 17.88
+ INGA
+ E2E Id of pmt
+ NOK
+ 888.19
+ 2025-01-01
+ ABBA
+ Issuer
+ Property]
+ under_remittance_tax_debtor_authorization:under_remittance_tax_debtor_authorization_1}
+  And I read the swift message from file "testFiles/mxpaths/pacs010/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{interbank_settlement_currency:[EUR
+ USD]
+ debtor_agent_iban:IR00000000000000000000
+ ultimate_creditor_name:[ultimate_creditor_name_2
+ ultimate_creditor_name_1]
+ debtor_account_name:debtor_account_name_1
+ province_of_birth:province_of_birth
+ identification:identification
+ additional_remittance_information:additional_remittance_information
+ instruction_information:instruction_information
+ debtor_agent_name:[debtor_agent_name_2
+ debtor_agent_name_1]
+ debtor_name:[debtor_name_3
+ debtor_name_2]
+ instructed_agent_name:[instructed_agent_name_3
+ instructed_agent_name_2]
+ instruction_for_debtor_agent:instruction_for_debtor_agent
+ creditor_agent_iban:IR00000000000000000000
+ mti:FIDrctDbt
+ creditor_agent_name:[creditor_agent_name_2
+ creditor_agent_name_1]
+ creditor_agent_account_name:creditor_agent_account_name_1
+ instructing_agent_name:[instructing_agent_name_2
+ instructing_agent_name_1]
+ orgunit_isp_madrid_mx:FALSE
+ debtor_iban:IR00000000000000000000
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ signature:signature
+ description:description
+ ultimate_debtor_name:[ultimate_debtor_name_2
+ ultimate_debtor_name_1]
+ is_mx_payment:FALSE
+ electronic_address:electronic_address
+ orgunits_note_18:FALSE
+ additional_notification_information:additional_notification_information
+ header_instd_agent_name:[header_instd_agent_name_2
+ header_instd_agent_name_1]
+ header_instg_agent_name:[header_instg_agent_name_2
+ header_instg_agent_name_1]
+ unstructured:unstructured
+ country_of_birth:country_of_birth
+ creditor_name:[creditor_name_2
+ creditor_name_1]
+ intermediary_agent_iban:IR00000000000000000000
+ creditor_iban:IR00000000000000000000
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ intermediary_agent_account_name:[intermediary_agent_account_name_1
+ intermediary_agent_account_name_2
+ intermediary_agent_account_name_3]
+ direction:O
+ intermediary_agent_name:[intermediary_agent_name_2
+ intermediary_agent_name_1
+ intermediary_agent_name_4
+ intermediary_agent_name_3
+ intermediary_agent_name_6
+ intermediary_agent_name_5]
+ address_line:address_line
+ creditor_account_name:creditor_account_name_1
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ additional_information:additional_information
+ additional_transaction_information:additional_transaction_information
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ additional_entry_information:additional_entry_information
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ pacs.010.001.06
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Identification
+ 1
+ CreditId
+ 123.11
+ Payment e2e id
+ 12312.12]}
+  And I read the swift message from file "testFiles/mxpaths/pain001/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{remittance_tax_ultimate_debtor_authorization:[remittance_tax_ultimate_debtor_authorization_2
+ remittance_tax_ultimate_debtor_authorization_1]
+ ultimate_creditor_name:[ultimate_creditor_name_2
+ ultimate_creditor_contact_details_name_1]
+ remittance_invoicer_name:remittance_invoicer_name_1
+ debtor_account_name:debtor_account_name_1
+ province_of_birth:province_of_birth
+ identification:debtor_proxy_agent_account_name_1 identification
+ additional_remittance_information:additional_remittance_information
+ remittance_location_name:remittance_location_name_1
+ creditor_contact_details:creditor_contact_details_1
+ instruction_information:Instruction_Information
+ debtor_agent_name:[debtor_agent_name_2
+ debtor_agent_name_1]
+ debtor_name:debtor_name_1
+ remittance_invoicee_contact_details_name:remittance_invoicee_contact_details_name_1
+ instruction_for_debtor_agent:Instruction_For_Debtor_Agent
+ creditor_agent_iban:IR00000000000000000000
+ identification_name:identification_name_1
+ mti:CstmrCdtTrfInitn
+ remittance_tax_debtor_authorization:remittance_tax_debtor_authorization_1
+ creditor_agent_name:creditor_agent_name_1
+ remittance_invoicee_name:remittance_invoicee_name_1
+ ultimate_debtor_contact_details_name:ultimate_debtor_contact_details_name_1
+ chequeinstruction_name:[chequeinstruction_name_1
+ chequeinstruction_name_2]
+ remittance_garnish_adm_name:[remittance_garnish_adm_name_1
+ remittance_garnish_adm_name_2]
+ initiator_name:initiator_name_1
+ remittance_garnishee_name:[remittance_garnishee_name_1
+ remittance_garnishee_name_2]
+ orgunit_isp_madrid_mx:FALSE
+ branch_identification_name:branch_identification_name_1
+ debtor_iban:IR00000000000000000000
+ financial_institution_identification_name:financial_institution_identification_name_1
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ signature:signature
+ description:description
+ ultimate_debtor_name:[ultimate_debtor_name_3
+ ultimate_debtor_name_1
+ ultimate_debtor_name_2]
+ is_mx_payment:FALSE
+ debtor_proxy_agent_account_name:debtor_proxy_agent_account_name_1
+ ultimate_creditor_contact_details_name:ultimate_creditor_contact_details_name_1
+ electronic_address:electronic_address
+ debtor_agent_acc_iban:IR00000000000000000000
+ orgunits_note_18:FALSE
+ debtor_contact_details_name:debtor_contact_details_name_1
+ additional_notification_information:additional_notification_information
+ financial_institution_name:financial_institution_name_1
+ remittance_invoicer_contact_details_name:remittance_invoicer_contact_details_name_1
+ unstructured:unstructured
+ country_of_birth:country_of_birth
+ creditor_name:[creditor_name_2
+ creditor_contact_details_1]
+ intermediary_agent_iban:IR00000000000000000000
+ creditor_iban:IR00000000000000000000
+ initiator_contact_details_name:initiator_contact_details_name_1
+ regulatory_reporting_authority_name:regulatory_reporting_authority_name_1
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ intermediary_agent_account_name:[intermediary_agent_account_name_1
+ intermediary_agent_account_name_2
+ intermediary_agent_account_name_3]
+ creditor_agent_bank_name:[creditor_agent_bank_name_1
+ creditor_agent_bank_name_2]
+ direction:O
+ intermediary_agent_name:[intermediary_agent_name_2
+ intermediary_agent_name_1
+ intermediary_agent_name_4
+ intermediary_agent_name_3
+ intermediary_agent_name_6
+ intermediary_agent_name_5]
+ address_line:IR Sydney Minsk address_line
+ creditor_account_name:creditor_account_name_1
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ additional_information:additional_information
+ additional_transaction_information:additional_transaction_information
+ forwarding_agent_name:forwarding_agent_name_1
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ additional_entry_information:additional_entry_information
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ pain.001.001.12
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Identification
+ 1
+ Id
+ TRA
+ 2023-07-09
+ Payment identification
+ USD
+ 123.12
+ NOK
+ EMAL
+ Property]}
+  And I read the swift message from file "testFiles/mxpaths/pain008/message2_1.xml"                  # com.netreveal.glue.WatchlistManagerStepDefs.iReadTheSwiftMessageFromFile(java.lang.String)
+{charges_agent_name:charges_agent_name_1
+ remittance_tax_ultimate_debtor_authorization:remittance_tax_ultimate_debtor_authorization_1
+ ultimate_creditor_name:ultimate_creditor_name_1
+ invoicee_name:invoicee_name_1
+ debtor_account_name:debtor_account_name_1
+ province_of_birth:province_of_birth
+ identification:identification
+ invoicer_contact_details_name:invoicer_contact_details_name_1
+ garnishee_name:garnishee_name_1
+ additional_remittance_information:additional_remittance_information
+ creditor_schema_name:[creditor_schema_name_2
+ creditor_schema_name_1]
+ remittance_location_name:remittance_location_name_1
+ creditor_contact_details:creditor_contact_details_1
+ charges_account_name:charges_account_name_1
+ instruction_information:instruction_information
+ debtor_agent_name:[debtor_agent_name_1
+ debtor_agent_name_2]
+ debtor_name:debtor_name_1
+ instruction_for_debtor_agent:instruction_for_debtor_agent
+ mti:CstmrDrctDbtInitn
+ remittance_tax_debtor_authorization:remittance_tax_debtor_authorization_1
+ original_creditor_agent_acc_name:original_creditor_agent_acc_name_1
+ invoicee_contact_details_name:invoicee_contact_details_name_1
+ original_debtor_contact_details_name:original_debtor_contact_details_name_1
+ creditor_agent_name:[creditor_agent_name_1
+ creditor_agent_name_2]
+ creditor_agent_account_name:creditor_agent_account_name_1
+ ultimate_debtor_contact_details_name:ultimate_debtor_contact_details_name_1
+ original_debtor_acc_name:[original_debtor_acc_name_1
+ original_debtor_acc_name_2]
+ original_debtor_agent_name:original_debtor_agent_name_1
+ remittance_garnish_adm_name:remittance_garnish_adm_name_1
+ initiator_name:initiator_name_1
+ remittance_garnishee_name:remittance_garnishee_name_1
+ orgunit_isp_madrid_mx:FALSE
+ branch_identification_name:branch_identification_name_1
+ original_creditor_agent_name:[original_creditor_agent_name_1
+ original_creditor_agent_name_2]
+ is_eu_country_mx:FALSE
+ country_of_residence:country_of_residence
+ signature:Signature
+ description:description
+ ultimate_debtor_name:ultimate_debtor_name_1
+ is_mx_payment:FALSE
+ ultimate_creditor_contact_details_name:[ultimate_creditor_contact_details_name_3
+ ultimate_creditor_contact_details_name_2
+ ultimate_creditor_contact_details_name_1]
+ electronic_address:electronic_address
+ orgunits_note_18:FALSE
+ debtor_contact_details_name:debtor_contact_details_name_1
+ additional_notification_information:additional_notification_information
+ unstructured:unstructured
+ country_of_birth:country_of_birth
+ creditor_name:creditor_name_1
+ original_creditor_scheme_contact_details_name:[original_creditor_scheme_contact_details_name_1
+ original_creditor_scheme_contact_details_name_2]
+ initiator_contact_details_name:initiator_contact_details_name_1
+ regulatory_reporting_authority_name:regulatory_reporting_authority_name_1
+ debtor_agent_acc_name:debtor_agent_acc_name_1
+ garnishment_admin_name:garnishment_admin_name_1
+ direction:O
+ original_debtor_name:original_debtor_name_1
+ address_line:Salerno address_line
+ invoicer_name:invoicer_name_1
+ creditor_contact_details_name:creditor_contact_details_name_1
+ header_msg_id:TEST_PACS004_EIMHDR_32
+ orgunit_isp_head_office:FALSE
+ is_mx_payment_armament:FALSE
+ debtor_authorisation_name:debtor_authorisation_name_1
+ additional_information:additional_information
+ additional_transaction_information:additional_transaction_information
+ forwarding_agent_name:[forwarding_agent_name_2
+ forwarding_agent_name_1]
+ original_debtor_agent_acc_name:original_debtor_agent_acc_name_1
+ isp_exclude_mx_words_label:FALSE
+ organization:0306900871
+ additional_entry_information:additional_entry_information
+ city_of_birth:city_of_birth
+ other_field_values:[Parisian Bank
+ Behdad
+ pain.008.001.11
+ bsp.philpass.01
+ 2023-07-07T09:47:05.842+08:00
+ Identification
+ 1
+ DD
+ 2032-09-12
+ USD
+ 912.99
+ URID
+ Title
+ Property]}
