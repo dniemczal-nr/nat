@@ -966,6 +966,7 @@ public class TestDataHandler {
             return null;
         }
     }
+
     public boolean deleteEnvelopeFileFromLocalBatchDirectory(String directoryName) {
         Path filePath = Paths.get(Config.getBatchTestFilesPath() + File.separator + directoryName,
                 "envelope_.zip");

@@ -292,9 +292,9 @@ public class SimpleSupport {
 
     public String[] findRiskModelEntry(List<String[]> riskModelData, String orgUnit, String custType, String custRisk) {
         for (String[] riskModelEntry : riskModelData) {
-            String modelOrgUnit = riskModelEntry[0];
-            String modelCustType = riskModelEntry[1];
-            String risk = riskModelEntry[2];
+            String modelOrgUnit = riskModelEntry[0].toLowerCase();
+            String modelCustType = riskModelEntry[1].toLowerCase();
+            String risk = riskModelEntry[2].toLowerCase();
 
             if (modelOrgUnit.equals(orgUnit) && modelCustType.equals(custType)
                     && risk.equals(custRisk)) {

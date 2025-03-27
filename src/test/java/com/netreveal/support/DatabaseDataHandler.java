@@ -90,7 +90,9 @@ public class DatabaseDataHandler {
 
     public int getNumberOfRowsInTable(String tableName, String condition) {
         String query = String.format("SELECT COUNT(*) FROM %s WHERE %s", tableName, condition);
-        return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, "count"));
+        // Different column naming for Oracle and Postgres
+        String col = (Config.getDBDriverName().contains("oracle")) ? "COUNT(*)" : "count";
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, col));
     }
 
     public int getNumberUndeletedCalendarSignals() {
@@ -294,12 +296,11 @@ public class DatabaseDataHandler {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String txnId = "%" + scenarioName + "%" + scenarioVariant + "%";
-            String query = String.format("select count(*) from v_sm_transactions v \n"
-                    + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code \n"
-                    + "where v.source_txn_unique_id like '%s' and tt.last_updated_timestamp between date('%s') "
-                    + "and current_date", txnId, getDateOfLastSmbdRun());
-            int numberOfTransactions = Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query,
-                    "count"));
+            String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
+            int numberOfTransactions = getNumberOfRowsInTable("v_sm_transactions v \n"
+                            + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code \n",
+                    String.format("v.source_txn_unique_id like '%s' and tt.last_updated_timestamp between %s('%s') "
+                            + "and current_date", txnId, dateFunction, getDateOfLastSmbdRun()));
             String[] errorMessage = new String[] {
                     scenarioName,
                     scenarioVariant,
@@ -330,10 +331,11 @@ public class DatabaseDataHandler {
         //Getting values from queries
         try {
             String orgUnitCode = executeSelectStatementAndGetSpecificColumn(queryForOrgUnitCode,
-                    "ORGUNIT_CODE");
+                    "ORGUNIT_CODE").toLowerCase();
             String custType = executeSelectStatementAndGetSpecificColumn(queryForCustType,
-                    "CUSTOMER_TYPE_CODE");
-            String actualRisk = executeSelectStatementAndGetSpecificColumn(queryForRisk, "RISK_LEVEL");
+                    "CUSTOMER_TYPE_CODE").toLowerCase();
+            String actualRisk = executeSelectStatementAndGetSpecificColumn(queryForRisk, "RISK_LEVEL")
+                    .toLowerCase();
 
             List<String[]> riskModel = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
                     + File.separator + "RiskModel.csv");
@@ -419,7 +421,9 @@ public class DatabaseDataHandler {
                 Assert.fail("Customer should have maximum one CDD Alert, but has " + numberOfAlerts);
             }
         }
-        scenarioDataContainer.putList("listOfCustomersWithCddAlerts", listOfCustomersWithCddAlerts);
+        if (!(listOfCustomersWithCddAlerts.isEmpty())) {
+            scenarioDataContainer.putList("listOfCustomersWithCddAlerts", listOfCustomersWithCddAlerts);
+        }
     }
 
     public void checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(String inputType) throws IOException {
@@ -471,7 +475,9 @@ public class DatabaseDataHandler {
     public int getCustomersCddContributions(String customerId) {
         String query = String.format("SELECT SUM(Contribution) FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
                 + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);
-        return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, "sum"));
+        // Different column naming for Oracle and Postgres
+        String col = (Config.getDBDriverName().contains("oracle")) ? "SUM(CONTRIBUTION)" : "SUM";
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, col));
     }
 
     public int getCustomerCddContributionForDesiredCheckName(String customerId, String checkName) {
@@ -638,11 +644,13 @@ public class DatabaseDataHandler {
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String checkNameCond = "%" + scenarioName + "%";
             String viewIdCond = checkNameCond + scenarioVariant + "%";
+            String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
             int numberOfDetections = getNumberOfRowsInTable("SMBD_DETECTION", String.format(""
                     + "VIEW_ID LIKE '%s'\n"
                     + "  AND check_name LIKE '%s'\n"
-                    + "AND DETECTION_TIMESTAMP BETWEEN DATE('%s')\n"
-                    + "              AND CURRENT_DATE", viewIdCond, checkNameCond, getDateOfLastSmbdRun()));
+                    + "AND DETECTION_TIMESTAMP BETWEEN %s('%s')\n"
+                    + "              AND CURRENT_DATE", viewIdCond, checkNameCond, dateFunction,
+                    getDateOfLastSmbdRun()));
             String[] errorMessage = new String[] {
                     scenarioName,
                     scenarioVariant,
@@ -691,13 +699,14 @@ public class DatabaseDataHandler {
             String firstReason = "%" + scenarioName + "%";
             String customerSourceRefId =  firstReason + scenarioVariant + "%";
             String alertIdentifier = "A%";
+            String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
 
             //Standard situation: Alert is generated for the desired scenario
             int numOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
                             + "LIKE '%s' "
-                            + "AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
+                            + "AND WW_CREATION_TIMESTAMP BETWEEN %s('%s') AND CURRENT_DATE\n"
                             + "                AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
-                    customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier));
+                    customerSourceRefId, dateFunction, getDateOfLastSmbdRun(), alertIdentifier));
             String[] errorMessage = new String[] {
                     scenarioName,
                     scenarioVariant,
@@ -742,10 +751,12 @@ public class DatabaseDataHandler {
             String alertTextExpected = dataRow[2].replaceAll("\"", "").trim();
             String firstReason = "%" + scenarioName + "%";
             String customerSourceRefId =  firstReason + scenarioVariant + "%";
+            String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
             String query = String.format("SELECT DISTINCT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s'\n"
                     + "                AND CUSTOMER_SOURCE_REF_ID LIKE '%s'\n"
-                    + "                AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s')\n"
-                    + "                AND CURRENT_DATE", firstReason, customerSourceRefId, getDateOfLastSmbdRun());
+                    + "                AND WW_CREATION_TIMESTAMP BETWEEN %s('%s')\n"
+                    + "                AND CURRENT_DATE", firstReason, customerSourceRefId, dateFunction,
+                    getDateOfLastSmbdRun());
             String alertTextActual;
             try {
                 alertTextActual  = executeSelectStatementAndGetSpecificColumn(query, "alert_text").trim();
@@ -775,9 +786,11 @@ public class DatabaseDataHandler {
     }
 
     public String getDateOfLastSmbdRun() {
-        String query = "SELECT TO_CHAR(DETECTION_TIMESTAMP, 'yyyy-MM-dd') FROM SMBD_DETECTION ORDER BY "
-                + "DETECTION_TIMESTAMP DESC";
-        return executeSelectStatementAndGetSpecificColumn(query, "to_char");
+        String dateFormat = (Config.getDBDriverName().contains("oracle")) ? "DD-MON-RR" : "YYYY-MM-DD";
+        String query = String.format("SELECT TO_CHAR(DETECTION_TIMESTAMP, '%s') as detTimestamp FROM SMBD_DETECTION "
+                + "ORDER BY "
+                + "DETECTION_TIMESTAMP DESC",dateFormat);
+        return executeSelectStatementAndGetSpecificColumn(query, "detTimestamp");
     }
 
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,

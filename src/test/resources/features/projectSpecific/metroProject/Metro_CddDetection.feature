@@ -49,6 +49,7 @@ Feature: Test for CDD detection
   @Metro_CDD_Detection_Realtime
   @RiskModelValidation
   Scenario: Check if Risk was scored properly
+    # Assuming that score overview for particular scenario is 100. Otherwise it might fail. TODO
     Then I check if risk was scored in accordance with Risk Model for customers from "realtime" CddDetection.csv file
 
   @Metro_Detection_CDD_Validation_Realtime
