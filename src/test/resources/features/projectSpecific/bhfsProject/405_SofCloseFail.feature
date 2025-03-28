@@ -29,6 +29,6 @@ Feature: Project Specific - 405 - SOF/SOW - Close Fail
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user  | status            |
-      | admin | Recommend to Fail |
-      | admin | Referred          |
+      | user  | status                      |
+      | admin | Recommend to Fail (SOF/SOW) |
+      | admin | Referred                    |

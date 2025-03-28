@@ -29,6 +29,6 @@ Feature: Project Specific - 404 - SOF/SOW - Close Pass
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user  | status            |
-      | admin | Recommend to Pass |
-      | admin | Referred          |
+      | user  | status                      |
+      | admin | Recommend to Pass (SOF/SOW) |
+      | admin | Referred                    |
