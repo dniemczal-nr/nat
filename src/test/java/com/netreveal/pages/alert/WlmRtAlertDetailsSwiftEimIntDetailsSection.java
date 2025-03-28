@@ -38,7 +38,7 @@ public class WlmRtAlertDetailsSwiftEimIntDetailsSection
     @FindBy(xpath = "//input[@name='ASSIGNED_BY']/../span")
     private WebElement assignedByUserSpan;
 
-    @FindBy(xpath = "//input[@name='LAST_ACTION_USER']/../span")
+    @FindBy(xpath = "//input[@name='LATEST_ACTION_USER']/../span")
     private WebElement lastUpdatedByUserSpan;
 
     public static WlmRtAlertDetailsSwiftEimIntDetailsSection initAlertDetailsManualPage() {
@@ -62,6 +62,7 @@ public class WlmRtAlertDetailsSwiftEimIntDetailsSection
             return field.getText();
         } else {
             openAlertDetails();
+            waits.waitForElementVisibility(field);
             return field.getText();
         }
     }

@@ -24,11 +24,11 @@ Feature: 05 TF Alert IC Workflows - 050 - Release AMLO on Under Investigation AM
       | Status          | Under Investigation AMLO From L1 |
     And I select the first not locked alert on All Alerts Page
     And I remember the TF assigned to and assigned by users
-    And I select all checkboxes in All Matches tab on Alert Details Page
+    And I select all checkboxes in All Matches on TF Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-    And I fill and remember Comment on Alert Details Page
-    And I click save in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Release AMLO" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Match Closed as False Positive and Excluded |
@@ -64,11 +64,11 @@ Feature: 05 TF Alert IC Workflows - 050 - Release AMLO on Under Investigation AM
       | Active/Inactive | Active                           |
       | Status          | Under Investigation AMLO From L1 |
     And I select the first not locked alert on All Alerts Page
-    And I select all checkboxes in All Matches tab on Alert Details Page
+    And I select all checkboxes in All Matches on TF Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-    And I fill and remember Comment on Alert Details Page
-    And I click save in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Release AMLO" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Released AMLO"

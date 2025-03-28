@@ -40,6 +40,19 @@ public class WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection
      * particular the section containing match info, attached files, audit logs, notes and EmailTask
      * It contains methods to interact with the page and get details of the alert.
      */
+
+    public void selectAllMatches() {
+        logger.debug("Selecting all matches");
+        // There are two elements but i'm going for the first one
+        WebElement allMatchesCheckbox = driver.findElements(By.xpath("//*[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable_checkAll']")).get(0);
+        if (!allMatchesCheckbox.isSelected()) {
+            logger.debug("Checkbox is not selected, selecting it");
+            utils.clickElement(allMatchesCheckbox);
+        } else {
+            logger.debug("Checkbox is already selected");
+        }
+    }
+
     private void clickAuditLogTab() {
         utils.clickElement(auditLogTab);
     }

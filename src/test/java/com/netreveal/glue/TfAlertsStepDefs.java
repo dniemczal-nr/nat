@@ -33,45 +33,47 @@ public class TfAlertsStepDefs {
     @Then("^I assert TF alert is assigned to \"([^\"]*)\"$")
     public void iAssertTfAlertIsAssignedTo(String assignedTo) {
         wlmRtAlertDetailsSwiftEimInt = WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage();
-        assertThat(assignedTo).isEqualTo(wlmRtAlertDetailsSwiftEimInt.getAssignedTo());
+        assertThat(wlmRtAlertDetailsSwiftEimInt.getAssignedTo()).isEqualTo(assignedTo);
     }
 
     @Then("^I assert TF alert is last updated by \"([^\"]*)\"$")
     public void iAssertTfAlertIsLastUpdatedBy(String lastUpdatedBy) {
         wlmRtAlertDetailsSwiftEimInt = WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage();
-        assertThat(lastUpdatedBy).isEqualTo(wlmRtAlertDetailsSwiftEimInt.getAssignedTo());
+        assertThat(wlmRtAlertDetailsSwiftEimInt.getLastUpdatedBy()).isEqualTo(lastUpdatedBy);
     }
 
     @Then("^I assert TF alert is assigned by \"([^\"]*)\"$")
     public void iAssertTfAlertIsAssignedBy(String assignedBy) {
         wlmRtAlertDetailsSwiftEimInt = WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage();
-        assertThat(assignedBy).isEqualTo(wlmRtAlertDetailsSwiftEimInt.getAssignedTo());
+        logger.info("Expected assigned by: {}", assignedBy);
+        logger.info("Actual assigned by: {}", wlmRtAlertDetailsSwiftEimInt.getAssignedTo());
+        assertThat(wlmRtAlertDetailsSwiftEimInt.getAssignedTo()).isEqualTo(assignedBy);
     }
 
     @Then("^I assert TF alert is assigned to \"([^\"]*)\" if was unassigned$")
     public void iAssertTfAlertIsAssignedToIfWasUnassigned(String assignedTo) {
-        if (commonDataHolder.getAssignedToUser().isEmpty()) {
+        if (commonDataHolder.getAssignedToUser().isBlank()) {
             iAssertTfAlertIsAssignedTo(assignedTo);
         }
     }
 
     @Then("^I assert TF alert is assigned by \"([^\"]*)\" if was unassigned$")
     public void iAssertTfAlertIsAssignedByIfWasUnassigned(String assignedBy) {
-        if (commonDataHolder.getAssignedByUser().isEmpty()) {
+        if (commonDataHolder.getAssignedByUser().isBlank()) {
             iAssertTfAlertIsAssignedBy(assignedBy);
         }
     }
 
     @Then("^I assert TF alert assigned to not changed if was assigned$")
     public void iAssertTfAlertAssignedToNotChangedIfWasAssigned() {
-        if (!commonDataHolder.getAssignedToUser().isEmpty()) {
+        if (!commonDataHolder.getAssignedToUser().isBlank()) {
             iAssertTfAlertIsAssignedTo(commonDataHolder.getAssignedToUser());
         }
     }
 
     @Then("^I assert TF alert assigned by not changed if was assigned$")
     public void iAssertTfAlertAssignedByNotChangedIfWasAssigned() {
-        if (!commonDataHolder.getAssignedByUser().isEmpty()) {
+        if (!commonDataHolder.getAssignedByUser().isBlank()) {
             iAssertTfAlertIsAssignedBy(commonDataHolder.getAssignedByUser());
         }
     }

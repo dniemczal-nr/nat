@@ -4,6 +4,7 @@ import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.alert.OutcomePage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.alert.WlmRtAlertKeyActions;
+import com.netreveal.pages.alert.WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
@@ -742,6 +743,12 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @When("I select all checkboxes in All Matches tab on TF Alert Details Page")
+    public void iSelectAllCheckboxesInAllMatchesTabOnTFAlertDetailsPage() {
+        WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection.initWlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection()
+                .selectAllMatches();
+    }
+
     @When("^I select all checkboxes in Individual Score Details Section on Alert Details Page$")
     public void iSelectAllCheckboxesInIndividualScoreDetailsSectionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -762,6 +769,12 @@ public class GroupWorkStepDefs {
     public void iClickSaveInOutcomeWindowOnAlertDetailsPage() {
         OutcomePage.initOutcomePage()
                 .clickSaveButton();
+    }
+
+    @When("I click save in Outcome Window on Alert Details Page TF")
+    public void iClickSaveInOutcomeWindowOnAlertDetailsPageTf() {
+        OutcomePage.initOutcomePage()
+                .clickSaveButtonTf();
     }
 
     @When("^I perform an Outcome action in Individual Score Details Section "
@@ -2209,6 +2222,18 @@ public class GroupWorkStepDefs {
                 .selectStayOnThisAlertRadio();
     }
     
+    @When("I fill and remember Comment on Alert Details Page TF")
+    public void iFillAndRememberCommentOnAlertDetailsPageTf() {
+        utils = new Utils();
+        String comment = utils.getTextWithUniqueTimestamp("Test");
+        var scenarioDataContainer = ScenarioDataContainer.getInstance();
+        scenarioDataContainer.putValue("Comment", comment);
+        OutcomePage.initOutcomePage()
+                .fillCommentTf(comment)
+                .deselectAddToExclusion()
+                .selectStayOnThisAlertRadio();
+    }
+
     @When("I fill and remember Comment on Alert Details Page and get next alert")
     public void iFillAndRememberCommentOnAlertDetailsPageAndGetNextAlert() {
         utils = new Utils();
@@ -2217,6 +2242,18 @@ public class GroupWorkStepDefs {
         scenarioDataContainer.putValue("Comment", comment);
         OutcomePage.initOutcomePage()
                 .fillComment(comment)
+                .deselectAddToExclusion()
+                .selectGetNextAlertRadio();
+    }
+
+    @When("I fill and remember Comment on Alert Details Page and get next alert TF")
+    public void iFillAndRememberCommentOnAlertDetailsPageAndGetNextAlertTf() {
+        utils = new Utils();
+        String comment = utils.getTextWithUniqueTimestamp("Test");
+        var scenarioDataContainer = ScenarioDataContainer.getInstance();
+        scenarioDataContainer.putValue("Comment", comment);
+        OutcomePage.initOutcomePage()
+                .fillCommentTf(comment)
                 .deselectAddToExclusion()
                 .selectGetNextAlertRadio();
     }
