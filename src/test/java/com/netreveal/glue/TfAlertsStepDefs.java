@@ -104,20 +104,36 @@ public class TfAlertsStepDefs {
                         .getAuditLogEntries();
 
         boolean isEqual = false;
-        for (int i = 0; i < expectedEntry.size() && !isEqual; i++) {
-            logger.info("Current entry: {}", actualEntries[i]);
+        for (AuditLogEntry actualEntry : actualEntries) {
+            if (isEqual) {
+                break;
+            }
+            logger.info("Current entry: {}", actualEntry);
+            // If there was no comment specified, then we skip the comment check.
             if (expectedEntry.get(0) == null) {
                 isEqual = true;
-            } else if (!(actualEntries[i].comment() == null)) {
-                isEqual = actualEntries[i].comment().contains(expectedEntry.get(0));
             } else {
-                isEqual = true;
+                // If there was a comment specified, then we check if the comment contains the
+                // expected comment substring.
+                isEqual = actualEntry.comment().contains(expectedEntry.get(0));
             }
-            isEqual = isEqual && actualEntries[i].action().contains(expectedEntry.get(1));
-            isEqual = isEqual && actualEntries[i].performedBy().contains(expectedEntry.get(2));
-            isEqual = isEqual && actualEntries[i].fromStatus().contains(expectedEntry.get(3));
-            isEqual = isEqual && actualEntries[i].toStatus().contains(expectedEntry.get(4));
-            isEqual = isEqual && actualEntries[i].reason().contains(expectedEntry.get(5));
+            // We then iterate over the rest of the expected entries and check if they are equal to the
+            // actual entries.
+            isEqual = isEqual && actualEntry.action().contains(expectedEntry.get(1));
+            isEqual = isEqual && actualEntry.performedBy().contains(expectedEntry.get(2));
+            isEqual = isEqual && actualEntry.fromStatus().contains(expectedEntry.get(3));
+            isEqual = isEqual && actualEntry.toStatus().contains(expectedEntry.get(4));
+            isEqual = isEqual && actualEntry.reason().contains(expectedEntry.get(5));
+        }
+        if (!isEqual) {
+            logger.error("Audit log entries are not equal");
+            logger.error("Expected entry: {}", expectedEntry);
+            logger.error("Actual entry: {}", actualEntries.toString());
+            throw new AssertionError(
+                    "Audit log entries are not equal. Expected: "
+                            + expectedEntry
+                            + ", Actual: "
+                            + actualEntries);
         }
     }
     /** TF ALERT DETAILS ASSERTIONS END */
