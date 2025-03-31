@@ -35,6 +35,9 @@ Feature: Testing Main place of business risk scenario
       | 00037   | AF              | KAFKA-REQUEST | 55000 | P    |
       | 00037   | AF              | KAFKA-REQUEST | 55000 | C    |
       | 00037   | FR              | KAFKA-REQUEST | 0     | C    |
+      | 80061   | AF              | KAFKA-REQUEST | 55000 | P    |
+      | 80061   | AF              | KAFKA-REQUEST | 55000 | C    |
+      | 80061   | FR              | KAFKA-REQUEST | 0     | C    |
 
 
 

@@ -35,6 +35,9 @@ Feature: Testing Country of legal address risk scenario
       | 00037   | FR       | KAFKA-REQUEST | 0     | P    |
       | 00037   | AF       | KAFKA-REQUEST | 0     | P    |
       | 00037   | AF       | KAFKA-REQUEST | 55000 | C    |
+      | 80061   | FR       | KAFKA-REQUEST | 0     | P    |
+      | 80061   | AF       | KAFKA-REQUEST | 0     | P    |
+      | 80061   | AF       | KAFKA-REQUEST | 55000 | C    |
 
 
 

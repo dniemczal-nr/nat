@@ -24,6 +24,9 @@ Feature: Testing Residence risk scenario
       | 80007   | AF            | KAFKA-REQUEST | 0     | C    |
       | 80007   | AF            | KAFKA-REQUEST | 55000 | P    |
       | 80007   | FR            | KAFKA-REQUEST | 0     | P    |
+      | 80061   | AF            | KAFKA-REQUEST | 0     | C    |
+      | 80061   | AF            | KAFKA-REQUEST | 55000 | P    |
+      | 80061   | FR            | KAFKA-REQUEST | 0     | P    |
 
 
 

@@ -41,6 +41,10 @@ Feature: Testing Links to high risk sectors risk scenario
       | 00037   | 4777           | KAFKA-REQUEST | 0     | P    |
       | 00037   | 4777           | KAFKA-REQUEST | 55000 | C    |
       | 00037   | 4781,4782,4778 | KAFKA-REQUEST | 3     | C    |
+      | 80061   | 4781           | KAFKA-REQUEST | 0     | C    |
+      | 80061   | 4777           | KAFKA-REQUEST | 0     | P    |
+      | 80061   | 4777           | KAFKA-REQUEST | 55000 | C    |
+      | 80061   | 4781,4782,4778 | KAFKA-REQUEST | 3     | C    |
 
 
 

@@ -49,6 +49,10 @@ Feature: Testing Sanctioned risk scenario
       | 00037   | KAFKA-REQUEST | 0     | P    | No      |
       | 00037   | KAFKA-REQUEST | 55000 | C    | Yes     |
       | 00037   | KAFKA-REQUEST | 0     | C    | No      |
+      | 80061   | KAFKA-REQUEST | 55000 | P    | Yes     |
+      | 80061   | KAFKA-REQUEST | 0     | P    | No      |
+      | 80061   | KAFKA-REQUEST | 55000 | C    | Yes     |
+      | 80061   | KAFKA-REQUEST | 0     | C    | No      |
 
   Scenario Outline: I onboard customer, then verify WLM Sanctioned risk scenario through ODD RT request
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
@@ -92,3 +96,7 @@ Feature: Testing Sanctioned risk scenario
       | 00037   | KAFKA-REQUEST | 0     | P    | No      |
       | 00037   | KAFKA-REQUEST | 55000 | C    | Yes     |
       | 00037   | KAFKA-REQUEST | 0     | C    | No      |
+      | 80061   | KAFKA-REQUEST | 55000 | P    | Yes     |
+      | 80061   | KAFKA-REQUEST | 0     | P    | No      |
+      | 80061   | KAFKA-REQUEST | 55000 | C    | Yes     |
+      | 80061   | KAFKA-REQUEST | 0     | C    | No      |

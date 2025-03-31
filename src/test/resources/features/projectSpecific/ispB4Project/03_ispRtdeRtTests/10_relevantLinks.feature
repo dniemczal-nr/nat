@@ -41,6 +41,10 @@ Feature: Testing Relevant links risk scenario
       | 00037   | AF          | KAFKA-REQUEST | 55000 | C    |
       | 00037   | FR          | KAFKA-REQUEST | 0     | P    |
       | 00037   | FR,AF,IT,PL | KAFKA-REQUEST | 55000 | C    |
+      | 80061   | AF          | KAFKA-REQUEST | 55000 | P    |
+      | 80061   | AF          | KAFKA-REQUEST | 55000 | C    |
+      | 80061   | FR          | KAFKA-REQUEST | 0     | P    |
+      | 80061   | FR,AF,IT,PL | KAFKA-REQUEST | 55000 | C    |
 
 
 

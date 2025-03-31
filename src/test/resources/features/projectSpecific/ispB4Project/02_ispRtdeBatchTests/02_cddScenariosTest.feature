@@ -519,8 +519,8 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | P_CLASSBENEF_P01_80061    | Class of beneficiaries Risk                               | 2       |
       | P_CLASSBENEF_P02_80061    | Class of beneficiaries Risk                               | 2       |
       | C_CLASSBENEF_N01_80061    | Class of beneficiaries Risk                               | 0       |
-      | P_CUST_BEHAV_P01_80061    | Customer behaviour risk                                   | 5000   |
-      | C_CUST_BEHAV_P02_80061    | Customer behaviour risk                                   | 5000   |
+      | P_CUST_BEHAV_P01_80061    | Customer behaviour risk                                   | 5000    |
+      | C_CUST_BEHAV_P02_80061    | Customer behaviour risk                                   | 5000    |
       | P_CUST_BEHAV_N01_80061    | Customer behaviour risk                                   | 0       |
       | P_CUST_BEHAV_N02_80061    | Customer behaviour risk                                   | 0       |
       | P_CHANNEL_P01_80061       | Delivery Channel Risk                                     | 1       |
@@ -619,8 +619,8 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | C_FACE2FACE_P01_80061     | Face-To-Face Risk                                         | 55000   |
       | P_FACE2FACE_N01_80061     | Face-To-Face Risk                                         | 0       |
       | C_FACE2FACE_N02_80061     | Face-To-Face Risk                                         | 0       |
-      | P_CUSTSEGMENT_P01_80061   | Customer Segment Risk                                     | 3    |
-      | C_CUSTSEGMENT_P01_80061   | Customer Segment Risk                                     | 3    |
+      | P_CUSTSEGMENT_P01_80061   | Customer Segment Risk                                     | 3       |
+      | C_CUSTSEGMENT_P01_80061   | Customer Segment Risk                                     | 3       |
       | P_CUSTSEGMENT_N01_80061   | Customer Segment Risk                                     | 0       |
       | P_RESIDENCYFLAG_P01_80061 | Residency Flag Risk                                       | 5000    |
       | P_RESIDENCYFLAG_N01_80061 | Residency Flag Risk                                       | 0       |
@@ -633,9 +633,9 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
 #      | P_CASHTURNOVER_P01_80061  | Cash Turnover Risk                                        | 0       |
 #      | C_CASHTURNOVER_P01_80061  | Cash Turnover Risk                                        | 0       |
 #      | P_CASHTURNOVER_N01_80061  | Cash Turnover Risk                                        | 0       |
-      | C_COMPLEX_P01_80061       | Complex Ownership Risk                                    | 0       |
+      | C_COMPLEX_P01_80061       | Complex Ownership Risk                                    | 55000   |
       | C_COMPLEX_N01_80061       | Complex Ownership Risk                                    | 0       |
-      | P_COMPLEX_P01_80061       | Complex Ownership Risk                                    | 0       |
+      | P_COMPLEX_P01_80061       | Complex Ownership Risk                                    | 55000   |
 #      | C_NOMINEE_P01_80061       | Nominee Shareholder Risk                                  | 0       |
 #      | C_NOMINEE_N01_80061       | Nominee Shareholder Risk                                  | 0       |
 #      | P_NOMINEE_N02_80061       | Nominee Shareholder Risk                                  | 0       |

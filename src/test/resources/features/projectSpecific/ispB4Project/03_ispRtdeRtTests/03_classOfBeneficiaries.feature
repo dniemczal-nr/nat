@@ -35,6 +35,9 @@ Feature: Testing Class of beneficiaries scenario
       | 00037   | 01     | KAFKA-REQUEST | 2     | C    |
       | 00037   | 15     | KAFKA-REQUEST | 0     | C    |
       | 00037   | 01     | KAFKA-REQUEST | 0     | P    |
+      | 80061   | 01     | KAFKA-REQUEST | 2     | C    |
+      | 80061   | 15     | KAFKA-REQUEST | 0     | C    |
+      | 80061   | 01     | KAFKA-REQUEST | 0     | P    |
 
 
 

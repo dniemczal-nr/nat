@@ -35,6 +35,9 @@ Feature: Testing Delivery channel risk scenario
       | 00037   | 02      | KAFKA-REQUEST | 1     | P    |
       | 00037   | 02      | KAFKA-REQUEST | 1     | C    |
       | 00037   | 01      | KAFKA-REQUEST | 0     | C    |
+      | 80061   | 02      | KAFKA-REQUEST | 1     | P    |
+      | 80061   | 02      | KAFKA-REQUEST | 1     | C    |
+      | 80061   | 01      | KAFKA-REQUEST | 0     | C    |
 
 
 

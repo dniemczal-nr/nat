@@ -35,6 +35,9 @@ Feature: Testing Country of origin risk scenario
       | 00037   | FR          | KAFKA-REQUEST | 0     | C    |
       | 00037   | AF          | KAFKA-REQUEST | 1500  | P    |
       | 00037   | AF          | KAFKA-REQUEST | 0     | C    |
+      | 80061   | FR          | KAFKA-REQUEST | 0     | C    |
+      | 80061   | AF          | KAFKA-REQUEST | 1500  | P    |
+      | 80061   | AF          | KAFKA-REQUEST | 0     | C    |
 
 
 

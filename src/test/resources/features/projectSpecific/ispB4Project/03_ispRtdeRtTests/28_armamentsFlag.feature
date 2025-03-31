@@ -35,6 +35,9 @@ Feature: Testing Armaments flag risk scenario
       | 00037   | Y       | KAFKA-REQUEST | 5000  | C    |
       | 00037   | N       | KAFKA-REQUEST | 0     | C    |
       | 00037   | Y       | KAFKA-REQUEST | 0     | P    |
+      | 80061   | Y       | KAFKA-REQUEST | 5000  | C    |
+      | 80061   | N       | KAFKA-REQUEST | 0     | C    |
+      | 80061   | Y       | KAFKA-REQUEST | 0     | P    |
 
 
 

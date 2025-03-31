@@ -35,6 +35,9 @@ Feature: Testing Company form risk scenario
       | 00037   | 401     | KAFKA-REQUEST | 5000  | C    |
       | 00037   | 402     | KAFKA-REQUEST | 1     | C    |
       | 00037   | 401     | KAFKA-REQUEST | 0     | P    |
+      | 80061   | 401     | KAFKA-REQUEST | 5000  | C    |
+      | 80061   | 402     | KAFKA-REQUEST | 1     | C    |
+      | 80061   | 401     | KAFKA-REQUEST | 0     | P    |
 
 
 
