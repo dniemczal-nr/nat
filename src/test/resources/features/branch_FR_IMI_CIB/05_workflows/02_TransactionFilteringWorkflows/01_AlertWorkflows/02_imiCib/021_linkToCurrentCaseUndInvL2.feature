@@ -30,7 +30,7 @@ Feature: 05 TF Alert IC Workflows - 021 - Link to Current Case on Under Investig
       | Type/Sub-Type   | Transaction Filtering  |
       | Alert ID        | WS%                    |
       | Active/Inactive | Active                 |
-      | Status          | Under Investiagtion L2 |
+      | Status          | Under Investigation L2 |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to Current Case" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
@@ -71,7 +71,7 @@ Feature: 05 TF Alert IC Workflows - 021 - Link to Current Case on Under Investig
       | Type/Sub-Type   | Transaction Filtering  |
       | Alert ID        | WS%                    |
       | Active/Inactive | Active                 |
-      | Status          | Under Investiagtion L2 |
+      | Status          | Under Investigation L2 |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to Current Case" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
@@ -93,7 +93,7 @@ Feature: 05 TF Alert IC Workflows - 021 - Link to Current Case on Under Investig
       | Type/Sub-Type   | Transaction Filtering  |
       | Alert ID        | WS%                    |
       | Active/Inactive | Active                 |
-      | Status          | Under Investiagtion L2 |
+      | Status          | Under Investigation L2 |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Link to Current Case" action is absent or not clickable
 

@@ -108,21 +108,56 @@ public class TfAlertsStepDefs {
             if (isEqual) {
                 break;
             }
+            if (actualEntry == null) {
+                logger.warn("Actual entry is null");
+                continue;
+            }
             logger.info("Current entry: {}", actualEntry);
+            logger.info("Expected entry: {}", expectedEntry);
             // If there was no comment specified, then we skip the comment check.
             if (expectedEntry.get(0) == null) {
+                logger.debug("Actual isEqual: {}", isEqual);
                 isEqual = true;
+                logger.debug("Actual isEqual: {}", isEqual);
+                logger.debug(
+                        "Skipping comment check as expected entry comment is null: {}",
+                        expectedEntry.get(0));
             } else {
                 // If there was a comment specified, then we check if the comment contains the
                 // expected comment substring.
+                logger.debug(
+                        "Checking if actual entry comment contains expected entry comment: {}",
+                        expectedEntry.get(0));
+                logger.debug("Actual isEqual: {}", isEqual);
                 isEqual = actualEntry.comment().contains(expectedEntry.get(0));
             }
-            // We then iterate over the rest of the expected entries and check if they are equal to the
+            // We then iterate over the rest of the expected entries and check if they are equal to
+            // the
             // actual entries.
+            //
+            logger.debug(
+                    "Checking if actual entry action contains expected entry action: {}",
+                    expectedEntry.get(1));
             isEqual = isEqual && actualEntry.action().contains(expectedEntry.get(1));
+
+            logger.debug(
+                    "Checking if actual entry performed by contains expected entry performed by: {}",
+                    expectedEntry.get(2));
             isEqual = isEqual && actualEntry.performedBy().contains(expectedEntry.get(2));
+
+            logger.debug(
+                    "Checking if actual entry from status contains expected entry from status: {}",
+                    expectedEntry.get(3));
             isEqual = isEqual && actualEntry.fromStatus().contains(expectedEntry.get(3));
+
+            logger.debug(
+                    "Checking if actual entry to status contains expected entry to status: {}",
+                    expectedEntry.get(4));
             isEqual = isEqual && actualEntry.toStatus().contains(expectedEntry.get(4));
+            
+            logger.debug(
+                    "Checking if actual entry reason contains expected entry reason: {}",
+                    expectedEntry.get(5));
             isEqual = isEqual && actualEntry.reason().contains(expectedEntry.get(5));
         }
         if (!isEqual) {

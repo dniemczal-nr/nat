@@ -3,7 +3,7 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_013
-Feature: 05 TF Alert IC Workflows - 013 - Close on QA Review TF alert
+Feature: 05 TF Alert IC Workflows - 013 - Close L1 on QA Review TF alert
 
   Background:
     Given I open NetReveal Environment
@@ -11,7 +11,7 @@ Feature: 05 TF Alert IC Workflows - 013 - Close on QA Review TF alert
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
-  Scenario: Testing Close on QA Review TF alert as admin (permissionless)
+  Scenario: Testing Close L1 on QA Review TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -23,7 +23,7 @@ Feature: 05 TF Alert IC Workflows - 013 - Close on QA Review TF alert
       | Active/Inactive | Active                |
       | Status          | QA Review (WLM TF)    |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Close" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Close L1" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Match Confirmed Release |
     And I fill the comment, reason and hit save on "Match Confirmed Release" and Comment screen

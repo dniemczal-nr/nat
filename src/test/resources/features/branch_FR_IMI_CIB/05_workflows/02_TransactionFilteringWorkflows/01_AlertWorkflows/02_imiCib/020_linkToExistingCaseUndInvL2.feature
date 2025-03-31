@@ -37,7 +37,7 @@ Feature: 05 TF Alert IC Workflows - 020 - Link to Existing Case on Under Investi
       | Type/Sub-Type   | Transaction Filtering  |
       | Alert ID        | WS%                    |
       | Active/Inactive | Active                 |
-      | Status          | Under Investiagtion L2 |
+      | Status          | Under Investigation L2 |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to Existing Case" on Alert Details Page TF without remembering the alert ID
     And I am searching for all Cases in status "Under Investigation L2" and type "Transaction Filtering" on All Cases Page
@@ -95,7 +95,7 @@ Feature: 05 TF Alert IC Workflows - 020 - Link to Existing Case on Under Investi
       | Type/Sub-Type   | Transaction Filtering  |
       | Alert ID        | WS%                    |
       | Active/Inactive | Active                 |
-      | Status          | Under Investiagtion L2 |
+      | Status          | Under Investigation L2 |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Link to Existing Case" action is absent or not clickable
 

@@ -21,7 +21,7 @@ Feature: 05 TF Alert IC Workflows - 018 - Release L1 (S) on Under Investigation 
       | Type/Sub-Type   | Transaction Filtering  |
       | Alert ID        | WS%                    |
       | Active/Inactive | Active                 |
-      | Status          | Under Investiagtion L1 |
+      | Status          | Under Investigation L1 |
     And I select the first not locked alert on All Alerts Page
     And I remember the TF assigned to and assigned by users
     And I select all checkboxes in All Matches on TF Alert Details Page
@@ -88,7 +88,7 @@ Feature: 05 TF Alert IC Workflows - 018 - Release L1 (S) on Under Investigation 
       | Type/Sub-Type   | Transaction Filtering  |
       | Alert ID        | WS%                    |
       | Active/Inactive | Active                 |
-      | Status          | Under Investiagtion L1 |
+      | Status          | Under Investigation L1 |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Release L1 (S)" action is absent or not clickable
 

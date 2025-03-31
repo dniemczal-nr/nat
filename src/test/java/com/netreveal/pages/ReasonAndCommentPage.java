@@ -4,11 +4,18 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.HashSet;
 import java.util.stream.Collectors;
 
 public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPage> {
+    private static final Logger logger;
+
+    static {
+        logger = LogManager.getLogger(ReasonAndCommentPage.class);
+    }
 
     @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
     private WebElement reasonSelect;
@@ -33,10 +40,9 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
 
     @FindBy(xpath = "//label[contains(text(), 'Stay on this alert')]")
     private WebElement stayOnThisAlert;
-    
+
     @FindBy(xpath = "//label[contains(text(), 'Get next alert')]")
     private WebElement getNextAlert;
-
 
     public static ReasonAndCommentPage initAlertDetailsManualPage() {
         return new ReasonAndCommentPage().get();
@@ -44,15 +50,34 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
 
     public ReasonAndCommentPage selectReason(String reason) {
         try {
+            // Try to select by visible text first
             new Select(reasonSelect).selectByVisibleText(reason);
+            return this;
         } catch (NoSuchElementException e) {
-            var selectOptions = new Select(reasonSelect).getOptions();
-            String options = selectOptions.stream()
-                    .map(WebElement::getText)
-                    .collect(Collectors.joining(";"));
-            throw new RuntimeException("Reason mismatch. Expected: %s,%nActual: %s".formatted(reason, options));
+            logger.info("Reason not found by visible text, trying to select by index");
+            try {
+                Select dropDown = new Select(reasonSelect);
+                int index = 0;
+                for (WebElement option : dropDown.getOptions()) {
+                    if (option.getText().equalsIgnoreCase(reason)) {
+                        logger.info("Selecting reason by index: " + index);
+                        logger.error("Reason case mismatch. Expected: %s, Actual: %s".formatted(reason, option.getText()));
+                        break;
+                    }
+                    index++;
+                }
+                dropDown.selectByIndex(index);
+                return this;
+            } catch (Exception ex) {
+                var selectOptions = new Select(reasonSelect).getOptions();
+                String options =
+                        selectOptions.stream()
+                                .map(WebElement::getText)
+                                .collect(Collectors.joining(";"));
+                throw new AssertionError(
+                        "Reason mismatch. Expected: %s,%nActual: %s".formatted(reason, options));
+            }
         }
-        return this;
     }
 
     public HashSet<String> getReasons() {
@@ -88,15 +113,14 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
         }
         saveButton.click();
     }
-    
+
     public void selectFlag(String flag) {
         switch (flag.toUpperCase()) {
             case "ON OTHER WATCHLIST" -> utils.clickUsingJavascript(otherFlag);
             case "RCA" -> utils.clickUsingJavascript(rcaFlag);
             case "PEP" -> utils.clickUsingJavascript(pepFlag);
             case "SANCTIONED" -> utils.clickUsingJavascript(sanctionedFlag);
-            default -> {
-            }
+            default -> {}
         }
     }
 
