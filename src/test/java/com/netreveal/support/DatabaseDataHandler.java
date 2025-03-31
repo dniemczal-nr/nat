@@ -21,6 +21,7 @@ import java.util.*;
 
 public class DatabaseDataHandler {
     private static final Logger logger = LogManager.getLogger();
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private Utils utils = new Utils();
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
@@ -35,6 +36,30 @@ public class DatabaseDataHandler {
             instance = new DatabaseDataHandler();
         }
         return instance;
+    }
+
+    public String executeSelectStatementAndGetSpecificColumnFirstValue(String query, String col) {
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet(col).get(0);
+    }
+
+    public boolean isListImportedWithErrors(String listName) {
+        String queryForError = String.format("select\n"
+                + "=case when count(1) <> '0' then 'True' else 'False' end as ERROR\n"
+                + "from list_definition\n"
+                + "where list_definition_name = '%s'\n"
+                + "and import_state <> '-5'", listName);
+        return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumnFirstValue(queryForError, "ERROR"));
+    }
+
+    public boolean isListImportedLately(String listName) {
+        String queryImported = String.format("select\n"
+                + "case when count(1) <> '0' then 'True' else 'False' end as IS_IMPORTED\n"
+                + "from list_definition\n"
+                + "where list_definition_name = '%s'\n"
+                + "and import_start_timestamp > current_timestamp - 0.15\n"
+                + "and import_completed_timestamp > import_start_timestamp", listName);
+        return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumnFirstValue(queryImported, "IS_IMPORTED"));
     }
 
     private TestDataHandler getTestDataHandler() {
@@ -61,19 +86,19 @@ public class DatabaseDataHandler {
     }
 
     public int getNumberOfSmbdDetections() {
-        netRevealDatabase.loadQueryResultSet("SELECT COUNT(*) FROM SMBD_DETECTION "
-                + "WHERE DETECTION_TIMESTAMP BETWEEN (\n"
-                + "                                     SELECT DATE(DETECTION_TIMESTAMP - INTERVAL '1 day')\n"
-                + "                                     FROM SMBD_DETECTION\n"
-                + "                                    ORDER BY DETECTION_TIMESTAMP DESC\n"
-                + "                                     LIMIT 1\n"
-                + "                                 ) AND CURRENT_DATE");
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+        String query = "SELECT COUNT(*) FROM SMBD_DETECTION \"\n"
+                + "WHERE DETECTION_TIMESTAMP BETWEEN ("
+                + "SELECT DATE(DETECTION_TIMESTAMP - INTERVAL '1 day')"
+                + "FROM SMBD_DETECTION"
+                + "ORDER BY DETECTION_TIMESTAMP DESC"
+                + "LIMIT 1"
+                + ") AND CURRENT_DATE";
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count"));
     }
 
     public int getNumberUndeletedCalendarSignals() {
-        netRevealDatabase.loadQueryResultSet("SELECT COUNT(*) FROM CALENDAR_SIGNAL WHERE DELETED='N'");
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
+                "SELECT COUNT(*) FROM CALENDAR_SIGNAL WHERE DELETED='N'", "count"));
     }
 
     public void getHighScoreForRiskAndOrgUnitRiskModelCurrentlyInProduction(String risk, String orgUnit) {
@@ -83,9 +108,8 @@ public class DatabaseDataHandler {
                 + "AND RISK_MODEL_ID=(\n"
                 + "SELECT ID FROM RISK_MODEL WHERE CURRENT_PRODUCTION=1\n"
                 + ")", risk, orgUnit);
-        netRevealDatabase.loadQueryResultSet(query);
-        scenarioDataContainer.putValue("highScore", netRevealDatabase
-                .getSingleColumnValuesFromResultSet("high_score").get(0));
+        scenarioDataContainer.putValue("highScore", executeSelectStatementAndGetSpecificColumnFirstValue(
+                query, "high_score"));
     }
 
     public void storeExampleWlmAlertsData() {
@@ -288,47 +312,42 @@ public class DatabaseDataHandler {
     }
 
     public void iCheckAndStoreCurrentDayDateInDb() {
-        netRevealDatabase.loadQueryResultSet("select CURRENTDAY from calendar_state");
-        String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);
+        String query = "select CURRENTDAY from calendar_state";
+        String currentDay = executeSelectStatementAndGetSpecificColumnFirstValue(query, "CURRENTDAY");
         logger.info("CURRENTDAY: " + currentDay);
         scenarioDataContainer.putValue("CURRENTDAY", currentDay);
     }
 
     public void  iAmGettingLogMessageArgsForRunningRuleWithNameForToday(String ruleName) {
         String queryToCurrentDate = "SELECT CURRENT_DATE FROM CURRENT_DATE";
-        netRevealDatabase.loadQueryResultSet(queryToCurrentDate);
-        String dateToConcat = "%" + netRevealDatabase.getSingleColumnValuesFromResultSet("current_date")
-                .get(0) + "%";
+        String dateToConcat = "%" + executeSelectStatementAndGetSpecificColumnFirstValue(queryToCurrentDate,
+                "current_date");
         String query = "SELECT LOG_MESSAGE_ARGS FROM WF_QUEUE_RULE_AUDIT_LOG\n"
                 + "WHERE TO_CHAR(LOG_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') "
                 + "LIKE '" + dateToConcat + "'\n"
                 + "AND OBJECT_ID=(SELECT ID FROM WF_RULE WHERE NAME = '" + ruleName + "')"
                 + "ORDER BY LOG_TIMESTAMP DESC";
-        netRevealDatabase.loadQueryResultSet(query);
-        scenarioDataContainer.putValue("logMessageArgs", netRevealDatabase
-                .getSingleColumnValuesFromResultSet("log_message_args").get(0));
+        scenarioDataContainer.putValue("logMessageArgs", executeSelectStatementAndGetSpecificColumnFirstValue(query,
+                "log_message_args"));
     }
 
     public void getRiskModelCurrentlyInProduction() {
         String query = "SELECT ID FROM RISK_MODEL WHERE CURRENT_PRODUCTION = 1";
-        netRevealDatabase.loadQueryResultSet(query);
-        scenarioDataContainer.putValue("riskModelCurrentlyInProduction", String.valueOf(netRevealDatabase
-                .getSingleColumnValuesFromResultSet("id").get(0)));
+        scenarioDataContainer.putValue("riskModelCurrentlyInProduction", String.valueOf(
+                executeSelectStatementAndGetSpecificColumnFirstValue(query, "id")));
     }
 
     public void getCddConfigurationCurrentlyInProduction() {
         String query = "SELECT ID FROM SCENARIO_MODEL WHERE CURRENT_PRODUCTION = 1 AND APPLICATION_DOMAIN_ID = "
                 + "(SELECT ID FROM apps.domains WHERE NAME = 'CDD - Customer Acceptance')\n";
-        netRevealDatabase.loadQueryResultSet(query);
-        scenarioDataContainer.putValue("cddConfCurrentlyInProdNum", String.valueOf(netRevealDatabase
-                .getSingleColumnValuesFromResultSet("id").get(0)));
+        scenarioDataContainer.putValue("cddConfCurrentlyInProdNum", String.valueOf(
+                executeSelectStatementAndGetSpecificColumnFirstValue(query, "id")));
     }
 
     public int checkIfGivenDataSourceCheckExistInDbAndItIsActive(String checkName) {
         String query = String.format("SELECT COUNT(*) FROM CHECK_DEFINITION WHERE IS_DELETED=0 AND ACTIVE = -2 "
                 + "AND CHECK_NAME = '%s'\n", checkName);
-        netRevealDatabase.loadQueryResultSet(query);
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count"));
     }
 
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
@@ -405,10 +424,7 @@ public class DatabaseDataHandler {
 
     public int getNumberOfRowsInTable(String tableName, String condition) {
         String query = String.format("SELECT COUNT(*) FROM %s WHERE %s", tableName, condition);
-        netRevealDatabase.loadQueryResultSet(query);
-        System.out.println(Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count")
-                .get(0)));
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count"));
     }
 
     public void getFromDbAndStoreAlertsDataGeneratedInBatchwatchProcessAfterDate(List<String> subjectIdSourceList,
@@ -488,15 +504,13 @@ public class DatabaseDataHandler {
 
     public String getDateTimeOfLastQaBuild() {
         String query = "select max(last_updated_timestamp) from applications";
-        netRevealDatabase.loadQueryResultSet(query);
-        return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
+        return executeSelectStatementAndGetSpecificColumnFirstValue(query, "max");
     }
 
     public String getCurrentlyUsedWlmModelId() {
         String query = "select id from wlm_model wm \n"
                 + "where wm.status = '-4'";
-        netRevealDatabase.loadQueryResultSet(query);
-        return netRevealDatabase.getSingleColumnValuesFromResultSet("id").get(0);
+        return executeSelectStatementAndGetSpecificColumnFirstValue(query, "id");
     }
 
     public String getLastDateTimeWorldcheckWatchlistWasPut() {
@@ -504,8 +518,7 @@ public class DatabaseDataHandler {
                 + "from wlm_list_report wlr \n"
                 + "where wlr.list_name = 'WORLDCHECK'\n"
                 + "order by wlr.import_completed_timestamp desc";
-        netRevealDatabase.loadQueryResultSet(query);
-        return netRevealDatabase.getSingleColumnValuesFromResultSet("import_completed_timestamp").get(0);
+        return executeSelectStatementAndGetSpecificColumnFirstValue(query, "wlr.import_completed_timestamp");
     }
 
     public boolean isExampleZurichOrgUnitFlagSetToYes() {
@@ -570,11 +583,6 @@ public class DatabaseDataHandler {
         return areListsEqual;
     }
 
-    public String executeSelectStatementAndGetSpecificColumn(String query, String col) {
-        netRevealDatabase.loadQueryResultSet(query);
-        return netRevealDatabase.getSingleColumnValuesFromResultSet(col).get(0);
-    }
-
     public void executeUpdateStatementAndCommit(String query) {
         String[] queries = new String[1];
         queries[0] = query;
@@ -615,9 +623,8 @@ public class DatabaseDataHandler {
                     + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code \n"
                     + "where v.source_txn_unique_id like '%s' and tt.last_updated_timestamp between date('%s') "
                     + "and current_date", txnId, getDateOfLastSmbdRun());
-            netRevealDatabase.loadQueryResultSet(query);
-            int numberOfTransactions = Integer.parseInt(netRevealDatabase
-                    .getSingleColumnValuesFromResultSet("count").get(0));
+            int numberOfTransactions = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
+                    "count"));
             String[] errorMessage = new String[] {
                     scenarioName,
                     scenarioVariant,
@@ -642,9 +649,8 @@ public class DatabaseDataHandler {
                 + "and tt.instrument in ('CASH') and v.credit_debit_code='Credit'\n"
                 + "and tt.last_updated_timestamp between date('%s') \n"
                 + "and current_date", ootbCustomer, getDateOfLastSmbdRun());
-        netRevealDatabase.loadQueryResultSet(query);
-        int numberOfTransactions = Integer.parseInt(netRevealDatabase
-                .getSingleColumnValuesFromResultSet("count").get(0));
+        int numberOfTransactions = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
+                "count"));
         int desiredAmount = (ootbCustomer.equals("CUST-UNIQ-000085")) ? 3 : 2;
         return numberOfTransactions < desiredAmount;
     }
@@ -683,12 +689,11 @@ public class DatabaseDataHandler {
 
         //Getting values from queries
         try {
-            netRevealDatabase.loadQueryResultSet(queryForOrgUnitCode);
-            String orgUnitCode = netRevealDatabase.getSingleColumnValuesFromResultSet("ORGUNIT_CODE").get(0);
-            netRevealDatabase.loadQueryResultSet(queryForCustType);
-            String custType = netRevealDatabase.getSingleColumnValuesFromResultSet("CUSTOMER_TYPE_CODE").get(0);
-            netRevealDatabase.loadQueryResultSet(queryForRisk);
-            String actualRisk = netRevealDatabase.getSingleColumnValuesFromResultSet("RISK_LEVEL").get(0);
+            String orgUnitCode = executeSelectStatementAndGetSpecificColumnFirstValue(queryForOrgUnitCode,
+                    "ORGUNIT_CODE");
+            String custType = executeSelectStatementAndGetSpecificColumnFirstValue(queryForCustType,
+                    "CUSTOMER_TYPE_CODE");
+            String actualRisk = executeSelectStatementAndGetSpecificColumnFirstValue(queryForRisk, "RISK_LEVEL");
 
             List<String[]> riskModel = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
                     + File.separator + "RiskModel.csv");
@@ -700,8 +705,7 @@ public class DatabaseDataHandler {
 
     public void addEntriesToMetroHrKeywordsIfItIsEmpty() throws SQLException, IOException, CsvValidationException {
         String query = "SELECT COUNT(*) FROM METRO_HRKEYWORDS";
-        netRevealDatabase.loadQueryResultSet(query);
-        if (Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0)) == 0) {
+        if (Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count")) == 0) {
             String insertSQL = "INSERT INTO METRO_HRKEYWORDS (metro_hr_keyword_id, metro_keyword, metro_keyword_note, "
                     + "metro_keyword_added) VALUES (?, ?, ?, ?)";
             Connection connection = netRevealDatabase.getConnection();
@@ -725,21 +729,35 @@ public class DatabaseDataHandler {
         }
     }
 
-    public void checkIfRiskModelWasAssignedCorrectly(String inputType) throws IOException {
+    public List<String> returnFileNameAndDomainForSpecificInputTypeForCdd(String inputType) {
+        List<String> fields = new ArrayList<>();
         String fileName;
+        String domainForDbValidation;
+        String domainForErrorPrinting;
         switch (inputType.toLowerCase()) {
             case "batch":
                 fileName = "CddDetection_batch.csv";
+                domainForDbValidation = "CDD";
+                domainForErrorPrinting = "CDD - Customer Acceptance";
                 break;
             case "realtime":
                 fileName = "CddDetection_realtime.csv";
+                domainForDbValidation = "ODD";
+                domainForErrorPrinting = "CDD - ODD";
                 break;
             default:
                 throw new IllegalArgumentException("Invalid input type. Please use 'batch' or 'realtime'");
         }
+        fields.add(fileName);
+        fields.add(domainForDbValidation);
+        fields.add(domainForErrorPrinting);
+        return fields;
+    }
+
+    public void checkIfRiskModelWasAssignedCorrectly(String inputType) throws IOException {
         simpleSupport = new SimpleSupport();
         List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + fileName);
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
         List<String[]> errorMessages = new ArrayList<>();
         for (String[] dataRow : cddData) {
             String customerId = dataRow[0].replaceAll("\"", "").trim();
@@ -780,9 +798,8 @@ public class DatabaseDataHandler {
             String cddAlertId = "CDDRT%";
             String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
                     + "AND CUSTOMER_ID = '%s'", cddAlertId, customerId);
-            netRevealDatabase.loadQueryResultSet(query);
-            int numberOfAlerts = Integer.parseInt(netRevealDatabase
-                    .getSingleColumnValuesFromResultSet("count").get(0));
+            int numberOfAlerts = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
+                    "count"));
 
             if (numberOfAlerts == 1) {
                 listOfCustomersWithCddAlerts.add(customerId);
@@ -794,20 +811,9 @@ public class DatabaseDataHandler {
     }
 
     public void checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(String inputType) throws IOException {
-        String fileName;
-        switch (inputType.toLowerCase()) {
-            case "batch":
-                fileName = "CddDetection_batch.csv";
-                break;
-            case "realtime":
-                fileName = "CddDetection_realtime.csv";
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid input type. Please use 'batch' or 'realtime'");
-        }
         simpleSupport = new SimpleSupport();
         List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + fileName);
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
         List<String[]> errorMessages = new ArrayList<>();
         for (String[] dataRow : cddData) {
             String customerId = dataRow[0].replaceAll("\"", "").trim();
@@ -818,9 +824,8 @@ public class DatabaseDataHandler {
                 String cddAlertId = "CDDRT%";
                 String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
                         + "AND CUSTOMER_ID = '%s'", cddAlertId, customerId);
-                netRevealDatabase.loadQueryResultSet(query);
-                int numberOfAlerts = Integer.parseInt(netRevealDatabase
-                        .getSingleColumnValuesFromResultSet("count").get(0));
+                int numberOfAlerts = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
+                        "count"));
                 String reason;
                 if (generateAlertFlag.equals("Y") && numberOfAlerts == 0) {
                     reason = "Alert should have been generated but it was not";
@@ -856,18 +861,15 @@ public class DatabaseDataHandler {
     public int getCustomersCddContributions(String customerId) {
         String query = String.format("SELECT SUM(Contribution) FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
                         + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);
-        netRevealDatabase.loadQueryResultSet(query);
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("sum").get(0));
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "sum"));
     }
 
     public int getCustomerCddContributionForDesiredCheckName(String customerId, String checkName) {
         String query = String.format("SELECT CONTRIBUTION FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
                 + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME = '%s'",
                 customerId, checkName);
-        netRevealDatabase.loadQueryResultSet(query);
         try {
-            return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("contribution")
-                    .get(0));
+            return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "contribution"));
         } catch (IndexOutOfBoundsException e) {
             return -1;
         }
@@ -877,30 +879,18 @@ public class DatabaseDataHandler {
         String query = String.format("SELECT INFO FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
                         + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME = '%s'",
                 customerId, checkName);
-        netRevealDatabase.loadQueryResultSet(query);
         try {
-            return netRevealDatabase.getSingleColumnValuesFromResultSet("info").get(0);
+            return executeSelectStatementAndGetSpecificColumnFirstValue(query, "info");
         } catch (IndexOutOfBoundsException e) {
             return "No customer in db";
         }
     }
 
     public void compareCustomerCddCheckTextUsingCddDetectionCsvFile(String inputType) throws IOException {
-        String fileName;
-        switch (inputType.toLowerCase()) {
-            case "batch":
-                fileName = "CddDetection_batch.csv";
-                break;
-            case "realtime":
-                fileName = "CddDetection_realtime.csv";
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid input type. Please use 'batch' or 'realtime'");
-        }
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + fileName);
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
 
         for (String[] dataRow : data) {
             String customerId = dataRow[0];
@@ -936,22 +926,62 @@ public class DatabaseDataHandler {
         }
     }
 
-    public void compareCustomerCddContributionUsingCddDetectionCsvFile(String inputType) throws IOException {
-        String fileName;
-        switch (inputType.toLowerCase()) {
-            case "batch":
-                fileName = "CddDetection_batch.csv";
-                break;
-            case "realtime":
-                fileName = "CddDetection_realtime.csv";
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid input type. Please use 'batch' or 'realtime'");
-        }
+    public void checkIfCddAlertWasGeneratedWithCorrectDomain(String inputType) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + fileName);
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
+
+        for (String[] dataRow : data) {
+            String customerId = dataRow[0];
+            String cddAlertId = "CDDRT%";
+            String query = String.format("SELECT ww_domain_code FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
+                    + "AND CUSTOMER_ID = '%s'", cddAlertId, customerId);
+            String actualDomain;
+            try {
+                actualDomain = executeSelectStatementAndGetSpecificColumnFirstValue(query, "ww_domain_code");
+            } catch (IndexOutOfBoundsException e) {
+                actualDomain = "No alert generated";
+            }
+
+            String expectedDomain = returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(1);
+            // Compare the actual result from the database with the expected contribution from CSV
+            String reason = null;
+            if (actualDomain == expectedDomain) {
+                Log.info("CDD alert was generated with correct domain");
+            } else if (actualDomain.equalsIgnoreCase("No alert generated")) {
+                reason = "No alert was generated for given customer";
+            } else {
+                reason = "Alert was generated with wrong domain";
+            }
+            String actualDomainForError = (actualDomain.equalsIgnoreCase("CDD"))
+                    ? "CDD - Customer Acceptance" : "CDD - ODD";
+            String[] errorMessage = new String[]{
+                    customerId,
+                    returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(2),
+                    actualDomainForError,
+                    reason
+            };
+            //Here we consider only domain mismatch. If alert is not generated, but it should be, it's examined in
+            //alert validation method. Here we want to only catch exception for that.
+            if (!(expectedDomain.equalsIgnoreCase(actualDomain))
+                    && !(actualDomain.equalsIgnoreCase("No alert generated"))) {
+                errorMessages.add(errorMessage);
+            }
+        }
+
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"customerId", "expectedDomain", "actualDomain", "Reason"};
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("There were mismatches found: \n" + report);
+        }
+    }
+
+    public void compareCustomerCddContributionUsingCddDetectionCsvFile(String inputType) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
 
         for (String[] dataRow : data) {
             String customerId = dataRow[0];
@@ -995,9 +1025,7 @@ public class DatabaseDataHandler {
                 + "  AND check_name NOT LIKE '%s'\n"
                 + "AND DETECTION_TIMESTAMP BETWEEN DATE('%s')\n"
                 + "              AND CURRENT_DATE", ootbCustomer, scenarioConcat, getDateOfLastSmbdRun());
-        netRevealDatabase.loadQueryResultSet(query);
-        return Integer.parseInt(netRevealDatabase
-                .getSingleColumnValuesFromResultSet("count").get(0)) == 0;
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count")) == 0;
     }
 
     public void checkDetectionsAmount(String fileName) throws IOException {
@@ -1017,9 +1045,8 @@ public class DatabaseDataHandler {
                     + "  AND check_name LIKE '%s'\n"
                     + "AND DETECTION_TIMESTAMP BETWEEN DATE('%s')\n"
                     + "              AND CURRENT_DATE", viewIdCond, checkNameCond, getDateOfLastSmbdRun());
-            netRevealDatabase.loadQueryResultSet(query);
-            int numberOfDetections = Integer.parseInt(netRevealDatabase
-                    .getSingleColumnValuesFromResultSet("count").get(0));
+            int numberOfDetections = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
+                    "count"));
             String[] errorMessage = new String[] {
                     scenarioName,
                     scenarioVariant,
@@ -1054,22 +1081,19 @@ public class DatabaseDataHandler {
                 + "                     ORDER BY LAST_UPDATED_TIMESTAMP DESC\n"
                 + "                     LIMIT 1\n"
                 + "                 ) AND CURRENT_DATE", firstReason, customerSourceRefId);
-        netRevealDatabase.loadQueryResultSet(query);
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count"));
     }
 
     public boolean isReadyToOutputFlagSetToDForAllRecordsInLastSmbdRun() {
         String queryForAllDetection = String.format("SELECT COUNT(*) FROM smbd_detection sd WHERE DETECTION_TIMESTAMP "
                 + "BETWEEN DATE('%s') AND CURRENT_DATE", getDateOfLastSmbdRun());
-        netRevealDatabase.loadQueryResultSet(queryForAllDetection);
-        int numOfAllDetections = Integer.parseInt(netRevealDatabase
-                .getSingleColumnValuesFromResultSet("count").get(0));
+        int numOfAllDetections = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
+                queryForAllDetection, "count"));
         String queryForAllRecordWithDFlag = String.format("SELECT COUNT(*) FROM smbd_detection sd WHERE "
                 + "READY_TO_OUTPUT = 'D' AND DETECTION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE",
                 getDateOfLastSmbdRun());
-        netRevealDatabase.loadQueryResultSet(queryForAllRecordWithDFlag);
-        int numOfAllDetectionsWithD = Integer.parseInt(netRevealDatabase
-                .getSingleColumnValuesFromResultSet("count").get(0));
+        int numOfAllDetectionsWithD = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
+                queryForAllRecordWithDFlag, "count"));
         return numOfAllDetections == numOfAllDetectionsWithD;
     }
 
@@ -1091,9 +1115,8 @@ public class DatabaseDataHandler {
                     + "AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
                     + "                AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
                     customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier);
-            netRevealDatabase.loadQueryResultSet(query);
-            int numOfAlerts = Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count")
-                    .get(0));
+            int numOfAlerts = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
+                    "count"));
             String[] errorMessage = new String[] {
                     scenarioName,
                     scenarioVariant,
@@ -1104,11 +1127,10 @@ public class DatabaseDataHandler {
                                 + "CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
                                 + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND FIRST_REASON NOT LIKE '%s'",
                         customerSourceRefId, getDateOfLastSmbdRun(), firstReason);
-                netRevealDatabase.loadQueryResultSet(queryForDifferentFirstReason);
                 // if alert is generated for the same scenario i.e. SSOO1 cust with SS001 scenario,
                 // we add it to error table
-                if (Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count")
-                        .get(0)) < 1) {
+                if (Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(queryForDifferentFirstReason,
+                        "count")) < 1) {
                     errorMessages.add(errorMessage);
                 }
             //Alert is not generated for positive scenario, we add it to error table
@@ -1145,11 +1167,9 @@ public class DatabaseDataHandler {
                     + "                AND CUSTOMER_SOURCE_REF_ID LIKE '%s'\n"
                     + "                AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s')\n"
                     + "                AND CURRENT_DATE", firstReason, customerSourceRefId, getDateOfLastSmbdRun());
-            netRevealDatabase.loadQueryResultSet(query);
             String alertTextActual;
             try {
-                alertTextActual  = netRevealDatabase.getSingleColumnValuesFromResultSet("alert_text")
-                        .get(0).trim();
+                alertTextActual  = executeSelectStatementAndGetSpecificColumnFirstValue(query, "alert_text").trim();
             } catch (IndexOutOfBoundsException e) {
                 alertTextActual = "none";
             }
@@ -1177,9 +1197,8 @@ public class DatabaseDataHandler {
 
     public void getFirstAmlAlertNotVisibleOnUiFromAlertHeaderTable() {
         String query = "SELECT ALERT_IDENTIFIER FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE 'A%' AND VALID_FLAG='N'";
-        netRevealDatabase.loadQueryResultSet(query);
-        scenarioDataContainer.putValue("firstNotInUiAmlAlert", netRevealDatabase
-                .getSingleColumnValuesFromResultSet("alert_identifier").get(0));
+        scenarioDataContainer.putValue("firstNotInUiAmlAlert", executeSelectStatementAndGetSpecificColumnFirstValue(
+                query, "alert_identifier"));
     }
 
     public void makeChosenAlertVisibleOnUi() {
@@ -1197,15 +1216,13 @@ public class DatabaseDataHandler {
     public String getDateOfLastSmbdRun() {
         String query = "SELECT TO_CHAR(DETECTION_TIMESTAMP, 'yyyy-MM-dd') FROM SMBD_DETECTION ORDER BY "
                 + "DETECTION_TIMESTAMP DESC";
-        netRevealDatabase.loadQueryResultSet(query);
-        return netRevealDatabase.getSingleColumnValuesFromResultSet("to_char").get(0);
+        return executeSelectStatementAndGetSpecificColumnFirstValue(query, "to_char");
     }
 
     public int getNotSuccessfulSmbdRecords() {
         String query = String.format("SELECT COUNT(*) FROM AMLORCH_JOB_RUN WHERE STATUS != 'SUCCEEDED' \n"
                 + "AND TO_CHAR(CREATED_TIMESTAMP, 'yyyy-MM-dd') = '%s'", getDateOfLastSmbdRun());
-        netRevealDatabase.loadQueryResultSet(query);
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("COUNT").get(0));
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count"));
     }
 
     public void updateReadyToOutputFlagForLastSmbdDetection() {

@@ -52,10 +52,15 @@ Feature: Test for CDD detection
     Then I check if risk was scored in accordance with Risk Model for customers from "realtime" CddDetection.csv file
 
   @Metro_Detection_CDD_Validation_Realtime
-  @Metro_CDD_Detection_Realtime
-  @AlertGenerationValidation
-  Scenario: Check alert generation
-    Then I check if generation of CDD alerts is in accordance with Risk Model for customers from "realtime" CddDetection.csv file
+    @Metro_CDD_Detection_Realtime
+    @AlertGenerationValidation
+  Scenario Outline: Check alert generation
+    Then I check if generation of CDD alerts is in accordance with Risk Model for customers from "<inputType>" CddDetection.csv file
+    And I check if CDD alert was created with correct domain using "<inputType>" CddDetection.csv file
+
+    Examples:
+      | inputType |
+      | realtime  |
 
     # Batch
 
@@ -104,7 +109,12 @@ Feature: Test for CDD detection
     Then I check if risk was scored in accordance with Risk Model for customers from "batch" CddDetection.csv file
 
   @Metro_Detection_CDD_Validation_Batch
-  @Metro_CDD_Detection_Batch
-  @AlertGenerationValidation
-  Scenario: Check if alerts where generated
-   Then I check if generation of CDD alerts is in accordance with Risk Model for customers from "batch" CddDetection.csv file
+    @Metro_CDD_Detection_Batch
+    @AlertGenerationValidation
+  Scenario Outline: Check if alerts where generated
+    Then I check if generation of CDD alerts is in accordance with Risk Model for customers from "<inputType>" CddDetection.csv file
+    And I check if CDD alert was created with correct domain using "<inputType>" CddDetection.csv file
+
+    Examples:
+      | inputType |
+      | batch     |

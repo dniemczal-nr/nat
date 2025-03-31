@@ -123,6 +123,12 @@ public class DatabaseStepDefs {
         databaseDataHandler.checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(inputType);
     }
 
+    @Then("I check if CDD alert was created with correct domain using {string} CddDetection.csv file")
+    public void iCheckIfCddAlertWasCreatedWithCorrectDomainUsingCddDetectionCsvFile(String inputType)
+            throws IOException {
+        databaseDataHandler.checkIfCddAlertWasGeneratedWithCorrectDomain(inputType);
+    }
+
     @When("I get list of customers with generated CDD alerts")
     public void iGetListOfCustomersWithGeneratedCddAlerts() throws IOException {
         databaseDataHandler.addCustomerToListOfCustomersWithCddAlertsList();
@@ -283,7 +289,7 @@ public class DatabaseStepDefs {
     public void theRememberedCustomerIsPresentInCustomersTable() {
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String query = String.format("select count(1) as customerCount from customers where customer_id = '%s'", CommonDataHolder.getInstance().getCustomerId());
-        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "customerCount");
         if (!result.equalsIgnoreCase("1")) {
             throw (new RuntimeException("Customer not in db, or id not unique"));
         }

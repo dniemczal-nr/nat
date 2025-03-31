@@ -5,19 +5,21 @@ import com.util.Config;
 import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.json.JSONObject;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
-import com.prowidesoftware.swift.model.mt.mt1xx.MT103;
 
 import java.io.*;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
+import java.util.function.BiConsumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -55,6 +57,112 @@ public class TestDataHandler {
             return list;
         }
         return null;
+    }
+
+    public static <K, V> void processMap(Map<K, V> map, BiConsumer<K, V> worker) {
+        for (Map.Entry<K, V> entry : map.entrySet()) {
+            worker.accept(entry.getKey(), entry.getValue());
+        }
+    }
+
+    public static void createFolderIfNotExists(String folderPath) {
+        Path path = Paths.get(folderPath);
+        try {
+            if (Files.notExists(path)) {
+                Files.createDirectories(path);
+                logger.info("Folder created: " + folderPath);
+            } else {
+                logger.info("Folder already exists: " + folderPath);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void createNewFile(String outputFilePath, String outputFileName, String content) {
+        String fullPath = outputFilePath + "/" + outputFileName;
+        try {
+            FileWriter myWriter = new FileWriter(fullPath);
+            myWriter.write(content);
+            myWriter.close();
+        } catch (IOException ex) {
+            throw new RuntimeException(ex.getMessage());
+        }
+    }
+
+    public void createNewFile(String outputFilePath, String content) {
+        createNewFile(".", outputFilePath, content);
+    }
+
+    public Map<String, String> compressAlertCheckEntriesWithSameSubjectIdIntoOneJsonEntry(
+            List<AlertCheckEntry> alertCheckEntryList) {
+        Map<String, List<AlertCheckEntry>> groupedBySubjectId = alertCheckEntryList.stream()
+                .collect(Collectors.groupingBy(AlertCheckEntry::getSubjectId));
+
+        return groupedBySubjectId.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        entry -> {
+                            List<AlertCheckEntry> entries = entry.getValue();
+                            JSONObject subjectJson = new JSONObject();
+
+                            for (int i = 0; i < entries.size(); i++) {
+                                AlertCheckEntry checkEntry = entries.get(i);
+                                JSONObject entryJson = new JSONObject();
+                                entryJson.put("allMatchData", checkEntry.getAllMatchData());
+                                entryJson.put("checkName", checkEntry.getCheckName());
+                                // Add another fields
+                                subjectJson.put("alertCheckEntry_" + (i + 1), entryJson);
+                            }
+                            return subjectJson.toString();
+                        }
+                ));
+    }
+
+    public LinkedHashMap<String, LinkedHashMap<String, String>> appendValuesFromListToCsvColumnByUniqueId(
+            LinkedHashMap<String, LinkedHashMap<String, String>> mappedInputTxt,
+            Map<String, String> newValues,
+            String columnName,
+            String separatorString) {
+
+        for (Map.Entry<String, LinkedHashMap<String, String>> entry : mappedInputTxt.entrySet()) {
+            String uniqueRowIdFromInputFile = entry.getKey();
+            LinkedHashMap<String, String> columnsMap = entry.getValue();
+
+            String valueToAppend = newValues.getOrDefault(uniqueRowIdFromInputFile, "[empty]");
+
+            if (columnsMap.containsKey(columnName)) {
+                String currentValue = columnsMap.get(columnName);
+                columnsMap.put(columnName, currentValue + separatorString + valueToAppend);
+            } else {
+                columnsMap.put(columnName, valueToAppend);
+            }
+        }
+        return mappedInputTxt;
+    }
+
+
+    public LinkedHashMap<String, LinkedHashMap<String, String>> mergeExpectedResultsAndAlertDataFromDbToAnalyze(
+            LinkedHashMap<String, LinkedHashMap<String, String>> mappedExpectedResultTxt) {
+        Map<String, String> alertCheckEntriesCompressedToJson =
+                compressAlertCheckEntriesWithSameSubjectIdIntoOneJsonEntry(
+                        scenarioDataContainer.getAlertCheckEntries());
+        LinkedHashMap<String, LinkedHashMap<String, String>> updatedMap
+                = appendValuesFromListToCsvColumnByUniqueId(
+                mappedExpectedResultTxt,
+                alertCheckEntriesCompressedToJson,
+                "expectedResult",
+                " >>> FOUND_ALERT_CHECK_ENTRIES: ");
+        return updatedMap;
+    }
+
+
+
+    public String[] getLineAndRemoveItFromString(String input, int lineNumber) {
+        List<String> lines = new ArrayList<>(Arrays.asList(input.split("\n")));
+        String removedLine = lines.remove(lineNumber);
+        String updatedString = String.join("\n", lines);
+        return new String[]{removedLine, updatedString};
     }
 
     public NodeList readEntityTypeSpecFile(EntityType entityType) {
@@ -657,17 +765,11 @@ public class TestDataHandler {
             StringBuilder xmlStringBuilder = new StringBuilder();
             xmlStringBuilder.append("<?xml version = \"1.0\"?> <class> </class>");
             ByteArrayInputStream input = new ByteArrayInputStream(
-                    xmlData.getBytes("UTF-8"));
+                    xmlData.getBytes(StandardCharsets.UTF_8));
+            Document doc = builder.parse(input);
+            XPath xPath = XPathFactory.newInstance().newXPath();
+            return (String) xPath.compile(xpath).evaluate(doc, XPathConstants.STRING);
 
-            if (xmlData.contains("{")) {
-                MT103 mt103 = MT103.parse(input);
-                XPath xPath = XPathFactory.newInstance().newXPath();
-                return (String) xPath.compile(xpath).evaluate(mt103, XPathConstants.STRING);
-            } else {
-                Document doc = builder.parse(input);
-                XPath xPath = XPathFactory.newInstance().newXPath();
-                return (String) xPath.compile(xpath).evaluate(doc, XPathConstants.STRING);
-            }
         } catch (ParserConfigurationException | IOException | SAXException | XPathExpressionException e) {
             e.printStackTrace();
         }
