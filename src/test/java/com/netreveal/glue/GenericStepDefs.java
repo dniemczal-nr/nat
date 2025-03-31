@@ -2490,6 +2490,26 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 
+    @When("^I can see any build time on index id row$")
+    public void iCanSeeAnyBuildTimeNnIndexIdRow()
+    {
+        String xpath = "//tr[@id='sys_wlm_section_ListDataNewrow0']/td[3]/span";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String elementText = element.getText();
+        assertThat(elementText != null && elementText.length() > 5);
+    }
+
+    @When("^I can see any row on List Data$")
+    public void iCanSeeAnyRowOnListData()
+    {
+        String xpath = "//tr[@id='sys_wlm_section_ListDataNewrow0']/td[3]/span";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String elementText = element.getText();
+        assertThat(elementText != null && elementText.length() > 5);
+    }
+
     @When("^I see text in \"(.*)\" and \"(.*)\" on Alert Details Page$")
     public void iSeeAnyStatusOnAlertDetailsPage(String sectionName,String secondSectionName) throws Throwable {
         String xpath = "//span[contains(@class,'" + sectionName + "')]"

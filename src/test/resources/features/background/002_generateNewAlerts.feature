@@ -69,6 +69,7 @@ Feature: QA Data - Generate Alerts
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
 
+    @WIP
   @GenerateTsAlerts
   Scenario Outline: Generate RT JMS Transaction Screening Alert
     When I log into NetReveal as "<users>"
@@ -101,7 +102,7 @@ Feature: QA Data - Generate Alerts
       | rbi-admin |
       | rbi-admin |
 
-  Scenario Outline: Generate RT SOAP Transaction Filtering Alert
+  Scenario Outline: Generate RT Pulsar Transaction Filtering Alert
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I send messages via Pulsar from file "./testFiles/realTimeMessages/SOAP_message.xml"

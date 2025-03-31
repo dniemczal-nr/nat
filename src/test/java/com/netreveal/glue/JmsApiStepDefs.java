@@ -35,15 +35,23 @@ public class JmsApiStepDefs {
             context = connectionFactory.createContext(JMSContext.AUTO_ACKNOWLEDGE);
 
             // Define the queue
-            Queue queue = context.createQueue("queue:///" + Config.getWlmImiCibInputQueueName());
+            Queue inputQueue = context.createQueue("queue:///" + Config.getWlmImiCibInputQueueName());
+
+            Queue replyQueue = context.createQueue("queue://NORKOMQMMANAGER/BAE.TRXSUSPECTACKQUEUE");
 
             // Producer and message sending
             JMSProducer producer = context.createProducer();
 
-            // Iterate and send each message
-            for (String message : messages) {
-                producer.send(queue, message);
-                System.out.println("Sent message: " + message);
+            for (String messageText : messages) {
+                // Create a new TextMessage
+                TextMessage message = context.createTextMessage(messageText);
+
+                // Set the JMSReplyTo field to the reply queue
+                message.setJMSReplyTo(replyQueue);
+
+                // Send the message
+                producer.send(inputQueue, message);
+                System.out.println("Sent message: " + messageText + " with JMSReplyTo set to " + replyQueue.getQueueName());
             }
 
         } catch (JMSException e) {

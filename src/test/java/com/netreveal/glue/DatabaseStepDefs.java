@@ -43,6 +43,12 @@ public class DatabaseStepDefs {
     @Given("I wait for indexation to end")
     public void iTestDb() throws InterruptedException {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(databaseDataHandler.checkIfIndexationEnded()).isTrue();
+    }
+
+    @Given("I check if indexation has ended")
+    public void iCheckIfIndexationHadEnded() throws InterruptedException {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         assertThat(databaseDataHandler.waitForIndexationEnd()).isTrue();
     }
 
