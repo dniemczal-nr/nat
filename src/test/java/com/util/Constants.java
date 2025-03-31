@@ -99,9 +99,11 @@ public class Constants {
             + "acquisition/WLM/";
     public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
             + "/waiting";
+    public static final String sTestDataFolderPath = "./testFiles";
+    public static final String sDetectionTestFilesFolderPath = sTestDataFolderPath + "/detection";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
-    public static final String sTestDataFolderPath = "./testFiles";
+    public static final String sBatchTestFilesFolderPath = sTestDataFolderPath + "/batch";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
     public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";
 

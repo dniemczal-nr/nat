@@ -12,6 +12,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -43,6 +44,62 @@ public class TestFilesStepDefs {
         String newFileName = fileName.replace("YYYYMMDD", scenarioDataContainer.getValue("endofday"));
         testDataHandler.copyFile(entityType, fileName, newFileName);
         scenarioDataContainer.putValue(entityType.getGenericFileDescription(), newFileName);
+    }
+
+    @When("I pack all files in {string} local batch directory into Envelope Zip File")
+    public void iPackAllFilesInLocalBatchDirectoryIntoEnvelopeZipFile(String directoryName) throws IOException {
+        testDataHandler.packAllFilesInTheDirectory(directoryName);
+    }
+
+    @When("I rename all files in {string} local batch directory by adding incremented endofday")
+    public void iRenameAllFilesInLocalBatchDirectoryByAddingIncrementedEndofday(String directoryName) {
+        testDataHandler.renameAllFilesInDirectoryByAddingEnvelopEndOfDayPlusOne(directoryName);
+    }
+
+    @When("I rename all files in {string} local batch directory by removing incremented endofday")
+    public void iRenameAllFilesInLocalBatchDirectoryByRemovingIncrementedEndofday(String directoryName) {
+        testDataHandler.renameAllFilesInDirectoryByRemovingEnvelopEndOfDayPlusOne(directoryName);
+    }
+
+    @When("I remove envelope file from {string} local batch directory")
+    public void iRemoveEnvelopeFileFromLocalBatchDirectory(String directoryName) {
+        testDataHandler.deleteEnvelopeFileFromLocalBatchDirectory(directoryName);
+    }
+
+    @When("I remove envelope flag file from {string} local batch directory")
+    public void iRemoveEnvelopeFlagFileFromLocalBatchDirectory(String directoryName) {
+        testDataHandler.deleteEnvelopeFlagFileFromLocalBatchDirectory(directoryName);
+    }
+
+    @Then("I check contribution for given check using {string} CddDetection.csv file")
+    public void iCheckContributionForGivenCheckUsingCddDetectionCsvFile(String inputType) throws IOException {
+        databaseDataHandler.compareCustomerCddContributionUsingCddDetectionCsvFile(inputType);
+    }
+
+    @Then("I check text for given check using {string} CddDetection.csv file")
+    public void iCheckTextForGivenCheckUsingCddDetectionCsvFile(String inputType) throws IOException {
+        databaseDataHandler.compareCustomerCddCheckTextUsingCddDetectionCsvFile(inputType);
+    }
+
+    @When("I am changing customer id in xml message for incrementing one in file {string}")
+    public void iAmChangingCustomerIdInXmlMessageForIncrementingOneInFile(String fileName) throws IOException {
+        testDataHandler.incrementCustomerIdInMessageFile(fileName);
+    }
+
+    @When("I am changing ids in batch files for incrementing one in directory {string}")
+    public void iAmChangingIdsInBatchFilesForIncrementingOneInDirectory(String directoryName)
+            throws IOException {
+        testDataHandler.incrementIdsInBatchFiles(directoryName);
+    }
+
+    @When("I am changing customer id in {string} cdd detection file for incrementing one")
+    public void iAmChangingCustomerIdInCddDetectionFileForIncrementingOne(String inputType) throws IOException {
+        testDataHandler.incrementCustomerIdCddDetectionFile(inputType);
+    }
+
+    @When("I change timestamp in CUSTOMER file in {string} local batch directory for endofday plus one")
+    public void iChangeTimestampInCustomerFileInLocalBatchDirectoryForEndofdayPlusOne(String directoryName) {
+        testDataHandler.changeTimestampInCustomerFile(directoryName);
     }
 
     @When("I change all RunTimestamp column values using stored endofday in remembered EntityType {} file")
