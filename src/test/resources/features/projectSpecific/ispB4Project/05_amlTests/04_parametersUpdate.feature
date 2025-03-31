@@ -1,5 +1,9 @@
 #mvn clean verify -Dcucumber.filter.tags=@DS01_UI -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
+@IspAmlTestsPrereq00035
+@IspAmlTestsPrereq00037
+@IspAmlTestsPrereq80026
+@IspAmlTestsPrereq80030
+@IspAmlTestsPrereq80061
 @04_parameterUpdate
 
 Feature: 04 ISP_DATA_LABEL_PARAMETERS - update
