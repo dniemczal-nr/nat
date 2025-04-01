@@ -413,7 +413,7 @@ public class AccountsPageComponents extends Common {
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
             Element.click(AccountsPage.accountDetailsCreateCase, "Create Case on this Account");
-            CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase("Automation Case Name",
+            CreateCasePageComponents.verifyMandatoryFieldsAndCreateCase("Automation Case Name",
                     "Automation Case Discription", "United Kingdom", "AML - Suspicious Activity",
                     "CFG-20009 - Workflow action completed.");
         } else {
@@ -443,7 +443,7 @@ public class AccountsPageComponents extends Common {
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
             Element.click(TransactionsPage.linkAlerts, "Alerts Tab");
             Element.click(AccountsPage.accountDetailsCreateAlert, "Create an Alert on this Account");
-            CreateAlertPageComponents.CreateAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
+            CreateAlertPageComponents.createAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
                     "AML - Suspicious Activity", "United Kingdom", "111111", "", "Cash", "", "", "",
                     "Large cash withdrawal amount(s)", "", "No","");
         } else {
@@ -494,7 +494,7 @@ public class AccountsPageComponents extends Common {
             throws InterruptedException {
         Element.javaScriptClick(CustomersPage.alertTabCp, "Alert Tab");
         Element.javaScriptClick(CustomersPage.createAlertOnAccount, "New Alert");
-        CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
+        CreateAlertPageComponents.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
                 reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
@@ -507,8 +507,8 @@ public class AccountsPageComponents extends Common {
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.customerMainAction, "Main Action");
         Element.waitFor(1000);
-        Element.javaScriptClick(CustomersPage.createNewAlertFromMain, "Create NewAlert FromMain");
-        CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
+        Element.javaScriptClick(CustomersPage.createNewAlertFromMainAction, "Create NewAlert FromMain");
+        CreateAlertPageComponents.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
                 reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
@@ -528,7 +528,7 @@ public class AccountsPageComponents extends Common {
             throws InterruptedException {
         Element.waitFor(1000);
         Element.javaScriptClick(AccountsPage.createAlertOnSelectedAccount, "Create NewAlert From Selected Account");
-        CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
+        CreateAlertPageComponents.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
                 reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
@@ -538,8 +538,8 @@ public class AccountsPageComponents extends Common {
             String organizationUnit, String typeSubType, String successMessage) throws InterruptedException {
         Element.waitFor(2000);
         Element.scrolldown();
-        Element.javaScriptClick(CustomersPage.createCaseAcnt, "createNewCase");
-        CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
+        Element.javaScriptClick(CustomersPage.createCaseOnNewAccount, "createNewCase");
+        CreateCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 
     @When("^Create new Case from account through main action \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -549,7 +549,7 @@ public class AccountsPageComponents extends Common {
         Element.javaScriptClick(CustomersPage.customerMainAction, "Main Action");
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.createNewCaseFromMain, "Create New Case FromMain");
-        CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
+        CreateCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 
     @When("^Create new Case from selected account \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -559,6 +559,6 @@ public class AccountsPageComponents extends Common {
         Element.waitFor(1000);
         Element.javaScriptClick(AccountsPage.createCaseOnSelectedAccount, "Create New Case From Selected Account");
         Element.waitFor(1000);
-        CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
+        CreateCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 }

@@ -76,88 +76,88 @@ public class Common{
 		driver.manage().timeouts().pageLoadTimeout(30, TimeUnit.SECONDS);
 	return driver;
 }
-	
-	public static void deleteDirectory(File file) {
-		File[] subfolders = file.listFiles(File::isDirectory);
-		if (subfolders.length != 0) {
-			for (File subfolder : subfolders) {
-				System.out.println(subfolder.getName());
-				if (subfolder.getName().contains("msedge_url_fetcher") || subfolder.getName().contains("scoped_dir")
-						|| subfolder.getName().contains("edge_BITS")
-						|| subfolder.getName().contains("chrome_PuffinComponentUnpacker")) {
-					try {
-						FileUtils.forceDelete(subfolder);
-					} catch (IOException e) {
-						System.out.println(subfolder + "will not be deleted");
-					}
-				}
-			}
-		}
-	}
-			
-	private Properties properties;
-	private final String propertyFilePath= "src//main//resources//Netreveal.properties";
-	
-	public static void CompareStrings(String Expectedvalue, String Actualvalue) {
-		
-	      try {
+
+    public static void deleteDirectory(File file) {
+        File[] subfolders = file.listFiles(File::isDirectory);
+        if (subfolders.length != 0) {
+            for (File subfolder : subfolders) {
+                System.out.println(subfolder.getName());
+                if (subfolder.getName().contains("msedge_url_fetcher") || subfolder.getName().contains("scoped_dir")
+                        || subfolder.getName().contains("edge_BITS")
+                        || subfolder.getName().contains("chrome_PuffinComponentUnpacker")) {
+                    try {
+                        FileUtils.forceDelete(subfolder);
+                    } catch (IOException e) {
+                        System.out.println(subfolder + "will not be deleted");
+                    }
+                }
+            }
+        }
+    }
+
+    private Properties properties;
+    private final String propertyFilePath= "src//main//resources//Netreveal.properties";
+
+    public static void CompareStrings(String Expectedvalue, String Actualvalue) {
+
+          try {
               assertEquals(Expectedvalue,Actualvalue);
               Allure.step("matching values");
              }catch (AssertionError e) {
-           	  String message = e.getMessage();
-           	  fail(message);
-           	  Allure.description(message);
+              String message = e.getMessage();
+              fail(message);
+              Allure.description(message);
              }
-		
-	}
-	
-	
-	
-	public Properties Common(){
-		BufferedReader reader;
-				try {
-			reader = new BufferedReader(new FileReader(propertyFilePath));
-			properties = new Properties();
-			try {
-				properties.load(reader);
-				reader.close();
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-			throw new RuntimeException("Configuration.properties not found at " + propertyFilePath);
-		}		
-	
-		
-		return properties;
-	
-	}
-	public void visibilityOfElement(WebElement element) {
-		wait = new WebDriverWait(driver, 60);
-		wait.until(ExpectedConditions.visibilityOf(element));
-	}
 
-	// ------->Author Viknesh
-	public JsonNode readJsonFile(String filePath) throws IOException {
-		ObjectMapper objectMapper = new ObjectMapper();
-		File file = new File(filePath);
-		return objectMapper.readTree(file);
-	}
+    }
 
-	// ------->Author Viknesh
-	public String getTestDataJsonPath(String FolderName) throws IOException {
-		property = new Properties();
-		String projectPath = System.getProperty("user.dir");
-		String relativePath = "\\src\\main\\resources\\Netreveal.properties";
-		String fullPath = projectPath + relativePath;
-		FileInputStream file = new FileInputStream(fullPath);
-		property.load(file);
-		String url = property.getProperty("URL");
-		String relativeDataPath = property.getProperty("relativeDataPath");
-		String filePath = projectPath + relativeDataPath + "\\" + FolderName + "\\data.json";
-		return filePath;
-	}
+
+
+    public Properties Common(){
+        BufferedReader reader;
+                try {
+            reader = new BufferedReader(new FileReader(propertyFilePath));
+            properties = new Properties();
+            try {
+                properties.load(reader);
+                reader.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+            throw new RuntimeException("Configuration.properties not found at " + propertyFilePath);
+        }
+
+
+        return properties;
+
+    }
+    public void visibilityOfElement(WebElement element) {
+        wait = new WebDriverWait(driver, 60);
+        wait.until(ExpectedConditions.visibilityOf(element));
+    }
+
+    // ------->Author Viknesh
+    public JsonNode readJsonFile(String filePath) throws IOException {
+        ObjectMapper objectMapper = new ObjectMapper();
+        File file = new File(filePath);
+        return objectMapper.readTree(file);
+    }
+
+    // ------->Author Viknesh
+    public String getTestDataJsonPath(String FolderName) throws IOException {
+        property = new Properties();
+        String projectPath = System.getProperty("user.dir");
+        String relativePath = "\\src\\main\\resources\\Netreveal.properties";
+        String fullPath = projectPath + relativePath;
+        FileInputStream file = new FileInputStream(fullPath);
+        property.load(file);
+        String url = property.getProperty("URL");
+        String relativeDataPath = property.getProperty("relativeDataPath");
+        String filePath = projectPath + relativeDataPath + "\\" + FolderName + "\\data.json";
+        return filePath;
+    }
 
 	// ------->Author Viknesh	
 	public Connection ConnectToDB() throws ClassNotFoundException, IOException, SQLException {

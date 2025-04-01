@@ -7,100 +7,98 @@ import org.openqa.selenium.WebElement;
 
 public class HRCMPage extends CommonNetRevealPage<HomePage> {
 
-
     //button
     @FindBy(name = "ACCOUNT_SOURCE_REF_ID")
-    public static WebElement input_Account_Number;
+    public static WebElement inputAccountNumber;
 
     // button
     @FindBy(xpath = "")
-    public static WebElement button_Clear;
+    public static WebElement buttonClear;
 
     // plus button
     @FindBy(xpath = "")
-    public static WebElement plusbutton_OtherAccountAttributes;
+    public static WebElement plusButtonOtherAccountAttributes;
 
     // label
     @FindBy(xpath = "//a[@id='LBG_AML_HRCMCases_Triagetab']")
-    public static WebElement label_HRCMCases_Triage;
+    public static WebElement labelHrcmCasesTriage;
 
     @FindBy(xpath = "//a[@id='LBG_AML_HRCMCases_RiskReviewtab']")
-    public static WebElement label_HRCMCases_RiskReview;
+    public static WebElement labelHrcmCasesRiskReview;
 
     @FindBy(xpath = "//a[@id='LBG_AML_HRCMCases_SignOfftab']")
-    public static WebElement label_HRCMCases_SignOff;
+    public static WebElement labelHrcmCasesSignOff;
 
     @FindBy(xpath = "//a[@id='LBG_AML_HRCMCases_Terminatetab']")
-    public static WebElement label_HRCMCases_Terminate;
+    public static WebElement labelHrcmCasesTerminate;
 
     @FindBy(xpath = "//div[normalize-space()='Case Identifier']")
-    public static WebElement label_CaseIdentifier;
+    public static WebElement labelCaseIdentifier;
 
     @FindBy(xpath = "//div[normalize-space()='Category']")
-    public static WebElement label_Category;
+    public static WebElement labelCategory;
 
     @FindBy(xpath = "//div[normalize-space()='Created On']")
-    public static WebElement label_CreatedOn;
+    public static WebElement labelCreatedOn;
 
     @FindBy(xpath = "//div[normalize-space()='Assigned To']")
-    public static WebElement label_AssignedTo;
+    public static WebElement labelAssignedTo;
 
     @FindBy(xpath = "//div[normalize-space()='Age in Days']")
-    public static WebElement label_AgeInDays;
+    public static WebElement labelAgeInDays;
 
     @FindBy(xpath = "//div[normalize-space()='Main Subject']")
-    public static WebElement label_MainSubject;
+    public static WebElement labelMainSubject;
 
     @FindBy(xpath = "//div[normalize-space()='Customer Type']")
-    public static WebElement label_CustomerType;
+    public static WebElement labelCustomerType;
 
     @FindBy(xpath = "//div[normalize-space()='Status']")
-    public static WebElement label_Status;
+    public static WebElement labelStatus;
 
     @FindBy(xpath = "//div[normalize-space()='Previous Status']")
-    public static WebElement label_PreviousStatus;
+    public static WebElement labelPreviousStatus;
 
     @FindBy(xpath = "//div[normalize-space()='Previous Previous Status']")
-    public static WebElement label_PreviousPreviousStatus;
+    public static WebElement labelPreviousPreviousStatus;
 
     @FindBy(xpath = "//div[@id='LBG_AML_HRCMCases_Terminate_interactiveListTable_processing']")
-    public static WebElement label_LastMovedFromPending;
+    public static WebElement labelLastMovedFromPending;
 
     @FindBy(xpath = "//div[normalize-space()='Sent to Risk Review?']")
-    public static WebElement label_SentToRiskReview;
+    public static WebElement labelSentToRiskReview;
 
     @FindBy(xpath = "//div[normalize-space()='Sent for Sign Off?']")
-    public static WebElement label_SentForSignOff;
+    public static WebElement labelSentForSignOff;
 
     // link
     @FindBy(xpath = "")
-    public static WebElement link_BranchName;
+    public static WebElement linkBranchName;
 
     @FindBy(xpath = "")
-    public static WebElement link_Relationship_Manager;
+    public static WebElement linkRelationshipManager;
 
     // table
     @FindBy(xpath = "")
-    public static WebElement table_cell_AccountID;
+    public static WebElement tableCellAccountId;
 
     // checkbox
     @FindBy(xpath = "")
-    public static WebElement checkbox_Dormant_Flag;
+    public static WebElement checkboxDormantFlag;
 
-	// --->17thMay 2022 BAE
-	@FindBy(xpath = "//*[contains(@id, 'Audit')]")
-	public static WebElement buttonAudit;
+    @FindBy(xpath = "//*[contains(@id, 'Audit')]")
+    public static WebElement buttonAudit;
 
     @FindBy(xpath = "//select[contains(@id, '__ACTION')]")
-    public static WebElement dropdown_Action;
+    public static WebElement dropdownAction;
 
-	@FindBy(xpath = "//button[text()=\"Today\"]")
-	public static WebElement inputPerformedBetweenToday;
+    @FindBy(xpath = "//button[text()=\"Today\"]")
+    public static WebElement inputPerformedBetweenToday;
 
-	@FindBy(xpath = "//*[contains(@title,'To')]")
-	public static WebElement inputPerformedBetweenTo;
+    @FindBy(xpath = "//*[contains(@title,'To')]")
+    public static WebElement inputPerformedBetweenTo;
 
     @FindBy(xpath = "//tr[contains(@id, 'row0')]/td[2]")
-    public static WebElement label_AuditLog_Action;
-}
+    public static WebElement labelAuditLogAction;
 
+}

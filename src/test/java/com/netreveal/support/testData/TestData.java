@@ -2,41 +2,41 @@ package com.netreveal.support.testData;
 
 public class TestData {
 
-	String AssociatedPartyName;
-	String AssociatedPartyFirstName;
-	String AssociatedPartyLastName;
-	String AssociatedPartyTaxNumber;
-	
-	public String getAssociatedPartyName() {
-		return AssociatedPartyName;
-	}
+    String associatedPartyName;
+    String associatedPartyFirstName;
+    String associatedPartyLastName;
+    String associatedPartyTaxNumber;
 
-	public void setAssociatedPartyName(String AssociatedPartyName) {
-		this.AssociatedPartyName = AssociatedPartyName;
-	}
-	
-	public String getAssociatedPartyFirstName() {
-		return AssociatedPartyFirstName;
-	}
+    public String getAssociatedPartyName() {
+        return associatedPartyName;
+    }
 
-	public void setAssociatedPartyFirstName(String AssociatedPartyFirstName) {
-		this.AssociatedPartyFirstName = AssociatedPartyFirstName;
-	}
-	
-	public String getAssociatedPartyLastName() {
-		return AssociatedPartyLastName;
-	}
+    public void setAssociatedPartyName(String AssociatedPartyName) {
+        this.associatedPartyName = AssociatedPartyName;
+    }
 
-	public void setAssociatedPartyLastName(String AssociatedPartyLastName) {
-		this.AssociatedPartyLastName = AssociatedPartyLastName;
-	}
-	
-	public String getAssociatedPartyTaxNumber() {
-		return AssociatedPartyTaxNumber;
-	}
+    public String getAssociatedPartyFirstName() {
+        return associatedPartyFirstName;
+    }
 
-	public void setAssociatedPartyTaxNumber(String AssociatedPartyTaxNumber) {
-		this.AssociatedPartyTaxNumber = AssociatedPartyTaxNumber;
-	}
-	
+    public void setAssociatedPartyFirstName(String AssociatedPartyFirstName) {
+        this.associatedPartyFirstName = AssociatedPartyFirstName;
+    }
+
+    public String getAssociatedPartyLastName() {
+        return associatedPartyLastName;
+    }
+
+    public void setAssociatedPartyLastName(String AssociatedPartyLastName) {
+        this.associatedPartyLastName = AssociatedPartyLastName;
+    }
+
+    public String getAssociatedPartyTaxNumber() {
+        return associatedPartyTaxNumber;
+    }
+
+    public void setAssociatedPartyTaxNumber(String AssociatedPartyTaxNumber) {
+        this.associatedPartyTaxNumber = AssociatedPartyTaxNumber;
+    }
+
 }

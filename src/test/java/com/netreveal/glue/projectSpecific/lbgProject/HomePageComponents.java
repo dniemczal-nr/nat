@@ -1,17 +1,8 @@
 package com.netreveal.glue.projectSpecific.lbgProject;
 
-//import com.netreveal.pageobjects.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
-//import com.netreveal.resuable.Constants;
-//import com.netreveal.resuable.Element;
-
-//import SeleniumHelper.SeleniumHelper;
-//import commonFunctions.Common;
-//import cucumber.api.java.en.Then;
-//import cucumber.api.java.en.When;
-
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
@@ -26,479 +17,404 @@ import java.util.List;
 
 public class HomePageComponents extends Common {
 
-	public static String MethodName = "";
-
-	@When("^NavigateToGroupWorkAndAllCases$")
-	public void NavigateToGroupWorkAndAllCases() {
-		Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.javaScriptClick(HomePage.mainMenuGroupWork, "Group Work");
-		Element.javaScriptClick(HomePage.mainMenuAllCases, "All Cases");
-
-	}
-
-	@When("^NavigateToGroupWorkAndHRCMcases$")
-	public void NavigateToGroupWorkAndHRCMcases() {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_HRCMcases, "HRCM Cases");
-
-	}
-
-	@When("^NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts$")
-	public void NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts() {
-
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
-		Element.click(HomePage.main_menu_Search_All_Alerts, "Search All Alerts");
-	}
-
-	@When("^deleteAlert$")
-	public void deleteAlert() throws InterruptedException, ParseException {
-		for (int i = 0; i < 500; i++) {
-
-			NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts();
-			new AllAlertsPageComponents().OpenAlert();
-			new CreateAlertPageComponents().CloseAlertAsNoNSuspicious2();
-		}
-	}
-
-	@When("^NavigateToGroupWorkAndAllDisclosures$")
-	public void NavigateToGroupWorkAndAllDisclosures() {
-
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_All_Disclosures, "All Disclosures");
-	}
-
-	@When("^NavigateToGroupWorkAndAllMinorGroups$")
-	public static void NavigateToGroupWorkAndAllMinorGroups() {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.MouseOverForMenu(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_All_MinorGroups, "All Minor Groups");
-	}
-
-	@When("^NavigateToGroupWorkAndDisclosurePendingForApproval$")
-	public void NavigateToGroupWorkAndDisclosurePendingForApproval() {
-
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_disclosure_Pending_For_Approval, "Disclosures: Pending Approval");
-	}
-
-	@When("^NavigateToMyWorkAndMyAlertsAndCreateAlert$")
-	public void NavigateToMyWorkAndMyAlertsAndCreateAlert() {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-			Element.waitFor(1000);
-			Element.click(HomePage.main_menu_My_Work, "My Work");
-			Element.click(HomePage.mainMenuMyAlerts, "My Alerts");
-			Element.click(HomePage.main_menu_Create_Alerts, "Create Alerts");
-	}
-
-	@When("^NavigateToMyWorkAndMyDelegatedTaskAndDailyView$")
-	public void NavigateToMyWorkAndMyDelegatedTaskAndDailyView() {
-		Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		Element.javaScriptClick(HomePage.main_menu_My_Work, "My Work");
-		Element.javaScriptClick(HomePage.main_menu_My_Delegated_Task, "My Delegated Tasks");
-		Element.javaScriptClick(HomePage.main_menu_My_Delegated_Task_Daily_view, "Daily View");
-	}
-
-	@When("^NavigateToMyWorkAndMyAlertsAndMyActiveAlert$")
-	public void NavigateToMyWorkAndMyAlertsAndMyActiveAlert() {
-		Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		Element.javaScriptClick(HomePage.main_menu_My_Work, "My Work");
-		Element.javaScriptClick(HomePage.mainMenuMyAlerts, "My Alerts");
-		Element.javaScriptClick(HomePage.main_menu_My_Active_Alerts, "My Active Alerts");
-	}
-
-	@When("^NavigateToMyWorkAndMyCasesAndMyActiveCases$")
-	public void NavigateToMyWorkAndMyCasesAndMyActiveCases() {
-		Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		Element.javaScriptClick(HomePage.main_menu_My_Work, "My Work");
-		Element.javaScriptClick(HomePage.main_menu_My_Cases, "My Alerts");
-		Element.javaScriptClick(HomePage.main_menu_My_Active_Cases, "My Active ");
-	}
-
-	@When("^NavigateToMyWorkAndMyCasesAndCreateCase$")
-	public void NavigateToMyWorkAndMyCasesAndCreateCase() {
-		try {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		Element.click(HomePage.main_menu_My_Work, "My Work");
-		Element.click(HomePage.main_menu_My_Cases, "My Cases");
-		Element.click(HomePage.main_menu_Create_Case, "Create Case");
-	} catch (Exception e) {
-		// TODO: handle exception
-	}
-
-	}
-
-	@When("^NavigateToMyWorkAndMyMinorGroupsAndCreateMinorGroup$")
-	public static void NavigateToMyWorkAndMyMinorGroupsAndCreateMinorGroup() {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		Element.MouseOverForMenu(HomePage.main_menu_My_Work, "My Work");
-		Element.MouseOverForMenu(HomePage.main_menu_My_Minor_Groups, "My Minor Groups");
-		Element.waitFor(1000);
-		Element.click(HomePage.main_menu_Create_Minor_Group, "Create Minor Group");
-
-	}
-
-	@When("^NavigateToBackOfficeAndSubjectsAndAssociatedParties$")
-	public void NavigateToBackOfficeAndSubjectsAndAssociatedParties() throws InterruptedException {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(2000);
-		Element.click(HomePage.main_menu_Back_Office, "Back_Office");
-
-		Element.click(HomePage.main_menu_Subjects, "Subjects");
-		Element.click(HomePage.main_menu_associated_parties, "Associated Parties");
-		// Element.IsDisplayed(AssociatedPartiesPage.tabs_AssociatedParty);
-	}
-
-	@When("^NavigateToBackOfficeAndSubjectsAndCustomers$")
-	public void NavigateToBackOfficeAndSubjectsAndCustomers() throws InterruptedException {
-		Element.click(HomePage.mainMenuIcon, "Main Menu");
-		Element.waitFor(1000);
-		Element.click(HomePage.main_menu_Back_Office, "Back_Office");
-		Element.click(HomePage.main_menu_Subjects, "My Subjects");
-		/**/
-		Element.click(HomePage.main_menu_Customer, "Customer");
-		// Element.IsDisplayed(CustomersPage.tab_Search_Cutomer);
-	}
-
-	@When("^NavigateToBackOfficeAndAccounts$")
-	public void NavigateToBackOfficeAndAccounts() {
-
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		Element.click(HomePage.main_menu_Back_Office, "Back_Office");
-		Element.click(HomePage.main_menu_Accounts, "Accounts");
-		/*
-		 * Thread.sleep(2000); Actions actions = new Actions(driver);
-		 * actions.moveToElement(driver.findElement(HomePage.main_menu_Back_Office)).
-		 * moveToElement(driver.findElement(HomePage.main_menu_Accounts)).click().build(
-		 * ).perform();
-		 */
-	}
-
-	@When("^NavigateToBackOfficeAndTransactions$")
-	public void NavigateToBackOfficeAndTransactions() throws InterruptedException {
-		Element.click(HomePage.mainMenuIcon, " Menu");
-		Thread.sleep(1000);
-		Element.click(HomePage.main_menu_Back_Office, " Back_Office");
-		Element.click(HomePage.main_menu_Transactions, "Transactions");
-		/*
-		 * Thread.sleep(2000); Actions actions = new Actions(driver);
-		 * actions.moveToElement(driver.findElement(HomePage.main_menu_Back_Office)).
-		 * moveToElement(driver.findElement(HomePage.main_menu_Accounts)).click().build(
-		 * ).perform();
-		 */
-	}
-
-	@When("^NavigateToAdministrationkAndAuthendicationAndCreateUser$")
-	public void NavigateToAdministrationkAndAuthendicationAndCreateUser() {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.click(HomePage.main_menu_Administration, "Menu");
-		Element.click(HomePage.main_Menu_Authentication, "Authentication");
-		Element.click(HomePage.main_menu_CreateUser, "CreateUser");
-	}
-
-	@When("^NavigateToCommandAndControlAndReportBuilder$")
-	public void NavigateToCommandAndControlAndReportBuilder() {
-		Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
-		visibilityOfElement(HomePage.main_menu_CommandAndControl);
-
-		Element.javaScriptClick(HomePage.main_menu_CommandAndControl, "Command And Control");
-		Element.javaScriptClick(HomePage.main_menu_Report_Builder, "Report Builder");
-
-	}
-
-	@When("^NavigateToGroupWorkAndDisclosures_Resend_NCA_File$")
-	public static void NavigateToGroupWorkAndDisclosures_Resend_NCA_File() {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		// Element.MouseOverForMenu(HomePage.main_menu_Group_Work, "Group Work");
-		// Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_resend_failed_disclosures, "Resend Failed
-		// Disclosure");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_resend_failed_disclosures, "Resend Failed Disclosure");
-	}
-
-	@Then("^Logout$")
-	public static void Logout() throws InterruptedException {
-			if (Element.IsDisplayed(HomePage.Home_Button)) {
-				Element.click(HomePage.Home_Button, "Home Button");
-			}
-
-			WebElement we = HomePage.User_Icon;
-			WebElement we1 = HomePage.main_menu_logout;
-
-			String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
-			((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
-			Thread.sleep(5000);
-			((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
-			Thread.sleep(5000);
-			((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
-			Thread.sleep(5000);
-			//driver.close();
-//			driver.quit();
-//			driver = null;
-	}
-
-	@When("^ClickMyTask$")
-	public void ClickMyTask() {
-		Element.click(TaskPage.imgbutton_My_Task, "My Task");
-		MethodName = "MyTask";
-	}
-
-	@When("^NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard$")
-	public void NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard() {
-
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
-		Element.click(HomePage.main_menu_GroupWork_AllAlerts_ConsentAlertDash, "Consent Alert Dashboard");
-
-	}
-
-	@When("^NavigateToGroupWorkAndAllAlertsAndFMAlert$")
-	public void navigatetogroupworkandallalertsandfmalert() throws Throwable {
-
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
-		Element.click(HomePage.main_menu_GroupWork_AllAlerts_FMAlertDashboard, "FM Alert Dashboard");
-
-	}@When("^NavigateToGroupWorkAndAllAlertsAndCBAlert$")
-	public void navigatetogroupworkandallalertsandcbalert() throws Throwable {
-
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
-		Element.click(HomePage.main_menu_GroupWork_AllAlerts_CBAlertDashboard, "CB Alert Dashboard");
-
-	}
-
-	@When("^NavigateToGroupWorkAndHistoricAlertsAndSearchHistoricAlertByCustomer$")
-	public void NavigateToGroupWorkAndHistoricAlertsAndSearchHistoricAlertByCustomer() {
-
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_Historic_Alerts, "Historic Alerts");
-		Element.click(HomePage.main_menu_Historic_Alerts_Search_Historic_Alert_ByCustomer,
-				"Search Historic Alerts by Customer");
-
-	}
-
-	@When("^Navigate To GroupWork HistoricAlerts SearchHistoricDisclosures$")
-	public void navigate_To_GroupWork_HistoricAlerts_SearchHistoricDisclosures() throws Throwable {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_Historic_Alerts, "Historic Alerts");
-		Element.click(HomePage.main_menu_HistoricAlerts_SearchHistoricDisclosures, "Search Historic Disclosures");
-
-	}
-
-	@When("^NavigateToBackOfficeAndSubjectsAndCounterParties$")
-	public void NavigateToBackOfficeAndSubjectsAndCounterParties() throws InterruptedException {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(2000);
-		Element.click(HomePage.main_menu_Back_Office, "Back_Office");
-
-		Element.click(HomePage.main_menu_Subjects, "Subjects");
-		Element.click(HomePage.main_menu_Counterparties, "Counter Parties");
-		// Element.IsDisplayed(AssociatedPartiesPage.tabs_AssociatedParty);
-	}
-
-	@When("^NavigateToGroupWorkAndHistoricAlertsAndSearchHistoricAlertsbyAccount$")
-	public void NavigateToGroupWorkAndHistoricAlertsAndSearchHistoricAlertsbyAccount() {
-
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_Historic_Alerts, "Historic Alerts");
-		Element.click(HomePage.main_menu_Historic_Alerts_Search_Historic_Alert_ByAccount,
-				"Search Historic Alerts by Account");
-
-	}
-
-	@When("^NavigateToGroupWorkAndHistoricAlertsAndSearchHistoricAlerts$")
-	public void NavigateToGroupWorkAndHistoricAlertsAndSearchHistoricAlerts() {
-
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_Historic_Alerts, "Historic Alerts");
-		Element.click(HomePage.main_menu_Historic_Alerts_Search_Historic_Alerts, "Search Historic Alerts");
-
-	}
-
-	@When("^Navigate To GroupWork and NCADisclosureManagement$")
-	public void navigate_To_GroupWork_and_NCADisclosureManagement() throws Throwable {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.javaScriptClick(HomePage.NCADisclosureManagement, "NCADisclosureMAnagement");
-
-	}
-
-	@Then("^Verify DisclosuresResendNCAFile is not present in GroupWork->Disclosures$")
-	public void verify_DisclosuresResendNCAFile_is_not_present_in_GroupWork_Disclosures() throws Throwable {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.javaScriptClick(HomePage.mainMenuGroupWork, "Group Work");
-		List<WebElement> list = driver.findElements(By.xpath("//a[text()='Disclosures: Resend NCA File']"));
-		if (list.size() != 0) {
-			assertTrue(false);
-		}
-
-	}
-
-	@When("^Navigate To Administration DisclosureFilingAutoorManual$")
-	public void navigate_To_Administration_DisclosureFilingAutoorManual() throws Throwable {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.javaScriptClick(HomePage.main_menu_Administration, "Administration");
-		Element.javaScriptClick(HomePage.main_menu_DisclosureFilingAutoOrManual, "DisclosureFilingAutoOrManual");
-
-	}
-
-	@When("^Navigate to Administration Syatem SystemParameters$")
-	public void navigate_to_Administration_Syatem_SystemParameters() throws Throwable {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.javaScriptClick(HomePage.main_menu_Administration, "Administration");
-		Element.javaScriptClick(HomePage.main_menu_System, "System");
-		Element.javaScriptClick(HomePage.main_menu_SystemParameter, "System Parameter");
-
-	}
-
-	@When("^Navigate to Optimization AmlCbOptimization CbSimulation$")
-	public void navigate_to_Optimization_AmlCbOptimization_CbSimulation() throws Throwable {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.javaScriptClick(HomePage.main_menu_optimization, "optimization");
-		Element.javaScriptClick(HomePage.main_menu_AmlCbOptimization, "AML CB Optimization");
-		Element.javaScriptClick(HomePage.main_menu_cbSimulation, "CB Simulation");
-
-	}
-
-	@When("^NavigateToGroupWorkToTransactionVolumeandValues$")
-	public void navigatetogroupworktotransactionvolumeandvalues() throws Throwable {
-
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		if (Constants.currentUserRole.equalsIgnoreCase("Admin")) {
-			assertTrue(Element.IsDisplayed((HomePage.main_menu_Transaction_Volume_And_Values)));
-			Element.click(HomePage.main_menu_Transaction_Volume_And_Values, "TransactionVolumeAndValues");
-		} else {
-			assertFalse(Element.IsDisplayed(HomePage.main_menu_Transaction_Volume_And_Values));
-		}
-	}
-
-	@When("^Navigate To WorkflowConfigurator Workflows$")
-	public void navigatetoworkflowconfiguratorworkflows() throws Throwable {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.click(HomePage.main_menu_WorkFlowConfigurator, "WorkflowCongfigurator");
-		Element.click(HomePage.main_menu_WorkFlows, "WorkFlows");
-		Element.IsDisplayed(WorkFlowConfigurator.label_Filter);
-
-	}
-
-	@When("^NavigateToAdministationAndQueuingandRoutingAndManageSubscribers$")
-	public void navigatetoadministationandqueingandroutingandmanagesubscribers() throws Throwable {
-
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.click(HomePage.main_menu_Administration, "Admin");
-		Element.click(HomePage.main_menu_Queuing_And_Routing, "Queuing_And_Routing");
-		Element.click(HomePage.main_menu_Manage_Subscribers, "Manage_Subscribers");
-
-	}
-
-	@When("^NavigateToAdministationAndQueingAndManageQueues$")
-	public void navigatetoadministationandqueingandmanagequeues() throws Throwable {
-
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.javaScriptClick(HomePage.main_menu_Administration, "Administration");
-		Element.javaScriptClick(HomePage.main_menu_Queuing_And_Routing, "Queuing and Routing");
-		Element.javaScriptClick(HomePage.main_menu_Manage_Queues, "Manage Queues");
-
-	}
-
-@When("^GetNextAlert$")
-public void getnextalert() throws Throwable {
-	Element.click(HomePage.button_Get_Next_Alert, "Get_Next_Alert");
-	Element.verifyText(AllCasesPage.labelSuccessMessage, "Sucess Message", "CFG-20009 - Workflow action completed.");
-
-}
-
-	@When("^NavigateToGroupWorkAndAllAlertsAndConsentCasesDashboard$")
-	public void NavigateToGroupWorkAndAllAlertsAndConsentCasesDashboard() {
-	
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
-		Element.click(HomePage.main_menu_GroupWork_AllAlerts_ConsentCaseDash, "Consent Cases Dashboard");
-	
-	}
-	
-	@When("^NavigateToGroupWorkAndAllAlertsAndAutoTMAllAlertsDashboard$")
-	public void NavigateToGroupWorkAndAllAlertsAndAutoTMAllAlertsDashboard() {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
-		Element.click(HomePage.main_menu_GroupWork_AutoTMAllAlerts_ConsentCaseDash, "Auto TM alerts Dashboard");	
-	}
-	
-	@When("^NavigateToGroupWorkAndAllAlertsAndManualSARAlertsDashboard$")
-	public void NavigateToGroupWorkAndAllAlertsAndManualSARAlertsDashboard() {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.waitFor(1000);
-		Element.click(HomePage.mainMenuGroupWork, "Group Work");
-		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
-		Element.click(HomePage.main_menu_GroupWork_ManulaSARAlerts_Dashboard, "Manual SAR Dashboard");	
-	}
-	
-	@When("^NavigateToDetectionDashboard$")
-	public void NavigateToDetectionDashboard() {
-		Element.click(HomePage.Home_Button, "Home");
-		Element.waitFor(1000);
-		Element.click(HomePage.detectionDashboard, "Detection Dashboard");
-	}
-	
-	@When("^NavigateToAlertDetailsFromCaseDetails$")
-	public void navigateToAlertDetailsFromCaseDetails() {
-		Element.click(HomePage.alertDetails_From_CaseDetails, "Detection Dashboard");
-		Element.waitFor(1000);
-	}
-	
-	@When("^NavigateToAdministationAndReloadConfiguration$")
-	public void navigatetoadministationandReloadConfiguration() throws Throwable {
-		Element.click(HomePage.mainMenuIcon, "Menu");
-		Element.javaScriptClick(HomePage.main_menu_Administration, "Administration");
-		Element.javaScriptClick(HomePage.main_menu_Queuing_And_Routing, "Queuing and Routing");
-		Element.javaScriptClick(HomePage.main_menu_Queuing_And_Routing_ReloadConfig, "ReloadConfiguration");
-		Element.waitFor(2000);
-	}
+    public static String MethodName = "";
+
+    @When("^Navigate to group work -> all cases$")
+    public void navigateToGroupWorkAllCases() {
+        Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.javaScriptClick(HomePage.mainMenuGroupWork, "Group Work");
+        Element.javaScriptClick(HomePage.mainMenuAllCases, "All Cases");
+    }
+
+    @When("^Navigate to group work -> HRCM cases$")
+    public void navigateToGroupWorkHrcmCases() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuHrcmCases, "HRCM Cases");
+    }
+
+    @When("^Navigate to group work -> all Alerts -> search all Alerts$")
+    public void navigateToGroupWorkAllAlertsSearchAllAlerts() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuAllAlerts, "All Alerts");
+        Element.click(HomePage.mainMenuSearchAllAlerts, "Search All Alerts");
+    }
+
+    @When("^Delete Alert$")
+    public void deleteAlert() throws InterruptedException, ParseException {
+        for (int i = 0; i < 500; i++) {
+            navigateToGroupWorkAllAlertsSearchAllAlerts();
+            new AllAlertsPageComponents().openAlert();
+            new CreateAlertPageComponents().closeAlertAsNonSuspicious2();
+        }
+    }
+
+    @When("^Navigate to group work -> all disclosures$")
+    public void navigateToGroupWorkAllDisclosures() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuAllDisclosures, "All Disclosures");
+    }
+
+    @When("^Navigate to group work -> all minor groups$")
+    public static void navigateToGroupWorkAllMinorGroups() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.MouseOverForMenu(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuAllMinorGroups, "All Minor Groups");
+    }
+
+    @When("^Navigate to group work -> disclosures: pending approval$")
+    public void navigateToGroupWorkDisclosuresPendingApproval() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuDisclosuresPendingApproval, "Disclosures: Pending Approval");
+    }
+
+    @When("^Navigate to my work -> my Alerts -> create Alert$")
+    public void navigateToMyWorkMyAlertsCreateAlert() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuMyWork, "My Work");
+        Element.click(HomePage.mainMenuMyAlerts, "My Alerts");
+        Element.click(HomePage.mainMenuCreateAlerts, "Create Alerts");
+    }
+
+    @When("^Navigate to my work -> my delegated tasks -> daily view$")
+    public void navigateToMyWorkMyDelegatedTasksDailyView() {
+        Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.javaScriptClick(HomePage.mainMenuMyWork, "My Work");
+        Element.javaScriptClick(HomePage.mainMenuMyDelegatedTasks, "My Delegated Tasks");
+        Element.javaScriptClick(HomePage.mainMenuMyDelegatedTasksDailyView, "Daily View");
+    }
+
+    @When("^Navigate to my work -> my Alerts -> my active Alerts$")
+    public void navigateToMyWorkMyAlertsMyActiveAlerts() {
+        Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.javaScriptClick(HomePage.mainMenuMyWork, "My Work");
+        Element.javaScriptClick(HomePage.mainMenuMyAlerts, "My Alerts");
+        Element.javaScriptClick(HomePage.mainMenuMyActiveAlerts, "My Active Alerts");
+    }
+
+    @When("^Navigate to my work -> my cases -> my active cases$")
+    public void navigateToMyWorkMyCasesMyActiveCases() {
+        Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.javaScriptClick(HomePage.mainMenuMyWork, "My Work");
+        Element.javaScriptClick(HomePage.mainMenuMyCases, "My Alerts");
+        Element.javaScriptClick(HomePage.mainMenuMyActiveCases, "My Active ");
+    }
+
+    @When("^Navigate to my work -> my cases -> create case$")
+    public void navigateToMyWorkMyCasesCreateCase() {
+        try {
+            Element.click(HomePage.mainMenuIcon, "Menu");
+            Element.waitFor(1000);
+            Element.click(HomePage.mainMenuMyWork, "My Work");
+            Element.click(HomePage.mainMenuMyCases, "My Cases");
+            Element.click(HomePage.mainMenuCreateCase, "Create Case");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @When("^Navigate to my work -> my minor groups -> create minor group$")
+    public static void navigateToMyWorkMyMinorGroupsCreateMinorGroup() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.MouseOverForMenu(HomePage.mainMenuMyWork, "My Work");
+        Element.MouseOverForMenu(HomePage.mainMenuMyMinorGroups, "My Minor Groups");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuCreateMinorGroup, "Create Minor Group");
+    }
+
+    @When("^Navigate to back office -> subjects -> associated parties$")
+    public void navigateToBackOfficeSubjectsAssociatedParties() throws InterruptedException {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(2000);
+        Element.click(HomePage.mainMenuBackOffice, "Back_Office");
+        Element.click(HomePage.mainMenuSubjects, "Subjects");
+        Element.click(HomePage.mainMenuAssociatedParties, "Associated Parties");
+    }
+
+    @When("^Navigate to back office -> subjects -> customers$")
+    public void navigateToBackOfficeSubjectsCustomers() throws InterruptedException {
+        Element.click(HomePage.mainMenuIcon, "Main Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuBackOffice, "Back_Office");
+        Element.click(HomePage.mainMenuSubjects, "Subjects");
+        Element.click(HomePage.mainMenuCustomers, "Customers");
+    }
+
+    @When("^Navigate to back office -> accounts$")
+    public void navigateToBackOfficeAccounts() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuBackOffice, "Back_Office");
+        Element.click(HomePage.mainMenuAccounts, "Accounts");
+    }
+
+    @When("^Navigate to back office -> transactions$")
+    public void navigateToBackOfficeTransactions() throws InterruptedException {
+        Element.click(HomePage.mainMenuIcon, " Menu");
+        Thread.sleep(1000);
+        Element.click(HomePage.mainMenuBackOffice, " Back_Office");
+        Element.click(HomePage.mainMenuTransactions, "Transactions");
+    }
+
+    @When("^Navigate to administration -> authentication -> create user$")
+    public void navigateToAdministrationAuthenticationCreateUser() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.click(HomePage.mainMenuAdministration, "Menu");
+        Element.click(HomePage.mainMenuAuthentication, "Authentication");
+        Element.click(HomePage.mainMenuCreateUser, "CreateUser");
+    }
+
+    @When("^Navigate to command and control -> report builder$")
+    public void navigateToCommandAndControlReportBuilder() {
+        Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
+        visibilityOfElement(HomePage.mainMenuCommandAndControl);
+        Element.javaScriptClick(HomePage.mainMenuCommandAndControl, "Command And Control");
+        Element.javaScriptClick(HomePage.mainMenuReportBuilder, "Report Builder");
+    }
+
+    @When("^Navigate to group work -> disclosures: resend NCA file$")
+    public static void navigateToGroupWorkDisclosuresResendNcaFile() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuResendFailedDisclosures, "Resend Failed Disclosure");
+    }
+
+    @Then("^Logout$")
+    public static void logout() throws InterruptedException {
+        if (Element.IsDisplayed(HomePage.homeButton)) {
+            Element.click(HomePage.homeButton, "Home Button");
+        }
+        WebElement we = HomePage.userIcon;
+        WebElement we1 = HomePage.mainMenuLogout;
+        String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
+        ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
+        Thread.sleep(5000);
+        ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
+        Thread.sleep(5000);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
+        Thread.sleep(5000);
+    }
+
+    @When("^Click my task$")
+    public void clickMyTask() {
+        Element.click(TaskPage.imgButtonMyTask, "My Task");
+        MethodName = "MyTask";
+    }
+
+    @When("^Navigate to group work -> all Alerts -> consent Alerts dashboard$")
+    public void navigateToGroupWorkAllAlertsConsentAlertsDashboard() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuAllAlerts, "All Alerts");
+        Element.click(HomePage.mainMenuGroupWorkAllAlertsConsentAlertsDashboard, "Consent Alert Dashboard");
+    }
+
+    @When("^Navigate to group work -> all Alerts -> FM Alerts dashboard$")
+    public void navigateToGroupWorkAllAlertsFmAlertsDashboard() throws Throwable {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuAllAlerts, "All Alerts");
+        Element.click(HomePage.mainMenuGroupWorkAllAlertsFmAlertsDashboard, "FM Alert Dashboard");
+    }
+
+    @When("^Navigate to group work -> all Alerts -> CB Alerts dashboard$")
+    public void navigateToGroupWorkAllAlertsCbAlertsDashboard() throws Throwable {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuAllAlerts, "All Alerts");
+        Element.click(HomePage.mainMenuGroupWorkAllAlertsCbAlertsDashboard, "CB Alert Dashboard");
+    }
+
+    @When("^Navigate to group work -> historic Alerts -> search historic Alert by customer$")
+    public void navigateToGroupWorkHistoricAlertsSearchHistoricAlertByCustomer() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuHistoricAlerts, "Historic Alerts");
+        Element.click(HomePage.mainMenuHistoricAlertsSearchHistoricAlertByCustomer,
+                "Search Historic Alerts by Customer");
+    }
+
+    @When("^Navigate to group work -> historic Alerts -> search historic disclosures$")
+    public void navigateToGroupWorkHistoricAlertsSearchHistoricDisclosures() throws Throwable {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuHistoricAlerts, "Historic Alerts");
+        Element.click(HomePage.mainMenuHistoricAlertsSearchHistoricDisclosures, "Search Historic Disclosures");
+    }
+
+    @When("^Navigate to back office -> subjects -> counterparties$")
+    public void navigateToBackOfficeSubjectsCounterparties() throws InterruptedException {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(2000);
+        Element.click(HomePage.mainMenuBackOffice, "Back_Office");
+        Element.click(HomePage.mainMenuSubjects, "Subjects");
+        Element.click(HomePage.mainMenuCounterparties, "Counterparties");
+    }
+
+    @When("^Navigate to group work -> historic Alerts -> search historic Alert by account$")
+    public void navigateToGroupWorkHistoricAlertsSearchHistoricAlertByAccount() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuHistoricAlerts, "Historic Alerts");
+        Element.click(HomePage.mainMenuHistoricAlertsSearchHistoricAlertByAccount,
+                "Search Historic Alerts by Account");
+    }
+
+    @When("^Navigate to group work -> historic Alerts -> search historic Alerts$")
+    public void navigateToGroupWorkHistoricAlertsSearchHistoricAlerts() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuHistoricAlerts, "Historic Alerts");
+        Element.click(HomePage.mainMenuHistoricAlertsSearchHistoricAlerts, "Search Historic Alerts");
+    }
+
+    @When("^Navigate to group work -> NCA disclosure management$")
+    public void navigateToGroupWorkNCADisclosureManagement() throws Throwable {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.javaScriptClick(HomePage.ncaDisclosureManagement, "NCADisclosureManagement");
+    }
+
+    @Then("^Verify disclosures: resend NCA file is not present in group work menu$")
+    public void verifyDisclosuresResendNCAFileIsNotPresentInGroupWorkDisclosures() throws Throwable {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.javaScriptClick(HomePage.mainMenuGroupWork, "Group Work");
+        List<WebElement> list = driver.findElements(By.xpath("//a[text()='Disclosures: Resend NCA File']"));
+        if (list.size() != 0) {
+            assertTrue(false);
+        }
+    }
+
+    @When("^Navigate to administration -> disclosure filing auto or manual$")
+    public void navigateToAdministrationDisclosureFilingAutoOrManual() throws Throwable {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.javaScriptClick(HomePage.mainMenuAdministration, "Administration");
+        Element.javaScriptClick(HomePage.mainMenuDisclosureFilingAutoOrManual, "DisclosureFilingAutoOrManual");
+    }
+
+    @When("^Navigate to administration -> system -> system parameters$")
+    public void navigateToAdministrationSystemSystemParameters() throws Throwable {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.javaScriptClick(HomePage.mainMenuAdministration, "Administration");
+        Element.javaScriptClick(HomePage.mainMenuSystem, "System");
+        Element.javaScriptClick(HomePage.mainMenuSystemParameters, "System Parameter");
+    }
+
+    @When("^Navigate to optimization -> AML CB optimization -> CB simulation$")
+    public void navigateToOptimizationAmlCbOptimizationCbSimulation() throws Throwable {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.javaScriptClick(HomePage.mainMenuOptimization, "optimization");
+        Element.javaScriptClick(HomePage.mainMenuAmlCbOptimization, "AML CB Optimization");
+        Element.javaScriptClick(HomePage.mainMenuCbSimulation, "CB Simulation");
+    }
+
+    @When("^Navigate to group work -> transaction volume and values$")
+    public void navigateToGroupWorkTransactionVolumeAndValues() throws Throwable {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        if (Constants.currentUserRole.equalsIgnoreCase("Admin")) {
+            assertTrue(Element.IsDisplayed((HomePage.mainMenuTransactionVolumeAndValues)));
+            Element.click(HomePage.mainMenuTransactionVolumeAndValues, "TransactionVolumeAndValues");
+        } else {
+            assertFalse(Element.IsDisplayed(HomePage.mainMenuTransactionVolumeAndValues));
+        }
+    }
+
+    @When("^Navigate to workflow configurator -> workflows$")
+    public void navigateToWorkflowConfiguratorWorkflows() throws Throwable {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.click(HomePage.mainMenuWorkflowConfigurator, "WorkflowConfigurator");
+        Element.click(HomePage.mainMenuWorkflows, "WorkFlows");
+        Element.IsDisplayed(WorkflowConfigurator.labelFilter);
+    }
+
+    @When("^Navigate to administration -> queuing and routing -> manage subscribers$")
+    public void navigateToAdministrationQueuingAndRoutingManageSubscribers() throws Throwable {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.click(HomePage.mainMenuAdministration, "Admin");
+        Element.click(HomePage.mainMenuQueuingAndRouting, "Queuing_And_Routing");
+        Element.click(HomePage.mainMenuManageSubscribers, "Manage_Subscribers");
+    }
+
+    @When("^Navigate to administration -> queuing and routing -> manage queues$")
+    public void navigateToAdministrationQueuingAndRoutingManageQueues() throws Throwable {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.javaScriptClick(HomePage.mainMenuAdministration, "Administration");
+        Element.javaScriptClick(HomePage.mainMenuQueuingAndRouting, "Queuing and Routing");
+        Element.javaScriptClick(HomePage.mainMenuManageQueues, "Manage Queues");
+    }
+
+    @When("^Get next Alert$")
+    public void getNextAlert() throws Throwable {
+        Element.click(HomePage.buttonGetNextAlert, "Get_Next_Alert");
+        Element.verifyText(AllCasesPage.labelSuccessMessage, "Sucess Message", "CFG-20009 - Workflow action completed.");
+    }
+
+    @When("^Navigate to group work -> all Alerts -> consent cases dashboard$")
+    public void navigateToGroupWorkAllAlertsConsentCasesDashboard() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuAllAlerts, "All Alerts");
+        Element.click(HomePage.mainMenuGroupWorkAllAlertsConsentCasesDashboard, "Consent Cases Dashboard");
+    }
+
+    @When("^Navigate to group work -> all Alerts -> auto TM Alerts dashboard$")
+    public void navigateToGroupWorkAllAlertsAutoTmAlertsDashboard() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuAllAlerts, "All Alerts");
+        Element.click(HomePage.mainMenuGroupWorkAutoTmAlertsDashboard, "Auto TM alerts Dashboard");
+    }
+
+    @When("^Navigate to group work -> all Alerts -> manual SAR Alerts dashboard$")
+    public void navigateToGroupWorkAllAlertsManualSarAlertsDashboard() {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.waitFor(1000);
+        Element.click(HomePage.mainMenuGroupWork, "Group Work");
+        Element.click(HomePage.mainMenuAllAlerts, "All Alerts");
+        Element.click(HomePage.mainMenuGroupWorkManualSarAlertsDashboard, "Manual SAR Dashboard");
+    }
+
+    @When("^Navigate to detection dashboard$")
+    public void navigateToDetectionDashboard() {
+        Element.click(HomePage.homeButton, "Home");
+        Element.waitFor(1000);
+        Element.click(HomePage.detectionDashboard, "Detection Dashboard");
+    }
+
+    @When("^Navigate to Alert details from case details$")
+    public void navigateToAlertDetailsFromCaseDetails() {
+        Element.click(HomePage.alertDetailsFromCaseDetails, "Alert Details");
+        Element.waitFor(1000);
+    }
+
+    @When("^Navigate to administration -> queuing and routing -> reload configuration$")
+    public void navigateToAdministrationQueuingAndRoutingReloadConfiguration() throws Throwable {
+        Element.click(HomePage.mainMenuIcon, "Menu");
+        Element.javaScriptClick(HomePage.mainMenuAdministration, "Administration");
+        Element.javaScriptClick(HomePage.mainMenuQueuingAndRouting, "Queuing and Routing");
+        Element.javaScriptClick(HomePage.mainMenuQueuingAndRoutingReloadConfig, "ReloadConfiguration");
+        Element.waitFor(2000);
+    }
 }

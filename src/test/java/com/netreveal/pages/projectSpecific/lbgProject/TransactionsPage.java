@@ -1,332 +1,319 @@
 package com.netreveal.pages.projectSpecific.lbgProject;
 
-
-
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.HomePage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-//import com.netreveal.resuable.Element;
-
 
 public class TransactionsPage extends CommonNetRevealPage<HomePage> {
 
-	// Label
-	@FindBy(id = "main-content")
-	public static WebElement label_page_title;
+    // Label
+    @FindBy(id = "main-content")
+    public static WebElement labelPageTitle;
 
-	/*********************** Input fields <input> ****************************************************************************/
-	// TRANSACTION IDENTIFIERS fields
-	@FindBy(name = "ACCOUNT_SOURCE_REF_ID")
-	public static WebElement input_Account_Id;
+    /*********************** Input fields <input> ****************************************************************************/
+    // TRANSACTION IDENTIFIERS fields
+    @FindBy(name = "ACCOUNT_SOURCE_REF_ID")
+    public static WebElement inputAccountId;
 
-	@FindBy(name = "POSTING_DATE_FROM")
-	public static WebElement input_Transaction_From_Date;
+    @FindBy(name = "POSTING_DATE_FROM")
+    public static WebElement inputTransactionFromDate;
 
-	@FindBy(name = "POSTING_DATE_TO")
-	public static WebElement input_Transaction_To_Date;
+    @FindBy(name = "POSTING_DATE_TO")
+    public static WebElement inputTransactionToDate;
 
-	@FindBy(name = "TXN_DATE_FROM")
-	public static WebElement input_Orignation_From_Date;
+    @FindBy(name = "TXN_DATE_FROM")
+    public static WebElement inputOriginationFromDate;
 
-	@FindBy(name = "TXN_DATE_TO")
-	public static WebElement input_Origination_To_Date;
+    @FindBy(name = "TXN_DATE_TO")
+    public static WebElement inputOriginationToDate;
 
-	@FindBy(name = "AMOUNT_FROM")
-	public static WebElement input_Value_From;
+    @FindBy(name = "AMOUNT_FROM")
+    public static WebElement inputValueFrom;
 
-	@FindBy(name = "AMOUNT_TO")
-	public static WebElement input_Value_To;
+    @FindBy(name = "AMOUNT_TO")
+    public static WebElement inputValueTo;
 
-	@FindBy(name = "ORIGINATING_CUSTOMER")
-	public static WebElement input_Orginating_Customer;
+    @FindBy(name = "ORIGINATING_CUSTOMER")
+    public static WebElement inputOriginatingCustomer;
 
-	@FindBy(name = "BENEFICIARY_NAME")
-	public static WebElement input_Beneficiary_Customer;
+    @FindBy(name = "BENEFICIARY_NAME")
+    public static WebElement inputBeneficiaryCustomer;
 
-	// OTHER TRANSACTION ATTRIBUTES fields
-	@FindBy(name = "TELLER_ID")
-	public static WebElement input_Teller_ID;
+    // OTHER TRANSACTION ATTRIBUTES fields
+    @FindBy(name = "TELLER_ID")
+    public static WebElement inputTellerId;
 
-	@FindBy(name = "BRANCH_ID")
-	public static WebElement input_Branch_Id;
+    @FindBy(name = "BRANCH_ID")
+    public static WebElement inputBranchId;
 
-	@FindBy(name = "ORIGINATING_BANK")
-	public static WebElement input_First_Party_Bank;
+    @FindBy(name = "ORIGINATING_BANK")
+    public static WebElement inputFirstPartyBank;
 
-	@FindBy(name = "BENEFICIARY_BANK")
-	public static WebElement input_Counter_Party_Bank;
+    @FindBy(name = "BENEFICIARY_BANK")
+    public static WebElement inputCounterpartyBank;
 
-	@FindBy(name = "TXN_STATUS_CODE")
-	public static WebElement input_Transaction_Status;
+    @FindBy(name = "TXN_STATUS_CODE")
+    public static WebElement inputTransactionStatus;
 
-	@FindBy(xpath = ".//div[contains(@id,'TransactionType')]")
-	public static WebElement input_Transaction_Type;
+    @FindBy(xpath = ".//div[contains(@id,'TransactionType')]")
+    public static WebElement inputTransactionType;
 
-	@FindBy(id = "EIMBD_Search_TxnAttributesPartition_1")
-	public static WebElement input_Transaction_Type1;
+    @FindBy(id = "EIMBD_Search_TxnAttributesPartition_1")
+    public static WebElement inputTransactionType1;
 
-	@FindBy(xpath = ".//*[contains(@id,'Currency')]/ul/li/input")
-	public static WebElement input_Original_Currency;
+    @FindBy(xpath = ".//*[contains(@id,'Currency')]/ul/li/input")
+    public static WebElement inputOriginalCurrency;
 
-	@FindBy(xpath = ".//*[contains(@id,'TransactionChannel')]/ul/li/input")
-	public static WebElement input_Transaction_Chennal;
+    @FindBy(xpath = ".//*[contains(@id,'TransactionChannel')]/ul/li/input")
+    public static WebElement inputTransactionChannel;
 
-	@FindBy(xpath = ".//*[contains(@id,'TransactionChannel')]")
-	public static WebElement input_Transaction_Chenna11;
+    @FindBy(xpath = ".//*[contains(@id,'TransactionChannel')]")
+    public static WebElement inputTransactionChannel1;
 
-	// Checkboxes
-	@FindBy(xpath = "//td/input[@type='checkbox']")
-	public static WebElement checkboxTransaction;
+    // Checkboxes
+    @FindBy(xpath = "//td/input[@type='checkbox']")
+    public static WebElement checkboxTransaction;
 
-	@FindBy(xpath = "//span[text()='Teller ID']/preceding-sibling::input")
-	public static WebElement checkbox_Teller_Id;
+    @FindBy(xpath = "//span[text()='Teller ID']/preceding-sibling::input")
+    public static WebElement checkboxTellerId;
 
-	@FindBy(xpath = "//span[text()='Original Currency']/preceding-sibling::input")
-	public static WebElement checkbox_Original_Currency;
+    @FindBy(xpath = "//span[text()='Original Currency']/preceding-sibling::input")
+    public static WebElement checkboxOriginalCurrency;
 
-	@FindBy(xpath = "//span[text()='Branch Sort Code']/preceding-sibling::input")
-	public static WebElement checkbox_Branch_Id;
+    @FindBy(xpath = "//span[text()='Branch Sort Code']/preceding-sibling::input")
+    public static WebElement checkboxBranchId;
 
-	@FindBy(xpath = "//span[text()='Transaction Status']/preceding-sibling::input")
-	public static WebElement checkbox_Transaction_Status;
+    @FindBy(xpath = "//span[text()='Transaction Status']/preceding-sibling::input")
+    public static WebElement checkboxTransactionStatus;
 
-	@FindBy(xpath = "//span[text()='Counterparty Name']/preceding-sibling::input")
-	public static WebElement checkbox_Beneficiary_Customer;
+    @FindBy(xpath = "//span[text()='Counterparty Name']/preceding-sibling::input")
+    public static WebElement checkboxBeneficiaryCustomer;
 
-	@FindBy(xpath = "//span[text()='Origination Date']/preceding-sibling::input")
-	public static WebElement checkbox_Origination_Date;
+    @FindBy(xpath = "//span[text()='Origination Date']/preceding-sibling::input")
+    public static WebElement checkboxOriginationDate;
 
-	@FindBy(xpath = "//span[text()='Base Amount']/preceding-sibling::input")
-	public static WebElement checkbox_Base_Amount;
+    @FindBy(xpath = "//span[text()='Base Amount']/preceding-sibling::input")
+    public static WebElement checkboxBaseAmount;
 
-	@FindBy(xpath = "//span[text()='Originator']/preceding-sibling::input")
-	public static WebElement checkbox_Originator;
+    @FindBy(xpath = "//span[text()='Originator']/preceding-sibling::input")
+    public static WebElement checkboxOriginator;
 
-	@FindBy(xpath = "//span[text()='Originating Bank']/preceding-sibling::input")
-	public static WebElement checkbox_OriginatingBank;
+    @FindBy(xpath = "//span[text()='Originating Bank']/preceding-sibling::input")
+    public static WebElement checkboxOriginatingBank;
 
-	@FindBy(xpath = "//span[text()='Beneficiary']/preceding-sibling::input")
-	public static WebElement checkbox_Beneficiary;
+    @FindBy(xpath = "//span[text()='Beneficiary']/preceding-sibling::input")
+    public static WebElement checkboxBeneficiary;
 
-	@FindBy(xpath = "//span[text()='Debit/Credit']/preceding-sibling::input")
-	public static WebElement checkbox_CreditDebit;
+    @FindBy(xpath = "//span[text()='Debit/Credit']/preceding-sibling::input")
+    public static WebElement checkboxCreditDebit;
 
-	@FindBy(xpath = "//span[text()='Transaction Channel']/preceding-sibling::input")
-	public static WebElement checkbox_Transaction_Channel;
+    @FindBy(xpath = "//span[text()='Transaction Channel']/preceding-sibling::input")
+    public static WebElement checkboxTransactionChannel;
 
-	/*************************************** Dropdown (Dropdown tag name will be <select>) **********************************/
-	@FindBy(name = "CREDIT_DEBIT_CODE")
-	public static WebElement dropdown_Debit_Credit;
+    //*************************************** Dropdown (Dropdown tag name will be <select>) **********************************
+    @FindBy(name = "CREDIT_DEBIT_CODE")
+    public static WebElement dropdownDebitCredit;
 
-	@FindBy(xpath = ".//*[contains(@id,'TransactionChannel')]//li[text()='INBRANCH']")
-	public static WebElement dropdown_Transaction_channel_InBranch;
+    @FindBy(xpath = ".//*[contains(@id,'TransactionChannel')]//li[text()='INBRANCH']")
+    public static WebElement dropdownTransactionChannelInBranch;
 
-	@FindBy(xpath = ".//*[contains(@id,'TransactionChannel')]//li[text()='SWIFT']")
-	public static WebElement dropdown_Transaction_channel_SWIFT;
+    @FindBy(xpath = ".//*[contains(@id,'TransactionChannel')]//li[text()='SWIFT']")
+    public static WebElement dropdownTransactionChannelSwift;
 
-	@FindBy(xpath = ".//*[contains(@id,'Currency')]//li[text()='Pound Sterling']")
-	public static WebElement dropdown_Orgnial_Currency_GBP;
+    @FindBy(xpath = ".//*[contains(@id,'Currency')]//li[text()='Pound Sterling']")
+    public static WebElement dropdownOriginalCurrencyGbp;
 
-	@FindBy(xpath = ".//*[contains(@id,'TransactionType')]//li[text()='Electronic Transfer']")
-	public static WebElement dropdown_TransactionType_ElectronicTransafer;
+    @FindBy(xpath = ".//*[contains(@id,'TransactionType')]//li[text()='Electronic Transfer']")
+    public static WebElement dropdownTransactionTypeElectronicTransfer;
 
-	@FindBy(xpath = ".//*[contains(@id,'TransactionType')]//li[text()='Cash']")
-	public static WebElement dropdown_TransactionType_Cash;
+    @FindBy(xpath = ".//*[contains(@id,'TransactionType')]//li[text()='Cash']")
+    public static WebElement dropdownTransactionTypeCash;
 
-	@FindBy(xpath = ".//*[contains(@id,'TransactionType')]//li[text()='Currency']")
-	public static WebElement dropdown_TransactionType_Currency;
+    @FindBy(xpath = ".//*[contains(@id,'TransactionType')]//li[text()='Currency']")
+    public static WebElement dropdownTransactionTypeCurrency;
 
-	/*************************************** Button *************************************************************************/
-	@FindBy(id = "clear_spanicon")
-	public static WebElement buttonClear;
+    /*************************************** Button *************************************************************************/
+    @FindBy(id = "clear_spanicon")
+    public static WebElement buttonClear;
 
-	@FindBy(id = "Search_spanicon")
-	public static WebElement buttonSearch;
+    @FindBy(id = "Search_spanicon")
+    public static WebElement buttonSearch;
 
-	@FindBy(xpath = ".//a[span='Save View']")
-	public static WebElement button_Save_View;
+    @FindBy(xpath = ".//a[span='Save View']")
+    public static WebElement buttonSaveView;
 
-	@FindBy(xpath = ".//a[span='Load View']")
-	public static WebElement button_Load_View;
+    @FindBy(xpath = ".//a[span='Load View']")
+    public static WebElement buttonLoadView;
 
-	@FindBy(xpath = ".//a[span='Reset to Default View']")
-	public static WebElement button_Default_View;
+    @FindBy(xpath = ".//a[span='Reset to Default View']")
+    public static WebElement buttonDefaultView;
 
-	@FindBy(xpath = "//a/img[contains(@alt,'Create a new Case')]")
-	public static WebElement btn_QuickCreateCaseMenu;
+    @FindBy(xpath = "//a/img[contains(@alt,'Create a new Case')]")
+    public static WebElement buttonQuickCreateCaseMenu;
 
-	@FindBy(xpath = "//img[@alt='Create a new Case on this transaction']")
-	public static WebElement btn_QuickCreateCaseMenu1;
+    @FindBy(xpath = "//img[@alt='Create a new Case on this transaction']")
+    public static WebElement buttonQuickCreateCaseMenu1;
 
-	@FindBy(xpath = "//span[text()='AML - Manual SAR' and contains(@id,'Txn')]")
-	public static WebElement btn_CreateManualSARCase;
+    @FindBy(xpath = "//span[text()='AML - Manual SAR' and contains(@id,'Txn')]")
+    public static WebElement buttonCreateManualSarCase;
 
-	@FindBy(xpath = "//a[@title='Select to hide or show columns']")
-	public static WebElement button_plus_minus_columns;
+    @FindBy(xpath = "//a[@title='Select to hide or show columns']")
+    public static WebElement buttonPlusMinusColumns;
 
-	@FindBy(xpath = "//span/img[@alt='Create an Alert on Transaction']")
-	public static WebElement imgbutton_CreateAnAlertOnThisTransaction;
+    @FindBy(xpath = "//span/img[@alt='Create an Alert on Transaction']")
+    public static WebElement imgButtonCreateAnAlertOnThisTransaction;
 
-	@FindBy(id = "LBG_EIMBD_TransactionsSearchResultsLBG_EIM_MatchTxnCases2_spanicon")
-	public static WebElement btn_LinkTransactionToCurrentCase;
+    @FindBy(id = "LBG_EIMBD_TransactionsSearchResultsLBG_EIM_MatchTxnCases2_spanicon")
+    public static WebElement buttonLinkTransactionToCurrentCase;
 
-	@FindBy(xpath = "//span/img[@alt='Create a new case on selected Transaction(s)']")
-	public static WebElement imgbutton_Link_to_new_case;
+    @FindBy(xpath = "//span/img[@alt='Create a new case on selected Transaction(s)']")
+    public static WebElement imgButtonLinkToNewCase;
 
-	@FindBy(xpath = "//span/img[@alt='Link selected Transaction(s) to an existing case']")
-	public static WebElement imgbutton_Link_to_existing_case;
+    @FindBy(xpath = "//span/img[@alt='Link selected Transaction(s) to an existing case']")
+    public static WebElement imgButtonLinkToExistingCase;
 
-	@FindBy(xpath = "//span/img[@alt='Create a new alert on selected Transaction(s)']")
-	public static WebElement imgbutton_Link_to_new_alert;
+    @FindBy(xpath = "//span/img[@alt='Create a new alert on selected Transaction(s)']")
+    public static WebElement imgButtonLinkToNewAlert;
 
-	@FindBy(xpath = "//span/img[@alt='Link to Current Alert']|//img[contains(@alt,' current alert')]")
-	public static WebElement imgButtonLinkToCurrentAlert;
+    @FindBy(xpath = "//span/img[@alt='Link to Current Alert']|//img[contains(@alt,' current alert')]")
+    public static WebElement imgButtonLinkToCurrentAlert;
 
-	@FindBy(xpath = "//a[contains(@id,'EIMBD_Search_TxnAttributesPartition_1')]")
-	public static WebElement plusbutton_Other_Transaction_Attribute;
+    @FindBy(xpath = "//a[contains(@id,'EIMBD_Search_TxnAttributesPartition_1')]")
+    public static WebElement plusButtonOtherTransactionAttributes;
 
-	/************************************** Table ****************************************************************************/
-	@FindBy(xpath = ".//table[contains(@id,'TransactionsSearchResults')]")
-	public static WebElement table_Transaction_Search_Result_Table;
+    @FindBy(xpath = "//a[@title='Expand']//parent::*//*[text()='OTHER TRANSACTION ATTRIBUTES']//parent::*//a")
+    public static WebElement plusButtonOtherTransactionAttributes1;
 
-	@FindBy(xpath = ".//table[contains(@id,'TransactionsSearchResults')]//tbody/tr")
-	public static WebElement table_rows_Transaction_Search_Result_Table;
+    /************************************** Table ****************************************************************************/
+    @FindBy(xpath = ".//table[contains(@id,'TransactionsSearchResults')]")
+    public static WebElement tableTransactionSearchResultsTable;
 
-	@FindBy(xpath = ".//table[contains(@id,'TransactionsSearchResults')]/thead//th")
-	public static WebElement table_headers_Transaction_Search_Result_Table;
+    @FindBy(xpath = ".//table[contains(@id,'TransactionsSearchResults')]//tbody/tr")
+    public static WebElement tableRowsTransactionSearchResultsTable;
 
-	// Table cells
-	@FindBy(xpath = ".//table//td[contains(@class,'TXN_NUM')]/a")
-	public static WebElement tableCellTransactionId;
+    @FindBy(xpath = ".//table[contains(@id,'TransactionsSearchResults')]/thead//th")
+    public static WebElement tableHeadersTransactionSearchResultsTable;
 
-	@FindBy(xpath = ".//table[contains(@id,'TransactionsSearchResults')]//tbody/tr/td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]")
-	public static WebElement table_cell_Account_Id;
+    // Table cells
+    @FindBy(xpath = ".//table//td[contains(@class,'TXN_NUM')]/a")
+    public static WebElement tableCellTransactionId;
 
-	// ... Other table cells here ...
+    @FindBy(xpath = ".//table[contains(@id,'TransactionsSearchResults')]//tbody/tr/td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]")
+    public static WebElement tableCellAccountId;
 
-	// Table columns
-	@FindBy(xpath = ".//th[contains(@class,'DEBIT_CREDIT')]")
-	public static WebElement table_header_DEBIT_CREDIT;
+    // Table columns
+    @FindBy(xpath = ".//th[contains(@class,'DEBIT_CREDIT')]")
+    public static WebElement tableHeaderDebitCredit;
 
-	// ... Other table columns here ...
+    // Links
+    @FindBy(xpath = "//a[text()='Cases']")
+    public static WebElement linkCases;
 
-	// Links
-	@FindBy(xpath = "//a[text()='Cases']")
-	public static WebElement link_Cases;
+    @FindBy(xpath = "//a[text()='Alerts']")
+    public static WebElement linkAlerts;
 
-	@FindBy(xpath = "//a[text()='Alerts']")
-	public static WebElement linkAlerts;
+    @FindBy(id = "LBG_EIMBD_TransactionsSearchResultsLBG_EIM_MatchTxnNewCase1_spanicon")
+    public static WebElement buttonLinkToNewCase;
 
+    @FindBy(id = "LBG_EIMBD_TransactionsSearchResultsLBG_EIM_MatchTxnCases2_spanicon")
+    public static WebElement buttonLinkToCurrentCase;
 
-	@FindBy(id = "LBG_EIMBD_TransactionsSearchResultsLBG_EIM_MatchTxnNewCase1_spanicon")
-	public static WebElement btn_Link_to_new_case; //xpath modified by BAE
+    @FindBy(id = "LBG_EIMBD_TransactionsSearchResultsLBG_EIM_MatchTxnLinkToCase3_spanicon")
+    public static WebElement buttonLinkToExistingCase;
 
-	@FindBy(id = "LBG_EIMBD_TransactionsSearchResultsLBG_EIM_MatchTxnCases2_spanicon")
-	public static WebElement btn_Link_to_current_case;
+    @FindBy(xpath = "//img[contains(@src,'urrent Case') or contains(@src,'LinkCurrentCases.png')]")
+    public static WebElement imgButtonLinkToCurrentCase;
 
-	@FindBy(id = "LBG_EIMBD_TransactionsSearchResultsLBG_EIM_MatchTxnLinkToCase3_spanicon")
-	public static WebElement btn_Link_to_existing_case;
+    @FindBy(xpath = "//input[contains(@name,'TXN_NUM')]")
+    public static WebElement inputTransactionId;
 
-	@FindBy(xpath = "//img[contains(@src,'urrent Case') or contains(@src,'LinkCurrentCases.png')]")
-	public static WebElement imgButtonLinkToCurrentCase;
+    @FindBy(xpath = "//a[text()='List View']")
+    public static WebElement tabListView;
 
-	@FindBy(xpath = "//input[contains(@name,'TXN_NUM')]")
-	public static WebElement inputTransactionId;
+    @FindBy(xpath = "//a[text()='12 Month Customer CB Transaction Dashboard']")
+    public static WebElement tab12MonthCustomerCbTransactionDashboard;
 
-	@FindBy(xpath = "//a[text()='List View']")
-	public static WebElement Tab_ListView;
+    @FindBy(xpath = "//*[text()='Run Transactions Volumes and Values Report']")
+    public static WebElement transactionsVolumesAndValuesReport;
 
-	@FindBy(xpath = "//a[text()='12 Month Customer CB Transaction Dashboard']")
-	public static WebElement Tab_12MonthCustomerCBTransactionDashboard;
+    @FindBy(xpath = "//*[text()='Matching Transactions']")
+    public static WebElement matchingTransactions;
 
-	@FindBy(xpath = "//*[text()='Run Transactions Volumes and Values Report']")
-	public static WebElement Transactions_Volumes_and_Values_Report;
+    @FindBy(xpath = "//*[text()='Run Report']")
+    public static WebElement buttonRunReport;
 
-	@FindBy(xpath = "//*[text()='Matching Transactions']")
-	public static WebElement Matching_Transactions;
+    @FindBy(xpath = "//td[@class='cell_LBG_EIM_Month']")
+    public static WebElement tableHeaderMonth;
 
-	@FindBy(xpath = "//*[text()='Run Report']")
-	public static WebElement button_RunReport;
+    @FindBy(xpath = "//img[@alt='Export To CSV']")
+    public static WebElement buttonExportToCsv;
 
-	@FindBy(xpath = "//td[@class='cell_LBG_EIM_Month']")
-	public static WebElement Tabel_Header_Month;
+    @FindBy(xpath = "//a[@title='Select View']")
+    public static WebElement buttonSelectView;
 
-	@FindBy(xpath = "//img[@alt='Export To CSV']")
-	public static WebElement Button_Export_CSV;
+    @FindBy(xpath = "(//span[text()='CB Transactions'])[3]")
+    public static WebElement buttonCbTransactions;
 
-	@FindBy(xpath = "//a[@title='Select View']")
-	public static WebElement Button_Select_view;
+    @FindBy(xpath = "(//span[text()='CB Transactions'])[2]")
+    public static WebElement buttonCbTransactions1;
 
-	@FindBy(xpath = "(//span[text()='CB Transactions'])[3]")
-	public static WebElement Button_CBTransaction;
+    @FindBy(xpath = "(//span[text()='Transactions'])[3]")
+    public static WebElement buttonTransactions;
 
-	@FindBy(xpath = "(//span[text()='CB Transactions'])[2]")
-	public static WebElement Button_CBTransaction1;
+    @FindBy(xpath = "(//span[text()='Transactions'])[2]")
+    public static WebElement buttonTransactions1;
 
-	@FindBy(xpath = "(//span[text()='Transactions'])[3]")
-	public static WebElement Button_Transaction;
+    @FindBy(xpath = "//*[text()='Today']")
+    public static WebElement todayButtonCalendar;
 
-	@FindBy(xpath = "(//span[text()='Transactions'])[2]")
-	public static WebElement Button_Transaction1;
+    @FindBy(xpath = "//select[contains(@id,'TxnSearchRegion')]//parent::*//input")
+    public static WebElement regionSelect;
 
-	@FindBy(xpath = "//*[text()='Today']")
-	public static WebElement Today_Button_Calendar;
+    @FindBy(xpath = "//*[contains(@id,'TransactionsSearch')]//li[text()='DOMESTIC']")
+    public static WebElement domesticSelect;
 
-	@FindBy(xpath = "//a[@title='Expand']//parent::*//*[text()='OTHER TRANSACTION ATTRIBUTES']//parent::*//a")
-	public static WebElement plusbutton_OtherTransactionAttributes;
+    @FindBy(xpath = "//select[contains(@id,'TxnSearchSub_instrument')]//parent::*//input")
+    public static WebElement lbgSubInstrument;
 
-	@FindBy(xpath = "//select[contains(@id,'TxnSearchRegion')]//parent::*//input")
-	public static WebElement RegionSelect;
+    @FindBy(xpath = "//*[contains(@id,'TransactionsSearch')]//li[text()='CASH']")
+    public static WebElement lbgSubInstrumentCash;
 
-	@FindBy(xpath = "//*[contains(@id,'TransactionsSearch')]//li[text()='DOMESTIC']")
-	public static WebElement DomesticSelect;
+    @FindBy(name = "ORIGINATION_DATE_TO")
+    public static WebElement originationDateTo;
 
-	@FindBy(xpath = "//select[contains(@id,'TxnSearchSub_instrument')]//parent::*//input")
-	public static WebElement LBG_SUB_INSTRUMENT;
+    @FindBy(xpath = "//a[@title='Expand']//parent::*//*[text()='Supplementary Attributes']//parent::*//a")
+    public static WebElement plusButtonSupplementaryAttributes;
 
-	@FindBy(xpath = "//*[contains(@id,'TransactionsSearch')]//li[text()='CASH']")
-	public static WebElement LBG_SUB_INSTRUMENT_Cash;
+    @FindBy(name = "CURRENCY_CODE_ORIG")
+    public static WebElement selectCurrency;
 
-	@FindBy(name = "ORIGINATION_DATE_TO")
-	public static WebElement ORG_Date_To;
+    @FindBy(xpath = "//*[text()='CB Transactions']")
+    public static WebElement cbTransactionsDropdown;
 
-	@FindBy(xpath = "//a[@title='Expand']//parent::*//*[text()='Supplementary Attributes']//parent::*//a")
-	public static WebElement plusbutton_SupplementaryAttributes;
+    @FindBy(xpath = "//*[text()='View: Transactions']")
+    public static WebElement transactionsDropdown;
 
-	@FindBy(name = "CURRENCY_CODE_ORIG")
-	public static WebElement Select_Currency;
+    @FindBy(xpath = "//*[text()='View: CB Transactions']")
+    public static WebElement viewCbTransactionsDropdown;
 
-	@FindBy(xpath = "//*[text()='CB Transactions']")
-	public static WebElement CBTransaction_DD;
+    @FindBy(xpath = "//*[text()='Transactions']")
+    public static WebElement selectTransactions;
 
-	@FindBy(xpath = "//*[text()='View: Transactions']")
-	public static WebElement transactiondropdown;
+    public static String moveToTransactionName = "//table[contains(@id,'TransactionsSearchResults')]//tr[Z]//td[contains(@class,'SOURCE_TXN_NUM')]";
 
-	@FindBy(xpath = "//*[text()='View: CB Transactions']")
-	public static WebElement viewCbTransactionDropdown;
+    public static String selectTransactionName = "//table[contains(@id,'TransactionsSearchResults')]//tr[Z]//td[contains(@class,'SOURCE_TXN_NUM')]/a";
 
-	@FindBy(xpath = "//*[text()='Transactions']")
-	public static WebElement SelectTransaction;
+    @FindBy(xpath = "//img[@alt='Create a new alert on selected Transaction(s)']")
+    public static WebElement createNewAlertFromSelectedTxn;
 
-	public static String MoveToTransactionName = "//table[contains(@id,'TransactionsSearchResults')]//tr[Z]//td[contains(@class,'SOURCE_TXN_NUM')]";
+    @FindBy(xpath = "//img[@alt='Create a new case on selected Transaction(s)']")
+    public static WebElement createNewCaseFromSelectedTxn;
 
-	public static String SelectTransactionName = "//table[contains(@id,'TransactionsSearchResults')]//tr[Z]//td[contains(@class,'SOURCE_TXN_NUM')]/a";
+    @FindBy(xpath = "//a[@title='Correspondent Banking Transactions']")
+    public static WebElement selectCbTxn;
 
-	@FindBy(xpath = "//img[@alt='Create a new alert on selected Transaction(s)']")
-	public static WebElement createNewAlertFromSelectedTrx;
-
-	@FindBy(xpath = "//img[@alt='Create a new case on selected Transaction(s)']")
-	public static WebElement createNewCaseFromSelectedTrx;
-
-	@FindBy(xpath = "//a[@title='Correspondent Banking Transactions']")
-	public static WebElement selectCBTrx;
-
-	@FindBy(xpath = "//a[@title='Select Transactions']")
-	public static WebElement selectTrx;
-
-
-
-
+    @FindBy(xpath = "//a[@title='Select Transactions']")
+    public static WebElement selectTxn;
 
 }

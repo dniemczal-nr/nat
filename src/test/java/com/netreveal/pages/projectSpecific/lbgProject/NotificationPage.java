@@ -7,47 +7,48 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public  class NotificationPage extends CommonNetRevealPage<HomePage> {
-		// text area
-		@FindBy(name = "NOTIFICATION")
-		public static WebElement textAreaNotificationMessage;
 
-		// button
-		@FindBy(xpath = "//span[text()='Send']")
-		public static WebElement buttonSend;
+    // text area
+    @FindBy(name = "NOTIFICATION")
+    public static WebElement textAreaNotificationMessage;
 
-		@FindBy(xpath = "//span[contains(@id,'DeleteCurrentNotification')]")
-		public static WebElement button_DeleteCurrent;
+    // button
+    @FindBy(xpath = "//span[text()='Send']")
+    public static WebElement buttonSend;
 
-		@FindBy(xpath = "//span[contains(@id,'DeletedNotifications')]")
-		public static WebElement button_DeletedItems;
+    @FindBy(xpath = "//span[contains(@id,'DeleteCurrentNotification')]")
+    public static WebElement buttonDeleteCurrent;
 
-		@FindBy(xpath = "//span[contains(@id,'UndeleteCurrentNotification')]")
-		public static WebElement button_UnDeleteCurrent;
+    @FindBy(xpath = "//span[contains(@id,'DeletedNotifications')]")
+    public static WebElement buttonDeletedItems;
 
-		@FindBy(id = "EIM_DetailsNotificationDeletedEIM_DeletePermanentlyCurrentNotification1")
-		public static WebElement button_DeletePerm;
+    @FindBy(xpath = "//span[contains(@id,'UndeleteCurrentNotification')]")
+    public static WebElement buttonUndeleteCurrent;
 
-		@FindBy(xpath = "//span[contains(@id,'NotificationsInbox')]")
-		public static WebElement button_Inbox;
+    @FindBy(id = "EIM_DetailsNotificationDeletedEIM_DeletePermanentlyCurrentNotification1")
+    public static WebElement buttonDeletePerm;
 
-		@FindBy(xpath = "//span[contains(@id,'MarkUnread')]")
-		public static WebElement button_MarkAsUnreasd;
+    @FindBy(xpath = "//span[contains(@id,'NotificationsInbox')]")
+    public static WebElement buttonInbox;
 
-		// img button
-		@FindBy(xpath = "//img[contains(@alt,'My Notifications')]")
-		public static WebElement imgButtonMyNotifications;
+    @FindBy(xpath = "//span[contains(@id,'MarkUnread')]")
+    public static WebElement buttonMarkAsUnread;
 
-		// table
-		@FindBy(xpath = "//td[contains(@class,'Notification')]/a")
-		public static WebElement table_cell_NotificationText;
+    // img button
+    @FindBy(xpath = "//img[contains(@alt,'My Notifications')]")
+    public static WebElement imgButtonMyNotifications;
 
-		@FindBy(xpath = "//td[contains(@class,'Status')]")
-		public static WebElement table_cell_Status;
+    // table
+    @FindBy(xpath = "//td[contains(@class,'Notification')]/a")
+    public static WebElement tableCellNotificationText;
 
-		// Delete
-		@FindBy(xpath = "//*[@title=\"Deleted Items\"]")
-		public static WebElement imgbutton_DeleteItems;
+    @FindBy(xpath = "//td[contains(@class,'Status')]")
+    public static WebElement tableCellStatus;
 
-	   public static By tableCellNotificationText1 = By.xpath("//td[contains(@class,'Notification')]/a");
+    // Delete
+    @FindBy(xpath = "//*[@title=\"Deleted Items\"]")
+    public static WebElement imgButtonDeleteItems;
 
-	}
+    public static By tableCellNotificationText1 = By.xpath("//td[contains(@class,'Notification')]/a");
+
+}

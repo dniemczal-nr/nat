@@ -66,7 +66,7 @@ public class AllCasesPageComponents extends Common {
         if (caseId.startsWith("CaseID")) {
             Constants.caseId = caseId;
             Constants.caseDetails = true;
-            JsonHandling.readJSON();
+            JsonHandling.readJson();
             Thread.sleep(2000);
             Element.enterText(AllCasesPage.inputCaseId, "Case ID", Constants.getCaseId());
             caseId = Constants.getCaseId();
@@ -104,7 +104,7 @@ public class AllCasesPageComponents extends Common {
         if (caseId.contains("CaseID")) {
             Constants.caseId = caseId;
             Constants.caseDetails = true;
-            JsonHandling.readJSON();
+            JsonHandling.readJson();
             Thread.sleep(2000);
             Element.enterText(AllCasesPage.inputCaseId, "Case ID", Constants.getCaseId());
             caseId = Constants.getCaseId();
@@ -422,7 +422,7 @@ public class AllCasesPageComponents extends Common {
             Element.submit(getByLocator(AllCasesPage.inputCreatedBetweenFrom));
         } else {
             Constants.createdDatesDetails = true;
-            JsonHandling.readJSON();
+            JsonHandling.readJson();
             Thread.sleep(2000);
             Element.enterText(AllCasesPage.inputCreatedBetweenFrom, "Created Between From Date",
                     Constants.getCreatedFrom());
@@ -521,7 +521,7 @@ public class AllCasesPageComponents extends Common {
             Element.enterText(AllCasesPage.inputCreatedBetweenTo, "Created Between To Date", format.format(toDate));
         } else {
             Constants.createdDatesDetails = true;
-            JsonHandling.readJSON();
+            JsonHandling.readJson();
             Thread.sleep(2000);
             Element.enterText(AllCasesPage.inputCreatedBetweenFrom, "Created Between From Date",
                     Constants.getCreatedFrom());
@@ -580,7 +580,7 @@ public class AllCasesPageComponents extends Common {
             Element.enterText(AllCasesPage.inputClosedBetweenTo, "Closed Between To Date", format.format(toDate));
         } else {
             Constants.createdDatesDetails = true;
-            JsonHandling.readJSON();
+            JsonHandling.readJson();
             Thread.sleep(2000);
             Element.enterText(AllCasesPage.inputClosedBetweenFrom, "Closed Between From Date",
                     Constants.getCreatedFrom());
@@ -799,7 +799,7 @@ public class AllCasesPageComponents extends Common {
         Element.verifyText(AllCasesPage.linkAssembleAndCaseInfo, "Assemble and View Case Information",
                 "Assemble and View Case Information");
         Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
-        Element.click(AllCasesPage.listDropdownEmployess, "Employees");
+        Element.click(AllCasesPage.listDropdownEmployees, "Employees");
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
@@ -834,7 +834,7 @@ public class AllCasesPageComponents extends Common {
         Element.verifyText(AllCasesPage.linkAssembleAndCaseInfo, "Assemble and View Case Information",
                 "Assemble and View Case Information");
         Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
-        Element.click(AllCasesPage.listDropdownEmployess, "Employees");
+        Element.click(AllCasesPage.listDropdownEmployees, "Employees");
         Element.waitForProcessingPopup();
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
@@ -864,7 +864,7 @@ public class AllCasesPageComponents extends Common {
         Element.verifyText(AllCasesPage.linkAssembleAndCaseInfo, "Assemble and View Case Information",
                 "Assemble and View Case Information");
         Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
-        Element.javaScriptClick(AllCasesPage.listDropdownEmployess, "Employees");
+        Element.javaScriptClick(AllCasesPage.listDropdownEmployees, "Employees");
         Element.waitForProcessingPopup();
         {
             if (!Element.IsDisplayed(AllCasesPage.tableCellEmployeeUnlinkDisabled)) {
@@ -938,7 +938,7 @@ public class AllCasesPageComponents extends Common {
                     associatedPartyName);
         } else {
             Constants.apDetails = true;
-            JsonHandling.readJSON();
+            JsonHandling.readJson();
             String associatedPartyName = Constants.getAssociatedPartyFirstName() + " "
                     + Constants.getAssociatedPartyLastName();
             Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Associated Party Name",
@@ -1125,7 +1125,7 @@ public class AllCasesPageComponents extends Common {
     @Then("^Change relationship type of employee$")
     public void changeRelationshipTypeOfEmployee() throws InterruptedException {
         Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
-        Element.click(AllCasesPage.listDropdownEmployess, "Employees");
+        Element.click(AllCasesPage.listDropdownEmployees, "Employees");
         Element.click(AllCasesPage.tableCellLinkedAs, "Linked As Column bubble");
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
@@ -1151,7 +1151,7 @@ public class AllCasesPageComponents extends Common {
     @Then("^Change relationship type of employee other user$")
     public void changeRelationshipTypeOfEmployeeOtherUser() throws InterruptedException {
         Element.click(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
-        Element.click(AllCasesPage.listDropdownEmployess, "Employees");
+        Element.click(AllCasesPage.listDropdownEmployees, "Employees");
         Element.click(AllCasesPage.tableCellLinkedAs, "Linked As Column bubble");
         {
             if (!Element.IsDisplayed(AllCasesPage.buttonLinkedAsSaveButton)) {
@@ -1193,15 +1193,15 @@ public class AllCasesPageComponents extends Common {
         Element.verifyText(AllCasesPage.linkAssembleAndCaseInfo, "Assemble and View Case Information",
                 "Assemble and View Case Information");
         Element.click(AllCasesPage.imgButtonLinkTransactionToCase, "Link Transaction to the case");
-        if (Element.IsDisplayed(TransactionsPage.viewCbTransactionDropdown)) {
-            Element.click(TransactionsPage.viewCbTransactionDropdown, "TransactionID Dropdown");
+        if (Element.IsDisplayed(TransactionsPage.viewCbTransactionsDropdown)) {
+            Element.click(TransactionsPage.viewCbTransactionsDropdown, "TransactionID Dropdown");
             Element.waitFor(1000);
-            Element.click(TransactionsPage.selectTrx, "TransactionID");
+            Element.click(TransactionsPage.selectTxn, "TransactionID");
         }
-        if (Element.IsDisplayed(TransactionsPage.transactiondropdown)) {
-            Element.click(TransactionsPage.transactiondropdown, "Transaction ID Dropdown");
+        if (Element.IsDisplayed(TransactionsPage.transactionsDropdown)) {
+            Element.click(TransactionsPage.transactionsDropdown, "Transaction ID Dropdown");
             Element.waitFor(1000);
-            Element.click(TransactionsPage.selectTrx, "TransactionID");
+            Element.click(TransactionsPage.selectTxn, "TransactionID");
         }
         Element.click(TransactionsPage.buttonClear, "Clear");
         Element.enterText(TransactionsPage.inputTransactionId, "Transaction ID", transactionId);
@@ -1247,7 +1247,7 @@ public class AllCasesPageComponents extends Common {
         String status = Element.getText(AllCasesPage.labelKeyActionCaseStatus).split(":")[0];
         if (status.contains("Closed")) {
             reopenCase("Additional Information Received From Business", "CFG-20009 - Workflow action completed.");
-            CreateCasePageComponents.NavigateToContentsAttachedFiles();
+            CreateCasePageComponents.navigateToContentAttachedFiles();
         }
         Element.click(AllAlertsPage.imgButtonContentDropdown, "Contents");
         Element.click(AllAlertsPage.linkAttachedFiles, "Attached Files");
@@ -1530,7 +1530,7 @@ public class AllCasesPageComponents extends Common {
         Constants.notificationMessage = "Testing Task Reminder" + System.currentTimeMillis();
         Element.enterText(TaskPage.textAreaDescription, "Desctiption", Constants.notificationMessage);
         Element.enterText(TaskPage.inputDueDate, "Due Date", Get.Get15minsReminderTime());
-        Element.select(TaskPage.dropdown_Reminder, "Reminder", "15 minutes");
+        Element.select(TaskPage.dropdownReminder, "Reminder", "15 minutes");
         Element.click(TaskPage.buttonSave, "Save");
         Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", successMessage);
         Element.click(NotificationPage.imgButtonMyNotifications, "My Notifications ");
@@ -1892,14 +1892,14 @@ public class AllCasesPageComponents extends Common {
         Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", successMessage);
         String status = Element.getText(AllCasesPage.labelKeyActionCaseStatus).split(":")[0];
         if (status.equals("Closed")) {
-            Allure.step("Status Validated sucessfully and it is Closed");
+            Allure.step("Status Validated successfully and it is Closed");
         } else {
             fail("Status Validated and not changed to Closed");
         }
     }
 
     @Then("^Request Close case \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void requestClosecase(String name, String groups) throws InterruptedException {
+    public void requestCloseCase(String name, String groups) throws InterruptedException {
         String caseStatus = Element.getText(AllCasesPage.labelKeyActionCaseStatus).split(":")[0];
         if (caseStatus.equals("Pending")) {
             moveCaseFromPendingToUnderInvestigationStateUsingInfoReceived();
@@ -2040,7 +2040,7 @@ public class AllCasesPageComponents extends Common {
             WebElement collapsibleButton = driver.findElement(AllCasesPage.tabCaseKeyActions);
             action.moveToElement(collapsibleButton).build().perform();
             Element.click(AllCasesPage.buttonLinkToNewMinorGroup, "Link to a New Minor Group");
-            String groupName = MinorGroupComponents.CreateMinorGroupAndVerify("CFG-20009 - Workflow action completed.");
+            String groupName = MinorGroupComponents.createMinorGroupAndVerify("CFG-20009 - Workflow action completed.");
             Element.click(AllCasesPage.imgButtonEntitiesDropdown, "Entities Tab");
             Element.click(AllCasesPage.listDropdownMinorGroups, "Minor Groups");
             List<WebElement> minorGroupName = Element.GetListOfAllElements(AllCasesPage.tableCellMinorGroupName);
@@ -2053,8 +2053,8 @@ public class AllCasesPageComponents extends Common {
                     break;
                 }
             }
-            while (Element.IsDisplayed(AllCasesPage.button_Next)) {
-                Element.click(AllCasesPage.button_Next, "Next");
+            while (Element.IsDisplayed(AllCasesPage.buttonNext)) {
+                Element.click(AllCasesPage.buttonNext, "Next");
                 minorGroupName = Element.GetListOfAllElements(AllCasesPage.tableCellMinorGroupName);
                 for (int i = 0; i < minorGroupName.size(); i++) {
                     String actualMinorGroupName = minorGroupName.get(i).getText();
@@ -2241,9 +2241,9 @@ public class AllCasesPageComponents extends Common {
         } else {
             Element.click(AllCasesPage.imgButtonLinkToNewMinorGroup, "Link to New Minor Group");
             Constants.minorGroupName = MinorGroupComponents
-                    .CreateMinorGroupAndVerify("CFG-20009 - Workflow action completed.");
-            HomePageComponents.NavigateToGroupWorkAndAllMinorGroups();
-            AllMinorGroupComponents.searchMinorGroupsByMinorGroupName("Automation Minor Group");
+                    .createMinorGroupAndVerify("CFG-20009 - Workflow action completed.");
+            HomePageComponents.navigateToGroupWorkAllMinorGroups();
+            AllMinorGroupsComponents.searchMinorGroupsByMinorGroupName("Automation Minor Group");
             Element.click(AllMinorGroupPage.tableColumnName, "Minor Group Name");
             Element.click(AllMinorGroupPage.imgButtonCases, "Cases");
             List<WebElement> caseIdList = Element.GetListOfAllElements(AllMinorGroupPage.tableColumnCaseId);
@@ -2274,8 +2274,8 @@ public class AllCasesPageComponents extends Common {
             Element.click(AllMinorGroupPage.buttonSearch, "Search");
             Constants.minorGroupName = Element.getText(AllCasesPage.tableCellMinorGroupSelect).split(": ")[1];
             Element.click(AllCasesPage.tableCellMinorGroupSelect, "Minor Group Link");
-            HomePageComponents.NavigateToGroupWorkAndAllMinorGroups();
-            AllMinorGroupComponents.searchMinorGroupsByMinorGroupName("Automation Minor Group");
+            HomePageComponents.navigateToGroupWorkAllMinorGroups();
+            AllMinorGroupsComponents.searchMinorGroupsByMinorGroupName("Automation Minor Group");
             Element.click(AllMinorGroupPage.tableColumnName, "Minor Group Name");
             Element.click(AllMinorGroupPage.imgButtonCases, "Cases");
             String[] caseId = Constants.caseId.split(",");
@@ -2606,7 +2606,7 @@ public class AllCasesPageComponents extends Common {
         Element.click(AllCasesPage.buttonTreeviewLinkAssociatedPartyToCase, "Link Associated Party");
         Element.click(AssociatedPartiesPage.buttonClear, "Clear");
         Constants.apDetails = true;
-        JsonHandling.readJSON();
+        JsonHandling.readJson();
         String associatedPartyName = null;
         if (associatedPartyFirstName.equals("")) {
             associatedPartyName = Constants.getAssociatedPartyFirstName() + " "
@@ -2736,7 +2736,7 @@ public class AllCasesPageComponents extends Common {
         Element.click(AllCasesPage.buttonCalendarToday, "Today");
         Element.click(AllCasesPage.inputCreatedBetweenTo, "Created To Date");
         Element.click(AllCasesPage.buttonCalendarToday, "Today");
-        Constants.CreatedTo = Element.getTextByValue(AllCasesPage.inputCreatedBetweenTo);
+        Constants.createdTo = Element.getTextByValue(AllCasesPage.inputCreatedBetweenTo);
         Element.enterText(AllCasesPage.inputAlternativeIdentifier, "Alternate Identifier", "%Auto Case%");
         Element.click(AllCasesPage.searchButton, "Search");
         while (Element.IsDisplayed(AllCasesPage.popupProcessing)) {
@@ -2758,7 +2758,7 @@ public class AllCasesPageComponents extends Common {
                 Constants.caseId = Constants.caseId + CaseID + ",";
             }
         }
-        JsonHandling.writeJSON();
+        JsonHandling.writeJson();
     }
     
     @When("^Set case to Closed state \"([^\"]*)\"$")
@@ -2771,7 +2771,7 @@ public class AllCasesPageComponents extends Common {
             for (int i = 6; i < 9; i++) {
                 Constants.caseId = "CaseID " + i;
                 Constants.caseDetails = true;
-                JsonHandling.readJSON();
+                JsonHandling.readJson();
                 String caseId = Constants.getCaseId();
                 detailsFound = true;
                 Element.enterText(AllCasesPage.inputCaseId, "Case ID", caseId);
@@ -2816,7 +2816,7 @@ public class AllCasesPageComponents extends Common {
             for (int i = 7; i < 9; i++) {
                 Constants.caseId = "CaseID " + i;
                 Constants.caseDetails = true;
-                JsonHandling.readJSON();
+                JsonHandling.readJson();
                 String caseId = Constants.getCaseId();
                 detailsFound = true;
                 Element.enterText(AllCasesPage.inputCaseId, "Case ID", caseId);
@@ -3166,7 +3166,7 @@ public class AllCasesPageComponents extends Common {
         if (comment.equals("Close Case ")) {
             comment = comment + Constants.caseId + ".";
         }
-        if (Element.getText(AllDisclosuresPage.tableCellPerformedBy).equalsIgnoreCase(Constants.CurrentUserName)
+        if (Element.getText(AllDisclosuresPage.tableCellPerformedBy).equalsIgnoreCase(Constants.currentUsername)
                 || performedBy.equalsIgnoreCase(Element.getText(AllDisclosuresPage.tableCellPerformedBy))) {
             Allure.step("Case Audit correct user is displayed");
         } else {
@@ -3579,7 +3579,7 @@ public class AllCasesPageComponents extends Common {
 
     @When("^Link to new case \"([^\\\"]*)\\\"$")
     public void linkToNewCase(String successMessage) throws Throwable {
-        if ((Constants.AlertTypeOrSubType).equalsIgnoreCase("AML - Financial Markets")) {
+        if ((Constants.alertTypeOrSubType).equalsIgnoreCase("AML - Financial Markets")) {
             Element.click(AllAlertsPage.fmBookEntityAction, "New Case");
             Element.enterText(AllAlertsPage.textAreaComment, "Comment", "Test");
             Element.click(AllDisclosuresPage.validateAndSave, "Save");
@@ -3739,7 +3739,7 @@ public class AllCasesPageComponents extends Common {
             if (category.contains("Day")) {
                 Element.select(AllDisclosuresPage.pendingPeriod, "Pending Period", category);
             } else {
-                Element.select(AllDisclosuresPage.customerManCategory, "Customer Category", category);
+                Element.select(AllDisclosuresPage.customerManagementCategory, "Customer Category", category);
             }
         }
         Element.click(AllDisclosuresPage.buttonSave, "Save");
@@ -3795,7 +3795,7 @@ public class AllCasesPageComponents extends Common {
         } else {
             fail("Review comment in audit log is not same as expected");
         }
-        if ((Element.getText(AllDisclosuresPage.tableCellPerformedBy)).equalsIgnoreCase(Constants.CurrentUserName)) {
+        if ((Element.getText(AllDisclosuresPage.tableCellPerformedBy)).equalsIgnoreCase(Constants.currentUsername)) {
             Allure.step(Element.getText(AllDisclosuresPage.tableCellPerformedBy)
                     + " Performent by in audit log verified");
         } else {
@@ -3832,7 +3832,7 @@ public class AllCasesPageComponents extends Common {
     public void navigateToDisclosureDetailsFromAlertDetailsScreen() {
         Element.click(AllDisclosuresPage.goToCaseDetails, "Case details");
         Element.waitFor(1000);
-        Element.click(AllDisclosuresPage.contentDropDown, "Content Dropdown");
+        Element.click(AllDisclosuresPage.contentDropdown, "Content Dropdown");
         Element.click(AllDisclosuresPage.disclosureLink, "Go to disclosure");
         Element.waitFor(1000);
         Element.click(AllDisclosuresPage.editDisclosure, "Edit Disclosure");
@@ -3869,16 +3869,16 @@ public class AllCasesPageComponents extends Common {
         }
     }
 
-    @When("^Select content disclosures from case details$")
-    public void selectContentDisclosuresFromCaseDetails() {
-        Element.click(AllDisclosuresPage.contentDropDown, "Content Dropdown");
+    @When("^Navigate to content -> disclosures from case details$")
+    public void navigateToContentDisclosuresFromCaseDetails() {
+        Element.click(AllDisclosuresPage.contentDropdown, "Content Dropdown");
         Element.click(AllDisclosuresPage.disclosureLink, "Go to disclosure");
         Element.waitFor(1000);
     }
 
     @Then("^Click on Update SAR ID and complete the workflow \"([^\\\"]*)\", \"([^\\\"]*)\"$")
-    public void updateSARIDAndWorkflow(String sarId, String successMessage) {
-        Element.click(AllDisclosuresPage.updateSarId, "SAR Id");
+    public void updateSarIdAndWorkflow(String sarId, String successMessage) {
+        Element.click(AllDisclosuresPage.tableCellUpdateSarId, "SAR Id");
         Element.enterText(NCADisclosureManagementPage.inputUrn, "URN", sarId);
         Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "Save");
         Element.waitFor(1000);
@@ -3990,7 +3990,7 @@ public class AllCasesPageComponents extends Common {
     public void linkCardToCase() {
         Element.waitFor(2000);
         Element.javaScriptClick(AllAlertsPage.imgButtonEntitiesDropdown, "Entities");
-        Element.click(AllAlertsPage.caseEntitesCards, "Cards");
+        Element.click(AllAlertsPage.caseEntitiesCards, "Cards");
         Element.click(AllAlertsPage.imgButtonLinkCardToCase, "Link Transaction to the Alert");
         Element.click(TransactionsPage.buttonClear, "Clear");
         Element.click(AllAlertsPage.inputIssuedDateCard, "IssuedDate");
@@ -4003,11 +4003,11 @@ public class AllCasesPageComponents extends Common {
     public void unlinkCardFromCase() throws InterruptedException {
         Element.waitFor(2000);
         Element.javaScriptClick(AllAlertsPage.imgButtonEntitiesDropdown, "Entities");
-        Element.click(AllAlertsPage.caseEntitesCards, "Cards");
+        Element.click(AllAlertsPage.caseEntitiesCards, "Cards");
         Element.waitForProcessingPopup();
         List<WebElement> cardCount = driver.findElements(By.xpath(AllCasesPage.getCardListCount));
         int intialCount = cardCount.size();
-        Element.click(AllCasesPage.selctCheckBox, "Checbox");
+        Element.click(AllCasesPage.selectCheckbox, "Checbox");
         Element.click(AllCasesPage.unLinkCard, "Unlink");
         List<WebElement> cardCountNew = driver.findElements(By.xpath(AllCasesPage.getCardListCount));
         int finalCount = cardCount.size();
@@ -4023,10 +4023,10 @@ public class AllCasesPageComponents extends Common {
             String orgUnit, String typeSubType) throws InterruptedException {
         Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         Element.click(AllCasesPage.listDropdownCustomers, "Customers");
-        Element.click(AllCasesPage.selectCheckkBox, "Select Checkbox");
+        Element.click(AllCasesPage.selectCheckbox1, "Select Checkbox");
         Element.click(AllCasesPage.newCaseFromCustomer, "Create New Case");
         CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,orgUnit,typeSubType,successMessage);
+        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,orgUnit,typeSubType,successMessage);
         linkCustomerToCase(customerId,successMessage);
     }
 
@@ -4035,10 +4035,10 @@ public class AllCasesPageComponents extends Common {
             String orgUnit, String typeSubType) throws InterruptedException {
         Element.javaScriptClick(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
         Element.click(AllCasesPage.listDropdownAccounts, "Accounts form Entities list");
-        Element.click(AllCasesPage.selectCheckkBox, "Select Checkbox");
+        Element.click(AllCasesPage.selectCheckbox1, "Select Checkbox");
         Element.click(AllCasesPage.newCaseFromAccount, "Create New Case");
         CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,orgUnit,typeSubType,successMessage);
+        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,orgUnit,typeSubType,successMessage);
         linkAccountsToCase(accountNumber,successMessage);
     }
 
@@ -4047,10 +4047,10 @@ public class AllCasesPageComponents extends Common {
             String orgUnit, String typeSubType) throws InterruptedException {
         Element.javaScriptClick(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
         Element.click(AllCasesPage.listDropdownTransactions, "Transactions form Entities list");
-        Element.click(AllCasesPage.selectCheckkBox, "Select Checkbox");
+        Element.click(AllCasesPage.selectCheckbox1, "Select Checkbox");
         Element.click(AllCasesPage.newCaseFromTRx, "Create New Case");
         CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,orgUnit,typeSubType,successMessage);
+        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,orgUnit,typeSubType,successMessage);
         linkTransactionsToCase(transactionId,successMessage);
     }
 
@@ -4058,11 +4058,11 @@ public class AllCasesPageComponents extends Common {
     public void linkCardToNewCase(String successMessage, String caseName, String caseDescription,
             String orgUnit, String typeSubType) throws InterruptedException {
         Element.javaScriptClick(AllAlertsPage.imgButtonEntitiesDropdown, "Entities");
-        Element.click(AllAlertsPage.caseEntitesCards, "Cards");
-        Element.click(AllCasesPage.selectCheckkBox, "Select Checkbox");
+        Element.click(AllAlertsPage.caseEntitiesCards, "Cards");
+        Element.click(AllCasesPage.selectCheckbox1, "Select Checkbox");
         Element.click(AllCasesPage.newCaseFromCard, "Create New Case");
         CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,orgUnit,typeSubType,successMessage);
+        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,orgUnit,typeSubType,successMessage);
         linkCardToCase();
     }
 
@@ -4123,7 +4123,7 @@ public class AllCasesPageComponents extends Common {
     public void navigateToDisclosureDetailsFromCaseDetails() {
         Element.click(AllDisclosuresPage.goToCaseDetails, "Case details");
         Element.waitFor(1000);
-        Element.click(AllDisclosuresPage.contentDropDown, "Content Dropdown");
+        Element.click(AllDisclosuresPage.contentDropdown, "Content Dropdown");
         Element.click(AllDisclosuresPage.disclosureLink, "Go to disclosure");
         Element.waitFor(1000);
     }
@@ -4139,7 +4139,7 @@ public class AllCasesPageComponents extends Common {
         By keyAction = By.xpath(keyActionElement);
         Element.waitFor(2000);
         if (Element.IsDisplayed(keyAction)) {
-            if ((Constants.AlertTypeOrSubType).equalsIgnoreCase("AML - Financial Markets")) {
+            if ((Constants.alertTypeOrSubType).equalsIgnoreCase("AML - Financial Markets")) {
                 Element.click(AllAlertsPage.fmBookEntityAction, "New Case");
                 Element.enterText(AllAlertsPage.textAreaComment, "Comment", "Test");
                 Element.click(AllDisclosuresPage.buttonValidateAndSave, "Save");
@@ -4173,7 +4173,7 @@ public class AllCasesPageComponents extends Common {
 
     @When("^Navigate to case details$")
     public void navigateToCaseDetails() {
-        Element.click(AllCasesPage.caseDeatails, "caseDeatails");
+        Element.click(AllCasesPage.caseDetails, "caseDeatails");
         Element.waitFor(2000);
     }
 

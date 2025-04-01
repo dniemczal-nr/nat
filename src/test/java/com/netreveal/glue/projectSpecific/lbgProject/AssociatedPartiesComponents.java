@@ -53,7 +53,7 @@ public class AssociatedPartiesComponents extends Common {
 
     @When("^Verify CDD KYC risk attributes input fields$")
     public void verifyCddKycRiskAttributesInputFields() throws InterruptedException {
-        Element.javaScriptClick(CustomersPage.subjectTab, "Subjects");
+        Element.javaScriptClick(CustomersPage.subjectsTab, "Subjects");
         Element.click(CustomersPage.summaryTab, "Summary Tab");
         Element.click(AssociatedPartiesPage.associatedInformationTab, "AssociatedInformationTab Tab");
         if (Element.IsDisplayed(AssociatedPartiesPage.plusButtonCddKycRiskAttributes)) {
@@ -784,7 +784,7 @@ public class AssociatedPartiesComponents extends Common {
         Element.click(AssociatedPartiesPage.linkAlertTab, "Alerts Tab");
         Element.click(AssociatedPartiesPage.imgButtonCreateAlertOnThisAssociatedParty,
                 "Create an Alert on this Associated Party icon");
-        CreateAlertPageComponents.CreateAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
+        CreateAlertPageComponents.createAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
                 "AML - Suspicious Activity", "United Kingdom", "111111", "", "Cash", "", "", "",
                 "Large cash withdrawal amount(s)", "", "No","");
     }
@@ -833,7 +833,7 @@ public class AssociatedPartiesComponents extends Common {
             wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(AssociatedPartiesPage.tableCellName));
             Element.javaScriptClick(CustomersPage.checkboxCustomerAll, "CustomerList");
             Element.scrolldown();
-            Element.javaScriptClick(CustomersPage.btn_NextPage, "NextPage");
+            Element.javaScriptClick(CustomersPage.buttonNextPage, "NextPage");
             Element.scrollUp();
         }
         for (int i = 1;i <= limit;i++)
@@ -998,7 +998,7 @@ public class AssociatedPartiesComponents extends Common {
         Element.javaScriptClick(AssociatedPartiesPage.createAlertImg, "Create Alert");
         Element.click(CustomersPage.imgButtonCreateAlertOnSelectCustomers,
                 "Image icon:Create Alert on Selected Customers");
-        CreateAlertPageComponents.CreateAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
+        CreateAlertPageComponents.createAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
                 "AML - Suspicious Activity", "United Kingdom", "111111", "", "Cash", "", "", "",
                 "Large cash withdrawal amount(s)", "", "No", "");
     }
@@ -1006,7 +1006,7 @@ public class AssociatedPartiesComponents extends Common {
     @Then("^Link associated party to customer \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void linkAssociatedPartyToCustomer(String customerId, String customerCategory, String successMessage)
             throws InterruptedException {
-        Element.javaScriptClick(CustomersPage.subjectTab, "subjectTab");
+        Element.javaScriptClick(CustomersPage.subjectsTab, "subjectTab");
         Element.click(CustomersPage.customerTab, "customerTab");
         Element.click(AssociatedPartiesPage.linkCustomer, "linkAnotheCustomer");
         Element.click(CustomersPage.buttonClear, "Clear");
@@ -1015,7 +1015,7 @@ public class AssociatedPartiesComponents extends Common {
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.waitFor(2000);
         Element.scrolldown();
-        Element.click(CustomersPage.selectCutomer, "select Customer");
+        Element.click(CustomersPage.selectCustomer, "select Customer");
         Element.waitFor(2000);
         Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", successMessage);
     }
@@ -1024,7 +1024,7 @@ public class AssociatedPartiesComponents extends Common {
     public void linkAssociatedPartyToAnotherAssociatedParty(String associatedPartyFirstName,
             String associatedPartyLastName, String successMessage)
             throws InterruptedException, IOException, ParseException, Throwable {
-        Element.javaScriptClick(CustomersPage.subjectTab, "Subjects");
+        Element.javaScriptClick(CustomersPage.subjectsTab, "Subjects");
         Element.click(AssociatedPartiesPage.tabAssociatedParty, "Associated Parties");
         Element.javaScriptClick(AllAlertsPage.imgButtonLinkAssociatedPartyToAlert, "Link Associated Party");
         if (!associatedPartyFirstName.equals("") || !associatedPartyLastName.equals("")) {
@@ -1046,7 +1046,7 @@ public class AssociatedPartiesComponents extends Common {
 
     @When("^Update and verify CDD KYC risk factor \"([^\\\"]*)\"$")
     public void updateAndVerifyCddKycRiskFactor(String successMessage) throws InterruptedException {
-        Element.javaScriptClick(CustomersPage.subjectTab, "Subjects");
+        Element.javaScriptClick(CustomersPage.subjectsTab, "Subjects");
         Element.click(CustomersPage.summaryTab, "Summary Tab");
         Element.click(AssociatedPartiesPage.associatedInformationTab, "AssociatedInformationTab Tab");
         Element.click(AssociatedPartiesPage.pepImg, "PEP");
@@ -1068,7 +1068,7 @@ public class AssociatedPartiesComponents extends Common {
 
     @Then("^Create new Alert from associated party \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void createNewAlertFromAP(String alertDescription, String alertTypeOrSubType, String alertOrgUnit,
-            String reportingSortCode, String e2E, String category, String alertReason, String reportedBy,
+            String reportingSortCode, String e2e, String category, String alertReason, String reportedBy,
             String alertType, String subCategory, String dueDate, String bureau, String consent)
             throws InterruptedException {
         Element.scrolldown();
@@ -1076,32 +1076,32 @@ public class AssociatedPartiesComponents extends Common {
         Element.javaScriptClick(AssociatedPartiesPage.createAlertImg, "Create Alert");
         Element.click(CustomersPage.imgButtonCreateAlertOnSelectCustomers,
                 "Image icon:Create Alert on Selected Customers");
-        CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
-                reportingSortCode, e2E, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
+        CreateAlertPageComponents.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
+                reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
 
     @Then("^Create new Alert from associated party through main action \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void createNewAlertFromApThroughMainAction(String alertDescription, String alertTypeOrSubType, String alertOrgUnit,
-            String reportingSortCode, String e2E, String category, String alertReason, String reportedBy,
+            String reportingSortCode, String e2e, String category, String alertReason, String reportedBy,
             String alertType, String subCategory, String dueDate, String bureau, String consent)
             throws InterruptedException {
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.customerMainAction, "Main Action");
-        Element.javaScriptClick(CustomersPage.createNewAlertFromMain, "Create NewAlert FromMain");
-        CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
-                reportingSortCode, e2E, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
+        Element.javaScriptClick(CustomersPage.createNewAlertFromMainAction, "Create NewAlert FromMain");
+        CreateAlertPageComponents.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
+                reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
 
     @Then("^Create new Alert from selected associated party \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void createNewAlertFromFromSelectedAp(String alertDescription, String alertTypeOrSubType, String alertOrgUnit,
-            String reportingSortCode, String e2E, String category, String alertReason, String reportedBy,
+            String reportingSortCode, String e2e, String category, String alertReason, String reportedBy,
             String alertType, String subCategory, String dueDate, String bureau, String consent)
             throws InterruptedException {
         Element.javaScriptClick(AssociatedPartiesPage.createAlertOnSelectedAP, "Create NewAlert From Selected AP");
-        CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
-                reportingSortCode, e2E, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
+        CreateAlertPageComponents.createAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
+                reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
 
@@ -1113,7 +1113,7 @@ public class AssociatedPartiesComponents extends Common {
         Element.javaScriptClick(CustomersPage.caseTab, "Case Tab");
         Element.javaScriptClick(CustomersPage.createCaseAp, "createNewCase");
         CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
+        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 
     @When("^Create new case from associated party through main action \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -1124,7 +1124,7 @@ public class AssociatedPartiesComponents extends Common {
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.createNewCaseFromMain, "Create New Case FromMain");
         CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
+        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 
     @When("^Create new case from selected associated party \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -1135,7 +1135,7 @@ public class AssociatedPartiesComponents extends Common {
         Element.javaScriptClick(AssociatedPartiesPage.createCaseOnSelectedAP, "Create New Case From Selected AP");
         Element.waitFor(1000);
         CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
+        createCasePageComponents.verifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 
     @When("^Create new consent case from associated party \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -1146,7 +1146,7 @@ public class AssociatedPartiesComponents extends Common {
         Element.javaScriptClick(CustomersPage.caseTab, "Case Tab");
         Element.javaScriptClick(CustomersPage.createCaseAp, "createNewCase");
         CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateConsentCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
+        createCasePageComponents.verifyMandatoryFieldsAndCreateConsentCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 
     @Then("^Verify related as dropdown values$")
