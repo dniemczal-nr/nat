@@ -422,9 +422,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             if (value != null) {
                 switch (field) {
                     case "Alert ID":
+                        value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
-                        searchAlertId.sendKeys(allAlerts.getSearchAlertId());
+                        searchAlertId.sendKeys(value);
                         break;
                     case "Date From":
                         waits.waitForElementVisibility(dateFrom);

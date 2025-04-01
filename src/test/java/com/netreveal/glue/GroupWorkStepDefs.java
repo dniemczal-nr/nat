@@ -1128,6 +1128,13 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I am searching for an alert with a remembered id on Query Team Alerts Page$")
+    public void iAmSearchingForAnAlertWithARememberedIdOnQueryTeamPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAlertIdFieldWithRememberedValue();
+        allAlertsPage.clickSearch();
+    }
+
     @When("^I delete first task assigned to \"(.*)\" using trash icon on Alert Details Page$")
     public void iDeleteFirstTaskAssignedToUsingTrashIconOnAlertDetailsPage(String user) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
