@@ -69,6 +69,8 @@ public class WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection
 
     private void loadAuditLogEntries() {
         logger.info("Loading audit log entries");
+        // Reload to ensure not stale
+        auditLogTab = driver.findElement(By.xpath("//a[text()='Audit Log']"));
         for (int i = 0; i < 3; i++) {
             try {
                 logger.debug("Attempting to load audit log entries, attempt {}", i + 1);
