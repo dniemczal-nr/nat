@@ -607,6 +607,9 @@ public class AllDisclosuresPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//a[@id='LBG_EIM_AssociatedPartyManualPersonaPEP_EditLBG_EIM_AssociatedPartyPersonaPEPSave10']")
     public static WebElement save2;
 
+    @FindBy(xpath = "")
+    public static WebElement buttonSave;
+
     @FindBy(xpath = "//a[@id='popup_null__EIM_AssocPartyPEP_1__LBG_EIM_AssociatedPartyManualPersonaPEP_Edit']")
     public static WebElement editPep;
 

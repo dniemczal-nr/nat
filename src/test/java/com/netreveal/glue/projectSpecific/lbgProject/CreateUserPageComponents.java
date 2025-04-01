@@ -76,8 +76,8 @@ public class CreateUserPageComponents extends Common {
     public void clickGroupsTabAndVerifySectionsAndSelectGroups(String groups) throws InterruptedException
     {
         Element.click(CreateUserPage.linkGroups, "Click Group");
-        Element.IsPresent(CreateUserPage.labelAllGroupsSection, "All Group Section");
-        Element.IsPresent(CreateUserPage.labelMemberOfSection, "Member Of Section");
+        Element.isPresent(CreateUserPage.labelAllGroupsSection, "All Group Section");
+        Element.isPresent(CreateUserPage.labelMemberOfSection, "Member Of Section");
         Thread.sleep(3000);
         Element.select(CreateUserPage.dropdownAllGroups, "Select " + groups, groups);
         Element.click(CreateUserPage.arrowButtonRight, "Click Right Arrow");

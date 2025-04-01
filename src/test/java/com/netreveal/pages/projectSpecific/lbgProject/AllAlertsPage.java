@@ -13,6 +13,21 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER' and @type='text']")
     public static WebElement inputAlertId;
 
+    @FindBy(xpath = "")
+    public static WebElement alertId;
+
+    @FindBy(xpath = "")
+    public static WebElement labelAlertReason;
+
+    @FindBy(xpath = "")
+    public static WebElement plusButtonManualSarDetails;
+
+    @FindBy(xpath = "")
+    public static WebElement labelTypeSubType;
+
+    @FindBy(xpath = "")
+    public static WebElement tableCellUserName;
+
     @FindBy(name = "CUSTOMER_NAME")
     public static WebElement inputCustomerName;
 
@@ -68,6 +83,9 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "//span[contains(@class,'AlertClosedOn') and contains(@class,'Right')]")
     public static WebElement labelClosedOn;
+
+    @FindBy(xpath = "")
+    public static WebElement buttonRequestClose;
 
     @FindBy(xpath = "//*[contains(@src,'back.png')]")
     public static WebElement buttonBack;
@@ -215,6 +233,9 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "//*[@id='LBG_EIM_AlertEntitiesRelatedAlerts_1_interactiveListTable_EIM_AlertStatusResourceKey_filterCell']/span/button")
     public static WebElement buttonAlertStatusDropdown1;
+
+    @FindBy(xpath = "")
+    public static WebElement tableRowRecordNotFound;
 
     public static By statusDropdownValueClosed = By.xpath(
             "//table[@id='EIM_AlertsSearchResults_interactiveListTable']//thead/tr[1]/td[@id='EIM_AlertsSearchResults_interactiveListTable_EIM_AlertStatusResourceKey_filterCell']//ul//li[@class='ui-menu-item' and a='Closed']/a");

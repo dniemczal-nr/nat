@@ -150,7 +150,8 @@ public class AssociatedPartiesComponents extends Common {
                 Constants.associatedPartyName);
         Element.enterText(AssociatedPartiesPage.inputTaxNumber, "Tax Number", Constants.taxNo);
         Element.click(AssociatedPartiesPage.buttonSearch, "Search");
-        List<WebElement> tablerow = driver.findElements(AssociatedPartiesPage.tableRowAssociatedParties);
+        List<WebElement> tablerow = driver.findElements(By.
+                xpath("//table[@id='LBG_EIM_ListAssociatedPartiesMatching_interactiveListTable']//tbody/tr"));
         Element.verifyText(AssociatedPartiesPage.tableCellTaxNumber, "Tax Number", Constants.taxNo);
         boolean val = false;
         WebElement newEle;
@@ -253,7 +254,8 @@ public class AssociatedPartiesComponents extends Common {
         Element.click(By.id("LBG_EIM_SearchAssociatedPartiestab"), "Search for Associated Parties");
         Element.enterText(AssociatedPartiesPage.inputTaxNumber, "Tax Number", Constants.taxNo);
         Element.click(AssociatedPartiesPage.buttonSearch, "Search");
-        List<WebElement> tablerow = driver.findElements(AssociatedPartiesPage.tableRowAssociatedParties);
+        List<WebElement> tablerow = driver.findElements(By.xpath(
+                "//table[@id='LBG_EIM_ListAssociatedPartiesMatching_interactiveListTable']//tbody/tr"));
         Element.verifyText(AssociatedPartiesPage.tableCellTaxNumber, "Tax Number", Constants.taxNo);
         boolean val = false;
         WebElement newEle;
@@ -360,10 +362,10 @@ public class AssociatedPartiesComponents extends Common {
         } else {
             fail("The New Associated Party not created");
         }
-        driver.findElement(AssociatedPartiesPage.inputAssociatedPartyName).sendKeys(associatedPartyCompanyName);
-        driver.findElement(AssociatedPartiesPage.buttonSearch).click();
-        driver.findElement(AssociatedPartiesPage.tableCellName).click();
-        driver.findElement(AssociatedPartiesPage.buttonDelete).click();
+        AssociatedPartiesPage.inputAssociatedPartyName.sendKeys(associatedPartyCompanyName);
+        AssociatedPartiesPage.buttonSearch.click();
+        AssociatedPartiesPage.tableCellName.click();
+        AssociatedPartiesPage.buttonDelete.click();
     }
 
     @When("^Search by associated party name and verify \"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -586,7 +588,7 @@ public class AssociatedPartiesComponents extends Common {
 
     @When("^Link associated party to new case \"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void linkAssociatedPartyToNewCase(String caseType,String consent) {
-        WebElement we = driver.findElement(AssociatedPartiesPage.imgNewCase);
+        WebElement we = AssociatedPartiesPage.imgNewCase;
         String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we);
@@ -693,7 +695,8 @@ public class AssociatedPartiesComponents extends Common {
                 }
                 if (!val) {
                     Constants.caseId = caseId.get(i).getText();
-                    Element.javaScriptClick((By.xpath("//*[@role='row'][" + (i + 1) + " ]//a")),
+                    Element.javaScriptClick(driver.findElement(
+                            By.xpath("//*[@role='row'][" + (i + 1) + " ]//a")),
                             "Case ID " + Constants.caseId);
                     break;
                 }

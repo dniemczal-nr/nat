@@ -95,7 +95,8 @@ public class AllCasesPageComponents extends Common {
             Element.click(AllCasesPage.buttonAddRemoveColumns, "+/- Columns");
             Element.click(AllCasesPage.buttonAlternateId, "Alternate ID");
         }
-        verifySearchResultsInTable(AllCasesPage.tableColumnAlternateId, alternateId, "Alternate ID");
+        verifySearchResultsInTable(getByFromElement(
+                AllCasesPage.tableColumnAlternateId), alternateId, "Alternate ID");
     }
 
     @When("^Search case by case ID and verify \"([^\\\"]*)\"$")
@@ -135,16 +136,16 @@ public class AllCasesPageComponents extends Common {
         Element.click(AllCasesPage.searchButton, "Search");
         Element.waitFor(2000);
         Element.scrolldown();
-        List<WebElement> searchTableRows = driver.findElements(AllCasesPage.tableColumnCaseId);
+        List<WebElement> searchTableRows = driver.findElements(getByFromElement(AllCasesPage.tableColumnCaseId));
         boolean customerFound = false;
         for (int i = 0; i < searchTableRows.size(); i++) {
-            List<WebElement> searchTableRows1 = driver.findElements(AllCasesPage.tableColumnCaseId);
+            List<WebElement> searchTableRows1 = driver.findElements(getByFromElement(AllCasesPage.tableColumnCaseId));
             Element.waitFor(3000);
             String cusId = searchTableRows1.get(i).getText();
             Element.javaScriptClickWebElement(searchTableRows1.get(i), "search result");
             Allure.step("Clicked Case ID " + cusId);
             Element.click(AllCasesPage.linkSubjects, "Subjects");
-            List<WebElement> searchCustomer = driver.findElements(AllCasesPage.linkCustomers);
+            List<WebElement> searchCustomer = driver.findElements(getByFromElement(AllCasesPage.linkCustomers));
             int j;
             for (j = 0; j < searchCustomer.size(); j++) {
                 String customer = searchCustomer.get(j).getText();
@@ -178,16 +179,16 @@ public class AllCasesPageComponents extends Common {
         Element.click(AllCasesPage.searchButton, "Search");
         Element.waitFor(2000);
         Element.scrolldown();
-        List<WebElement> searchTableRows = driver.findElements(AllCasesPage.tableColumnCaseId);
+        List<WebElement> searchTableRows = driver.findElements(getByFromElement(AllCasesPage.tableColumnCaseId));
         boolean customerFound = false;
         for (int i = 0; i < searchTableRows.size(); i++) {
-            List<WebElement> searchTableRows1 = driver.findElements(AllCasesPage.tableColumnCaseId);
+            List<WebElement> searchTableRows1 = driver.findElements(getByFromElement(AllCasesPage.tableColumnCaseId));
             Element.waitFor(3000);
             String cusId = searchTableRows1.get(i).getText();
             Element.javaScriptClickWebElement(searchTableRows1.get(i), "search result");
             Allure.step("Clicked Case ID " + cusId);
             Element.click(AllCasesPage.linkSubjects, "Subjects");
-            List<WebElement> searchCustomer = driver.findElements(AllCasesPage.linkCustomers);
+            List<WebElement> searchCustomer = driver.findElements(getByFromElement(AllCasesPage.linkCustomers));
             int j;
             for (j = 0; j < searchCustomer.size(); j++) {
                 String customer = searchCustomer.get(j).getText();
@@ -220,16 +221,16 @@ public class AllCasesPageComponents extends Common {
         Element.enterText(AllCasesPage.inputAccountName, "Account Name", accountName);
         Element.click(AllCasesPage.searchButton, "Search");
         Element.waitFor(2000);
-        List<WebElement> searchTableRows = driver.findElements(AllCasesPage.tableColumnCaseId);
+        List<WebElement> searchTableRows = driver.findElements(getByFromElement(AllCasesPage.tableColumnCaseId));
         boolean customerFound = false;
         for (int i = 0; i < searchTableRows.size(); i++) {
-            List<WebElement> searchTableRows1 = driver.findElements(AllCasesPage.tableColumnCaseId);
+            List<WebElement> searchTableRows1 = driver.findElements(getByFromElement(AllCasesPage.tableColumnCaseId));
             Element.waitFor(3000);
             String cusId = searchTableRows1.get(i).getText();
             searchTableRows1.get(i).click();
             Allure.step("Clicked Case ID : " + cusId);
             Element.click(AllCasesPage.linkSubjects, "Subjects");
-            List<WebElement> searchCustomer = driver.findElements(AllCasesPage.linkCustomers);
+            List<WebElement> searchCustomer = driver.findElements(getByFromElement(AllCasesPage.linkCustomers));
             int j;
             for (j = 0; j < searchCustomer.size(); j++) {
                 String customer = searchCustomer.get(j).getText();
@@ -675,7 +676,7 @@ public class AllCasesPageComponents extends Common {
         Element.enterText(AllCasesPage.inputFilterCaseStatus, "Case Status in Filter Box", caseStatus);
         AllCasesPage.inputFilterCaseStatus.sendKeys(Keys.ENTER);
         Element.waitFor(2000);
-        verifySearchResultsInTable(AllCasesPage.tableColumnStatus, caseStatus, "Case Staus");
+        verifySearchResultsInTable(getByFromElement(AllCasesPage.tableColumnStatus), caseStatus, "Case Staus");
     }
 
     @When("^Add note and verify \"([^\\\"]*)\"$")
@@ -888,10 +889,10 @@ public class AllCasesPageComponents extends Common {
                     "Assemble and View Case Information");
             Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
             Element.click(AllCasesPage.listDropdownAssociatedParties, "Other Associated Parties");
-            WebElement we = driver.findElement(AssociatedPartiesPage.buttonCreateNewAssociatedParty1);
+            WebElement we = AssociatedPartiesPage.buttonCreateNewAssociatedParty1;
             String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
-            WebElement we1 = driver.findElement(AssociatedPartiesPage.optionPersonalAssociatedParty2);
+            WebElement we1 = AssociatedPartiesPage.optionPersonalAssociatedParty2;
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
             AssociatedPartiesComponents a = new AssociatedPartiesComponents();
@@ -1195,12 +1196,12 @@ public class AllCasesPageComponents extends Common {
         Element.verifyText(AllCasesPage.linkAssembleAndCaseInfo, "Assemble and View Case Information",
                 "Assemble and View Case Information");
         Element.click(AllCasesPage.imgButtonLinkTransactionToCase, "Link Transaction to the case");
-        if (Element.IsDisplayed(TransactionsPage.viewCbTransactionsDropdown)) {
+        if (Element.isDisplayed(TransactionsPage.viewCbTransactionsDropdown)) {
             Element.click(TransactionsPage.viewCbTransactionsDropdown, "TransactionID Dropdown");
             Element.waitFor(1000);
             Element.click(TransactionsPage.selectTxn, "TransactionID");
         }
-        if (Element.IsDisplayed(TransactionsPage.transactionsDropdown)) {
+        if (Element.isDisplayed(TransactionsPage.transactionsDropdown)) {
             Element.click(TransactionsPage.transactionsDropdown, "Transaction ID Dropdown");
             Element.waitFor(1000);
             Element.click(TransactionsPage.selectTxn, "TransactionID");
@@ -2055,9 +2056,9 @@ public class AllCasesPageComponents extends Common {
                     break;
                 }
             }
-            while (Element.IsDisplayed(AllCasesPage.buttonNext)) {
+            while (Element.isDisplayed(AllCasesPage.buttonNext)) {
                 Element.click(AllCasesPage.buttonNext, "Next");
-                minorGroupName = Element.GetListOfAllElements(AllCasesPage.tableCellMinorGroupName);
+                minorGroupName = Element.getListOfAllElements(AllCasesPage.tableCellMinorGroupName);
                 for (int i = 0; i < minorGroupName.size(); i++) {
                     String actualMinorGroupName = minorGroupName.get(i).getText();
                     if (actualMinorGroupName.equals(groupName)) {
@@ -2701,7 +2702,7 @@ public class AllCasesPageComponents extends Common {
 
     @Then("^Verify email \"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void verifyEmail(String name, String customerName) {
-        List<WebElement> emailTable = driver.findElements(AllCasesPage.tableCellEmailAuthor);
+        List<WebElement> emailTable = driver.findElements(getByFromElement(AllCasesPage.tableCellEmailAuthor);
         boolean outboundAuthorFound = false;
         for (int j = 0; j < 2; j++) {
             String author = emailTable.get(j).getText();
@@ -2717,7 +2718,7 @@ public class AllCasesPageComponents extends Common {
         }
         Element.waitFor(60000);
         Element.click(AllCasesPage.imgButtonRefresh, "Refresh");
-        List<WebElement> emailTable1 = driver.findElements(AllCasesPage.tableCellEmailAuthor);
+        List<WebElement> emailTable1 = driver.findElements(getByFromElement(AllCasesPage.tableCellEmailAuthor);
         boolean inboundAuthorFound = false;
         for (int j = 0; j < 2; j++) {
             String author = emailTable1.get(j).getText();
@@ -2750,9 +2751,9 @@ public class AllCasesPageComponents extends Common {
             Element.click(AllCasesPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(AllCasesPage.checkboxAlternateId, "Alternate Identifier");
         }
-        List<WebElement> alternateIdentifier = driver.findElements(AllCasesPage.tableColumnAlternateId);
-        List<WebElement> caseId = driver.findElements(AllCasesPage.tableColumnCaseId);
-        List<WebElement> caseName = driver.findElements(AllCasesPage.tableColumnCaseName);
+        List<WebElement> alternateIdentifier = driver.findElements(getByFromElement(AllCasesPage.tableColumnAlternateId));
+        List<WebElement> caseId = driver.findElements(getByFromElement(AllCasesPage.tableColumnCaseId));
+        List<WebElement> caseName = driver.findElements(getByFromElement(AllCasesPage.tableColumnCaseName));
         Constants.caseId = "";
         for (int i = 0; i < alternateIdentifier.size(); i++) {
             String caseAltId = alternateIdentifier.get(i).getText();
@@ -4148,7 +4149,7 @@ public class AllCasesPageComponents extends Common {
         String keyActionElement = AllAlertsPage.actionButton.replaceAll("X", "Link to New Case");
         By keyAction = By.xpath(keyActionElement);
         Element.waitFor(2000);
-        if (Element.IsDisplayed(keyAction)) {
+        if (Element.isDisplayed(keyAction)) {
             if ((Constants.alertTypeOrSubType).equalsIgnoreCase("AML - Financial Markets")) {
                 Element.click(AllAlertsPage.fmBookEntityAction, "New Case");
                 Element.enterText(AllAlertsPage.textAreaComment, "Comment", "Test");

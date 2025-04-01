@@ -13,99 +13,99 @@ public class CounterpartiesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement inputCounterpartyId;
 
     @FindBy(id = "LBG_EIM_SearchCounterparties__EIM_Counterparty_Name_1")
-    public static WebElement input_Counterparty_Name;
+    public static WebElement inputCounterpartyName;
 
     @FindBy(xpath = "//p[@id='ab-notification-description']")
-    public static WebElement label_msg;
+    public static WebElement labelMessage;
 
     @FindBy(id = "LBG_EIM_MatchingCounterparties_sort0")
-    public static WebElement tablecell_ID;
+    public static WebElement tableCellId;
 
     @FindBy(xpath = "//a[contains(@title,'Name')]")
-    public static WebElement tablecell_Name;
+    public static WebElement tableCellName;
 
     @FindBy(xpath = "//label[text()='Select Row']")
-    public static WebElement table_column_checkBox;
+    public static WebElement tableColumnCheckbox;
 
     @FindBy(xpath = "//td[contains(@class,'IsMain')]")
-    public static WebElement table_IsMain;
+    public static WebElement tableIsMain;
 
     @FindBy(xpath = "//td[contains(@class,'LinkedAs')]")
-    public static WebElement table_LinkedAs;
+    public static WebElement tableLinkedAs;
 
     @FindBy(xpath = "//a[text()='Counterparties'][@data-toggle='tab']")
-    public static WebElement tab_CounterParty;
+    public static WebElement tabCounterParty;
 
     @FindBy(xpath = "//a[contains(text(),'12 Month')]")
-    public static WebElement tab_12MonthDashboard;
+    public static WebElement tab12MonthDashboard;
 
     @FindBy(xpath = "//a[text()='Subjects']")
-    public static WebElement tab_subject;
+    public static WebElement tabSubject;
 
     @FindBy(xpath = "//a[text()='Alerts']")
     public static WebElement tabAlert;
 
     @FindBy(xpath = "//img[@alt='Link Counterparty']")
-    public static WebElement img_linkCounterParty;
+    public static WebElement imgLinkCounterParty;
 
     @FindBy(xpath = "//img[@alt='Link existing counterparty']")
-    public static WebElement img_linkExistingCP;
+    public static WebElement imgLinkExistingCp;
 
     @FindBy(xpath = "//img[@alt='Link To Current Case']")
-    public static WebElement img_linkCurrentCase;
+    public static WebElement imgLinkCurrentCase;
 
     @FindBy(xpath = "//img[@alt='Link to Current Alert']")
-    public static WebElement img_linkToCurrentAlert;
+    public static WebElement imgLinkToCurrentAlert;
 
     @FindBy(xpath = "(//img[@alt='Create New Case'])[2]")
-    public static WebElement img_createCaseOnAssociatedCP;
+    public static WebElement imgCreateCaseOnAssociatedCp;
 
     @FindBy(xpath = "//img[@alt='Create Alert on selected Counterparties']")
-    public static WebElement img_createAlertOnAssociatedCP;
+    public static WebElement imgCreateAlertOnAssociatedCp;
 
     @FindBy(css = ".ab-icon.ab-icon-arrow-left")
-    public static WebElement btn_back;
+    public static WebElement buttonBack;
 
     @FindBy(xpath = "//a[@title='Create an Alert on this counterparty']")
     public static WebElement buttonCreateAlertOnCounterparty;
 
     @FindBy(id = "EIM__CounterpartyDetails_Subjectstab")
-    public static WebElement subjectTabCP;
+    public static WebElement subjectTabCp;
 
     @FindBy(xpath = "//*[contains(@id,'Subjects_LinkExistingCounterparty') and @class='iconbutton right']")
-    public static WebElement linkCP;
+    public static WebElement linkCp;
 
     @FindBy(xpath = "//*[@id='LBG_EIM_Counterparty_SupAttrs_Static_1' and @title='Expand']")
     public static WebElement supplementaryAttributeExpand;
 
     @FindBy(name = "COUNTRY_OF_RESIDENCE")
-    public static WebElement dropdown_Country;
+    public static WebElement dropdownCountry;
 
     @FindBy(xpath = "(//*[contains(@title,'Select Counterparty')])[1]")
-    public static WebElement select_CPName;
+    public static WebElement selectCpName;
 
     @FindBy(xpath = "(//*[contains(@title,'Select Counterparty')])[1]/*")
-    public static WebElement getCPName;
+    public static WebElement getCpName;
 
-    public static String verifyAssosiatedCP = "//*[contains(@id,'outerSectionLBG_EIM__CounterpartyDetails_LinkedCounterparties')]//*[text()='X']";
+    public static String verifyAssociatedCp = "//*[contains(@id,'outerSectionLBG_EIM__CounterpartyDetails_LinkedCounterparties')]//*[text()='X']";
 
     @FindBy(xpath = "//*[contains(text(),'System Error')]")
-    public static WebElement counterPartyErrorText;
+    public static WebElement counterpartyErrorText;
 
     @FindBy(xpath = "//*[@title='Unlink associated counterparty']")
-    public static WebElement unlinkCP;
+    public static WebElement unlinkCp;
 
-    public static String moveToCPName = "//table[contains(@id,'MatchingCounterparties')]//tr[X]//td[contains(@class,'Counterparty_Name')]";
+    public static String moveToCpName = "//table[contains(@id,'MatchingCounterparties')]//tr[X]//td[contains(@class,'Counterparty_Name')]";
 
-    public static String selectCPNameFromTable = "//table[contains(@id,'MatchingCounterparties')]//tr[X]//td[contains(@class,'Counterparty_Name')]/a";
+    public static String selectCpNameFromTable = "//table[contains(@id,'MatchingCounterparties')]//tr[X]//td[contains(@class,'Counterparty_Name')]/a";
 
     @FindBy(xpath = "(//label[contains(@for,'checkedRow')])[1]")
-    public static WebElement selectCPcheckbox;
+    public static WebElement selectCpCheckbox;
 
     @FindBy(xpath = "//img[@alt='Create Alert on selected Counterparties']")
-    public static WebElement createAlertOnSelectedCP;
+    public static WebElement createAlertOnSelectedCp;
 
     @FindBy(xpath = "//img[@alt='Create New Case']")
-    public static WebElement createCaseOnSelectedCP;
+    public static WebElement createCaseOnSelectedCp;
 
 }

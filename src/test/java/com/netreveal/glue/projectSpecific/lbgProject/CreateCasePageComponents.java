@@ -47,7 +47,7 @@ public class CreateCasePageComponents extends Common {
         String caseName = "Name Updated " + System.currentTimeMillis();
         String caseDescription = "Case Description updated using automation script" + System.currentTimeMillis();
         String alternativeId = "TES" + System.currentTimeMillis();
-        String dueDate = Get.GetFutureDateOnly();
+        String dueDate = Get.getFutureDateOnly();
         String category = "Cheque";
         String subCategory = "Large volume of cheque transactions";
         String orgUnit = "United Kingdom";
@@ -114,13 +114,13 @@ public class CreateCasePageComponents extends Common {
 
     @When("^Navigate to entities -> accounts$")
     public void navigateToEntitiesAccounts() {
-        Element.MouseOver(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
+        Element.mouseOver(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
         Element.click(AllCasesPage.listDropdownAccounts, "Accounts form Entities list");
     }
 
     @When("^Navigate to entities -> transactions$")
     public void navigateToEntitiesTransactions() {
-        Element.MouseOver(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
+        Element.mouseOver(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
         Element.click(AllCasesPage.listDropdownTransactions, "Transactions form Entities list");
     }
 
@@ -239,8 +239,10 @@ public class CreateCasePageComponents extends Common {
 
     @Then("^Key action update consent \"([^\"]*)\"$")
     public void keyActionUpdateConsent(String successMessage) throws Throwable {
-        Element.javaScriptClick(By.xpath("//span[text()='Update Consent']"), "Consent");
-        Element.enterText(By.xpath("//textarea[@name='COMMENT']"), "Comment", "Test");
+        Element.javaScriptClick(driver.findElement(
+                By.xpath("//span[text()='Update Consent']")), "Consent");
+        Element.enterText(driver.findElement(
+                By.xpath("//textarea[@name='COMMENT']")), "Comment", "Test");
         Element.click(AllDisclosuresPage.buttonSave, "Save");
         Element.verifyText(AllDisclosuresPage.labelErrorMsg, "SuccessMessage", successMessage);
     }
@@ -366,7 +368,7 @@ public class CreateCasePageComponents extends Common {
         Element.waitFor(1000);
         CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
         createCasePageComponents.createCaseWithoutVerification(caseName,caseDescription,organizationUnit,typeSubType);
-        Element.IsDisplayed(CreateCasePage.warningMessage);
+        Element.isDisplayed(CreateCasePage.warningMessage);
     }
 
     @Then("^Create case without verification \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")

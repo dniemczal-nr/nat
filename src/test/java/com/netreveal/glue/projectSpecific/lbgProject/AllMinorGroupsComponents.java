@@ -292,7 +292,7 @@ public class AllMinorGroupsComponents extends Common {
         Element.click(AllMinorGroupPage.imgButtonCases, "Cases");
         Element.waitFor(1000);
         List<WebElement> caseIdList = Element.getListOfAllElements(AllMinorGroupPage.tableColumnCaseId);
-        if (!Element.IsDisplayed(AllAlertsPage.tableRowRecordNotFound))
+        if (!Element.isDisplayed(AllAlertsPage.tableRowRecordNotFound))
         {
             if (caseIdList.size() != 0)
             {

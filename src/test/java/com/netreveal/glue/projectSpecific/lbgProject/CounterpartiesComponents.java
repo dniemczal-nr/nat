@@ -33,10 +33,10 @@ public class CounterpartiesComponents extends Common {
 
     @When("^Select one counterparty from search result$")
     public void selectOneCounterpartyFromSearchResult() {
-        if (!Element.IsDisplayed(CustomersPage.tableCounterpartyName)) {
+        if (!Element.isDisplayed(CustomersPage.tableCounterpartyName)) {
             Element.click(CustomersPage.backArrow, "Go Back");
         }
-        List<WebElement> counterpartyCustomerList = Element.GetListOfAllElements(CustomersPage.tableCounterpartyName);
+        List<WebElement> counterpartyCustomerList = Element.getListOfAllElements(CustomersPage.tableCounterpartyName);
         Constants.counterparties = counterpartyCustomerList.get(0).getText();
         Element.javaScriptClickWebElement(counterpartyCustomerList.get(0), "Counter Party");
     }
@@ -110,7 +110,7 @@ public class CounterpartiesComponents extends Common {
         String AssociatedRespondentName = Element.getText(
                 By.xpath("//td[contains(@class,'respondent_name')]|" + "//td[contains(@class,'RespondentName')]"));
         Constants.name = AssociatedRespondentName;
-        if (Element.IsDisplayed(By.xpath("//th[text()='Associated Respondent Name']"))
+        if (Element.isDisplayed(By.xpath("//th[text()='Associated Respondent Name']"))
         ) {
             assertTrue(true);
         } else {
@@ -119,14 +119,14 @@ public class CounterpartiesComponents extends Common {
     }
 
     @Then("^Verify associated respondent popup is displayed$")
-    public void verifyAssociatedRespondentPopupIsDisplayed() throws Throwable {
+    public void verifyAssociatedRespondentPopupisDisplayed() throws Throwable {
         Element.click(By.xpath("//img[@alt='Associated Respondent Name']"), "Edit");
         String editAssociatedRespondentName = Element
                 .getText(By.xpath("//td[@class='cell_EIM_AssociatedRespondentName_Popup']//span"));
     }
 
     @Then("^In subject tab verify one click create Alert one click create case button is displayed$")
-    public void inSubjectTabVerifyOneClickCreateAlertOneClickCreateCaseButtonIsDisplayed()
+    public void inSubjectTabVerifyOneClickCreateAlertOneClickCreateCaseButtonisDisplayed()
             throws Throwable {
         Element.click(CounterpartiesPage.tabSubject, "subject");
         boolean alert = Element.isDisplayed(CounterpartiesPage.imgCreateAlertOnAssociatedCp);
@@ -148,7 +148,7 @@ public class CounterpartiesComponents extends Common {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CounterpartiesPage.inputCounterpartyId, "Counterparty ID", id);
         Element.click(CustomersPage.buttonSearch, "Search");
-        List<WebElement> counterpartyCustomerList = Element.GetListOfAllElements(CustomersPage.tableCounterpartyName);
+        List<WebElement> counterpartyCustomerList = Element.getListOfAllElements(CustomersPage.tableCounterpartyName);
         Constants.counterparties = counterpartyCustomerList.get(0).getText();
         Element.javaScriptClickWebElement(counterpartyCustomerList.get(0), "Counter Party");
     }
@@ -199,7 +199,7 @@ public class CounterpartiesComponents extends Common {
 
     @When("^Link any existing counterparty from subject tab \"([^\"]*)\", \"([^\"]*)\"$")
     public void linkAnyExistingCounterpartyFromSubjectTab(String id, String countryName) {
-        Element.IsDisplayed(CounterpartiesPage.subjectTabCp);
+        Element.isDisplayed(CounterpartiesPage.subjectTabCp);
         Element.click(CounterpartiesPage.subjectTabCp, "SubjectTab");
         Element.click(CounterpartiesPage.linkCp, "LinkCP");
         Element.waitFor(2000);
@@ -275,7 +275,7 @@ public class CounterpartiesComponents extends Common {
 
     public void selectCounterparty(Integer i) {
         JavascriptExecutor je = (JavascriptExecutor) driver;
-        String moveToCounterParty = CounterpartiesPage.moveToCPName.replaceAll("X", Integer.toString(i));
+        String moveToCounterParty = CounterpartiesPage.moveToCpName.replaceAll("X", Integer.toString(i));
         WebElement tableResults = driver.findElement(By.xpath(moveToCounterParty));
         je.executeScript("arguments[0].scrollIntoView(true);", tableResults);
         String selectCounterparty = CounterpartiesPage.selectCpNameFromTable.replaceAll("X", Integer.toString(i));

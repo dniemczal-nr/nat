@@ -264,7 +264,7 @@ public class AllDisclosuresPageComponents extends Common {
             String action = searchTableRows.get(i).getText();
             if (action.equals("Edit")) {
                 Element.javaScriptClickWebElement(searchTableRows.get(i), "Edit");
-                if (Element.IsDisplayed(AllDisclosuresPage.expandButtonSubject)) {
+                if (Element.isDisplayed(AllDisclosuresPage.expandButtonSubject)) {
                     Element.click(AllDisclosuresPage.expandButtonSubject, "Subject Expand");
                 }
                 List<WebElement> subjects = Element.getListOfAllElements(AllDisclosuresPage.linkSubjects);
@@ -500,7 +500,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Validate subject details \"([^\\\"]*)\"$")
     public void validateSubjectDetails(String successMessage) throws InterruptedException {
-        if (Element.IsDisplayed(AllDisclosuresPage.expandButtonSubject)) {
+        if (Element.isDisplayed(AllDisclosuresPage.expandButtonSubject)) {
             Element.click(AllDisclosuresPage.expandButtonSubject, "Subject Expand button");
         }
         Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
@@ -541,7 +541,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @When("^Validate subject address details \"([^\\\"]*)\"$")
     public void validateSubjectAddressDetails(String successMessage) throws InterruptedException {
-        if (Element.IsDisplayed(AllDisclosuresPage.expandButtonSubject)) {
+        if (Element.isDisplayed(AllDisclosuresPage.expandButtonSubject)) {
             Element.click(AllDisclosuresPage.expandButtonSubject, "Subject Expand button");
         }
         Element.click(AllDisclosuresPage.buttonMassValidateSubject, "Mass Validate Subject");
@@ -549,7 +549,7 @@ public class AllDisclosuresPageComponents extends Common {
 
     @Then("^Validate subject other information \"([^\\\"]*)\"$")
     public void validateSubjectOtherInformation(String successMessage) throws InterruptedException {
-        if (Element.IsDisplayed(AllDisclosuresPage.expandButtonSubject)) {
+        if (Element.isDisplayed(AllDisclosuresPage.expandButtonSubject)) {
             Element.click(AllDisclosuresPage.expandButtonSubject, "Subject Expand button");
         }
         List<WebElement> otherinfolist1 = Element.getListOfAllElements(AllDisclosuresPage.linkMainSubjectOtherInfo);

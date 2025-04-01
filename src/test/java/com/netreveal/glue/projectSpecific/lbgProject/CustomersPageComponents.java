@@ -299,16 +299,16 @@ public class CustomersPageComponents extends Common {
             throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", customerId);
-        if (Element.IsDisplayed(CustomersPage.plusButtonSupplementaryAttributes)) {
+        if (Element.isDisplayed(CustomersPage.plusButtonSupplementaryAttributes)) {
             Element.click(CustomersPage.plusButtonSupplementaryAttributes, "Supplementary Attributes plusbutton_");
         }
         Element.select(CustomersPage.dropdownCustomerCategory, "Customer Category", customerCategory);
-        if (Element.IsDisplayed(CustomersPage.plusButtonCddRiskAttributes)) {
+        if (Element.isDisplayed(CustomersPage.plusButtonCddRiskAttributes)) {
             Element.click(CustomersPage.plusButtonCddRiskAttributes, "Supplementary Attributes plusbutton");
         }
         Element.select(CustomersPage.dropdownPep, "PEP status", pepStatus);
         Element.click(CustomersPage.buttonSearch, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Element.scrolldown();
@@ -340,7 +340,7 @@ public class CustomersPageComponents extends Common {
             throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", customerId);
-        if (Element.IsDisplayed(CustomersPage.plusButtonCddRiskAttributes)) {
+        if (Element.isDisplayed(CustomersPage.plusButtonCddRiskAttributes)) {
             Element.click(CustomersPage.plusButtonCddRiskAttributes, "Supplementary Attributes plusbutton");
         }
         Element.select(CustomersPage.dropdownSanctioned, "Sanctioned status", sanctionedStatus);
@@ -373,7 +373,7 @@ public class CustomersPageComponents extends Common {
             throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", customerId);
-        if (Element.IsDisplayed(CustomersPage.plusButtonCddRiskAttributes)) {
+        if (Element.isDisplayed(CustomersPage.plusButtonCddRiskAttributes)) {
             Element.click(CustomersPage.plusButtonCddRiskAttributes, "Supplementary Attributes plusbutton");
         }
         Element.select(CustomersPage.dropdownOnOtherWatchlist, "On Other Watchlist", onOtherWatchlist);
@@ -404,7 +404,7 @@ public class CustomersPageComponents extends Common {
     public void searchCustomerByBankruptStatus(String customerId, String bankrupt) throws InterruptedException {
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", customerId);
-        if (Element.IsDisplayed(CustomersPage.plusButtonCddRiskAttributes)) {
+        if (Element.isDisplayed(CustomersPage.plusButtonCddRiskAttributes)) {
             Element.click(CustomersPage.plusButtonCddRiskAttributes, "CDDRisk Attributes plusbutton");
         }
         Element.select(CustomersPage.dropdownBankrupt, "Bankrupt", bankrupt);

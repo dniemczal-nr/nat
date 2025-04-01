@@ -210,7 +210,7 @@ public class CreateAlertPageComponents extends Common {
     @When("^Request close Alert \"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void requestCloseAlert(String assignedTo, String groups) throws InterruptedException {
         Actions action = new Actions(driver);
-        WebElement collapsibleBtn = driver.findElement(AllAlertsPage.tabAlertKeyActions);
+        WebElement collapsibleBtn = AllAlertsPage.tabAlertKeyActions;
         action.moveToElement(collapsibleBtn).build().perform();
         Element.click(AllAlertsPage.buttonRequestClose, "Request Clsoe");
         Constants.alertAction = "Request Close";
@@ -257,7 +257,7 @@ public class CreateAlertPageComponents extends Common {
 
     @When("^Close Alert as non suspicious1$")
     public void closeAlertAsNonSuspicious1() throws InterruptedException {
-        if (Element.IsDisplayed(AllAlertsPage.buttonCloseAsNonSuspicious)) {
+        if (Element.isDisplayed(AllAlertsPage.buttonCloseAsNonSuspicious)) {
             Allure.step("Verify Close As Non Suspicious Button");
         } else {
             fail("Close As Non Suspicious Button not shown to the user");
@@ -375,16 +375,16 @@ public class CreateAlertPageComponents extends Common {
                 "TMU North Generated:       Unable to read form");
         Element.verifyTextContains(CreateAlertPage.dropdownAlertCategory, "Category", category);
         Element.verifyText(AllAlertsPage.labelAlertReason, "Alert Reason", alertReason);
-        String reportedBy = Element.getTextByValue(CreateAlertPage.fieldReportedBy);
-        if (reportedBy.equals(reportedBy)) {
+        String reportedByTemp = Element.getTextByValue(CreateAlertPage.fieldReportedBy);
+        if (reportedByTemp.equals(reportedBy)) {
             Allure.step("Verify Reported By field\", \"Reported By field correctly populated");
         } else {
             fail("Reported By field incorrectly populated");
         }
         Element.verifyTextContains(CreateAlertPage.dropdownAlertType, "Alert Type", alertType);
         Element.verifyTextContains(CreateAlertPage.dropdownSubCategory, "Sub Category", subCategory);
-        String dueDate = Element.getTextByValue(AllAlertsPage.inputDueDate);
-        if (dueDate.equals(dueDate)) {
+        String dueDateTemp = Element.getTextByValue(AllAlertsPage.inputDueDate);
+        if (dueDateTemp.equals(dueDate)) {
             Allure.step("Due Date field correctly populated");
         } else {
             fail("Due Date field incorrectly populated");
@@ -399,7 +399,7 @@ public class CreateAlertPageComponents extends Common {
     @Then("^Verify close as non suspicious key action is present \"([^\\\"]*)\",\\\"([^\\\\\\\"]*)\\\"$")
     public void verifyCloseAsNonSuspiciousKeyActionIsPresent(String dropdown, String successMessage)
             throws Throwable {
-        assertTrue(Element.IsDisplayed(AllAlertsPage.buttonCloseAsNonSuspicious));
+        assertTrue(Element.isDisplayed(AllAlertsPage.buttonCloseAsNonSuspicious));
         Element.javaScriptClick(AllAlertsPage.buttonCloseAsNonSuspicious, "CloseAs_Non_Suspicious");
         Element.select(CreateAlertPage.dropdownAlertReason, "Reason", dropdown);
         Element.enterText(NCADisclosureManagementPage.textComment, "Comment", "TestAutomation");
@@ -426,7 +426,7 @@ public class CreateAlertPageComponents extends Common {
 
     @When("^Customer Decision Complete \\(At Least 1 Exit\\)$")
     public void customerDecisionCompleteAtLeasT1Exit() throws Throwable {
-        if (Element.IsDisplayed(AllCasesPage.buttonCustomerDecisionCompleteAtLeast1Exit)) {
+        if (Element.isDisplayed(AllCasesPage.buttonCustomerDecisionCompleteAtLeast1Exit)) {
             Element.click(AllCasesPage.buttonCustomerDecisionCompleteAtLeast1Exit,
                     "Customer_Decision_Complete_AtLeast1Exit");
             Constants.alertAction = "Customer Decision Complete (Atlease one Exits)";
@@ -476,7 +476,7 @@ public class CreateAlertPageComponents extends Common {
 
     @When("^Verify fields are greyed out for the case$")
     public void verifyGreyedOutCaseFields() {
-        if (Element.IsEnabled(AllCasesPage.changeCaseType)) {
+        if (Element.isEnabled(AllCasesPage.changeCaseType)) {
             fail("Case fields are enabled");
         } else {
             Allure.step("Case fields are not enabled");

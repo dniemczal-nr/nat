@@ -177,6 +177,9 @@ public class CustomersPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "*//a[contains(@id,'OtherCustAttributesPartition')]")
     public static WebElement plusButtonSupplementaryAttributes;
 
+    @FindBy(xpath = "")
+    public static WebElement imgButtonLinkAssociatedPartyArrow;
+
     @FindBy(xpath = "*//a[contains(@id,'CDDRiskPartition')]")
     public static WebElement plusButtonCddRiskAttributes;
 

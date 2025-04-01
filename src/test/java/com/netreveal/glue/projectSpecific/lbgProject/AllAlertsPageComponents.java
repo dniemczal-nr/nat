@@ -630,7 +630,7 @@ public class AllAlertsPageComponents extends Common {
             String cusId = searchTableRows.get(i).getText();
             Element.javaScriptClickWebElement(searchTableRows.get(i), "search result");
             Allure.step("Clicked Customer Name");
-            String id = Element.getText(AllAlertsPage.label_Customer_ID);
+            String id = Element.getText(AllAlertsPage.labelCustomerId);
             if (id.equals(customerId)) {
                 alertFound = true;
                 break;
@@ -2747,8 +2747,8 @@ public class AllAlertsPageComponents extends Common {
         Constants.alertId = "";
         for (int i = 0; i < searchTableRows.size(); i++) {
             String type = searchTableRows.get(i).getText();
-            String alertDesc = alertDesc.get(i).getText();
-            if (alertDesc.startsWith("Automation Alert") && type.equals("New")) {
+            String alertDescription = alertDesc.get(i).getText();
+            if (alertDescription.startsWith("Automation Alert") && type.equals("New")) {
                 typeFound = true;
                 String AlertID = alertId.get(i).getText();
                 Constants.alertId = Constants.alertId + AlertID + ",";
@@ -3245,13 +3245,13 @@ public class AllAlertsPageComponents extends Common {
             Element.click(AllAlertsPage.plusButtonPeopleAndDates, "PeopleAndDates");
         }
         try {
-            String assignedTo = Element.getText(AllAlertsPage.textAssignedTo);
+            String assigned = Element.getText(AllAlertsPage.textAssignedTo);
             if (consent1.equals("Not a Consent")) {
                 assertEquals(consent, "");
-            } else if (assignedTo.equals(" ") || assignedTo.equals("")) {
+            } else if (assigned.equals(" ") || assignedTo.equals("")) {
                 //empty block
             } else {
-                assertTrue(assignedTo.equalsIgnoreCase(assignedTo));
+                assertTrue(assigned.equalsIgnoreCase(assignedTo));
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -3324,8 +3324,8 @@ public class AllAlertsPageComponents extends Common {
     public void verifyCreateAlertOnSelectedCounterpartyIconValues() throws Throwable {
         try {
             Element.scrolldown();
-            Element.click(CounterPartiesPage.tabAlert, "Alert");
-            Element.mouseOver(CounterPartiesPage.buttonCreateAlertOnCounterparty, "Quick Create Alert Icon");
+            Element.click(CounterpartiesPage.tabAlert, "Alert");
+            Element.mouseOver(CounterpartiesPage.buttonCreateAlertOnCounterparty, "Quick Create Alert Icon");
             List<WebElement> elements = Element.getListOfAllElements(
                     By.xpath("//a[contains(@id,'EIM_EntityDetails_ToolbarLBG_AML_')]//span[contains(text(),'AML')]"));
             List<String> actualValues = new ArrayList<>();
@@ -3344,7 +3344,7 @@ public class AllAlertsPageComponents extends Common {
     @Then("^Verify create Alert on selected account icon values$")
     public void verifyCreateAlertOnSelectedAccountIconValues() throws Throwable {
         Element.scrolldown();
-        Element.click(CounterPartiesPage.tabAlert, "Alert");
+        Element.click(CounterpartiesPage.tabAlert, "Alert");
         Element.mouseOver(AccountsPage.imgButtonCreateAlertForSelectedAccounts, "Quick Create Alert Icon");
         List<WebElement> elements = Element.getListOfAllElements(
                 By.xpath("//a[contains(@id,'LBG_EIM_InvestigatAlertLinkAccounts')]//span[contains(text(),'AML')]"));
@@ -3538,7 +3538,7 @@ public class AllAlertsPageComponents extends Common {
         } else {
             fail("Alert search resutls are not displayed");
         }
-        if (Element.isDisplayed(CustomersPage.counterPartyErrorText)) {
+        if (Element.isDisplayed(CustomersPage.counterpartyErrorText)) {
             fail("Error message displayed for the alert search");
         }
     }
@@ -4016,7 +4016,7 @@ public class AllAlertsPageComponents extends Common {
 
     @Then("^Verify whether the Alert details are loaded without any error message$")
     public void verifyAlertDetailsLoadedWithoutErrorMessage() {
-        if (Element.IsDisplayed(CustomersPage.counterpartyErrorText)) {
+        if (Element.isDisplayed(CustomersPage.counterpartyErrorText)) {
             assertTrue(false);
         }
         String Header = Element.getText(AllAlertsPage.alertDetailsHeader);
@@ -4031,7 +4031,7 @@ public class AllAlertsPageComponents extends Common {
     public void verifyQueueCountInManualSarAlertsDashboardDecreasedByOne() {
         Element.waitFor(2000);
         Element.scrolldown();
-        if (Element.IsDisplayed(AllAlertsPage.personalToBeInvestigatedGraph)) {
+        if (Element.isDisplayed(AllAlertsPage.personalToBeInvestigatedGraph)) {
             Element.click(AllAlertsPage.personalToBeInvestigatedGraph, "personalToBeInvestigatedgraph type graph");
             Element.waitFor(2000);
             String totalAlertOfTypeToBeInvestigated = Element.getText(AllAlertsPage.getTotalAlertsFromDasboard);
@@ -4058,22 +4058,22 @@ public class AllAlertsPageComponents extends Common {
         } else {
             fail("Date matched in audit log details");
         }
-        String action = Element.getText(AllAlertsPage.auditAction);
-        if (action.equalsIgnoreCase(action)) {
+        String actionTemp = Element.getText(AllAlertsPage.auditAction);
+        if (actionTemp.equalsIgnoreCase(action)) {
             Allure.step("Action matched in audit log details");
         } else {
             fail("Action not matched in audit log details");
         }
-        String comment = Element.getText(AllAlertsPage.auditComment);
-        if (comment.contains(comment)) {
+        String commentTemp = Element.getText(AllAlertsPage.auditComment);
+        if (commentTemp.contains(comment)) {
             Allure.step("Comment matched in audit log details");
         }
-        String performedBy = Element.getText(AllAlertsPage.actionPerformedBy).replaceAll("\\s", "").toLowerCase();
-        if (performedBy.contains(performedBy.toLowerCase())) {
+        String performedByTemp = Element.getText(AllAlertsPage.actionPerformedBy).replaceAll("\\s", "").toLowerCase();
+        if (performedByTemp.contains(performedBy.toLowerCase())) {
             Allure.step("User name matched in audit log details");
         }
-        String reason = Element.getText(AllAlertsPage.auditReason);
-        if (reason.equalsIgnoreCase(reason)) {
+        String reasonTemp = Element.getText(AllAlertsPage.auditReason);
+        if (reasonTemp.equalsIgnoreCase(reason)) {
             Allure.step("Reason name matched in audit log details");
         } else {
             fail("Reason not matched in audit log details");
@@ -4240,7 +4240,7 @@ public class AllAlertsPageComponents extends Common {
     @When("^Click key action if available \"([^\\\"]*)\"$")
     public void clickKeyActionIfAvailable(String keyAction) {
         String keyActionElement = AllAlertsPage.actionButton.replaceAll("X", keyAction);
-        By keyAction = By.xpath(keyActionElement);
+        By keyActionTemp = By.xpath(keyActionElement);
         Element.waitFor(2000);
         if (driver.findElement(By.xpath(keyActionElement)).isDisplayed()) {
             Element.click(driver.findElement(By.xpath(keyActionElement)), "KeyAction");
