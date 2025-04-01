@@ -251,7 +251,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Compliance_supervisor  | Request Reject  | Reject Requested   | Reject            |  W%        |  Compliance |
 
   Scenario Outline: 6 - Negative test for Compliance Supervisor from Compliance Confirmation
-    Given I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
@@ -283,7 +283,6 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am searching for alert with ID "<Alerts>" on all alerts page
@@ -301,7 +300,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Compliance_supervisor  | W%        | Payment Operations |
 
   Scenario Outline: 7 - Positive test Compliance Investigation Required for Compliance Supervisor from Reject Requested, Release Requested status
-    When I log into NetReveal as "<users>"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -331,7 +330,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
-  #Execute Compliance Request Reject action
+    #Execute Compliance Request Reject action
     And I select key action type: "<Action>"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -339,6 +338,19 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "<Status>"
+    And I logout
+  # Login as Compliance Supervisor and perform assertions
+    And I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "W%" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "Compliance" value
+    And I filter results by "Status" column with "<Status>" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
   #Execute Compliance Investigation Required (From Reject Requested)
     And I select key action type: "Compliance Investigation Required"
     And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE"
@@ -347,9 +359,9 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
-    And I assert that Key Action "<FinalAction>" is present on Alert Details Page
+    And I assert that Key Action "Assign" is present on Alert Details Page
 
     Examples:
-      | users                  | Action          | Status                        | FinalAction |
-      | Compliance_supervisor  | Request Release | Compliance Release Requested  | Release     |
-      | Compliance_supervisor  | Request Reject  | Compliance Reject Requested   | Reject      |
+      | users                  | Action                     | Status             |
+      | Compliance_supervisor  | Compliance Request Release | Release Requested  |
+      | Compliance_supervisor  | Compliance Request Reject  | Reject Requested   |
