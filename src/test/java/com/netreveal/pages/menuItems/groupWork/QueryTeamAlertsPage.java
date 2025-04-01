@@ -216,6 +216,7 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
                         utils.chooseValueFromSelectDropdown(alertSourceDropDown, value);
                         break;
                     case "Alert ID":
+                        value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
                         searchAlertId.sendKeys(value);
