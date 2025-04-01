@@ -7,7 +7,7 @@ import com.netreveal.pages.HomePage;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.WebElement;
 
-public class CounterPartiesPage extends CommonNetRevealPage<HomePage> {
+public class CounterpartiesPage extends CommonNetRevealPage<HomePage> {
     //SearchPage
     @FindBy(xpath = "//input[contains(@id,'SearchCounterparties')]")
     public static WebElement inputCounterpartyId;
