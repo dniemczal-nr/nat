@@ -1,4 +1,5 @@
 package com.netreveal.glue.projectSpecific.lbgProject.commonFunctions;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
@@ -8,27 +9,27 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
-import java.nio.file.Files;
+//import java.nio.file.Files;
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.ResultSet;
+//import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
-import java.time.Duration;
-import java.util.Collections;
+//import java.sql.Statement;
+//import java.time.Duration;
+//import java.util.Collections;
 import java.util.Properties;
 import java.util.concurrent.TimeUnit;
 
 import com.netreveal.support.Waits;
 import io.qameta.allure.Allure;
 import org.apache.commons.io.FileUtils;
-import org.openqa.selenium.By;
+//import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeOptions;
+//import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
-import org.openqa.selenium.remote.DesiredCapabilities;
+//import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -37,20 +38,13 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 //import cucumber.api.java.en.When;
-import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
-import com.netreveal.pages.projectSpecific.lbgProject.*;
-import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 
 
+public class Common {
 
-public class Common{
-	
-	public static WebDriver driver;
+    public static WebDriver driver;
     public WebDriverWait wait;
-	public static Waits waits;
+    public static Waits waits;
     public Properties property;
 
 	public WebDriver getDriver() throws IOException {
@@ -98,7 +92,7 @@ public class Common{
     private Properties properties;
     private final String propertyFilePath= "src//main//resources//Netreveal.properties";
 
-    public static void CompareStrings(String Expectedvalue, String Actualvalue) {
+    public static void compareStrings(String Expectedvalue, String Actualvalue) {
 
           try {
               assertEquals(Expectedvalue,Actualvalue);
@@ -107,13 +101,13 @@ public class Common{
               String message = e.getMessage();
               fail(message);
               Allure.description(message);
-             }
 
-    }
+}
+
+}
 
 
-
-    public Properties Common(){
+    public Properties common(){
         BufferedReader reader;
                 try {
             reader = new BufferedReader(new FileReader(propertyFilePath));
@@ -131,8 +125,8 @@ public class Common{
 
 
         return properties;
+}
 
-    }
     public void visibilityOfElement(WebElement element) {
         wait = new WebDriverWait(driver, 60);
         wait.until(ExpectedConditions.visibilityOf(element));
@@ -159,30 +153,30 @@ public class Common{
         return filePath;
     }
 
-	// ------->Author Viknesh	
-	public Connection ConnectToDB() throws ClassNotFoundException, IOException, SQLException {
-		property = new Properties();
-		String projectPath = System.getProperty("user.dir");
-		String relativePath = "\\src\\main\\resources\\Netreveal.properties";
-		String fullPath = projectPath + relativePath;
-		FileInputStream file = new FileInputStream(fullPath);
-		property.load(file);
-		String DBConnectionURL = property.getProperty("ConnectionURL");
-		String user = property.getProperty("DBUserName");
-		String password = property.getProperty("DBPassword");
-		Connection connection = DriverManager.getConnection(DBConnectionURL, user, password);
-		System.out.println("Connected to Oracle Database");	
-		return connection;
-	}
-	
-	public void connections(String DBConnectionURL, String user, String password) {
-		try (Connection connection = DriverManager.getConnection(DBConnectionURL, user, password)) {
-			System.out.println("Connected to Oracle Database");					
-		} catch (SQLException e) {
-			System.err.println("Error connecting to Oracle Database");
-			e.printStackTrace();
-		}
-	}
-   	
+    // ------->Author Viknesh
+    public Connection connectToDB() throws ClassNotFoundException, IOException, SQLException {
+        property = new Properties();
+        String projectPath = System.getProperty("user.dir");
+        String relativePath = "\\src\\main\\resources\\Netreveal.properties";
+        String fullPath = projectPath + relativePath;
+        FileInputStream file = new FileInputStream(fullPath);
+        property.load(file);
+        String DBConnectionURL = property.getProperty("ConnectionURL");
+        String user = property.getProperty("DBUserName");
+        String password = property.getProperty("DBPassword");
+        Connection connection = DriverManager.getConnection(DBConnectionURL, user, password);
+        System.out.println("Connected to Oracle Database");
+        return connection;
+    }
+
+    public void connections(String DBConnectionURL, String user, String password) {
+        try (Connection connection = DriverManager.getConnection(DBConnectionURL, user, password)) {
+            System.out.println("Connected to Oracle Database");
+        } catch (SQLException e) {
+            System.err.println("Error connecting to Oracle Database");
+            e.printStackTrace();
+        }
+    }
+
 
 }

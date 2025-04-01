@@ -111,7 +111,7 @@ public class TransactionsPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//span[text()='Transaction Channel']/preceding-sibling::input")
     public static WebElement checkboxTransactionChannel;
 
-    //*************************************** Dropdown (Dropdown tag name will be <select>) **********************************
+    //*************************************** Dropdown (Dropdown tag name will be select) **********************************
     @FindBy(name = "CREDIT_DEBIT_CODE")
     public static WebElement dropdownDebitCredit;
 

@@ -8,40 +8,43 @@ import java.util.Date;
 
 public class Get {
 
-    public static String GetFiveYearOldDate()
+    public static String getFiveYearOldDate()
     {
         Calendar cal = Calendar.getInstance();
         cal.add(Calendar.YEAR, -5); // to get previous year add -1
-        Date five_year_old_date = cal.getTime();
+        Date fiveYearOldDate = cal.getTime();
         SimpleDateFormat format=new SimpleDateFormat("dd/MM/yyyy");
 
-        return  format.format(five_year_old_date);
+        return  format.format(fiveYearOldDate);
     }
-    public static String GetFutureDateOnly()
+
+    public static String getFutureDateOnly()
     {
         Calendar cal = Calendar.getInstance();
         cal.add(Calendar.DATE, 7);
-        Date five_year_old_date = cal.getTime();
+        Date fiveYearOldDate = cal.getTime();
         SimpleDateFormat format=new SimpleDateFormat("dd/MM/yyyy");
 
-        return  format.format(five_year_old_date);
+        return  format.format(fiveYearOldDate);
     }
-    public static String GetFutureDate()
+
+    public static String getFutureDate()
     {
         Calendar cal = Calendar.getInstance();
         cal.add(Calendar.DATE, 7);
-        Date five_year_old_date = cal.getTime();
+        Date fiveYearOldDate = cal.getTime();
         SimpleDateFormat format=new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
 
-        return  format.format(five_year_old_date);
+        return  format.format(fiveYearOldDate);
     }
-    public static String Get15minsReminderTime()
+
+    public static String get15MinsReminderTime()
     {
         Calendar cal = Calendar.getInstance();
         cal.add(Calendar.MINUTE, 15);
-        Date time_after_mins = cal.getTime();
+        Date timeAfterMins = cal.getTime();
         DateFormat readFormat = new SimpleDateFormat( "MMM dd, yyyy hh:mm:ss aa");
-        String date=readFormat.format(time_after_mins);
+        String date=readFormat.format(timeAfterMins);
         Date date1 = null;
         try {
             date1 = readFormat.parse(date);
@@ -53,12 +56,12 @@ public class Get {
 
         return  format.format(date1)+":00";
     }
-    public static String GetTodayDate()
+    public static String getTodayDate()
     {
         Calendar cal = Calendar.getInstance();
-        Date five_year_old_date = cal.getTime();
+        Date fiveYearOldDate = cal.getTime();
         SimpleDateFormat format=new SimpleDateFormat("dd/MM/yyyy");
 
-        return  format.format(five_year_old_date);
+        return  format.format(fiveYearOldDate);
     }
 }

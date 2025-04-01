@@ -21,5 +21,4 @@ public class EmployeesPage extends CommonNetRevealPage<HomePage> {
     //table
     @FindBy(xpath = "//td[contains(@class,'SELECT_EMPLOYEE')]/a")
     public static WebElement tableSelectEmployee;
-
 }

@@ -29,7 +29,7 @@ import io.cucumber.java.en.When;
 //import commonFunctions.Common;
 
 public class Reusable extends Common{
-    public static void CreateFileIfNotFound()
+    public static void createFileIfNotFound()
     {
         try {
 
@@ -49,40 +49,33 @@ public class Reusable extends Common{
               e.printStackTrace();
         }
     }
-    public static void VerifySerachResultsInTable(WebElement table_column,String expectedData,String label,String tablename)
-    {
+    public static void verifySerachResultsInTable(WebElement tableColumn, String expectedData, String label, String tablename) {
+
         Element.scrolldown();
-        List<WebElement> search_table_rows=table_column.findElements(By.tagName("tr"));
+        List<WebElement> searchTableRows = tableColumn.findElements(By.tagName("tr"));
 
-        boolean type_found=false;
-        for(int i=0;i<search_table_rows.size();i++)
-        {
-            String type=search_table_rows.get(i).getText();
+        boolean typeFound = false;
+        for (WebElement searchTableRow : searchTableRows) {
+            String type = searchTableRow.getText();
 
 
-                if(type.equals(expectedData))
-                {
-                    type_found=true;
-                }
-                else
-                {
-                    type_found=false;
-                    fail(tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user:Actual:"+type); //modified by BAE
-                    //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user:Actual:"+type, Status.FAIL);
-                    break;
-                }
+            if (type.equals(expectedData)) {
+                typeFound = true;
+            } else {
+                typeFound = false;
+                fail(tablename + " Marked against " + label + ":" + expectedData + " not displayed to the user:Actual:" + type); //modified by BAE
+                //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user:Actual:"+type, Status.FAIL);
+                break;
+            }
 
         }
 
-        if(type_found==true)
-        {
-            Allure.step(tablename+"Marked against " +label+":"+expectedData+ " successfully displayed to the user"); //modified by BAE
+        if (typeFound) {
+            Allure.step(tablename + "Marked against " + label + ":" + expectedData + " successfully displayed to the user"); //modified by BAE
             //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " successfully displayed to the user", Status.PASS);
             //Customers marked against chosen Tax Number successfully displayed to the user
-        }
-        else
-        {
-            fail(tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user"); //modified by BAE
+        } else {
+            fail(tablename + " Marked against " + label + ":" + expectedData + " not displayed to the user"); //modified by BAE
             //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user", Status.FAIL);
         }
     }
@@ -112,98 +105,78 @@ public class Reusable extends Common{
     }
 
 
-    public static void verifySearchResultsInTableIgnoreCase(WebElement table_column,String expectedData,String label,String tablename)
-    {
+    public static void verifySearchResultsInTableIgnoreCase(WebElement tableColumn, String expectedData, String label, String tablename) {
         Element.scrolldown();
-        List<WebElement> search_table_rows=table_column.findElements(By.tagName("tr"));
+        List<WebElement> searchTableRows = tableColumn.findElements(By.tagName("tr"));
 
-        boolean type_found=false;
-        for(int i=0;i<search_table_rows.size();i++)
-        {
-            String type=search_table_rows.get(i).getText();
-
-
-                if(type.equalsIgnoreCase(expectedData))
-                {
-                    type_found=true;
-                }
-                else
-                {
-                    type_found=false;
-                    break;
-                }
+        boolean typeFound = false;
+        for (WebElement searchTableRow : searchTableRows) {
+            String type = searchTableRow.getText();
+            if (type.equalsIgnoreCase(expectedData)) {
+                typeFound = true;
+            } else {
+                typeFound = false;
+                break;
+            }
 
         }
 
-        if(type_found==true)
-        {
-            Allure.step(tablename+" Marked against " +label+":"+expectedData+ " successfully displayed to the user"); //modified by BAE
+        if (typeFound) {
+            Allure.step(tablename + " Marked against " + label + ":" + expectedData + " successfully displayed to the user"); //modified by BAE
             //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " successfully displayed to the user", Status.PASS);
             //Customers marked against chosen Tax Number successfully displayed to the user
-        }
-        else
-        {
-            fail(tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user"); //modified by BAE
+        } else {
+            fail(tablename + " Marked against " + label + ":" + expectedData + " not displayed to the user"); //modified by BAE
             //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user", Status.FAIL);
         }
     }
-    public static void VerifyDatesInSerachResultsTable(WebElement table_column,String expectedData,String label,String tablename) throws ParseException
-    {
-        SimpleDateFormat format=new SimpleDateFormat("dd/MM/yyyy");
-        String CreatedDates=expectedData;
-        String date[]=CreatedDates.split("-");
-        Date from_date=format.parse(date[0]);
-        Date to_date=null;
-        if(date.length==2)
-            {
-         to_date=format.parse(date[1]);
+
+    public static void verifyDatesInSerachResultsTable(WebElement tableColumn, String expectedData, String label, String tablename) throws ParseException {
+        SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
+        String[] date = expectedData.split("-");
+        Date fromDate = format.parse(date[0]);
+        Date toDate = null;
+        if (date.length == 2) {
+            toDate = format.parse(date[1]);
+        } else {
+            toDate = format.parse(format.format(Calendar.getInstance().getTime()));
+        }
+
+        // Element.enterText(AllAlertsPage.input_Created_Between_From, "Created Between From Date", format.format(fromDate));
+        // Element.enterText(AllAlertsPage.input_Created_Between_To, "Created Between To Date", format.format(toDate));
+        // Element.click(AllAlertsPage.btn_Search, "Search");
+        // JavascriptExecutor jse = (JavascriptExecutor)driver;
+        // jse.executeScript("window.scrollTo(0, document.body.scrollHeight)", "");
+
+        List<WebElement> searchTableRows = tableColumn.findElements(By.tagName("tr"));
+
+        boolean dateFound = false;
+        for (WebElement searchTableRow : searchTableRows) {
+            String tabledate = searchTableRow.getText();
+            Date createdDate = format.parse(tabledate);
+            System.out.println(createdDate);
+            System.out.println(fromDate + " " + toDate);
+
+            if (createdDate.compareTo(fromDate) >= 0 && createdDate.compareTo(toDate) <= 0) {
+                dateFound = true;
+            } else {
+                dateFound = false;
+                break;
             }
-        else
-        {
-            to_date=format.parse(format.format(Calendar.getInstance().getTime()));
-        }
-    /*	Element.enterText(AllAlertsPage.input_Created_Between_From, "Created Between From Date", format.format(from_date));
-        Element.enterText(AllAlertsPage.input_Created_Between_To, "Created Between To Date", format.format(to_date));
-        Element.click(AllAlertsPage.btn_Search, "Search");
-        JavascriptExecutor jse = (JavascriptExecutor)driver;
-        jse.executeScript("window.scrollTo(0, document.body.scrollHeight)", "");*/
-
-        List<WebElement> search_table_rows=table_column.findElements(By.tagName("tr"));
-
-        boolean date_found=false;
-        for(int i=0;i<search_table_rows.size();i++)
-        {
-            String tabledate=search_table_rows.get(i).getText();
-            Date created_date=format.parse(tabledate);
-            System.out.println(created_date);
-            System.out.println(from_date+" "+to_date);
-
-            if(created_date.compareTo(from_date)>= 0 && created_date.compareTo(to_date)<=0)
-                {
-                    date_found=true;
-                }
-                else
-                {
-                    date_found=false;
-                    break;
-                }
 
         }
 
-        if(date_found==true)
-        {
-            Allure.step(tablename+" Marked against  Created Between:"+CreatedDates+ " successfully displayed to the user"); //modified by BAE
+        if (dateFound) {
+            Allure.step(tablename + " Marked against  Created Between:" + expectedData + " successfully displayed to the user"); //modified by BAE
             //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against  Created Between:"+CreatedDates+ " successfully displayed to the user", Status.PASS);
             //Customers marked against chosen Tax Number successfully displayed to the user
-        }
-        else
-        {
-            fail(tablename+" Marked againstCreated Between:"+CreatedDates+ " not displayed to the user"); //modified by BAE
+        } else {
+            fail(tablename + " Marked againstCreated Between:" + expectedData + " not displayed to the user"); //modified by BAE
             //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked againstCreated Between:"+CreatedDates+ " not displayed to the user", Status.FAIL);
         }
     }
-    public static void SendSummayReportViaEmail(String filepath)
-    {
+
+    public static void sendSummayReportViaEmail(String filepath) {
         driver.get("https://mail.service.group/owa/");
         driver.findElement(By.xpath("//a[contains(text(),'New Message')]")).click();
         //driver.findElement(By.xpath("//input[@name='txtto']")).sendKeys("Yosuva.Arulanthu@lloydsbanking.com;Anand.Lnu@lloydsbanking.com;Vimal.Ali1@lloydsbanking.com");

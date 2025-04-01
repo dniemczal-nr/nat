@@ -144,5 +144,4 @@ public class CreateUserPage extends CommonNetRevealPage<HomePage> {
     // Arrows
     @FindBy(xpath = "//*[@id='arrows']/span[1]")
     public static WebElement arrowButtonRight;
-
 }

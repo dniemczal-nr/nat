@@ -10,6 +10,7 @@ import io.cucumber.java.en.When;
 import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+
 import java.util.Arrays;
 import java.util.List;
 
@@ -20,9 +21,9 @@ public class CreateCasePageComponents extends Common {
 
     @Then("^Verify mandatory fields and create case \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public static void verifyMandatoryFieldsAndCreateCase(String caseName, String caseDescription,
-            String organizationUnit, String typeSubType, String successMessage) throws InterruptedException {
+                                                          String organizationUnit, String typeSubType, String successMessage) throws InterruptedException {
         if (Constants.currentUserRole.equals("QualityCheckingUK")) {
-            if (!Element.IsDisplayed(TransactionsPage.imgButtonLinkToNewCase)) {
+            if (!Element.isDisplayed(TransactionsPage.imgButtonLinkToNewCase)) {
                 Allure.step("New Case icon is not shown");
             } else {
                 fail("New Case icon is shown");
@@ -91,7 +92,7 @@ public class CreateCasePageComponents extends Common {
     public void navigateToContentDisclosures() {
         Element.click(AllCasesPage.tableColumnCaseId, "Case ID");
         Element.javaScriptClick(AllCasesPage.imgButtonContentDropdown, "Contents");
-        if (Element.IsDisplayed(AllCasesPage.linkEditDisclosure)) {
+        if (Element.isDisplayed(AllCasesPage.linkEditDisclosure)) {
             Element.click(AllCasesPage.linkEditDisclosure, "Edit");
         } else {
             Element.click(AllCasesPage.listDropdownDisclosure, "Disclosure form Content list");
@@ -126,7 +127,7 @@ public class CreateCasePageComponents extends Common {
     @When("^Navigate to content -> disclosures and validate table columns$")
     public void navigateToContentDisclosuresAndValidateTableColumns() {
         Element.click(AllCasesPage.tableColumnCaseId, "Case ID");
-        Element.MouseOver(AllCasesPage.imgButtonContentDropdown, "Contents");
+        Element.mouseOver(AllCasesPage.imgButtonContentDropdown, "Contents");
         Element.click(AllCasesPage.listDropdownDisclosure, "Disclosure form Content list");
         Element.verifyText(AllCasesPage.tableHeaderDisclosureId, "Disclosure ID", "Disclosure ID");
         Element.verifyText(AllCasesPage.tableHeaderDisclosureDateCreated, "Date Created", "Date Created");
@@ -153,7 +154,7 @@ public class CreateCasePageComponents extends Common {
 
     @Then("^Quick create case from home page$")
     public void quickCreateCaseFromHomePage() {
-        Element.MouseOverForMenu(CreateCasePage.buttonQuickCreateCaseHomePage, "Quick Create Case Icon");
+        Element.mouseOverForMenu(CreateCasePage.buttonQuickCreateCaseHomePage, "Quick Create Case Icon");
         Element.javaScriptClick(CreateCasePage.buttonQuickCreateManualSarCase, "Quick Create Case");
         String caseType = Element.getText(CreateCasePage.labelTypeSubType);
         if (caseType.equals("AML - Manual SAR")) {
@@ -169,11 +170,11 @@ public class CreateCasePageComponents extends Common {
         Element.click(AllCasesPage.listDropdownEmail, "Email from Content List");
         Element.click(AllCasesPage.linkEmailTab, "Email Tab");
     }
-    
+
     @Then("^Create case test data \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
     public static void createCaseTestData(String caseName, String caseDescription, String organizationUnit,
-            String typeSubType, String alternativeIdentifier, String category, String subCategory, String bureau,
-            String successMessage) {
+                                          String typeSubType, String alternativeIdentifier, String category, String subCategory, String bureau,
+                                          String successMessage) {
         Element.enterText(CreateCasePage.inputCaseName, "Enter Case Name", caseName);
         Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", caseDescription);
         Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", typeSubType);
@@ -191,7 +192,7 @@ public class CreateCasePageComponents extends Common {
         Element.verifyText(CreateCasePage.labelSuccessMessage, "Verify Success Message", successMessage);
         Allure.step("Case Created Successfully");
     }
-    
+
     @When("^Create case \"([^\"]*)\" and \"([^\"]*)\"$")
     public void createCaseAnd(String typeSubType, String consent) throws Throwable {
         Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", "Test");
@@ -279,7 +280,7 @@ public class CreateCasePageComponents extends Common {
 
     @When("^Create case from Alert search results \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void createCaseFromAlertSearchResults(String caseName, String caseDescription,
-            String organizationUnit, String typeSubType, String successMessage) throws InterruptedException {
+                                                 String organizationUnit, String typeSubType, String successMessage) throws InterruptedException {
         Element.waitFor(1000);
         Element.scrolldown();
         Element.click(CreateCasePage.selectAlertCheckBox, "selectAlertCheckBox");
@@ -293,7 +294,7 @@ public class CreateCasePageComponents extends Common {
 
     @When("^Create case from AML Alerts tab \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void createCaseFromAMLAlertsTab(String caseName, String caseDescription,
-            String organizationUnit, String typeSubType, String successMessage) throws InterruptedException {
+                                           String organizationUnit, String typeSubType, String successMessage) throws InterruptedException {
         Element.waitFor(1000);
         Element.scrolldown();
         Element.click(CreateCasePage.openAmlAlertsTab, "OpenAMLAlertTab");
@@ -322,7 +323,7 @@ public class CreateCasePageComponents extends Common {
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.waitFor(1000);
         Element.click(CreateCasePage.buttonSave, "buttonSave");
-        if (Element.IsDisplayed(CreateCasePage.warningMessage)) {
+        if (Element.isDisplayed(CreateCasePage.warningMessage)) {
             Allure.step("warning displayed as expected");
         } else {
             fail("warning not displayed");
@@ -331,9 +332,9 @@ public class CreateCasePageComponents extends Common {
 
     @Then("^Verify mandatory fields and create consent case \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public static void verifyMandatoryFieldsAndCreateConsentCase(String caseName, String caseDescription,
-            String organizationUnit, String typeSubType, String successMessage) throws InterruptedException {
+                                                                 String organizationUnit, String typeSubType, String successMessage) throws InterruptedException {
         if (Constants.currentUserRole.equals("QualityCheckingUK")) {
-            if (!Element.IsDisplayed(TransactionsPage.imgButtonLinkToNewCase)) {
+            if (!Element.isDisplayed(TransactionsPage.imgButtonLinkToNewCase)) {
                 Allure.step("New Case icon is not shown");
             } else {
                 fail("New Case icon is shown");
@@ -370,7 +371,7 @@ public class CreateCasePageComponents extends Common {
 
     @Then("^Create case without verification \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public static void createCaseWithoutVerification(String caseName, String caseDescription,
-            String organizationUnit, String typeSubType) throws InterruptedException {
+                                               String organizationUnit, String typeSubType) throws InterruptedException {
         Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", caseName);
         Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", caseDescription);
         Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", typeSubType);

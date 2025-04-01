@@ -72,7 +72,7 @@ public class Constants {
     public static String queueSize = "";
     public static final String searchHistoricDisclosureError1 = "The field \"Forename\" must be searched on in conjunction with at least 1 other field";
     public static final String searchHistoricDisclosureError2 = "The field \"Last Name\" must be searched on in conjunction with at least 1 other field";
-    public static final String QAReview ="WRN5603 - Case has already passed QA Review";
+    public static final String QAReview = "WRN5603 - Case has already passed QA Review";
     public static final String searchErrorTrade ="WRN5610 - At least one search criteria must be specified in the 'Trade Identifiers' region of the screen.";
     public static String filePath ="";
     public static String customerName ="";
@@ -84,18 +84,21 @@ public class Constants {
     public static String getQuery() {
         return query;
     }
-    public static void setCaseId(String Case_ID) {
-        caseId = Case_ID;
+
+    public static void setCaseId(String caseID) {
+        caseId = caseID;
     }
+
     public static void setQuery(String query) {
         Constants.query = query;
     }
+
     public static String getAlertId() {
         return alertId;
     }
 
-    public static void setAlertId(String Alert_ID) {
-        alertId = Alert_ID;
+    public static void setAlertId(String alertID) {
+        alertId = alertID;
     }
 
     public static String getMinorGroupName() {
@@ -146,13 +149,13 @@ public class Constants {
         Constants.associatedPartyName = associatedPartyName;
     }
 
-	public static String getTaxNo() {
-		return taxNo;
-	}
+    public static String getTaxNo() {
+        return taxNo;
+    }
 
-	public static void setTaxNo(String AssociatedPartyTaxNumber) {
-		taxNo = AssociatedPartyTaxNumber;
-	}
+    public static void setTaxNo(String AssociatedPartyTaxNumber) {
+        taxNo = AssociatedPartyTaxNumber;
+    }
 
     public static String getAssociatedPartyFirstName() {
         return associatedPartyFirstName;
@@ -174,16 +177,16 @@ public class Constants {
         return createdFrom;
     }
 
-    public static void setCreatedFrom(String created_from) {
-        createdFrom = created_from;
+    public static void setCreatedFrom(String createdFrom) {
+        createdFrom = createdFrom;
     }
 
     public static String getCreatedTo() {
         return createdTo;
     }
 
-    public static void setCreatedTo(String created_to) {
-        createdTo = created_to;
+    public static void setCreatedTo(String createdTo) {
+        createdTo = createdTo;
     }
 
 }

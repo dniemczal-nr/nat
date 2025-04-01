@@ -142,5 +142,4 @@ public class CreateAlertPage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "//input[contains(@id,'Unable') and @type='checkbox']")
     public static WebElement checkboxUnableToReadForm;
-
 }

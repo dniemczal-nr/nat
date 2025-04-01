@@ -113,5 +113,4 @@ public class AllMinorGroupPage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "//span[contains(@class,'ClosedOn') and contains(@class,'Right') ]")
     public static WebElement labelClosedOn;
-
 }

@@ -16,7 +16,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<HomePage> {
     public static WebElement tabsSubject;
 
     /*****************************************Input Field Objects*******************************************************************/
-    // Core Attributes input fields
+
     @FindBy(name = "ASSOCIATED_PARTY_NAME")
     public static WebElement inputAssociatedPartyName;
 

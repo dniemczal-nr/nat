@@ -10,6 +10,7 @@ import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
+
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
@@ -75,7 +76,7 @@ public class CounterpartiesComponents extends Common {
                 Allure.step("Customer Already Main customer for this alert");
             }
         } else {
-            if (!Element.IsDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
+            if (!Element.isDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
                 Allure.step("Make Main hyperlinkn is not shown or disabled");
             } else {
                 fail("Make Main hyperlink is shown or enabled");
@@ -98,7 +99,7 @@ public class CounterpartiesComponents extends Common {
 
     @When("^Associated respondent name has been populated with value$")
     public void associatedRespondentNameHasBeenPopulatedWithValue() throws Throwable {
-        if (Element.IsDisplayed(AssociatedPartiesPage.selectTableCounter1)) {
+        if (Element.isDisplayed(AssociatedPartiesPage.selectTableCounter1)) {
             Element.click(AssociatedPartiesPage.selectTableCounter1, "Associated_PartyName");
         }
         try {
@@ -128,8 +129,8 @@ public class CounterpartiesComponents extends Common {
     public void inSubjectTabVerifyOneClickCreateAlertOneClickCreateCaseButtonIsDisplayed()
             throws Throwable {
         Element.click(CounterpartiesPage.tabSubject, "subject");
-        boolean alert = Element.IsDisplayed(CounterpartiesPage.imgCreateAlertOnAssociatedCp);
-        boolean caseButton = Element.IsDisplayed(CounterpartiesPage.imgCreateCaseOnAssociatedCp);
+        boolean alert = Element.isDisplayed(CounterpartiesPage.imgCreateAlertOnAssociatedCp);
+        boolean caseButton = Element.isDisplayed(CounterpartiesPage.imgCreateCaseOnAssociatedCp);
         assertTrue(caseButton && alert);
     }
 
@@ -157,7 +158,7 @@ public class CounterpartiesComponents extends Common {
         Element.check(AllCasesPage.imgButtonSubjectsDropdown, "Subject");
         Element.click(AllCasesPage.linkCounterparties, "CounterParty Tab");
         boolean flag = false;
-        List<WebElement> list = Element.GetListOfAllElements(CounterpartiesPage.tableCellName);
+        List<WebElement> list = Element.getListOfAllElements(CounterpartiesPage.tableCellName);
         for (int i = 0; i < list.size(); i++) {
             String party = Element.getText(CounterpartiesPage.tableCellName);
             if (party.equals(Constants.counterparties)) {
@@ -176,7 +177,7 @@ public class CounterpartiesComponents extends Common {
         Element.check(AllCasesPage.imgButtonSubjectsDropdown, "Subject");
         Element.click(AllCasesPage.linkCounterparties, "CounterParty Tab");
         boolean flag = false;
-        List<WebElement> list = Element.GetListOfAllElements(CounterpartiesPage.tableCellName);
+        List<WebElement> list = Element.getListOfAllElements(CounterpartiesPage.tableCellName);
         for (int i = 0; i < list.size(); i++) {
             String party = Element.getText(CounterpartiesPage.tableCellName);
             if (party.equals(Constants.counterparties)) {
@@ -204,7 +205,7 @@ public class CounterpartiesComponents extends Common {
         Element.waitFor(2000);
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CounterpartiesPage.inputCounterpartyId, "Counterparty ID", id);
-        if (Element.IsDisplayed(CounterpartiesPage.supplementaryAttributeExpand)) {
+        if (Element.isDisplayed(CounterpartiesPage.supplementaryAttributeExpand)) {
             Element.click(CounterpartiesPage.supplementaryAttributeExpand, "Supplementary Attributes expand");
         }
         Element.select(CounterpartiesPage.dropdownCountry, "CountryName", countryName);
@@ -218,10 +219,10 @@ public class CounterpartiesComponents extends Common {
         Element.click(CounterpartiesPage.selectCpName, "select CP");
         Element.waitFor(2000);
         By assosiateCPName = By.xpath(CounterpartiesPage.verifyAssociatedCp.replaceAll("X", getCPName));
-        if (Element.IsDisplayed(assosiateCPName)) {
+        if (Element.isDisplayed(assosiateCPName)) {
             Allure.step("associated counterparty is linked successfully");
             Element.click(CounterpartiesPage.unlinkCp, "UnlinkCP");
-            if (Element.IsDisplayed(CustomersPage.counterpartyErrorText)) {
+            if (Element.isDisplayed(CustomersPage.counterpartyErrorText)) {
                 assertTrue(false);
             }
         } else {
@@ -262,12 +263,12 @@ public class CounterpartiesComponents extends Common {
         int i = 1;
         selectCounterparty(i);
         Element.waitFor(1000);
-        unlocked = Element.IsDisplayed(CustomersPage.lockedCustomerMessage);
+        unlocked = Element.isDisplayed(CustomersPage.lockedCustomerMessage);
         while (unlocked == true) {
             Element.click(AllAlertsPage.buttonBackLink, "Back");
             Element.waitFor(2000);
             selectCounterparty(i);
-            unlocked = Element.IsDisplayed(CustomersPage.lockedCustomerMessage);
+            unlocked = Element.isDisplayed(CustomersPage.lockedCustomerMessage);
             i++;
         }
     }

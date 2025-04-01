@@ -54,7 +54,7 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @Then("^On summary tab verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"link is fully displayed$")
-    public void on_summary_tab_verify_link_is_fully_displayed(String arg1, String arg2, String arg3) throws Throwable {
+    public void onSummaryTabVerifyLinkIsFullyDisplayed(String arg1, String arg2, String arg3) throws Throwable {
         Element.javaScriptClick(ReportBuilderPage.tabSummaryView, "Summary view");
         String text1 = Element.getText(By.xpath("//td[text()='" + arg1 + "']"));
         String text2 = Element.getText(By.xpath("//td[text()='" + arg2 + "']"));
@@ -78,10 +78,10 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @Then("^On Detailed View tab verify All Sections are displayed$")
-    public void on_Detailed_View_tab_verify_All_Sections_are_displayed() throws Throwable {
+    public void onDetailedViewTabVerifyAllSectionsAreDisplayed() throws Throwable {
         Element.click(ReportBuilderPage.tabDetailedView, "Detailed view");
         String DataSource = Element.getText(ReportBuilderPage.dropdownDataSource);
-        List<WebElement> Table = driver.findElements(ReportBuilderPage.detailedViewTableHead);
+        List<WebElement> Table = driver.findElements((By) ReportBuilderPage.detailedViewTableHead);
         int count = 0;
         for (int i = 0; i < Table.size(); i++) {
             Thread.sleep(1000);
@@ -93,7 +93,7 @@ public class ReportBuilderPageComponents extends Common {
             } else if (DataSource.equalsIgnoreCase("Alerts")) {
                 assertTrue(name.contains("Alert Identifier") && name.contains("Alert Type")
                         && name.contains("Customer Name")
-                        &&   name.contains("Disclosure ID")
+                        && name.contains("Disclosure ID")
                         && name.contains("Disclosure Status") && name.contains("Customer ID")
                         && name.contains("Account ID") && name.contains("Customer Type"));
             } else if (DataSource.equalsIgnoreCase("Consent Cases")) {
@@ -103,24 +103,24 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @Then("^Verify relevent results are displayed on all three tabs$")
-    public void verify_relevent_results_are_displayed_on_all_three_tabs() throws Throwable {
+    public void verifyReleventResultsAreDisplayedOnAllThreeTabs() throws Throwable {
         Element.click(ReportBuilderPage.tabChartView, "chart view");
-        boolean chart = Element.IsDisplayed(ReportBuilderPage.textNoData);
+        boolean chart = Element.isDisplayed(ReportBuilderPage.textNoData);
         assertFalse(chart);
         Element.click(ReportBuilderPage.tabSummaryView, "Summary view");
-        boolean summary = Element.IsDisplayed(ReportBuilderPage.textNoRow);
+        boolean summary = Element.isDisplayed(ReportBuilderPage.textNoRow);
         assertFalse(summary);
         Element.click(ReportBuilderPage.tabDetailedView, "Detailed view");
-        boolean detail = Element.IsDisplayed(ReportBuilderPage.textNoRow);
+        boolean detail = Element.isDisplayed(ReportBuilderPage.textNoRow);
         assertFalse(detail);
 
     }
 
     @Then("^Verify FmBookEntity value on Detailed view tab$")
-    public void verify_FmBookEntity_value_on_Detailed_view_tab() throws Throwable {
+    public void verifyFmBookEntityValueOnDetailedViewTab() throws Throwable {
         Element.click(ReportBuilderPage.tabDetailedView, "Detailed view");
         Element.click(ReportBuilderPage.imgSort, "sort");
-        Element.Wait(ReportBuilderPage.tableAlertId);
+        Element.wait(ReportBuilderPage.tableAlertId);
         String alertId = Element.getText(ReportBuilderPage.tableAlertId);
         String FmBookEntity = Element.getText(ReportBuilderPage.tableFmBookEntity);
         assertEquals(FmBookEntity, "LBCM");
@@ -128,7 +128,7 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @When("^Generate the report with the set criterias \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\"$")
-    public void generate_the_report_with_the_set_criterias(String Channel, String DataSource, String xAxis, String yAxis, String GraphType) {
+    public void generateTheReportWithTheSetCriterias(String Channel, String DataSource, String xAxis, String yAxis, String GraphType) {
         Element.select(ReportBuilderPage.dropdownChannel, "Channel", Channel);
         Element.select(ReportBuilderPage.dropdownDataSource, "Data Source", DataSource);
         Element.select(ReportBuilderPage.dropdownDimension, "Dimension", xAxis);
@@ -696,7 +696,7 @@ public class ReportBuilderPageComponents extends Common {
     public void reportingSortCodeInDetailView() {
         Element.click(ReportBuilderPage.tabDetailedView, "Detail view");
         List<String> UIDetailViewList = new ArrayList<>();
-        List<WebElement> detailViewColumns = driver.findElements(ReportBuilderPage.uiDetailedViewRow);
+        List<WebElement> detailViewColumns = driver.findElements((By) ReportBuilderPage.uiDetailedViewRow);
         for (WebElement headerColumn:detailViewColumns) {
             UIDetailViewList.add(headerColumn.getText());
         }
@@ -713,7 +713,7 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @Then("^Verify the disclosure id in detail view reports tab$")
-    public void DisclosureInDetailViewReport() {
+    public void disclosureInDetailViewReport() {
         Element.waitFor(2000);
         Element.click(ReportBuilderPage.disclosureIdSort, "Descending");
         Element.waitFor(1000);
@@ -729,7 +729,7 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @Then("^Verify the subject details in detail view reports tab \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SubDetailsInDetailViewReport(String AssociatedPartyFirstName, String AssociatedPartyLastName, String SubjectID) {
+    public void subDetailsInDetailViewReport(String AssociatedPartyFirstName, String AssociatedPartyLastName, String SubjectID) {
         Element.waitFor(2000);
         String subName = ReportBuilderPage.subNameIdDvReport.replaceAll("X", AssociatedPartyFirstName + " " + AssociatedPartyLastName);
         String subID = ReportBuilderPage.subIdIdDvReport.replaceAll("X", SubjectID);
@@ -750,7 +750,7 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @When("^Navigate to detail view tab$")
-    public void navigate_to_detail_view_tab() {
+    public void navigateToDetailViewTab() {
         Element.click(ReportBuilderPage.detailedViewTab, "DetailTab");
         Element.waitFor(2000);
     }

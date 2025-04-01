@@ -6,7 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public  class CustomersPage extends CommonNetRevealPage<HomePage> {
+public class CustomersPage extends CommonNetRevealPage<HomePage> {
 
     /****************************
      * Input fields
@@ -249,9 +249,10 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//a[text()='CDD/KYC Risk Factors']")
     public static WebElement linkCddKycTab;
 
-    // public static static By edit_Input_Number=By.id("EIM_EditPassport_4__EIM_AddPassport_Number_5");
-    // public static static By edit_ddn_CountryOfIssue=By.id("EIM_EditPassport_4__COUNTRYOFISSUE");
-    // public static static By Btn_AddPassport_Save=By.id("EIM_AddPassport_2EIM_CreateAssociatedInfoStep2_141_spanicon");
+    /* public static static By edit_Input_Number=By.id("EIM_EditPassport_4__EIM_AddPassport_Number_5");
+     public static static By edit_ddn_CountryOfIssue=By.id("EIM_EditPassport_4__COUNTRYOFISSUE");
+     public static static By Btn_AddPassport_Save=By.id("EIM_AddPassport_2EIM_CreateAssociatedInfoStep2_141_spanicon");
+    */
 
     @FindBy(xpath = "//a[@title='Add Address']")
     public static WebElement buttonAddAddress;
@@ -675,8 +676,8 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//*[contains(@class,'ALERT_IDENTIFIER')]/a[contains(@title,'Alert Identifier')]")
     public static WebElement selectAlertId;
 
-    public static  String moveAlertId = "//*[contains(@class,'ALERT_IDENTIFIER')]/a[contains(@title,'Alert Identifier')]";
-    public static  String scrollToMatchingAlert = "//input[contains(@id,'checkedRow')]";
+    public static String moveAlertId = "//*[contains(@class,'ALERT_IDENTIFIER')]/a[contains(@title,'Alert Identifier')]";
+    public static String scrollToMatchingAlert = "//input[contains(@id,'checkedRow')]";
 
     @FindBy(xpath = "//*[@title='Assign']")
     public static WebElement assignSearchAlert;
@@ -699,8 +700,8 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//*[contains(text(),'CFG-80017')]")
     public static WebElement lockedCustomerMessage;
 
-    public static  String moveToCustomerDetails = "//table[contains(@id,'ListCustomersMatching_interactiveListTable')]//tr[X]//td[@clASS=' CUSTOMER_NAME']";
-    public static  String selectCustomerFromTableToDtls = "//table[contains(@id,'ListCustomersMatching_interactiveListTable')]//tr[X]//td[@clASS=' CUSTOMER_NAME']/a";
+    public static String moveToCustomerDetails = "//table[contains(@id,'ListCustomersMatching_interactiveListTable')]//tr[X]//td[@clASS=' CUSTOMER_NAME']";
+    public static String selectCustomerFromTableToDtls = "//table[contains(@id,'ListCustomersMatching_interactiveListTable')]//tr[X]//td[@clASS=' CUSTOMER_NAME']/a";
 
     @FindBy(xpath = "//li/a[text()='Content']")
     public static WebElement contentTabSelect;

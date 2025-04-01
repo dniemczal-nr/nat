@@ -27,8 +27,8 @@ public class TransactionVolumeAndValues extends Common {
     @Then("^Verify report is displayed in matching transactions section list view$")
     public void verifyReportIsDisplayedInMatchingTransactionsSectionListView() throws Throwable {
         Element.click(TransactionsPage.buttonRunReport, "RunReport");
-        assertTrue(Element.IsDisplayed(TransactionsPage.tableHeaderMonth));
-        assertTrue(Element.IsDisplayed(TransactionsPage.buttonExportToCsv));
+        assertTrue(Element.isDisplayed(TransactionsPage.tableHeaderMonth));
+        assertTrue(Element.isDisplayed(TransactionsPage.buttonExportToCsv));
     }
 
     @Then("^Verify matching transactions columns are available$")

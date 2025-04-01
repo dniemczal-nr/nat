@@ -13,7 +13,7 @@ import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
 import io.cucumber.java.en.Given;
 
-public  class Email extends Common {
+public class Email extends Common {
     WebDriver driver = getDriver();
 
     public Email() throws IOException {

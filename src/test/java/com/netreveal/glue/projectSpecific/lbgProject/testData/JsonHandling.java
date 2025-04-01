@@ -1,6 +1,7 @@
 package com.netreveal.glue.projectSpecific.lbgProject.testData;
 
 //import com.netreveal.resuable.Constants;
+
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -12,7 +13,7 @@ import java.text.ParseException;
 
 public class JsonHandling {
 
-    // Read JSON file
+
     public static void readJSON() throws InterruptedException, IOException, ParseException, Throwable {
 
         try {
@@ -27,30 +28,30 @@ public class JsonHandling {
                 String PartyName = (String) jsobj.get("associatedPartyName");
                 String PartyFName = (String) jsobj.get("associatedPartyFirstName");
                 Constants.setAssociatedPartyFirstName(PartyFName);
-//			System.out.println(Constants.getAssociatedPartyFirstName());
+                System.out.println(Constants.getAssociatedPartyFirstName());
                 String PartyLName = (String) jsobj.get("associatedPartyLastName");
                 Constants.setAssociatedPartyLastName(PartyLName);
-//			System.out.println(Constants.getAssociatedPartyLastName());
+                System.out.println(Constants.getAssociatedPartyLastName());
                 String PartyTaxNo = (String) jsobj.get("associatedPartyTaxNumber");
                 Constants.setTaxNo(PartyTaxNo);
-//			System.out.println(Constants.getTaxNo());
+                System.out.println(Constants.getTaxNo());
 
             }
             if (Constants.createdDatesDetails) {
                 String createdFrom = (String) jsobj.get("CreatedFrom");
                 Constants.setCreatedFrom(createdFrom.replaceAll("-", "/"));
-//				System.out.println(Constants.getCreatedFrom());
+				System.out.println(Constants.getCreatedFrom());
                 String createdTo = (String) jsobj.get("CreatedTo");
                 Constants.setCreatedTo(createdTo.replaceAll("-", "/"));
-//			System.out.println(Constants.getCreatedTo());
+			System.out.println(Constants.getCreatedTo());
             }
             if (Constants.alertDetails) {
                 for (int i = 1; i < 13; i++) {
                     if (("AlertID " + i).equalsIgnoreCase(Constants.alertId)) {
-                        String Alert_ID = (String) jsobj.get("AlertID " + i);
-                        System.out.println(Alert_ID);
+                        String AlertID = (String) jsobj.get("AlertID " + i);
+                        System.out.println(AlertID);
                         Thread.sleep(2000);
-                        Constants.setAlertId(Alert_ID);
+                        Constants.setAlertId(AlertID);
                         break;
                     }
                 }
@@ -58,10 +59,10 @@ public class JsonHandling {
             if (Constants.caseDetails) {
                 for (int i = 1; i < 9; i++) {
                     if (("CaseID " + i).equalsIgnoreCase(Constants.caseId)) {
-                        String Case_ID = (String) jsobj.get("CaseID " + i);
-                        System.out.println(Case_ID);
+                        String CaseID = (String) jsobj.get("CaseID " + i);
+                        System.out.println(CaseID);
                         Thread.sleep(2000);
-                        Constants.setCaseId(Case_ID);
+                        Constants.setCaseId(CaseID);
                         break;
                     }
                 }
@@ -83,7 +84,7 @@ public class JsonHandling {
 
     }
 
-//Write JSON file
+    //Write JSON file
     public static void writeJSON() throws InterruptedException, IOException, ParseException, Throwable {
         // Creating a JSONObject object
 
@@ -106,17 +107,16 @@ public class JsonHandling {
 
                 for (int i = 0; i < 8-1; i++) {
                     int count = i;
-                    String[] case_ID = Constants.caseId.split(",");
-                    jsobj.put("CaseID " + count, case_ID[i]);
+                    String[] caseID = Constants.caseId.split(",");
+                    jsobj.put("CaseID " + count, caseID[i]);
 
                 }
-            }else
-            if (!Constants.alertId.isEmpty()) {
+            } else if (!Constants.alertId.isEmpty()) {
                 for (int i = 0; i < 12; i++) {
                     int count = i + 1;
-                    String[] alert_ID = Constants.alertId.split(",");
-                    System.out.println("For " + count + " " +alert_ID[i].toString());
-                    jsobj.put("AlertID " + count, alert_ID[i]);
+                    String[] alertID = Constants.alertId.split(",");
+                    System.out.println("For " + count + " " +alertID[i].toString());
+                    jsobj.put("AlertID " + count, alertID[i]);
                 }
             }
 

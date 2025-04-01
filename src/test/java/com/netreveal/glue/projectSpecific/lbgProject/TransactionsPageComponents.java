@@ -22,23 +22,23 @@ import io.cucumber.java.en.When;
 public class TransactionsPageComponents extends Common {
 
     @When("^VerifyTransactionsIdentifiersFields$")
-    public void VerifyTransactionsIdentifiersFields() {
-        Element.IsPresent(TransactionsPage.inputTransactionId, "Transaction ID");
-        Element.IsPresent(TransactionsPage.inputTransactionFromDate, "Transaction From Date");
-        Element.IsPresent(TransactionsPage.inputTransactionToDate, "Transaction Fo Date");
-        Element.IsPresent(TransactionsPage.inputValueFrom, "Value From");
-        Element.IsPresent(TransactionsPage.inputValueTo, "Value To");
-        Element.IsPresent(TransactionsPage.inputOriginatingCustomer, "Originating Customer");
-        Element.IsPresent(TransactionsPage.inputAccountId, "Account ID");
-        Element.IsPresent(TransactionsPage.inputOriginationFromDate, "Origination From Date ");
-        Element.IsPresent(TransactionsPage.inputOriginationToDate, "Origination To Date ");
-        Element.IsPresent(TransactionsPage.inputBeneficiaryCustomer, "Beneficiary Customer");
+    public void verifyTransactionsIdentifiersFields() {
+        Element.isPresent(TransactionsPage.inputTransactionId, "Transaction ID");
+        Element.isPresent(TransactionsPage.inputTransactionFromDate, "Transaction From Date");
+        Element.isPresent(TransactionsPage.inputTransactionToDate, "Transaction Fo Date");
+        Element.isPresent(TransactionsPage.inputValueFrom, "Value From");
+        Element.isPresent(TransactionsPage.inputValueTo, "Value To");
+        Element.isPresent(TransactionsPage.inputOriginatingCustomer, "Originating Customer");
+        Element.isPresent(TransactionsPage.inputAccountId, "Account ID");
+        Element.isPresent(TransactionsPage.inputOriginationFromDate, "Origination From Date ");
+        Element.isPresent(TransactionsPage.inputOriginationToDate, "Origination To Date ");
+        Element.isPresent(TransactionsPage.inputBeneficiaryCustomer, "Beneficiary Customer");
     }
 
     @When("^SearchTransactionByTransactionID \"([^\\\"]*)\"$")
-    public void SearchTransactionByTransactionID(String TransactionID) {
+    public void searchTransactionByTransactionID(String TransactionID) {
         Element.click(TransactionsPage.buttonSelectView, "View");
-        if (Element.IsDisplayed(TransactionsPage.buttonTransactions)) {
+        if (Element.isDisplayed(TransactionsPage.buttonTransactions)) {
             Element.click(TransactionsPage.buttonTransactions, "Transaction");
         } else {
             Element.click(TransactionsPage.buttonTransactions1, "transaction");
@@ -53,7 +53,7 @@ public class TransactionsPageComponents extends Common {
             Constants.originatorId = OriginatorId;
             String BeneficiaryId = Element.getText(By.xpath("//td[@class=' BENE_SRC_REF_ID']"));
             Constants.BeneficiaryId = BeneficiaryId;
-            Reusable.VerifySerachResultsInTable(TransactionsPage.tableCellTransactionId, TransactionID, "Transaction ID",
+            Reusable.verifySerachResultsInTable(TransactionsPage.tableCellTransactionId, TransactionID, "Transaction ID",
                     "Transaction");
 
         } catch (Exception e) {
@@ -62,9 +62,9 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^SearchCBTransactionByTransactionID \"([^\\\"]*)\"$")
-    public void SearchCBTransactionByTransactionID(String TransactionID) {
+    public void searchCBTransactionByTransactionID(String TransactionID) {
         Element.click(TransactionsPage.buttonSelectView, "View");
-        if (Element.IsDisplayed(TransactionsPage.buttonCbTransactions)) {
+        if (Element.isDisplayed(TransactionsPage.buttonCbTransactions)) {
             Element.click(TransactionsPage.buttonCbTransactions, "CBTransaction");
         } else {
             Element.click(TransactionsPage.buttonCbTransactions1, "CBtransaction");
@@ -79,7 +79,7 @@ public class TransactionsPageComponents extends Common {
             Constants.originatorId = OriginatorId;
             String BeneficiaryId = Element.getText(By.xpath("//td[@class=' BENE_SRC_REF_ID']"));
             Constants.BeneficiaryId = BeneficiaryId;
-            Reusable.VerifySerachResultsInTable(TransactionsPage.tableCellTransactionId, TransactionID, "Transaction ID",
+            Reusable.verifySerachResultsInTable(TransactionsPage.tableCellTransactionId, TransactionID, "Transaction ID",
                     "Transaction");
         } catch (Exception e) {
             e.printStackTrace();
@@ -87,9 +87,9 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^SearchTransactionByAccountID \"([^\\\"]*)\"$")
-    public void SearchTransactionByAccountID(String AccountNumber) {
+    public void searchTransactionByAccountID(String AccountNumber) {
         Element.waitFor(2000);
-        if (Element.IsDisplayed(TransactionsPage.viewCbTransactionsDropdown)) {
+        if (Element.isDisplayed(TransactionsPage.viewCbTransactionsDropdown)) {
             Element.click(TransactionsPage.viewCbTransactionsDropdown, "TransactionID Dropdown");
             Element.waitFor(1000);
             Element.click(TransactionsPage.selectTransactions, "Select Transaction");
@@ -97,12 +97,12 @@ public class TransactionsPageComponents extends Common {
         Element.click(TransactionsPage.buttonClear, "Clear");
         Element.enterText(TransactionsPage.inputAccountId, "Account ID", AccountNumber);
         Element.click(TransactionsPage.buttonSearch, "Search");
-        Reusable.VerifySerachResultsInTable(TransactionsPage.tableCellAccountId, AccountNumber, "Account ID",
+        Reusable.verifySerachResultsInTable(TransactionsPage.tableCellAccountId, AccountNumber, "Account ID",
                 "Transaction");
     }
 
     @When("^SearchTransactionByOriginatingCustomer \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchTransactionByOriginatingCustomer(String AccountNumber, String OriginatingCustomer)
+    public void searchTransactionByOriginatingCustomer(String AccountNumber, String OriginatingCustomer)
             throws InterruptedException {
 
         Element.click(TransactionsPage.buttonClear, "Clear");
@@ -114,15 +114,15 @@ public class TransactionsPageComponents extends Common {
         Element.enterText(TransactionsPage.inputOriginatingCustomer, "Originating Customer", OriginatingCustomer);
         Element.click(TransactionsPage.buttonSearch, "Search");
 
-        Reusable.VerifySerachResultsInTable(TransactionsPage.tableCellFirstPartyName, OriginatingCustomer,
+        Reusable.verifySerachResultsInTable(TransactionsPage.tableCellFirstPartyName, OriginatingCustomer,
                 "Originating Customer", "Transaction");
     }
 
     @When("^SearchTransactionByTellerID \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchTransactionByTellerID(String AccountNumber, String TellerID) throws InterruptedException {
+    public void searchTransactionByTellerID(String AccountNumber, String TellerID) throws InterruptedException {
         Element.click(TransactionsPage.buttonClear, "Clear");
         Element.enterText(TransactionsPage.inputAccountId, "Account ID", AccountNumber);
-        if (Element.IsDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
+        if (Element.isDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
             Element.click(TransactionsPage.plusButtonOtherTransactionAttributes, "Other Transaction Attribute plus");
         }
         Element.enterText(TransactionsPage.inputTellerId, "Teller ID", TellerID);
@@ -131,32 +131,32 @@ public class TransactionsPageComponents extends Common {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxTellerId, "Teller ID");
         }
-        Reusable.VerifySerachResultsInTable(TransactionsPage.tableCellTellerId, TellerID, "Teller ID",
+        Reusable.verifySerachResultsInTable(TransactionsPage.tableCellTellerId, TellerID, "Teller ID",
                 "Transaction");
     }
 
     @When("^SearchTransactionByBranchID \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchTransactionByBranchID(String AccountNumber, String BranchID) throws InterruptedException {
+    public void searchTransactionByBranchID(String AccountNumber, String BranchID) throws InterruptedException {
         Element.click(TransactionsPage.buttonClear, "Clear");
         if (!Element.IsDisplayed(TransactionsPage.tableHeaderBranchSortCode)) {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxBranchId, "Branch ID");
         }
         Element.enterText(TransactionsPage.inputAccountId, "Account ID", AccountNumber);
-        if (Element.IsDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
+        if (Element.isDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
             Element.click(TransactionsPage.plusButtonOtherTransactionAttributes, "Other Transaction Attribute plus");
         }
         Element.enterText(TransactionsPage.inputBranchId, "Branch ID", BranchID);
         Element.click(TransactionsPage.buttonSearch, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
-        Reusable.VerifySerachResultsInTable(TransactionsPage.tableCellBranchId, BranchID, "Branch ID",
+        Reusable.verifySerachResultsInTable(TransactionsPage.tableCellBranchId, BranchID, "Branch ID",
                 "Transaction");
     }
 
     @When("^SearchTransactionByTransactionChannel \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchTransactionByTransactionChannel(String AccountNumber, String TransactionChannel)
+    public void searchTransactionByTransactionChannel(String AccountNumber, String TransactionChannel)
             throws InterruptedException {
         Element.click(TransactionsPage.buttonClear, "Clear");
 
@@ -170,7 +170,7 @@ public class TransactionsPageComponents extends Common {
         // Element.click(HomePage.button_Refresh1, "Refresh"); //commented by BAE
 
         Element.enterText(TransactionsPage.inputAccountId, "Account ID", AccountNumber);
-        if (Element.IsDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
+        if (Element.isDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
             Element.click(TransactionsPage.plusButtonOtherTransactionAttributes, "Other Transaction Attribute plus");
         }
         Element.click(TransactionsPage.buttonSearch, "Search");
@@ -184,50 +184,50 @@ public class TransactionsPageComponents extends Common {
             Element.javaScriptClick(TransactionsPage.checkboxTransactionChannel, "Transaction Channel");
         }
 
-        Reusable.VerifySerachResultsInTable(TransactionsPage.tableCellTransactionChannel, TransactionChannel,
+        Reusable.verifySerachResultsInTable(TransactionsPage.tableCellTransactionChannel, TransactionChannel,
                 "Transaction Channel", "Transaction");
     }
 
     @When("^SearchTransactionByCounterPartyBank \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchTransactionByCounterPartyBank(String AccountNumber, String counterpartyBank)
+    public void searchTransactionByCounterPartyBank(String AccountNumber, String counterpartyBank)
             throws InterruptedException {
         Element.click(TransactionsPage.buttonClear, "Clear");
         Element.enterText(TransactionsPage.inputAccountId, "Account ID", AccountNumber);
-        if (Element.IsDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
+        if (Element.isDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
             Element.click(TransactionsPage.plusButtonOtherTransactionAttributes, "Other Transaction Attribute plus");
         }
 
         Element.enterText(TransactionsPage.inputCounterpartyBank, "Counter Party Bank", counterpartyBank);
         Element.click(TransactionsPage.buttonSearch, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
+        while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
-        Reusable.VerifySerachResultsInTable(TransactionsPage.tableCellCounterpartyBank, counterpartyBank,
+        Reusable.verifySerachResultsInTable(TransactionsPage.tableCellCounterpartyBank, counterpartyBank,
                 "Counter Party Bank", "Transaction");
     }
 
     @When("^SearchTransactionByDebitCredit \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchTransactionByDebitCredit(String AccountNumber, String Debit_Credit) throws InterruptedException {
+    public void searchTransactionByDebitCredit(String AccountNumber, String debitCredit) throws InterruptedException {
         Element.click(TransactionsPage.buttonClear, "Clear");
-        if (!Element.IsDisplayed(TransactionsPage.tableHeaderDebitCredit)) {
+        if (!Element.isDisplayed(TransactionsPage.tableHeaderDebitCredit)) {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxCreditDebit, "Credit/Debit");
         }
         Element.enterText(TransactionsPage.inputAccountId, "Account ID", AccountNumber);
-        if (Element.IsDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
+        if (Element.isDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
             Element.click(TransactionsPage.plusButtonOtherTransactionAttributes, "Other Transaction Attribute plus");
         }
-        Element.select(TransactionsPage.dropdownDebitCredit, "Debit/Credit", Debit_Credit);
+        Element.select(TransactionsPage.dropdownDebitCredit, "Debit/Credit", debitCredit);
         Element.click(TransactionsPage.buttonSearch, "Search");
-        Reusable.VerifySerachResultsInTable(TransactionsPage.tableCellCreditDebit, Debit_Credit, "Debit/Credit",
+        Reusable.verifySerachResultsInTable(TransactionsPage.tableCellCreditDebit, debitCredit, "Debit/Credit",
                 "Transaction");
     }
 
     @When("^SearchTransactionByOrginalCurrency \"([^\\\"]*)\"$")
-    public void SearchTransactionByOrginalCurrency(String AccountNumber) throws InterruptedException {
+    public void searchTransactionByOrginalCurrency(String AccountNumber) throws InterruptedException {
         Element.click(TransactionsPage.buttonClear, "Clear");
         Element.enterText(TransactionsPage.inputAccountId, "Account ID", AccountNumber);
-        if (Element.IsDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
+        if (Element.isDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
             Element.click(TransactionsPage.plusButtonOtherTransactionAttributes, "Other Transaction Attribute plus");
         }
         Element.click(TransactionsPage.buttonSearch, "Search");
@@ -238,12 +238,12 @@ public class TransactionsPageComponents extends Common {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxOriginalCurrency, "Original Currency");
         }
-        Reusable.VerifySerachResultsInTable(TransactionsPage.tableCellCurrencyOrig, "GBP", "Original Currency",
+        Reusable.verifySerachResultsInTable(TransactionsPage.tableCellCurrencyOrig, "GBP", "Original Currency",
                 "Transaction");
     }
 
     @When("^SearchTransactionByTransactionStatus \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchTransactionByTransactionStatus(String AccountNumber, String TransactionStatus)
+    public void searchTransactionByTransactionStatus(String AccountNumber, String TransactionStatus)
             throws InterruptedException {
         Element.click(TransactionsPage.buttonClear, "Clear");
         /*
@@ -270,17 +270,17 @@ public class TransactionsPageComponents extends Common {
             Element.javaScriptClick(TransactionsPage.checkboxTransactionStatus, "Transaction Status");
         }
         Element.enterText(TransactionsPage.inputAccountId, "Account ID", AccountNumber);
-        if (Element.IsDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
+        if (Element.isDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
             Element.click(TransactionsPage.plusButtonOtherTransactionAttributes, "Other Transaction Attribute plus");
         }
         Element.enterText(TransactionsPage.inputTransactionStatus, "Transaction Status", TransactionStatus);
         Element.click(TransactionsPage.buttonSearch, "Search");
-        Reusable.VerifySerachResultsInTable(TransactionsPage.tableCellTransactionStatus, TransactionStatus,
+        Reusable.verifySerachResultsInTable(TransactionsPage.tableCellTransactionStatus, TransactionStatus,
                 "Transaction Status", "Transaction");
     }
 
     @When("^SearchTransactionByBeneficiaryCustomer \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchTransactionByBeneficiaryCustomer(String AccountNumber, String BeneficiaryCustomer)
+    public void searchTransactionByBeneficiaryCustomer(String AccountNumber, String BeneficiaryCustomer)
             throws InterruptedException {
         Element.click(TransactionsPage.buttonClear, "Clear");
         if (!Element.IsDisplayed(TransactionsPage.tableHeaderBeneficiary)) {
@@ -290,7 +290,7 @@ public class TransactionsPageComponents extends Common {
         Element.enterText(TransactionsPage.inputAccountId, "Account ID", AccountNumber);
         Element.enterText(TransactionsPage.inputBeneficiaryCustomer, "Beneficiary Customer", BeneficiaryCustomer);
         Element.click(TransactionsPage.buttonSearch, "Search");
-        Reusable.VerifySerachResultsInTable(TransactionsPage.tableCellBeneficiaryCustomerName, BeneficiaryCustomer,
+        Reusable.verifySerachResultsInTable(TransactionsPage.tableCellBeneficiaryCustomerName, BeneficiaryCustomer,
                 "Beneficiary Customer", "Transaction");
     }
 
@@ -310,7 +310,7 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^SearchTransactionByFirstPartBank \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchTransactionByFirstPartBank(String AccountNumber, String FirstPartyBank)
+    public void searchTransactionByFirstPartBank(String AccountNumber, String FirstPartyBank)
             throws InterruptedException {
         if (!Element.IsDisplayed(TransactionsPage.tableHeaderOriginatingBank)) {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
@@ -318,12 +318,12 @@ public class TransactionsPageComponents extends Common {
         }
         Element.click(TransactionsPage.buttonClear, "Clear");
         Element.enterText(TransactionsPage.inputAccountId, "Account ID", AccountNumber);
-        if (Element.IsDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
+        if (Element.isDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
             Element.click(TransactionsPage.plusButtonOtherTransactionAttributes, "Other Transaction Attribute plus");
         }
         Element.enterText(TransactionsPage.inputFirstPartyBank, "First_Party_Bank", FirstPartyBank);
         Element.click(TransactionsPage.buttonSearch, "Search");
-        Reusable.VerifySerachResultsInTable(TransactionsPage.tableCellFirstPartyBank, FirstPartyBank,
+        Reusable.verifySerachResultsInTable(TransactionsPage.tableCellFirstPartyBank, FirstPartyBank,
                 "First_Party_Bank", "Transaction");
     }
     // Transaction search by posting date
@@ -350,7 +350,7 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^SearchTransactionByOriginationDateBetween \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchTransactionByOriginationDateBetween(String AccountNumber, String OriginationDate1)
+    public void searchTransactionByOriginationDateBetween(String AccountNumber, String OriginationDate1)
             throws ParseException, InterruptedException {
         String[] OriginationDate = OriginationDate1.split("-");
         Element.click(TransactionsPage.buttonClear, "Clear");
@@ -362,12 +362,12 @@ public class TransactionsPageComponents extends Common {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxOriginationDate, "Origination Date");
         }
-        Reusable.VerifyDatesInSerachResultsTable(TransactionsPage.tableCellOriginationDate, OriginationDate1,
+        Reusable.verifyDatesInSerachResultsTable(TransactionsPage.tableCellOriginationDate, OriginationDate1,
                 "Origination Date", "Transaction");
     }
 
     @When("^SearchTransactionByBaseCurrencyValue \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchTransactionByBaseCurrencyValue(String AccountNumber, String BaseCurrencyValue)
+    public void searchTransactionByBaseCurrencyValue(String AccountNumber, String BaseCurrencyValue)
             throws ParseException, InterruptedException {
         String[] amount = BaseCurrencyValue.split("-");
         Element.click(TransactionsPage.buttonClear, "Clear");
@@ -375,7 +375,7 @@ public class TransactionsPageComponents extends Common {
         Element.enterText(TransactionsPage.inputValueFrom, "Base Amount From", amount[0]);
         Element.enterText(TransactionsPage.inputValueTo, "Base Amount To", amount[1]);
         Element.click(TransactionsPage.buttonSearch, "Search");
-        if (!Element.IsDisplayed(TransactionsPage.tableCellBaseAmount)) {
+        if (!Element.isDisplayed(TransactionsPage.tableCellBaseAmount)) {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxBaseAmount, "Base Amount");
         }
@@ -384,7 +384,7 @@ public class TransactionsPageComponents extends Common {
 
         double actualNoOfCases;
         boolean isRangeSatisfied = false;
-        rows = Element.GetListOfAllElements(TransactionsPage.tableCellBaseAmount);
+        rows = Element.getListOfAllElements(TransactionsPage.tableCellBaseAmount);
         for (int i = 0; i < rows.size(); i++) {
             actualNoOfCases = Double.parseDouble(rows.get(i).getText().replace(",", ""));
 
@@ -450,7 +450,7 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^LinkTransactionToCurrentAlert \"([^\\\"]*)\"$")
-    public void LinkTransactionToCurrentAlert(String successMessage) throws InterruptedException {
+    public void linkTransactionToCurrentAlert(String successMessage) throws InterruptedException {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
@@ -458,7 +458,7 @@ public class TransactionsPageComponents extends Common {
                     "Link selected Transaction(s) to the current Alert");
             Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", successMessage);
         } else {
-            if (!Element.IsDisplayed(TransactionsPage.imgButtonLinkToCurrentAlert)) {
+            if (!Element.isDisplayed(TransactionsPage.imgButtonLinkToCurrentAlert)) {
 
                 Allure.step("Current alert icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the Current alert icon", "Current alert icon is
@@ -473,10 +473,10 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^LinkTransactionToCurrentAlert Other User$")
-    public void LinkTransactionToCurrentAlert_Other_User() throws InterruptedException {
+    public void linkTransactionToCurrentAlertOtherUser() throws InterruptedException {
 
         {
-            if (!Element.IsDisplayed(TransactionsPage.imgButtonLinkToCurrentAlert)) {
+            if (!Element.isDisplayed(TransactionsPage.imgButtonLinkToCurrentAlert)) {
 
                 Allure.step("Current alert icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the Current alert icon", "Current alert icon is
@@ -491,14 +491,14 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^LinkTransactionToCurrentCase \"([^\\\"]*)\"$")
-    public void LinkTransactionToCurrentCase(String successMessage) throws InterruptedException {
+    public void linkTransactionToCurrentCase(String successMessage) throws InterruptedException {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
             Element.click(TransactionsPage.imgButtonLinkToCurrentCase, "Link to current case");
             Element.verifyText(AllCasesPage.labelSuccessMessage, "Success Message", successMessage);
         } else {
-            if (!Element.IsDisplayed(TransactionsPage.imgButtonLinkToCurrentCase)) {
+            if (!Element.isDisplayed(TransactionsPage.imgButtonLinkToCurrentCase)) {
 
                 Allure.step("Current case icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the Current case icon", "Current case icon is
@@ -514,9 +514,9 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^LinkTransactionToCurrentCase Other User$")
-    public void LinkTransactionToCurrentCase_Other_User() throws InterruptedException {
+    public void linkTransactionToCurrentCaseOtherUser() throws InterruptedException {
         {
-            if (!Element.IsDisplayed(TransactionsPage.imgButtonLinkToCurrentCase)) {
+            if (!Element.isDisplayed(TransactionsPage.imgButtonLinkToCurrentCase)) {
 
                 Allure.step("Current case icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the Current case icon", "Current case icon is
@@ -532,13 +532,13 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^LinkTransactionsoNewCase$")
-    public void LinkTransactionsoNewCase() throws InterruptedException {
+    public void linkTransactionsoNewCase() throws InterruptedException {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
             Element.click(TransactionsPage.buttonLinkToNewCase, "Create a new case on selected Transaction(s)");
         } else {
-            if (!Element.IsDisplayed(TransactionsPage.imgButtonLinkToNewCase)) {
+            if (!Element.isDisplayed(TransactionsPage.imgButtonLinkToNewCase)) {
                 Allure.step("New Case icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the New Case icon", "New Case icon is not shown
                 // for "+Constants.CurrentUserRole, Status.PASS);
@@ -551,10 +551,10 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^LinkTransactionsoNewCase Other User$")
-    public void LinkTransactionsoNewCase_Other_User() throws InterruptedException {
+    public void linkTransactionsoNewCaseOtherUser() throws InterruptedException {
 
         {
-            if (!Element.IsDisplayed(AllCasesPage.newCaseFromTRx)) {
+            if (!Element.isDisplayed(AllCasesPage.newCaseFromTRx)) {
                 Allure.step("New Case icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the New Case icon", "New Case icon is not shown
                 // for "+Constants.CurrentUserRole, Status.PASS);
@@ -567,7 +567,7 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^LinkTransactionsoExistingCase \"([^\\\"]*)\"$")
-    public void LinkTransactionsoExistingCase(String successMessage) throws InterruptedException {
+    public void linkTransactionsoExistingCase(String successMessage) throws InterruptedException {
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
                 || Constants.currentUserRole.equals("SupervisorUK")
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
@@ -575,13 +575,13 @@ public class TransactionsPageComponents extends Common {
                     "Link selected Transaction(s) to an existing case");
             Element.enterText(AllCasesPage.inputCaseId, "Case ID", "%C%");
             Element.click(AllCasesPage.searchButton, "Search");
-            while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
+            while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
                 Element.waitFor(1000);
             }
             Element.click(AllCasesPage.tableColumnSelectCase, "Select Case");
             Element.verifyText(AllAlertsPage.labelSuccessMessage, " Workflow Action", successMessage);
         } else {
-            if (!Element.IsDisplayed(TransactionsPage.imgButtonLinkToExistingCase)) {
+            if (!Element.isDisplayed(TransactionsPage.imgButtonLinkToExistingCase)) {
 
                 Allure.step("Link Existing case icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the Link Existing case icon", "Link Existing
@@ -597,10 +597,10 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^LinkTransactionsoExistingCase for Read OnlyUK User$")
-    public void LinkTransactionsoExistingCase_for_Read_OnlyUK_User() throws InterruptedException {
+    public void linkTransactionsoExistingCaseForReadOnlyUKUser() throws InterruptedException {
 
         {
-            if (!Element.IsDisplayed(TransactionsPage.imgButtonLinkToExistingCase)) {
+            if (!Element.isDisplayed(TransactionsPage.imgButtonLinkToExistingCase)) {
 
                 Allure.step("Link Existing case icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the Link Existing case icon", "Link Existing
@@ -616,13 +616,13 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^ClickThroughTransaction$")
-    public void ClickThroughTransaction() {
+    public void clickThroughTransaction() {
         Constants.transactions = Element.getText(TransactionsPage.tableCellTransactionId);
         Element.click(TransactionsPage.tableCellTransactionId, "Transaction ID " + Constants.transactions);
     }
 
     @When("^CreateNewCaseOnTransactionAndVerify \"([^\\\"]*)\"$")
-    public void CreateNewCaseOnTransactionAndVerify(String TransactionID) throws InterruptedException {
+    public void createNewCaseOnTransactionAndVerify(String TransactionID) throws InterruptedException {
 
         Element.click(TransactionsPage.linkCases, "Select Cases tab");
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
@@ -633,8 +633,8 @@ public class TransactionsPageComponents extends Common {
             // Element.click(TransactionsPage.btn_CreateManualSARCase, "Create Manual SAR
             // Case on Transaction");
 
-            WebElement we = driver.findElement(TransactionsPage.buttonQuickCreateCaseMenu1);
-            WebElement we1 = driver.findElement(TransactionsPage.buttonCreateManualSarCase);
+            WebElement we = driver.findElement((By) TransactionsPage.buttonQuickCreateCaseMenu1);
+            WebElement we1 = driver.findElement((By) TransactionsPage.buttonCreateManualSarCase);
 
             String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
@@ -644,7 +644,7 @@ public class TransactionsPageComponents extends Common {
             Element.click(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
             Element.click(AllCasesPage.listDropdownTransactions, "Transactions form Entities list");
 
-            List<WebElement> transactionIds = Element.GetListOfAllElements(TransactionsPage.tableCellTransactionId);
+            List<WebElement> transactionIds = Element.getListOfAllElements(TransactionsPage.tableCellTransactionId);
             int i = 0;
             String passOrFail = "";
             while (i < transactionIds.size()) {
@@ -667,7 +667,7 @@ public class TransactionsPageComponents extends Common {
                 // been linked to the case", Status.FAIL);
             }
         } else {
-            if (!Element.IsDisplayed(TransactionsPage.buttonQuickCreateCaseMenu)) {
+            if (!Element.isDisplayed(TransactionsPage.buttonQuickCreateCaseMenu)) {
 
                 Allure.step("Create Case icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the Create Case icon", "Create Case icon is not
@@ -682,9 +682,9 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^CreateNewCaseOnTransactionAndVerify Other User$")
-    public void CreateNewCaseOnTransactionAndVerify_Other_User() throws InterruptedException {
-        WebElement we = driver.findElement(AccountsPage.mouseoverLinkingSingleCaseOrAlert);
-        WebElement we1 = driver.findElement(AccountsPage.disableLinkToNewCase);
+    public void createNewCaseOnTransactionAndVerifyOtherUser() throws InterruptedException {
+        WebElement we = driver.findElement((By) AccountsPage.mouseoverLinkingSingleCaseOrAlert);
+        WebElement we1 = driver.findElement((By) AccountsPage.disableLinkToNewCase);
 
         String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
@@ -693,7 +693,7 @@ public class TransactionsPageComponents extends Common {
         Thread.sleep(5000);
 
         {
-            if (Element.IsEnabled(AccountsPage.disableLinkToNewCase)) {
+            if (Element.isEnabled(AccountsPage.disableLinkToNewCase)) {
                 Allure.step("Link icon is disabled shown for \"+Constants.CurrentUserRole");
 
             } else {
@@ -704,9 +704,9 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^CreateNewCaseOnTransactionAndVerify Other User Transaction Summary$")
-    public void CreateNewCaseOnTransactionAndVerify_Other_User_Transaction_Summary() throws InterruptedException {
-        WebElement we = driver.findElement(AccountsPage.mouseoverLinkingSingleCaseOrAlert);
-        WebElement we1 = driver.findElement(AccountsPage.disableLinkToNewCase);
+    public void createNewCaseOnTransactionAndVerifyOtherUserTransactionSummary() throws InterruptedException {
+        WebElement we = driver.findElement((By) AccountsPage.mouseoverLinkingSingleCaseOrAlert);
+        WebElement we1 = driver.findElement((By) AccountsPage.disableLinkToNewCase);
 
         String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
@@ -725,7 +725,7 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^CreateNewAlertOnTransactionAndVerify \"([^\\\"]*)\"$")
-    public void CreateNewAlertOnTransactionAndVerify(String TransactionID) throws InterruptedException {
+    public void createNewAlertOnTransactionAndVerify(String TransactionID) throws InterruptedException {
         Element.click(TransactionsPage.linkAlerts, "Select Alerts tab");
         Element.click(TransactionsPage.imgButtonCreateAnAlertOnThisTransaction, "Create Alert On This Transaction");
         CreateAlertPageComponents.createAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
@@ -734,7 +734,7 @@ public class TransactionsPageComponents extends Common {
         Element.click(AllAlertsPage.imgButtonEntitiesDropdown, "Entities");
         Element.click(AllAlertsPage.listDropdownTransactions, "Transactions form Entities list");
 
-        List<WebElement> transactionIds = Element.GetListOfAllElements(TransactionsPage.tableCellTransactionId);
+        List<WebElement> transactionIds = Element.getListOfAllElements(TransactionsPage.tableCellTransactionId);
         int i = 0;
         String passOrFail = "";
         while (i < transactionIds.size()) {
@@ -753,21 +753,21 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^LinkTransactionToNewAlertMassAction$")
-    public void LinkTransactionToNewAlertMassAction() throws InterruptedException {
+    public void linkTransactionToNewAlertMassAction() throws InterruptedException {
 
         Element.click(TransactionsPage.imgButtonLinkToNewAlert, "Create New Alert on Selected Transactions");
 
         CreateAlertPageComponents.createAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
                 "AML - Suspicious Activity", "United Kingdom", "223046", "", "Cash", "", "", "",
-                "Large cash withdrawal amount(s)", "", "No","");
+                "Large cash withdrawal amount(s)", "", "No", "");
 
     }
 
     @When("^verify TransactionType dropdown values$")
-    public void verify_TransactionType_dropdown_values() throws Throwable {
+    public void verifyTransactionTypeDropdownValues() throws Throwable {
         Element.click(CustomersPage.tabCbTransactions, "CBTransaction");
-        Element.javaScriptClick(By.xpath("//span[@title='Maximise']"), "Maximize");
-        if (Element.IsDisplayed(By.xpath("//a[@title='Expand']"))) {
+        Element.javaScriptClick((WebElement) By.xpath("//span[@title='Maximise']"), "Maximize");
+        if (Element.isDisplayed(By.xpath("//a[@title='Expand']"))) {
             Element.click(By.xpath("//a[@title='Expand']"), "Supplimentry");
         }
 
@@ -783,7 +783,7 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^verify OroginalCurrency dropdown values$")
-    public void verify_OroginalCurrency_dropdown_values() throws Throwable {
+    public void verifyOroginalCurrencyDropdownValues() throws Throwable {
         Select select = new Select(driver.findElement(By.xpath("//select[@name='CURRENCY_ORIG']")));
         List<WebElement> automationToolsList = select.getOptions();
         HashMap<Integer, String> hMap = new HashMap<Integer, String>();
@@ -796,7 +796,7 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^verify TransactionChannel dropdown values$")
-    public void verify_TransactionChannel_dropdown_values() throws Throwable {
+    public void verifyTransactionChannelDropdownValues() throws Throwable {
         Select select = new Select(driver.findElement(By.xpath("//select[@name='TXN_CHANNEL_CODE']")));
         List<WebElement> automationToolsList = select.getOptions();
         HashMap<Integer, String> hMap = new HashMap<Integer, String>();
@@ -809,14 +809,14 @@ public class TransactionsPageComponents extends Common {
     }
 
     @Then("^verify (\\d+)Month Dashboard and Unknown value not present in cr/dr chart$")
-    public void verify_Month_Dashboard_and_Unknown_value_not_present_in_cr_dr_chart(int arg1) throws Throwable {
+    public void verifyMonthDashboardAndUnknownValueNotPresentInCrDrChart(int arg1) throws Throwable {
         Element.click(CounterpartiesPage.tableCellName, "CounterName");
         Element.click(CustomersPage.tabCbTransactions, "CBTransaction");
         Element.click(CounterpartiesPage.tabTwelveMonthDashboard, "Dashboard");
-        if (Element.IsDisplayed(By.xpath("//*[contains(text(),'CREDIT(')]"))
-                || Element.IsDisplayed(By.xpath("//*[contains(text(),'DEBIT(')]"))) {
+        if (Element.isDisplayed(By.xpath("//*[contains(text(),'CREDIT(')]"))
+                || Element.isDisplayed(By.xpath("//*[contains(text(),'DEBIT(')]"))) {
             assertTrue(true);
-            if (!Element.IsDisplayed(By.xpath("//*[text()='unknown(']"))) {
+            if (!Element.isDisplayed(By.xpath("//*[text()='unknown(']"))) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
@@ -828,17 +828,17 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^verify CBTransaction option is present in Entities$")
-    public void verify_CBTransaction_option_is_present_in_Entities() throws Throwable {
+    public void verifyCBTransactionOptionIsPresentInEntities() throws Throwable {
         Element.scrolldown();
         Element.scrolldown();
-        if (Element.IsDisplayed(AllCasesPage.tableColumnCaseId)) {
+        if (Element.isDisplayed(AllCasesPage.tableColumnCaseId)) {
             Element.click(AllCasesPage.tableColumnCaseId, "caseId");
         } else {
             Element.click(AllAlertsPage.tableCellAlertId, "AlertId");
         }
-        Element.MouseOver(By.xpath("//a[contains(@title,'Transactions') and  contains(@class,'menuClickPoint')]"),
+        Element.mouseOver((WebElement) By.xpath("//a[contains(@title,'Transactions') and  contains(@class,'menuClickPoint')]"),
                 "Entities");
-        if (Element.IsDisplayed(By.xpath(
+        if (Element.isDisplayed(By.xpath(
                 "//a//span[contains(@id,'Entities_CBTransactions')]|//a//span[contains(@id,'Entities_CB_Transactions')]"))) {
             assertTrue(true);
         } else {
@@ -848,11 +848,11 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^verify CBTransaction is present$")
-    public void verify_CBTransaction_is_present() throws Throwable {
+    public void verifyCBTransactionIsPresent() throws Throwable {
         Element.click(By.xpath(
                 "//a//span[contains(@id,'Entities_CBTransactions')]|//a//span[contains(@id,'Entities_CB_Transactions')]"),
                 "CB Transaction");
-        if (Element.IsDisplayed(CustomersPage.tabCbTransactions)) {
+        if (Element.isDisplayed(CustomersPage.tabCbTransactions)) {
             assertTrue(true);
         } else {
             assertTrue("CB Transaction Tab is not displayed", false);
@@ -860,24 +860,24 @@ public class TransactionsPageComponents extends Common {
     }
 
     @Then("^verify Search for CBTransaction Expanded by default$")
-    public void verify_Search_for_CBTransaction_Expanded_by_default() throws Throwable {
+    public void verifySearchForCBTransactionExpandedByDefault() throws Throwable {
         Element.click(CustomersPage.tabCbTransactions, "CBTransaction");
-        Assert.assertFalse("Not Expanded by default", Element.IsDisplayed(By.xpath("//*[@title='Maximise']")));
+        Assert.assertFalse("Not Expanded by default", Element.isDisplayed(By.xpath("//*[@title='Maximise']")));
 
     }
 
     @Then("^verify (\\d+) ListView CBTransaction are displayed$")
-    public void verify_ListView_CBTransaction_are_displayed(int arg1) throws Throwable {
+    public void verifyListViewCBTransactionAreDisplayed(int arg1) throws Throwable {
         Element.click(TransactionsPage.tabListView, "List View");
         Element.enterText(TransactionsPage.inputTransactionId, "TransactionID", "t%");
         Element.click(TransactionsPage.buttonSearch, "Search");
         Element.click(TransactionsPage.tabListView, "List View");
-        assertTrue("Transaction ID is not displayed", Element.IsDisplayed(TransactionsPage.tableCellTransactionId));
+        assertTrue("Transaction ID is not displayed", Element.isDisplayed(TransactionsPage.tableCellTransactionId));
 
     }
 
     @Then("^verify Transation screen is displayed$")
-    public void verify_Transation_screen_is_displayed() throws Throwable {
+    public void verifyTransationScreenIsDisplayed() throws Throwable {
         Element.scrolldown();
         String TransactionID = Element.getText(TransactionsPage.tableCellTransactionId);
         Element.javaScriptClick(TransactionsPage.tableCellTransactionId, "TransactionID");
@@ -888,14 +888,14 @@ public class TransactionsPageComponents extends Common {
     }
 
     @Then("^verify previously entered values are displayed in Search CBTransaction$")
-    public void verify_previously_entered_values_are_displayed_in_Search_CBTransaction() throws Throwable {
+    public void verifyPreviouslyEnteredValuesAreDisplayedInSearchCBTransaction() throws Throwable {
         String TransactionId = Element.getTextByValue(TransactionsPage.inputTransactionId);
         assertNotNull("Transaction ID Not Null", TransactionId);
 
     }
 
     @When("^navigate \"([^\"]*)\" tab in CBTransaction$")
-    public void navigate_tab_in_CBTransaction(String Subjects) throws Throwable {
+    public void navigateTabInCBTransaction(String Subjects) throws Throwable {
         Element.click(By.xpath("//a[text()='" + Subjects + "']"), "Tab");
         Element.click(CustomersPage.tabCbTransactions, "CBTransaction");
 
@@ -911,12 +911,12 @@ public class TransactionsPageComponents extends Common {
         Element.click(TransactionsPage.buttonClear, "Clear");
         Element.enterText(TransactionsPage.inputOriginationToDate, "Origination_To_Date","21/07/2023" );
         Element.enterText(TransactionsPage.inputTransactionToDate, "Transaction_To_Date","21/07/2023" );
-        Element.enterText(By.xpath("//input[@name='ORIG_NAME']"), "Name", name);
+        Element.enterText((WebElement)By.xpath("//input[@name='ORIG_NAME']"), "Name", name);
         Element.click(TransactionsPage.buttonSearch, "Search");
     }
 
     @When("^Select (\\d+) Transaction In Listview and Link to Current\"([^\"]*)\"$")
-    public void select_Transaction_In_Listview_and_Link_to_Current(int num, String AlertorCase) throws Throwable {
+    public void selectTransactionInListviewAndLinkToCurrent(int num, String AlertorCase) throws Throwable {
 
         for (int i = 1; i <= num; i++) {
             int j = i - 20;
@@ -940,7 +940,7 @@ public class TransactionsPageComponents extends Common {
     }
 
     @When("^Validate (\\d+) MainPartyTransaction$")
-    public void validate_MainPartyTransaction(int num) throws Throwable {
+    public void validateMainPartyTransaction(int num) throws Throwable {
         for (int i = 1; i < num + 1; i++) {
             Element.click(By.xpath("(//div[@id='LBG_DISC_API_AutoMainPartyTrans']//a)[" + i + "]"), "Edit3B");
             Element.enterText(AllDisclosuresPage.inputOriginalAmount, "Amount", "10000");
@@ -1013,7 +1013,7 @@ public class TransactionsPageComponents extends Common {
             fail("Error message displayed for the counterparty search");
         }
     }
-   
+
     @Then("^Search for CB transactions with originating date and currency$")
     public void searchCBTransactionWithDateCurrency() {
         Element.waitFor(2000);
@@ -1042,7 +1042,7 @@ public class TransactionsPageComponents extends Common {
             fail("Error message displayed for the counterparty search");
         }
     }
-   
+
     @Then("^CreateNewAlertTransaction \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void CreateNewAlertTransaction(String alertDescription, String alertTypeOrSubType, String alertOrgUnit,
             String reportingSortCode, String e2e, String category, String alertReason, String reportedBy,
@@ -1054,7 +1054,7 @@ public class TransactionsPageComponents extends Common {
                 reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
-   
+
     @Then("^CreateNewAlertFromTransactionThroughMainAction \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void CreateNewAlertTransactionThroughMainAction(String alertDescription, String alertTypeOrSubType, String alertOrgUnit,
             String reportingSortCode, String e2e, String category, String alertReason, String reportedBy,
@@ -1068,7 +1068,7 @@ public class TransactionsPageComponents extends Common {
                 reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
-   
+
     @When("^Navigate to unlocked transaction details page from search results$")
     public void Navigate_to_unlocked_customer_details_page_from_customer_search_results() throws Throwable {
         Element.waitFor(5000);

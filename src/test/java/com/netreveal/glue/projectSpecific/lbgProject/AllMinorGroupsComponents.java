@@ -38,7 +38,7 @@ public class AllMinorGroupsComponents extends Common {
         Element.click(AllMinorGroupPage.buttonClear, "Clear");
         Element.enterText(AllMinorGroupPage.inputMinorGroupId, "Minor Group ID", Constants.minorGroupId);
         Element.click(AllMinorGroupPage.buttonSearch, "Search");
-        List<WebElement> rows = Element.GetListOfAllElements(AllMinorGroupPage.tableColumnName);
+        List<WebElement> rows = Element.getListOfAllElements(AllMinorGroupPage.tableColumnName);
         if (rows.size() == 1)
         {
             Element.click(AllMinorGroupPage.tableColumnName,"Minor Group Name");
@@ -55,10 +55,10 @@ public class AllMinorGroupsComponents extends Common {
         Element.click(AllMinorGroupPage.buttonClear, "Clear");
         Element.select(AllMinorGroupPage.dropdownRisk, "Risk", minorGroupRisk);
         Element.click(AllMinorGroupPage.buttonSearch, "Search");
-        List<WebElement> rows = Element.GetListOfAllElements(AllMinorGroupPage.tableColumnName);
+        List<WebElement> rows = Element.getListOfAllElements(AllMinorGroupPage.tableColumnName);
         for (int i = 0;i < rows.size();i++)
         {
-            rows = Element.GetListOfAllElements(AllMinorGroupPage.tableColumnName);
+            rows = Element.getListOfAllElements(AllMinorGroupPage.tableColumnName);
             Element.javaScriptClickWebElement(rows.get(i),"Minor Group Name");
             String actualRisk = Element.getSelectedDropdownValue(AllMinorGroupPage.dropdownRisk);
             if (actualRisk.equals(minorGroupRisk))
@@ -77,10 +77,10 @@ public class AllMinorGroupsComponents extends Common {
         Element.click(AllMinorGroupPage.buttonClear, "Clear");
         Element.enterText(AllMinorGroupPage.inputDescription, "Description", minorGroupDescription);
         Element.click(AllMinorGroupPage.buttonSearch, "Search");
-        List<WebElement> rows = Element.GetListOfAllElements(AllMinorGroupPage.tableColumnName);
+        List<WebElement> rows = Element.getListOfAllElements(AllMinorGroupPage.tableColumnName);
         for (int i = 0;i < rows.size();i++)
         {
-            rows = Element.GetListOfAllElements(AllMinorGroupPage.tableColumnName);
+            rows = Element.getListOfAllElements(AllMinorGroupPage.tableColumnName);
             Element.javaScriptClickWebElement(rows.get(i),"Minor Group Name");
             String actualRisk = Element.getText(AllMinorGroupPage.inputDescription);
             if (org.apache.commons.lang3.StringUtils.containsIgnoreCase(actualRisk, minorGroupDescription.replace("%", "")))
@@ -104,7 +104,7 @@ public class AllMinorGroupsComponents extends Common {
         String numberOfCases = noOfCases;
         int actualNoOfCases;
         boolean isRangeSatisfied = false;
-        rows = Element.GetListOfAllElements(AllMinorGroupPage.tableColumnNoOfCases);
+        rows = Element.getListOfAllElements(AllMinorGroupPage.tableColumnNoOfCases);
         for (int i = 0;i < rows.size();i++)
         {
             actualNoOfCases = Integer.parseInt(rows.get(i).getText());
@@ -148,7 +148,7 @@ public class AllMinorGroupsComponents extends Common {
         Element.enterText(AllMinorGroupPage.inputAgeFrom, "Age From Value", Integer.toString(fromAge));
         Element.enterText(AllMinorGroupPage.inputAgeTo, "Age To Value", Integer.toString(toAge));
         Element.click(AllMinorGroupPage.buttonSearch, "Search");
-        List<WebElement> rows = Element.GetListOfAllElements(AllMinorGroupPage.tableColumnMinorGroupAge);
+        List<WebElement> rows = Element.getListOfAllElements(AllMinorGroupPage.tableColumnMinorGroupAge);
         boolean isRangeSatisfied = false;
         for (int i = 0;i < rows.size();i++)
         {
@@ -180,11 +180,11 @@ public class AllMinorGroupsComponents extends Common {
         Element.enterText(AllMinorGroupPage.inputClosedFrom, "Closed From Value", date[0]);
         Element.enterText(AllMinorGroupPage.inputClosedTo, "Closed To Value", date[1]);
         Element.click(AllMinorGroupPage.buttonSearch, "Search");
-        List<WebElement> rows = Element.GetListOfAllElements(AllMinorGroupPage.tableColumnName);
+        List<WebElement> rows = Element.getListOfAllElements(AllMinorGroupPage.tableColumnName);
         boolean dateFound = false;
         for (int i = 0;i < rows.size();i++)
         {
-            rows = Element.GetListOfAllElements(AllMinorGroupPage.tableColumnName);
+            rows = Element.getListOfAllElements(AllMinorGroupPage.tableColumnName);
             Element.javaScriptClickWebElement(rows.get(i), 1 + " Minor group name");
             String pageDate = Element.getText(AllMinorGroupPage.labelClosedOn);
             Date closedOnDate = format.parse(pageDate);
@@ -211,7 +211,7 @@ public class AllMinorGroupsComponents extends Common {
         Element.click(AllMinorGroupPage.buttonClear, "Clear");
         Element.select(AllMinorGroupPage.dropdownMinorGroupStatus, "Minor Group Status", minorGroupStatus);
         Element.click(AllMinorGroupPage.buttonSearch, "Search");
-        Reusable.VerifySerachResultsInTable(AllMinorGroupPage.tableColumnStatus, minorGroupStatus, "Minor Group Status", "Minor Group");
+        Reusable.verifySerachResultsInTable(AllMinorGroupPage.tableColumnStatus, minorGroupStatus, "Minor Group Status", "Minor Group");
     }
 
     @When("^Search minor groups by type or subtype \"([^\\\"]*)\"$")
@@ -220,7 +220,7 @@ public class AllMinorGroupsComponents extends Common {
         Element.click(AllMinorGroupPage.buttonClear, "Clear");
         Element.select(AllMinorGroupPage.dropdownTypeSubType, "Minor Group Type", minorGroupType);
         Element.click(AllMinorGroupPage.buttonSearch, "Search");
-        Reusable.VerifySerachResultsInTable(AllMinorGroupPage.tableColumnTypeSubType, minorGroupType, "Minor Group Type", "Minor Group");
+        Reusable.verifySerachResultsInTable(AllMinorGroupPage.tableColumnTypeSubType, minorGroupType, "Minor Group Type", "Minor Group");
     }
 
     @When("^Search minor groups by Org Unit \"([^\\\"]*)\"$")
@@ -229,7 +229,7 @@ public class AllMinorGroupsComponents extends Common {
         Element.click(AllMinorGroupPage.buttonClear, "Clear");
         Element.select(AllMinorGroupPage.dropdownOrgUnit, "Minor Group Org Unit", minorGroupOrgUnit);
         Element.click(AllMinorGroupPage.buttonSearch, "Search");
-        Reusable.VerifySerachResultsInTable(AllMinorGroupPage.tableColumnOrgUnit, minorGroupOrgUnit, "Org Unit", "Minor Group");
+        Reusable.verifySerachResultsInTable(AllMinorGroupPage.tableColumnOrgUnit, minorGroupOrgUnit, "Org Unit", "Minor Group");
     }
 
     @When("^Search minor groups by assigned to \"([^\\\"]*)\"$")
@@ -238,7 +238,7 @@ public class AllMinorGroupsComponents extends Common {
         Element.click(AllMinorGroupPage.buttonClear, "Clear");
         Element.enterText(AllMinorGroupPage.inputAssignedTo, "Minor Group Assigned To", minorGroupAssignedTo);
         Element.click(AllMinorGroupPage.buttonSearch, "Search");
-        Reusable.VerifySerachResultsInTable(AllMinorGroupPage.tableColumnAssignedTo, minorGroupAssignedTo, "Minor Group Assigned To", "Minor Group");
+        Reusable.verifySerachResultsInTable(AllMinorGroupPage.tableColumnAssignedTo, minorGroupAssignedTo, "Minor Group Assigned To", "Minor Group");
     }
 
     @When("^Open minor group$")
@@ -254,7 +254,7 @@ public class AllMinorGroupsComponents extends Common {
         unlinkAllCasesFromMinorGroups();
         if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK") || Constants.currentUserRole.equals("SupervisorUK") || Constants.currentUserRole.equals("FrontLineManagerrUK"))
         {
-            if (!Element.IsDisplayed(AllMinorGroupPage.imgButtonLinkCaseToMinorGroup))
+            if (!Element.isDisplayed(AllMinorGroupPage.imgButtonLinkCaseToMinorGroup))
             {
                 Allure.step("Link To New Minor group not shown");
             } else {
@@ -267,7 +267,7 @@ public class AllMinorGroupsComponents extends Common {
             String caseId = Element.getText(AllCasesPage.tableColumnSelectCase).split(":")[1];
             Element.click(AllCasesPage.tableColumnSelectCase, "Select Case");
             Element.waitFor(2000);
-            List<WebElement> caseIdList = Element.GetListOfAllElements(AllMinorGroupPage.tableColumnCaseId);
+            List<WebElement> caseIdList = Element.getListOfAllElements(AllMinorGroupPage.tableColumnCaseId);
             boolean found = false;
             for (int i = 0;i < caseIdList.size();i++)
             {
@@ -291,7 +291,7 @@ public class AllMinorGroupsComponents extends Common {
     {
         Element.click(AllMinorGroupPage.imgButtonCases, "Cases");
         Element.waitFor(1000);
-        List<WebElement> caseIdList = Element.GetListOfAllElements(AllMinorGroupPage.tableColumnCaseId);
+        List<WebElement> caseIdList = Element.getListOfAllElements(AllMinorGroupPage.tableColumnCaseId);
         if (!Element.IsDisplayed(AllAlertsPage.tableRowRecordNotFound))
         {
             if (caseIdList.size() != 0)

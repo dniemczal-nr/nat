@@ -21,5 +21,4 @@ public class LoginPage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(id = "content")
     public static WebElement logoutText;
-
 }

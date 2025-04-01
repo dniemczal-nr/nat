@@ -30,5 +30,4 @@ public class EmailPage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "//*[@class=\"_lv_01 lvHighlightSubjectClass lvHighlightAllClass\"]")
     public static WebElement subjectName;
-
 }

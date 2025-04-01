@@ -5,6 +5,7 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import java.io.File;
+
 import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -20,8 +21,8 @@ public class CreateAlertPageComponents extends Common {
 
     @Then("^Create Alert and verify \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public static void createAlertAndVerify(String alertDescription, String alertTypeOrSubType, String alertOrgUnit,
-            String reportingSortCode, String e2e, String category, String alertReason, String reportedBy,
-            String alertType, String subCategory, String dueDate, String bureau, String consent)
+                                            String reportingSortCode, String e2e, String category, String alertReason, String reportedBy,
+                                            String alertType, String subCategory, String dueDate, String bureau, String consent)
             throws InterruptedException {
         Constants.alertTypeOrSubType = alertTypeOrSubType;
         Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", alertDescription);
@@ -106,7 +107,7 @@ public class CreateAlertPageComponents extends Common {
 
     @When("^Verify assigned to for new Alerts$")
     public void verifyAssignedToForNewAlerts() throws InterruptedException {
-        if (Element.IsDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
+        if (Element.isDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
             Element.click(AllAlertsPage.plusButtonPeopleAndDate, "plus_button_People_And_Date");
         }
         Element.verifyText(AllAlertsPage.labelAssignedTo, "Assigned To", " ");
@@ -150,11 +151,11 @@ public class CreateAlertPageComponents extends Common {
             Element.enterText(AllAlertsPage.inputUserName, "User Name", Name);
             Element.click(AllAlertsPage.buttonSearch, "Search");
             Element.click(AllAlertsPage.linkUserNameSearchResult, "User name:" + name);
-            if (Element.IsDisplayed(AllAlertsPage.linkAlertManagement)) {
+            if (Element.isDisplayed(AllAlertsPage.linkAlertManagement)) {
                 Element.click(AllAlertsPage.linkAlertManagement, "Alert Management");
                 Element.click(AllAlertsPage.plusButtonPeopleAndDate, "plus_button_People_And_Date");
             } else {
-                if (Element.IsDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
+                if (Element.isDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
                     Element.click(AllAlertsPage.plusButtonPeopleAndDate, "plus_button_People_And_Date");
                 }
             }
@@ -167,7 +168,7 @@ public class CreateAlertPageComponents extends Common {
             }
         } else if (Constants.currentUserRole.equals("InvestigatorL1UK")
                 || Constants.currentUserRole.equals("InvestigatorL2UK")) {
-            if (!Element.IsDisplayed(AllAlertsPage.buttonAssign)) {
+            if (!Element.isDisplayed(AllAlertsPage.buttonAssign)) {
                 Allure.step("Validate Assign button from Key Actions: Assign button not shown to the user");
             }
         } else {
@@ -187,7 +188,7 @@ public class CreateAlertPageComponents extends Common {
             String userName = assignedTo;
             Element.click(AllAlertsPage.linkUserNameSearchResult, "User name:" + userName);
         } else {
-            if (!Element.IsDisplayed(AllAlertsPage.buttonAssign)) {
+            if (!Element.isDisplayed(AllAlertsPage.buttonAssign)) {
                 Allure.step("Validate Assign button\", \"Assign Button not shown to the user");
             } else {
                 fail("Validate Assign button\", \"Assign Button  shown to the user\"+Constants.CurrentUserRole");
@@ -197,7 +198,7 @@ public class CreateAlertPageComponents extends Common {
 
     @When("^Validate assigned Alerts \"([^\\\"]*)\"$")
     public void validateAssignedAlerts(String name) {
-        String[] alerts = Constants.alertId.split(",");
+        String [] alerts = Constants.alertId.split(",");
         for (int i = 0; i < alerts.length; i++) {
             Element.click(AllAlertsPage.buttonClear, "Clear");
             Element.enterText(AllAlertsPage.inputAlertIdFilterBox, "Alert ID Filter Box", alerts[i]);
@@ -230,15 +231,15 @@ public class CreateAlertPageComponents extends Common {
         } else {
             fail("Alert status not matched with expected value Close Requested");
         }
-        if (Element.IsDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
+        if (Element.isDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
             Element.click(AllAlertsPage.plusButtonPeopleAndDate, "plus_button_People_And_Date");
         }
     }
-    
+
     @When("^Close Alert as non suspicious$")
     public void closeAlertAsNonSuspicious() throws InterruptedException {
         if (Constants.currentUserRole.equals("InvestigatorL1UK")) {
-            if (!Element.IsDisplayed(AllAlertsPage.buttonCloseAsNonSuspicious)) {
+            if (!Element.isDisplayed(AllAlertsPage.buttonCloseAsNonSuspicious)) {
                 Allure.step("Close As Non Suspicious Button not shown to the user");
             } else {
                 fail("Close As Non Suspicious Button shown to the user");
@@ -265,8 +266,8 @@ public class CreateAlertPageComponents extends Common {
         Element.enterText(AllAlertsPage.textAreaComment, "Comment",
                 "Nothing To Report.So I am closing this alert as non Suspicious");
         Element.click(CreateAlertPage.buttonSave, "Save");
-        if (!Element.IsDisplayed(AllAlertsPage.tabAlertKeyActions)) {
-            Element.click(AllAlertsPage.linkToolbarAlertId,"AlertId");
+        if (!Element.isDisplayed(AllAlertsPage.tabAlertKeyActions)) {
+            Element.click(AllAlertsPage.linkToolbarAlertId, "AlertId");
         }
         String actualStatus = Element.getText(AllAlertsPage.tabAlertKeyActions).split(":")[0];
         if (actualStatus.contains("Closed")) {
@@ -279,7 +280,7 @@ public class CreateAlertPageComponents extends Common {
     @When("^Close Alert as non suspicious2$")
     public void closeAlertAsNonSuspicious2() throws InterruptedException {
         if (Constants.currentUserRole.equals("InvestigatorL1UK")) {
-            if (!Element.IsDisplayed(AllAlertsPage.buttonCloseAsNonSuspicious)) {
+            if (!Element.isDisplayed(AllAlertsPage.buttonCloseAsNonSuspicious)) {
                 Allure.step("Close As Non Suspicious Button not shown to the user");
             } else {
                 fail("Close As Non Suspicious Button shown to the user");
@@ -297,7 +298,7 @@ public class CreateAlertPageComponents extends Common {
 
     @When("^Assigned to check$")
     public void assignedToCheck() throws InterruptedException {
-        if (Element.IsDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
+        if (Element.isDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
             Element.click(AllAlertsPage.plusButtonPeopleAndDate, "plus_button_People_And_Date");
         }
         Element.verifyText(AllAlertsPage.labelAssignedTo, "Assigned To", " ");
@@ -329,7 +330,7 @@ public class CreateAlertPageComponents extends Common {
 
     @Then("^Quick create Alert from home page$")
     public void quickCreateAlertFromHomePage() {
-        Element.MouseOverForMenu(CreateAlertPage.buttonQuickCreateAlertHomePage, "Quick Create Alert Icon");
+        Element.mouseOverForMenu(CreateAlertPage.buttonQuickCreateAlertHomePage, "Quick Create Alert Icon");
         Element.click(CreateAlertPage.buttonQuickCreateManualSarAlert, "Quick Create Alert");
         String caseType = Element.getText(CreateCasePage.labelTypeSubType);
         if (caseType.equals("AML - Manual SAR")) {
@@ -408,7 +409,7 @@ public class CreateAlertPageComponents extends Common {
 
     @Then("^Verify close as non suspicious key action is not present$")
     public void verifyCloseAsNonSuspiciousKeyActionIsNotPresent() throws Throwable {
-        assertFalse(Element.IsDisplayed(AllAlertsPage.buttonCloseAsNonSuspicious));
+        assertFalse(Element.isDisplayed(AllAlertsPage.buttonCloseAsNonSuspicious));
     }
 
     @When("^Link counterparty to current Alert \"([^\"]*)\"$")
@@ -466,7 +467,7 @@ public class CreateAlertPageComponents extends Common {
 
     @When("^Verify fields are greyed out for the Alert$")
     public void verifyGreyedOutAlertFields() {
-        if (Element.IsEnabled(AllCasesPage.changeAlertType)) {
+        if (Element.isEnabled(AllCasesPage.changeAlertType)) {
             fail("Alert fields are enabled");
         } else {
             Allure.step("Alert fields are not enabled");

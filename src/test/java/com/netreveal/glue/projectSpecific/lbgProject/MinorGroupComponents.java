@@ -46,7 +46,7 @@ public class MinorGroupComponents extends Common {
 
     @Then("^Close minor group$")
     public static void closeMinorGroup() throws InterruptedException {
-        if (Element.IsDisplayed(MinorGroupPage.buttonClose) ) {
+        if (Element.isDisplayed(MinorGroupPage.buttonClose) ) {
             fail("Close button is available to the user");
         } else {
             Allure.step("No Close button is available to the user");
@@ -56,12 +56,12 @@ public class MinorGroupComponents extends Common {
     @When("^Select three minor groups fromS search result$")
     public void selectThreeMinorGroupsFromSearchResult()
     {
-        List<WebElement> minorGroupCheckboxList = Element.GetListOfAllElements(MinorGroupPage.tableColumnCheckbox);
-        List<WebElement> minorGroupNameList = Element.GetListOfAllElements(MinorGroupPage.tableCellMinorGroupName);
+        List<WebElement> minorGroupCheckboxList = Element.getListOfAllElements(MinorGroupPage.tableColumnCheckbox); // Modified variable name
+        List<WebElement> minorGroupNameList = Element.getListOfAllElements(MinorGroupPage.tableCellMinorGroupName); // Modified variable name
         Constants.minorGroupName = "";
-        for (int i = 0; i < 3; i++)
-        {
-            String minorGroupName = minorGroupNameList.get(i).getText();
+        for (int i = 0; i < 3; i++){
+
+            String minorGroupName = minorGroupNameList.get(i).getText(); // Modified variable name
             Element.javaScriptClickWebElement(minorGroupCheckboxList.get(i), "Check Box of " + minorGroupName);
             Constants.minorGroupName = Constants.minorGroupName + minorGroupName + ",";
         }

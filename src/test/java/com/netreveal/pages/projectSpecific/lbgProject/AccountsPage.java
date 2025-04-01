@@ -28,6 +28,9 @@ public class AccountsPage extends CommonNetRevealPage<HomePage> {
     @FindBy(name = "SORT_CODE")
     public static WebElement inputSortCode;
 
+    @FindBy(name = "RELATIONSHIP_MANAGER")
+    public static WebElement input_Relationship_Manager;
+
     // Buttons
     @FindBy(xpath = "//a[span='Clear']")
     public static WebElement buttonClear;

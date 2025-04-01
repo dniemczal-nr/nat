@@ -69,10 +69,10 @@ public class Hooks extends Common {
     }
 
     public void logout() throws InterruptedException {
-        if (Element.IsDisplayed(By.xpath("//span[contains(text(),'Login authentication failed.')]"))) {
+        if (Element.isDisplayed(By.xpath("//span[contains(text(),'Login authentication failed.')]"))) {
             driver.close();
         }
-        if (Element.IsDisplayed(HomePage.homeButton)) {
+        if (Element.isDisplayed(HomePage.homeButton)) {
             Element.click(HomePage.homeButton, "Home Button");
         }
         WebElement we = driver.findElement(HomePage.userIcon);

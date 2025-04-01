@@ -499,7 +499,7 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement getHeadingText;
 
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]/a")
-    public  static WebElement alertResults;
+    public static WebElement alertResults;
 
     @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')])[1]/a")
     public static WebElement selectAlertId;
@@ -535,6 +535,15 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "//img[@alt='Link Customer']")
     public static WebElement buttonLinkCustomers;
+    @FindBy(xpath = "//span[text()='Assign']")
+    public static WebElement btn_Assign;
+
+    @FindBy(xpath = "//span[contains(@id,'ToBeInvestigated')]")
+    public static WebElement btn_To_Be_Investigated;
+
+
+    @FindBy(xpath = "//img[@alt='Link Customer']")
+    public static WebElement btn_LinkCustomers;
 
     @FindBy(xpath = "//*[contains(@id,'GROUP_ID')]")
     public static WebElement dropdownInGroup;
@@ -544,6 +553,11 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(name = "ALERT_TYPE")
     public static WebElement dropdownAlertType;
+    @FindBy(name = "DOMAIN_ID")
+    public static WebElement dropdown_TypeORSubType;
+
+    @FindBy(name = "ALERT_TYPE")
+    public static WebElement dropdown_Alert_Type;
 
     @FindBy(name = "USER_NAME")
     public static WebElement inputUserName;
@@ -817,4 +831,7 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "(//*[contains(@class,'REASON_RAISED_ON_NAME')])[3]")
     public static WebElement textCounterparty;
 
-}
+
+
+
+    }
