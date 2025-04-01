@@ -29,6 +29,6 @@ Feature: Project Specific - 406 - SOF/SOW - Refer
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user  | status            |
-      | admin | Recommend to Fail |
-      | admin | Referred          |
+      | user  | status                      |
+      | admin | Recommend to Fail (SOF/SOW) |
+      | admin | Referred                    |

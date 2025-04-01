@@ -29,5 +29,5 @@ Feature: Project Specific - 409 - SOF/SOW - Rework
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user  | status            |
-      | admin | Recommend to Pass |
+      | user  | status                      |
+      | admin | Recommend to Pass (SOF/SOW) |

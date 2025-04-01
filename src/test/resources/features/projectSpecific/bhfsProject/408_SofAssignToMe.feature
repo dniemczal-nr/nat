@@ -28,7 +28,7 @@ Feature: Project Specific - 408 - SOF/SOW - Assign to Me
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user  | status            |
-      | admin | New               |
-      | admin | Recommend to Pass |
-      | admin | Recommend to Fail |
+      | user  | status                      |
+      | admin | New                         |
+      | admin | Recommend to Pass (SOF/SOW) |
+      | admin | Recommend to Fail (SOF/SOW) |
