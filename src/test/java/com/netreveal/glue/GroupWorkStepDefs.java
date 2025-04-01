@@ -2230,8 +2230,7 @@ public class GroupWorkStepDefs {
         scenarioDataContainer.putValue("Comment", comment);
         OutcomePage.initOutcomePage()
                 .fillCommentTf(comment)
-                .deselectAddToExclusion()
-                .selectStayOnThisAlertRadio();
+                .deselectAddToExclusion();
     }
 
     @When("I fill and remember Comment on Alert Details Page and get next alert")
