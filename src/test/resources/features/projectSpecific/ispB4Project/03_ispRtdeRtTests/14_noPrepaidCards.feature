@@ -4,7 +4,7 @@
 @IspRtdeRt
 @14noPrepaidCards
 
-Feature: Testing Second level SAR risk scenario
+Feature: Testing Number of prepaid cards Risk scenario
 
   Scenario Outline: I send an OB message and verify Second level SAR risk cdd scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id

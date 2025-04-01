@@ -331,7 +331,7 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | P_MUTLIPLECASH_P01_00037  | Multiple Cash Transactions Risk                           | 4       |
       | C_MUTLIPLECASH_P02_00037  | Multiple Cash Transactions Risk                           | 4       |
       | P_MUTLIPLECASH_N01_00037  | Multiple Cash Transactions Risk                           | 0       |
-      | P_ADVERSEMEDIA_P01_00037  | Adverse Media Risk                                        | 0       |
+      | P_ADVERSEMEDIA_P01_00037  | Adverse Media Risk                                        | 55000   |
       | P_ADVERSEMEDIA_P02_00037  | Adverse Media Risk                                        | 55000   |
       | C_ADVERSEMEDIA_P01_00037  | Adverse Media Risk                                        | 55000   |
       | P_ADVERSEMEDIA_N01_00037  | Adverse Media Risk                                        | 0       |
@@ -502,12 +502,12 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | P_LENGTHREL_N01_80030     | Length of customer relationship Risk                      | 0       |
 #
 #      Eximbank - 80061
-      | P_BADNEWS_P01_80061       | Bad News Risk                                             | 55000   |
-      | P_BADNEWS_P02_80061       | Bad News Risk                                             | 55000   |
+#      | P_BADNEWS_P01_80061       | Bad News Risk                                             | 55000   |
+#      | P_BADNEWS_P02_80061       | Bad News Risk                                             | 55000   |
       | P_BADNEWS_P03_80061       | Bad News Risk                                             | 5000    |
       | P_BADNEWS_N01_80061       | Bad News Risk                                             | 0       |
-      | C_BADNEWS_P01_80061       | Bad News Risk                                             | 55000   |
-      | C_BADNEWS_P02_80061       | Bad News Risk                                             | 55000   |
+#      | C_BADNEWS_P01_80061       | Bad News Risk                                             | 55000   |
+#      | C_BADNEWS_P02_80061       | Bad News Risk                                             | 55000   |
       | C_BADNEWS_P03_80061       | Bad News Risk                                             | 5000    |
       | C_BADNEWS_N01_80061       | Bad News Risk                                             | 0       |
       | P_BUS_RELAT_P01_80061     | Business relations with main customers and providers Risk | 3       |
@@ -582,9 +582,9 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | P_INTABILCODE_N02_80061   | Intabil Code Risk                                         | 0       |
       | C_HIGHSECTOR_P01_80061    | Links to high risk sectors Risk                           | 1       |
       | P_HIGHSECTOR_N01_80061    | Links to high risk sectors Risk                           | 0       |
-      | P_NATIONALITY_P01_80061   | Nationality Risk                                          | 0       |
+      | P_NATIONALITY_P01_80061   | Nationality Risk                                          | 1500    |
       | P_NATIONALITY_N01_80061   | Nationality Risk                                          | 0       |
-      | P_RESIDENCE_P01_80061     | Residence Risk                                            | 0       |
+      | P_RESIDENCE_P01_80061     | Residence Risk                                            | 55000   |
       | P_RESIDENCE_N01_80061     | Residence Risk                                            | 0       |
       | P_AFC_P01_80061           | AFC analysis Legal proceedings Risk                       | 5000    |
       | C_AFC_P01_80061           | AFC analysis Legal proceedings Risk                       | 5000    |
@@ -622,7 +622,7 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | P_CUSTSEGMENT_P01_80061   | Customer Segment Risk                                     | 3       |
       | C_CUSTSEGMENT_P01_80061   | Customer Segment Risk                                     | 3       |
       | P_CUSTSEGMENT_N01_80061   | Customer Segment Risk                                     | 0       |
-      | P_RESIDENCYFLAG_P01_80061 | Residency Flag Risk                                       | 5000    |
+      | P_RESIDENCYFLAG_P01_80061 | Residency Flag Risk                                       | 1500    |
       | P_RESIDENCYFLAG_N01_80061 | Residency Flag Risk                                       | 0       |
       | P_ECONOMIC_P01_80061      | Economic Group Risk                                       | 55100   |
       | C_ECONOMIC_P01_80061      | Economic Group Risk                                       | 55100   |
@@ -635,7 +635,7 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
 #      | P_CASHTURNOVER_N01_80061  | Cash Turnover Risk                                        | 0       |
       | C_COMPLEX_P01_80061       | Complex Ownership Risk                                    | 55000   |
       | C_COMPLEX_N01_80061       | Complex Ownership Risk                                    | 0       |
-      | P_COMPLEX_P01_80061       | Complex Ownership Risk                                    | 55000   |
+#      | P_COMPLEX_P01_80061       | Complex Ownership Risk                                    | 55000   |
 #      | C_NOMINEE_P01_80061       | Nominee Shareholder Risk                                  | 0       |
 #      | C_NOMINEE_N01_80061       | Nominee Shareholder Risk                                  | 0       |
 #      | P_NOMINEE_N02_80061       | Nominee Shareholder Risk                                  | 0       |

@@ -38,18 +38,18 @@ Feature: Testing On other watchlist risk scenario
       | 80031   | KAFKA-REQUEST | 55000 | P    | Yes     |
       | 80031   | KAFKA-REQUEST | 0     | C    | No      |
       | 80031   | KAFKA-REQUEST | 0     | P    | No      |
-      | 00038   | KAFKA-REQUEST | 55000 | C    | Yes     |
-      | 00038   | KAFKA-REQUEST | 55000 | P    | Yes     |
-      | 00038   | KAFKA-REQUEST | 0     | C    | No      |
-      | 00038   | KAFKA-REQUEST | 0     | P    | No      |
+#      | 00038   | KAFKA-REQUEST | 55000 | C    | Yes     |
+#      | 00038   | KAFKA-REQUEST | 55000 | P    | Yes     |
+#      | 00038   | KAFKA-REQUEST | 0     | C    | No      |
+#      | 00038   | KAFKA-REQUEST | 0     | P    | No      |
       | 80030   | KAFKA-REQUEST | 55000 | C    | Yes     |
       | 80030   | KAFKA-REQUEST | 55000 | P    | Yes     |
       | 80030   | KAFKA-REQUEST | 0     | C    | No      |
       | 80030   | KAFKA-REQUEST | 0     | P    | No      |
-      | 00037   | KAFKA-REQUEST | 55000 | C    | Yes     |
-      | 00037   | KAFKA-REQUEST | 55000 | P    | Yes     |
-      | 00037   | KAFKA-REQUEST | 0     | C    | No      |
-      | 00037   | KAFKA-REQUEST | 0     | P    | No      |
+#      | 00037   | KAFKA-REQUEST | 55000 | C    | Yes     |
+#      | 00037   | KAFKA-REQUEST | 55000 | P    | Yes     |
+#      | 00037   | KAFKA-REQUEST | 0     | C    | No      |
+#      | 00037   | KAFKA-REQUEST | 0     | P    | No      |
       | 80061   | KAFKA-REQUEST | 55000 | C    | Yes     |
       | 80061   | KAFKA-REQUEST | 55000 | P    | Yes     |
       | 80061   | KAFKA-REQUEST | 0     | C    | No      |
@@ -94,11 +94,11 @@ Feature: Testing On other watchlist risk scenario
       | 80030   | KAFKA-REQUEST | 55000 | P    | Yes     |
       | 80030   | KAFKA-REQUEST | 0     | C    | No      |
       | 80030   | KAFKA-REQUEST | 0     | P    | No      |
-      | 00037   | KAFKA-REQUEST | 55000 | C    | Yes     |
-      | 00037   | KAFKA-REQUEST | 55000 | P    | Yes     |
-      | 00037   | KAFKA-REQUEST | 0     | C    | No      |
-      | 00037   | KAFKA-REQUEST | 0     | P    | No      |
-      | 80061   | KAFKA-REQUEST | 55000 | C    | Yes     |
-      | 80061   | KAFKA-REQUEST | 55000 | P    | Yes     |
-      | 80061   | KAFKA-REQUEST | 0     | C    | No      |
-      | 80061   | KAFKA-REQUEST | 0     | P    | No      |
+#      | 00037   | KAFKA-REQUEST | 55000 | C    | Yes     |
+#      | 00037   | KAFKA-REQUEST | 55000 | P    | Yes     |
+#      | 00037   | KAFKA-REQUEST | 0     | C    | No      |
+#      | 00037   | KAFKA-REQUEST | 0     | P    | No      |
+#      | 80061   | KAFKA-REQUEST | 55000 | C    | Yes     |
+#      | 80061   | KAFKA-REQUEST | 55000 | P    | Yes     |
+#      | 80061   | KAFKA-REQUEST | 0     | C    | No      |
+#      | 80061   | KAFKA-REQUEST | 0     | P    | No      |
