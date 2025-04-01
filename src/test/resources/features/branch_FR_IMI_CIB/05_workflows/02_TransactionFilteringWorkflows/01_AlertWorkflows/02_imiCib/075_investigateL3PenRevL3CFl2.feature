@@ -23,6 +23,11 @@ Feature: 05 TF Alert IC Workflows - 075 - Investigate L3 on Pending Review L3 (C
       | Active/Inactive | Active                       |
       | Status          | Pending Review L3 (C) (FL 2) |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Investigate L3" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Further investigation required |
@@ -53,6 +58,11 @@ Feature: 05 TF Alert IC Workflows - 075 - Investigate L3 on Pending Review L3 (C
       | Active/Inactive | Active                       |
       | Status          | Pending Review L3 (C) (FL 2) |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Investigate L3" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation AMLO L3"
@@ -75,6 +85,11 @@ Feature: 05 TF Alert IC Workflows - 075 - Investigate L3 on Pending Review L3 (C
       | Active/Inactive | Active                       |
       | Status          | Pending Review L3 (C) (FL 2) |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I assert that "Investigate L3" action is absent or not clickable
 
     Examples:

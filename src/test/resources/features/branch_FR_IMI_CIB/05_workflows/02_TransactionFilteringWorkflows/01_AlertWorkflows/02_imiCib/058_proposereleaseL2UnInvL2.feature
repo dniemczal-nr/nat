@@ -23,6 +23,11 @@ Feature: 05 TF Alert IC Workflows - 058 - Propose Release L2 on Under Investigat
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L2 |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Propose Release L2" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | No Match |
@@ -54,6 +59,11 @@ Feature: 05 TF Alert IC Workflows - 058 - Propose Release L2 on Under Investigat
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L2 |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Propose Release L2" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Release Proposed L2 (M)"
@@ -75,6 +85,11 @@ Feature: 05 TF Alert IC Workflows - 058 - Propose Release L2 on Under Investigat
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L2 |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I assert that "Propose Release L2" action is absent or not clickable
 
     Examples:

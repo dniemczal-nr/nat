@@ -24,7 +24,7 @@ Feature: 05 TF Alert IC Workflows - 018 - Release L1 (S) on Under Investigation 
       | Status          | Under Investigation L1 |
     And I select the first not locked alert on All Alerts Page
     And I remember the TF assigned to and assigned by users
-    And I select all checkboxes in All Matches on TF Alert Details Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
@@ -90,6 +90,11 @@ Feature: 05 TF Alert IC Workflows - 018 - Release L1 (S) on Under Investigation 
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L1 |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I assert that "Release L1 (S)" action is absent or not clickable
 
     Examples:

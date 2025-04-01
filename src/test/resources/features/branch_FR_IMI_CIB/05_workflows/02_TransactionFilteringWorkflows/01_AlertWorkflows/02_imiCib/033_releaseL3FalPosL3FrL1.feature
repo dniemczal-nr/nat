@@ -41,12 +41,12 @@ Feature: 05 TF Alert IC Workflows - 033 - Release L3 on False Positive L3 From L
     And I assert TF alert is assigned to "System User" if was unassigned
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
-      | Test comment              |
-      | Release L3                |
-      | System User               |
-      | False Positive L3 From L1 |
-      | Released L3 From L1 (C)   |
-      | Investigation Needed      |
+      | Test comment                   |
+      | Release L3                     |
+      | System User                    |
+      | False Positive L3 From L1      |
+      | Released L3 From L1 (C)        |
+      | Match Closed as False Positive |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
@@ -90,6 +90,11 @@ Feature: 05 TF Alert IC Workflows - 033 - Release L3 on False Positive L3 From L
       | Active/Inactive | Active                    |
       | Status          | False Positive L3 From L1 |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I assert that "Release L3" action is absent or not clickable
 
     Examples:

@@ -23,6 +23,11 @@ Feature: 05 TF Alert IC Workflows - 029 - Assign To L3 on a To Be Escalated From
       | Active/Inactive | Active                        |
       | Status          | To Be Escalated From L1 To L3 |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Assign to L3" on Alert Details Page TF without remembering the alert ID
     And I search for "0108684_tf_l1_lo%er_maker_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
@@ -56,6 +61,11 @@ Feature: 05 TF Alert IC Workflows - 029 - Assign To L3 on a To Be Escalated From
       | Active/Inactive | Active                        |
       | Status          | To Be Escalated From L1 To L3 |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Assign to L3" on Alert Details Page TF without remembering the alert ID
     And I search for "0108684_tf_l1_lo%er_maker_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
@@ -77,6 +87,11 @@ Feature: 05 TF Alert IC Workflows - 029 - Assign To L3 on a To Be Escalated From
       | Active/Inactive | Active                        |
       | Status          | To Be Escalated From L1 To L3 |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I assert that "Assign to L3" action is absent or not clickable
 
     Examples:

@@ -85,36 +85,44 @@ public class WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection
                 for (int j = 1;
                         j < auditLogRows.size();
                         j++) { // Skip the first row, which is technical
-                    WebElement row = auditLogRows.get(j);
-                    logger.debug("Processing row {}", j);
-                    List<WebElement> cells = row.findElements(By.xpath("./td"));
-                    String date = cells.get(0).getText();
-                    String action = cells.get(1).getText();
-                    String comment = cells.get(2).getText();
-                    String performedBy = cells.get(3).getText();
-                    String fromStatus = cells.get(4).getText();
-                    String toStatus = cells.get(5).getText();
-                    String reason = cells.get(6).getText();
-                    logger.debug(
-                            "Parsed row {}: date={}, action={}, comment={}, performedBy={}, fromStatus={}, toStatus={}, reason={}",
-                            j,
-                            date,
-                            action,
-                            comment,
-                            performedBy,
-                            fromStatus,
-                            toStatus,
-                            reason);
-                    AuditLogEntry entry =
-                            new AuditLogEntry(
-                                    date,
-                                    action,
-                                    comment,
-                                    performedBy,
-                                    fromStatus,
-                                    toStatus,
-                                    reason);
-                    auditLogEntries[j - 1] = entry;
+                    try {
+                        WebElement row = auditLogRows.get(j);
+                        logger.debug("Processing row {}", j);
+                        List<WebElement> cells = row.findElements(By.xpath("./td"));
+                        String date = cells.get(0).getText();
+                        String action = cells.get(1).getText();
+                        String comment = cells.get(2).getText();
+                        String performedBy = cells.get(3).getText();
+                        String fromStatus = cells.get(4).getText();
+                        String toStatus = cells.get(5).getText();
+                        String reason = cells.get(6).getText();
+                        logger.debug(
+                                "Parsed row {}: date={}, action={}, comment={}, performedBy={}, fromStatus={}, toStatus={}, reason={}",
+                                j,
+                                date,
+                                action,
+                                comment,
+                                performedBy,
+                                fromStatus,
+                                toStatus,
+                                reason);
+                        AuditLogEntry entry =
+                                new AuditLogEntry(
+                                        date,
+                                        action,
+                                        comment,
+                                        performedBy,
+                                        fromStatus,
+                                        toStatus,
+                                        reason);
+                        auditLogEntries[j - 1] = entry;
+                    } catch (StaleElementReferenceException e) {
+                        logger.error("Stale element exception while processing row {}", j, e);
+                    } catch (IndexOutOfBoundsException e) {
+                        logger.error("Index out of bounds exception while processing row {}", j, e);
+                    } catch (Exception e) {
+                        logger.error("Exception while processing row {}", j, e);
+                    }
                 }
                 break; // Exit the loop if successful
             } catch (StaleElementReferenceException e) {

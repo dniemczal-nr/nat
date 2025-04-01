@@ -38,6 +38,11 @@ Feature: 05 TF Alert IC Workflows - 043 - Link to Existing Case on Pending L3 Fr
       | Active/Inactive | Active                |
       | Status          | Pending L3 From L1    |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Link to Existing Case" on Alert Details Page TF without remembering the alert ID
     And I am searching for all Cases in status "Under Investigation L2" and type "Transaction Filtering" on All Cases Page
     And I select the first available case on search for cases worfkflow screen
@@ -71,6 +76,11 @@ Feature: 05 TF Alert IC Workflows - 043 - Link to Existing Case on Pending L3 Fr
       | Active/Inactive | Active                |
       | Status          | Pending L3 From L1    |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Link to Existing Case" on Alert Details Page TF without remembering the alert ID
     And I am searching for all Cases in status "Under Investigation L2" and type "Transaction Filtering" on All Cases Page
     And I select the first available case on search for cases worfkflow screen
@@ -95,6 +105,11 @@ Feature: 05 TF Alert IC Workflows - 043 - Link to Existing Case on Pending L3 Fr
       | Active/Inactive | Active                |
       | Status          | Pending L3 From L1    |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on TF Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page TF
+    And I click save in Outcome Window on Alert Details Page TF
     And I assert that "Link to Existing Case" action is absent or not clickable
 
     Examples:

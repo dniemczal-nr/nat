@@ -128,13 +128,12 @@ public class TfAlertsStepDefs {
                 logger.debug(
                         "Checking if actual entry comment contains expected entry comment: {}",
                         expectedEntry.get(0));
-                logger.debug("Actual isEqual: {}", isEqual);
                 isEqual = actualEntry.comment().contains(expectedEntry.get(0));
+                logger.debug("Actual isEqual: {}", isEqual);
             }
             // We then iterate over the rest of the expected entries and check if they are equal to
             // the
             // actual entries.
-            //
             logger.debug(
                     "Checking if actual entry action contains expected entry action: {}",
                     expectedEntry.get(1));

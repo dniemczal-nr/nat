@@ -59,7 +59,7 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
                 Select dropDown = new Select(reasonSelect);
                 int index = 0;
                 for (WebElement option : dropDown.getOptions()) {
-                    if (option.getText().equalsIgnoreCase(reason)) {
+                    if (option.getText().equalsIgnoreCase(reasonfieldValue)) {
                         logger.info("Selecting reason by index: " + index);
                         logger.error("Reason case mismatch. Expected: %s, Actual: %s".formatted(reason, option.getText()));
                         break;
