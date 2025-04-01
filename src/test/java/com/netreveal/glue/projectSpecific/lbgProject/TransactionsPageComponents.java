@@ -106,7 +106,7 @@ public class TransactionsPageComponents extends Common {
             throws InterruptedException {
 
         Element.click(TransactionsPage.buttonClear, "Clear");
-        if (!Element.IsDisplayed(TransactionsPage.tableHeaderOriginator)) {
+        if (!Element.isDisplayed(TransactionsPage.tableHeaderOriginator)) {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxOriginator, "Originator");
         }
@@ -127,7 +127,7 @@ public class TransactionsPageComponents extends Common {
         }
         Element.enterText(TransactionsPage.inputTellerId, "Teller ID", TellerID);
         Element.click(TransactionsPage.buttonSearch, "Search");
-        if (!Element.IsDisplayed(TransactionsPage.tableCellTellerId)) {
+        if (!Element.isDisplayed(TransactionsPage.tableCellTellerId)) {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxTellerId, "Teller ID");
         }
@@ -138,7 +138,7 @@ public class TransactionsPageComponents extends Common {
     @When("^SearchTransactionByBranchID \"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void searchTransactionByBranchID(String AccountNumber, String BranchID) throws InterruptedException {
         Element.click(TransactionsPage.buttonClear, "Clear");
-        if (!Element.IsDisplayed(TransactionsPage.tableHeaderBranchSortCode)) {
+        if (!Element.isDisplayed(TransactionsPage.tableHeaderBranchSortCode)) {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxBranchId, "Branch ID");
         }
@@ -162,7 +162,7 @@ public class TransactionsPageComponents extends Common {
 
         /*
          * if
-         * (Element.IsDisplayed(TransactionsPage.plusbutton_Other_Transaction_Attribute)
+         * (Element.isDisplayed(TransactionsPage.plusbutton_Other_Transaction_Attribute)
          * ) { Element.click(TransactionsPage.plusbutton_Other_Transaction_Attribute,
          * "Other Transaction Attribute plus"); }
          */
@@ -179,7 +179,7 @@ public class TransactionsPageComponents extends Common {
                 TransactionChannel);
 
         Element.click(TransactionsPage.buttonSearch, "Search");
-        if (!Element.IsDisplayed(TransactionsPage.tableCellTransactionChannel)) {
+        if (!Element.isDisplayed(TransactionsPage.tableCellTransactionChannel)) {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxTransactionChannel, "Transaction Channel");
         }
@@ -234,7 +234,7 @@ public class TransactionsPageComponents extends Common {
         Element.click(TransactionsPage.inputOriginalCurrency, "Original Currency");
         Element.click(TransactionsPage.dropdownOriginalCurrencyGbp, "PoundSterling");
         Element.click(TransactionsPage.buttonSearch, "Search");
-        if (!Element.IsDisplayed(TransactionsPage.tableCellCurrencyOrig)) {
+        if (!Element.isDisplayed(TransactionsPage.tableCellCurrencyOrig)) {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxOriginalCurrency, "Original Currency");
         }
@@ -248,7 +248,7 @@ public class TransactionsPageComponents extends Common {
         Element.click(TransactionsPage.buttonClear, "Clear");
         /*
          * if
-         * (Element.IsDisplayed(TransactionsPage.plusbutton_Other_Transaction_Attribute)
+         * (Element.isDisplayed(TransactionsPage.plusbutton_Other_Transaction_Attribute)
          * ) { Element.click(TransactionsPage.plusbutton_Other_Transaction_Attribute,
          * "Other Transaction Attribute plus"); }
          * Element.click(HomePage.button_Refresh1, "Refresh");
@@ -256,16 +256,16 @@ public class TransactionsPageComponents extends Common {
          * AccountNumber); Element.enterText(TransactionsPage.input_Transaction_Status,
          * "Transaction Status", TransactionStatus);
          * Element.click(TransactionsPage.button_Search, "Search"); /*
-         * while(Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+         * while(Element.isDisplayed(AllAlertsPage.popup_processing)) {
          * Element.waitFor(1000); }
          */
-        // if (!Element.IsDisplayed(TransactionsPage.tableCellTransactionStatus)) {
+        // if (!Element.isDisplayed(TransactionsPage.tableCellTransactionStatus)) {
         // Element.click(TransactionsPage.button_plus_minus_columns, "+/- Columns");
         // Element.check(TransactionsPage.checkbox_Transaction_Status, "Transaction
         // Status");
         // }*/
 
-        if (!Element.IsDisplayed(TransactionsPage.tableCellTransactionStatus)) {
+        if (!Element.isDisplayed(TransactionsPage.tableCellTransactionStatus)) {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxTransactionStatus, "Transaction Status");
         }
@@ -283,7 +283,7 @@ public class TransactionsPageComponents extends Common {
     public void searchTransactionByBeneficiaryCustomer(String AccountNumber, String BeneficiaryCustomer)
             throws InterruptedException {
         Element.click(TransactionsPage.buttonClear, "Clear");
-        if (!Element.IsDisplayed(TransactionsPage.tableHeaderBeneficiary)) {
+        if (!Element.isDisplayed(TransactionsPage.tableHeaderBeneficiary)) {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxBeneficiary, "Beneficiary");
         }
@@ -299,7 +299,7 @@ public class TransactionsPageComponents extends Common {
             String TransactionStatus) throws InterruptedException {
         Element.click(TransactionsPage.buttonClear, "Clear");
         Element.enterText(TransactionsPage.inputAccountId, "Account ID", AccountNumber);
-        if (Element.IsDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
+        if (Element.isDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes)) {
             Element.click(TransactionsPage.plusButtonOtherTransactionAttributes, "Other Transaction Attribute plus");
         }
         Element.click(TransactionsPage.buttonSearch, "Search");
@@ -312,7 +312,7 @@ public class TransactionsPageComponents extends Common {
     @When("^SearchTransactionByFirstPartBank \"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void searchTransactionByFirstPartBank(String AccountNumber, String FirstPartyBank)
             throws InterruptedException {
-        if (!Element.IsDisplayed(TransactionsPage.tableHeaderOriginatingBank)) {
+        if (!Element.isDisplayed(TransactionsPage.tableHeaderOriginatingBank)) {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxOriginatingBank, "Orginating Bank");
         }
@@ -332,7 +332,7 @@ public class TransactionsPageComponents extends Common {
     public void SearchTransactionByTransactionDate(String TransactionDate, String AccountNumber) throws ParseException {
         String[] transactionDate = TransactionDate.split("-");
         Element.click(TransactionsPage.buttonSelectView, "View");
-        if (Element.IsDisplayed(TransactionsPage.buttonTransactions)) {
+        if (Element.isDisplayed(TransactionsPage.buttonTransactions)) {
             Element.click(TransactionsPage.buttonTransactions, "Transaction");
         } else {
             Element.click(TransactionsPage.buttonTransactions1, "transaction");
@@ -345,7 +345,7 @@ public class TransactionsPageComponents extends Common {
         }
         Element.javaScriptClick(TransactionsPage.buttonSearch, "Search");
         Element.scrolldown();
-        Reusable.VerifyDatesInSerachResultsTable(TransactionsPage.tableCellPostingDate, TransactionDate,
+        Reusable.verifyDatesInSerachResultsTable(TransactionsPage.tableCellPostingDate, TransactionDate,
                 "Transaction Date", "Transaction");
     }
 
@@ -358,7 +358,7 @@ public class TransactionsPageComponents extends Common {
         Element.enterText(TransactionsPage.inputOriginationFromDate, "Origination From Date ", OriginationDate[0]);
         Element.enterText(TransactionsPage.inputOriginationToDate, "Origination To Date", OriginationDate[1]);
         Element.click(TransactionsPage.buttonSearch, "Search");
-        if (!Element.IsDisplayed(TransactionsPage.tableCellOriginationDate)) {
+        if (!Element.isDisplayed(TransactionsPage.tableCellOriginationDate)) {
             Element.click(TransactionsPage.buttonPlusMinusColumns, "+/- Columns");
             Element.javaScriptClick(TransactionsPage.checkboxOriginationDate, "Origination Date");
         }
@@ -426,8 +426,8 @@ public class TransactionsPageComponents extends Common {
 
     @When("^SelectThreeTransaction$")
     public void SelectThreeTransaction() {
-        List<WebElement> transactionCheckboxList = Element.GetListOfAllElements(CustomersPage.tableColumnCheckBox);
-        List<WebElement> transactionIdList = Element.GetListOfAllElements(TransactionsPage.tableCellTransactionId);
+        List<WebElement> transactionCheckboxList = Element.getListOfAllElements(CustomersPage.tableColumnCheckBox);
+        List<WebElement> transactionIdList = Element.getListOfAllElements(TransactionsPage.tableCellTransactionId);
         Constants.transactions = "";
         for (int i = 0; i < 3; i++) {
             String transactionId = transactionIdList.get(i).getText();
@@ -439,8 +439,8 @@ public class TransactionsPageComponents extends Common {
     @When("^SelectOneTranscation$")
     public void SelectOneTranscation() {
         Element.waitFor(5000);
-        List<WebElement> transactionCheckboxList = Element.GetListOfAllElements(CustomersPage.tableColumnCheckBox);
-        List<WebElement> transactionIdList = Element.GetListOfAllElements(TransactionsPage.tableCellTransactionId);
+        List<WebElement> transactionCheckboxList = Element.getListOfAllElements(CustomersPage.tableColumnCheckBox);
+        List<WebElement> transactionIdList = Element.getListOfAllElements(TransactionsPage.tableCellTransactionId);
         Constants.transactions = "";
         for (int i = 0; i < 1; i++) {
             String transactionId = transactionIdList.get(i).getText();
@@ -877,7 +877,7 @@ public class TransactionsPageComponents extends Common {
     }
 
     @Then("^verify Transation screen is displayed$")
-    public void verifyTransationScreenIsDisplayed() throws Throwable {
+    public void verifyTransationScreenisDisplayed() throws Throwable {
         Element.scrolldown();
         String TransactionID = Element.getText(TransactionsPage.tableCellTransactionId);
         Element.javaScriptClick(TransactionsPage.tableCellTransactionId, "TransactionID");
@@ -923,13 +923,16 @@ public class TransactionsPageComponents extends Common {
             int k = j - 20;
             if (i >= 1 && i <= 20) {
                 Element.click(By.xpath("//a[text()='1']"), "page1");
-                Element.javaScriptClick(By.xpath("(//td/input[@type='checkbox'])[" + i + "]"), "Select Transaction");
+                Element.javaScriptClick(driver.findElement(
+                        By.xpath("(//td/input[@type='checkbox'])[" + i + "]")), "Select Transaction");
             } else if (i >= 21 && i <= 40) {
                 Element.click(By.xpath("//a[text()='2']"), "page2");
-                Element.javaScriptClick(By.xpath("(//td/input[@type='checkbox'])[" + j + "]"), "Select Transaction");
+                Element.javaScriptClick(driver.findElement(
+                        By.xpath("(//td/input[@type='checkbox'])[" + j + "]")), "Select Transaction");
             } else if (i >= 41) {
                 Element.click(By.xpath("//a[text()='3']"), "page3");
-                Element.javaScriptClick(By.xpath("(//td/input[@type='checkbox'])[" + k + "]"), "Select Transaction");
+                Element.javaScriptClick(driver.findElement(
+                        By.xpath("(//td/input[@type='checkbox'])[" + k + "]")), "Select Transaction");
             }
         }
         if (AlertorCase.equalsIgnoreCase("case")) {
@@ -960,21 +963,21 @@ public class TransactionsPageComponents extends Common {
         Element.click(TransactionsPage.buttonClear, "Clear");
         if (TransactionOrCBTransaction.equalsIgnoreCase("Transaction")) {
             Element.click(TransactionsPage.buttonSelectView, "View");
-            if (Element.IsDisplayed(TransactionsPage.buttonTransactions)) {
+            if (Element.isDisplayed(TransactionsPage.buttonTransactions)) {
                 Element.click(TransactionsPage.buttonTransactions, "Transaction");
             } else {
                 Element.click(TransactionsPage.buttonTransactions1, "transaction");
             }
         } else {
             Element.click(TransactionsPage.buttonSelectView, "View");
-            if (Element.IsDisplayed(TransactionsPage.buttonCbTransactions)) {
+            if (Element.isDisplayed(TransactionsPage.buttonCbTransactions)) {
                 Element.click(TransactionsPage.buttonCbTransactions, "CBTransaction");
             } else {
                 Element.click(TransactionsPage.buttonCbTransactions1, "CBtransaction");
             }
         }
         Element.click(TransactionsPage.buttonClear, "Clear");
-        Element.enterText(By.xpath("//input[contains(@name,'TXN_NUM')]"), "ID", ID);
+        Element.enterText(driver.findElement(By.xpath("//input[contains(@name,'TXN_NUM')]")), "ID", ID);
         Element.click(TransactionsPage.buttonSearch, "Search");
         if (Constants.type.equals("")) {
             String TransactionType = Element.getText(TransactionsPage.tableCellTransactionType);
@@ -986,19 +989,19 @@ public class TransactionsPageComponents extends Common {
     public void searchTransactionWithDateRegionSubinstrument() {
         Element.waitFor(2000);
         Element.click(TransactionsPage.buttonClear, "Clear Button");
-        if (Element.IsDisplayed(TransactionsPage.viewCbTransactionsDropdown)) {
+        if (Element.isDisplayed(TransactionsPage.viewCbTransactionsDropdown)) {
             Element.click(TransactionsPage.viewCbTransactionsDropdown, "TransactionID Dropdown");
             Element.waitFor(1000);
             Element.click(TransactionsPage.selectTxn, "TransactionID");
         }
-        if (Element.IsDisplayed(TransactionsPage.transactionsDropdown)) {
+        if (Element.isDisplayed(TransactionsPage.transactionsDropdown)) {
             Element.click(TransactionsPage.transactionsDropdown, "TransactionID Dropdown");
             Element.waitFor(1000);
             Element.click(TransactionsPage.selectTxn, "TransactionID");
         }
         Element.click(TransactionsPage.inputOriginationToDate, "Origination_To_Date");
         Element.click(TransactionsPage.todayButtonCalendar, "Today Button");
-        if (Element.IsDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes1)) {
+        if (Element.isDisplayed(TransactionsPage.plusButtonOtherTransactionAttributes1)) {
             Element.click(TransactionsPage.plusButtonOtherTransactionAttributes1, "Other Transaction Attributes attributes plus button");
         }
         Element.waitFor(1000);
@@ -1009,7 +1012,7 @@ public class TransactionsPageComponents extends Common {
         Element.click(TransactionsPage.lbgSubInstrumentCash, "CASH");
         Element.javaScriptClick(TransactionsPage.buttonSearch, "Search");
         Element.scrolldown();
-        if (Element.IsDisplayed(CustomersPage.errorText)) {
+        if (Element.isDisplayed(CustomersPage.errorText)) {
             fail("Error message displayed for the counterparty search");
         }
     }
@@ -1018,19 +1021,19 @@ public class TransactionsPageComponents extends Common {
     public void searchCBTransactionWithDateCurrency() {
         Element.waitFor(2000);
         Element.click(TransactionsPage.buttonClear, "Clear Button");
-        if (Element.IsDisplayed(TransactionsPage.transactionsDropdown)) {
+        if (Element.isDisplayed(TransactionsPage.transactionsDropdown)) {
             Element.click(TransactionsPage.transactionsDropdown, "TransactionID Dropdown");
             Element.waitFor(1000);
             Element.javaScriptClick(TransactionsPage.selectCbTxn, "CB TransactionID");
         }
-        if (Element.IsDisplayed(TransactionsPage.viewCbTransactionsDropdown)) {
+        if (Element.isDisplayed(TransactionsPage.viewCbTransactionsDropdown)) {
             Element.click(TransactionsPage.viewCbTransactionsDropdown, "TransactionID Dropdown");
             Element.waitFor(1000);
             Element.javaScriptClick(TransactionsPage.selectCbTxn, "CB TransactionID");
         }
         Element.click(TransactionsPage.originationDateTo, "Origination_To_Date");
         Element.click(TransactionsPage.todayButtonCalendar, "Today Button");
-        if (Element.IsDisplayed(TransactionsPage.plusButtonSupplementaryAttributes)) {
+        if (Element.isDisplayed(TransactionsPage.plusButtonSupplementaryAttributes)) {
             Element.click(TransactionsPage.plusButtonSupplementaryAttributes, "Other Transaction Attributes attributes plus button");
         }
         Element.waitFor(1000);
@@ -1038,7 +1041,7 @@ public class TransactionsPageComponents extends Common {
         Element.select(TransactionsPage.selectCurrency, "Currency","Euro");
         Element.javaScriptClick(TransactionsPage.buttonSearch, "Search");
         Element.scrolldown();
-        if (Element.IsDisplayed(CustomersPage.errorText)) {
+        if (Element.isDisplayed(CustomersPage.errorText)) {
             fail("Error message displayed for the counterparty search");
         }
     }
@@ -1077,12 +1080,12 @@ public class TransactionsPageComponents extends Common {
         int i = 1;
         selectTrx(i);
         Element.waitFor(1000);
-        unlocked = Element.IsDisplayed(CustomersPage.lockedCustomerMessage);
+        unlocked = Element.isDisplayed(CustomersPage.lockedCustomerMessage);
         while (unlocked == true) {
             Element.click(AllAlertsPage.buttonBackLink, "Back");
             Element.waitFor(2000);
             selectTrx(i);
-            unlocked = Element.IsDisplayed(CustomersPage.lockedCustomerMessage);
+            unlocked = Element.isDisplayed(CustomersPage.lockedCustomerMessage);
             i++;
         }
     }

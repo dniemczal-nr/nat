@@ -13,6 +13,9 @@ public class HistoricAlertsPage extends CommonNetRevealPage<HomePage> {
     @FindBy(name = "SOURCE_REFERENCE_CHAR")
     public static WebElement inputSourceReference;
 
+    @FindBy(name = "")
+    public static WebElement error;
+
     @FindBy(xpath = "//input[contains(@id,'FID')]")
     public static WebElement inputFid;
 

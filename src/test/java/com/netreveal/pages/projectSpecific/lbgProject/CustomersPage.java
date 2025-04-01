@@ -17,6 +17,12 @@ public class CustomersPage extends CommonNetRevealPage<HomePage> {
     @FindBy(name = "TAX_NUMBER")
     public static WebElement inputTaxNumber;
 
+    @FindBy(name = "")
+    public static WebElement labelCustomerCategory;
+
+    @FindBy(name = "")
+    public static WebElement labelCustomerSummary;
+
     @FindBy(name = "RELATIONSHIP_MANAGER")
     public static WebElement inputRelationshipManager;
 

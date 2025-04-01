@@ -19,6 +19,60 @@ public class TransactionsPage extends CommonNetRevealPage<HomePage> {
     @FindBy(name = "POSTING_DATE_FROM")
     public static WebElement inputTransactionFromDate;
 
+    @FindBy(name = "")
+    public static WebElement tableCellTransactionStatus;
+
+    @FindBy(name = "")
+    public static WebElement tableCellTransactionType;
+
+    @FindBy(name = "")
+    public static WebElement tableCellBaseAmount;
+
+    @FindBy(name = "")
+    public static WebElement tableCellOriginationDate;
+
+    @FindBy(name = "")
+    public static WebElement tableCellPostingDate;
+
+    @FindBy(name = "")
+    public static WebElement tableCellFirstPartyBank;
+
+    @FindBy(name = "")
+    public static WebElement tableHeaderOriginatingBank;
+
+    @FindBy(name = "")
+    public static WebElement tableCellBeneficiaryCustomerName;
+
+    @FindBy(name = "")
+    public static WebElement tableHeaderBeneficiary;
+
+    @FindBy(name = "")
+    public static WebElement tableCellTellerId;
+
+    @FindBy(name = "")
+    public static WebElement tableCellCurrencyOrig;
+
+    @FindBy(name = "")
+    public static WebElement tableCellCreditDebit;
+
+    @FindBy(name = "")
+    public static WebElement tableCellCounterpartyBank;
+
+    @FindBy(name = "")
+    public static WebElement tableCellTransactionChannel;
+
+    @FindBy(name = "")
+    public static WebElement tableCellBranchId;
+
+    @FindBy(name = "")
+    public static WebElement tableHeaderBranchSortCode;
+
+    @FindBy(name = "")
+    public static WebElement tableCellFirstPartyName;
+
+    @FindBy(name = "")
+    public static WebElement tableHeaderOriginator;
+
     @FindBy(name = "POSTING_DATE_TO")
     public static WebElement inputTransactionToDate;
 

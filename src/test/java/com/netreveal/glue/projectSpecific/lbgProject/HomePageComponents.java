@@ -63,7 +63,7 @@ public class HomePageComponents extends Common {
     public static void navigateToGroupWorkAllMinorGroups() {
         Element.click(HomePage.mainMenuIcon, "Menu");
         Element.waitFor(1000);
-        Element.MouseOverForMenu(HomePage.mainMenuGroupWork, "Group Work");
+        Element.mouseOverForMenu(HomePage.mainMenuGroupWork, "Group Work");
         Element.click(HomePage.mainMenuAllMinorGroups, "All Minor Groups");
     }
 
@@ -128,8 +128,8 @@ public class HomePageComponents extends Common {
     public static void navigateToMyWorkMyMinorGroupsCreateMinorGroup() {
         Element.click(HomePage.mainMenuIcon, "Menu");
         Element.waitFor(1000);
-        Element.MouseOverForMenu(HomePage.mainMenuMyWork, "My Work");
-        Element.MouseOverForMenu(HomePage.mainMenuMyMinorGroups, "My Minor Groups");
+        Element.mouseOverForMenu(HomePage.mainMenuMyWork, "My Work");
+        Element.mouseOverForMenu(HomePage.mainMenuMyMinorGroups, "My Minor Groups");
         Element.waitFor(1000);
         Element.click(HomePage.mainMenuCreateMinorGroup, "Create Minor Group");
     }
@@ -193,7 +193,7 @@ public class HomePageComponents extends Common {
 
     @Then("^Logout$")
     public static void logout() throws InterruptedException {
-        if (Element.IsDisplayed(HomePage.homeButton)) {
+        if (Element.isDisplayed(HomePage.homeButton)) {
             Element.click(HomePage.homeButton, "Home Button");
         }
         WebElement we = HomePage.userIcon;
@@ -332,10 +332,10 @@ public class HomePageComponents extends Common {
         Element.click(HomePage.mainMenuIcon, "Menu");
         Element.click(HomePage.mainMenuGroupWork, "Group Work");
         if (Constants.currentUserRole.equalsIgnoreCase("Admin")) {
-            assertTrue(Element.IsDisplayed((HomePage.mainMenuTransactionVolumeAndValues)));
+            assertTrue(Element.isDisplayed((HomePage.mainMenuTransactionVolumeAndValues)));
             Element.click(HomePage.mainMenuTransactionVolumeAndValues, "TransactionVolumeAndValues");
         } else {
-            assertFalse(Element.IsDisplayed(HomePage.mainMenuTransactionVolumeAndValues));
+            assertFalse(Element.isDisplayed(HomePage.mainMenuTransactionVolumeAndValues));
         }
     }
 
@@ -344,7 +344,7 @@ public class HomePageComponents extends Common {
         Element.click(HomePage.mainMenuIcon, "Menu");
         Element.click(HomePage.mainMenuWorkflowConfigurator, "WorkflowConfigurator");
         Element.click(HomePage.mainMenuWorkflows, "WorkFlows");
-        Element.IsDisplayed(WorkflowConfigurator.labelFilter);
+        Element.isDisplayed(WorkflowConfigurator.labelFilter);
     }
 
     @When("^Navigate to administration -> queuing and routing -> manage subscribers$")

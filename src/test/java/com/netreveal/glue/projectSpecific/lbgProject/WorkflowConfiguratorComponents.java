@@ -35,7 +35,7 @@ public class WorkflowConfiguratorComponents extends Common {
         Element.enterText(WorkflowConfigurator.inputElementName, "Elementstatus", elementName);
         Element.click(WorkflowConfigurator.buttonFilter, "Filter");
         Element.click(WorkflowConfigurator.tabStatusCode, "StatusCode");
-        List<WebElement> statusCode = Element.GetListOfAllElements(WorkflowConfigurator.tableStatusCodesCode);
+        List<WebElement> statusCode = Element.getListOfAllElements(WorkflowConfigurator.tableStatusCodesCode);
         Assert.assertTrue(statusCode.size() >= 1);
     }
 
@@ -44,8 +44,9 @@ public class WorkflowConfiguratorComponents extends Common {
     public void verifyStatusCodesAvailable(String statusCode1, String statusCode2, String statusCode3, String statusCode4) throws Throwable {
         Element.click(WorkflowConfigurator.tabStatusCode, "StatusCode");
         WebDriverWait wait = new WebDriverWait(driver, (60));
-        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(WorkflowConfigurator.tableStatusCodesCode));
-        List<WebElement> statusCode = Element.GetListOfAllElements(WorkflowConfigurator.tableStatusCodesCode);
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(getByFromElement(
+                WorkflowConfigurator.tableStatusCodesCode)));
+        List<WebElement> statusCode = Element.getListOfAllElements(WorkflowConfigurator.tableStatusCodesCode);
         String[] expected = { statusCode1, statusCode2, statusCode3, statusCode4 };
         int count = 0;
         for (int i = 0; i < statusCode.size(); i++) {

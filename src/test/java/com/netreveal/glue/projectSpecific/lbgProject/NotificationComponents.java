@@ -47,15 +47,15 @@ public class NotificationComponents {
 
     @Then("^Read notification$")
     public void readNotification() {
-        List<WebElement> notificationTexts = Element.GetListOfAllElements(NotificationPage.tableCellNotificationText);
-        List<WebElement> notificationStatus = Element.GetListOfAllElements(NotificationPage.tableCellStatus);
+        List<WebElement> notificationTexts = Element.getListOfAllElements(NotificationPage.tableCellNotificationText);
+        List<WebElement> notificationStatus = Element.getListOfAllElements(NotificationPage.tableCellStatus);
         for (int i = 0; i < notificationTexts.size(); i++)
         {
             String text = notificationTexts.get(i).getText();
             if (Constants.notificationMessage.equals(text))
             {
                 Element.javaScriptClickWebElement(notificationTexts.get(i), "Notification text:" + text);
-                notificationStatus = Element.GetListOfAllElements(NotificationPage.tableCellStatus);
+                notificationStatus = Element.getListOfAllElements(NotificationPage.tableCellStatus);
                 String status = notificationStatus.get(i).getText();
                 if (status.equals("Read"))
                 {
@@ -71,15 +71,15 @@ public class NotificationComponents {
     @Then("^Mark notification as unread$")
     public void markNotificationAsUnread()
     {
-        List<WebElement> notificationTexts = Element.GetListOfAllElements(NotificationPage.tableCellNotificationText);
-        List<WebElement> notificationStatus = Element.GetListOfAllElements(NotificationPage.tableCellStatus);
+        List<WebElement> notificationTexts = Element.getListOfAllElements(NotificationPage.tableCellNotificationText);
+        List<WebElement> notificationStatus = Element.getListOfAllElements(NotificationPage.tableCellStatus);
         for (int i = 0; i < notificationTexts.size(); i++)
         {
             String text = notificationTexts.get(i).getText();
             if (Constants.notificationMessage.equals(text))
             {
                 Element.javaScriptClickWebElement(notificationTexts.get(i), "Notification text:" + text);
-                notificationStatus = Element.GetListOfAllElements(NotificationPage.tableCellStatus);
+                notificationStatus = Element.getListOfAllElements(NotificationPage.tableCellStatus);
                 String status = notificationStatus.get(i).getText();
                 if (status.equals("Read"))
                 {
@@ -88,7 +88,7 @@ public class NotificationComponents {
                     fail("Notification not Marked as Read");
                 }
                 Element.click(NotificationPage.buttonMarkAsUnread, "Mark As Unread");
-                notificationStatus = Element.GetListOfAllElements(NotificationPage.tableCellStatus);
+                notificationStatus = Element.getListOfAllElements(NotificationPage.tableCellStatus);
                 status = notificationStatus.get(i).getText();
                 if (status.equals("Unread"))
                 {

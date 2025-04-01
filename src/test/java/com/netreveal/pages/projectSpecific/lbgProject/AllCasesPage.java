@@ -11,6 +11,9 @@ public class AllCasesPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//input[@name='CASE_IDENTIFIER']")
     public static WebElement inputCaseId;
 
+    @FindBy(xpath = "")
+    public static WebElement imgButtonLinkCaseToAnotherCase;
+
     @FindBy(name = "NAME")
     public static WebElement inputCaseName;
 

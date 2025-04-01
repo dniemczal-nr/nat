@@ -17,6 +17,45 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement alertId;
 
     @FindBy(xpath = "")
+    public static WebElement buttonUpdateFmBookEntity;
+
+    @FindBy(xpath = "")
+    public static WebElement dropdownReasonSelected;
+
+    @FindBy(xpath = "")
+    public static WebElement valueFmBookEntity;
+
+    @FindBy(xpath = "")
+    public static WebElement textFmBookEntity;
+
+    @FindBy(xpath = "")
+    public static WebElement tableCellTradeId;
+
+    @FindBy(xpath = "")
+    public static WebElement valueTradeId;
+
+    @FindBy(xpath = "")
+    public static WebElement valueCaseId;
+
+    @FindBy(xpath = "")
+    public static WebElement imgButtonLinkCurrentAlert;
+
+    @FindBy(xpath = "")
+    public static WebElement fmBookEntityAction;
+
+    @FindBy(xpath = "")
+    public static WebElement linkToolbarCaseId;
+
+    @FindBy(xpath = "")
+    public static WebElement buttonInfoReceived;
+
+    @FindBy(xpath = "")
+    public static WebElement buttonQaCompleted;
+
+    @FindBy(xpath = "")
+    public static WebElement tableCellAssociatedPartyName;
+
+    @FindBy(xpath = "")
     public static WebElement labelAlertReason;
 
     @FindBy(xpath = "")

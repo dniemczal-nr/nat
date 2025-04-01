@@ -505,8 +505,8 @@ public class LoginStepDefs extends Common {
         Thread.sleep(3000);
         driver.get("http://wcsduv028c.machine.test.group:10000/netreveal/loginPerform.do");
         Thread.sleep(6000);
-        driver.findElement(LoginPage.username).sendKeys("TMUL2CL1");
-        driver.findElement(LoginPage.password).sendKeys("Systest@2");
+        LoginPage.username.sendKeys("TMUL2CL1");
+        LoginPage.password.sendKeys("Systest@2");
         driver.findElement(By.xpath("//*[@id='loginForm']/button")).click();
     }
 
@@ -523,8 +523,8 @@ public class LoginStepDefs extends Common {
         while (true) {
             try {
                 visibilityOfElement(LoginPage.username);
-                driver.findElement(LoginPage.username).sendKeys("lbgdev");
-                driver.findElement(LoginPage.password).sendKeys("Password1");
+                LoginPage.username.sendKeys("lbgdev");
+                LoginPage.password.sendKeys("Password1");
                 driver.findElement(By.xpath("//*[@id='loginForm']/button")).click();
                 break;
             } catch (Exception e) {
@@ -547,8 +547,8 @@ public class LoginStepDefs extends Common {
         while (true) {
             try {
                 visibilityOfElement(LoginPage.username);
-                driver.findElement(LoginPage.username).sendKeys("hrcmukhybrid");
-                driver.findElement(LoginPage.password).sendKeys("Password1");
+                LoginPage.username.sendKeys("hrcmukhybrid");
+                LoginPage.password.sendKeys("Password1");
                 driver.findElement(By.xpath("//*[@id='loginForm']/button")).click();
                 break;
             } catch (Exception e) {
@@ -572,8 +572,8 @@ public class LoginStepDefs extends Common {
         while (true) {
             try {
                 visibilityOfElement(LoginPage.username);
-                driver.findElement(LoginPage.username).sendKeys("lbgbasichybrid");
-                driver.findElement(LoginPage.password).sendKeys("Password1");
+                LoginPage.username.sendKeys("lbgbasichybrid");
+                LoginPage.password.sendKeys("Password1");
                 driver.findElement(By.xpath("//*[@id='loginForm']/button")).click();
                 break;
             } catch (Exception e) {
@@ -591,7 +591,7 @@ public class LoginStepDefs extends Common {
         driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);
         driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
         driver.get(url);
-        Element.Wait(LoginPage.username);
+        Element.wait(LoginPage.username);
         while (true) {
             try {
                 visibilityOfElement(LoginPage.username);

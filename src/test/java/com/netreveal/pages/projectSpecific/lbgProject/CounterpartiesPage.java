@@ -15,6 +15,9 @@ public class CounterpartiesPage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "LBG_EIM_SearchCounterparties__EIM_Counterparty_Name_1")
     public static WebElement inputCounterpartyName;
 
+    @FindBy(id = "")
+    public static WebElement tabTwelveMonthDashboard;
+
     @FindBy(xpath = "//p[@id='ab-notification-description']")
     public static WebElement labelMessage;
 

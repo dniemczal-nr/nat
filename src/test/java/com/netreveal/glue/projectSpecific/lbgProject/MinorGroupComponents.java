@@ -20,7 +20,7 @@ public class MinorGroupComponents extends Common {
         String groupName = "";
         if (Constants.currentUserRole.equals("InvestigatorL2UK") || Constants.currentUserRole.equals("SupervisorUK") || Constants.currentUserRole.equals("FrontLineManagerUK"))
         {
-            if (Element.IsDisplayed(MinorGroupPage.buttonSaveDisabled))
+            if (Element.isDisplayed(MinorGroupPage.buttonSaveDisabled))
             {
                 Allure.step("Mininor group creation Save button disabled for the user");
             } else {
@@ -37,7 +37,7 @@ public class MinorGroupComponents extends Common {
 
     @Then("^Assign minor group$")
     public static void assignMinorGroup() throws InterruptedException {
-        if (Element.IsDisplayed(MinorGroupPage.buttonAssign) ) {
+        if (Element.isDisplayed(MinorGroupPage.buttonAssign) ) {
             fail("Assign button is available to the user");
         } else {
             Allure.step("No Assign button is available to the user");
@@ -69,8 +69,8 @@ public class MinorGroupComponents extends Common {
 
     @Then("^Assign minor group mass action$")
     public static void assignMinorGroupMassAction() throws InterruptedException {
-        if (Element.IsDisplayed(MinorGroupPage.buttonMassAssign) ) {
-            if (!Element.IsDisplayed(MinorGroupPage.buttonMassAssignDisabled) ) {
+        if (Element.isDisplayed(MinorGroupPage.buttonMassAssign) ) {
+            if (!Element.isDisplayed(MinorGroupPage.buttonMassAssignDisabled) ) {
                 fail("Assign button is available to the user");
             } else {
                 Allure.step("Assign is disabled for the user");

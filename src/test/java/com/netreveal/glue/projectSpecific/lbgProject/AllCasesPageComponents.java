@@ -987,7 +987,7 @@ public class AllCasesPageComponents extends Common {
         if (!Element.isDisplayed(AllAlertsPage.tableCellAssociatedPartyName)) {
             linkAssociatedPartyToCase("TestAuto", "AP4", "CFG-20009 - Workflow action completed.");
         }
-        List<WebElement> customerList = Element.GetListOfAllElements(AllAlertsPage.tableCellAssociatedPartyName);
+        List<WebElement> customerList = Element.getListOfAllElements(AllAlertsPage.tableCellAssociatedPartyName);
         for (int i = 0; i < customerList.size(); i++) {
             List<WebElement> customerLists = Element
                     .getListOfAllElements(AllCasesPage.tableCellAssociatedPartyUnlink);
@@ -1531,7 +1531,7 @@ public class AllCasesPageComponents extends Common {
         Constants.notificationMessage = "";
         Constants.notificationMessage = "Testing Task Reminder" + System.currentTimeMillis();
         Element.enterText(TaskPage.textAreaDescription, "Desctiption", Constants.notificationMessage);
-        Element.enterText(TaskPage.inputDueDate, "Due Date", Get.Get15minsReminderTime());
+        Element.enterText(TaskPage.inputDueDate, "Due Date", Get.get15MinsReminderTime());
         Element.select(TaskPage.dropdownReminder, "Reminder", "15 minutes");
         Element.click(TaskPage.buttonSave, "Save");
         Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", successMessage);
@@ -1669,9 +1669,9 @@ public class AllCasesPageComponents extends Common {
                 || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
             Actions action = new Actions(driver);
             JavascriptExecutor je = (JavascriptExecutor) driver;
-            WebElement element = driver.findElement(AllCasesPage.tabCaseKeyActions);
+            WebElement element = AllCasesPage.tabCaseKeyActions;
             je.executeScript("arguments[0].scrollIntoView(true);", element);
-            WebElement collapsibleButton = driver.findElement(AllCasesPage.tabCaseKeyActions);
+            WebElement collapsibleButton = AllCasesPage.tabCaseKeyActions;
             action.moveToElement(collapsibleButton).build().perform();
             Element.click(AllCasesPage.buttonMoveToPending, "Move To Pending");
             Element.enterText(AllCasesPage.textAreaCommentCloseCase, "Comment", "Test Comments");
@@ -1770,7 +1770,7 @@ public class AllCasesPageComponents extends Common {
                 fail("Task not unlinked successfully.");
             }
         } else {
-            String value = driver.findElement(AllCasesPage.tableCellUnlink).getAttribute("class");
+            String value = AllCasesPage.tableCellUnlink.getAttribute("class");
             if (value.contains("disable")) {
                 Allure.step("Unlink icon disable");
             } else {
@@ -1814,7 +1814,7 @@ public class AllCasesPageComponents extends Common {
             reopenCase("Additional Information Received From Business", "CFG-20009 - Workflow action completed.");
         }
         Actions action = new Actions(driver);
-        WebElement collapsibleButton = driver.findElement(AllCasesPage.tabCaseKeyActions);
+        WebElement collapsibleButton = AllCasesPage.tabCaseKeyActions;
         action.moveToElement(collapsibleButton).perform();
         Element.click(AllCasesPage.buttonClose, "Close");
         Element.select(AllCasesPage.dropdownReason, "Reason", caseClosingReason);
@@ -1863,7 +1863,7 @@ public class AllCasesPageComponents extends Common {
             reopenCase("Additional Information Received From Business", "CFG-20009 - Workflow action completed.");
         }
         Actions action = new Actions(driver);
-        WebElement collapsibleButton = driver.findElement(AllCasesPage.tabCaseKeyActions);
+        WebElement collapsibleButton = AllCasesPage.tabCaseKeyActions;
         action.moveToElement(collapsibleButton).perform();
         Element.click(AllCasesPage.buttonClose, "Close");
         Element.select(AllCasesPage.dropdownReason, "Reason", caseClosingReason);
@@ -1884,7 +1884,7 @@ public class AllCasesPageComponents extends Common {
         String caseStatus = Element.getText(AllCasesPage.labelKeyActionCaseStatus).split(":")[0];
         Thread.sleep(2000);
         Actions action = new Actions(driver);
-        WebElement collapsibleButton = driver.findElement(AllCasesPage.tabCaseKeyActions);
+        WebElement collapsibleButton = AllCasesPage.tabCaseKeyActions;
         action.moveToElement(collapsibleButton).perform();
         Element.click(AllCasesPage.buttonClose, "Close");
         Element.select(AllCasesPage.dropdownReason, "Reason", caseClosingReason);
@@ -1909,7 +1909,7 @@ public class AllCasesPageComponents extends Common {
             reopenCase("Additional Information Received From Business", "CFG-20009 - Workflow action completed.");
         }
         Actions action = new Actions(driver);
-        WebElement collapsibleButton = driver.findElement(AllCasesPage.tabCaseKeyActions);
+        WebElement collapsibleButton = AllCasesPage.tabCaseKeyActions;
         action.moveToElement(collapsibleButton).perform();
         Element.click(AllCasesPage.buttonRequestClose, "Request Close");
         Element.enterText(AllAlertsPage.inputUserName, "User Name", name);
@@ -1935,7 +1935,7 @@ public class AllCasesPageComponents extends Common {
         }
         status = Element.getText(AllCasesPage.labelKeyActionCaseStatus).split(":")[0];
         Actions action = new Actions(driver);
-        WebElement collapsibleButton = driver.findElement(AllCasesPage.tabCaseKeyActions);
+        WebElement collapsibleButton = AllCasesPage.tabCaseKeyActions;
         action.moveToElement(collapsibleButton).build().perform();
         Element.click(AllCasesPage.buttonReopen, "Re-Open");
         Element.select(AllCasesPage.dropdownReason, "Reason", caseReopenReason);
@@ -2040,7 +2040,7 @@ public class AllCasesPageComponents extends Common {
             return;
         } else {
             Actions action = new Actions(driver);
-            WebElement collapsibleButton = driver.findElement(AllCasesPage.tabCaseKeyActions);
+            WebElement collapsibleButton = AllCasesPage.tabCaseKeyActions;
             action.moveToElement(collapsibleButton).build().perform();
             Element.click(AllCasesPage.buttonLinkToNewMinorGroup, "Link to a New Minor Group");
             String groupName = MinorGroupComponents.createMinorGroupAndVerify("CFG-20009 - Workflow action completed.");
@@ -2312,11 +2312,11 @@ public class AllCasesPageComponents extends Common {
             Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", successMessage);
             Element.click(AllCasesPage.imgButtonEntitiesDropdown, "Entities Tab");
             Element.click(AllCasesPage.listDropdownMinorGroups, "Minor Groups");
-            List<WebElement> minorGroupName = Element.getListOfAllElements(AllCasesPage.tableCellMinorGroupName);
+            List<WebElement> minorGroupNameTemp = Element.getListOfAllElements(AllCasesPage.tableCellMinorGroupName);
             boolean found = false;
-            for (int i = 0; i < minorGroupName.size(); i++) {
-                String actualMinorGroupName = minorGroupName.get(i).getText();
-                if (actualMinorGroupName.equals(minorGroupName)) {
+            for (int i = 0; i < minorGroupNameTemp.size(); i++) {
+                String actualMinorGroupName = minorGroupNameTemp.get(i).getText();
+                if (actualMinorGroupName.equals(minorGroupNameTemp)) {
                     Allure.step("Minor group Linked successfully.");
                     found = true;
                     break;
@@ -2431,7 +2431,7 @@ public class AllCasesPageComponents extends Common {
             while (Element.isDisplayed(AllAlertsPage.popupProcessing)) {
                 Element.waitFor(500);
             }
-            Element.verifyText(AccountsPage.tableCellAccountId, "Account ID", accounts[i]);
+            Element.verifyText(driver.findElement(AccountsPage.tableCellAccountId), "Account ID", accounts[i]);
         }
     }
 
@@ -2702,7 +2702,7 @@ public class AllCasesPageComponents extends Common {
 
     @Then("^Verify email \"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void verifyEmail(String name, String customerName) {
-        List<WebElement> emailTable = driver.findElements(getByFromElement(AllCasesPage.tableCellEmailAuthor);
+        List<WebElement> emailTable = driver.findElements(getByFromElement(AllCasesPage.tableCellEmailAuthor));
         boolean outboundAuthorFound = false;
         for (int j = 0; j < 2; j++) {
             String author = emailTable.get(j).getText();
@@ -2718,7 +2718,7 @@ public class AllCasesPageComponents extends Common {
         }
         Element.waitFor(60000);
         Element.click(AllCasesPage.imgButtonRefresh, "Refresh");
-        List<WebElement> emailTable1 = driver.findElements(getByFromElement(AllCasesPage.tableCellEmailAuthor);
+        List<WebElement> emailTable1 = driver.findElements(getByFromElement(AllCasesPage.tableCellEmailAuthor));
         boolean inboundAuthorFound = false;
         for (int j = 0; j < 2; j++) {
             String author = emailTable1.get(j).getText();
@@ -2757,7 +2757,7 @@ public class AllCasesPageComponents extends Common {
         Constants.caseId = "";
         for (int i = 0; i < alternateIdentifier.size(); i++) {
             String caseAltId = alternateIdentifier.get(i).getText();
-            String caseName = caseName.get(i).getText();
+            String caseNameTemp = caseName.get(i).getText();
             if (caseAltId.startsWith("Auto Case")) {
                 String CaseID = caseId.get(i).getText();
                 Constants.caseId = Constants.caseId + CaseID + ",";
@@ -2784,7 +2784,7 @@ public class AllCasesPageComponents extends Common {
                 if (!Element.getText(AllCasesPage.tableColumnStatus).equalsIgnoreCase("Closed")) {
                     Element.click(AllCasesPage.tableColumnCaseId, "Case ID");
                     Actions action = new Actions(driver);
-                    WebElement collapsibleButton = driver.findElement(AllCasesPage.tabCaseKeyActions);
+                    WebElement collapsibleButton = AllCasesPage.tabCaseKeyActions;
                     action.moveToElement(collapsibleButton).perform();
                     Element.click(AllCasesPage.buttonClose, "Close");
                     Element.select(AllCasesPage.dropdownReason, "Reason", "Investigation Complete");
@@ -2902,7 +2902,8 @@ public class AllCasesPageComponents extends Common {
             }
             if ((status.equals("Consent")) && (!val)) {
                 Constants.caseId = caseId.get(i).getText();
-                Element.javaScriptClick((By.xpath("//*[@role='row'][" + (i + 1) + " ]//a")),
+                Element.javaScriptClick(driver.findElement(
+                        By.xpath("//*[@role='row'][" + (i + 1) + " ]//a")),
                         "Case ID " + Constants.caseId);
                 break;
             }
@@ -2935,7 +2936,8 @@ public class AllCasesPageComponents extends Common {
             }
             if ((!status.equals("Consent")) && (!status.equals("")) && (!val)) {
                 Constants.caseId = caseId.get(i).getText();
-                Element.javaScriptClick((By.xpath("//*[@role='row'][" + (i + 1) + " ]//a")),
+                Element.javaScriptClick(driver.findElement(
+                        By.xpath("//*[@role='row'][" + (i + 1) + " ]//a")),
                         "Case ID " + Constants.caseId);
                 break;
             }
@@ -2952,7 +2954,7 @@ public class AllCasesPageComponents extends Common {
         Element.click(AllCasesPage.clearButton, "Clear button");
         Element.enterText(AllCasesPage.inputCaseId, "Case ID", Constants.caseId);
         Element.click(AllCasesPage.searchButton, "Search");
-        verifySearchResultsInTable(AllCasesPage.tableColumnCaseId, Constants.caseId, "Case ID");
+        verifySearchResultsInTable(getByFromElement(AllCasesPage.tableColumnCaseId), Constants.caseId, "Case ID");
         List<WebElement> consentStatus = Element.getListOfAllElements(AllCasesPage.tableCellCaseConsentStatus);
         for (int i = 0; i < consentStatus.size(); i++) {
             String status1 = consentStatus.get(i).getText();
@@ -2999,23 +3001,29 @@ public class AllCasesPageComponents extends Common {
     public void updatePepAndPepTypeValuesOfAssociatedParty() throws Throwable {
         for (int i = 1; i <= 2; i++) {
             Element.scrolldown();
-            Element.click(By.xpath("(//td[@class='ASSOCIATED_PARTY_NAME sorting_1']//a)[" + i + "]"), "customer");
+            Element.click(By.xpath(
+                    "(//td[@class='ASSOCIATED_PARTY_NAME sorting_1']//a)[" + i + "]"), "customer");
             Element.click(AllDisclosuresPage.editPep, "Edit");
             Element.scrolldown();
             if (i == 1) {
-                Element.select(By.xpath("//select[@name='ASSOC_PARTY_PEP_FLAG']"), "PEP", "Yes");
-                Element.select(By.xpath("//select[@name='ASSOC_PARTY_PEP_TYPE']"), "PEPType", "Domestic");
+                Element.select(driver.findElement(
+                        By.xpath("//select[@name='ASSOC_PARTY_PEP_FLAG']")), "PEP", "Yes");
+                Element.select(driver.findElement(
+                        By.xpath("//select[@name='ASSOC_PARTY_PEP_TYPE']")), "PEPType", "Domestic");
                 Element.click(By.xpath("(//span[contains(text(),'Save')])[2]"), "Save");
                 Element.click(AllDisclosuresPage.editPep, "Edit");
-                String selectedPepFlagText = driver.findElement(By.xpath("//select[@name='ASSOC_PARTY_PEP_FLAG']//option[@selected]"))
+                String selectedPepFlagText = driver.findElement(
+                        By.xpath("//select[@name='ASSOC_PARTY_PEP_FLAG']//option[@selected]"))
                         .getText();
                 Constants.pep = selectedPepFlagText;
                 Constants.pepType = "Domestic";
                 Element.click(AllCasesPage.buttonCancel, "Cancel");
                 Element.click(AllCasesPage.buttonBack, "back");
             } else if (i == 2) {
-                Element.select(By.xpath("//select[@name='ASSOC_PARTY_PEP_FLAG']"), "PEP", "Yes");
-                Element.select(By.xpath("//select[@name='ASSOC_PARTY_PEP_TYPE']"), "PEPType", "Overseas");
+                Element.select(driver.findElement(
+                        By.xpath("//select[@name='ASSOC_PARTY_PEP_FLAG']")), "PEP", "Yes");
+                Element.select(driver.findElement(
+                        By.xpath("//select[@name='ASSOC_PARTY_PEP_TYPE']")), "PEPType", "Overseas");
                 Element.click(By.xpath("(//span[contains(text(),'Save')])[2]"), "Save");
                 Element.click(AllDisclosuresPage.editPep, "Edit");
                 String selectedPepFlagText1 = driver.findElement(By.xpath("//select[@name='ASSOC_PARTY_PEP_FLAG']//option[@selected]"))
@@ -3562,7 +3570,7 @@ public class AllCasesPageComponents extends Common {
     @Then("^Link to existing case \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
     public void linkToExistingCase(String caseId, String typeSubType, String successMessage) throws Throwable {
         Element.click(AllAlertsPage.buttonLinkToExistingCase, "Link To Existing Case");
-        Element.Wait(AllCasesPage.inputCaseId);
+        Element.wait(AllCasesPage.inputCaseId);
         Element.enterText(AllCasesPage.inputCaseId, "case id", caseId);
         Element.select(AllCasesPage.dropdownTypeSubType, "Type_Sub_Type", typeSubType);
         Element.click(AllAlertsPage.buttonSearch, "search");
@@ -3766,7 +3774,8 @@ public class AllCasesPageComponents extends Common {
         Element.scrolldown();
         String[] columnArray = column.split(",");
         List<String> columnHeader = new ArrayList<>(Arrays.asList(columnArray));
-        List<WebElement> getColumnHeader = driver.findElements(By.xpath(AllDisclosuresPage.getAuditLogColumnHeader));
+        List<WebElement> getColumnHeader = driver.findElements(
+                getByFromElement(AllDisclosuresPage.getAuditLogColumnHeader));
         List<String> getColumnHeaderText = new ArrayList<String>();
         for (WebElement getName : getColumnHeader) {
             String name = getName.getText().split("&")[0];
@@ -3905,7 +3914,7 @@ public class AllCasesPageComponents extends Common {
         Element.scrolldown();
         String[] columnArray = column.split(",");
         List<String> columnHeader = new ArrayList<>(Arrays.asList(columnArray));
-        List<WebElement> getColumnHeader = driver.findElements(By.xpath(AllDisclosuresPage.getAuditLogColumnHeader));
+        List<WebElement> getColumnHeader = driver.findElements(getByFromElement(AllDisclosuresPage.getAuditLogColumnHeader));
         List<String> getColumnHeaderText = new ArrayList<String>();
         for (WebElement getName : getColumnHeader) {
             String name = getName.getText().split("&")[0];
@@ -4092,7 +4101,7 @@ public class AllCasesPageComponents extends Common {
     public void verifyReasonDropdown(String keyAction) {
         if (keyAction.equalsIgnoreCase("Pending")) {
             String expected = "5 Days - Core Investigations ACU Chaser,10 Days - Pending Sign Off,10 Days - Core Investigations Pending Further Info,15 Days - Core Investigations Pending KYC/KYB,3 Months - Quarterly Review,6 Months - Half Yearly Review";
-            List<WebElement> actual = driver.findElements(By.xpath(AllDisclosuresPage.getPendingActionDD));
+            List<WebElement> actual = driver.findElements(getByFromElement(AllDisclosuresPage.getPendingActionDD));
             List<String> actualList = new ArrayList<String>();
             for (WebElement element : actual) {
                 actualList.add(Element.getText(element).replaceAll("\\s", ""));
@@ -4113,7 +4122,7 @@ public class AllCasesPageComponents extends Common {
     public void verifyCategoryDropDown(String keyAction) {
         if (keyAction.equalsIgnoreCase("Pending")) {
             String expected = "Ad-hoc referral,Adverse Media,Business Banking referral,Business Through Personal,CPO referral,Commercial Referral,GFIU referral,Multiple Instances of Concern (MIOC),Sanctions,Single Instance of Concern";
-            List<WebElement> actual = driver.findElements(By.xpath(AllDisclosuresPage.getPendingActionDD));
+            List<WebElement> actual = driver.findElements(getByFromElement(AllDisclosuresPage.getPendingActionDD));
             List<String> actualList = new ArrayList<String>();
             for (WebElement element : actual) {
                 actualList.add(Element.getText(element).replaceAll("\\s", ""));

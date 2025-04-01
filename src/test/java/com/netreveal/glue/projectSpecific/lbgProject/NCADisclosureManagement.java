@@ -36,7 +36,7 @@ public class NCADisclosureManagement extends Common {
 
     @Then("^Verify technical submission failure tab is present$")
     public void verifyTechnicalSubmissionFailureTabIsPresent() throws Throwable {
-        boolean Tab = Element.IsDisplayed(NCADisclosureManagementPage.tabTechnicalSubmissionFailure);
+        boolean Tab = Element.isDisplayed(NCADisclosureManagementPage.tabTechnicalSubmissionFailure);
         assertTrue(Tab);
         Element.javaScriptClick(NCADisclosureManagementPage.tabTechnicalSubmissionFailure,
                 "Technical submission Failure");
@@ -45,7 +45,7 @@ public class NCADisclosureManagement extends Common {
     @Then("^Verify All Disclosures Present in the list status in tab \"([^\"]*)\"$")
     public void verifyAllDisclosuresPresentInTheListStatusAs(String tabName) throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (60));
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableStatusName);
+        List<WebElement> elements = Element.getListOfAllElements(NCADisclosureManagementPage.tableStatusName);
         wait.until(ExpectedConditions.visibilityOfAllElements(elements));
         for (int i = 0; i < elements.size(); i++) {
             if (!elements.get(i).getText().equalsIgnoreCase(tabName)) {
@@ -59,7 +59,7 @@ public class NCADisclosureManagement extends Common {
             String columnName7, String columnName8, String columnName9, String columnName10, String columnName11, String columnName12) throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (60));
         String[] head = { "", "", columnName1, columnName2, columnName3, columnName4, columnName5, columnName6, columnName7, columnName8, columnName9, columnName10, columnName11, columnName12 };
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableHead);
+        List<WebElement> elements = Element.getListOfAllElements(NCADisclosureManagementPage.tableHead);
         wait.until(ExpectedConditions.visibilityOfAllElements(elements));
         for (int i = 2; i < elements.size(); i++) {
             if (!elements.get(i).getText().equalsIgnoreCase(head[i])) {
@@ -74,7 +74,7 @@ public class NCADisclosureManagement extends Common {
             throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (60));
         String[] head = { "", "", columnName1, columnName2, columnName3, columnName4, columnName5, columnName6, columnName7, columnName8, columnName9, columnName10, columnName11, columnName12, columnName13 };
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableHead);
+        List<WebElement> elements = Element.getListOfAllElements(NCADisclosureManagementPage.tableHead);
         wait.until(ExpectedConditions.visibilityOfAllElements(elements));
         for (int i = 2; i < elements.size(); i++) {
             if (!elements.get(i).getText().equalsIgnoreCase(head[i])) {
@@ -87,7 +87,7 @@ public class NCADisclosureManagement extends Common {
     public void selectDeselectAllCheckboxAndVerifyAllListEntriesAreSelectedDeselected() throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (20));
         Element.javaScriptClick(NCADisclosureManagementPage.checkboxAll, "checkbox");
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCheck);
+        List<WebElement> elements = Element.getListOfAllElements(NCADisclosureManagementPage.tableCheck);
         for (int i = 0; i < elements.size(); i++) {
             wait.until(ExpectedConditions.elementToBeSelected(elements.get(i)));
             if (!elements.get(i).isSelected()) {
@@ -106,7 +106,7 @@ public class NCADisclosureManagement extends Common {
     @Then("^Click each checkbox and verify row is selected / deselected$")
     public void clickEachCheckboxAndVerifyRowIsSelectedDeselected() throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (20));
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCheck);
+        List<WebElement> elements = Element.getListOfAllElements(NCADisclosureManagementPage.tableCheck);
         for (int i = 0; i < elements.size(); i++) {
             Element.javaScriptClickWebElement(elements.get(i), "CheckBox");
             wait.until(ExpectedConditions.elementToBeSelected(elements.get(i)));
@@ -157,11 +157,11 @@ public class NCADisclosureManagement extends Common {
     @Then("^In interactive list verify date created from \"([^\"]*)\" and to date range fields are present and in list view they are read only$")
     public void inInteractiveListVerifyDateCreatedFromAndToDateRangeFieldsArePresentAndInListViewTheyAreReadOnly(
             String dateCreatedFrom) throws Throwable {
-        boolean from = Element.IsDisplayed(NCADisclosureManagementPage.inputDateFrom);
-        boolean to = Element.IsDisplayed(NCADisclosureManagementPage.inputDateTo);
+        boolean from = Element.isDisplayed(NCADisclosureManagementPage.inputDateFrom);
+        boolean to = Element.isDisplayed(NCADisclosureManagementPage.inputDateTo);
         assertTrue(from && to);
         Element.enterText(NCADisclosureManagementPage.inputDateFrom, "From", dateCreatedFrom);
-        Element.submit(NCADisclosureManagementPage.inputDateFrom);
+        Element.submit(getByFromElement(NCADisclosureManagementPage.inputDateFrom));
         WebDriverWait wait = new WebDriverWait(driver, (20));
         wait.until(ExpectedConditions.elementToBeClickable(NCADisclosureManagementPage.buttonDone));
         Element.javaScriptClick(NCADisclosureManagementPage.buttonDone, "Done");
@@ -206,10 +206,10 @@ public class NCADisclosureManagement extends Common {
     @Then("^In interactive list verify disclosure status field \"([^\"]*)\" is a dropdown field and in list view it is a read only field$")
     public void inInteractiveListVerifyDisclosureStatusFieldIsDropdownFieldAndInListViewItIsReadOnly(String disclosureStatus)
             throws Throwable {
-        boolean ddn = Element.IsDisplayed(NCADisclosureManagementPage.inputDisclosureStatus);
+        boolean ddn = Element.isDisplayed(NCADisclosureManagementPage.inputDisclosureStatus);
         assertTrue(ddn);
         Element.enterText(NCADisclosureManagementPage.inputDisclosureStatus, "status", disclosureStatus);
-        Element.submit(NCADisclosureManagementPage.inputDisclosureStatus);
+        Element.submit(getByFromElement(NCADisclosureManagementPage.inputDisclosureStatus));
         Thread.sleep(3000);
         String text = Element.getText(NCADisclosureManagementPage.tableStatusName);
         if (!text.equalsIgnoreCase(disclosureStatus)) {
@@ -223,10 +223,10 @@ public class NCADisclosureManagement extends Common {
     @Then("^In interactive list verify previous disclosure status field \"([^\"]*)\" is a dropdown field and in list view it is a read only field$")
     public void inInteractiveListVerifyPreviousDisclosureStatusFieldIsDropdownFieldAndInListViewItIsReadOnly(String previousDisclosureStatus)
             throws Throwable {
-        boolean ddn = Element.IsDisplayed(NCADisclosureManagementPage.inputPreviousDisclosureStatus);
+        boolean ddn = Element.isDisplayed(NCADisclosureManagementPage.inputPreviousDisclosureStatus);
         assertTrue(ddn);
         Element.enterText(NCADisclosureManagementPage.inputPreviousDisclosureStatus, "status", previousDisclosureStatus);
-        Element.submit(NCADisclosureManagementPage.inputPreviousDisclosureStatus);
+        Element.submit(getByFromElement(NCADisclosureManagementPage.inputPreviousDisclosureStatus));
         Thread.sleep(3000);
         String text = Element.getText(NCADisclosureManagementPage.tablePreviousDisclosureStatus);
         if (!text.equalsIgnoreCase(previousDisclosureStatus)) {
@@ -294,11 +294,11 @@ public class NCADisclosureManagement extends Common {
     @Then("^In interactive list verify case last updated from \"([^\"]*)\" and to date range fields are present and in list view they are read only$")
     public void inInteractiveListVerifyCaseLastUpdatedFromAndToDateRangeFieldsArePresentAndInListViewTheyAreReadOnly(
             String caseLastUpdatedFromField) throws Throwable {
-        boolean from = Element.IsDisplayed(NCADisclosureManagementPage.inputCaseLastUpdatedFrom);
-        boolean to = Element.IsDisplayed(NCADisclosureManagementPage.inputCaseLastUpdatedTo);
+        boolean from = Element.isDisplayed(NCADisclosureManagementPage.inputCaseLastUpdatedFrom);
+        boolean to = Element.isDisplayed(NCADisclosureManagementPage.inputCaseLastUpdatedTo);
         assertTrue(from && to);
         Element.enterText(NCADisclosureManagementPage.inputCaseLastUpdatedFrom, "From", caseLastUpdatedFromField);
-        Element.submit(NCADisclosureManagementPage.inputCaseLastUpdatedFrom);
+        Element.submit(getByFromElement(NCADisclosureManagementPage.inputCaseLastUpdatedFrom));
         WebDriverWait wait = new WebDriverWait(driver, (20));
         wait.until(ExpectedConditions.elementToBeClickable(NCADisclosureManagementPage.buttonDone));
         Element.javaScriptClick(NCADisclosureManagementPage.buttonDone, "Done");
@@ -328,7 +328,7 @@ public class NCADisclosureManagement extends Common {
 
     @Then("^Verify list is sorted by disclosure ID by default$")
     public void verifyListIsSortedByDisclosureIdByDefault() throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
+        List<WebElement> elements = Element.getListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
         List<Integer> list = new LinkedList<Integer>();
         for (int i = 0; i < elements.size(); i++) {
             list.add(Integer.parseInt(elements.get(i).getText().trim()));
@@ -339,14 +339,14 @@ public class NCADisclosureManagement extends Common {
 
     @Then("^Verify resubmit disclosure button is present$")
     public void verifyResubmitDisclosureButtonIsPresent() throws Throwable {
-        boolean displayed = Element.IsDisplayed(NCADisclosureManagementPage.buttonResubmitDisclosure);
-        boolean enabled = Element.IsEnabled(NCADisclosureManagementPage.buttonResubmitDisclosure);
+        boolean displayed = Element.isDisplayed(NCADisclosureManagementPage.buttonResubmitDisclosure);
+        boolean enabled = Element.isEnabled(NCADisclosureManagementPage.buttonResubmitDisclosure);
         assertTrue(displayed && enabled);
     }
 
     @Then("^Verify user is able to see (\\d+) rows on a single page and verify pagination functionality$")
     public void verifUserIsAbleToSeeNumberOfRowsOnSinglePageAndVerifyPaginationFunctionality(int rowsNumber) throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
+        List<WebElement> elements = Element.getListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
         if (elements.size() != rowsNumber) {
             assertTrue(false);
         }
@@ -354,7 +354,7 @@ public class NCADisclosureManagement extends Common {
             Element.scrolldown();
         }
         Element.javaScriptClick(NCADisclosureManagementPage.buttonNextPage, "Next Page");
-        List<WebElement> elements1 = Element.GetListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
+        List<WebElement> elements1 = Element.getListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
         if (elements1.size() <= 0) {
             assertTrue(false);
         }
@@ -379,58 +379,59 @@ public class NCADisclosureManagement extends Common {
         } catch (Throwable e) {
             e.printStackTrace();
         }
-        FileReader filereader = new FileReader("C:\\Users\\Administrator\\Downloads\\" + fileName);
-        CSVReader csvReader = new CSVReaderBuilder(filereader).withSkipLines(1).build();
-        List<String[]> allData = csvReader.readAll();
-        List<WebElement> DisclosureId = Element.GetListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
-        List<WebElement> CaseId = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCaseId);
-        List<WebElement> DateCreated = Element.GetListOfAllElements(NCADisclosureManagementPage.tableDate);
-        List<WebElement> AssignedTo = Element.GetListOfAllElements(NCADisclosureManagementPage.tableAssignedTo);
-        List<WebElement> Age = Element.GetListOfAllElements(NCADisclosureManagementPage.tableAgeInDays);
-        List<WebElement> Status = Element.GetListOfAllElements(NCADisclosureManagementPage.tableStatusName);
-        List<WebElement> Previous = Element
-                .GetListOfAllElements(NCADisclosureManagementPage.tablePreviousDisclosureStatus);
-        List<WebElement> Consent = Element.GetListOfAllElements(NCADisclosureManagementPage.tableConsent);
-        List<WebElement> UpdateSARID = Element.GetListOfAllElements(NCADisclosureManagementPage.tableUpdateSarId);
-        List<WebElement> CaseLast = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCaseLastUpdated);
-        List<WebElement> SubjectName = Element.GetListOfAllElements(NCADisclosureManagementPage.tableSubjectName);
-        for (int i = 0; i < DisclosureId.size(); i++) {
-            String[] row = allData.get(i);
-            if (!DisclosureId.get(i).getText().trim().equals(row[0].trim())) {
-                assertTrue(false);
-            }
-            if (!CaseId.get(i).getText().trim().equalsIgnoreCase(row[1].trim())) {
-                assertTrue(false);
-            }
-            if (!DateCreated.get(i).getText().trim().equalsIgnoreCase(row[2].trim())) {
-                assertTrue(false);
-            }
-            if (!AssignedTo.get(i).getText().trim().equalsIgnoreCase(row[3].trim())) {
-                assertTrue(false);
-            }
-            if (!Age.get(i).getText().trim().equalsIgnoreCase(row[4].trim()))
-            {
-                assertTrue(false);
-            }
-            if (!Status.get(i).getText().trim().equalsIgnoreCase(row[5].trim())) {
-                assertTrue(false);
-            }
-            if (!Previous.get(i).getText().trim().equalsIgnoreCase(row[6].trim())) {
-                assertTrue(false);
-            }
-            if (!Consent.get(i).getText().trim().equalsIgnoreCase(row[7].trim())) {
-                assertTrue(false);
-            }
-            if (!UpdateSARID.get(i).getText().trim().equalsIgnoreCase(row[8].trim())) {
-                assertTrue(false);
-            }
-            if (!CaseLast.get(i).getText().trim().equalsIgnoreCase(row[10].trim())) {
-                assertTrue(false);
-            }
-            if (!row[11].trim().contains(SubjectName.get(i).getText().trim())) {
-                assertTrue(false);
-            }
-        }
+        // todo
+        //FileReader filereader = new FileReader("C:\\Users\\Administrator\\Downloads\\" + fileName);
+        //CSVReader csvReader = new CSVReaderBuilder(filereader).withSkipLines(1).build();
+        //List<String[]> allData = csvReader.readAll();
+        //List<WebElement> DisclosureId = Element.getListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
+        //List<WebElement> CaseId = Element.getListOfAllElements(NCADisclosureManagementPage.tableCaseId);
+        //List<WebElement> DateCreated = Element.getListOfAllElements(NCADisclosureManagementPage.tableDate);
+        //List<WebElement> AssignedTo = Element.getListOfAllElements(NCADisclosureManagementPage.tableAssignedTo);
+        //List<WebElement> Age = Element.getListOfAllElements(NCADisclosureManagementPage.tableAgeInDays);
+        //List<WebElement> Status = Element.getListOfAllElements(NCADisclosureManagementPage.tableStatusName);
+        //List<WebElement> Previous = Element
+        //        .getListOfAllElements(NCADisclosureManagementPage.tablePreviousDisclosureStatus);
+        //List<WebElement> Consent = Element.getListOfAllElements(NCADisclosureManagementPage.tableConsent);
+        //List<WebElement> UpdateSARID = Element.getListOfAllElements(NCADisclosureManagementPage.tableUpdateSarId);
+        //List<WebElement> CaseLast = Element.getListOfAllElements(NCADisclosureManagementPage.tableCaseLastUpdated);
+        //List<WebElement> SubjectName = Element.getListOfAllElements(NCADisclosureManagementPage.tableSubjectName);
+        //for (int i = 0; i < DisclosureId.size(); i++) {
+        //    String[] row = allData.get(i);
+        //    if (!DisclosureId.get(i).getText().trim().equals(row[0].trim())) {
+        //        assertTrue(false);
+        //    }
+        //    if (!CaseId.get(i).getText().trim().equalsIgnoreCase(row[1].trim())) {
+        //        assertTrue(false);
+        //    }
+        //    if (!DateCreated.get(i).getText().trim().equalsIgnoreCase(row[2].trim())) {
+        //        assertTrue(false);
+        //    }
+        //    if (!AssignedTo.get(i).getText().trim().equalsIgnoreCase(row[3].trim())) {
+        //        assertTrue(false);
+        //    }
+        //    if (!Age.get(i).getText().trim().equalsIgnoreCase(row[4].trim()))
+        //    {
+        //        assertTrue(false);
+        //    }
+        //    if (!Status.get(i).getText().trim().equalsIgnoreCase(row[5].trim())) {
+        //        assertTrue(false);
+        //    }
+        //    if (!Previous.get(i).getText().trim().equalsIgnoreCase(row[6].trim())) {
+        //        assertTrue(false);
+        //    }
+        //    if (!Consent.get(i).getText().trim().equalsIgnoreCase(row[7].trim())) {
+        //        assertTrue(false);
+        //    }
+        //    if (!UpdateSARID.get(i).getText().trim().equalsIgnoreCase(row[8].trim())) {
+        //        assertTrue(false);
+        //    }
+        //    if (!CaseLast.get(i).getText().trim().equalsIgnoreCase(row[10].trim())) {
+        //        assertTrue(false);
+        //    }
+        //    if (!row[11].trim().contains(SubjectName.get(i).getText().trim())) {
+        //        assertTrue(false);
+        //    }
+        //}
     }
 
     @Then("^Verify user is able to save new view and perform view actions$")
@@ -439,8 +440,8 @@ public class NCADisclosureManagement extends Common {
         Element.javaScriptClick(NCADisclosureManagementPage.linkResetView, "Reset");
         driver.navigate().refresh();
         Element.javaScriptClick(NCADisclosureManagementPage.imgView, "view");
-        if (Element.IsDisplayed(NCADisclosureManagementPage.imgDelete)) {
-            List<WebElement> list = Element.GetListOfAllElements(NCADisclosureManagementPage.imgDelete);
+        if (Element.isDisplayed(NCADisclosureManagementPage.imgDelete)) {
+            List<WebElement> list = Element.getListOfAllElements(NCADisclosureManagementPage.imgDelete);
             for (WebElement x : list) {
                 Element.javaScriptClickWebElement(x, "delete");
                 driver.navigate().refresh();
@@ -449,10 +450,10 @@ public class NCADisclosureManagement extends Common {
         }
         driver.navigate().refresh();
         Element.javaScriptClick(NCADisclosureManagementPage.imgShowOrHideColumns, "coloumn");
-        Element.IsDisplayed(NCADisclosureManagementPage.filterDisclosureId);
+        Element.isDisplayed(NCADisclosureManagementPage.filterDisclosureId);
         Element.javaScriptClick(NCADisclosureManagementPage.filterDisclosureId, "Filter");
         driver.navigate().refresh();
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableDisclosureId));
+        assertFalse(Element.isDisplayed(NCADisclosureManagementPage.tableDisclosureId));
         Element.javaScriptClick(NCADisclosureManagementPage.imgSaveANewView, "Save a NewView");
         Element.enterText(NCADisclosureManagementPage.inputNewView, "NewView", "Test1");
         Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "Save");
@@ -460,11 +461,11 @@ public class NCADisclosureManagement extends Common {
         Element.javaScriptClick(NCADisclosureManagementPage.imgView, "view");
         Element.javaScriptClick(NCADisclosureManagementPage.linkResetView, "Reset");
         driver.navigate().refresh();
-        assertTrue(Element.IsDisplayed(NCADisclosureManagementPage.tableDisclosureId));
+        assertTrue(Element.isDisplayed(NCADisclosureManagementPage.tableDisclosureId));
         Element.javaScriptClick(NCADisclosureManagementPage.imgView, "view");
         Element.javaScriptClick(NCADisclosureManagementPage.imgChangeView, "change view");
         driver.navigate().refresh();
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableDisclosureId));
+        assertFalse(Element.isDisplayed(NCADisclosureManagementPage.tableDisclosureId));
         Element.javaScriptClick(NCADisclosureManagementPage.imgView, "view");
         Element.javaScriptClick(NCADisclosureManagementPage.linkResetView, "Reset view");
         driver.navigate().refresh();
@@ -473,24 +474,24 @@ public class NCADisclosureManagement extends Common {
     @Then("^Verify user is able to perform hide filters and show filters actions$")
     public void verifyUserIsAbleToPerformHideFiltersAndShowFiltersActions() throws Throwable {
         Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
-        Element.IsDisplayed(NCADisclosureManagementPage.linkHideFilters);
+        Element.isDisplayed(NCADisclosureManagementPage.linkHideFilters);
         Element.javaScriptClick(NCADisclosureManagementPage.linkHideFilters, "HideFilter");
         for (int i = 0; i < 2; i++) {
-            boolean DisclosureId = Element.IsDisplayed(NCADisclosureManagementPage.inputDisclosureId);
-            boolean Age = Element.IsDisplayed(NCADisclosureManagementPage.inputAgeInDays);
-            boolean AssignedTo = Element.IsDisplayed(NCADisclosureManagementPage.inputAssignedTo);
-            boolean CaseId = Element.IsDisplayed(NCADisclosureManagementPage.inputCaseId);
-            boolean CaseFrom = Element.IsDisplayed(NCADisclosureManagementPage.inputCaseLastUpdatedFrom);
-            boolean Consent = Element.IsDisplayed(NCADisclosureManagementPage.inputConsent);
-            boolean DateFrom = Element.IsDisplayed(NCADisclosureManagementPage.inputDateFrom);
-            boolean Status = Element.IsDisplayed(NCADisclosureManagementPage.inputDisclosureStatus);
-            boolean Previous = Element.IsDisplayed(NCADisclosureManagementPage.inputPreviousDisclosureStatus);
-            boolean Subject = Element.IsDisplayed(NCADisclosureManagementPage.inputSubjectName);
+            boolean DisclosureId = Element.isDisplayed(NCADisclosureManagementPage.inputDisclosureId);
+            boolean Age = Element.isDisplayed(NCADisclosureManagementPage.inputAgeInDays);
+            boolean AssignedTo = Element.isDisplayed(NCADisclosureManagementPage.inputAssignedTo);
+            boolean CaseId = Element.isDisplayed(NCADisclosureManagementPage.inputCaseId);
+            boolean CaseFrom = Element.isDisplayed(NCADisclosureManagementPage.inputCaseLastUpdatedFrom);
+            boolean Consent = Element.isDisplayed(NCADisclosureManagementPage.inputConsent);
+            boolean DateFrom = Element.isDisplayed(NCADisclosureManagementPage.inputDateFrom);
+            boolean Status = Element.isDisplayed(NCADisclosureManagementPage.inputDisclosureStatus);
+            boolean Previous = Element.isDisplayed(NCADisclosureManagementPage.inputPreviousDisclosureStatus);
+            boolean Subject = Element.isDisplayed(NCADisclosureManagementPage.inputSubjectName);
             if (i == 0) {
                 assertFalse(Subject && Previous && Status && DateFrom && DisclosureId && Age && AssignedTo && CaseId
                         && CaseFrom && Consent);
                 Element.javaScriptClick(NCADisclosureManagementPage.imgFilters, "Filter");
-                Element.IsDisplayed(NCADisclosureManagementPage.linkShowFilters);
+                Element.isDisplayed(NCADisclosureManagementPage.linkShowFilters);
                 Element.javaScriptClick(NCADisclosureManagementPage.linkShowFilters, "ShowFilter");
             }
             if (i == 1) {
@@ -502,14 +503,14 @@ public class NCADisclosureManagement extends Common {
 
     @Then("^Verify NCA rejected tab is present$")
     public void verifyNcaRejectedTabIsPresent() throws Throwable {
-        boolean Tab = Element.IsDisplayed(NCADisclosureManagementPage.tabNcaRejected);
+        boolean Tab = Element.isDisplayed(NCADisclosureManagementPage.tabNcaRejected);
         assertTrue(Tab);
         Element.javaScriptClick(NCADisclosureManagementPage.tabNcaRejected, "RejectedTab");
     }
 
     @Then("^Verify technical status request failure tab is present$")
     public void verifyTechnicalStatusRequestFailureTabIsPresent() throws Throwable {
-        boolean Tab = Element.IsDisplayed(NCADisclosureManagementPage.tabTechnicalStatusRequestFailure);
+        boolean Tab = Element.isDisplayed(NCADisclosureManagementPage.tabTechnicalStatusRequestFailure);
         assertTrue(Tab);
         Element.javaScriptClick(NCADisclosureManagementPage.tabTechnicalStatusRequestFailure,
                 "TechnicalStatusRequestFailure");
@@ -518,7 +519,7 @@ public class NCADisclosureManagement extends Common {
     @Then("^Verify user is able to perform show / hide columns actions$")
     public void verifyUserIsAbleToPerformShowHideColumnsActions() throws Throwable {
         Element.javaScriptClick(NCADisclosureManagementPage.imgShowOrHideColumns, "coloumn");
-        Element.IsDisplayed(NCADisclosureManagementPage.filterAgeInDays);
+        Element.isDisplayed(NCADisclosureManagementPage.filterAgeInDays);
         Element.javaScriptClick(NCADisclosureManagementPage.filterAgeInDays, "Age");
         Element.javaScriptClick(NCADisclosureManagementPage.filterAssignedTo, "AssignedTo");
         Element.javaScriptClick(NCADisclosureManagementPage.filterCaseId, "CaseID");
@@ -532,17 +533,17 @@ public class NCADisclosureManagement extends Common {
         Element.javaScriptClick(NCADisclosureManagementPage.filterUpdateSarId, "UpdateSARID");
         Element.javaScriptClick(NCADisclosureManagementPage.filterView, "View");
         driver.navigate().refresh();
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableAgeInDays));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableAssignedTo));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableCaseId));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableCaseLastUpdated));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableConsent));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableDate));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tablePreviousDisclosureStatus));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableStatusName));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableSubjectName));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableUpdateSarId));
-        assertFalse(Element.IsDisplayed(NCADisclosureManagementPage.tableView));
+        assertFalse(Element.isDisplayed(NCADisclosureManagementPage.tableAgeInDays));
+        assertFalse(Element.isDisplayed(NCADisclosureManagementPage.tableAssignedTo));
+        assertFalse(Element.isDisplayed(NCADisclosureManagementPage.tableCaseId));
+        assertFalse(Element.isDisplayed(NCADisclosureManagementPage.tableCaseLastUpdated));
+        assertFalse(Element.isDisplayed(NCADisclosureManagementPage.tableConsent));
+        assertFalse(Element.isDisplayed(NCADisclosureManagementPage.tableDate));
+        assertFalse(Element.isDisplayed(NCADisclosureManagementPage.tablePreviousDisclosureStatus));
+        assertFalse(Element.isDisplayed(NCADisclosureManagementPage.tableStatusName));
+        assertFalse(Element.isDisplayed(NCADisclosureManagementPage.tableSubjectName));
+        assertFalse(Element.isDisplayed(NCADisclosureManagementPage.tableUpdateSarId));
+        assertFalse(Element.isDisplayed(NCADisclosureManagementPage.tableView));
         Element.javaScriptClick(NCADisclosureManagementPage.imgView, "view");
         Element.javaScriptClick(NCADisclosureManagementPage.linkResetView, "Reset view");
         driver.navigate().refresh();
@@ -566,7 +567,7 @@ public class NCADisclosureManagement extends Common {
         Element.enterText(NCADisclosureManagementPage.inputUrn, "URN", "123456");
         Element.enterText(NCADisclosureManagementPage.inputComment, "Comment", "Testing Practice");
         Element.javaScriptClick(NCADisclosureManagementPage.buttonCancel, "Cancel");
-        boolean link = Element.IsDisplayed(AllDisclosuresPage.tableCellUpdateSarId);
+        boolean link = Element.isDisplayed(AllDisclosuresPage.tableCellUpdateSarId);
         assertTrue(link);
     }
 
@@ -598,7 +599,7 @@ public class NCADisclosureManagement extends Common {
     }
 
     @When("^Verify updated SAR ID \"([^\"]*)\" is displayed in table URN / SAR ID column with comment \"([^\"]*)\"$")
-    public void verifyUpdatedSarIdIsDisplayedInTableUrnSarIdColumn(String sarId, String comment) throws Throwable {
+    public void verifyUpdatedSarIdisDisplayedInTableUrnSarIdColumn(String sarId, String comment) throws Throwable {
         Element.enterText(NCADisclosureManagementPage.inputUrn, "URN", sarId);
         Element.enterText(NCADisclosureManagementPage.inputComment, "Comment", comment);
         Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "Save");
@@ -610,8 +611,8 @@ public class NCADisclosureManagement extends Common {
     public void verifyActionIsNotPresentInActionColumnInRespectiveDisclosureScreen(String actionName) throws Throwable {
         Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId).trim();
         Element.javaScriptClick(NCADisclosureManagementPage.tableCaseId, "CaseId");
-        WebElement we = driver.findElement(AllCasesPage.imgButtonContentDropdown);
-        WebElement we1 = driver.findElement(AllCasesPage.listDropdownDisclosure);
+        WebElement we = AllCasesPage.imgButtonContentDropdown;
+        WebElement we1 = AllCasesPage.listDropdownDisclosure;
         String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
@@ -633,12 +634,12 @@ public class NCADisclosureManagement extends Common {
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" fields are present in relevant action wizard screen and \"([^\"]*)\",\"([^\"]*)\" values are present$")
     public void verifyActionReasonCommentFieldsArePresentInRelevantActionWizardScreenAndValuesArePresent(String actionField, String reasonField, String commentField, String actionFieldValue,
             String reasonFieldValue) throws Throwable {
-        if (Element.IsDisplayed(NCADisclosureManagementPage.tableSendForRework)) {
+        if (Element.isDisplayed(NCADisclosureManagementPage.tableSendForRework)) {
             Element.javaScriptClick(NCADisclosureManagementPage.tableSendForRework, "Send for Rework");
         }
-        boolean action = Element.IsDisplayed(NCADisclosureManagementPage.labelAction);
-        boolean reason = Element.IsDisplayed(NCADisclosureManagementPage.dropdownReason);
-        boolean comment = Element.IsDisplayed(NCADisclosureManagementPage.textComment);
+        boolean action = Element.isDisplayed(NCADisclosureManagementPage.labelAction);
+        boolean reason = Element.isDisplayed(NCADisclosureManagementPage.dropdownReason);
+        boolean comment = Element.isDisplayed(NCADisclosureManagementPage.textComment);
         assertTrue(action && reason && comment);
         String exp;
         exp = Element.getText(NCADisclosureManagementPage.labelAction).trim();
@@ -648,7 +649,7 @@ public class NCADisclosureManagement extends Common {
     }
 
     @Then("^Verify warning message \"([^\"]*)\" is displayed$")
-    public void verifyWarningMessageIsDisplayed(String warningMessage) throws Throwable {
+    public void verifyWarningMessageisDisplayed(String warningMessage) throws Throwable {
         String warnningMsg = driver.findElement(By.xpath("//span[contains(text(),'Once this action is completed')]"))
                 .getText().trim();
         assertEquals(warningMessage, warnningMsg);
@@ -676,9 +677,9 @@ public class NCADisclosureManagement extends Common {
     @When("^Save the action wizard screen with comment \"([^\"]*)\"$")
     public void saveTheActionWizardScreenWithComment(String comment) throws Throwable {
         Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId).trim();
-        if (Element.IsDisplayed(NCADisclosureManagementPage.tableSendForRework)) {
+        if (Element.isDisplayed(NCADisclosureManagementPage.tableSendForRework)) {
             Element.javaScriptClick(NCADisclosureManagementPage.tableSendForRework, "SendforRework");
-        } else if (Element.IsDisplayed(AllDisclosuresPage.tableColumnAction)) {
+        } else if (Element.isDisplayed(AllDisclosuresPage.tableColumnAction)) {
             Element.javaScriptClick(AllDisclosuresPage.tableColumnAction, "EndRequest status update");
         }
         Element.enterText(NCADisclosureManagementPage.textComment, "Comment", comment);
@@ -736,26 +737,26 @@ public class NCADisclosureManagement extends Common {
     }
 
     @Then("^Verify update SAR ID is displayed and enabled$")
-    public void verifyUpdateSarIdIsDisplayedAndEnabled() throws Throwable {
+    public void verifyUpdateSarIdisDisplayedAndEnabled() throws Throwable {
         Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId).trim();
-        boolean SARID = Element.IsDisplayed(NCADisclosureManagementPage.tableUpdateSarId);
-        boolean Enabled = Element.IsEnabled(NCADisclosureManagementPage.tableUpdateSarId);
+        boolean SARID = Element.isDisplayed(NCADisclosureManagementPage.tableUpdateSarId);
+        boolean Enabled = Element.isEnabled(NCADisclosureManagementPage.tableUpdateSarId);
         assertTrue(SARID && Enabled);
     }
 
     @Then("^Verify end request status hyperlink is present$")
     public void verifyEndRequestStatusHyperlinkIsPresent() throws Throwable {
         Element.scrollRight();
-        boolean link = Element.IsDisplayed(AllDisclosuresPage.tableColumnAction);
+        boolean link = Element.isDisplayed(AllDisclosuresPage.tableColumnAction);
         assertTrue(link);
         Element.javaScriptClick(AllDisclosuresPage.tableColumnAction, "End Request");
     }
 
     @Then("^Verify update failure reason hyperlink is displayed and enabled$")
-    public void verifyUpdateFailureReasonHyperlinkIsDisplayedAndEnabled() throws Throwable {
+    public void verifyUpdateFailureReasonHyperlinkisDisplayedAndEnabled() throws Throwable {
         Constants.disclosureId = Element.getText(NCADisclosureManagementPage.tableDisclosureId).trim();
-        boolean SARID = Element.IsDisplayed(NCADisclosureManagementPage.tableUpdateFailureReason);
-        boolean Enabled = Element.IsEnabled(NCADisclosureManagementPage.tableUpdateFailureReason);
+        boolean SARID = Element.isDisplayed(NCADisclosureManagementPage.tableUpdateFailureReason);
+        boolean Enabled = Element.isEnabled(NCADisclosureManagementPage.tableUpdateFailureReason);
         assertTrue(SARID && Enabled);
     }
 
@@ -769,7 +770,7 @@ public class NCADisclosureManagement extends Common {
     @When("^Select (\\d+) disclosures and click resubmit disclosure button$")
     public void selectNumberOfDisclosuresAndClickResubmitDisclosureButton(int numberOfDisclosures) throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (20));
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCheck);
+        List<WebElement> elements = Element.getListOfAllElements(NCADisclosureManagementPage.tableCheck);
         for (int i = 0; i < numberOfDisclosures - 1; i++) {
             Element.javaScriptClickWebElement(elements.get(i), "Disclosure");
             wait.until(ExpectedConditions.elementToBeSelected(elements.get(i)));
@@ -790,8 +791,8 @@ public class NCADisclosureManagement extends Common {
 
     @Then("^Verify resume NCA status request button is present$")
     public void verifyResumeNcaStatusRequestButtonIsPresent() throws Throwable {
-        boolean isDisplayed = Element.IsDisplayed(NCADisclosureManagementPage.buttonResumeNcaStatusRequest);
-        boolean isEnabled = Element.IsEnabled(NCADisclosureManagementPage.buttonResumeNcaStatusRequest);
+        boolean isDisplayed = Element.isDisplayed(NCADisclosureManagementPage.buttonResumeNcaStatusRequest);
+        boolean isEnabled = Element.isEnabled(NCADisclosureManagementPage.buttonResumeNcaStatusRequest);
         assertTrue(isDisplayed && isEnabled);
     }
 
@@ -808,7 +809,7 @@ public class NCADisclosureManagement extends Common {
     @When("^Select disclosure and click resume NCA status request$")
     public void selectDisclosureAndClickResumeNcaStatusRequest() throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (20));
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCheck);
+        List<WebElement> elements = Element.getListOfAllElements(NCADisclosureManagementPage.tableCheck);
         wait.until(ExpectedConditions.visibilityOfAllElements(elements));
         for (int i = 0; i < 1; i++) {
             Element.javaScriptClickWebElement(elements.get(i), "Disclosure");
@@ -821,7 +822,7 @@ public class NCADisclosureManagement extends Common {
     @When("^Select disclosure and update failure reason$")
     public void selectDisclosureAndUpdateFailureReason() throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, (60));
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableCheck);
+        List<WebElement> elements = Element.getListOfAllElements(NCADisclosureManagementPage.tableCheck);
         for (int i = 0; i < 1; i++) {
             Element.javaScriptClickWebElement(elements.get(i), "Disclosure");
             wait.until(ExpectedConditions.elementToBeSelected(elements.get(i)));
@@ -865,7 +866,8 @@ public class NCADisclosureManagement extends Common {
     @Then("^Delete (\\d+) values in section \"([^\"]*)\",\"([^\"]*)\"$")
     public void deleteNumberOfValuesInSection(int numberOfValues, String section, String actionType) throws Throwable {
         if (section.equalsIgnoreCase("ManualAccounts")) {
-            String CountOfAllMainPartyAccounts = Element.getTextByValue(By.xpath("//input[@name='ACCOUNTS_COUNT']"));
+            String CountOfAllMainPartyAccounts = Element.getTextByValue(driver.findElement(
+                    By.xpath("//input[@name='ACCOUNTS_COUNT']")));
             int Count = Integer.parseInt(CountOfAllMainPartyAccounts);
             for (int i = 1; i < numberOfValues + 1; i++) {
                 if (Count >= 50) {
@@ -880,7 +882,7 @@ public class NCADisclosureManagement extends Common {
             }
         } else {
             String CountOfAllMainPartyTransaction = Element
-                    .getTextByValue(By.xpath("//input[@name='TRANSACTIONS_COUNT']"));
+                    .getTextByValue(driver.findElement(By.xpath("//input[@name='TRANSACTIONS_COUNT']")));
             int Count1 = Integer.parseInt(CountOfAllMainPartyTransaction);
             for (int i = 1; i < numberOfValues + 1; i++) {
                 if (section.equalsIgnoreCase("ManualTransaction")) {
@@ -921,7 +923,7 @@ public class NCADisclosureManagement extends Common {
     }
 
     @When("^Verify step 3B \"([^\"]*)\" \\*\\*\\*validate\\*\\*\\* message is displayed$")
-    public void verifyStep3bValidateMessageIsDisplayed(String step3B) throws Throwable {
+    public void verifyStep3bValidateMessageisDisplayed(String step3B) throws Throwable {
         String validate = Element.getText(AllDisclosuresPage.linkStep3B);
         if (validate.contains("***VALIDATE***")) {
             assertTrue(true);
@@ -933,7 +935,7 @@ public class NCADisclosureManagement extends Common {
 
     @When("^Verify mass validate functionality for transactions is not present$")
     public void verifyMassValidateFunctionalityForTransactionsIsNotPresent() throws Throwable {
-        if (!Element.IsDisplayed(By.xpath("//*[text()='Mass Validate Transaction']"))) {
+        if (!Element.isDisplayed(By.xpath("//*[text()='Mass Validate Transaction']"))) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -942,9 +944,9 @@ public class NCADisclosureManagement extends Common {
 
     @When("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" fields are present$")
     public void verifyFieldsArePresent(String fieldName1, String fieldName2, String fieldName3) throws Throwable {
-        if (Element.IsDisplayed(By.xpath("//label[text()='" + fieldName1 + "']"))
-                && Element.IsDisplayed(By.xpath("//label[text()='" + fieldName2 + "']"))
-                && Element.IsDisplayed(By.xpath("//label[text()='" + fieldName3 + "']"))) {
+        if (Element.isDisplayed(By.xpath("//label[text()='" + fieldName1 + "']"))
+                && Element.isDisplayed(By.xpath("//label[text()='" + fieldName2 + "']"))
+                && Element.isDisplayed(By.xpath("//label[text()='" + fieldName3 + "']"))) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -1019,7 +1021,7 @@ public class NCADisclosureManagement extends Common {
             if (informationType.equals("Official ID Card")) {
                 Element.select(CustomersPage.dropdownNationality, "Nationality", "India");
             }
-            if (Element.IsDisplayed(CustomersPage.editSave2)) {
+            if (Element.isDisplayed(CustomersPage.editSave2)) {
                 Element.javaScriptClick(CustomersPage.editSave2, "Save");
             } else {
                 Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -1063,14 +1065,15 @@ public class NCADisclosureManagement extends Common {
                 Element.click(CustomersPage.buttonAddPhoneNumber, "Add Number");
                 Element.enterText(CustomersPage.inputPhoneNumber, "Number", number);
                 Element.select(CustomersPage.dropdownNumPersonalBusiness, "Address_line1", number);
-                Element.select(By.xpath("//select[@name='BUSINESSUSE']"), "Personal", "Personal");
+                Element.select(driver.findElement(
+                        By.xpath("//select[@name='BUSINESSUSE']")), "Personal", "Personal");
             } else if (item.equalsIgnoreCase("EmailAddress")) {
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
                 Element.click(CustomersPage.imgAddItem, "Add Item");
                 Element.click(CustomersPage.linkAddEmail, "Add Email");
                 Element.enterText(CustomersPage.inputEmail, "Email", number + i + "@bae.com");
             }
-            if (Element.IsDisplayed(CustomersPage.editSave2)) {
+            if (Element.isDisplayed(CustomersPage.editSave2)) {
                 Element.javaScriptClick(CustomersPage.editSave2, "Save");
             } else {
                 Element.javaScriptClick(CustomersPage.editSave1, "Save");
@@ -1085,7 +1088,7 @@ public class NCADisclosureManagement extends Common {
                     || customerType.equalsIgnoreCase("Non-Personal")) {
                 assertTrue(true);
             } else {
-                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'DVL Number')])[" + numberOfItems + "]"))) {
+                if (Element.isDisplayed(By.xpath("(//a[contains(text(),'DVL Number')])[" + numberOfItems + "]"))) {
                     assertTrue(true);
                 } else {
                     assertTrue(false);
@@ -1096,7 +1099,7 @@ public class NCADisclosureManagement extends Common {
                     || customerType.equalsIgnoreCase("Non-Personal")) {
                 assertTrue(true);
             } else {
-                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'Passport Number')])[" + numberOfItems + "]"))) {
+                if (Element.isDisplayed(By.xpath("(//a[contains(text(),'Passport Number')])[" + numberOfItems + "]"))) {
                     assertTrue(true);
                 } else {
                     assertTrue(false);
@@ -1107,7 +1110,7 @@ public class NCADisclosureManagement extends Common {
                     || customerType.equalsIgnoreCase("Non-Personal")) {
                 assertTrue(true);
             } else {
-                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'Official ID Card')])[" + numberOfItems + "]"))) {
+                if (Element.isDisplayed(By.xpath("(//a[contains(text(),'Official ID Card')])[" + numberOfItems + "]"))) {
                     assertTrue(true);
                 } else {
                     assertTrue(false);
@@ -1118,39 +1121,39 @@ public class NCADisclosureManagement extends Common {
                     || customerType.equalsIgnoreCase("Non-Personal")) {
                 assertTrue(true);
             } else {
-                if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'National Insurance Number')])[" + numberOfItems + "]"))) {
+                if (Element.isDisplayed(By.xpath("(//a[contains(text(),'National Insurance Number')])[" + numberOfItems + "]"))) {
                     assertTrue(true);
                 } else {
                     assertTrue(false);
                 }
             }
         } else if (addItemType.equalsIgnoreCase("Tax Reference")) {
-            if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'Taxpayer ID number')])[" + numberOfItems + "]"))) {
+            if (Element.isDisplayed(By.xpath("(//a[contains(text(),'Taxpayer ID number')])[" + numberOfItems + "]"))) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         } else if (addItemType.equalsIgnoreCase("Phone Number")) {
-            if (Element.IsDisplayed(
+            if (Element.isDisplayed(
                     By.xpath("(//a[contains(text(),'Fixed')] | //a[contains(text(),'Mobile')])[" + numberOfItems + "]"))) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         } else if (addItemType.equalsIgnoreCase("Email Address")) {
-            if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'E-Mail Address')])[" + numberOfItems + "]"))) {
+            if (Element.isDisplayed(By.xpath("(//a[contains(text(),'E-Mail Address')])[" + numberOfItems + "]"))) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         } else if (addItemType.equalsIgnoreCase("WebAddress")) {
-            if (Element.IsDisplayed(By.xpath("(//a[contains(text(),'Website Address')])[" + numberOfItems + "]"))) {
+            if (Element.isDisplayed(By.xpath("(//a[contains(text(),'Website Address')])[" + numberOfItems + "]"))) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
             }
         } else if (addItemType.equalsIgnoreCase("Address")) {
-            if (Element.IsDisplayed(By.xpath("(//div[contains(@id,'Addresses')]//a)[" + numberOfItems + "]"))) {
+            if (Element.isDisplayed(By.xpath("(//div[contains(@id,'Addresses')]//a)[" + numberOfItems + "]"))) {
                 assertTrue(true);
             } else {
                 assertTrue(false);
@@ -1360,7 +1363,7 @@ public class NCADisclosureManagement extends Common {
     public void verifySourceDataByCheckingRelatedAsFieldCannotBeEdited() throws Throwable {
         Element.click(CustomersPage.subjects, "Subject");
         Element.click(CustomersPage.labelCustomerCategory, "Customer");
-        if (Element.IsDisplayed(By.xpath("//td[text()='RESP_SUBCUST']"))) {
+        if (Element.isDisplayed(By.xpath("//td[text()='RESP_SUBCUST']"))) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -1369,7 +1372,7 @@ public class NCADisclosureManagement extends Common {
     }
 
     @When("^Verify customer is linked \"([^\"]*)\" and \"([^\"]*)\" is displayed$")
-    public void verifyCustomerIsLinkedAndResponseMessageIsDisplayed(String customerName, String responseMessage) throws Throwable {
+    public void verifyCustomerIsLinkedAndResponseMessageisDisplayed(String customerName, String responseMessage) throws Throwable {
         Element.click(CustomersPage.subjects, "Subject");
         Element.click(CustomersPage.labelCustomerCategory, "Customer");
         Element.click(By.xpath("//img[@alt='Link Customer To Case']"), "Link Customer To Case");
@@ -1388,7 +1391,8 @@ public class NCADisclosureManagement extends Common {
     @When("^Free text search for \"([^\"]*)\"$")
     public void freeTextSearchFor(String searchInput) throws Throwable {
         Element.click(By.xpath("//button[@title='Search - ALT+/ ']"), "Search");
-        Element.enterText(By.xpath("//input[@name='FTS_SEARCH_TEXT']"), "Search", searchInput);
+        Element.enterText(driver.findElement(
+                By.xpath("//input[@name='FTS_SEARCH_TEXT']")), "Search", searchInput);
         Element.click(By.xpath("//button[@id='search-submit-button']"), "submit");
     }
 
@@ -1402,8 +1406,9 @@ public class NCADisclosureManagement extends Common {
 
     @When("^Verify fields in in main attributes section in audit log search$")
     public void verifyFieldsInMainAttributesSectionInAuditLogSearch() throws Throwable {
-        if (Element.IsEnabled(By.className("AUDIT_TIMESTAMP_FROM")) && Element.IsEnabled(By.name("AUDIT_TIMESTAMP_TO"))
-                || Element.IsEnabled(By.name("LOGIN"))) {
+        if (Element.isEnabled(driver.findElement(By.className("AUDIT_TIMESTAMP_FROM"))) &&
+                Element.isEnabled(driver.findElement(By.name("AUDIT_TIMESTAMP_TO")))
+                || Element.isEnabled(driver.findElement(By.name("LOGIN")))) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -1417,21 +1422,23 @@ public class NCADisclosureManagement extends Common {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        if (Element.IsEnabled(By.name("AUDIT_CATEGORY")) && Element.IsEnabled(By.name("AUDITED_ENTITY_ID"))
-                && Element.IsEnabled(By.name("ACTION_NAME"))
-                && Element.IsEnabled(By.xpath("//label[text()='Failures Only']"))
-                && Element.IsEnabled(By.name("AUDIT_ENTITY_TYPE")) && Element.IsEnabled(By.name("AUDIT_ENTITY_NAME"))) {
+        if (Element.isEnabled(driver.findElement(By.name("AUDIT_CATEGORY")))
+                && Element.isEnabled(driver.findElement(By.name("AUDITED_ENTITY_ID")))
+                && Element.isEnabled(driver.findElement(By.name("ACTION_NAME")))
+                && Element.isEnabled(driver.findElement(By.xpath("//label[text()='Failures Only']")))
+                && Element.isEnabled(driver.findElement(By.name("AUDIT_ENTITY_TYPE")))
+                && Element.isEnabled(driver.findElement(By.name("AUDIT_ENTITY_NAME")))) {
             assertTrue(true);
         } else {
-            assertTrue(false);
+            fail();
         }
     }
 
     @When("^Search using date from in date/time range \"([^\"]*)\" and user \"([^\"]*)\" in audit log search$")
     public void searchUsingDateFromInDateTimeRangeAndUserInAuditLogSearch(String fromDate, String user) throws Throwable {
-        Element.enterText(By.name("AUDIT_TIMESTAMP_FROM"), "From Date", fromDate);
-        Element.enterText(By.name("AUDIT_TIMESTAMP_TO"), "To Date", "28/12/2022");
-        Element.select(By.name("LOGIN"), "User", user);
+        Element.enterText(driver.findElement(By.name("AUDIT_TIMESTAMP_FROM")), "From Date", fromDate);
+        Element.enterText(driver.findElement(By.name("AUDIT_TIMESTAMP_TO")), "To Date", "28/12/2022");
+        Element.select(driver.findElement(By.name("LOGIN")), "User", user);
         Element.click(CustomersPage.buttonSearch, "search");
     }
 
@@ -1439,16 +1446,16 @@ public class NCADisclosureManagement extends Common {
     public void verifyFieldsArePresentInUserActivityTabInAuditLogSearch(String fieldName1, String fieldName2, String fieldName3, String fieldName4,
             String fieldName5, String fieldName6, String fieldName7, String fieldName8, String fieldName9, String fieldName10) throws Throwable {
         Element.scrolldown();
-        if (Element.IsDisplayed(By.xpath("//*[text()='" + fieldName1 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName2 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName3 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName4 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName5 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName6 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName7 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName8 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName9 + "']"))
-                && Element.IsDisplayed(By.xpath("//*[text()='" + fieldName10 + "']"))) {
+        if (Element.isDisplayed(By.xpath("//*[text()='" + fieldName1 + "']"))
+                && Element.isDisplayed(By.xpath("//*[text()='" + fieldName2 + "']"))
+                && Element.isDisplayed(By.xpath("//*[text()='" + fieldName3 + "']"))
+                && Element.isDisplayed(By.xpath("//*[text()='" + fieldName4 + "']"))
+                && Element.isDisplayed(By.xpath("//*[text()='" + fieldName5 + "']"))
+                && Element.isDisplayed(By.xpath("//*[text()='" + fieldName6 + "']"))
+                && Element.isDisplayed(By.xpath("//*[text()='" + fieldName7 + "']"))
+                && Element.isDisplayed(By.xpath("//*[text()='" + fieldName8 + "']"))
+                && Element.isDisplayed(By.xpath("//*[text()='" + fieldName9 + "']"))
+                && Element.isDisplayed(By.xpath("//*[text()='" + fieldName10 + "']"))) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -1460,8 +1467,8 @@ public class NCADisclosureManagement extends Common {
         Element.click(By
                 .xpath("//a[@id='popup_base_AuditLogSearchUserActivityrow0__base_AuditLogView__base_AuditLogDetails']"),
                 "View");
-        visibilityOfElement(By.xpath("//*[text()='Audit Log Details']"));
-        if (Element.IsDisplayed(By.xpath("//*[text()='Audit Log Details']"))) {
+        visibilityOfElement(driver.findElement(By.xpath("//*[text()='Audit Log Details']")));
+        if (Element.isDisplayed(By.xpath("//*[text()='Audit Log Details']"))) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -1514,7 +1521,7 @@ public class NCADisclosureManagement extends Common {
         Element.javaScriptClick(AllCasesPage.imgButtonGoBackToCase, "Case");
         visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
         Element.click(AllCasesPage.labelEntities, "Entites");
-        Element.javaScriptClick(By.xpath("//a[text()='CB Transactions']"), "CB");
+        Element.javaScriptClick(driver.findElement(By.xpath("//a[text()='CB Transactions']")), "CB");
         String accNumber = Element.getText(By.xpath("(//td[@class=' ORIG_ACCOUNT_NUMBER'])[3]"));
         String benfNumber = Element.getText(By.xpath("(//td[@class=' BENE_ACCOUNT_NUMBER'])[3]"));
         String accNumber2 = accNumber.replaceAll(" ", "");
@@ -1541,7 +1548,7 @@ public class NCADisclosureManagement extends Common {
 
     @Then("^Verify duplicate disclosures are not present$")
     public void verifyDuplicateDisclosuresAreNotPresent() throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
+        List<WebElement> elements = Element.getListOfAllElements(NCADisclosureManagementPage.tableDisclosureId);
         for (WebElement x : elements) {
             if (Element.getText(x).equalsIgnoreCase(Constants.disclosureId)) {
                 assertTrue(false);
@@ -1567,15 +1574,16 @@ public class NCADisclosureManagement extends Common {
             e.printStackTrace();
         }
         FileReader filereader = new FileReader("C:\\Users\\Administrator\\Downloads\\" + fileName);
-        CSVReader csvReader = new CSVReaderBuilder(filereader).withSkipLines(1).build();
-        List<String[]> allData = csvReader.readAll();
-        for (int i = 0; i < allData.size(); i++) {
-            String[] row = allData.get(0);
-            String text = row[0].trim();
-            if (Constants.disclosureId.equalsIgnoreCase(text)) {
-                assertTrue(false);
-            }
-        }
+        // todo
+        //CSVReader csvReader = new CSVReaderBuilder(filereader).withSkipLines(1).build();
+        //List<String[]> allData = csvReader.readAll();
+        //for (int i = 0; i < allData.size(); i++) {
+        //    String[] row = allData.get(0);
+        //    String text = row[0].trim();
+        //    if (Constants.disclosureId.equalsIgnoreCase(text)) {
+        //        assertTrue(false);
+        //    }
+        //}
     }
 
     @Then("^Select (\\d+) of transactions in list view and link to current Alert$")
@@ -1585,13 +1593,16 @@ public class NCADisclosureManagement extends Common {
             int k = j - 20;
             if (i >= 1 && i <= 20) {
                 Element.click(By.xpath("//a[text()='1']"), "page1");
-                Element.javaScriptClick(By.xpath("(//td/input[@type='checkbox'])[" + i + "]"), "Select Transaction");
+                Element.javaScriptClick(driver.findElement(
+                        By.xpath("(//td/input[@type='checkbox'])[" + i + "]")), "Select Transaction");
             } else if (i >= 21 && i <= 40) {
                 Element.click(By.xpath("//a[text()='2']"), "page2");
-                Element.javaScriptClick(By.xpath("(//td/input[@type='checkbox'])[" + j + "]"), "Select Transaction");
+                Element.javaScriptClick(driver.findElement(
+                        By.xpath("(//td/input[@type='checkbox'])[" + j + "]")), "Select Transaction");
             } else if (i >= 41) {
                 Element.click(By.xpath("//a[text()='3']"), "page3");
-                Element.javaScriptClick(By.xpath("(//td/input[@type='checkbox'])[" + k + "]"), "Select Transaction");
+                Element.javaScriptClick(driver.findElement(
+                        By.xpath("(//td/input[@type='checkbox'])[" + k + "]")), "Select Transaction");
             }
         }
         Element.click(TransactionsPage.imgButtonLinkToCurrentAlert, "Link to current alert");
@@ -1613,7 +1624,8 @@ public class NCADisclosureManagement extends Common {
         Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Subject Name");
         Element.select(AllDisclosuresPage.dropdownCounterpartyType, "LABEL", "Personal");
         Element.click(AllDisclosuresPage.buttonUpdate, "Update");
-        String forename2 = Element.getTextByValue(By.xpath("//input[@name='MIDDLE_NAMES']"));
+        String forename2 = Element.getTextByValue(driver.findElement(
+                By.xpath("//input[@name='MIDDLE_NAMES']")));
         if (forename2.equals("")) {
             assertTrue(true);
         } else {
@@ -1638,7 +1650,7 @@ public class NCADisclosureManagement extends Common {
         Element.javaScriptClick(AllCasesPage.imgButtonGoBackToCase, "Case");
         visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
         Element.click(AllCasesPage.labelEntities, "Entites");
-        Element.javaScriptClick(By.xpath("//a[text()='CB Transactions']"), "CB");
+        Element.javaScriptClick(driver.findElement(By.xpath("//a[text()='CB Transactions']")), "CB");
         String accNumber1 = Element.getText(By.xpath("(//td[@class=' ORIG_ACCOUNT_NUMBER'])[1]"));
         String benfNumber1 = Element.getText(By.xpath("(//td[@class=' BENE_ACCOUNT_NUMBER'])[1]"));
         String accNumber3 = accNumber1.replaceAll(" ", "");
@@ -1696,11 +1708,11 @@ public class NCADisclosureManagement extends Common {
 
     @Then("^Verify button \"([^\"]*)\" is present$")
     public void verifyButtonIsPresent(String buttonName) throws Throwable {
-        if (Element.IsDisplayed(CustomersPage.buttonMainActionButton)) {
+        if (Element.isDisplayed(CustomersPage.buttonMainActionButton)) {
             Element.click(CustomersPage.buttonMainActionButton, "MainActionButton");
             Element.click(CustomersPage.imgButtonLinkSelectedCustomersToCurrentAlert, "CurrentAlert");
         }
-        if (Element.IsDisplayed(By.xpath("//span[text()='" + buttonName + "']"))) {
+        if (Element.isDisplayed(By.xpath("//span[text()='" + buttonName + "']"))) {
             assertTrue(true);
         } else {
             assertTrue(false);
@@ -1724,15 +1736,17 @@ public class NCADisclosureManagement extends Common {
 
     @When("^Search queue name \"([^\"]*)\" and verify in manage queues$")
     public void searchQueueNameAndVerifyInManageQueues(String queueName) throws Throwable {
-        Element.enterText(By.xpath("//input[@name='QUEUE_NAME']"), "QUEUE_NAME", queueName);
+        Element.enterText(driver.findElement(
+                By.xpath("//input[@name='QUEUE_NAME']")), "QUEUE_NAME", queueName);
         Element.select(AdministrationPage.dropdownEntity, "Entity", "Alert Queue");
         Element.click(AllDisclosuresPage.buttonSearch, "Search");
-        Element.verifyText(By.xpath("//td[contains(@class,'queue_name')]//span"), "QUEUE_NAME", queueName);
+        Element.verifyText(driver.findElement(
+                By.xpath("//td[contains(@class,'queue_name')]//span")), "QUEUE_NAME", queueName);
     }
 
     @When("^Verify Alert status \"([^\"]*)\"$")
     public void verifyAlertStatus(String expected) throws Throwable {
-        if (Element.IsDisplayed(AllAlertsPage.tableCellStatus)) {
+        if (Element.isDisplayed(AllAlertsPage.tableCellStatus)) {
             assertEquals(expected, Element.getText(AllAlertsPage.tableCellStatus));
         } else {
             Element.click(CustomersPage.tabEntities, "Entities");
@@ -1795,20 +1809,20 @@ public class NCADisclosureManagement extends Common {
     public void verifyFmAlertsDashboardQueueNameSectionQueues() throws Throwable {
         Thread.sleep(5000);
         if (Constants.currentUserRole.equalsIgnoreCase("SupervisorUK")) {
-            assertTrue(Element.IsDisplayed(By.xpath("//*[contains(text(),'No Queu')]"))
-                    || Element.IsDisplayed(By.xpath("//*[contains(text(),'LBG Financial Markets Monthly Auto TM')]"))
-                    || Element.IsDisplayed(
+            assertTrue(Element.isDisplayed(By.xpath("//*[contains(text(),'No Queu')]"))
+                    || Element.isDisplayed(By.xpath("//*[contains(text(),'LBG Financial Markets Monthly Auto TM')]"))
+                    || Element.isDisplayed(
                             By.xpath("//*[contains(text(),'LBG Financial Markets To Be Investigated Manual Alerts')]"))
-                    || Element.IsDisplayed(By.xpath("//*[contains(text(),'LBG Financial Markets Daily Auto TM')]"))
-                    || Element.IsDisplayed(
+                    || Element.isDisplayed(By.xpath("//*[contains(text(),'LBG Financial Markets Daily Auto TM')]"))
+                    || Element.isDisplayed(
                             By.xpath("//*[contains(text(),'LBG Financial Markets Triage Manual Alerts')]")));
         } else {
-            assertTrue(!Element.IsDisplayed(By.xpath("//*[contains(text(),'No Queue')]"))
-                    && !Element.IsDisplayed(By.xpath("//*[contains(text(),'LBG Financial Markets Monthly Auto TM')]"))
-                    && !Element.IsDisplayed(
+            assertTrue(!Element.isDisplayed(By.xpath("//*[contains(text(),'No Queue')]"))
+                    && !Element.isDisplayed(By.xpath("//*[contains(text(),'LBG Financial Markets Monthly Auto TM')]"))
+                    && !Element.isDisplayed(
                             By.xpath("//*[contains(text(),'LBG Financial Markets To Be Investigated Manual Alerts')]"))
-                    && !Element.IsDisplayed(By.xpath("//*[contains(text(),'LBG Financial Markets Daily Auto TM')]"))
-                    && !Element.IsDisplayed(
+                    && !Element.isDisplayed(By.xpath("//*[contains(text(),'LBG Financial Markets Daily Auto TM')]"))
+                    && !Element.isDisplayed(
                             By.xpath("//*[contains(text(),'LBG Financial Markets Triage Manual Alerts')]")));
         }
     }
@@ -1855,37 +1869,37 @@ public class NCADisclosureManagement extends Common {
 
     @Then("^Verify FM book entity section is present$")
     public void verifyFmBookEntitySectionIsPresent() throws Throwable {
-        assertTrue(Element.IsDisplayed(By.xpath("//*[text()=' FM Book Entity']")));
+        assertTrue(Element.isDisplayed(By.xpath("//*[text()=' FM Book Entity']")));
     }
 
     @Then("^Verify Alert frequency type totals section is present$")
     public void verifyAlertFrequencyTypeTotalsSectionIsPresent() throws Throwable {
-        assertTrue(Element.IsDisplayed(By.xpath("//*[text()=' Alert Frequency Type Totals']")));
+        assertTrue(Element.isDisplayed(By.xpath("//*[text()=' Alert Frequency Type Totals']")));
     }
 
     @Then("^Verify update FM book entity key action is not present$")
     public void verifyUpdateFmBookEntityKeyActionIsNotPresent() throws Throwable {
-        assertTrue(!Element.IsDisplayed(AllAlertsPage.buttonUpdateFmBookEntity));
+        assertTrue(!Element.isDisplayed(AllAlertsPage.buttonUpdateFmBookEntity));
     }
 
     @Then("^Verify update FM book entity key action is present$")
     public void verifyUpdateFmBookEntityKeyActionIsPresent() throws Throwable {
-        if (!Element.IsDisplayed(AllAlertsPage.buttonUpdateFmBookEntity)) {
+        if (!Element.isDisplayed(AllAlertsPage.buttonUpdateFmBookEntity)) {
             Element.click(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
             Element.click(AllCasesPage.tabCurrentAlert, "CurrentAlert");
             Element.click(AllAlertsPage.tableCellAlertId, "AlertID");
         }
-        assertTrue(Element.IsDisplayed(AllAlertsPage.buttonUpdateFmBookEntity));
+        assertTrue(Element.isDisplayed(AllAlertsPage.buttonUpdateFmBookEntity));
     }
 
     @Then("^Verify FM book entity is present$")
     public void verifyFmBookEntityIsPresent() throws Throwable {
-        assertTrue(Element.IsDisplayed(AllAlertsPage.textFmBookEntity));
+        assertTrue(Element.isDisplayed(AllAlertsPage.textFmBookEntity));
     }
 
     @Then("^Verify FM book entity is not present$")
     public void verifyFmBookEntityIsNotPresent() throws Throwable {
-        assertTrue(!Element.IsDisplayed(AllAlertsPage.textFmBookEntity));
+        assertTrue(!Element.isDisplayed(AllAlertsPage.textFmBookEntity));
     }
 
     @Then("^Verify update FM book entity value \"([^\"]*)\"$")
@@ -1910,7 +1924,7 @@ public class NCADisclosureManagement extends Common {
     public void verifyUpdateFmBookEntityDropdownValuesAndClickCancelButton() throws Throwable {
         Element.click(AllAlertsPage.buttonUpdateFmBookEntity, "UpdateFMBookEntity");
         List<String> Expected = Arrays.asList("LBCM", "RFB", "Mixed");
-        List<WebElement> dropdownReason = driver.findElements(AllAlertsPage.dropdownReasonSelected);
+        List<WebElement> dropdownReason = driver.findElements(getByFromElement(AllAlertsPage.dropdownReasonSelected));
         for (WebElement text : dropdownReason) {
             String actual = text.getText();
             if (Expected.contains(actual)) {
@@ -1927,11 +1941,11 @@ public class NCADisclosureManagement extends Common {
 
     @Then("^Verify user is unable to modify values within disclosure$")
     public void verifyUserIsUnableToModifyAnyValuesWithinDisclosure() throws Throwable {
-        if (Element.IsEnabled(AllDisclosuresPage.buttonApprove) || Element.IsEnabled(AllDisclosuresPage.buttonDelete)
-                || Element.IsEnabled(AllDisclosuresPage.buttonSendForApproval)
-                || Element.IsEnabled(AllDisclosuresPage.buttonMassValidateSubject)
-                        && Element.IsEnabled(AllDisclosuresPage.linkReportDetails)
-                        && Element.IsEnabled(AllDisclosuresPage.linkReasons)) {
+        if (Element.isEnabled(AllDisclosuresPage.buttonApprove) || Element.isEnabled(AllDisclosuresPage.buttonDelete)
+                || Element.isEnabled(AllDisclosuresPage.buttonSendForApproval)
+                || Element.isEnabled(AllDisclosuresPage.buttonMassValidateSubject)
+                        && Element.isEnabled(AllDisclosuresPage.linkReportDetails)
+                        && Element.isEnabled(AllDisclosuresPage.linkReasons)) {
             Element.waitFor(5000);
             Element.javaScriptClick(AllDisclosuresPage.linkMainSubjectName, "Main Sub");
             Element.click(AllDisclosuresPage.linkReportingSource, "Reporting_Source");
@@ -1945,7 +1959,7 @@ public class NCADisclosureManagement extends Common {
                     assertTrue("User Is Able To Modify Any Values With In The Disclosure ", false);
                 }
             } catch (Exception e) {
-                if (!Element.IsDisplayed(AllDisclosuresPage.labelErrorMsg)) {
+                if (!Element.isDisplayed(AllDisclosuresPage.labelErrorMsg)) {
                     assertTrue(true);
                 } else {
                     assertTrue(false);

@@ -168,7 +168,7 @@ public class ReportBuilderPageComponents extends Common {
     @When("^Verify whether the downloaded report have the same column order as UI$")
     public void verify_whether_the_downloaded_report_have_the_same_column_order_as_UI() {
         List<String> UIDetailViewList = new ArrayList<>();
-        List<WebElement> detailViewColumns = driver.findElements(ReportBuilderPage.uiDetailedViewRow);
+        List<WebElement> detailViewColumns = driver.findElements(getByFromElement(ReportBuilderPage.uiDetailedViewRow));
         for (WebElement headerColumn:detailViewColumns) {
             UIDetailViewList.add(headerColumn.getText());
         }
@@ -211,7 +211,7 @@ public class ReportBuilderPageComponents extends Common {
     public void detailedReportColumnsVerify() {
         Element.click(ReportBuilderPage.tabDetailedView, "Detailed view");
         List<String> UIDetailViewList = new ArrayList<>();
-        List<WebElement> detailViewColumns = driver.findElements(ReportBuilderPage.uiDetailedViewRow);
+        List<WebElement> detailViewColumns = driver.findElements(getByFromElement(ReportBuilderPage.uiDetailedViewRow));
         for (WebElement headerColumn : detailViewColumns) {
             UIDetailViewList.add(headerColumn.getText().replaceAll("\\s", ""));
         }
@@ -236,7 +236,7 @@ public class ReportBuilderPageComponents extends Common {
     public void summaryViewColumnsVerify() {
         Element.click(ReportBuilderPage.tabSummaryView, "Summary view");
         List<String> UISummaryViewList = new ArrayList<>();
-        List<WebElement> summaryViewColumns = driver.findElements(ReportBuilderPage.uiSummaryViewRow);
+        List<WebElement> summaryViewColumns = driver.findElements(getByFromElement(ReportBuilderPage.uiSummaryViewRow));
         for (WebElement headerColumn : summaryViewColumns) {
             UISummaryViewList.add(headerColumn.getText().replaceAll("\\s", ""));
         }
@@ -318,7 +318,7 @@ public class ReportBuilderPageComponents extends Common {
     public void detailedReportColumnsVerify(String DataSource) {
         Element.click(ReportBuilderPage.tabDetailedView, "Detailed view");
         List<String> UIDetailViewList = new ArrayList<>();
-        List<WebElement> detailViewColumns = driver.findElements(ReportBuilderPage.uiDetailedViewRow);
+        List<WebElement> detailViewColumns = driver.findElements(getByFromElement(ReportBuilderPage.uiDetailedViewRow));
         for (WebElement headerColumn : detailViewColumns) {
             UIDetailViewList.add(headerColumn.getText().replaceAll("\\s", ""));
         }
@@ -361,7 +361,7 @@ public class ReportBuilderPageComponents extends Common {
     public void summaryViewColumnsVerify(String DataSource) {
         Element.click(ReportBuilderPage.tabSummaryView, "Summary view");
         List<String> UISummaryViewList = new ArrayList<>();
-        List<WebElement> summaryViewColumns = driver.findElements(ReportBuilderPage.summaryViewColumns);
+        List<WebElement> summaryViewColumns = driver.findElements(getByFromElement(ReportBuilderPage.summaryViewColumns));
         for (WebElement headerColumn : summaryViewColumns) {
             UISummaryViewList.add(headerColumn.getText().replaceAll("\\s", ""));
         }
@@ -422,7 +422,7 @@ public class ReportBuilderPageComponents extends Common {
         String[] graphArray = graphs.split(",");
         List<String> expectedGraphs = new ArrayList<>(Arrays.asList(graphArray));
         List<String> actualGraphs = new ArrayList<>();
-        List<WebElement> graphsList = driver.findElements(ReportBuilderPage.fmDashboardGraphs);
+        List<WebElement> graphsList = driver.findElements(getByFromElement(ReportBuilderPage.fmDashboardGraphs));
         for (WebElement graph : graphsList) {
             actualGraphs.add(graph.getText().replaceAll("\\s", ""));
         }
@@ -431,18 +431,18 @@ public class ReportBuilderPageComponents extends Common {
         } else {
             fail("Graphs in FM dashboard are displayed");
         }
-        Element.IsDisplayed(ReportBuilderPage.ageInDaysTwentyEight);
-        Element.IsDisplayed(ReportBuilderPage.ageInDaysEightToFourteen);
-        Element.IsDisplayed(ReportBuilderPage.ageInDaysThreeToSeven);
-        Element.IsDisplayed(ReportBuilderPage.ageInDaysFifteenToTwentyEight);
+        Element.isDisplayed(ReportBuilderPage.ageInDaysTwentyEight);
+        Element.isDisplayed(ReportBuilderPage.ageInDaysEightToFourteen);
+        Element.isDisplayed(ReportBuilderPage.ageInDaysThreeToSeven);
+        Element.isDisplayed(ReportBuilderPage.ageInDaysFifteenToTwentyEight);
     }
 
     @Then("^Verify the counter labels in FM alert dashboard$")
     public void CounterLabelInFMDashboard() {
         Element.waitFor(1000);
-        Element.IsDisplayed(ReportBuilderPage.totalAlertLabel);
-        Element.IsDisplayed(ReportBuilderPage.oldAlertDate);
-        Element.IsDisplayed(ReportBuilderPage.oldAlertAge);
+        Element.isDisplayed(ReportBuilderPage.totalAlertLabel);
+        Element.isDisplayed(ReportBuilderPage.oldAlertDate);
+        Element.isDisplayed(ReportBuilderPage.oldAlertAge);
     }
 
     @Then("^Verify the CustomerID and AlertID hyperlinks$")
@@ -452,7 +452,7 @@ public class ReportBuilderPageComponents extends Common {
         while (i < 20) {
             AlertIDFMdashboardDynamic = ReportBuilderPage.alertIdFmDashboardDynamic.replaceAll("X",
                     Integer.toString(i));
-            if (Element.IsDisplayed(By.xpath(AlertIDFMdashboardDynamic))) {
+            if (Element.isDisplayed(By.xpath(AlertIDFMdashboardDynamic))) {
                 break;
             } else {
                 i++;
@@ -474,7 +474,7 @@ public class ReportBuilderPageComponents extends Common {
         while (j < 20) {
             CustomerIDFMdashboardDynamic = ReportBuilderPage.customerIdFmDashboardDynamic.replaceAll("X",
                     Integer.toString(j));
-            if (Element.IsDisplayed(By.xpath(CustomerIDFMdashboardDynamic))) {
+            if (Element.isDisplayed(By.xpath(CustomerIDFMdashboardDynamic))) {
                 break;
             } else {
                 j++;

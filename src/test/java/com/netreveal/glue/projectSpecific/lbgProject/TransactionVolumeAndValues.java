@@ -15,17 +15,17 @@ public class TransactionVolumeAndValues extends Common {
     @Then("^Verify run transaction volumes and values report and matching transaction sections are present$")
     public void verifyRunTransactionVolumesAndValuesReportAndMatchingTransactionSectionsArePresent()
             throws Throwable {
-        assertTrue(Element.IsDisplayed(TransactionsPage.transactionsVolumesAndValuesReport));
-        assertTrue(Element.IsDisplayed(TransactionsPage.matchingTransactions));
+        assertTrue(Element.isDisplayed(TransactionsPage.transactionsVolumesAndValuesReport));
+        assertTrue(Element.isDisplayed(TransactionsPage.matchingTransactions));
     }
 
     @Then("^Verify run report is present$")
     public void verifyRunReportIsPresent() throws Throwable {
-        assertTrue(Element.IsDisplayed(TransactionsPage.buttonRunReport));
+        assertTrue(Element.isDisplayed(TransactionsPage.buttonRunReport));
     }
 
     @Then("^Verify report is displayed in matching transactions section list view$")
-    public void verifyReportIsDisplayedInMatchingTransactionsSectionListView() throws Throwable {
+    public void verifyReportisDisplayedInMatchingTransactionsSectionListView() throws Throwable {
         Element.click(TransactionsPage.buttonRunReport, "RunReport");
         assertTrue(Element.isDisplayed(TransactionsPage.tableHeaderMonth));
         assertTrue(Element.isDisplayed(TransactionsPage.buttonExportToCsv));

@@ -75,8 +75,8 @@ public class Hooks extends Common {
         if (Element.isDisplayed(HomePage.homeButton)) {
             Element.click(HomePage.homeButton, "Home Button");
         }
-        WebElement we = driver.findElement(HomePage.userIcon);
-        WebElement we1 = driver.findElement(HomePage.mainMenuLogout);
+        WebElement we = HomePage.userIcon;
+        WebElement we1 = HomePage.mainMenuLogout;
         String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
         Thread.sleep(5000);

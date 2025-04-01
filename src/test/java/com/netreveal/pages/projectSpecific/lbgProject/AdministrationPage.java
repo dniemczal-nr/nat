@@ -15,6 +15,9 @@ public class AdministrationPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//select[@name='USER_GROUP']")
     public static WebElement dropdownInGroup;
 
+    @FindBy(xpath = "")
+    public static WebElement completedExpression;
+
     @FindBy(xpath = "//select[@name='CM_ENTITY_ID']")
     public static WebElement dropdownEntity;
 
