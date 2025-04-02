@@ -3,9 +3,14 @@ package com.netreveal.support;
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.netreveal.support.pages.User;
 import com.netreveal.support.helperRecords.*;
+import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.junit.Assert;
+import com.util.Config;
 
+import java.io.File;
+import java.io.IOException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
@@ -81,6 +86,17 @@ public class DatabaseDataHandler {
                     numberOfMatchesList.get(i)));
         }
         scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
+    }
+
+    public int getNumberOfRowsInTable(String tableName, String condition) {
+        String query = String.format("SELECT COUNT(*) FROM %s WHERE %s", tableName, condition);
+        // Different column naming for Oracle and Postgres
+        String col = (Config.getDBDriverName().contains("oracle")) ? "COUNT(*)" : "count";
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, col));
+    }
+
+    public int getNumberUndeletedCalendarSignals() {
+        return getNumberOfRowsInTable("CALENDAR_SIGNAL", "DELETED='N'");
     }
 
     public LinkedHashMap<String, String> getMapOfCountryCodesAndNamesFromDb() {
@@ -257,6 +273,526 @@ public class DatabaseDataHandler {
         String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);
         logger.info("CURRENTDAY: " + currentDay);
         scenarioDataContainer.putValue("CURRENTDAY", currentDay);
+    }
+
+    public void getRiskModelCurrentlyInProduction() {
+        String query = "SELECT ID FROM RISK_MODEL WHERE CURRENT_PRODUCTION = 1";
+        scenarioDataContainer.putValue("riskModelCurrentlyInProduction", String.valueOf(
+                executeSelectStatementAndGetSpecificColumn(query, "id")));
+    }
+
+    public void getCddConfigurationCurrentlyInProduction() {
+        String query = "SELECT ID FROM SCENARIO_MODEL WHERE CURRENT_PRODUCTION = 1 AND APPLICATION_DOMAIN_ID = "
+                + "(SELECT ID FROM apps.domains WHERE NAME = 'CDD - Customer Acceptance')\n";
+        scenarioDataContainer.putValue("cddConfCurrentlyInProdNum", String.valueOf(
+                executeSelectStatementAndGetSpecificColumn(query, "id")));
+    }
+
+    public void checkTransactionsAmountForScenarioNameAndVariant(String fileName) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + fileName);
+
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
+            String txnId = "%" + scenarioName + "%" + scenarioVariant + "%";
+            String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
+            int numberOfTransactions = getNumberOfRowsInTable("v_sm_transactions v \n"
+                            + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code \n",
+                    String.format("v.source_txn_unique_id like '%s' and tt.last_updated_timestamp between %s('%s') "
+                            + "and current_date", txnId, dateFunction, getDateOfLastSmbdRun()));
+            String[] errorMessage = new String[] {
+                    scenarioName,
+                    scenarioVariant,
+            };
+            if (numberOfTransactions < 1) {
+                errorMessages.add(errorMessage);
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"scenarioName", "scenarioVariant"};
+            simpleSupport = new SimpleSupport();
+            Assert.fail("No transactions found (V_SM_TRANSACTIONS table): \n"
+                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+        }
+    }
+
+    public String[] navigateToCorrectRowInRiskModelCsvFileBasedOnCustomersFromCddDetectionCsv(String customerId)
+            throws IOException {
+        simpleSupport = new SimpleSupport();
+        //Queries
+        String queryForOrgUnitCode = String.format("SELECT ORGUNIT_CODE FROM CUSTOMERS WHERE CUSTOMER_ID ='%s'",
+                customerId);
+        String queryForCustType = String.format("SELECT CUSTOMER_TYPE_CODE FROM CUSTOMERS WHERE CUSTOMER_ID ='%s'",
+                customerId);
+        String queryForRisk = String.format("SELECT RISK_LEVEL FROM RISK_LEVEL WHERE ID = "
+                + "(SELECT CALCULATED_RISK_ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);
+
+        //Getting values from queries
+        try {
+            String orgUnitCode = executeSelectStatementAndGetSpecificColumn(queryForOrgUnitCode,
+                    "ORGUNIT_CODE").toLowerCase();
+            String custType = executeSelectStatementAndGetSpecificColumn(queryForCustType,
+                    "CUSTOMER_TYPE_CODE").toLowerCase();
+            String actualRisk = executeSelectStatementAndGetSpecificColumn(queryForRisk, "RISK_LEVEL")
+                    .toLowerCase();
+
+            List<String[]> riskModel = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                    + File.separator + "RiskModel.csv");
+            return simpleSupport.findRiskModelEntry(riskModel, orgUnitCode, custType, actualRisk);
+        } catch (IndexOutOfBoundsException e) {
+            return null;
+        }
+    }
+
+    public List<String> returnFileNameAndDomainForSpecificInputTypeForCdd(String inputType) {
+        List<String> fields = new ArrayList<>();
+        String fileName;
+        String domainForDbValidation;
+        String domainForErrorPrinting;
+        switch (inputType.toLowerCase()) {
+            case "batch":
+                fileName = "CddDetection_batch.csv";
+                domainForDbValidation = "CDD";
+                domainForErrorPrinting = "CDD - Customer Acceptance";
+                break;
+            case "realtime":
+                fileName = "CddDetection_realtime.csv";
+                domainForDbValidation = "ODD";
+                domainForErrorPrinting = "CDD - ODD";
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid input type. Please use 'batch' or 'realtime'");
+        }
+        fields.add(fileName);
+        fields.add(domainForDbValidation);
+        fields.add(domainForErrorPrinting);
+        return fields;
+    }
+
+    public void checkIfRiskModelWasAssignedCorrectly(String inputType) throws IOException {
+        simpleSupport = new SimpleSupport();
+        List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
+        List<String[]> errorMessages = new ArrayList<>();
+        for (String[] dataRow : cddData) {
+            String customerId = dataRow[0].replaceAll("\"", "").trim();
+            String[] riskModelEntry =
+                    navigateToCorrectRowInRiskModelCsvFileBasedOnCustomersFromCddDetectionCsv(customerId);
+
+            if (riskModelEntry != null) {
+                double lowScore = Double.parseDouble(riskModelEntry[3]);
+                double highScore = Double.parseDouble(riskModelEntry[4]);
+
+                int actualContribution = getCustomersCddContributions(customerId);
+
+                if (actualContribution < lowScore || actualContribution > highScore) {
+                    String riskRange = lowScore + " - " + highScore;
+                    errorMessages.add(new String[]{customerId, riskModelEntry[2], Integer.toString(actualContribution),
+                            riskRange});
+                }
+            } else {
+                errorMessages.add(new String[]{customerId, "-", "-", "No customer in db"});
+            }
+        }
+        if (!(errorMessages.isEmpty())) {
+            String[] headerColumns = {"id", "risk", "contribution", "range for customer risk"};
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("Risk is not scored properly for below customers' data: \n" + report);
+        }
+    }
+
+    public void addCustomerToListOfCustomersWithCddAlertsList() throws IOException {
+        List<String> listOfCustomersWithCddAlerts = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+
+        //It's irrelevant if we give here file for batch or realtime, because those files should have the same customers
+        List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "CddDetection_realtime.csv");
+        for (String[] dataRow : cddData) {
+            String customerId = dataRow[0].replaceAll("\"", "").trim();
+            String cddAlertId = "CDDRT%";
+            int numberOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("ALERT_IDENTIFIER "
+                    + "LIKE '%s' AND CUSTOMER_ID = '%s'", cddAlertId, customerId));
+
+            if (numberOfAlerts == 1) {
+                listOfCustomersWithCddAlerts.add(customerId);
+            } else if (numberOfAlerts > 1) {
+                Assert.fail("Customer should have maximum one CDD Alert, but has " + numberOfAlerts);
+            }
+        }
+        if (!(listOfCustomersWithCddAlerts.isEmpty())) {
+            scenarioDataContainer.putList("listOfCustomersWithCddAlerts", listOfCustomersWithCddAlerts);
+        }
+    }
+
+    public void checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(String inputType) throws IOException {
+        simpleSupport = new SimpleSupport();
+        List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
+        List<String[]> errorMessages = new ArrayList<>();
+        for (String[] dataRow : cddData) {
+            String customerId = dataRow[0].replaceAll("\"", "").trim();
+            String[] riskModelEntry =
+                    navigateToCorrectRowInRiskModelCsvFileBasedOnCustomersFromCddDetectionCsv(customerId);
+            if (riskModelEntry != null) {
+                String generateAlertFlag = riskModelEntry[5];
+                String cddAlertId = "CDDRT%";
+                int numberOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("ALERT_IDENTIFIER "
+                        + "LIKE '%s' AND CUSTOMER_ID = '%s'", cddAlertId, customerId));
+                String reason;
+                if (generateAlertFlag.equals("Y") && numberOfAlerts == 0) {
+                    reason = "Alert should have been generated but it was not";
+                    errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
+                            reason});
+                } else if (generateAlertFlag.equals("N") && numberOfAlerts > 0) {
+                    // Batch is 'second round', so alerts might be generated for realtime round. After realtime round
+                    // list of customers with alerts is fulfilled
+                    if (!(inputType.equalsIgnoreCase("batch") && scenarioDataContainer
+                            .getList("listOfCustomersWithCddAlerts").contains(customerId))) {
+                        reason = "Alert should not have been generated but it was";
+                        errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
+                                reason});
+                    }
+                } else if (!(generateAlertFlag.equals("N")) && (!(generateAlertFlag.equals("Y")))) {
+                    reason = "Generate alert flag has invalid value. It should be Y/N";
+                    errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
+                            reason});
+                } else {
+                    reason = "Alert generation is consistent with generate alert flag";
+                }
+            } else {
+                errorMessages.add(new String[]{customerId, "-", "-", "No customer in db"});
+            }
+        }
+        if (!(errorMessages.isEmpty())) {
+            String[] headerColumns = {"customerId", "generateAlertFlag", "numberOfCddAlerts", "reason"};
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("Generation of alerts was inconsistent with data in Risk Model: \n" + report);
+        }
+    }
+
+    public int getCustomersCddContributions(String customerId) {
+        String query = String.format("SELECT SUM(Contribution) FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
+                + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);
+        // Different column naming for Oracle and Postgres
+        String col = (Config.getDBDriverName().contains("oracle")) ? "SUM(CONTRIBUTION)" : "SUM";
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, col));
+    }
+
+    public int getCustomerCddContributionForDesiredCheckName(String customerId, String checkName) {
+        String query = String.format("SELECT CONTRIBUTION FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
+                        + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME = '%s'",
+                customerId, checkName);
+        try {
+            return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, "contribution"));
+        } catch (IndexOutOfBoundsException e) {
+            return -1;
+        }
+    }
+
+    public String getTextForDesiredCddCheckNameForCustomer(String customerId, String checkName) {
+        String query = String.format("SELECT INFO FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
+                        + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME = '%s'",
+                customerId, checkName);
+        try {
+            return executeSelectStatementAndGetSpecificColumn(query, "info");
+        } catch (IndexOutOfBoundsException e) {
+            return "No customer in db";
+        }
+    }
+
+    public void compareCustomerCddCheckTextUsingCddDetectionCsvFile(String inputType) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
+
+        for (String[] dataRow : data) {
+            String customerId = dataRow[0];
+            String checkName = dataRow[1];
+            String checkTextExpected = dataRow[3].trim();
+            String checkTextActual = getTextForDesiredCddCheckNameForCustomer(customerId, checkName).trim();
+            // Compare the actual result from the database with the expected contribution from CSV
+            String reason = null;
+            if (checkTextExpected.equals(checkTextActual)) {
+                Log.info("Match for customerId: " + customerId + ", checkName: " + checkName);
+            } else if (checkTextActual.equals("No customer in db")) {
+                reason = "No customer in db or this check is not provided for given customer type";
+            } else {
+                reason = "There is a mismatch between check texts";
+            }
+            String[] errorMessage = new String[]{
+                    customerId,
+                    checkName,
+                    checkTextExpected,
+                    checkTextActual,
+                    reason
+            };
+            if (!(checkTextExpected.equals(checkTextActual))) {
+                errorMessages.add(errorMessage);
+            }
+        }
+
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"customerId", "checkName", "checkTextExpected", "checkTextActual",
+                    "Reason"};
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("There were mismatches found: \n" + report);
+        }
+    }
+
+    public void checkIfCddAlertWasGeneratedWithCorrectDomain(String inputType) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
+
+        for (String[] dataRow : data) {
+            String customerId = dataRow[0];
+            String cddAlertId = "CDDRT%";
+            String query = String.format("SELECT ww_domain_code FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
+                    + "AND CUSTOMER_ID = '%s'", cddAlertId, customerId);
+            String actualDomain;
+            try {
+                actualDomain = executeSelectStatementAndGetSpecificColumn(query, "ww_domain_code");
+            } catch (IndexOutOfBoundsException e) {
+                actualDomain = "No alert generated";
+            }
+
+            String expectedDomain = returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(1);
+            // Compare the actual result from the database with the expected contribution from CSV
+            String reason = null;
+            if (actualDomain == expectedDomain) {
+                Log.info("CDD alert was generated with correct domain");
+            } else if (actualDomain.equalsIgnoreCase("No alert generated")) {
+                reason = "No alert was generated for given customer";
+            } else {
+                reason = "Alert was generated with wrong domain";
+            }
+            String actualDomainForError = (actualDomain.equalsIgnoreCase("CDD"))
+                    ? "CDD - Customer Acceptance" : "CDD - ODD";
+            String[] errorMessage = new String[]{
+                    customerId,
+                    returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(2),
+                    actualDomainForError,
+                    reason
+            };
+            //Here we consider only domain mismatch. If alert is not generated, but it should be, it's examined in
+            //alert validation method. Here we want to only catch exception for that.
+            if (!(expectedDomain.equalsIgnoreCase(actualDomain))
+                    && !(actualDomain.equalsIgnoreCase("No alert generated"))) {
+                errorMessages.add(errorMessage);
+            }
+        }
+
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"customerId", "expectedDomain", "actualDomain", "Reason"};
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("There were mismatches found: \n" + report);
+        }
+    }
+
+    public void compareCustomerCddContributionUsingCddDetectionCsvFile(String inputType) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
+
+        for (String[] dataRow : data) {
+            String customerId = dataRow[0];
+            String checkName = dataRow[1];
+            int expectedContribution = Integer.parseInt(dataRow[2]);
+            int actualContribution = getCustomerCddContributionForDesiredCheckName(customerId, checkName);
+            // Compare the actual result from the database with the expected contribution from CSV
+            String reason = null;
+            if (actualContribution == expectedContribution) {
+                Log.info("Match for customerId: " + customerId + ", checkName: " + checkName);
+            } else if (actualContribution == -1) {
+                reason = "No customer in db or this check is not provided for given customer type";
+            } else {
+                reason = "Expected and actual contributions are not equal";
+            }
+            String[] errorMessage = new String[]{
+                    customerId,
+                    checkName,
+                    String.valueOf(expectedContribution),
+                    String.valueOf(actualContribution),
+                    reason
+            };
+            if (!(actualContribution == expectedContribution)) {
+                errorMessages.add(errorMessage);
+            }
+        }
+
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"customerId", "checkName", "expectedContribution", "actualContribution",
+                    "Reason"};
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("There were mismatches found: \n" + report);
+        }
+    }
+
+    public void checkDetectionsAmount(String fileName) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + fileName);
+
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
+            String checkNameCond = "%" + scenarioName + "%";
+            String viewIdCond = checkNameCond + scenarioVariant + "%";
+            String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
+            int numberOfDetections = getNumberOfRowsInTable("SMBD_DETECTION", String.format(""
+                    + "VIEW_ID LIKE '%s'\n"
+                    + "  AND check_name LIKE '%s'\n"
+                    + "AND DETECTION_TIMESTAMP BETWEEN %s('%s')\n"
+                    + "              AND CURRENT_DATE", viewIdCond, checkNameCond, dateFunction,
+                    getDateOfLastSmbdRun()));
+            String[] errorMessage = new String[] {
+                    scenarioName,
+                    scenarioVariant,
+            };
+            if ((numberOfDetections < 1 && fileName.equalsIgnoreCase("AmlDetection_positive.csv"))
+                    || (numberOfDetections > 0 && fileName.equalsIgnoreCase("AmlDetection_negative.csv"))) {
+                errorMessages.add(errorMessage);
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"scenarioName", "scenarioVariant"};
+            simpleSupport = new SimpleSupport();
+            if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
+                Assert.fail("No detections found (SMBD_DETECTION table): \n"
+                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+            } else {
+                Assert.fail("Detection found for negative cases (SMBD_DETECTION table): \n"
+                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+            }
+        }
+    }
+
+    public int getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariantOnlyFromLastSmbdRun(String scenarioName,
+                                                                                                          String scenarioVariant) {
+        String firstReason = "%" + scenarioName + "%";
+        String customerSourceRefId =  firstReason + scenarioVariant + "%";
+        return getNumberOfRowsInTable("ALERT_HEADER", String.format("FIRST_REASON LIKE '%s' "
+                + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'"
+                + "AND WW_CREATION_TIMESTAMP BETWEEN (\n"
+                + "                     SELECT DATE(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
+                + "                     FROM AMLORCH_JOB_RUN\n"
+                + "                     ORDER BY LAST_UPDATED_TIMESTAMP DESC\n"
+                + "                     LIMIT 1\n"
+                + "                 ) AND CURRENT_DATE", firstReason, customerSourceRefId));
+    }
+
+    public void checkNumberOfGeneratedAlertsForSmbd(String fileName) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + fileName);
+
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
+            String firstReason = "%" + scenarioName + "%";
+            String customerSourceRefId =  firstReason + scenarioVariant + "%";
+            String alertIdentifier = "A%";
+            String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
+
+            //Standard situation: Alert is generated for the desired scenario
+            int numOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
+                            + "LIKE '%s' "
+                            + "AND WW_CREATION_TIMESTAMP BETWEEN %s('%s') AND CURRENT_DATE\n"
+                            + "                AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
+                    customerSourceRefId, dateFunction, getDateOfLastSmbdRun(), alertIdentifier));
+            String[] errorMessage = new String[] {
+                    scenarioName,
+                    scenarioVariant,
+            };
+            //Alert is generated for negative scenario
+            if (numOfAlerts >= 1 && scenarioVariant.contains("N")) {
+                // if alert is generated for the same scenario i.e. SSOO1 cust with SS001 scenario,
+                // we add it to error table
+                if (getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' "
+                                + "AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
+                                + "                AND SOURCE_SYSTEM = 'SM' AND FIRST_REASON NOT LIKE '%s'",
+                        customerSourceRefId, getDateOfLastSmbdRun(), firstReason)) < 1) {
+                    errorMessages.add(errorMessage);
+                }
+                //Alert is not generated for positive scenario, we add it to error table
+            } else if (numOfAlerts < 1 && scenarioVariant.contains("P")) {
+                errorMessages.add(errorMessage);
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"scenarioName", "scenarioVariant"};
+            simpleSupport = new SimpleSupport();
+            if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
+                Assert.fail("No alerts found (ALERT_HEADER table): \n"
+                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+            } else {
+                Assert.fail("Alert found for negative cases (ALERT_HEADER table): \n"
+                        +  simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+            }
+        }
+    }
+
+    public void compareActualAlertTextWithAlertTextFromAmlDetectionPositiveFile() throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "AmlDetection_positive.csv");
+
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
+            String alertTextExpected = dataRow[2].replaceAll("\"", "").trim();
+            String firstReason = "%" + scenarioName + "%";
+            String customerSourceRefId =  firstReason + scenarioVariant + "%";
+            String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
+            String query = String.format("SELECT DISTINCT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s'\n"
+                    + "                AND CUSTOMER_SOURCE_REF_ID LIKE '%s'\n"
+                    + "                AND WW_CREATION_TIMESTAMP BETWEEN %s('%s')\n"
+                    + "                AND CURRENT_DATE", firstReason, customerSourceRefId, dateFunction,
+                    getDateOfLastSmbdRun());
+            String alertTextActual;
+            try {
+                alertTextActual  = executeSelectStatementAndGetSpecificColumn(query, "alert_text").trim();
+            } catch (IndexOutOfBoundsException e) {
+                alertTextActual = "none";
+            }
+
+            String[] errorMessage = new String[] {
+                    scenarioName,
+                    scenarioVariant,
+                    alertTextActual,
+                    alertTextExpected
+            };
+
+            //Only comparision for exisiting alerts is considered. Alert presence is validated in checking for
+            //validation of alerts method
+            if (!(alertTextExpected.equals(alertTextActual)) && !(alertTextActual.equals("none"))) {
+                errorMessages.add(errorMessage);
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"scenarioName", "scenarioVariant", "alertTextActual", "alertTextExpected"};
+            simpleSupport = new SimpleSupport();
+            Assert.fail("Alert text is not proper for given scenarios: \n"
+                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+        }
+    }
+
+    public String getDateOfLastSmbdRun() {
+        String dateFormat = (Config.getDBDriverName().contains("oracle")) ? "DD-MON-RR" : "YYYY-MM-DD";
+        String query = String.format("SELECT TO_CHAR(DETECTION_TIMESTAMP, '%s') as detTimestamp FROM SMBD_DETECTION "
+                + "ORDER BY "
+                + "DETECTION_TIMESTAMP DESC",dateFormat);
+        return executeSelectStatementAndGetSpecificColumn(query, "detTimestamp");
     }
 
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,

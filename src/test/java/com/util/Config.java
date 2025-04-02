@@ -98,6 +98,14 @@ public class Config {
         return sAcquisitionWaitingFolderOnBatchServerPath;
     }
 
+    public static String getDetectionTestFilesPath() {
+        return sDetectionTestFilesFolderPath;
+    }
+
+    public static String getBatchTestFilesPath() {
+        return sBatchTestFilesFolderPath;
+    }
+
     public static String getAcquisitionDoneFolderOnBatchServerPath() {
         return sAcquisitionDoneFolderOnBatchServerPath;
     }

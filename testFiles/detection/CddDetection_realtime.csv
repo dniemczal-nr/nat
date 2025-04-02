@@ -1,0 +1,6 @@
+"customerId| checkName| expectedContribution|checkText"
+"A1_CUS_WLM_0000000_N01_00|Country of Residence Risk|30|Country of residence: Poland"
+"A1_CUS_WLM_0000000_N01_00|Nationality Risk|15|Nationality country: Poland"
+"APPSDEV-10172_C|Face-To-Face Risk|18|Face-to-face registration: Customer onboarded remotely"
+"APPSDEV-10172_C|On Other Watch List Risk|10|Customer is on other watch list: Confirmed on Other Watchlist"
+"APPSDEV-10172_C|PEP Risk|10|Customer is a PEP: PEP Yes"
