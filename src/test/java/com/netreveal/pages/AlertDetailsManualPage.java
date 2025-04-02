@@ -1635,7 +1635,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isActionButtonPresented(String actionName) {
         String actionButtonXpath = "//div[contains(@id, 'eyAction')]//a[contains(@type,'button')]//"
-                + "span[contains(text(),'" + actionName + "')]";
+                + "span[.='" + actionName + "']";
         By actionButton = By.xpath(actionButtonXpath);
         return utils.isElementPresent(actionButton);
     }
