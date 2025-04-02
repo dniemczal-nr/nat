@@ -1,4 +1,4 @@
-"orgUnit|custType| riskLevelName| lowScore|highScore| generateAlert"
+"orgUnitCode|custType| riskLevelName| lowScore|highScore| generateAlert"
 "Shared|P|Low|0.0|174.0|N"
 "Shared|C|Low|0.0|174.0|N"
 "Shared|P|Medium|174.0|224.0|N"
