@@ -24,7 +24,7 @@ Feature: Check if indexing is finished
   Scenario Outline: Check If there any indexing pending
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I wait for indexation to end
+    And I check if indexation has ended
 
     Examples:
       | user      |

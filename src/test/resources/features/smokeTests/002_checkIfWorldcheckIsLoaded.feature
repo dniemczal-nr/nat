@@ -20,3 +20,12 @@ Feature: Check If Worldcheck Is Loaded
     Examples:
       | user      |
       | admin     |
+
+  Scenario Outline: Check If there any indexing pending
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    Then I check if list import has ended
+
+    Examples:
+      | user      |
+      | admin     |

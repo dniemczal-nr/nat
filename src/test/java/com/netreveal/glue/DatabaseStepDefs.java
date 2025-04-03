@@ -43,13 +43,20 @@ public class DatabaseStepDefs {
     @Given("I wait for indexation to end")
     public void iTestDb() throws InterruptedException {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        assertThat(databaseDataHandler.checkIfIndexationEnded()).isTrue();
+        assertThat(databaseDataHandler.waitForIndexationEnd()).isTrue();
     }
 
     @Given("I check if indexation has ended")
-    public void iCheckIfIndexationHadEnded() throws InterruptedException {
+    public void iCheckIfIndexationHasEnded() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        assertThat(databaseDataHandler.waitForIndexationEnd()).isTrue();
+        assertThat(databaseDataHandler.checkIfIndexationEnded()).isTrue();
+    }
+
+
+    @Given("I check if list import has ended")
+    public void iCheckIfListImportHasEnded() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(databaseDataHandler.checkIfListImportEnded()).isTrue();
     }
 
     @Given("I execute WLM configuration SQL clean up matching")

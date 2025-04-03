@@ -184,6 +184,14 @@ public class Config {
         return getProperty(sAutoTestDBPassword, false);
     }
 
+    public static String getProcServerHost() {
+        return getProperty(sProcServerHost, false);
+    }
+
+    public static String getRtServerHost() {
+        return getProperty(sRtServerHost, false);
+    }
+
     public static String getDBDriverName() {
         return getProperty(Constants.sDBDriverName, false);
     }

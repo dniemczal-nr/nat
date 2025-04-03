@@ -14,6 +14,7 @@ import java.util.Scanner;
 import java.util.Vector;
 import java.util.concurrent.TimeUnit;
 
+
 public class RemoteServerOperations {
 
     private final JSch jsch = new JSch();
@@ -73,6 +74,70 @@ public class RemoteServerOperations {
                 channelExec.disconnect();
             }
         }
+    }
+
+    public Boolean checkWlmShared(String nodename) throws JSchException {
+        switch (nodename) {
+            case "UI":
+                setConnection(Config.getAppServerUserName(),
+                        Config.getAppServerHost(), Integer.parseInt(Config.getAppServerPort()),
+                        Config.getBatchServerPrivateKeyLocalPath(1));
+                break;
+            case "RT":
+                setConnection(Config.getAppServerUserName(),
+                        Config.getRtServerHost(), Integer.parseInt(Config.getAppServerPort()),
+                        Config.getBatchServerPrivateKeyLocalPath(1));
+                break;
+            case "PROC":
+                setConnection(Config.getAppServerUserName(),
+                        Config.getProcServerHost(), Integer.parseInt(Config.getAppServerPort()),
+                        Config.getBatchServerPrivateKeyLocalPath(1));
+                break;
+            case "BATCH":
+                setConnection(Config.getAppServerUserName(),
+                        Config.getBatchServerHost(1), Integer.parseInt(Config.getAppServerPort()),
+                        Config.getBatchServerPrivateKeyLocalPath(1));
+                break;
+            default:
+                logger.error("No host specified");
+                break;
+        }
+        try {
+            sftpChannel = (ChannelSftp) session.openChannel("sftp");
+            sftpChannel.connect();
+            logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+
+            channelExec.setCommand("df -h | grep \"/opt/wlm24_7_shared\" | wc -l");
+            BufferedReader reader = new BufferedReader(new InputStreamReader(channelExec.getInputStream()));
+            channelExec.connect();
+            String line = reader.readLine();
+            if (line != null) {
+                if (line.length() > 0) {
+
+                    if (line.contains("0")) {
+                        return false;
+                    }
+                    if (line.contains("1")) {
+                        return true;
+                    }
+                }
+            }
+        } catch (JSchException | IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (channelExec != null) {
+                channelExec.disconnect();
+            }
+            if (sftpChannel != null) {
+                sftpChannel.disconnect();
+            }
+        }
+        return null;
     }
 
     public Boolean checkWlmImportSuccess() throws JSchException, InterruptedException {

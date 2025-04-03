@@ -2,7 +2,7 @@
 
 @SmokeTest
 
-Feature: Check If Worldcheck Is Loaded
+Feature: Create one Alert each method
 
   Background:
     Given I open NetReveal Environment

@@ -37,7 +37,7 @@ public class JmsApiStepDefs {
             // Define the queue
             Queue inputQueue = context.createQueue("queue:///" + Config.getWlmImiCibInputQueueName());
 
-            Queue replyQueue = context.createQueue("queue://NORKOMQMMANAGER/BAE.TRXSUSPECTACKQUEUE");
+            Queue replyQueue = context.createQueue("queue://" +  Config.getQManager() + "/" + Config.getWlmImiCibOutputOneQueueName());
 
             // Producer and message sending
             JMSProducer producer = context.createProducer();

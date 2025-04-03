@@ -67,6 +67,11 @@ public class TestFilesStepDefs {
         remoteServerOperations.executeBashScript(Config.getDBUserName(), part);
     }
 
+    @Then("I check WLM Shared mount on \\\"([^\\\"]*)\\\" host$")
+    public void iCheckWlmSharedMountOnHost(String host) throws JSchException {
+        remoteServerOperations.checkWlmShared(host);
+    }
+
     @Given("I check if WLM import was successfully ended")
     public void  iIfWlmImportWasSuccessful() throws JSchException, InterruptedException {
         assertThat(remoteServerOperations.checkWlmImportSuccess()).isTrue();

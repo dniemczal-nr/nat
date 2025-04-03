@@ -75,6 +75,19 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         return true;
     }
 
+
+    public Boolean checkIfListImportEnded() {
+        netRevealDatabase.loadQueryResultSet("SELECT * "
+                + "FROM LIST_DEFINITION "
+                + "WHERE IMPORT_STATE NOT IN ('-5')");
+        ArrayList<String> iDList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "ID");
+        if (iDList.size() > 0) {
+            return false;
+        }
+        return true;
+    }
+
     public void cleanUpMatchType() throws SQLException {
         netRevealDatabase.executeUpdateQuery("UPDATE match_type SET\n"
                 + "\tDESCRIPTION = 'Free Text Match >= 85% + threshold 86%'\n"
