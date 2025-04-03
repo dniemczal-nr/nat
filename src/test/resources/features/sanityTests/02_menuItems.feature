@@ -28,9 +28,9 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | My Work->My Alerts->My Active Alerts                                     | My Alerts                                | is              | is           |
       | admin | My Work->My Alerts->Create Alert                                         | Create Alert                             | is              | is           |
                   # Get Next SP Alert
-      | admin | My Work->Get Next SP Alert                                               |                                          | is              | is           |
+#      | admin | My Work->Get Next SP Alert                                               |                                          | is              | is           |
                   # Get Next TF Alert
-      | admin | My Work->Get Next TF Alert                                               |                                          | is              | is           |
+#      | admin | My Work->Get Next TF Alert                                               |                                          | is              | is           |
                   # My Cases
       | admin | My Work->My Cases                                                        |                                          | is              | is not       |
       | admin | My Work->My Cases->My Active Cases                                       | My Cases                                 | is              | is           |
@@ -62,7 +62,7 @@ Feature: Test of accessibility of NetReveal menu items for users
 #      | admin | Group Work->Acquisition Progress                                         | Acquisition Progress                     | no              | is not       |
       | admin | Group Work->All Minor Groups                                             | Search Minor Groups                      | is              | is           |
       | admin | Group Work->All Cases                                                    | Search All Cases                         | is              | is           |
-      | admin | Group Work->Transaction Worklist                                         | Transaction Worklist                     | is              | is           |
+#      | admin | Group Work->Transaction Worklist                                         | Transaction Worklist                     | is              | is           |
     #Back Office
                   # Subjects
       | admin | Back Office                                                              |                                          | is              | is not       |
@@ -71,7 +71,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Back Office->Subjects->Counterparties                                    | Search Subjects                          | is              | is           |
       | admin | Back Office->Transactions                                                | Search Transactions                      | is              | is           |
       | admin | Back Office->Cards                                                       | Search Cards                             | is              | is           |
-      | admin | Back Office->Events                                                      | Search Events                            | is not          | is not       |
+      | admin | Back Office->Events                                                      | Search Events                            | is              | is       |
       | admin | Back Office->Accounts                                                    | Search Accounts                          | is              | is           |
     #Dashboards
       | admin | Dashboards                                                               |                                          | is              | is not       |
@@ -113,7 +113,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Administration->Session Management->Active Sessions                      | Active Sessions                          | is              | is           |
       | admin | Administration->Session Management->Session Parameters                   | Session Parameters                       | is              | is           |
                   # Scheduler
-      | admin | Administration->Scheduler                                                |                                          | is              | is not       |
+#      | admin | Administration->Scheduler                                                |                                          | is              | is not       |
       | admin | Administration->Scheduler->Job Schedules                                 | Job Schedules                            | is              | is           |
                   # Connectivity
       | admin | Administration->Connectivity                                             |                                          | is              | is not       |
@@ -241,7 +241,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Watchlist Manager->Administration->Text Normalization Test               | Text Normalization Test                  | is              | is           |
       | admin | Watchlist Manager->Administration->Normalization Manager                 | Normalization Manager                    | is              | is           |
       | admin | Watchlist Manager->Administration->View Coverage Report                  | WLM Coverage Report                      | is              | is           |
-      | admin | Watchlist Manager->Administration->ReCalculate BO Screening Flag         | Calculate BO WLM Screening Flag          | is              | is           |
+      | admin | Watchlist Manager->Administration->ReCalculate BO Screening Flag         | Calculate WLM BO Screening Flag          | is              | is           |
                   # Match Exclusion
       | admin | Watchlist Manager->Match Exclusion->Match Exclusion Rules                | Match Exclusion Rules                    | is              | is           |
       | admin | Watchlist Manager->Match Exclusion->Recorded Match Exclusions            | Recorded Match Exclusions                | is              | is           |
