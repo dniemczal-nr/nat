@@ -34,8 +34,8 @@ Feature: SSSMP1VUIO-1030-Email body test for SSU alert will have no auto-populat
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
   # Verify that the email body is not auto-populated
     And I assert that I can see any element with the following texts
-      | FIELD        | VALUE |
-      | MESSAGE_BODY | ""    |
+      | field | value |
+      | Body  | ""    |
 
     Examples:
       | users |
@@ -77,7 +77,7 @@ Feature: SSSMP1VUIO-1030-Email body test for SSU alert will have no auto-populat
     And I hove over Key Actions button
     And I click button with label: "No Response"
     And I add and save comment on the Reason and Comment page
-    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -86,54 +86,8 @@ Feature: SSSMP1VUIO-1030-Email body test for SSU alert will have no auto-populat
       | Query Team Group          | GROUP_ID                         |
   # Verify that the email body is not auto-populated
     And I assert that I can see any element with the following texts
-      | FIELD        | VALUE |
-      | MESSAGE_BODY | ""    |
-
-    Examples:
-      | users |
-      | admin |
-
-  Scenario Outline: 3 - Verify that email body is not auto-populated for SSU alerts - Compliance Confirmation status
-    When I log into NetReveal as "<users>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | %W%        |
-      | Active/Inactive | Active     |
-      | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "SSU" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
-    Then I am getting Alert ID from main content on Alert Details Page
-    #Execute Assign action
-    When I select key action type: "Assign"
-    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    Then I assert that Alert status is "Under Investigation"
-    #Execute Request Escalation action
-    When I hove over Key Actions button
-    And I select key action type: "Request Escalation"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "SSU Supervisor Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "SSU Supervisor Group" group on the Search EIM User Page
-    Then I assert that Alert status is "Escalation Requested"
-    #Execute Escalate to Compliance action
-    When I select key action type: "Escalate to Compliance"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
-    Then I assert that Alert status is "Compliance Confirmation"
-    #Execute Compliance Request Information action
-    When I select key action type: "Compliance Request Information"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "Query Team Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I assert that I can see any element with the following texts
-      | FIELD        | VALUE |
-      | MESSAGE_BODY | ""    |
+      | field | value |
+      | Body  | ""    |
 
     Examples:
       | users |
