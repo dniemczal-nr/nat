@@ -21,6 +21,9 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
     @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]")
     private WebElement listTable;
 
+    @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]//input[contains(@title, 'List Name')]")
+    private WebElement listNameFilter;
+
     @FindBy(xpath = "//table[contains(@id, 'StdList_listTable')]//tbody//tr[contains(@id, 'HeaderRow')]")
     private WebElement listDataTableHead;
 
@@ -151,6 +154,8 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
 
     public void openListByName(String listName) {
         waits.waitForElementVisibility(listTable);
+        utils.waitForTableProcessingToFinish();
+        listNameFilter.sendKeys(listName);
         utils.waitForTableProcessingToFinish();
         WebElement list = listTable.findElement(By.xpath(".//a[text() = '" + listName + "']"));
         waits.waitForElementToBeClickableAndClick(list);
