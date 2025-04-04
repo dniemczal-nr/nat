@@ -25,14 +25,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'Unassigned')]")
-    private WebElement unassignedRadioButton;
+    //@FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'Unassigned')]")
+    //private WebElement unassignedRadioButton;
 
-    @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'Assigned')]")
-    private WebElement assignedRadioButton;
+    //@FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'Assigned')]")
+    //private WebElement assignedRadioButton;
 
-    @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'All')]")
-    private WebElement allRadioButton;
+    //@FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'All')]")
+    //private WebElement allRadioButton;
 
     @FindBy(xpath = "//tr[contains(@id, 'Resultsrow0')]//a")
     private WebElement firstUserFromList;
@@ -347,7 +347,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void fillAllAlertsFields(List<Map<String, String>> mapList) {
         expandSupplementaryAttributesLabel();
         expandLinkedToLabel();
-        expandAssignmentAttributesLabel();
+        //expandAssignmentAttributesLabel();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -395,7 +395,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         linkedSubjectRefIdInput.clear();
                         linkedSubjectRefIdInput.sendKeys(value);
                         break;
-                    case "Assignment Status":
+                    /*case "Assignment Status":
                         if (value.equalsIgnoreCase("unassigned")) {
                             unassignedRadioButton.click();
                         } else if (value.equalsIgnoreCase("assigned")) {
@@ -405,7 +405,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         } else {
                             logger.error("No such radio button for Assignment Status");
                         }
-                        break;
+                        break;*/
                     default:
                         break;
                 }
@@ -415,7 +415,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void fillWlmViewSearchCriteria(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         expandSupplementaryAttributesLabel();
-        expandAssignmentAttributesLabel();
+        //expandAssignmentAttributesLabel();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -661,12 +661,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    private void expandAssignmentAttributesLabel() {
+    /*private void expandAssignmentAttributesLabel() {
         if (!unassignedRadioButton.isDisplayed()) {
             waits.waitForElementToBeClickableAndClick(assignmentAttributesLabel);
             waits.waitForElementVisibility(activeFlag);
         }
-    }
+    }*/
 
     private void expandLinkedToLabel() {
         if (!searchCaseIdInput.isDisplayed()) {
