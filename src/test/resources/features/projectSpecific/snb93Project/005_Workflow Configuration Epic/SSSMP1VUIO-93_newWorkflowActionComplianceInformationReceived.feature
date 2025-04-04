@@ -3,7 +3,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-93
-@snb_apps_93_1.3.0
+@snb_apps_93_1.4.0
 
 Feature: SSSMP1VUIO-93-Workflow Action Compliance Information Received (from Information Requested)
 
@@ -29,17 +29,50 @@ Feature: SSSMP1VUIO-93-Workflow Action Compliance Information Received (from Inf
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
-    #Checking Query Team Wizard Screen
-    And I select key action type: "Request Information"
+    #Execute Request Escalation action
+    And I hove over Key Actions button
+    And I select key action type: "Request Escalation"
+    And I see following values in dropdown field
+      | VALUE                            | DROPDOWN FIELD NAME |
+      | Require Compliance Investigation | REASON_CODE         |
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see following values in dropdown field
+      | VALUE                               | DROPDOWN FIELD NAME |
+      | Payment Operations Supervisor Group | GROUP_ID            |
+    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I assert that Alert status is "Escalation Requested"
+    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I see value: "System User" in field: "pairRight fieldspan_WLM_AlertDetails_AssignedTo"
+    #Execute Escalate to Compliance action
+    And I hove over Key Actions button
+    And I select key action type: "Escalate to Compliance"
+    And I see following values in dropdown field
+      | VALUE                       | DROPDOWN FIELD NAME |
+      | More Investigation Required | REASON_CODE         |
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see following values in dropdown field
+      | VALUE                         | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group | GROUP_ID            |
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I assert that Alert status is "Compliance Confirmation"
+    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I see value: "System User" in field: "pairRight fieldspan_WLM_AlertDetails_AssignedTo"
+    #Execute Compliance Requested Information action
+    And I hove over Key Actions button
+    And I select key action type: "Compliance Request Information"
+    And I see following values in dropdown field
+      | VALUE                            | DROPDOWN FIELD NAME |
+      | Transaction Information Required | REASON_CODE         |
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
       | VALUE            | DROPDOWN FIELD NAME |
       | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
-    And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
+    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I see value: "System User" in field: "pairRight fieldspan_WLM_AlertDetails_AssignedTo"
     #Execute Compliance Information Received action
     And I hove over Key Actions button
     And I select key action type: "Compliance Information Received"
@@ -51,7 +84,7 @@ Feature: SSSMP1VUIO-93-Workflow Action Compliance Information Received (from Inf
     And I see following values in dropdown field
       | VALUE   | DROPDOWN FIELD NAME |
       | <Group> | GROUP_ID            |
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I see value: "System User" in field: "pairRight fieldspan_WLM_AlertDetails_AssignedTo"
@@ -65,5 +98,5 @@ Feature: SSSMP1VUIO-93-Workflow Action Compliance Information Received (from Inf
     And I assert that following domain: "<Domain>" is present on Alert Audit Log page
 
     Examples:
-      | users | alerts | AuditFromStatus       | AuditToStatus           | Domain             | Action                          | Reason               | Comment          | Group                                 |
-      | admin | W%     | Information Requested | Compliance Confirmation | Payment Operations | Compliance Information Received | Information Received | Autotest Comment | Payment Operations Investigator Group |
+      | users | alerts | AuditFromStatus       | AuditToStatus           | Domain     | Action                          | Reason               | Comment          | Group                         |
+      | admin | W%     | Information Requested | Compliance Confirmation | Compliance | Compliance Information Received | Information Received | Autotest Comment | Compliance Investigator Group |
