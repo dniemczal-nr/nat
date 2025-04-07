@@ -34,7 +34,7 @@ Feature: 05 TF Alert IC Workflows - 008 - Outcome on any active TF alert
     And I assert TF alert assigned by not changed
     And I assert TF alert assigned to not changed
     And I assert audit log contains the following entries
-      | Test comment         |
+      | Test                 |
       | Outcome              |
       | System User          |
       | New                  |

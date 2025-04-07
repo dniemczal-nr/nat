@@ -40,6 +40,9 @@ public class WlmRtAlertDetailsSwiftEimIntDetailsSection
 
     @FindBy(xpath = "//input[@name='LATEST_ACTION_USER']/../span")
     private WebElement lastUpdatedByUserSpan;
+    
+    @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER']/../span")
+    private WebElement alertIdentifierSpan;
 
     public static WlmRtAlertDetailsSwiftEimIntDetailsSection initAlertDetailsManualPage() {
         return new WlmRtAlertDetailsSwiftEimIntDetailsSection().get();
@@ -55,6 +58,10 @@ public class WlmRtAlertDetailsSwiftEimIntDetailsSection
 
     public String getLastUpdatedBy() {
         return getAlertDetailsField(lastUpdatedByUserSpan);
+    }
+
+    public String getAlertId() {
+        return getAlertDetailsField(alertIdentifierSpan);
     }
 
     private String getAlertDetailsField(WebElement field) {

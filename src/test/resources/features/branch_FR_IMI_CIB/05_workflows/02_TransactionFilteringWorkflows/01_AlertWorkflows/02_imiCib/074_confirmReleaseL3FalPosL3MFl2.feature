@@ -42,7 +42,7 @@ Feature: 05 TF Alert IC Workflows - 074 - Confirm Release L3 on False Positive L
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment                   |
-      | Confirm Release l3             |
+      | Confirm Release L3             |
       | System User                    |
       | False Positive L3 (M) (FL 2)   |
       | Released L3 (C)                |

@@ -43,7 +43,7 @@ Feature: 05 TF Alert IC Workflows - 043 - Link to Existing Case on Pending L3 Fr
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Link to Existing Case" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Link to Existing Case" on Alert Details Page TF
     And I am searching for all Cases in status "Under Investigation L2" and type "Transaction Filtering" on All Cases Page
     And I select the first available case on search for cases worfkflow screen
     And I verify the reasons available
@@ -81,7 +81,7 @@ Feature: 05 TF Alert IC Workflows - 043 - Link to Existing Case on Pending L3 Fr
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Link to Existing Case" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Link to Existing Case" on Alert Details Page TF
     And I am searching for all Cases in status "Under Investigation L2" and type "Transaction Filtering" on All Cases Page
     And I select the first available case on search for cases worfkflow screen
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen

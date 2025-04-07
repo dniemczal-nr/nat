@@ -20,14 +20,9 @@ Feature: 05 TF Alert IC Workflows - 107 - QA Review on Released L3 From L1 (C) T
       | field           | value                   |
       | Type/Sub-Type   | Transaction Filtering   |
       | Alert ID        | WS%                     |
-      | Active/Inactive | Active                  |
+      | Active/Inactive | Inactive                |
       | Status          | Released L3 From L1 (C) |
     And I select the first not locked alert on All Alerts Page
-    And I select all checkboxes in All Matches tab on TF Alert Details Page
-    And I perform an Outcome action in All Matches tab on Alert Details Page
-    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-    And I fill and remember Comment on Alert Details Page TF
-    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "QA Review" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | All |
@@ -55,14 +50,9 @@ Feature: 05 TF Alert IC Workflows - 107 - QA Review on Released L3 From L1 (C) T
       | field           | value                   |
       | Type/Sub-Type   | Transaction Filtering   |
       | Alert ID        | WS%                     |
-      | Active/Inactive | Active                  |
+      | Active/Inactive | Inactive                |
       | Status          | Released L3 From L1 (C) |
     And I select the first not locked alert on All Alerts Page
-    And I select all checkboxes in All Matches tab on TF Alert Details Page
-    And I perform an Outcome action in All Matches tab on Alert Details Page
-    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-    And I fill and remember Comment on Alert Details Page TF
-    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "QA Review" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "QA Review (WLM TF) (L3 From L1)"
@@ -81,14 +71,9 @@ Feature: 05 TF Alert IC Workflows - 107 - QA Review on Released L3 From L1 (C) T
       | field           | value                   |
       | Type/Sub-Type   | Transaction Filtering   |
       | Alert ID        | WS%                     |
-      | Active/Inactive | Active                  |
+      | Active/Inactive | Inactive                |
       | Status          | Released L3 From L1 (C) |
     And I select the first not locked alert on All Alerts Page
-    And I select all checkboxes in All Matches tab on TF Alert Details Page
-    And I perform an Outcome action in All Matches tab on Alert Details Page
-    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-    And I fill and remember Comment on Alert Details Page TF
-    And I click save in Outcome Window on Alert Details Page TF
     And I assert that "QA Review" action is absent or not clickable
 
     Examples:

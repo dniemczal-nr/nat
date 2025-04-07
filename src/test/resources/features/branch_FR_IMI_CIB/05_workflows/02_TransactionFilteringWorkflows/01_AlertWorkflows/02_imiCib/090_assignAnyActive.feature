@@ -24,9 +24,9 @@ Feature: 05 TF Alert IC Workflows - 090 - Assign on any active TF alert
       | Status          | Pending               |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page TF without remembering the alert ID
+    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | Investigation required |
-    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "Investigation required" and Comment screen
     Then I assert that Alert status is "Pending"
     And I assert TF alert is assigned by "System User"

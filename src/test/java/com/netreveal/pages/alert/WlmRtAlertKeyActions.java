@@ -31,17 +31,20 @@ public class WlmRtAlertKeyActions extends CommonNetRevealPage<WlmRtAlertKeyActio
     }
 
     private WebElement locateKeyAction(String keyAction) {
+        logger.debug("Locating key action: {}", keyAction);
+        logger.debug("Key action template: {}", keyActionTemplate);
+        logger.debug("Key action xpath: {}", keyActionTemplate.formatted(keyAction));
+        try {
+            waits.waitForSeconds("1");
+        } catch (InterruptedException e) {
+            System.out.println("Thread interrupted");
+        }
         return driver.findElement(By.xpath(keyActionTemplate.formatted(keyAction)));
     }
     
     public void clickKeyAction(String keyAction) { 
         WebElement action = locateKeyAction(keyAction);
-        try {
-            action.click();
-        } catch (Exception e) {
-            logger.warn("Some exception thrown trying to click, trying using javascript");
-            utils.clickUsingJavascript(action);
-        }
+        utils.clickUsingJavascript(action);
     }
 
 }

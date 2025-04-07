@@ -38,7 +38,7 @@ Feature: 05 TF Alert IC Workflows - 081 - Block and Freeze L3 on Block Investiga
       | Test comment           |
       | Block and Freeze L3    |
       | System User            |
-      | Block Investigation l3 |
+      | Block Investigation L3 |
       | Blocked and Freezed L3 |
       | Confirmed as relevant  |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |

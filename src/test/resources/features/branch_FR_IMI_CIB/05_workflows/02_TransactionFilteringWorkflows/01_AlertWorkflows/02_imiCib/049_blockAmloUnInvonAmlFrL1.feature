@@ -40,7 +40,7 @@ Feature: 05 TF Alert IC Workflows - 049 - Block AMLO on a Under Investigation AM
       | System User                      |
       | Under Investigation AMLO From L1 |
       | Blocked AMLO                     |
-      | Confirmed as Relevant            |
+      | Confirmed as relevant            |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 

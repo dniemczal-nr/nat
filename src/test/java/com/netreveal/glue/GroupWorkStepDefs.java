@@ -1,10 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
-import com.netreveal.pages.alert.OutcomePage;
-import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
-import com.netreveal.pages.alert.WlmRtAlertKeyActions;
-import com.netreveal.pages.alert.WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection;
+import com.netreveal.pages.alert.*;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
@@ -400,6 +397,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that Alert status is \"(.*)\"$")
     public void iAssertThatAlertStatusIs(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        //        WSB250331000000007120
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
     }
 
@@ -1862,6 +1860,13 @@ public class GroupWorkStepDefs {
     
     @When("I select key action {string} on Alert Details Page TF without remembering the alert ID")
     public void iSelectKeyActionOnAlertDetailsPageTfWithoutRememberingTheAlertId(String keyAction) {
+        WlmRtAlertKeyActions.initAlertDetailsManualPage().clickKeyAction(keyAction);
+    }
+    
+    @When("I select key action {string} on Alert Details Page TF")
+    public void iSelectKeyActionOnAlertDetailsPageTf(String keyAction) {
+        String alertIdentifier = WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage().getAlertId();
+        CommonDataHolder.getInstance().setCurrentAlertId(alertIdentifier);
         WlmRtAlertKeyActions.initAlertDetailsManualPage().clickKeyAction(keyAction);
     }
 

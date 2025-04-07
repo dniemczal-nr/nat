@@ -37,7 +37,7 @@ Feature: 05 TF Alert IC Workflows - 036 - Link to Current Case on Possible True 
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Link to Current Case" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Link to Current Case" on Alert Details Page TF
     And I verify the reasons available
       | Regrouping of Alerts |
       | Doubt Present        |
@@ -83,7 +83,7 @@ Feature: 05 TF Alert IC Workflows - 036 - Link to Current Case on Possible True 
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Link to Current Case" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Link to Current Case" on Alert Details Page TF
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I am going back to current Alert
