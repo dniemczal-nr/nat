@@ -128,18 +128,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement saveMassActionButton;
     @FindBy(xpath = "//a[contains(@title, 'Alert Identifier')]")
     private WebElement firstAvailableAlert;
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)]/../label)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not" +
+                    "(following-sibling::td[@class=' ROW_LOCK']/img)]/../label)[1]")
     private WebElement firstAvailableNotLockedAlertCheckbox;
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)]/../label)[2]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not" +
+                    "(following-sibling::td[@class=' ROW_LOCK']/img)]/../label)[2]")
     private WebElement secondAvailableNotLockedAlertCheckbox;
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]/../../td[contains(@class,'IDENTIFIER')]/a")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not" +
+                    "(following-sibling::td[@class=' ROW_LOCK']/img)])[1]/../../td[contains(@class,'IDENTIFIER')]/a")
     private WebElement firstAvailableNotLockedAlertId;
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]/../../td[contains(@class,'IDENTIFIER')]/a")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not" +
+                    "(following-sibling::td[@class=' ROW_LOCK']/img)])[2]/../../td[contains(@class,'IDENTIFIER')]/a")
     private WebElement secondAvailableNotLockedAlertId;
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]/../../td[contains(@class,' CUSTOMER_NAME')]/a")
-    private WebElement firstAvailableNotLockedAlertAssignedTo;
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]/../../td[contains(@class,' CUSTOMER_NAME')]/a")
-    private WebElement secondAvailableNotLockedAlertAssignedTo;
     @FindBy(xpath = "(//span[contains(@id,'MyAlertCreateNewCaseLinkAlert')])[1]")
     private WebElement linkAlertToNewCaseButton;
     @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]")
@@ -156,7 +156,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement assignIcon;
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlert;
-    @FindBy(xpath = "(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    @FindBy(xpath = "(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td/child::img)]//td[contains" +
+                    "(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstNotLockedAlert;
     @FindBy(xpath = "(//td[contains(@class,'ASSIGNED_TO')])[1]")
     private WebElement assignment;
@@ -460,7 +461,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         int row = 1;
         while (!found) {
             while (row <= 20 && !found) {
-                String path = "(//tr/td[contains(text(),'%s')]/preceding-sibling::td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[%d]".formatted(status, row);
+                String path = ("(//tr/td[contains(text(),'%s')]/preceding-sibling::td[contains(concat(' '," +
+                               "normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[%d]").formatted(status, row);
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                     new Actions(driver).pause(2000).moveToElement(backButton).click().build().perform();
@@ -607,7 +609,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             counter++;
         }
     }
-    
+
     public void openFirstNotLockedAlertFaster() {
         try {
             firstNotLockedAlert.click();
@@ -643,9 +645,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void chooseLinkAlertToNewCaseIcon() {
-        WebElement masterButton = driver.findElement(By.xpath("//*[@id=\"EIM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_35\"]"));
-        WebElement slaveButton = driver.findElement(By.xpath("//*[@id=\"EIM_AlertsSearchResultsWLM_PEP_MyAlertCreateNewCaseLinkAlert_3OneClickEIM_Nutto_MyAlertCreateNewCaseLinkAlert_3140\"]"));
-        Utils.scrollBy(-400, driver); 
+        WebElement masterButton = driver.findElement(By.xpath("//*[@id" +
+                                                              "=\"EIM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_35\"]"));
+        WebElement slaveButton = driver.findElement(By.xpath("//*[@id" +
+                                                             "=\"EIM_AlertsSearchResultsWLM_PEP_MyAlertCreateNewCaseLinkAlert_3OneClickEIM_Nutto_MyAlertCreateNewCaseLinkAlert_3140\"]"));
+        Utils.scrollBy(-400, driver);
         new Actions(driver)
                 .moveToElement(masterButton)
                 .pause(Duration.ofSeconds(1))
@@ -852,7 +856,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]" + "/td[contains(@class," + "'ROW_LOCK')][not(.//img)]";
                 String firstNotLockedAssignToMeHyperlink =
                         "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]//a[contains(text(),'Assign "
-                                + "to me')]";
+                        + "to me')]";
                 waits.waitForElementToBeClickable(firstAlert);
                 boolean isNotLockedAndReadyToAssign =
                         (utils.isElementPresent(By.xpath(firstNotLockedAlertIcon)) && utils.isElementPresent(By.xpath(firstNotLockedAssignToMeHyperlink)));
@@ -870,7 +874,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     private String getAlertId(int i) {
         Thread currentThread = Thread.currentThread();
-        String alertId = driver.findElement(By.xpath("//table/tbody/tr[%d]//td[contains(@class,'ALERT_IDENTIFIER')]/a".formatted(i))).getText();
+        String alertId = driver.findElement(By.xpath(("//table/tbody/tr[%d]//td[contains(@class,'ALERT_IDENTIFIER')" +
+                                                      "]/a").formatted(i))).getText();
         scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
         return alertId;
     }
@@ -916,7 +921,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void selectFirstNotLockedAlertCheckbox() {
         scenarioDataContainer.putValue("firstAvailableNotLockedAlertId", firstAvailableNotLockedAlertId.getText());
         CommonDataHolder.getInstance().setFirstAlertId(firstAvailableNotLockedAlertId.getText());
-        CommonDataHolder.getInstance().setAssignedToUser(firstAvailableNotLockedAlertAssignedTo.getText());
         Utils.scrollBy(1000, driver);
         waits.waitForElementVisibility(firstAvailableNotLockedAlertCheckbox);
         waits.waitForElementToBeClickableAndClick(firstAvailableNotLockedAlertCheckbox);
@@ -925,7 +929,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void selectSecondNotLockedAlertCheckbox() {
         scenarioDataContainer.putValue("secondAvailableNotLockedAlertId", secondAvailableNotLockedAlertId.getText());
         CommonDataHolder.getInstance().setSecondAlertId(firstAvailableNotLockedAlertId.getText());
-        CommonDataHolder.getInstance().setSecondAlertAssignee(secondAvailableNotLockedAlertAssignedTo.getText());
         waits.waitForElementVisibility(secondAvailableNotLockedAlertCheckbox);
         waits.waitForElementToBeClickableAndClick(secondAvailableNotLockedAlertCheckbox);
     }
@@ -941,7 +944,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public ArrayList<String> getMatchingUsersNamesList() {
-        By matchingUsersRowsXpath = By.xpath("//table[contains(@id,'atchingUse')]/tbody/tr[contains(@id,'atchingUse')]");
+        By matchingUsersRowsXpath = By.xpath("//table[contains(@id,'atchingUse')]/tbody/tr[contains(@id,'atchingUse')" +
+                                             "]");
         List<WebElement> matchingUsersRows = driver.findElements(matchingUsersRowsXpath);
         ArrayList<String> matchingUsersNamesList = new ArrayList<>();
 
