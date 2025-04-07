@@ -26,7 +26,6 @@ Feature: Project Specific - 393 - EDD - Request EDD
     And I click on tab with label: "EDD Management"
     And I click element by text: "Request EDD Documentation"
     And I select first Customer checkbox on Customers Page
-    And I select check
     When I select key action "Request EDD" on Alert Details Page
     And I select user "cdd l3" to whom the Case will be assigned on Case Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
