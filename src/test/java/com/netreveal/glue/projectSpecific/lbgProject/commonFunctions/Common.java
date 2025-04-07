@@ -48,29 +48,29 @@ public class Common {
     public static Waits waits;
     public Properties property;
 
-	public WebDriver getDriver() throws IOException {
-		property = new Properties();
-		String projectPath = System.getProperty("user.dir");
-		String relativePath = "\\src\\main\\resources\\Netreveal.properties";
-		String fullPath = projectPath + relativePath;
-		FileInputStream file = new FileInputStream(fullPath);
-		property.load(file);
-		String flag = property.getProperty("HeadlessFlag");
-		System.setProperty("webdriver.edge.driver", "C:\\Tools\\msedgedriver.exe");
-		String tempDirectory="C:/Program Files";
-		EdgeOptions option=new EdgeOptions();
-		File tempFolder= new File(tempDirectory);
-		if(tempFolder.exists()&& tempFolder.isDirectory()) {
-			deleteDirectory(tempFolder);
-		}else {
-			System.out.println("Folder does not exist");
-		}
-		option.setCapability("ms:edgeOptions","{\"loggingPrefs\": {\"browser\":\"OFF\", \"driver\": \"OFF\"}}");
-		driver =new EdgeDriver(option);
-		driver.manage().window().maximize();
-		driver.manage().timeouts().pageLoadTimeout(30, TimeUnit.SECONDS);
-	return driver;
-}
+    public WebDriver getDriver() throws IOException {
+        property = new Properties();
+        String projectPath = System.getProperty("user.dir");
+        String relativePath = "\\src\\main\\resources\\Netreveal.properties";
+        String fullPath = projectPath + relativePath;
+        FileInputStream file = new FileInputStream(fullPath);
+        property.load(file);
+        String flag = property.getProperty("HeadlessFlag");
+        System.setProperty("webdriver.edge.driver", "C:\\Tools\\msedgedriver.exe");
+        String tempDirectory = "C:/Program Files";
+        EdgeOptions option = new EdgeOptions();
+        File tempFolder = new File(tempDirectory);
+        if (tempFolder.exists() && tempFolder.isDirectory()) {
+            deleteDirectory(tempFolder);
+        } else {
+            System.out.println("Folder does not exist");
+        }
+        option.setCapability("ms:edgeOptions","{\"loggingPrefs\": {\"browser\":\"OFF\", \"driver\": \"OFF\"}}");
+        driver = new EdgeDriver(option);
+        driver.manage().window().maximize();
+        driver.manage().timeouts().pageLoadTimeout(30, TimeUnit.SECONDS);
+        return driver;
+    }
 
     public static void deleteDirectory(File file) {
         File[] subfolders = file.listFiles(File::isDirectory);
@@ -91,26 +91,22 @@ public class Common {
     }
 
     private Properties properties;
-    private final String propertyFilePath= "src//main//resources//Netreveal.properties";
+    private final String propertyFilePath = "src//main//resources//Netreveal.properties";
 
     public static void compareStrings(String Expectedvalue, String Actualvalue) {
+        try {
+            assertEquals(Expectedvalue,Actualvalue);
+            Allure.step("matching values");
+        } catch (AssertionError e) {
+            String message = e.getMessage();
+            fail(message);
+            Allure.description(message);
+        }
+    }
 
-          try {
-              assertEquals(Expectedvalue,Actualvalue);
-              Allure.step("matching values");
-             }catch (AssertionError e) {
-              String message = e.getMessage();
-              fail(message);
-              Allure.description(message);
-
-}
-
-}
-
-
-    public Properties common(){
+    public Properties common() {
         BufferedReader reader;
-                try {
+        try {
             reader = new BufferedReader(new FileReader(propertyFilePath));
             properties = new Properties();
             try {
@@ -123,24 +119,20 @@ public class Common {
             e.printStackTrace();
             throw new RuntimeException("Configuration.properties not found at " + propertyFilePath);
         }
-
-
         return properties;
-}
+    }
 
     public void visibilityOfElement(WebElement element) {
         wait = new WebDriverWait(driver, 60);
         wait.until(ExpectedConditions.visibilityOf(element));
     }
 
-    // ------->Author Viknesh
     public JsonNode readJsonFile(String filePath) throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
         File file = new File(filePath);
         return objectMapper.readTree(file);
     }
 
-    // ------->Author Viknesh
     public String getTestDataJsonPath(String FolderName) throws IOException {
         property = new Properties();
         String projectPath = System.getProperty("user.dir");
@@ -154,7 +146,6 @@ public class Common {
         return filePath;
     }
 
-    // ------->Author Viknesh
     public Connection connectToDB() throws ClassNotFoundException, IOException, SQLException {
         property = new Properties();
         String projectPath = System.getProperty("user.dir");
@@ -178,13 +169,13 @@ public class Common {
             e.printStackTrace();
         }
     }
+
     public By getByFromElement(WebElement element) {
         By by = null;
         String[] pathVariables = (element.toString().split("->")[1].replaceFirst("(?s)(.*)\\]",
                 "$1" + "")).split(":");
         String selector = pathVariables[0].trim();
         String value = pathVariables[1].trim();
-
         switch (selector) {
             case "id":
                 by = By.id(value);
@@ -215,5 +206,4 @@ public class Common {
         }
         return by;
     }
-
 }

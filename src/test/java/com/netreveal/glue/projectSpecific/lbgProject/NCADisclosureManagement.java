@@ -1406,8 +1406,8 @@ public class NCADisclosureManagement extends Common {
 
     @When("^Verify fields in in main attributes section in audit log search$")
     public void verifyFieldsInMainAttributesSectionInAuditLogSearch() throws Throwable {
-        if (Element.isEnabled(driver.findElement(By.className("AUDIT_TIMESTAMP_FROM"))) &&
-                Element.isEnabled(driver.findElement(By.name("AUDIT_TIMESTAMP_TO")))
+        if (Element.isEnabled(driver.findElement(By.className("AUDIT_TIMESTAMP_FROM")))
+                && Element.isEnabled(driver.findElement(By.name("AUDIT_TIMESTAMP_TO")))
                 || Element.isEnabled(driver.findElement(By.name("LOGIN")))) {
             assertTrue(true);
         } else {

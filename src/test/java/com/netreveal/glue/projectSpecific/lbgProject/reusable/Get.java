@@ -13,8 +13,7 @@ public class Get {
         Calendar cal = Calendar.getInstance();
         cal.add(Calendar.YEAR, -5); // to get previous year add -1
         Date fiveYearOldDate = cal.getTime();
-        SimpleDateFormat format=new SimpleDateFormat("dd/MM/yyyy");
-
+        SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
         return  format.format(fiveYearOldDate);
     }
 
@@ -23,8 +22,7 @@ public class Get {
         Calendar cal = Calendar.getInstance();
         cal.add(Calendar.DATE, 7);
         Date fiveYearOldDate = cal.getTime();
-        SimpleDateFormat format=new SimpleDateFormat("dd/MM/yyyy");
-
+        SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
         return  format.format(fiveYearOldDate);
     }
 
@@ -33,8 +31,7 @@ public class Get {
         Calendar cal = Calendar.getInstance();
         cal.add(Calendar.DATE, 7);
         Date fiveYearOldDate = cal.getTime();
-        SimpleDateFormat format=new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
-
+        SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
         return  format.format(fiveYearOldDate);
     }
 
@@ -44,24 +41,22 @@ public class Get {
         cal.add(Calendar.MINUTE, 15);
         Date timeAfterMins = cal.getTime();
         DateFormat readFormat = new SimpleDateFormat( "MMM dd, yyyy hh:mm:ss aa");
-        String date=readFormat.format(timeAfterMins);
+        String date = readFormat.format(timeAfterMins);
         Date date1 = null;
         try {
             date1 = readFormat.parse(date);
         } catch (ParseException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
-        SimpleDateFormat format=new SimpleDateFormat("dd/MM/yyyy HH:mm");
-
-        return  format.format(date1)+":00";
+        SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy HH:mm");
+        return  format.format(date1) + ":00";
     }
+
     public static String getTodayDate()
     {
         Calendar cal = Calendar.getInstance();
         Date fiveYearOldDate = cal.getTime();
-        SimpleDateFormat format=new SimpleDateFormat("dd/MM/yyyy");
-
+        SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
         return  format.format(fiveYearOldDate);
     }
 }

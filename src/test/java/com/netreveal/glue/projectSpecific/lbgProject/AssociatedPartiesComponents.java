@@ -150,8 +150,7 @@ public class AssociatedPartiesComponents extends Common {
                 Constants.associatedPartyName);
         Element.enterText(AssociatedPartiesPage.inputTaxNumber, "Tax Number", Constants.taxNo);
         Element.click(AssociatedPartiesPage.buttonSearch, "Search");
-        List<WebElement> tablerow = driver.findElements(By.
-                xpath("//table[@id='LBG_EIM_ListAssociatedPartiesMatching_interactiveListTable']//tbody/tr"));
+        List<WebElement> tablerow = driver.findElements(By.xpath("//table[@id='LBG_EIM_ListAssociatedPartiesMatching_interactiveListTable']//tbody/tr"));
         Element.verifyText(AssociatedPartiesPage.tableCellTaxNumber, "Tax Number", Constants.taxNo);
         boolean val = false;
         WebElement newEle;

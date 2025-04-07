@@ -146,8 +146,8 @@ public class ReportBuilderPageComponents extends Common {
         }
     }
 
-    @When("^Delete the previously downloaded detail view reports$")
-    public void delete_the_previously_downloaded_detail_view_reports() {
+    @When("^Delete previously downloaded detailed view reports$")
+    public void deletePreviouslyDownloadedDetailedViewReports() {
         String directoryPath = "C:\\Users\\Administrator\\Downloads";
         String fileNameToDelete = "Detailed View";
         try {
@@ -159,14 +159,14 @@ public class ReportBuilderPageComponents extends Common {
         }
     }
 
-    @When("^Navigate to detail view tab and export the report$")
-    public void navigate_to_detail_view_tab_and_export_the_report() {
+    @When("^Navigate to detailed view tab and export the report$")
+    public void navigateToDetailedViewTabAndExportTheReport() {
         Element.click(ReportBuilderPage.detailedViewTab, "DetailTab");
         Element.waitFor(2000);
     }
 
-    @When("^Verify whether the downloaded report have the same column order as UI$")
-    public void verify_whether_the_downloaded_report_have_the_same_column_order_as_UI() {
+    @When("^Verify whether downloaded report has the same column order as in UI$")
+    public void verifyWhetherDownloadedReportHasTheSameColumnOrderAsInUi() {
         List<String> UIDetailViewList = new ArrayList<>();
         List<WebElement> detailViewColumns = driver.findElements(getByFromElement(ReportBuilderPage.uiDetailedViewRow));
         for (WebElement headerColumn:detailViewColumns) {
@@ -195,7 +195,7 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @When("^Delete the previously downloaded consent alert dashboard report$")
-    public void delete_the_previously_downloaded_reports() {
+    public void deletePreviouslyDownloadedReports() {
         String directoryPath = "C:\\Users\\Administrator\\Downloads";
         String fileNameToDelete1 = "report_";
         try {
@@ -215,10 +215,53 @@ public class ReportBuilderPageComponents extends Common {
         for (WebElement headerColumn : detailViewColumns) {
             UIDetailViewList.add(headerColumn.getText().replaceAll("\\s", ""));
         }
-        String detailView = "Alert Identifier, Alert Date, Alert Type, Sub Type, Orgunit, Customer Id, Customer Name, Alert Status, Last Updated, Assigned To, Assigned By, Created By, Alert Source, Original Score, Alert Score, Alert Age, Due Timestamp, Close Reason, Reporting Sort Code, Previous Status, Division, Branch Name, Account ID, Customer Sort Code, Customer Type, Type, Bureau, Original Organization Unit, Consent, Initial Consent Timestamp, Latest Consent Timestamp, Case ID, Case Status, Disclosure ID, Disclosure Status, FM Book Entity";
-        detailView = detailView.replaceAll("\\s", "");
-        String[] detailviewArray = detailView.split(",");
-        List<String> DetailViewList =  new ArrayList<>(Arrays.asList(detailviewArray));
+        String detailedView = "Alert Identifier, Alert Date, Alert Type, Sub Type, Orgunit, Customer Id, Customer Name, Alert Status, Last Updated, Assigned To, Assigned By, Created By, Alert Source, Original Score, Alert Score, Alert Age, Due Timestamp, Close Reason, Reporting Sort Code, Previous Status, Division, Branch Name, Account ID, Customer Sort Code, Customer Type, Type, Bureau, Original Organization Unit, Consent, Initial Consent Timestamp, Latest Consent Timestamp, Case ID, Case Status, Disclosure ID, Disclosure Status, FM Book Entity";
+        detailedView = detailedView.replaceAll("\\s", "");
+        String[] detailedViewArray = detailedView.split(",");
+        List<String> DetailViewList =  new ArrayList<>(Arrays.asList(detailedViewArray));
+        if ((UIDetailViewList.get(0)).contains(DetailViewList.get(0))) {
+        } else {
+            fail("First Column is not same.");
+        }
+        UIDetailViewList.remove(0);
+        DetailViewList.remove(0);
+        boolean isEqual = UIDetailViewList.equals(DetailViewList);
+        if (isEqual) {
+        } else {
+            fail("Column order are not same.");
+        }
+    }
+
+    @When("^On Detailed View tab verify all the columns are displayed \"([^\\\"]*)\"$")
+    public void detailedReportColumnsVerify(String dataSource) {
+        Element.click(ReportBuilderPage.tabDetailedView, "Detailed view");
+        List<String> UIDetailViewList = new ArrayList<>();
+        List<WebElement> detailViewColumns = driver.findElements(getByFromElement(ReportBuilderPage.uiDetailedViewRow));
+        for (WebElement headerColumn : detailViewColumns) {
+            UIDetailViewList.add(headerColumn.getText().replaceAll("\\s", ""));
+        }
+        String detailedView = null;
+        if (dataSource.equalsIgnoreCase("Consent Alerts")) {
+            detailedView = "Alert Number,Alert Created Date,Alert Closed Date,Alert Creator,Personal / Business,Alert Assignee,Alert Domain,Reporting Area,Sort Code,Account Number,Account Name,Account Balance";
+        }
+        if (dataSource.equalsIgnoreCase("Cases")) {
+            detailedView = "Case ID,Case Type,Sub Type,Creation Date,Case Reason,Case Status,Case Risk,Case Priority,Assigned By,Assigned To,Created By,Org Unit,Last Updated,Case Age,Status Timestamp,Due Timestamp,Latest Close Reason,Previous Status,Previous Previous Status,Pending Days,Current Time in Pending,Wake Up Date,Division,Customer Type,Type,Bureau,HRCM Pending Reason,Category,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Customer Management Category";
+        }
+        if (dataSource.equalsIgnoreCase("Cases HRCM")) {
+            detailedView = "Case Identifier,Case Type,Sub Type,Creation Date,Case Reason,Case Status,Assigned By,Assigned To,Created By,Org Unit,Last Updated,Case Age,Status Timestamp,Due Date,Latest Close Reason,Previous Status,Pending Days,Current Time in Pending,Wake Up Date,Division,Customer Type,Type,Bureau,HRCM Pending Reason,Category,Previous Previous Status,Current HRCM Tab,Sent to Risk Review?,Sent for Sign Off?";
+        }
+        if (dataSource.equalsIgnoreCase("Consent Cases")) {
+            detailedView = "Case Number,Case Created Date,Case Completed Date,Case Reason,Personal / Business,Case Assignee,Case Domain,Case Completed Status,QA Flag,Moratorium Ends,Customer Management Category,Status,Previous Status,Previous Previous Status";
+        }
+        if (dataSource.equalsIgnoreCase("Cases MI Reports")) {
+            detailedView = "Case ID,Case Type,Sub Type,Assigned By,Assigned To,Created By,Creation Date,Case Age,Case Reason,Last Updated,Org Unit,Case Status,Due Timestamp,Disclosure Status,Consent Timestamp,Reporting Branch Code,Acknowledgment Timestamp,Previous Status,Previous Previous Status,Customer Type,Type,Bureau,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Latest Close Reason,Customer Management Category";
+        }
+        if (dataSource.equalsIgnoreCase("Alerts")) {
+            detailedView = "Alert Identifier, Alert Date, Alert Type, Sub Type, Orgunit, Customer Id, Customer Name, Alert Status, Last Updated, Assigned To, Assigned By, Created By, Alert Source, Original Score, Alert Score, Alert Age, Due Timestamp, Close Reason, Reporting Sort Code, Previous Status, Division, Branch Name, Account ID, Customer Sort Code, Customer Type, Type, Bureau, Original Organization Unit, Consent, Initial Consent Timestamp, Latest Consent Timestamp, Case ID, Case Status, Disclosure ID, Disclosure Status, FM Book Entity";
+        }
+        detailedView = detailedView.replaceAll("\\s", "");
+        String[] detailedViewArray = detailedView.split(",");
+        List<String> DetailViewList =  new ArrayList<>(Arrays.asList(detailedViewArray));
         if ((UIDetailViewList.get(0)).contains(DetailViewList.get(0))) {
         } else {
             fail("First Column is not same.");
@@ -257,8 +300,46 @@ public class ReportBuilderPageComponents extends Common {
         }
     }
 
-    @When("^Delete the previously downloaded summary view reports$")
-    public void delete_the_previously_downloaded_summary_view_reports() {
+    @When("^On Summary View tab verify all the columns are displayed \"([^\\\"]*)\"$")
+    public void summaryViewColumnsVerify(String DataSource) {
+        Element.click(ReportBuilderPage.tabSummaryView, "Summary view");
+        List<String> UISummaryViewList = new ArrayList<>();
+        List<WebElement> summaryViewColumns = driver.findElements(getByFromElement(ReportBuilderPage.summaryViewColumns));
+        for (WebElement headerColumn : summaryViewColumns) {
+            UISummaryViewList.add(headerColumn.getText().replaceAll("\\s", ""));
+        }
+        String summaryView = null;
+        if (DataSource.equalsIgnoreCase("Consent Alerts")) {
+            summaryView = "AML - Correspondent Banking,AML - Financial Markets,AML - Manual SAR,AML - Suspicious Activity,Total";
+        }
+        if (DataSource.equalsIgnoreCase("Cases")) {
+            summaryView = "AML Decision Complete - Closed,AML Decision Complete - DAML Granted - Reported and Closed,AML Decision Complete - Reported and Closed,Case QA,Close Requested,Closed,Closed - Exits,Closed - No Exits,Customer Management Decisioning - DAML Granted,Customer Management Decisioning - Not Reported,Customer Management Decisioning - Not Reported Pending Exit,Customer Management Decisioning - Reported,Customer Management Decisioning - Reported Pending Exit,DAML Awaiting Decision,DAML Granted - Reported and Closed,DAML Granted - Reported and Closed - No Exits,DAML Requested,Disclosure in Progress,Reported and Closed,Reported and Closed - No Exits,Under Investigation,Total";
+        }
+        if (DataSource.equalsIgnoreCase("Cases HRCM")) {
+            summaryView = "CaseQA, Total";
+        }
+        if (DataSource.equalsIgnoreCase("Consent Cases")) {
+            summaryView = "AML - Financial Markets,AML - Manual SAR,AML - Suspicious Activity,Total";
+        }
+        summaryView = summaryView.replaceAll("\\s", "");
+        String[] summaryViewArray = summaryView.split(",");
+        UISummaryViewList.remove(0);
+        List<String> SummaryViewList =  new ArrayList<>(Arrays.asList(summaryViewArray));
+        if ((UISummaryViewList.get(0)).contains(SummaryViewList.get(0))) {
+        } else {
+            fail("First Column is not same.");
+        }
+        UISummaryViewList.remove(0);
+        SummaryViewList.remove(0);
+        boolean isEqual = UISummaryViewList.equals(UISummaryViewList);
+        if (isEqual) {
+        } else {
+            fail("Column order are not same.");
+        }
+    }
+
+    @When("^Delete previously downloaded summary view reports$")
+    public void deletePreviouslyDownloadedSummaryViewReports() {
         String directoryPath = "C:\\Users\\Administrator\\Downloads";
         String fileNameToDelete = "Summary View";
         try {
@@ -270,8 +351,8 @@ public class ReportBuilderPageComponents extends Common {
         }
     }
 
-    @When("^Navigate to summary view tab and export the report$")
-    public void navigate_to_summary_view_tab_and_export_the_report() {
+    @When("^Navigate to summary view tab and export report$")
+    public void navigateToSummaryViewTabAndExportReport() {
         Element.click(ReportBuilderPage.tabSummaryView, "Summary view");
         Element.waitFor(2000);
     }
@@ -314,87 +395,6 @@ public class ReportBuilderPageComponents extends Common {
         }
     }
 
-    @When("^On Detailed View tab verify all the columns are displayed \"([^\\\"]*)\"$")
-    public void detailedReportColumnsVerify(String DataSource) {
-        Element.click(ReportBuilderPage.tabDetailedView, "Detailed view");
-        List<String> UIDetailViewList = new ArrayList<>();
-        List<WebElement> detailViewColumns = driver.findElements(getByFromElement(ReportBuilderPage.uiDetailedViewRow));
-        for (WebElement headerColumn : detailViewColumns) {
-            UIDetailViewList.add(headerColumn.getText().replaceAll("\\s", ""));
-        }
-        String detailView = null;
-        if (DataSource.equalsIgnoreCase("Consent Alerts")) {
-            detailView = "Alert Number,Alert Created Date,Alert Closed Date,Alert Creator,Personal / Business,Alert Assignee,Alert Domain,Reporting Area,Sort Code,Account Number,Account Name,Account Balance";
-        }
-        if (DataSource.equalsIgnoreCase("Cases")) {
-            detailView = "Case ID,Case Type,Sub Type,Creation Date,Case Reason,Case Status,Case Risk,Case Priority,Assigned By,Assigned To,Created By,Org Unit,Last Updated,Case Age,Status Timestamp,Due Timestamp,Latest Close Reason,Previous Status,Previous Previous Status,Pending Days,Current Time in Pending,Wake Up Date,Division,Customer Type,Type,Bureau,HRCM Pending Reason,Category,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Customer Management Category";
-        }
-        if (DataSource.equalsIgnoreCase("Cases HRCM")) {
-            detailView = "Case Identifier,Case Type,Sub Type,Creation Date,Case Reason,Case Status,Assigned By,Assigned To,Created By,Org Unit,Last Updated,Case Age,Status Timestamp,Due Date,Latest Close Reason,Previous Status,Pending Days,Current Time in Pending,Wake Up Date,Division,Customer Type,Type,Bureau,HRCM Pending Reason,Category,Previous Previous Status,Current HRCM Tab,Sent to Risk Review?,Sent for Sign Off?";
-        }
-        if (DataSource.equalsIgnoreCase("Consent Cases")) {
-            detailView = "Case Number,Case Created Date,Case Completed Date,Case Reason,Personal / Business,Case Assignee,Case Domain,Case Completed Status,QA Flag,Moratorium Ends,Customer Management Category,Status,Previous Status,Previous Previous Status";
-        }
-        if (DataSource.equalsIgnoreCase("Cases MI Reports")) {
-            detailView = "Case ID,Case Type,Sub Type,Assigned By,Assigned To,Created By,Creation Date,Case Age,Case Reason,Last Updated,Org Unit,Case Status,Due Timestamp,Disclosure Status,Consent Timestamp,Reporting Branch Code,Acknowledgment Timestamp,Previous Status,Previous Previous Status,Customer Type,Type,Bureau,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Latest Close Reason,Customer Management Category";
-        }
-        if (DataSource.equalsIgnoreCase("Alerts")) {
-            detailView = "Alert Identifier, Alert Date, Alert Type, Sub Type, Orgunit, Customer Id, Customer Name, Alert Status, Last Updated, Assigned To, Assigned By, Created By, Alert Source, Original Score, Alert Score, Alert Age, Due Timestamp, Close Reason, Reporting Sort Code, Previous Status, Division, Branch Name, Account ID, Customer Sort Code, Customer Type, Type, Bureau, Original Organization Unit, Consent, Initial Consent Timestamp, Latest Consent Timestamp, Case ID, Case Status, Disclosure ID, Disclosure Status, FM Book Entity";
-        }
-        detailView = detailView.replaceAll("\\s", "");
-        String[] detailviewArray = detailView.split(",");
-        List<String> DetailViewList =  new ArrayList<>(Arrays.asList(detailviewArray));
-        if ((UIDetailViewList.get(0)).contains(DetailViewList.get(0))) {
-        } else {
-            fail("First Column is not same.");
-        }
-        UIDetailViewList.remove(0);
-        DetailViewList.remove(0);
-        boolean isEqual = UIDetailViewList.equals(DetailViewList);
-        if (isEqual) {
-        } else {
-            fail("Column order are not same.");
-        }
-    }
-
-    @When("^On Summay View tab verify all the columns are displayed \"([^\\\"]*)\"$")
-    public void summaryViewColumnsVerify(String DataSource) {
-        Element.click(ReportBuilderPage.tabSummaryView, "Summary view");
-        List<String> UISummaryViewList = new ArrayList<>();
-        List<WebElement> summaryViewColumns = driver.findElements(getByFromElement(ReportBuilderPage.summaryViewColumns));
-        for (WebElement headerColumn : summaryViewColumns) {
-            UISummaryViewList.add(headerColumn.getText().replaceAll("\\s", ""));
-        }
-        String summaryView = null;
-        if (DataSource.equalsIgnoreCase("Consent Alerts")) {
-            summaryView = "AML - Correspondent Banking,AML - Financial Markets,AML - Manual SAR,AML - Suspicious Activity,Total";
-        }
-        if (DataSource.equalsIgnoreCase("Cases")) {
-            summaryView = "AML Decision Complete - Closed,AML Decision Complete - DAML Granted - Reported and Closed,AML Decision Complete - Reported and Closed,Case QA,Close Requested,Closed,Closed - Exits,Closed - No Exits,Customer Management Decisioning - DAML Granted,Customer Management Decisioning - Not Reported,Customer Management Decisioning - Not Reported Pending Exit,Customer Management Decisioning - Reported,Customer Management Decisioning - Reported Pending Exit,DAML Awaiting Decision,DAML Granted - Reported and Closed,DAML Granted - Reported and Closed - No Exits,DAML Requested,Disclosure in Progress,Reported and Closed,Reported and Closed - No Exits,Under Investigation,Total";
-        }
-        if (DataSource.equalsIgnoreCase("Cases HRCM")) {
-            summaryView = "CaseQA, Total";
-        }
-        if (DataSource.equalsIgnoreCase("Consent Cases")) {
-            summaryView = "AML - Financial Markets,AML - Manual SAR,AML - Suspicious Activity,Total";
-        }
-        summaryView = summaryView.replaceAll("\\s", "");
-        String[] summaryViewArray = summaryView.split(",");
-        UISummaryViewList.remove(0);
-        List<String> SummaryViewList =  new ArrayList<>(Arrays.asList(summaryViewArray));
-        if ((UISummaryViewList.get(0)).contains(SummaryViewList.get(0))) {
-        } else {
-            fail("First Column is not same.");
-        }
-        UISummaryViewList.remove(0);
-        SummaryViewList.remove(0);
-        boolean isEqual = UISummaryViewList.equals(UISummaryViewList);
-        if (isEqual) {
-        } else {
-            fail("Column order are not same.");
-        }
-    }
-
     @When("^Search for the channel from saved reports tab \"([^\\\"]*)\"$")
     public void searchChannel(String Channel) {
         Element.waitFor(1000);
@@ -415,7 +415,7 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @Then("^Verify whether expected graphs are displayed$")
-    public void FMAlertDashboardGraphs() {
+    public void fmAlertDashboardGraphs() {
         Element.waitFor(2000);
         String graphs = "Queue Name, Status, Previous Status, Customer Type, Alert Frequency Type Totals, FM Book Entity, Age in Days";
         graphs = graphs.replaceAll("\\s", "");
@@ -438,7 +438,7 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @Then("^Verify the counter labels in FM alert dashboard$")
-    public void CounterLabelInFMDashboard() {
+    public void counterLabelInFmDashboard() {
         Element.waitFor(1000);
         Element.isDisplayed(ReportBuilderPage.totalAlertLabel);
         Element.isDisplayed(ReportBuilderPage.oldAlertDate);
@@ -446,7 +446,7 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @Then("^Verify the CustomerID and AlertID hyperlinks$")
-    public void FMAlertDashboardHyperlink() {
+    public void fmAlertDashboardHyperlink() {
         int i = 2;
         String AlertIDFMdashboardDynamic = null;
         while (i < 20) {
@@ -493,7 +493,7 @@ public class ReportBuilderPageComponents extends Common {
     }
 
     @When("^Export the FM alert dashboard report$")
-      public void export_the_FM_alert_dashboard_report() {
+      public void exportFmAlertDashboardReport() {
         Element.waitFor(2000);
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-");

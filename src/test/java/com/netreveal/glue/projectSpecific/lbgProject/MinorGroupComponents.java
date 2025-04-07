@@ -56,11 +56,10 @@ public class MinorGroupComponents extends Common {
     @When("^Select three minor groups fromS search result$")
     public void selectThreeMinorGroupsFromSearchResult()
     {
-        List<WebElement> minorGroupCheckboxList = Element.getListOfAllElements(MinorGroupPage.tableColumnCheckbox); // Modified variable name
-        List<WebElement> minorGroupNameList = Element.getListOfAllElements(MinorGroupPage.tableCellMinorGroupName); // Modified variable name
+        List<WebElement> minorGroupCheckboxList = Element.getListOfAllElements(MinorGroupPage.tableColumnCheckbox);
+        List<WebElement> minorGroupNameList = Element.getListOfAllElements(MinorGroupPage.tableCellMinorGroupName);
         Constants.minorGroupName = "";
-        for (int i = 0; i < 3; i++){
-
+        for (int i = 0; i < 3; i++) {
             String minorGroupName = minorGroupNameList.get(i).getText(); // Modified variable name
             Element.javaScriptClickWebElement(minorGroupCheckboxList.get(i), "Check Box of " + minorGroupName);
             Constants.minorGroupName = Constants.minorGroupName + minorGroupName + ",";

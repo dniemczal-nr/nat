@@ -2408,9 +2408,9 @@ And Logout
   Scenario Outline: TC-03-New main party transactions section 3B
     Given User logs into NetReveal PP L2UKUser
     When Create case from home page
-    And LinkTransactionsToCaseUsingId "<TransactionID>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"case"
-    And LinkTransactionsToCaseUsingId "<TransactionID1>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID1>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"case"
     When Create disclosure
     And Verify "Step 3B: Main Party Manual Transaction" section
@@ -3700,7 +3700,7 @@ And Logout
     Given User logs into NetReveal PP L2UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
-    When LinkTransactionsToCaseUsingName "<CustomerName>","<SuccessMessage>"
+    When Link transactions to case using customer name "<CustomerName>","<SuccessMessage>"
     And Select 52 Transaction In Listview and Link to Current"case"
     And Unlink counterparty
     When Create disclosure
@@ -3730,7 +3730,7 @@ And Logout
     Given User logs into NetReveal PP L1UKUser
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
-    When LinkTransactionsToCaseUsingName "<CustomerName>","<SuccessMessage>"
+    When Link transactions to case using customer name "<CustomerName>","<SuccessMessage>"
     And Select 52 Transaction In Listview and Link to Current"case"
     And Unlink counterparty
     When Create disclosure
@@ -3763,11 +3763,11 @@ And Logout
     And Delete existing data
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
-    When LinkTransactionsToCaseUsingId "<Transaction>","CB"
+    When Link transactions to case using transaction ID "<Transaction>","CB"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    When LinkTransactionsToCaseUsingId "<Transaction1>","CB"
+    When Link transactions to case using transaction ID "<Transaction1>","CB"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    When LinkTransactionsToCaseUsingId "<Transaction2>","CB"
+    When Link transactions to case using transaction ID "<Transaction2>","CB"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
     When Create disclosure
     And Verify step 3B "Step3B" ***validate*** message is displayed
@@ -3801,10 +3801,10 @@ And Logout
     And Delete existing data
     When Navigate to my work -> my cases -> create case
     And Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
-    When LinkTransactionsToCaseUsingId "<CBTransaction>","CB"
+    When Link transactions to case using transaction ID "<CBTransaction>","CB"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
     #different customer transaction
-    When LinkTransactionsToCaseUsingId "<CBTransaction1>","CB"
+    When Link transactions to case using transaction ID "<CBTransaction1>","CB"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
     When Create disclosure
     And Verify step 3B "Step3B" ***validate*** message is displayed
@@ -4243,13 +4243,13 @@ And Logout
   Scenario Outline: CR - IBAN mapping is not correct when it comes to CB_transactions_CB Transactions_Disclosure on Main Subject as Originator
     Given User logs into NetReveal CBL2User
     When Create case from home page
-    And LinkTransactionsToCaseUsingId "<TransactionID>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    And LinkTransactionsToCaseUsingId "<TransactionID1>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID1>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    And LinkTransactionsToCaseUsingId "<TransactionID2>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID2>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    And LinkTransactionsToCaseUsingId "<TransactionID3>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID3>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
     And Select main subject "<MainSubject>" and create disclosure
     And Verify step 3B "Step3B" ***validate*** message is displayed
@@ -4275,13 +4275,13 @@ And Logout
   Scenario Outline: CR - IBAN mapping is not correct when it comes to CB_transactions_CB Transactions_Disclosure on Main Subject as Beneficiary
     Given User logs into NetReveal CBL2User
     When Create case from home page
-    And LinkTransactionsToCaseUsingId "<TransactionID>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    And LinkTransactionsToCaseUsingId "<TransactionID1>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID1>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    And LinkTransactionsToCaseUsingId "<TransactionID2>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID2>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    And LinkTransactionsToCaseUsingId "<TransactionID3>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID3>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
     And Select main subject "<MainSubject>" and create disclosure
     And Verify step 3B "Step3B" ***validate*** message is displayed
@@ -4309,9 +4309,9 @@ And Logout
   Scenario Outline: Disclosure screen CB_transactions Main party account and other party account showing same IBAN details
     Given User logs into NetReveal CBL2User
     When Create case from home page
-    And LinkTransactionsToCaseUsingId "<TransactionID>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    And LinkTransactionsToCaseUsingId "<TransactionID1>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID1>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
     And Select main subject "<MainSubject>" and create disclosure
     And Verify step 3B "Step3B" ***validate*** message is displayed
@@ -4338,9 +4338,9 @@ And Logout
   Scenario Outline: Disclosure screen CB_transactions Main party account and other party account showing same IBAN details
     Given User logs into NetReveal CBL2User
     When Create case from home page
-    And LinkTransactionsToCaseUsingId "<TransactionID>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
-    And LinkTransactionsToCaseUsingId "<TransactionID1>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID1>","CBTransaction"
     And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
     And Select main subject "<MainSubject>" and create disclosure
     And Verify step 3B "Step3B" ***validate*** message is displayed
@@ -4466,7 +4466,7 @@ And Logout
     Given User logs into NetReveal CBL2User
     When Navigate to my work -> my Alerts -> create Alert
     And Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And LinkTransactionsToCaseUsingId "<TransactionID>","CBTransaction"
+    And Link transactions to case using transaction ID "<TransactionID>","CBTransaction"
     And Select 1 of transactions in list view and link to current Alert
     When Move Alert to To Be Investigated
     And Link to new case "<SuccessMessage>"

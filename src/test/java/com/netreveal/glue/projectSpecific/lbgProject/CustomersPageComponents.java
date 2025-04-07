@@ -3377,7 +3377,7 @@ public class CustomersPageComponents extends Common {
         Element.waitFor(3000);
         Element.waitForProcessingPopup();
         Element.scrolldown();
-        Element.javaScriptClick(CustomersPage.selectCheckBox,"Select Customer");
+        Element.javaScriptClick(CustomersPage.selectCheckbox,"Select Customer");
     }
 
     @When("^Create new Alert from customer match results \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")

@@ -1,7 +1,5 @@
 package com.netreveal.glue.projectSpecific.lbgProject.testData;
 
-//import com.netreveal.resuable.Constants;
-
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -40,10 +38,10 @@ public class JsonHandling {
             if (Constants.createdDatesDetails) {
                 String createdFrom = (String) jsobj.get("CreatedFrom");
                 Constants.setCreatedFrom(createdFrom.replaceAll("-", "/"));
-				System.out.println(Constants.getCreatedFrom());
+                System.out.println(Constants.getCreatedFrom());
                 String createdTo = (String) jsobj.get("CreatedTo");
                 Constants.setCreatedTo(createdTo.replaceAll("-", "/"));
-			System.out.println(Constants.getCreatedTo());
+                System.out.println(Constants.getCreatedTo());
             }
             if (Constants.alertDetails) {
                 for (int i = 1; i < 13; i++) {
@@ -105,7 +103,7 @@ public class JsonHandling {
                 String createdTo = (String) jsobj.get("CreatedTo");
                 System.out.println(createdTo.replaceAll("-", "/"));
 
-                for (int i = 0; i < 8-1; i++) {
+                for (int i = 0; i < 8 - 1; i++) {
                     int count = i;
                     String[] caseID = Constants.caseId.split(",");
                     jsobj.put("CaseID " + count, caseID[i]);
@@ -115,7 +113,7 @@ public class JsonHandling {
                 for (int i = 0; i < 12; i++) {
                     int count = i + 1;
                     String[] alertID = Constants.alertId.split(",");
-                    System.out.println("For " + count + " " +alertID[i].toString());
+                    System.out.println("For " + count + " " + alertID[i].toString());
                     jsobj.put("AlertID " + count, alertID[i]);
                 }
             }

@@ -411,7 +411,7 @@ Feature: Validate the navigations of Netreveal application
     And Create Alert on customer
     And Navigate to back office -> transactions
     And SearchTransactionByAccountID "00004300001000%"
-    And SelectOneTranscation
+    And Select one transaction
     And Create Alert on customer
     And Logout
 

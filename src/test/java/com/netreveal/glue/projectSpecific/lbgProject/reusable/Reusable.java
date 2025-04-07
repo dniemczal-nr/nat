@@ -15,79 +15,53 @@ import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-//import com.cucumber.listener.Reporter;
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 
-//import SeleniumHelper.SeleniumHelper;
-//import SupportLibraries.CRAFT_Report;
-//import SupportLibraries.CRAFT_Report.Status;
-//import commonFunctions.Common;
-
-public class Reusable extends Common{
+public class Reusable extends Common {
     public static void createFileIfNotFound()
     {
         try {
-
-              File file = new File("./Test.txt");
-
-              if (file.createNewFile()){
-                System.out.println("File is created!");
+            File file = new File("./Test.txt");
+            if (file.createNewFile()) {
                 PrintWriter writer = new PrintWriter(file, "UTF-8");
                 writer.println("The first line");
                 writer.println("The second line");
                 writer.close();
-              }else{
-                System.out.println("File already exists.");
-              }
-
-            } catch (IOException e) {
-              e.printStackTrace();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
-    public static void verifySerachResultsInTable(WebElement tableColumn, String expectedData, String label, String tablename) {
 
+    public static void verifySerachResultsInTable(WebElement tableColumn, String expectedData, String label, String tableName) {
         Element.scrolldown();
         List<WebElement> searchTableRows = tableColumn.findElements(By.tagName("tr"));
-
         boolean typeFound = false;
         for (WebElement searchTableRow : searchTableRows) {
             String type = searchTableRow.getText();
-
-
             if (type.equals(expectedData)) {
                 typeFound = true;
             } else {
                 typeFound = false;
-                fail(tablename + " Marked against " + label + ":" + expectedData + " not displayed to the user:Actual:" + type); //modified by BAE
-                //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user:Actual:"+type, Status.FAIL);
+                fail(tableName + " Marked against " + label + ":" + expectedData + " not displayed to the user:Actual:" + type);
                 break;
             }
-
         }
-
         if (typeFound) {
-            Allure.step(tablename + "Marked against " + label + ":" + expectedData + " successfully displayed to the user"); //modified by BAE
-            //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " successfully displayed to the user", Status.PASS);
-            //Customers marked against chosen Tax Number successfully displayed to the user
+            Allure.step(tableName + "Marked against " + label + ":" + expectedData + " successfully displayed to the user");
         } else {
-            fail(tablename + " Marked against " + label + ":" + expectedData + " not displayed to the user"); //modified by BAE
-            //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user", Status.FAIL);
+            fail(tableName + " Marked against " + label + ":" + expectedData + " not displayed to the user");
         }
     }
 
     public static void verifySearchResultsInTable(WebElement contextElement, By columnLocator, String expectedData, String label, String tableName) {
         Element.scrolldown();
         List<WebElement> searchTableRows = contextElement.findElements(columnLocator);
-
         boolean typeFound = false;
         for (WebElement row : searchTableRows) {
             String type = row.getText();
-
             if (type.equals(expectedData)) {
                 typeFound = true;
             } else {
@@ -96,7 +70,6 @@ public class Reusable extends Common{
                 break;
             }
         }
-
         if (typeFound) {
             Allure.step(tableName + " Marked against " + label + ":" + expectedData + " successfully displayed to the user");
         } else {
@@ -105,10 +78,9 @@ public class Reusable extends Common{
     }
 
 
-    public static void verifySearchResultsInTableIgnoreCase(WebElement tableColumn, String expectedData, String label, String tablename) {
+    public static void verifySearchResultsInTableIgnoreCase(WebElement tableColumn, String expectedData, String label, String tableName) {
         Element.scrolldown();
         List<WebElement> searchTableRows = tableColumn.findElements(By.tagName("tr"));
-
         boolean typeFound = false;
         for (WebElement searchTableRow : searchTableRows) {
             String type = searchTableRow.getText();
@@ -118,20 +90,15 @@ public class Reusable extends Common{
                 typeFound = false;
                 break;
             }
-
         }
-
         if (typeFound) {
-            Allure.step(tablename + " Marked against " + label + ":" + expectedData + " successfully displayed to the user"); //modified by BAE
-            //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " successfully displayed to the user", Status.PASS);
-            //Customers marked against chosen Tax Number successfully displayed to the user
+            Allure.step(tableName + " Marked against " + label + ":" + expectedData + " successfully displayed to the user");
         } else {
-            fail(tablename + " Marked against " + label + ":" + expectedData + " not displayed to the user"); //modified by BAE
-            //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user", Status.FAIL);
+            fail(tableName + " Marked against " + label + ":" + expectedData + " not displayed to the user");
         }
     }
 
-    public static void verifyDatesInSerachResultsTable(WebElement tableColumn, String expectedData, String label, String tablename) throws ParseException {
+    public static void verifyDatesInSerachResultsTable(WebElement tableColumn, String expectedData, String label, String tableName) throws ParseException {
         SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
         String[] date = expectedData.split("-");
         Date fromDate = format.parse(date[0]);
@@ -141,45 +108,28 @@ public class Reusable extends Common{
         } else {
             toDate = format.parse(format.format(Calendar.getInstance().getTime()));
         }
-
-        // Element.enterText(AllAlertsPage.input_Created_Between_From, "Created Between From Date", format.format(fromDate));
-        // Element.enterText(AllAlertsPage.input_Created_Between_To, "Created Between To Date", format.format(toDate));
-        // Element.click(AllAlertsPage.btn_Search, "Search");
-        // JavascriptExecutor jse = (JavascriptExecutor)driver;
-        // jse.executeScript("window.scrollTo(0, document.body.scrollHeight)", "");
-
         List<WebElement> searchTableRows = tableColumn.findElements(By.tagName("tr"));
-
         boolean dateFound = false;
         for (WebElement searchTableRow : searchTableRows) {
             String tabledate = searchTableRow.getText();
             Date createdDate = format.parse(tabledate);
-            System.out.println(createdDate);
-            System.out.println(fromDate + " " + toDate);
-
             if (createdDate.compareTo(fromDate) >= 0 && createdDate.compareTo(toDate) <= 0) {
                 dateFound = true;
             } else {
                 dateFound = false;
                 break;
             }
-
         }
-
         if (dateFound) {
-            Allure.step(tablename + " Marked against  Created Between:" + expectedData + " successfully displayed to the user"); //modified by BAE
-            //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against  Created Between:"+CreatedDates+ " successfully displayed to the user", Status.PASS);
-            //Customers marked against chosen Tax Number successfully displayed to the user
+            Allure.step(tableName + " Marked against  Created Between:" + expectedData + " successfully displayed to the user");
         } else {
-            fail(tablename + " Marked againstCreated Between:" + expectedData + " not displayed to the user"); //modified by BAE
-            //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked againstCreated Between:"+CreatedDates+ " not displayed to the user", Status.FAIL);
+            fail(tableName + " Marked againstCreated Between:" + expectedData + " not displayed to the user");
         }
     }
 
     public static void sendSummayReportViaEmail(String filepath) {
         driver.get("https://mail.service.group/owa/");
         driver.findElement(By.xpath("//a[contains(text(),'New Message')]")).click();
-        //driver.findElement(By.xpath("//input[@name='txtto']")).sendKeys("Yosuva.Arulanthu@lloydsbanking.com;Anand.Lnu@lloydsbanking.com;Vimal.Ali1@lloydsbanking.com");
         driver.findElement(By.xpath("//input[@name='txtto']")).sendKeys("Yosuva.Arulanthu@lloydsbanking.com;");
         driver.findElement(By.xpath("//input[@name='txtsbj']")).sendKeys("Automated Email:Test Automation Execution Report");
         driver.findElement(By.xpath("//textarea[@name='txtbdy']")).sendKeys("Please find the attached Test automation execution summary.\n This is an automated email from Remote execution machine.Please ignore");

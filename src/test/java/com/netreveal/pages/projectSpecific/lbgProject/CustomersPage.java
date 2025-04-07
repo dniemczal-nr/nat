@@ -749,7 +749,7 @@ public class CustomersPage extends CommonNetRevealPage<HomePage> {
     public static WebElement createNewAlertFromMainAction;
 
     @FindBy(xpath = "(//td[contains(@class,'check')]//label[contains(@for,'checkedRow')])[1]")
-    public static WebElement selectCheckBox;
+    public static WebElement selectCheckbox;
 
     @FindBy(xpath = "//img[@alt='Create Alert on selected customer(s)']")
     public static WebElement createNewAlertFromSelectedCus;

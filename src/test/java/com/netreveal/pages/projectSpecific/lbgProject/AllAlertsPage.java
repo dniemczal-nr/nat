@@ -890,8 +890,4 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "(//*[contains(@class,'REASON_RAISED_ON_NAME')])[3]")
     public static WebElement textCounterparty;
-
-
-
-
-    }
+}

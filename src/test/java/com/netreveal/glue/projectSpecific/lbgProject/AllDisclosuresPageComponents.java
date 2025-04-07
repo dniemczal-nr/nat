@@ -14,7 +14,6 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -2488,8 +2487,7 @@ public class AllDisclosuresPageComponents extends Common {
             List<WebElement> relatedReport = driver.findElements(By.xpath("//input[contains(@id,'RelatedReportID')]"));
             for (int i = 0; i < relatedReport.size(); i++) {
                 int m = i + 1;
-                                Element.clearText(driver.findElement(
-                        By.xpath("(//input[contains(@id,'RelatedReportID')])[" + m + "]")));
+                Element.clearText(driver.findElement(By.xpath("(//input[contains(@id,'RelatedReportID')])[" + m + "]")));
                 Element.enterText(driver.findElement(By.xpath("(//input[contains(@id,'RelatedReportID')])[" + m + "]")), "Related Report1",
                         "111111");
             }
@@ -2537,8 +2535,7 @@ public class AllDisclosuresPageComponents extends Common {
             List<WebElement> relatedReport = driver.findElements(By.xpath("//input[contains(@id,'RelatedReportID')]"));
             for (int i = 0; i < relatedReport.size(); i++) {
                 int m = i + 1;
-                                Element.clearText(driver.findElement(
-                        By.xpath("(//input[contains(@id,'RelatedReportID')])[" + m + "]")));
+                Element.clearText(driver.findElement(By.xpath("(//input[contains(@id,'RelatedReportID')])[" + m + "]")));
                 Element.enterText(driver.findElement(By.xpath("(//input[contains(@id,'RelatedReportID')])[" + m + "]")), "Related Report1",
                         "111111");
             }
@@ -2546,8 +2543,7 @@ public class AllDisclosuresPageComponents extends Common {
             List<WebElement> relatedReport = driver.findElements(By.xpath("//input[contains(@id,'RelatedReportID')]"));
             for (int i = 0; i < relatedReport.size(); i++) {
                 int m = i + 1;
-                                Element.clearText(driver.findElement(
-                        By.xpath("(//input[contains(@id,'RelatedReportID')])[" + m + "]")));
+                Element.clearText(driver.findElement(By.xpath("(//input[contains(@id,'RelatedReportID')])[" + m + "]")));
                 Element.enterText(driver.findElement(By.xpath("(//input[contains(@id,'RelatedReportID')])[" + m + "]")), "Related Report1",
                         "111111");
             }

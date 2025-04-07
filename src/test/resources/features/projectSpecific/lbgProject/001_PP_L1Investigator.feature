@@ -118,7 +118,7 @@ Feature: Validate the navigations of Netreveal application
     Then Create Alert and verify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Navigate to back office -> transactions
     And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
-    And SelectThreeTransaction
+    And Select three transactions
     And LinkTransactionToCurrentAlert "<SuccessMessage>"
     And Verify linked transaction from Alert
     Then Logout
@@ -476,7 +476,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into NetReveal PP L1UKUser
     When Navigate to back office -> transactions
     And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
-    And SelectThreeTransaction
+    And Select three transactions
     And LinkTransactionsoNewCase
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify linked transaction from case
@@ -491,7 +491,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into NetReveal PP L1UKUser
     When Navigate to back office -> transactions
     And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
-    And SelectThreeTransaction
+    And Select three transactions
     And LinkTransactionsoExistingCase "<SuccessMessage>"
     Then Verify linked transaction from case
     And Logout
@@ -507,7 +507,7 @@ Feature: Validate the navigations of Netreveal application
     Then Verify mandatory fields and create case "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     When Navigate to back office -> transactions
     When SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
-    And SelectThreeTransaction
+    And Select three transactions
     And LinkTransactionToCurrentCase "<SuccessMessage>"
     And Verify linked transaction from case
     Then Logout
