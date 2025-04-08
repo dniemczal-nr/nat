@@ -3,7 +3,7 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-266
+@SSSMP1VUIO-2661
 @snb_apps_93_1.3.0
 
 Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
@@ -50,6 +50,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -76,9 +78,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "Information Requested" value
+    And I search remembered Alert on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I assert that Key Action "Information Received" is not present on Alert Details Page
@@ -100,6 +100,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -139,9 +141,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "No Response" value
+    And I search remembered Alert on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
@@ -165,6 +165,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
     #Execute Assign action
     When I hove over Key Actions button
     And I select key action type: "Assign"
@@ -186,9 +188,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "<Status>" value
+    And I search remembered Alert on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Investigation Required action
@@ -218,6 +218,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -237,10 +239,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "<Status>" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I search remembered Alert on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Assert
     And I assert that Key Action "<FinalAction>" is present on Alert Details Page
@@ -260,8 +260,10 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I filter results by "Status" column with "New" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
   # Execute Assign action
     And I select key action type: "Assign"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -285,10 +287,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I open menu item: "Group Work->All Alerts"
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "Compliance" value
-    And I filter results by "Status" column with "Compliance Confirmation" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I search remembered Alert on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
   # Assert negative actions are not present
     And I assert that Key Action "Compliance Request Reject" is not present on Alert Details Page
@@ -312,6 +312,9 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
     #Execute Assign to Under Investigation action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -346,10 +349,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
-    And I am searching for alert with ID "W%" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "Compliance" value
-    And I filter results by "Status" column with "<Status>" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I search remembered Alert on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
   #Execute Compliance Investigation Required (From Reject Requested)
     And I select key action type: "Compliance Investigation Required"
