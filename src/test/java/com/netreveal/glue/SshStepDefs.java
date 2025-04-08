@@ -142,6 +142,17 @@ public class SshStepDefs {
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
     }
 
+    @When("^I run transaction tagging")
+    public void iRunTransactionTagging() {
+        String command = """
+                cd /opt/netreveal_smbd/amldet/bin/
+                ./run_transaction_tagging.sh -domain "SUSPICIOUS_ACTIVITY" -data_source Transaction                
+                """;
+        System.out.println(command);
+        remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
+                Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
+    }
+
     @When("^I run detection for \"([^\"]*)\" SM model, \"([^\"]*)\" orgunit and \"([^\"]*)\" day$")
     public void iRunDetectionForSmModelOrgunitAndDay(String smModel, String smOrgUnit, String day) {
         String model = Config.getAmlConfig() == null ? smModel : Config.getAmlConfig();
@@ -158,6 +169,20 @@ public class SshStepDefs {
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
     }
 
+    @When("^I run detection for \"([^\"]*)\" SM model and \"([^\"]*)\" day$")
+    public void iRunDetectionForSmModelAndDay(String smModel, String day) {
+        String model = Config.getAmlConfig() == null ? smModel : Config.getAmlConfig();
+
+        String command = """
+                cd /opt/netreveal_smbd/amldet/bin/
+                ./run_detection.sh -beginDate %s -endDate %s -modelID %s -domain "SUSPICIOUS_ACTIVITY"
+                                
+                """.formatted(day, day, model);
+        System.out.println(command);
+        remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
+                Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
+    }
+
     @When("^I run profiling for \"([^\"]*)\" SM model, \"([^\"]*)\" orgunit and \"([^\"]*)\" day$")
     public void iRunProfilingForSmModelOrgunitAndDay(String smModel, String smOrgUnit, String day) {
         String model = Config.getAmlConfig() == null ? smModel : Config.getAmlConfig();
@@ -168,6 +193,20 @@ public class SshStepDefs {
                 ./run_profiling.sh -processing_date %s -output_mode parquet -profile_period all -domain "SUSPICIOUS_ACTIVITY" -keepSetterProfilesValues -data_source Transaction -modelID %s -orgUnit %s
                                 
                 """.formatted(day, model, orgUnit);
+        System.out.println(command);
+        remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
+                Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
+    }
+
+    @When("^I run profiling for \"([^\"]*)\" SM model and \"([^\"]*)\" day$")
+    public void iRunProfilingForSmModelAndDay(String smModel, String day) {
+        String model = Config.getAmlConfig() == null ? smModel : Config.getAmlConfig();
+
+        String command = """
+                cd /opt/netreveal_smbd/amldet/bin_local/
+                ./run_profiling.sh -processing_date %s -output_mode parquet -profile_period all -domain "SUSPICIOUS_ACTIVITY" -keepSetterProfilesValues -data_source Transaction -modelID %s
+                                
+                """.formatted(day, model);
         System.out.println(command);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
