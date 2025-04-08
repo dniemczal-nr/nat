@@ -76,6 +76,150 @@ public class RemoteServerOperations {
         }
     }
 
+    public String readTokenForPulsarConsumer() throws JSchException {
+        setConnection(Config.getAppServerUserName(),
+                Config.getBatchServerHost(1), Integer.parseInt(Config.getAppServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(1));
+        try {
+            sftpChannel = (ChannelSftp) session.openChannel("sftp");
+            sftpChannel.connect();
+            logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+
+            // Open an exec channel
+            channelExec = (ChannelExec) session.openChannel("exec");
+
+            // Set the command to read the file
+            channelExec.setCommand("cat /opt/wlm24_7_shared/pulsar_token.txt");
+            channelExec.setErrStream(System.err);
+
+            // Get the input stream for the command output
+            InputStream in = channelExec.getInputStream();
+            channelExec.connect();
+
+            // Read the command output
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(in))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    System.out.println(line);
+                    return line;
+                }
+            }
+        } catch (JSchException | IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (channelExec != null) {
+                channelExec.disconnect();
+            }
+            if (sftpChannel != null) {
+                sftpChannel.disconnect();
+            }
+        }
+        return null;
+    }
+
+    public StringBuilder readCertForPulsarConsumer() throws JSchException {
+        setConnection(Config.getAppServerUserName(),
+                Config.getAppServerHost(), Integer.parseInt(Config.getAppServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(1));
+        try {
+            sftpChannel = (ChannelSftp) session.openChannel("sftp");
+            sftpChannel.connect();
+            logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+
+
+            // Open an exec channel
+            channelExec = (ChannelExec) session.openChannel("exec");
+
+            // Set the command to read the file
+            channelExec.setCommand("cat /opt/pulsar/conf/certs/ca.cert.pem");
+            channelExec.setErrStream(System.err);
+
+            // Get the input stream for the command output
+            InputStream in = channelExec.getInputStream();
+            channelExec.connect();
+
+            // Read the command output
+            StringBuilder certContent = new StringBuilder();
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(in))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    System.out.println(line);
+                    certContent.append(line).append("\n");
+                }
+            }
+            System.out.println("Certificate content read from remote server:");
+            System.out.println(certContent);
+
+            return  certContent;
+
+
+        } catch (JSchException | IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (channelExec != null) {
+                channelExec.disconnect();
+            }
+            if (sftpChannel != null) {
+                sftpChannel.disconnect();
+            }
+        }
+    }
+
+    public Boolean checkifConfigIsDeployed() throws JSchException {
+        setConnection(Config.getAppServerUserName(),
+                Config.getAppServerHost(), Integer.parseInt(Config.getAppServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(1));
+        try {
+            sftpChannel = (ChannelSftp) session.openChannel("sftp");
+            sftpChannel.connect();
+            logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+
+            channelExec.setCommand("ls /opt/wildfly_UI_1/standalone/deployments/| grep -E 'APP_CENTRAL_jboss7__.*__a9.2.0.0__enone__v9.2.0.28.ear.deployed|wmq.jmsra.rar.deployed' | wc -l\n");
+            BufferedReader reader = new BufferedReader(new InputStreamReader(channelExec.getInputStream()));
+            channelExec.connect();
+            String line = reader.readLine();
+            if (line != null) {
+                if (line.length() > 0) {
+
+                    if (line.contains("0")) {
+                        return false;
+                    }
+                    if (line.contains("1")) {
+                        return false;
+                    }
+                    if (line.contains("2")) {
+                        return true;
+                    }
+                }
+            }
+        } catch (JSchException | IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (channelExec != null) {
+                channelExec.disconnect();
+            }
+            if (sftpChannel != null) {
+                sftpChannel.disconnect();
+            }
+        }
+        return null;
+    }
+
     public Boolean checkWlmShared(String nodename) throws JSchException {
         switch (nodename) {
             case "UI":

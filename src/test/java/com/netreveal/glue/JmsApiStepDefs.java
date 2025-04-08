@@ -13,6 +13,8 @@ import java.nio.file.Paths;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static com.google.common.truth.Truth.assertThat;
+
 public class JmsApiStepDefs {
 
     @When("I send xml RT messages via JMS API from file {string}")
@@ -37,7 +39,7 @@ public class JmsApiStepDefs {
             // Define the queue
             Queue inputQueue = context.createQueue("queue:///" + Config.getWlmImiCibInputQueueName());
 
-            Queue replyQueue = context.createQueue("queue://" +  Config.getQManager() + "/" + Config.getWlmImiCibOutputOneQueueName());
+            Queue replyQueue = context.createQueue("queue://" + Config.getQManager() + "/" + Config.getWlmImiCibOutputOneQueueName());
 
             // Producer and message sending
             JMSProducer producer = context.createProducer();
@@ -49,9 +51,20 @@ public class JmsApiStepDefs {
                 // Set the JMSReplyTo field to the reply queue
                 message.setJMSReplyTo(replyQueue);
 
+                // Create a consumer for the reply queue
+                JMSConsumer consumer = context.createConsumer(replyQueue);
+
+
                 // Send the message
                 producer.send(inputQueue, message);
                 System.out.println("Sent message: " + messageText + " with JMSReplyTo set to " + replyQueue.getQueueName());
+
+                // Receive the reply message
+                Message replyMessage = consumer.receive(5000); // Wait for up to 5 seconds for a reply
+                String replyText = ((TextMessage) replyMessage).getText();
+                System.out.println("Received reply: " + replyText);
+
+                assertThat(containsHit(replyText)).isTrue();
             }
 
         } catch (JMSException e) {
@@ -60,6 +73,16 @@ public class JmsApiStepDefs {
             if (context != null) {
                 context.close();
             }
+        }
+    }
+
+    public static boolean containsHit(String jmsResponse) {
+        try {
+            // Check if the message contains the target string
+            return jmsResponse.contains("message=\"HIT\"");
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
         }
     }
 

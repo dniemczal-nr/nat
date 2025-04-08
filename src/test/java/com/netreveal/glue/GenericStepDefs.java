@@ -2493,7 +2493,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I can see any build time on index id row$")
     public void iCanSeeAnyBuildTimeNnIndexIdRow()
     {
-        String xpath = "//tr[@id='sys_wlm_section_ListDataNewrow0']/td[3]/span";
+        String xpath = "//tr[@id='sys_wlm_section_SearchIndexesrow13']/td[5]/span";
         waits.waitForElementVisibility(By.xpath(xpath));
         WebElement element = driver.findElement(By.xpath(xpath));
         String elementText = element.getText();

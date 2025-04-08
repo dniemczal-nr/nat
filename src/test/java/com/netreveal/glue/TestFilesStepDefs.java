@@ -72,6 +72,16 @@ public class TestFilesStepDefs {
         remoteServerOperations.checkWlmShared(host);
     }
 
+    @Then("I check if configuration is deployed$")
+    public void iCheckifConfigIsDeployed() throws JSchException {
+        remoteServerOperations.checkifConfigIsDeployed();
+    }
+
+    @Then("I check if .ear files are deployed on \\\"([^\\\"]*)\\\" host$")
+    public void iCheckIfRarFilesAreDeployedOn(String host) throws JSchException {
+        remoteServerOperations.checkWlmShared(host);
+    }
+
     @Given("I check if WLM import was successfully ended")
     public void  iIfWlmImportWasSuccessful() throws JSchException, InterruptedException {
         assertThat(remoteServerOperations.checkWlmImportSuccess()).isTrue();

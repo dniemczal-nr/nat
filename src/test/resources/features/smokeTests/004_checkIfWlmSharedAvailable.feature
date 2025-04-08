@@ -2,7 +2,6 @@
 
 @SmokeTest
 
-  @WIP
 Feature: Check if WLM-Shared is available
 
   Background:
