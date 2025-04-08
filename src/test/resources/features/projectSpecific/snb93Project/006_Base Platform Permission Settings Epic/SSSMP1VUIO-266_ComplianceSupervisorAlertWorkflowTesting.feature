@@ -3,7 +3,7 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-2661
+@SSSMP1VUIO-266
 @snb_apps_93_1.3.0
 
 Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
