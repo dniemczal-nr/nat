@@ -2546,6 +2546,37 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("I assert that I can see any element with the following field names and values")
+    public void iAssertThatICanSeeAnyElementWithFieldNameAndValue(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> datum : data) {
+            String fieldName = datum.get("field");
+
+            By xpathForFieldName = By.xpath("//*[@name='" + fieldName + "']");
+            assert (utils.isElementPresent(xpathForFieldName)) : "Element not present";
+
+            WebElement fieldElement = driver.findElement(xpathForFieldName);
+
+            if (!fieldElement.isDisplayed()) {
+                fieldElement.click();
+            }
+
+            String actualFieldValue = fieldElement.getAttribute("value");
+
+            if (actualFieldValue != null) {
+                actualFieldValue = actualFieldValue.trim();
+            }
+
+            String fieldValue = datum.get("value");
+
+            if ((actualFieldValue == null) || actualFieldValue.equals("")) {
+                assert (fieldValue == null) || fieldValue.equals("") : "Expected blank but got " + actualFieldValue;
+            } else {
+                assert actualFieldValue.equals(fieldValue) : "Expected " + fieldValue + " but got " + actualFieldValue;
+            }
+        }
+    }
+
     @Then("I assert that I cannot see any element with the following texts")
     public void iAssertThatICannotSeeAnyElementWithText(DataTable dataTable) {
         List<String> texts = dataTable.asList();

@@ -23,7 +23,7 @@ Feature: SSSMP1VUIO-1030-Email body test for SSU alert will have no auto-populat
       | Active/Inactive | Active     |
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "SSU" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
   #Execute Assign action
     And I select key action type: "Assign"
@@ -33,9 +33,9 @@ Feature: SSSMP1VUIO-1030-Email body test for SSU alert will have no auto-populat
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
   # Verify that the email body is not auto-populated
-    And I assert that I can see any element with the following texts
-      | field | value |
-      | Body  | ""    |
+    And I assert that I can see any element with the following field names and values
+      | field        | value |
+      | MESSAGE_BODY |       |
 
     Examples:
       | users |
@@ -53,7 +53,7 @@ Feature: SSSMP1VUIO-1030-Email body test for SSU alert will have no auto-populat
       | Active/Inactive | Active        |
       | Status          | New           |
     And I filter results by "Type/Sub-Type" column with "SSU" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
     #Checking Investigator wizard screen
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -84,10 +84,15 @@ Feature: SSSMP1VUIO-1030-Email body test for SSU alert will have no auto-populat
     And I see following values in dropdown field
       | VALUE                     | DROPDOWN FIELD NAME              |
       | Query Team Group          | GROUP_ID                         |
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
   # Verify that the email body is not auto-populated
-    And I assert that I can see any element with the following texts
-      | field | value |
-      | Body  | ""    |
+#    And I assert that I can see any element with the following texts
+#      | field | value |
+#      | Body  | ""    |
+
+    And I assert that I can see any element with the following field names and values
+      | field        | value |
+      | MESSAGE_BODY |       |
 
     Examples:
       | users |
