@@ -2546,6 +2546,37 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("I assert that I can see any element with the following field names and values")
+    public void iAssertThatICanSeeAnyElementWithFieldNameAndValue(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> datum : data) {
+            String fieldName = datum.get("field");
+
+            By xpathForFieldName = By.xpath("//*[@name='" + fieldName + "']");
+            assert (utils.isElementPresent(xpathForFieldName)) : "Element not present";
+
+            WebElement fieldElement = driver.findElement(xpathForFieldName);
+
+            if (!fieldElement.isDisplayed()) {
+                fieldElement.click();  // Or triggering the event to make the textarea visible
+            }
+
+            String actualFieldValue = fieldElement.getAttribute("value");
+
+            if (actualFieldValue != null) {   // Check if not null before trimming
+                actualFieldValue = actualFieldValue.trim();   // Trim the actual value removing leading or trailing whitespace
+            }
+
+            String fieldValue = datum.get("value");  // Getting the expected value from the data table
+
+            if ((actualFieldValue == null) || actualFieldValue.equals("")) { // Checking if actual field value is blank (null or "")
+                assert (fieldValue == null) || fieldValue.equals("") : "Expected blank but got " + actualFieldValue;  // Ensuring expected value should also be blank
+            } else {
+                assert actualFieldValue.equals(fieldValue) : "Expected " + fieldValue + " but got " + actualFieldValue;  // If non-blank, doing equality check
+            }
+        }
+    }
+
     @Then("I assert that I cannot see any element with the following texts")
     public void iAssertThatICannotSeeAnyElementWithText(DataTable dataTable) {
         List<String> texts = dataTable.asList();
