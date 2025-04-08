@@ -15,6 +15,8 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
@@ -74,14 +76,13 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     }
 
     public LinkedHashMap<String, String> getRtMessageProcessInfoFromResponseBody(String xmlResponseBody) {
-        String extractedWlmResult = testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
-                "/results//function[@name='ADD-TO-RESPONSE']//value");
         LinkedHashMap<String, String> wlmResultValues = new LinkedHashMap<>();
-
         wlmResultValues.put("atTransactionGroupId", testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
                 "/results//key[text()='trxId']//following-sibling::value"));
-        wlmResultValues.put("hitOrNot", testDataHandler.getElementTextFromXmlByXpath(extractedWlmResult, "//code"));
-
+        Pattern pattern = Pattern.compile("<code>(.*?)</code>");
+        Matcher matcher = pattern.matcher(testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
+                "//function[@name='ADD-TO-RESPONSE']/resultItem/property[key='alertMatchData']/value"));
+        wlmResultValues.put("hitOrNot", matcher.find() ? matcher.group(1) : null);
         return wlmResultValues;
     }
 
