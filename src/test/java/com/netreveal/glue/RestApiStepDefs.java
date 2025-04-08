@@ -31,13 +31,6 @@ public class RestApiStepDefs {
         restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFileName);
     }
 
-    @When("I send xml RT SWIFT message via REST API from file {string} and store Response Info")
-    public void iSendXmlRtSwiftMessageViaRestApiFromFileAndStoreResponseInfo(String messageFileName)
-            throws IOException, ParserConfigurationException, SAXException {
-        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
-        restApiOperations.sendRtSwiftMessageFileViaRestAndStoreResponseInfo(messageFileName);
-    }
-
     @Then("I assert that response to RT messages sent is as expected")
     public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();

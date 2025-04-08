@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.util.Config;
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
@@ -31,19 +33,19 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     private final TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private String token;
 
-    public String getToken() {
-        token = token == null ? sendPostRequestToGetToken() : token;
+    public String getToken(String xmlMessage) {
+        token = token == null ? sendPostRequestToGetToken(xmlMessage) : token;
         return token;
     }
 
-    public String sendPostRequestToGetToken() {
+    public String sendPostRequestToGetToken(String xmlMessage) {
 
         String keys = Config.getRestApiLoginName() + ":" + Config.getRestApiPassword();
 
         String encodedKeys = Base64.getEncoder().encodeToString(keys.getBytes());
         HttpClient httpClient = HttpClient.newHttpClient();
 
-        HttpRequest request = HttpRequest.newBuilder().uri(URI.create(Config.getRestApiUrlToGetToken()))
+        HttpRequest request = HttpRequest.newBuilder().uri(URI.create(Config.getRestApiUrlToGetToken(xmlMessage)))
                 .headers("Content-Type", "application/x-www-form-urlencoded", "Authorization", "Basic " + encodedKeys)
                 .POST(HttpRequest.BodyPublishers.noBody()).build();
         HttpResponse<?> response = null;
@@ -62,13 +64,16 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
     public String sendRequestToProcessRtMessage(String xmlMessage) {
         try {
-            HttpClient httpClient = HttpClient.newHttpClient();
-            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(Config.getRestApiUrlToProcessRtMessage()))
-                    .headers("Content-Type", "application/xml", "Authorization", "Bearer " + getToken())
-                    .POST(HttpRequest.BodyPublishers.ofString(xmlMessage)).build();
-
-            return httpClient.send(request, HttpResponse.BodyHandlers.ofString()).body();
-        } catch (IOException | InterruptedException e) {
+            Response response = RestAssured.given()
+                    .baseUri(Config.getRestApiUrlToProcessRtMessage(xmlMessage))
+                    .header("Content-Type", "application/xml")
+                    .header("Accept", "*/*")
+                    .header("Accept-Encoding", "gzip, deflate, br")
+                    .header("Authorization", "Bearer " + getToken(xmlMessage))
+                    .body(xmlMessage)
+                    .post();
+            return response.getBody().asString();
+        } catch (Exception e) {
             e.printStackTrace();
         }
         return null;
@@ -89,32 +94,42 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     public void sendRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
         BufferedReader reader;
         LinkedHashMap<String, LinkedHashMap<String, String>> responseInfo = new LinkedHashMap<>();
+
         try {
             reader = new BufferedReader(new FileReader(Config.getRealTimeMessagesFolderPath()
                     + File.separator + xmlMessagesFileName));
-            String line = reader.readLine();
 
-            while (line != null && !line.equals("")) {
-                String responseBody = sendRequestToProcessRtMessage(line);
-                String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
-                responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
-                line = reader.readLine();
+            StringBuilder messageBuilder = new StringBuilder();
+            String line;
+            boolean inMessage = false;
+
+            while ((line = reader.readLine()) != null) {
+                if (line.contains("<Message>")) {
+                    // Start of a new message
+                    inMessage = true;
+                    messageBuilder.setLength(0); // Clear the builder for a new message
+                }
+
+                if (inMessage) {
+                    messageBuilder.append(line).append("\n");
+                }
+
+                if (inMessage && line.contains("</Message>")) {
+                    // End of a message, process it
+                    String fullMessage = messageBuilder.toString();
+
+                    // Process the full message
+                    String responseBody = sendRequestToProcessRtMessage(fullMessage);
+                    String messageId = testDataHandler.getElementTextFromXmlByXpath(fullMessage, "//Message/Id");
+                    responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
+
+                    inMessage = false; // Reset for the next message
+                }
             }
             reader.close();
         } catch (IOException e) {
             e.printStackTrace();
         }
         scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
-    }
-
-    public void sendRtSwiftMessageFileViaRestAndStoreResponseInfo(String messageFileName)
-            throws IOException, ParserConfigurationException, SAXException {
-        String filePath = Config.getRealTimeMessagesFolderPath() + File.separator + messageFileName;
-        String xmlContent = new String(Files.readAllBytes(Paths.get(filePath)));
-
-        // Parse the XML
-        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-        DocumentBuilder builder = factory.newDocumentBuilder();
-        Document doc = builder.parse(new java.io.ByteArrayInputStream(xmlContent.getBytes()));
     }
 }

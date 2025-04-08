@@ -758,14 +758,18 @@ public class TestDataHandler {
 
     public String getElementTextFromXmlByXpath(String xmlData, String xpath) {
         try {
+            // Remove BOM to ensure consistency
+            xmlData = xmlData.replaceAll("ï»¿", "");
+
             DocumentBuilderFactory factory =
                     DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();
 
-            StringBuilder xmlStringBuilder = new StringBuilder();
-            xmlStringBuilder.append("<?xml version = \"1.0\"?> <class> </class>");
+            //StringBuilder xmlStringBuilder = new StringBuilder();
+            //xmlStringBuilder.append("<?xml version = \"1.0\"?> <class> </class>");
             ByteArrayInputStream input = new ByteArrayInputStream(
                     xmlData.getBytes(StandardCharsets.UTF_8));
+            System.out.println(xmlData);
             Document doc = builder.parse(input);
             XPath xPath = XPathFactory.newInstance().newXPath();
             return (String) xPath.compile(xpath).evaluate(doc, XPathConstants.STRING);
