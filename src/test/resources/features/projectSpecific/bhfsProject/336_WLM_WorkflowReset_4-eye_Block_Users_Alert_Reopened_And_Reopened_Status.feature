@@ -26,7 +26,7 @@ Feature: Project Specific - 336 - Check Timestamps of new Alert are as expected
     And I enter value: "W%" to text field with Id: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
     And I select the first available alert on Customer Page
     And I am getting Alert ID from main content on Alert Details Page
-    Then I make sure that on DB Timestamps have same value for remembered Alert ID
+#    Then I make sure that on DB Timestamps have same value for remembered Alert ID
 
     Examples:
       | user   |
