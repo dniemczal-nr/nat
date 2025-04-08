@@ -2,7 +2,7 @@
 
 @SmokeTest
 
-Feature: Check If Worldcheck Is Loaded
+Feature: 002 - Smoke - Check If Worldcheck Is Loaded
 
   Background:
     Given I open NetReveal Environment

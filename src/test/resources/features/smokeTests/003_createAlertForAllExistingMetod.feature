@@ -2,7 +2,7 @@
 
 @SmokeTest
 
-Feature: Create one Alert each method
+Feature: 003 - Smoke - Create one Alert each method
 
   Background:
     Given I open NetReveal Environment

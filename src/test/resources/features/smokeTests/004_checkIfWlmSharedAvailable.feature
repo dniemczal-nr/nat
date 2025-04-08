@@ -2,12 +2,12 @@
 
 @SmokeTest
 
-Feature: Check if WLM-Shared is available
+Feature: 004 - Smoke - Check if WLM-Shared is available
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Generate Single Lookup Transaction Filtering Alert for value: "<values>"
+  Scenario Outline: Check WLM-Shared on all relevant nodes
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     Then I check WLM Shared mount on "UI" host

@@ -2,7 +2,7 @@
 
 @SmokeTest
 
-Feature: Check if indexing is finished
+Feature: 001 - Smoke - Check if indexing is finished
 
   Background:
     Given I open NetReveal Environment

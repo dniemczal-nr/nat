@@ -2,12 +2,12 @@
 
 @SmokeTest
 
-Feature: Check if configuration is deployed
+Feature: 005 - Smoke - Check if configuration is deployed
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Generate Single Lookup Transaction Filtering Alert for value: "<values>"
+  Scenario Outline: Check if two files with .deployed are existing on UI
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     Then I check if configuration is deployed
