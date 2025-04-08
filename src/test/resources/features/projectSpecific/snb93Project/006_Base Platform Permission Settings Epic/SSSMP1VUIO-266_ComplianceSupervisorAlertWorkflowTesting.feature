@@ -334,6 +334,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
     #Execute Compliance Request Reject action
+    And I hove over Key Actions button
     And I select key action type: "<Action>"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
