@@ -11,7 +11,7 @@ Feature: 05 TF Alert IC Workflows - 005 - Assign to me a new TF alert (mass acti
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario: Checking if user with permissions can 'assign to me' a new Alert (mass action)
-    When I log in as "0108684_tf_l1_analyst_maker_1" and navigate to All alerts page
+    When I log in as "0100871_tf_l1_analyst_maker" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                 |
@@ -21,9 +21,9 @@ Feature: 05 TF Alert IC Workflows - 005 - Assign to me a new TF alert (mass acti
       | Status          | New                   |
     And I click on Assign To Me link on the All Alerts Page
     Then I assert that Alert status is "Assigned"
-    And I assert TF alert is last updated by "0108684_tf_l1_analyst_maker_1"
-    And I assert TF alert is assigned to "0108684_tf_l1_analyst_maker_1"
-    And I assert TF alert is assigned by "0108684_tf_l1_analyst_maker_1"
+    And I assert TF alert is last updated by "0100871_tf_l1_analyst_maker"
+    And I assert TF alert is assigned to "0100871_tf_l1_analyst_maker"
+    And I assert TF alert is assigned by "0100871_tf_l1_analyst_maker"
     And I assert audit log contains the following entries
       |                      |
       | Assign to me         |
@@ -31,5 +31,4 @@ Feature: 05 TF Alert IC Workflows - 005 - Assign to me a new TF alert (mass acti
       | New                  |
       | Assigned             |
       | Investigation Needed |
-#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
 

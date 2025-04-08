@@ -102,12 +102,12 @@ Feature: 05 TF Alert IC Workflows - 088 - Block and Reject L3 on Under Investiga
       | 0108884_tf_l2_local_aml_officer_checker_1 |
       | 0108884_tf_l1_local_aml_officer_maker_1   |
       | 0108884_tf_l1_local_aml_officer_checker_1 |
-      | tf_first_level_control_1                  |
-      | tf_second_level_control_1                 |
-      | tf_third_level_control_1                  |
-      | tf_governance 2                           |
-      | tf_compliance_audit_1                     |
-      | 0108884_tf_compliance_audit_1             |
+      | tf_first_level_control                    |
+      | tf_second_level_control                   |
+      | tf_third_level_control                    |
+      | tf_governance_2                           |
+      | tf_compliance_audit                       |
+      | 0108884_tf_compliance_audit               |
       | 0108884_tf_qa_team_1                      |
       | 0108884_tf_competence_center_manager_1    |
 

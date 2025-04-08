@@ -37,12 +37,12 @@ Feature: 05 TF Alert IC Workflows - 007 - False positive on assigned TF alert
     And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
     And I assert audit log contains the following entries
-      | Test comment         |
-      | False positive       |
-      | System User          |
-      | Assigned             |
-      | False Positive       |
-      | No Match             |
+      | Test comment   |
+      | False positive |
+      | System User    |
+      | Assigned       |
+      | False Positive |
+      | No Match       |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
 
 
@@ -65,14 +65,14 @@ Feature: 05 TF Alert IC Workflows - 007 - False positive on assigned TF alert
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "False postivie" on Alert Details Page TF without remembering the alert ID
+    And I select key action "False positive" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "False Positive"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                        |
+      | 0100871_tf_l1_analyst_maker |
 
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
@@ -95,22 +95,20 @@ Feature: 05 TF Alert IC Workflows - 007 - False positive on assigned TF alert
     And I assert that "False positive" action is absent or not clickable
 
     Examples:
-      | user                                      |
-      | 0108684_tf_l1_analyst_checker_1           |
-      | 0108684_tf_l1_supervisor_1                |
-      | 0108684_tf_l2_fiuac_ho_maker_1            |
-      | 0108684_tf_l2_fiuac_ho_checker_1          |
-      | 0108684_tf_l2_local_analyst_maker_1       |
-      | 0108684_tf_l2_local_aml_officer_checker_1 |
-      | 0108684_tf_l1_local_aml_officer_maker_1   |
-      | 0108684_tf_l1_local_aml_officer_checker_1 |
-      | 0108684_tf_l3_aml_function_1              |
-      | tf_first_level_control_1                  |
-      | tf_second_level_control_1                 |
-      | tf_third_level_control_1                  |
-      | tf_governance 2                           |
-      | tf_compliance_audit_1                     |
-      | 0108684_tf_compliance_audit_1             |
-      | 0108684_tf_qa_team_1                      |
-      | 0108684_tf_competence_center_manager_1    |
+      | user                                    |
+      | 0100871_tf_l1_analyst_checker           |
+      | 0100871_tf_l1_supervisor                |
+      | 0100871_tf_l2_fiuac_ho_maker            |
+      | 0100871_tf_l2_fiuac_ho_checker          |
+      | 0100871_tf_l1_local_aml_officer_maker   |
+      | 0100871_tf_l1_local_aml_officer_checker |
+      | 0100871_tf_l3_aml_function              |
+      | tf_first_level_control                  |
+      | tf_second_level_control                 |
+      | tf_third_level_control                  |
+      | tf_governance_2                         |
+      | tf_compliance_audit                     |
+      | 0100871_tf_compliance_audit             |
+      | 0100871_tf_qa_team                      |
+      | 0100871_tf_competence_center_manager    |
 

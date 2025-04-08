@@ -29,12 +29,12 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Assign to L1 supervisor" on Alert Details Page TF without remembering the alert ID
-    And I search for "0108684_tf_l1_%rvisor_2" user and select it in group on the Search EIM User Page
+    And I search for "0100871_tf_l1_supervisor_1" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be reviewed by supervisor |
     And I fill the comment, reason and hit save on "To be reviewed by supervisor" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
-    And I assert TF alert is assigned by "0108684_tf_l1_supervisor_2"
+    And I assert TF alert is assigned by "0100871_tf_l1_supervisor_1"
     And I assert TF alert is assigned to "System User"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
@@ -67,14 +67,14 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Assign" on Alert Details Page TF without remembering the alert ID
-    And I search for "0108684_tf_l1_%rvisor_2" user and select it in group on the Search EIM User Page
+    And I search for "0100871_tf_l1_supervisor_1" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user                       |
-      | 0108684_tf_l1_supervisor_1 |
+      | user                     |
+      | 0100871_tf_l1_supervisor |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
@@ -96,22 +96,20 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
     And I assert that "Assign to L1 supervisor" action is absent or not clickable
 
     Examples:
-      | user                                      |
-      | 0108684_tf_l1_analyst_maker_1             |
-      | 0108684_tf_l1_analyst_checker_1           |
-      | 0108684_tf_l2_fiuac_ho_maker_1            |
-      | 0108684_tf_l2_fiuac_ho_checker_1          |
-      | 0108684_tf_l2_local_analyst_maker_1       |
-      | 0108684_tf_l2_local_aml_officer_checker_1 |
-      | 0108684_tf_l1_local_aml_officer_maker_1   |
-      | 0108684_tf_l1_local_aml_officer_checker_1 |
-      | 0108684_tf_l3_aml_function_1              |
-      | tf_first_level_control_1                  |
-      | tf_second_level_control_1                 |
-      | tf_third_level_control_1                  |
-      | tf_governance 2                           |
-      | tf_compliance_audit_1                     |
-      | 0108684_tf_compliance_audit_1             |
-      | 0108684_tf_qa_team_1                      |
-      | 0108684_tf_competence_center_manager_1    |
+      | user                                    |
+      | 0100871_tf_l1_analyst_maker             |
+      | 0100871_tf_l1_analyst_checker           |
+      | 0100871_tf_l2_fiuac_ho_maker            |
+      | 0100871_tf_l2_fiuac_ho_checker          |
+      | 0100871_tf_l1_local_aml_officer_maker   |
+      | 0100871_tf_l1_local_aml_officer_checker |
+      | 0100871_tf_l3_aml_function              |
+      | tf_first_level_control                  |
+      | tf_second_level_control                 |
+      | tf_third_level_control                  |
+      | tf_governance_2                         |
+      | tf_compliance_audit                     |
+      | 0100871_tf_compliance_audit             |
+      | 0100871_tf_qa_team                      |
+      | 0100871_tf_competence_center_manager    |
 
