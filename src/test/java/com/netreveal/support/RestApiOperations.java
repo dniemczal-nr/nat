@@ -7,19 +7,13 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.util.Config;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
-import org.w3c.dom.Document;
-import org.xml.sax.SAXException;
 
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
 import java.io.*;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+
 import java.util.*;
 
 public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
@@ -94,7 +88,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     public void sendRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
         BufferedReader reader;
         LinkedHashMap<String, LinkedHashMap<String, String>> responseInfo = new LinkedHashMap<>();
-
         try {
             reader = new BufferedReader(new FileReader(Config.getRealTimeMessagesFolderPath()
                     + File.separator + xmlMessagesFileName));

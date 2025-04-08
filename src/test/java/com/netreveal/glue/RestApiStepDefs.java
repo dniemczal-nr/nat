@@ -3,10 +3,6 @@ package com.netreveal.glue;
 import com.netreveal.support.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.xml.sax.SAXException;
-
-import javax.xml.parsers.ParserConfigurationException;
-import java.io.IOException;
 
 import static com.google.common.truth.Truth.assertWithMessage;
 
