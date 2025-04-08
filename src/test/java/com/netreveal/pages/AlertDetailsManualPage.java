@@ -2351,6 +2351,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(By.xpath(assignmentPath));
     }
 
+    public boolean isCorrectAssignmentByPresent(String user) {
+        String assignmentPath = "//span[contains(@class,'ssignedBy')]//input[contains(@value,'" + user + "')]";
+        waits.waitForProcessingToFinish(processingTable);
+        return utils.isElementPresent(By.xpath(assignmentPath));
+    }
+
     public boolean isCorrectAssignmentVisible(String user) {
         String assignmentPath = "//span[contains(@class,'ssignedTo')]//span[contains(text(),'" + user + "')]";
         waits.waitForProcessingToFinish(processingTable);
