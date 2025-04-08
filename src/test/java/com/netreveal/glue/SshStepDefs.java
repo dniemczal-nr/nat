@@ -146,7 +146,7 @@ public class SshStepDefs {
     public void iRunTransactionTagging() {
         String command = """
                 cd /opt/netreveal_smbd/amldet/bin/
-                ./run_transaction_tagging.sh -domain "SUSPICIOUS_ACTIVITY" -data_source Transaction                
+                ./run_transaction_tagging.sh -domain "SUSPICIOUS_ACTIVITY" -data_source Transaction               
                 """;
         System.out.println(command);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
