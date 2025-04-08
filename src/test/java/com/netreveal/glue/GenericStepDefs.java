@@ -2558,21 +2558,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             WebElement fieldElement = driver.findElement(xpathForFieldName);
 
             if (!fieldElement.isDisplayed()) {
-                fieldElement.click();  // Or triggering the event to make the textarea visible
+                fieldElement.click();
             }
 
             String actualFieldValue = fieldElement.getAttribute("value");
 
-            if (actualFieldValue != null) {   // Check if not null before trimming
-                actualFieldValue = actualFieldValue.trim();   // Trim the actual value removing leading or trailing whitespace
+            if (actualFieldValue != null) {
+                actualFieldValue = actualFieldValue.trim();
             }
 
-            String fieldValue = datum.get("value");  // Getting the expected value from the data table
+            String fieldValue = datum.get("value");
 
-            if ((actualFieldValue == null) || actualFieldValue.equals("")) { // Checking if actual field value is blank (null or "")
-                assert (fieldValue == null) || fieldValue.equals("") : "Expected blank but got " + actualFieldValue;  // Ensuring expected value should also be blank
+            if ((actualFieldValue == null) || actualFieldValue.equals("")) {
+                assert (fieldValue == null) || fieldValue.equals("") : "Expected blank but got " + actualFieldValue;
             } else {
-                assert actualFieldValue.equals(fieldValue) : "Expected " + fieldValue + " but got " + actualFieldValue;  // If non-blank, doing equality check
+                assert actualFieldValue.equals(fieldValue) : "Expected " + fieldValue + " but got " + actualFieldValue;
             }
         }
     }
