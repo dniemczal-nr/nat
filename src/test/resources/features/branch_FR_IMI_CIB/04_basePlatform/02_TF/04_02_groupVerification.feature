@@ -16,8 +16,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0101800 TF L1 Supervisor Group                   | WLM TF          | 0306900000 | TF L1 Supervisor                      |
       | 0101800 TF L2 FIUAC HO Maker Group               | WLM TF          | 0306900000 | TF L2 FIUAC HO Maker                  |
       | 0101800 TF L2 FIUAC HO Checker Group             | WLM TF          | 0306900000 | TF L2 FIUAC HO Checker                |
-      | 0101800 TF L1 Local AML Officer Checker Group    | WLM TF          | 0306900000 | TF L1 Local AML Officer Checker Group |
-      | 0101800 TF L3 AML Function Group                 | WLM TF          | 0306900000 | TF L3 AML Function Group              |
+#      This group should not be configured anymore
+#      | 0101800 TF L1 Local AML Officer Checker Group    | WLM TF          | 0306900000 | TF L1 Local AML Officer Checker Group |
+#      | 0101800 TF L3 AML Function Group                 | WLM TF          | 0306900000 | TF L3 AML Function Group              |
       | 0101800 TF Compliance Audit Group                | WLM TF          | 0306900000 | TF Compliance Audit                   |
       | 0101800 TF QA Team                               | WLM TF          | 0306900000 | TF QA Team                            |
       | 0101800 TF Competence Center Manager             | WLM TF          | 0306900000 | TF Competence Center Manager          |
@@ -45,8 +46,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0903296 TF L1 Supervisor Group                   | WLM TF          | 0329600000 | TF L1 Supervisor                      |
       | 0903296 TF L2 FIUAC HO Maker Group               | WLM TF          | 0329600000 | TF L2 FIUAC HO Maker                  |
       | 0903296 TF L2 FIUAC HO Checker Group             | WLM TF          | 0329600000 | TF L2 FIUAC HO Checker                |
-      | 0903296 TF L1 Local AML Officer Checker Group    | WLM TF          | 0329600000 | TF L1 Local AML Officer Checker Group |
-      | 0903296 TF L3 AML Function Group                 | WLM TF          | 0329600000 | TF L3 AML Function Group              |
+#      This group should not be configured anymore
+#      | 0903296 TF L1 Local AML Officer Checker Group    | WLM TF          | 0329600000 | TF L1 Local AML Officer Checker Group |
+#      | 0903296 TF L3 AML Function Group                 | WLM TF          | 0329600000 | TF L3 AML Function Group              |
       | 0903296 TF Compliance Audit Group                | WLM TF          | 0329600000 | TF Compliance Audit                   |
       | 0903296 TF QA Team                               | WLM TF          | 0329600000 | TF QA Team                            |
       | 0903296 TF Competence Center Manager             | WLM TF          | 0329600000 | TF Competence Center Manager          |
@@ -74,8 +76,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 2403239 TF L1 Supervisor Group                   | WLM TF          | 0323900000 | TF L1 Supervisor                      |
       | 2403239 TF L2 FIUAC HO Maker Group               | WLM TF          | 0323900000 | TF L2 FIUAC HO Maker                  |
       | 2403239 TF L2 FIUAC HO Checker Group             | WLM TF          | 0323900000 | TF L2 FIUAC HO Checker                |
-      | 2403239 TF L1 Local AML Officer Checker Group    | WLM TF          | 0323900000 | TF L1 Local AML Officer Checker Group |
-      | 2403239 TF L3 AML Function Group                 | WLM TF          | 0323900000 | TF L3 AML Function Group              |
+#      This group should not be configured anymore
+#      | 2403239 TF L1 Local AML Officer Checker Group    | WLM TF          | 0323900000 | TF L1 Local AML Officer Checker Group |
+#      | 2403239 TF L3 AML Function Group                 | WLM TF          | 0323900000 | TF L3 AML Function Group              |
       | 2403239 TF Compliance Audit Group                | WLM TF          | 0323900000 | TF Compliance Audit                   |
       | 2403239 TF QA Team                               | WLM TF          | 0323900000 | TF QA Team                            |
       | 2403239 TF Competence Center Manager             | WLM TF          | 0323900000 | TF Competence Center Manager          |
@@ -103,8 +106,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 3503385 TF L1 Supervisor Group                   | WLM TF          | 0338500000 | TF L1 Supervisor                      |
       | 3503385 TF L2 FIUAC HO Maker Group               | WLM TF          | 0338500000 | TF L2 FIUAC HO Maker                  |
       | 3503385 TF L2 FIUAC HO Checker Group             | WLM TF          | 0338500000 | TF L2 FIUAC HO Checker                |
-      | 3503385 TF L1 Local AML Officer Checker Group    | WLM TF          | 0338500000 | TF L1 Local AML Officer Checker Group |
-      | 3503385 TF L3 AML Function Group                 | WLM TF          | 0338500000 | TF L3 AML Function Group              |
+#      This group should not be configured anymore
+#      | 3503385 TF L1 Local AML Officer Checker Group    | WLM TF          | 0338500000 | TF L1 Local AML Officer Checker Group |
+#      | 3503385 TF L3 AML Function Group                 | WLM TF          | 0338500000 | TF L3 AML Function Group              |
       | 3503385 TF Compliance Audit Group                | WLM TF          | 0338500000 | TF Compliance Audit                   |
       | 3503385 TF QA Team                               | WLM TF          | 0338500000 | TF QA Team                            |
       | 3503385 TF Competence Center Manager             | WLM TF          | 0338500000 | TF Competence Center Manager          |
@@ -168,7 +172,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0108685 TF L1 Supervisor Group                   | WLM TF          | 0306908685 | TF L1 Supervisor                      |
       | 0108685 TF L2 FIUAC HO Maker Group               | WLM TF          | 0306908685 | TF L2 FIUAC HO Maker                  |
       | 0108685 TF L2 FIUAC HO Checker Group             | WLM TF          | 0306908685 | TF L2 FIUAC HO Checker                |
-      | 0108685 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306908685 | TF L2 Local AML Officer Checker Group |
+#      Only out of sanctions hub
+#      | 0108685 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306908685 | TF L2 Local AML Officer Checker Group |
       | 0108685 TF L1 Local AML Officer Maker Group      | WLM TF          | 0306908685 | TF L1 Local AML Officer Maker Group   |
       | 0108685 TF L1 Local AML Officer Checker Group    | WLM TF          | 0306908685 | TF L1 Local AML Officer Checker Group |
       | 0108685 TF L3 AML Function Group                 | WLM TF          | 0306908685 | TF L3 AML Function                    |
@@ -201,7 +206,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0109034 TF L1 Supervisor Group                   | WLM TF          | 0306909034 | TF L1 Supervisor                      |
       | 0109034 TF L2 FIUAC HO Maker Group               | WLM TF          | 0306909034 | TF L2 FIUAC HO Maker                  |
       | 0109034 TF L2 FIUAC HO Checker Group             | WLM TF          | 0306909034 | TF L2 FIUAC HO Checker                |
-      | 0109034 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306909034 | TF L2 Local AML Officer Checker Group |
+#      Only out of sanctions hub
+#      | 0109034 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306909034 | TF L2 Local AML Officer Checker Group |
       | 0109034 TF L1 Local AML Officer Maker Group      | WLM TF          | 0306909034 | TF L1 Local AML Officer Maker Group   |
       | 0109034 TF L1 Local AML Officer Checker Group    | WLM TF          | 0306909034 | TF L1 Local AML Officer Checker Group |
       | 0109034 TF L3 AML Function Group                 | WLM TF          | 0306909034 | TF L3 AML Function                    |
@@ -234,7 +240,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0100791 TF L1 Supervisor Group                   | WLM TF          | 0306900791 | TF L1 Supervisor                      |
       | 0100791 TF L2 FIUAC HO Maker Group               | WLM TF          | 0306900791 | TF L2 FIUAC HO Maker                  |
       | 0100791 TF L2 FIUAC HO Checker Group             | WLM TF          | 0306900791 | TF L2 FIUAC HO Checker                |
-      | 0100791 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306900791 | TF L2 Local AML Officer Checker Group |
+#      Only out of sanctions hub
+#      | 0100791 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306900791 | TF L2 Local AML Officer Checker Group |
       | 0100791 TF L1 Local AML Officer Maker Group      | WLM TF          | 0306900791 | TF L1 Local AML Officer Maker Group   |
       | 0100791 TF L1 Local AML Officer Checker Group    | WLM TF          | 0306900791 | TF L1 Local AML Officer Checker Group |
       | 0100791 TF L3 AML Function Group                 | WLM TF          | 0306900791 | TF L3 AML Function                    |
@@ -267,7 +274,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0100871 TF L1 Supervisor Group                   | WLM TF          | 0306900791 | TF L1 Supervisor                      |
       | 0100871 TF L2 FIUAC HO Maker Group               | WLM TF          | 0306900791 | TF L2 FIUAC HO Maker                  |
       | 0100871 TF L2 FIUAC HO Checker Group             | WLM TF          | 0306900791 | TF L2 FIUAC HO Checker                |
-      | 0100871 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306900791 | TF L2 Local AML Officer Checker Group |
+#      Only out of sanctions hub
+#      | 0100871 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306900791 | TF L2 Local AML Officer Checker Group |
       | 0100871 TF L1 Local AML Officer Maker Group      | WLM TF          | 0306900791 | TF L1 Local AML Officer Maker Group   |
       | 0100871 TF L1 Local AML Officer Checker Group    | WLM TF          | 0306900791 | TF L1 Local AML Officer Checker Group |
       | 0100871 TF L3 AML Function Group                 | WLM TF          | 0306900791 | TF L3 AML Function                    |
@@ -362,7 +370,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0103706 TF L1 Supervisor Group                   | WLM TF          | 0306903706 | TF L1 Supervisor                      |
       | 0103706 TF L2 FIUAC HO Maker Group               | WLM TF          | 0306903706 | TF L2 FIUAC HO Maker                  |
       | 0103706 TF L2 FIUAC HO Checker Group             | WLM TF          | 0306903706 | TF L2 FIUAC HO Checker                |
-      | 0103706 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306903706 | TF L2 Local AML Officer Checker Group |
+#      Only out of sanctions hub
+#      | 0103706 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306903706 | TF L2 Local AML Officer Checker Group |
       | 0103706 TF L1 Local AML Officer Maker Group      | WLM TF          | 0306903706 | TF L1 Local AML Officer Maker Group   |
       | 0103706 TF L1 Local AML Officer Checker Group    | WLM TF          | 0306903706 | TF L1 Local AML Officer Checker Group |
       | 0103706 TF L3 AML Function Group                 | WLM TF          | 0306903706 | TF L3 AML Function                    |
@@ -395,7 +404,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0111537 TF L1 Supervisor Group                   | WLM TF          | 1153700000 | TF L1 Supervisor                      |
       | 0111537 TF L2 FIUAC HO Maker Group               | WLM TF          | 1153700000 | TF L2 FIUAC HO Maker                  |
       | 0111537 TF L2 FIUAC HO Checker Group             | WLM TF          | 1153700000 | TF L2 FIUAC HO Checker                |
-      | 0111537 TF L2 Local AML Officer Checker Group    | WLM TF          | 1153700000 | TF L2 Local AML Officer Checker Group |
+#      Only out of sanctions hub
+#      | 0111537 TF L2 Local AML Officer Checker Group    | WLM TF          | 1153700000 | TF L2 Local AML Officer Checker Group |
       | 0111537 TF L1 Local AML Officer Maker Group      | WLM TF          | 1153700000 | TF L1 Local AML Officer Maker Group   |
       | 0111537 TF L1 Local AML Officer Checker Group    | WLM TF          | 1153700000 | TF L1 Local AML Officer Checker Group |
       | 0111537 TF L3 AML Function Group                 | WLM TF          | 1153700000 | TF L3 AML Function                    |
@@ -428,7 +438,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0114336 TF L1 Supervisor Group                   | WLM TF          | 0306914336 | TF L1 Supervisor                      |
       | 0114336 TF L2 FIUAC HO Maker Group               | WLM TF          | 0306914336 | TF L2 FIUAC HO Maker                  |
       | 0114336 TF L2 FIUAC HO Checker Group             | WLM TF          | 0306914336 | TF L2 FIUAC HO Checker                |
-      | 0114336 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306914336 | TF L2 Local AML Officer Checker Group |
+#      Only out of sanctions hub
+#      | 0114336 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306914336 | TF L2 Local AML Officer Checker Group |
       | 0114336 TF L1 Local AML Officer Maker Group      | WLM TF          | 0306914336 | TF L1 Local AML Officer Maker Group   |
       | 0114336 TF L1 Local AML Officer Checker Group    | WLM TF          | 0306914336 | TF L1 Local AML Officer Checker Group |
       | 0114336 TF L3 AML Function Group                 | WLM TF          | 0306914336 | TF L3 AML Function                    |
@@ -461,7 +472,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0109035 TF L1 Supervisor Group                   | WLM TF          | 0306909035 | TF L1 Supervisor                      |
       | 0109035 TF L2 FIUAC HO Maker Group               | WLM TF          | 0306909035 | TF L2 FIUAC HO Maker                  |
       | 0109035 TF L2 FIUAC HO Checker Group             | WLM TF          | 0306909035 | TF L2 FIUAC HO Checker                |
-      | 0109035 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306909035 | TF L2 Local AML Officer Checker Group |
+#      Only out of sanctions hub
+#      | 0109035 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306909035 | TF L2 Local AML Officer Checker Group |
       | 0109035 TF L1 Local AML Officer Maker Group      | WLM TF          | 0306909035 | TF L1 Local AML Officer Maker Group   |
       | 0109035 TF L1 Local AML Officer Checker Group    | WLM TF          | 0306909035 | TF L1 Local AML Officer Checker Group |
       | 0109035 TF L3 AML Function Group                 | WLM TF          | 0306909035 | TF L3 AML Function                    |
@@ -494,7 +506,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0114334 TF L1 Supervisor Group                   | WLM TF          | 0306914334 | TF L1 Supervisor                      |
       | 0114334 TF L2 FIUAC HO Maker Group               | WLM TF          | 0306914334 | TF L2 FIUAC HO Maker                  |
       | 0114334 TF L2 FIUAC HO Checker Group             | WLM TF          | 0306914334 | TF L2 FIUAC HO Checker                |
-      | 0114334 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306914334 | TF L2 Local AML Officer Checker Group |
+#      Only out of sanctions hub
+#      | 0114334 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306914334 | TF L2 Local AML Officer Checker Group |
       | 0114334 TF L1 Local AML Officer Maker Group      | WLM TF          | 0306914334 | TF L1 Local AML Officer Maker Group   |
       | 0114334 TF L1 Local AML Officer Checker Group    | WLM TF          | 0306914334 | TF L1 Local AML Officer Checker Group |
       | 0114334 TF L3 AML Function Group                 | WLM TF          | 0306914334 | TF L3 AML Function                    |
@@ -682,7 +695,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0136865 TF L1 Supervisor Group                   | WLM TF          | 0306936865 | TF L1 Supervisor                      |
       | 0136865 TF L2 FIUAC HO Maker Group               | WLM TF          | 0306936865 | TF L2 FIUAC HO Maker                  |
       | 0136865 TF L2 FIUAC HO Checker Group             | WLM TF          | 0306936865 | TF L2 FIUAC HO Checker                |
-      | 0136865 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306936865 | TF L2 Local AML Officer Checker Group |
+#      Only out of sanctions hub
+#      | 0136865 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306936865 | TF L2 Local AML Officer Checker Group |
       | 0136865 TF L1 Local AML Officer Maker Group      | WLM TF          | 0306936865 | TF L1 Local AML Officer Maker Group   |
       | 0136865 TF L1 Local AML Officer Checker Group    | WLM TF          | 0306936865 | TF L1 Local AML Officer Checker Group |
       | 0136865 TF L3 AML Function Group                 | WLM TF          | 0306936865 | TF L3 AML Function                    |
@@ -715,7 +729,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0111536 TF L1 Supervisor Group                   | WLM TF          | 0306911536 | TF L1 Supervisor                      |
       | 0111536 TF L2 FIUAC HO Maker Group               | WLM TF          | 0306911536 | TF L2 FIUAC HO Maker                  |
       | 0111536 TF L2 FIUAC HO Checker Group             | WLM TF          | 0306911536 | TF L2 FIUAC HO Checker                |
-      | 0111536 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306911536 | TF L2 Local AML Officer Checker Group |
+#      Only out of sanctions hub
+#      | 0111536 TF L2 Local AML Officer Checker Group    | WLM TF          | 0306911536 | TF L2 Local AML Officer Checker Group |
       | 0111536 TF L1 Local AML Officer Maker Group      | WLM TF          | 0306911536 | TF L1 Local AML Officer Maker Group   |
       | 0111536 TF L1 Local AML Officer Checker Group    | WLM TF          | 0306911536 | TF L1 Local AML Officer Checker Group |
       | 0111536 TF L3 AML Function Group                 | WLM TF          | 0306911536 | TF L3 AML Function                    |
