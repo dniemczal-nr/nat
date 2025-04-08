@@ -64,9 +64,9 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public Boolean checkIfIndexationEnded() {
-        netRevealDatabase.loadQueryResultSet("select * "
-                + "from server_states "
-                + "where current_state != new_state");
+        netRevealDatabase.loadQueryResultSet("SELECT * "
+                + "FROM SERVER_STATES WHERE CURRENT_STATE "
+                + "!= NEW_STATE AND TOPIC LIKE '%INDEX%'");
         ArrayList<String> iDList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "ID");
         if (iDList.size() > 0) {

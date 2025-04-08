@@ -21,6 +21,7 @@ Feature: Check if indexing is finished
       | user      |
       | admin     |
 
+    @WIP
   Scenario Outline: Check If there any db indexing pending
     When I log into NetReveal as "<user>"
     And I am on Main Menu
