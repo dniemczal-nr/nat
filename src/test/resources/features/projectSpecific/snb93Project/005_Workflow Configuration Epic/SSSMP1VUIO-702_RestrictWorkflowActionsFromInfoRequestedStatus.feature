@@ -46,10 +46,7 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I reset result view on All Alerts Page
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value             |
-      | Date From       | 01/05/2009        |
-      | Alert ID        | remembered        |
+    And I search remembered Alert on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I assert that Key Action "Compliance No Response" is not present on Alert Details Page
@@ -99,11 +96,7 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
     When I log into NetReveal as "query_user"
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"
-    And I am providing and submitting a search criteria on Query Team Alerts:
-      | field           | value             |
-      | Date From       | 01/05/2009        |
-      | Alert ID        | remembered        |
-    And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
+    And I search remembered Alert on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I assert that Key Action "Compliance No Response" is not present on Alert Details Page
@@ -163,7 +156,7 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
-    And I am searching for an alert with a remembered id on All Alerts Page
+    And I search remembered Alert on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
      #Execute Request Information from No Response
