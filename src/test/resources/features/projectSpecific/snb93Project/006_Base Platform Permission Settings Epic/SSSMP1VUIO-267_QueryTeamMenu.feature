@@ -16,8 +16,6 @@ Feature: SSSMP1VUIO-267-Query Team Menu permissions
     And I am on Main Menu
     And I assert that menu item: "Group Work->Query Team Alert Search" "is" available
     And I open menu item: "Group Work->Query Team Alert Search"
-    And I wait here for: "5" seconds
-
 
     Examples:
       | users      |
@@ -26,53 +24,29 @@ Feature: SSSMP1VUIO-267-Query Team Menu permissions
   Scenario Outline: Verify if Query Team does not see prohibited menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    And I assert that menu item: "My Work" "is not" available
-    And I am on Main Menu
-    And I open menu item: "Group Work"
-    And I assert that menu item: "Group Work->All Alerts" "is not" available
-    And I am on Main Menu
-    And I open menu item: "Group Work"
-    And I assert that menu item: "Group Work->All Cases" "is not" available
-    And I am on Main Menu
-    And I open menu item: "Group Work"
-    And I assert that menu item: "Group Work->Hibernated Alerts" "is not" available
-    And I am on Main Menu
-    And I open menu item: "Group Work"
-    And I assert that menu item: "Group Work->Alerting Subjects" "is not" available
-    And I am on Main Menu
-    And I open menu item: "Group Work"
-    And I assert that menu item: "Group Work->All Minor Groups" "is not" available
-    And I am on Main Menu
-    And I open menu item: "Group Work"
-    And I assert that menu item: "Group Work->All E-Files" "is not" available
-    And I am on Main Menu
-    And I open menu item: "Group Work"
-    And I assert that menu item: "Group Work->Transaction Worklist" "is not" available
-    And I am on Main Menu
-    And I open menu item: "Group Work"
-    And I assert that menu item: "Group Work->All Screening Batches" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Back Office" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Dashboards" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Administration" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Application Builder" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Workflow Configurator" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Watchlist Manager" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Scenario Manager - IETWLMTF" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Scenario Manager - IETWLMSP" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Services Manager" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Command And Control" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Compliance Simulation" "is not" available
+    And I fetch and store all of the menu items available
+    Then I compare the actual menu items with expected
+
+      | My Work                                          | False        | False  |
+      | Group Work->All Alerts                           | False        | False  |
+      | Group Work->All Cases                            | False        | False  |
+      | Group Work->Hibernated Alerts                    | False        | False  |
+      | Group Work->Alerting Subjects                    | False        | False  |
+      | Group Work->All Minor Groups                     | False        | False  |
+      | Group Work->All E-Files                          | False        | False  |
+      | Group Work->Transaction Worklist                 | False        | False  |
+      | Group Work->All Screening Batches                | False        | False  |
+      | Back Office                                      | False        | False  |
+      | Dashboards                                       | False        | False  |
+      | Administration                                   | False        | False  |
+      | Application Builder                              | False        | False  |
+      | Workflow Configurator                            | False        | False  |
+      | Watchlist Manager                                | False        | False  |
+      | Scenario Manager - IETWLMTF                      | False        | False  |
+      | Scenario Manager - IETWLMSP                      | False        | False  |
+      | Services Manager                                 | False        | False  |
+      | Command And Control                              | False        | False  |
+      | Compliance Simulation                            | False        | False  |
 
     Examples:
       | users      |

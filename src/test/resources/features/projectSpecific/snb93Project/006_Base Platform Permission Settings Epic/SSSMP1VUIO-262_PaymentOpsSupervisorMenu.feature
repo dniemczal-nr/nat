@@ -89,6 +89,9 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
         #    | path to menu item | is path expected | is submenu |
       | My Work->Home              | True | False |
       | My Work->Get Next TF Alert | True | False |
+    And I open menu item: "My Work->Home"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next TF Alert"
 
     Examples:
       | users                  |
