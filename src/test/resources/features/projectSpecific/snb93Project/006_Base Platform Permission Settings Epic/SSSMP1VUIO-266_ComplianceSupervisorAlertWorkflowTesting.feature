@@ -23,14 +23,14 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
-      | Type/Sub-Type   | <Domain>   |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
   # Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                          | DROPDOWN FIELD NAME |
-      | Compliance Investigator Group  | GROUP_ID            |
+      | VALUE                         | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Key Action "Request Release" is not present on Alert Details Page
@@ -38,8 +38,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
 
     Examples:
-      | users                 | Alerts    | Domain      |
-      | Compliance_supervisor | W%        | Compliance  |
+      | users                 | Alerts | Domain     |
+      | Compliance_supervisor | W%     | Compliance |
 
   Scenario Outline: 2 - Negative test for Compliance Supervisor from Information Requested status
     When I log into NetReveal as "admin"
@@ -53,7 +53,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
-      | Type/Sub-Type   | <Domain>   |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select the Alert Details subpage on the Alert Details page
@@ -61,8 +61,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                   | DROPDOWN FIELD NAME |
-      | Compliance Investigator Group                  | GROUP_ID            |
+      | VALUE                         | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -70,8 +70,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                     | DROPDOWN FIELD NAME              |
-      | Query Team Group          | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
@@ -90,8 +90,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I assert that Key Action "No Response" is not present on Alert Details Page
 
     Examples:
-      | users                 | Alerts    |  Domain     |
-      | Compliance_supervisor | W%        |  Compliance |
+      | users                 | Alerts | Domain     |
+      | Compliance_supervisor | W%     | Compliance |
 
   Scenario Outline: 3 - Negative test for Compliance Supervisor from No Response status
     When I log into NetReveal as "admin"
@@ -105,7 +105,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
-      | Type/Sub-Type   | <Domain>   |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select the Alert Details subpage on the Alert Details page
@@ -113,8 +113,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                   | DROPDOWN FIELD NAME |
-      | Compliance Investigator Group                  | GROUP_ID            |
+      | VALUE                         | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -122,8 +122,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                     | DROPDOWN FIELD NAME              |
-      | Query Team Group          | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
@@ -133,12 +133,12 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I hove over Key Actions button
     And I click button with label: "No Response"
     And I see following values in dropdown field
-      | VALUE                       | DROPDOWN FIELD NAME              |
-      | No Information Provided     | REASON_CODE                      |
+      | VALUE                   | DROPDOWN FIELD NAME |
+      | No Information Provided | REASON_CODE         |
     And I add and save comment on the Reason and Comment page
     And I see following values in dropdown field
-      | VALUE                                      | DROPDOWN FIELD NAME              |
-      | Compliance Investigator Group                     | GROUP_ID                         |
+      | VALUE                         | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     #Login as Compliance Supervisor
@@ -154,8 +154,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Information" is not present on Alert Details Page
 
     Examples:
-      | users                 | Alerts    |  Domain     |
-      | Compliance_supervisor | W%        |  Compliance |
+      | users                 | Alerts | Domain     |
+      | Compliance_supervisor | W%     | Compliance |
 
 
   Scenario Outline: 4 - Positive test Investigation Required for Compliance Supervisor from Reject Requested, Release Requested status
@@ -170,7 +170,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
-      | Type/Sub-Type   | <Domain>   |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select the Alert Details subpage on the Alert Details page
@@ -206,9 +206,9 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     Then I assert that Alert status is "Under Investigation"
 
     Examples:
-      | users                  | Action          | Status             |  Alerts    |  Domain     |
-      | Compliance_supervisor  | Request Release | Release Requested  |  W%        |  Compliance |
-      | Compliance_supervisor  | Request Reject  | Reject Requested   |  W%        |  Compliance |
+      | users                 | Action          | Status            | Alerts | Domain     |
+      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance |
 
 
   Scenario Outline: 5 - Positive test Reject,Release for Compliance Supervisor from Reject Requested, Release Requested status
@@ -223,7 +223,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
-      | Type/Sub-Type   | <Domain>   |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select the Alert Details subpage on the Alert Details page
@@ -253,9 +253,9 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I assert that Key Action "<FinalAction>" is present on Alert Details Page
 
     Examples:
-      | users                  | Action          | Status             | FinalAction       |  Alerts    |  Domain     |
-      | Compliance_supervisor  | Request Release | Release Requested  | Release           |  W%        |  Compliance |
-      | Compliance_supervisor  | Request Reject  | Reject Requested   | Reject            |  W%        |  Compliance |
+      | users                 | Action          | Status            | FinalAction | Alerts | Domain     |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance |
 
   Scenario Outline: 6 - Negative test for Compliance Supervisor from Compliance Confirmation
     When I log into NetReveal as "admin"
@@ -269,7 +269,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
-      | Type/Sub-Type   | <Domain>   |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select the Alert Details subpage on the Alert Details page
@@ -304,8 +304,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I assert that Key Action "Compliance Request Information" is not present on Alert Details Page
 
     Examples:
-      | users                  | Alerts    | Domain             |
-      | Compliance_supervisor  | W%        | Payment Operations |
+      | users                 | Alerts | Domain             |
+      | Compliance_supervisor | W%     | Payment Operations |
 
   Scenario Outline: 7 - Positive test Compliance Investigation Required for Compliance Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
@@ -316,10 +316,10 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
+      | Alert ID        | W%         |
       | Active/Inactive | Active     |
       | Status          | New        |
-      | Type/Sub-Type   | <Domain>   |
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select the Alert Details subpage on the Alert Details page
@@ -371,6 +371,6 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I assert that Key Action "Assign" is present on Alert Details Page
 
     Examples:
-      | users                  | Action                     | Status             |
-      | Compliance_supervisor  | Compliance Request Release | Release Requested  |
-      | Compliance_supervisor  | Compliance Request Reject  | Reject Requested   |
+      | users                 | Action                     | Status            |
+      | Compliance_supervisor | Compliance Request Release | Release Requested |
+      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  |
