@@ -17,8 +17,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0101800 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0306900000 | TF L2 FIUAC HO Maker                  |
       | 0101800 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0306900000 | TF L2 FIUAC HO Checker                |
 #      This group should not be configured anymore
-#      | 0101800 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0306900000 | TF L1 Local AML Officer Checker Group |
-#      | 0101800 TF L3 AML Function Group                 | Transaction Filtering          | 0306900000 | TF L3 AML Function Group              |
+#      | 0101800 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0306900000 | TF L1 Local AML Officer Checker  |
+#      | 0101800 TF L3 AML Function Group                 | Transaction Filtering          | 0306900000 | TF L3 AML Function               |
       | 0101800 TF Compliance Audit Group                | Transaction Filtering          | 0306900000 | TF Compliance Audit                   |
       | 0101800 TF QA Team                               | Transaction Filtering          | 0306900000 | TF QA Team                            |
       | 0101800 TF Competence Center Manager             | Transaction Filtering          | 0306900000 | TF Competence Center Manager          |
@@ -47,8 +47,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0903296 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0329600000 | TF L2 FIUAC HO Maker                  |
       | 0903296 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0329600000 | TF L2 FIUAC HO Checker                |
 #      This group should not be configured anymore
-#      | 0903296 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0329600000 | TF L1 Local AML Officer Checker Group |
-#      | 0903296 TF L3 AML Function Group                 | Transaction Filtering          | 0329600000 | TF L3 AML Function Group              |
+#      | 0903296 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0329600000 | TF L1 Local AML Officer Checker  |
+#      | 0903296 TF L3 AML Function Group                 | Transaction Filtering          | 0329600000 | TF L3 AML Function               |
       | 0903296 TF Compliance Audit Group                | Transaction Filtering          | 0329600000 | TF Compliance Audit                   |
       | 0903296 TF QA Team                               | Transaction Filtering          | 0329600000 | TF QA Team                            |
       | 0903296 TF Competence Center Manager             | Transaction Filtering          | 0329600000 | TF Competence Center Manager          |
@@ -77,8 +77,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 2403239 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0323900000 | TF L2 FIUAC HO Maker                  |
       | 2403239 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0323900000 | TF L2 FIUAC HO Checker                |
 #      This group should not be configured anymore
-#      | 2403239 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0323900000 | TF L1 Local AML Officer Checker Group |
-#      | 2403239 TF L3 AML Function Group                 | Transaction Filtering          | 0323900000 | TF L3 AML Function Group              |
+#      | 2403239 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0323900000 | TF L1 Local AML Officer Checker  |
+#      | 2403239 TF L3 AML Function Group                 | Transaction Filtering          | 0323900000 | TF L3 AML Function               |
       | 2403239 TF Compliance Audit Group                | Transaction Filtering          | 0323900000 | TF Compliance Audit                   |
       | 2403239 TF QA Team                               | Transaction Filtering          | 0323900000 | TF QA Team                            |
       | 2403239 TF Competence Center Manager             | Transaction Filtering          | 0323900000 | TF Competence Center Manager          |
@@ -107,8 +107,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 3503385 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0338500000 | TF L2 FIUAC HO Maker                  |
       | 3503385 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0338500000 | TF L2 FIUAC HO Checker                |
 #      This group should not be configured anymore
-#      | 3503385 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0338500000 | TF L1 Local AML Officer Checker Group |
-#      | 3503385 TF L3 AML Function Group                 | Transaction Filtering          | 0338500000 | TF L3 AML Function Group              |
+#      | 3503385 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0338500000 | TF L1 Local AML Officer Checker  |
+#      | 3503385 TF L3 AML Function Group                 | Transaction Filtering          | 0338500000 | TF L3 AML Function               |
       | 3503385 TF Compliance Audit Group                | Transaction Filtering          | 0338500000 | TF Compliance Audit                   |
       | 3503385 TF QA Team                               | Transaction Filtering          | 0338500000 | TF QA Team                            |
       | 3503385 TF Competence Center Manager             | Transaction Filtering          | 0338500000 | TF Competence Center Manager          |
@@ -173,9 +173,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0108685 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0306908685 | TF L2 FIUAC HO Maker                  |
       | 0108685 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0306908685 | TF L2 FIUAC HO Checker                |
 #      Only out of sanctions hub
-#      | 0108685 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306908685 | TF L2 Local AML Officer Checker Group |
-      | 0108685 TF L1 Local AML Officer Maker Group      | Transaction Filtering          | 0306908685 | TF L1 Local AML Officer Maker Group   |
-      | 0108685 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0306908685 | TF L1 Local AML Officer Checker Group |
+#      | 0108685 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306908685 | TF L2 Local AML Officer Checker  |
+      | 0108685 TF L1 Local AML Officer Maker Group      | Transaction Filtering | 0306908685 | TF L1 Local AML Officer Maker   |
+      | 0108685 TF L1 Local AML Officer Checker Group    | Transaction Filtering | 0306908685 | TF L1 Local AML Officer Checker |
       | 0108685 TF L3 AML Function Group                 | Transaction Filtering          | 0306908685 | TF L3 AML Function                    |
       | 0108685 TF Compliance Audit Group                | Transaction Filtering          | 0306908685 | TF Compliance Audit                   |
       | 0108685 TF QA Team                               | Transaction Filtering          | 0306908685 | TF QA Team                            |
@@ -207,9 +207,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0109034 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0306909034 | TF L2 FIUAC HO Maker                  |
       | 0109034 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0306909034 | TF L2 FIUAC HO Checker                |
 #      Only out of sanctions hub
-#      | 0109034 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306909034 | TF L2 Local AML Officer Checker Group |
-      | 0109034 TF L1 Local AML Officer Maker Group      | Transaction Filtering          | 0306909034 | TF L1 Local AML Officer Maker Group   |
-      | 0109034 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0306909034 | TF L1 Local AML Officer Checker Group |
+#      | 0109034 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306909034 | TF L2 Local AML Officer Checker  |
+      | 0109034 TF L1 Local AML Officer Maker Group      | Transaction Filtering | 0306909034 | TF L1 Local AML Officer Maker   |
+      | 0109034 TF L1 Local AML Officer Checker Group    | Transaction Filtering | 0306909034 | TF L1 Local AML Officer Checker |
       | 0109034 TF L3 AML Function Group                 | Transaction Filtering          | 0306909034 | TF L3 AML Function                    |
       | 0109034 TF Compliance Audit Group                | Transaction Filtering          | 0306909034 | TF Compliance Audit                   |
       | 0109034 TF QA Team                               | Transaction Filtering          | 0306909034 | TF QA Team                            |
@@ -229,6 +229,7 @@ Feature: 04 Base platform - 02 - Groups configuration
 # END
 
 
+  @temptemp
   Scenario: I check the groups configuration for ISP-Francoforte specification
     # WLM S&P, Transaction Filtering, IMI CIB perimiter
     # Group 3
@@ -241,9 +242,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0100791 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0306900791 | TF L2 FIUAC HO Maker                  |
       | 0100791 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0306900791 | TF L2 FIUAC HO Checker                |
 #      Only out of sanctions hub
-#      | 0100791 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306900791 | TF L2 Local AML Officer Checker Group |
-      | 0100791 TF L1 Local AML Officer Maker Group      | Transaction Filtering          | 0306900791 | TF L1 Local AML Officer Maker Group   |
-      | 0100791 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0306900791 | TF L1 Local AML Officer Checker Group |
+#      | 0100791 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306900791 | TF L2 Local AML Officer Checker  |
+      | 0100791 TF L1 Local AML Officer Maker Group      | Transaction Filtering | 0306900791 | TF L1 Local AML Officer Maker   |
+      | 0100791 TF L1 Local AML Officer Checker Group    | Transaction Filtering | 0306900791 | TF L1 Local AML Officer Checker |
       | 0100791 TF L3 AML Function Group                 | Transaction Filtering          | 0306900791 | TF L3 AML Function                    |
       | 0100791 TF Compliance Audit Group                | Transaction Filtering          | 0306900791 | TF Compliance Audit                   |
       | 0100791 TF QA Team                               | Transaction Filtering          | 0306900791 | TF QA Team                            |
@@ -262,38 +263,37 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0100791 WLM Global Watchlists Write Access Group | WLM             | 0306900791 | WLM Std Lists Write Access Role       |
 # END
 
-
   Scenario: I check the groups configuration for ISP-Madrid specification
     # WLM S&P, Transaction Filtering, IMI CIB perimiter
     # Group 3
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 # Transaction Filtering groups
-      | 0100871 TF L1 Analyst Maker Group                | Transaction Filtering          | 0306900791 | TF L1 Analyst Maker                   |
-      | 0100871 TF L1 Analyst Checker Group              | Transaction Filtering          | 0306900791 | TF L1 Analyst Checker                 |
-      | 0100871 TF L1 Supervisor Group                   | Transaction Filtering          | 0306900791 | TF L1 Supervisor                      |
-      | 0100871 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0306900791 | TF L2 FIUAC HO Maker                  |
-      | 0100871 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0306900791 | TF L2 FIUAC HO Checker                |
+      | 0100871 TF L1 Analyst Maker Group                | Transaction Filtering | 0306900871 | TF L1 Analyst Maker             |
+      | 0100871 TF L1 Analyst Checker Group              | Transaction Filtering | 0306900871 | TF L1 Analyst Checker           |
+      | 0100871 TF L1 Supervisor Group                   | Transaction Filtering | 0306900871 | TF L1 Supervisor                |
+      | 0100871 TF L2 FIUAC HO Maker Group               | Transaction Filtering | 0306900871 | TF L2 FIUAC HO Maker            |
+      | 0100871 TF L2 FIUAC HO Checker Group             | Transaction Filtering | 0306900871 | TF L2 FIUAC HO Checker          |
 #      Only out of sanctions hub
-#      | 0100871 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306900791 | TF L2 Local AML Officer Checker Group |
-      | 0100871 TF L1 Local AML Officer Maker Group      | Transaction Filtering          | 0306900791 | TF L1 Local AML Officer Maker Group   |
-      | 0100871 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0306900791 | TF L1 Local AML Officer Checker Group |
-      | 0100871 TF L3 AML Function Group                 | Transaction Filtering          | 0306900791 | TF L3 AML Function                    |
-      | 0100871 TF Compliance Audit Group                | Transaction Filtering          | 0306900791 | TF Compliance Audit                   |
-      | 0100871 TF QA Team                               | Transaction Filtering          | 0306900791 | TF QA Team                            |
-      | 0100871 TF Competence Center Manager             | Transaction Filtering          | 0306900791 | TF Competence Center Manager          |
+#      | 0100871 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306900791 | TF L2 Local AML Officer Checker  |
+      | 0100871 TF L1 Local AML Officer Maker Group      | Transaction Filtering | 0306900871 | TF L1 Local AML Officer Maker   |
+      | 0100871 TF L1 Local AML Officer Checker Group    | Transaction Filtering | 0306900871 | TF L1 Local AML Officer Checker |
+      | 0100871 TF L3 AML Function Group                 | Transaction Filtering | 0306900871 | TF L3 AML Function              |
+      | 0100871 TF Compliance Audit Group                | Transaction Filtering | 0306900871 | TF Compliance Audit             |
+      | 0100871 TF QA Team                               | Transaction Filtering | 0306900871 | TF QA Team                      |
+      | 0100871 TF Competence Center Manager             | Transaction Filtering | 0306900871 | TF Competence Center Manager    |
 # WLM Global Watchlist Read/Write Access Groups are defined once for orgunit, per specification
 # Sanctions & PEP groups
-      | 0100871 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306900791 | NM L1 Analyst Maker                   |
-      | 0100871 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306900791 | NM L1 Analyst Checker                 |
-      | 0100871 NM L1 Supervisor Group                   | Sanctions & PEP | 0306900791 | NM L1 Supervisor                      |
-      | 0100871 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306900791 | NM L2 FIUAC HO                        |
-      | 0100871 NM L3 AML Officer Group                  | Sanctions & PEP | 0306900791 | NM L3 AML Officer                     |
-      | 0100871 AML Compliance Audit Group               | Sanctions & PEP | 0306900791 | AML Compliance Audit                  |
-      | 0100871 NM QA Team Group                         | Sanctions & PEP | 0306900791 | NM QA Team                            |
-      | 0100871 NM Exclusion Approver Group              | Sanctions & PEP | 0306900791 | NM Exclusion Approver                 |
-      | 0100871 WLM Global Watchlists Read Access Group  | WLM             | 0306900791 | WLM Std Lists Read Access Role        |
-      | 0100871 WLM Global Watchlists Write Access Group | WLM             | 0306900791 | WLM Std Lists Write Access Role       |
+      | 0100871 NM L1 Analyst Maker Group                | Sanctions & PEP       | 0306900871 | NM L1 Analyst Maker             |
+      | 0100871 NM L1 Analyst Checker Group              | Sanctions & PEP       | 0306900871 | NM L1 Analyst Checker           |
+      | 0100871 NM L1 Supervisor Group                   | Sanctions & PEP       | 0306900871 | NM L1 Supervisor                |
+      | 0100871 NM L2 FIUAC HO Group                     | Sanctions & PEP       | 0306900871 | NM L2 FIUAC HO                  |
+      | 0100871 NM L3 AML Officer Group                  | Sanctions & PEP       | 0306900871 | NM L3 AML Officer               |
+      | 0100871 AML Compliance Audit Group               | Sanctions & PEP       | 0306900871 | AML Compliance Audit            |
+      | 0100871 NM QA Team Group                         | Sanctions & PEP       | 0306900871 | NM QA Team                      |
+      | 0100871 NM Exclusion Approver Group              | Sanctions & PEP       | 0306900871 | NM Exclusion Approver           |
+      | 0100871 WLM Global Watchlists Read Access Group  | WLM                   | 0306900871 | WLM Std Lists Read Access Role  |
+      | 0100871 WLM Global Watchlists Write Access Group | WLM                   | 0306900871 | WLM Std Lists Write Access Role |
 # END
 
 
@@ -371,9 +371,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0103706 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0306903706 | TF L2 FIUAC HO Maker                  |
       | 0103706 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0306903706 | TF L2 FIUAC HO Checker                |
 #      Only out of sanctions hub
-#      | 0103706 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306903706 | TF L2 Local AML Officer Checker Group |
-      | 0103706 TF L1 Local AML Officer Maker Group      | Transaction Filtering          | 0306903706 | TF L1 Local AML Officer Maker Group   |
-      | 0103706 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0306903706 | TF L1 Local AML Officer Checker Group |
+#      | 0103706 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306903706 | TF L2 Local AML Officer Checker  |
+      | 0103706 TF L1 Local AML Officer Maker Group      | Transaction Filtering | 0306903706 | TF L1 Local AML Officer Maker   |
+      | 0103706 TF L1 Local AML Officer Checker Group    | Transaction Filtering | 0306903706 | TF L1 Local AML Officer Checker |
       | 0103706 TF L3 AML Function Group                 | Transaction Filtering          | 0306903706 | TF L3 AML Function                    |
       | 0103706 TF Compliance Audit Group                | Transaction Filtering          | 0306903706 | TF Compliance Audit                   |
       | 0103706 TF QA Team                               | Transaction Filtering          | 0306903706 | TF QA Team                            |
@@ -405,9 +405,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0111537 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 1153700000 | TF L2 FIUAC HO Maker                  |
       | 0111537 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 1153700000 | TF L2 FIUAC HO Checker                |
 #      Only out of sanctions hub
-#      | 0111537 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 1153700000 | TF L2 Local AML Officer Checker Group |
-      | 0111537 TF L1 Local AML Officer Maker Group      | Transaction Filtering          | 1153700000 | TF L1 Local AML Officer Maker Group   |
-      | 0111537 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 1153700000 | TF L1 Local AML Officer Checker Group |
+#      | 0111537 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 1153700000 | TF L2 Local AML Officer Checker  |
+      | 0111537 TF L1 Local AML Officer Maker Group      | Transaction Filtering | 1153700000 | TF L1 Local AML Officer Maker   |
+      | 0111537 TF L1 Local AML Officer Checker Group    | Transaction Filtering | 1153700000 | TF L1 Local AML Officer Checker |
       | 0111537 TF L3 AML Function Group                 | Transaction Filtering          | 1153700000 | TF L3 AML Function                    |
       | 0111537 TF Compliance Audit Group                | Transaction Filtering          | 1153700000 | TF Compliance Audit                   |
       | 0111537 TF QA Team                               | Transaction Filtering          | 1153700000 | TF QA Team                            |
@@ -439,9 +439,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0114336 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0306914336 | TF L2 FIUAC HO Maker                  |
       | 0114336 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0306914336 | TF L2 FIUAC HO Checker                |
 #      Only out of sanctions hub
-#      | 0114336 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306914336 | TF L2 Local AML Officer Checker Group |
-      | 0114336 TF L1 Local AML Officer Maker Group      | Transaction Filtering          | 0306914336 | TF L1 Local AML Officer Maker Group   |
-      | 0114336 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0306914336 | TF L1 Local AML Officer Checker Group |
+#      | 0114336 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306914336 | TF L2 Local AML Officer Checker  |
+      | 0114336 TF L1 Local AML Officer Maker Group      | Transaction Filtering | 0306914336 | TF L1 Local AML Officer Maker   |
+      | 0114336 TF L1 Local AML Officer Checker Group    | Transaction Filtering | 0306914336 | TF L1 Local AML Officer Checker |
       | 0114336 TF L3 AML Function Group                 | Transaction Filtering          | 0306914336 | TF L3 AML Function                    |
       | 0114336 TF Compliance Audit Group                | Transaction Filtering          | 0306914336 | TF Compliance Audit                   |
       | 0114336 TF QA Team                               | Transaction Filtering          | 0306914336 | TF QA Team                            |
@@ -473,9 +473,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0109035 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0306909035 | TF L2 FIUAC HO Maker                  |
       | 0109035 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0306909035 | TF L2 FIUAC HO Checker                |
 #      Only out of sanctions hub
-#      | 0109035 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306909035 | TF L2 Local AML Officer Checker Group |
-      | 0109035 TF L1 Local AML Officer Maker Group      | Transaction Filtering          | 0306909035 | TF L1 Local AML Officer Maker Group   |
-      | 0109035 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0306909035 | TF L1 Local AML Officer Checker Group |
+#      | 0109035 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306909035 | TF L2 Local AML Officer Checker  |
+      | 0109035 TF L1 Local AML Officer Maker Group      | Transaction Filtering | 0306909035 | TF L1 Local AML Officer Maker   |
+      | 0109035 TF L1 Local AML Officer Checker Group    | Transaction Filtering | 0306909035 | TF L1 Local AML Officer Checker |
       | 0109035 TF L3 AML Function Group                 | Transaction Filtering          | 0306909035 | TF L3 AML Function                    |
       | 0109035 TF Compliance Audit Group                | Transaction Filtering          | 0306909035 | TF Compliance Audit                   |
       | 0109035 TF QA Team                               | Transaction Filtering          | 0306909035 | TF QA Team                            |
@@ -507,9 +507,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0114334 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0306914334 | TF L2 FIUAC HO Maker                  |
       | 0114334 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0306914334 | TF L2 FIUAC HO Checker                |
 #      Only out of sanctions hub
-#      | 0114334 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306914334 | TF L2 Local AML Officer Checker Group |
-      | 0114334 TF L1 Local AML Officer Maker Group      | Transaction Filtering          | 0306914334 | TF L1 Local AML Officer Maker Group   |
-      | 0114334 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0306914334 | TF L1 Local AML Officer Checker Group |
+#      | 0114334 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306914334 | TF L2 Local AML Officer Checker  |
+      | 0114334 TF L1 Local AML Officer Maker Group      | Transaction Filtering | 0306914334 | TF L1 Local AML Officer Maker   |
+      | 0114334 TF L1 Local AML Officer Checker Group    | Transaction Filtering | 0306914334 | TF L1 Local AML Officer Checker |
       | 0114334 TF L3 AML Function Group                 | Transaction Filtering          | 0306914334 | TF L3 AML Function                    |
       | 0114334 TF Compliance Audit Group                | Transaction Filtering          | 0306914334 | TF Compliance Audit                   |
       | 0114334 TF QA Team                               | Transaction Filtering          | 0306914334 | TF QA Team                            |
@@ -696,9 +696,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0136865 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0306936865 | TF L2 FIUAC HO Maker                  |
       | 0136865 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0306936865 | TF L2 FIUAC HO Checker                |
 #      Only out of sanctions hub
-#      | 0136865 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306936865 | TF L2 Local AML Officer Checker Group |
-      | 0136865 TF L1 Local AML Officer Maker Group      | Transaction Filtering          | 0306936865 | TF L1 Local AML Officer Maker Group   |
-      | 0136865 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0306936865 | TF L1 Local AML Officer Checker Group |
+#      | 0136865 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306936865 | TF L2 Local AML Officer Checker  |
+      | 0136865 TF L1 Local AML Officer Maker Group      | Transaction Filtering | 0306936865 | TF L1 Local AML Officer Maker   |
+      | 0136865 TF L1 Local AML Officer Checker Group    | Transaction Filtering | 0306936865 | TF L1 Local AML Officer Checker |
       | 0136865 TF L3 AML Function Group                 | Transaction Filtering          | 0306936865 | TF L3 AML Function                    |
       | 0136865 TF Compliance Audit Group                | Transaction Filtering          | 0306936865 | TF Compliance Audit                   |
       | 0136865 TF QA Team                               | Transaction Filtering          | 0306936865 | TF QA Team                            |
@@ -730,9 +730,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0111536 TF L2 FIUAC HO Maker Group               | Transaction Filtering          | 0306911536 | TF L2 FIUAC HO Maker                  |
       | 0111536 TF L2 FIUAC HO Checker Group             | Transaction Filtering          | 0306911536 | TF L2 FIUAC HO Checker                |
 #      Only out of sanctions hub
-#      | 0111536 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306911536 | TF L2 Local AML Officer Checker Group |
-      | 0111536 TF L1 Local AML Officer Maker Group      | Transaction Filtering          | 0306911536 | TF L1 Local AML Officer Maker Group   |
-      | 0111536 TF L1 Local AML Officer Checker Group    | Transaction Filtering          | 0306911536 | TF L1 Local AML Officer Checker Group |
+#      | 0111536 TF L2 Local AML Officer Checker Group    | Transaction Filtering          | 0306911536 | TF L2 Local AML Officer Checker  |
+      | 0111536 TF L1 Local AML Officer Maker Group      | Transaction Filtering | 0306911536 | TF L1 Local AML Officer Maker   |
+      | 0111536 TF L1 Local AML Officer Checker Group    | Transaction Filtering | 0306911536 | TF L1 Local AML Officer Checker |
       | 0111536 TF L3 AML Function Group                 | Transaction Filtering          | 0306911536 | TF L3 AML Function                    |
       | 0111536 TF Compliance Audit Group                | Transaction Filtering          | 0306911536 | TF Compliance Audit                   |
       | 0111536 TF QA Team                               | Transaction Filtering          | 0306911536 | TF QA Team                            |

@@ -1,5 +1,3 @@
-#mvn clean verify -Dtags="@T3_04_04" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
-
 @T3BasePlatform
 @ISPT3_branch_FR_IMI_CIB_04_basePlatform_02_TF
 @ISPT3_branch_FR_IMI_CIB_04_basePlatform_02_TF_04

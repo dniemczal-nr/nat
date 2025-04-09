@@ -412,7 +412,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Transaction Filtering MIS                                    | TRUE  | FALSE |
       | Dashboards->Transaction Filtering MIS Alerts                             | TRUE  | FALSE |
       | Dashboards->Sanction & PEP MIS Alerts                                    | FALSE | FALSE |
-      | Administration                                                           | FALSE | TRUE  |
+      | Administration                                                           | TRUE  | TRUE  |
       | Administration->Authentication                                           | FALSE | TRUE  |
       | Administration->Authentication->Users                                    | FALSE | FALSE |
       | Administration->Authentication->Groups                                   | FALSE | FALSE |
@@ -459,8 +459,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Config Management->Menu Editor                           | FALSE | FALSE |
       | Administration->Config Management->Import Configuration                  | FALSE | FALSE |
       | Administration->Config Management->Export Configuration                  | FALSE | FALSE |
-      | Administration->Operations                                               | FALSE | TRUE  |
-      | Administration->Operations->Lock Manager                                 | FALSE | FALSE |
+      | Administration->Operations                                               | TRUE  | TRUE  |
+      | Administration->Operations->Lock Manager                                 | TRUE  | FALSE |
       | Administration->Operations->System Metrics                               | FALSE | FALSE |
       | Administration->Operations->Server States                                | FALSE | FALSE |
       | Administration->Operations->User Activity Traces                         | FALSE | FALSE |
@@ -589,7 +589,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | TRUE  | FALSE |
       | Dashboards->Transaction Filtering MIS                                    | TRUE  | FALSE |
       | Dashboards->Transaction Filtering MIS Alerts                             | TRUE  | FALSE |
-      | Dashboards->Sanction & PEP MIS Alerts                                    | FALSE | FALSE |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | FALSE |
       | Administration                                                           | FALSE | TRUE  |
       | Administration->Authentication                                           | FALSE | TRUE  |
       | Administration->Authentication->Users                                    | FALSE | FALSE |
@@ -637,8 +637,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Config Management->Menu Editor                           | FALSE | FALSE |
       | Administration->Config Management->Import Configuration                  | FALSE | FALSE |
       | Administration->Config Management->Export Configuration                  | FALSE | FALSE |
-      | Administration->Operations                                               | FALSE | TRUE  |
-      | Administration->Operations->Lock Manager                                 | FALSE | FALSE |
+      | Administration->Operations                                               | TRUE  | TRUE  |
+      | Administration->Operations->Lock Manager                                 | TRUE  | FALSE |
       | Administration->Operations->System Metrics                               | FALSE | FALSE |
       | Administration->Operations->Server States                                | FALSE | FALSE |
       | Administration->Operations->User Activity Traces                         | FALSE | FALSE |
@@ -768,7 +768,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Transaction Filtering MIS                                    | TRUE  | FALSE |
       | Dashboards->Transaction Filtering MIS Alerts                             | TRUE  | FALSE |
       | Dashboards->Sanction & PEP MIS Alerts                                    | FALSE | FALSE |
-      | Administration                                                           | FALSE | TRUE  |
+      | Administration                                                           | TRUE  | TRUE  |
       | Administration->Authentication                                           | FALSE | TRUE  |
       | Administration->Authentication->Users                                    | FALSE | FALSE |
       | Administration->Authentication->Groups                                   | FALSE | FALSE |
@@ -815,8 +815,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Config Management->Menu Editor                           | FALSE | FALSE |
       | Administration->Config Management->Import Configuration                  | FALSE | FALSE |
       | Administration->Config Management->Export Configuration                  | FALSE | FALSE |
-      | Administration->Operations                                               | FALSE | TRUE  |
-      | Administration->Operations->Lock Manager                                 | FALSE | FALSE |
+      | Administration->Operations                                               | TRUE  | TRUE  |
+      | Administration->Operations->Lock Manager                                 | TRUE  | FALSE |
       | Administration->Operations->System Metrics                               | FALSE | FALSE |
       | Administration->Operations->Server States                                | FALSE | FALSE |
       | Administration->Operations->User Activity Traces                         | FALSE | FALSE |
@@ -1304,7 +1304,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Transaction Filtering MIS                                    | TRUE  | FALSE |
       | Dashboards->Transaction Filtering MIS Alerts                             | TRUE  | FALSE |
       | Dashboards->Sanction & PEP MIS Alerts                                    | FALSE | FALSE |
-      | Administration                                                           | FALSE | TRUE  |
+      | Administration                                                           | TRUE  | TRUE  |
       | Administration->Authentication                                           | FALSE | TRUE  |
       | Administration->Authentication->Users                                    | FALSE | FALSE |
       | Administration->Authentication->Groups                                   | FALSE | FALSE |
@@ -1351,8 +1351,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Config Management->Menu Editor                           | FALSE | FALSE |
       | Administration->Config Management->Import Configuration                  | FALSE | FALSE |
       | Administration->Config Management->Export Configuration                  | FALSE | FALSE |
-      | Administration->Operations                                               | FALSE | TRUE  |
-      | Administration->Operations->Lock Manager                                 | FALSE | FALSE |
+      | Administration->Operations                                               | TRUE  | TRUE  |
+      | Administration->Operations->Lock Manager                                 | TRUE  | FALSE |
       | Administration->Operations->System Metrics                               | FALSE | FALSE |
       | Administration->Operations->Server States                                | FALSE | FALSE |
       | Administration->Operations->User Activity Traces                         | FALSE | FALSE |
@@ -1707,8 +1707,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Config Management->Menu Editor                           | FALSE | FALSE |
       | Administration->Config Management->Import Configuration                  | FALSE | FALSE |
       | Administration->Config Management->Export Configuration                  | FALSE | FALSE |
-      | Administration->Operations                                               | FALSE | TRUE  |
-      | Administration->Operations->Lock Manager                                 | FALSE | FALSE |
+      | Administration->Operations                                               | TRUE  | TRUE  |
+      | Administration->Operations->Lock Manager                                 | TRUE  | FALSE |
       | Administration->Operations->System Metrics                               | FALSE | FALSE |
       | Administration->Operations->Server States                                | FALSE | FALSE |
       | Administration->Operations->User Activity Traces                         | FALSE | FALSE |
@@ -2372,7 +2372,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Transaction Filtering MIS                                    | TRUE  | FALSE |
       | Dashboards->Transaction Filtering MIS Alerts                             | TRUE  | FALSE |
       | Dashboards->Sanction & PEP MIS Alerts                                    | FALSE | FALSE |
-      | Administration                                                           | FALSE | TRUE  |
+      | Administration                                                           | TRUE  | TRUE  |
       | Administration->Authentication                                           | FALSE | TRUE  |
       | Administration->Authentication->Users                                    | FALSE | FALSE |
       | Administration->Authentication->Groups                                   | FALSE | FALSE |
@@ -2906,7 +2906,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Transaction Filtering MIS                                    | FALSE | FALSE |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | FALSE |
       | Dashboards->Sanction & PEP MIS Alerts                                    | FALSE | FALSE |
-      | Administration                                                           | FALSE | TRUE  |
+      | Administration                                                           | TRUE  | TRUE  |
       | Administration->Authentication                                           | FALSE | TRUE  |
       | Administration->Authentication->Users                                    | FALSE | FALSE |
       | Administration->Authentication->Groups                                   | FALSE | FALSE |
@@ -2953,8 +2953,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Config Management->Menu Editor                           | FALSE | FALSE |
       | Administration->Config Management->Import Configuration                  | FALSE | FALSE |
       | Administration->Config Management->Export Configuration                  | FALSE | FALSE |
-      | Administration->Operations                                               | FALSE | TRUE  |
-      | Administration->Operations->Lock Manager                                 | FALSE | FALSE |
+      | Administration->Operations                                               | TRUE  | TRUE  |
+      | Administration->Operations->Lock Manager                                 | TRUE  | FALSE |
       | Administration->Operations->System Metrics                               | FALSE | FALSE |
       | Administration->Operations->Server States                                | FALSE | FALSE |
       | Administration->Operations->User Activity Traces                         | FALSE | FALSE |
