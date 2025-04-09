@@ -46,30 +46,21 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
       | Alert ID        | %W%                |
       | Active/Inactive | Active             |
       | Status          | New                |
-    And I wait for end of the processing
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
         #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
     And I search and select for "%_%" user in "<Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    And I logout
+    Then I logout
     #login as compliance investigator
     When I log into NetReveal as "compliance_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value               |
-      | Date From       | 01/05/2009          |
-      | Alert ID        | %W%                 |
-      | Active/Inactive | Active              |
-      | Status          | Under Investigation |
-    And I wait for end of the processing
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I search remembered Alert on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
     #Verify if Compliance Investigator cannot perform anything from Under Investigation
     And I select key action type: "Request Reject"
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
@@ -90,13 +81,15 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     And I open menu item: "Group Work->All Alerts"
     And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value         |
-      | Date From       | 01/11/2024    |
-      | Alert ID        | %W%           |
-      | Active/Inactive | Active        |
-      | Status          | New      |
+      | field           | value              |
+      | Date From       | 01/05/2009         |
+      | Alert ID        | %W%                |
+      | Active/Inactive | Active             |
+      | Status          | New                |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
     #Checking Investigator wizard screen
     And I select key action type: "Assign"
     And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
@@ -113,22 +106,13 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
-    And I logout
+    Then I logout
     #login as compliance investigator
     When I log into NetReveal as "compliance_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value                 |
-      | Date From       | 01/05/2009            |
-      | Alert ID        | %W%                   |
-      | Active/Inactive | Active                |
-      | Status          | Information Requested |
-    And I wait for end of the processing
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I search remembered Alert on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
     #Verify if Compliance Investigator cannot perform anything from Information Requested
     And I select key action type: "No Response"
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
@@ -150,7 +134,9 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
       | Active/Inactive | Active        |
       | Status          | New      |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
     #Checking Investigator wizard screen
     And I select key action type: "Assign"
     And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
@@ -179,22 +165,13 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
       | <Group>      | GROUP_ID                         |
     And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
-    And I logout
+    Then I logout
     #login as compliance investigator
     When I log into NetReveal as "compliance_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value                 |
-      | Date From       | 01/05/2009            |
-      | Alert ID        | %W%                   |
-      | Active/Inactive | Active                |
-      | Status          | No Response           |
-    And I wait for end of the processing
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I search remembered Alert on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
     #Verify if Compliance Investigator cannot perform anything from No Response
     And I select key action type: "Request Reject"
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
@@ -220,10 +197,10 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
       | Alert ID        | %W%                |
       | Active/Inactive | Active             |
       | Status          | New                |
-    And I wait for end of the processing
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
         #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
     And I search and select for "%_%" user in "<Group1>" group on the Search EIM User Page
@@ -238,17 +215,8 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     When I log into NetReveal as "compliance_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value                 |
-      | Date From       | 01/05/2009            |
-      | Alert ID        | %W%                   |
-      | Active/Inactive | Active                |
-      | Status          | <Status>              |
-    And I wait for end of the processing
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I search remembered Alert on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
     #Verify if Compliance Investigator cannot perform anything from Release/Reject Requested
     And I hove over Key Actions button
     And I select key action type: "<Action2>"

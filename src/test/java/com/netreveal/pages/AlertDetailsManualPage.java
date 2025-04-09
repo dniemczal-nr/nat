@@ -3017,7 +3017,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         Select groupDropdown = new Select(inGroupDropdown);
         groupDropdown.selectByVisibleText(group);
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
 
