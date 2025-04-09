@@ -3,7 +3,7 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-237
+@SSSMP1VUIO-237Menu
 @snb_apps_93_1.3.0
 
 Feature: SSSMP1VUIO-237-Payment Operation Investigator Menu permissions
