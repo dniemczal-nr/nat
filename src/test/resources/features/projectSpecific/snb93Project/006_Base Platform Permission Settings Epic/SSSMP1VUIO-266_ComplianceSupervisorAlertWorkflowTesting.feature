@@ -15,12 +15,15 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Alert ID        | <Alerts>   |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+      | Type/Sub-Type   | <Domain>   |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
   # Perform initial assign action for the alert
@@ -42,12 +45,15 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Alert ID        | <Alerts>   |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+      | Type/Sub-Type   | <Domain>   |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select the Alert Details subpage on the Alert Details page
@@ -75,7 +81,6 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
@@ -92,12 +97,15 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Alert ID        | <Alerts>   |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+      | Type/Sub-Type   | <Domain>   |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select the Alert Details subpage on the Alert Details page
@@ -134,13 +142,10 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     #Login as Compliance Supervisor
-    And I logout
+    Then I logout
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -157,12 +162,15 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Alert ID        | <Alerts>   |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+      | Type/Sub-Type   | <Domain>   |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select the Alert Details subpage on the Alert Details page
@@ -180,14 +188,11 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
-    And I logout
+    Then I logout
     #login as Compliance Supervisor
     And I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -210,12 +215,15 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Alert ID        | <Alerts>   |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+      | Type/Sub-Type   | <Domain>   |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select the Alert Details subpage on the Alert Details page
@@ -236,7 +244,6 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
@@ -254,12 +261,15 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Alert ID        | <Alerts>   |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+      | Type/Sub-Type   | <Domain>   |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select the Alert Details subpage on the Alert Details page
@@ -280,13 +290,11 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Alert status is "Compliance Confirmation"
-    And I logout
+    Then I logout
   # Login as Compliance Supervisor and perform assertions
     And I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -303,14 +311,15 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
-      | Alert ID        | %W%        |
+      | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Status" column with "New" value
+      | Type/Sub-Type   | <Domain>   |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select the Alert Details subpage on the Alert Details page
@@ -342,14 +351,12 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "<Status>"
-    And I logout
+    Then I logout
   # Login as Compliance Supervisor and perform assertions
     And I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
