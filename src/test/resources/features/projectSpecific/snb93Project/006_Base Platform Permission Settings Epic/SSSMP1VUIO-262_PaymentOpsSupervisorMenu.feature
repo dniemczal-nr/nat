@@ -84,10 +84,11 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
     And I see page with title: "Worldcheck List Manager"
 #Check HomePage and Get Next TF Alert
     And I am on Main Menu
-    And I assert that menu item: "My Work->Home" "is" available
-    And I open menu item: "My Work->Home"
-    And I am on Main Menu
-    And I assert that menu item: "My Work->Get Next TF Alert" "is" available
+    And I fetch and store all of the menu items available
+    Then I compare the actual menu items with expected
+        #    | path to menu item | is path expected | is submenu |
+      | My Work->Home              | True | False |
+      | My Work->Get Next TF Alert | True | False |
 
     Examples:
       | users                  |
@@ -96,56 +97,30 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
   Scenario Outline: Verify if Payment Operations Supervisor does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    And I assert that menu item: "My Work->Get Next Alert" "is not" available
-    And I open menu item: "My Work->Home"
-    And I am on Main Menu
-    And I assert that menu item: "My Work->Get Next SP Alert" "is not" available
-    And I open menu item: "My Work->Home"
-    And I am on Main Menu
-    And I assert that menu item: "My Work->My Cases" "is not" available
-    And I open menu item: "My Work->Home"
-    And I am on Main Menu
-    And I assert that menu item: "My Work->My Minor Groups" "is not" available
-    And I open menu item: "My Work->Home"
-    And I am on Main Menu
-    And I assert that menu item: "Group Work->All Cases" "is not" available
-    And I open menu item: "Group Work->All Alerts"
-    And I am on Main Menu
-    And I assert that menu item: "Group Work->Query Team Alert Search" "is not" available
-    And I open menu item: "Group Work->All Alerts"
-    And I am on Main Menu
-    And I assert that menu item: "Group Work->Hibernated Alerts" "is not" available
-    And I open menu item: "Group Work->All Alerts"
-    And I am on Main Menu
-    And I assert that menu item: "Group Work->Alerting Subjects" "is not" available
-    And I open menu item: "Group Work->All Alerts"
-    And I am on Main Menu
-    And I assert that menu item: "Group Work->All Minor Groups" "is not" available
-    And I open menu item: "Group Work->All Alerts"
-    And I am on Main Menu
-    And I assert that menu item: "Group Work->All E-Files" "is not" available
-    And I open menu item: "Group Work->All Alerts"
-    And I am on Main Menu
-    And I assert that menu item: "Group Work->All Screening Batches" "is not" available
-    And I open menu item: "Group Work->All Alerts"
-    And I am on Main Menu
-    And I assert that menu item: "Back Office" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Administration" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Application Builder" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Workflow Configurator" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Scenario Manager - IETWLMTF" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Scenario Manager - IETWLMSP" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Services Manager" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Command And Control" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Compliance Simulation" "is not" available
+    And I fetch and store all of the menu items available
+    Then I compare the actual menu items with expected
+    #    | path to menu item | is path expected | is submenu |
+      | My Work->Get Next Alert                             | False    | False    |
+      | My Work->Get Next SP Alert                          | False    | False    |
+      | My Work->My Cases                                   | False    | False    |
+      | My Work->My Minor Groups                            | False    | False    |
+      | Group Work->All Cases                               | False    | False    |
+      | Group Work->Query Team Alert Search                 | False    | False    |
+      | Group Work->Hibernated Alerts                       | False    | False    |
+      | Group Work->Alerting Subjects                       | False    | False    |
+      | Group Work->All Minor Groups                        | False    | False    |
+      | Group Work->All E-Files                             | False    | False    |
+      | Group Work->All Screening Batches                   | False    | False    |
+      | Back Office                                         | False    | False    |
+      | Administration                                      | False    | False    |
+      | Application Builder                                 | False    | False    |
+      | Workflow Configurator                               | False    | False    |
+      | Scenario Manager - IETWLMTF                         | False    | False    |
+      | Scenario Manager - IETWLMSP                         | False    | False    |
+      | Services Manager                                    | False    | False    |
+      | Command And Control                                 | False    | False    |
+      | Compliance Simulation                               | False    | False    |
+
 
     Examples:
       | users                  |
