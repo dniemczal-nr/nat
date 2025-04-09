@@ -589,8 +589,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | TRUE  | FALSE |
       | Dashboards->Transaction Filtering MIS                                    | TRUE  | FALSE |
       | Dashboards->Transaction Filtering MIS Alerts                             | TRUE  | FALSE |
-      | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | FALSE |
-      | Administration                                                           | FALSE | TRUE  |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | FALSE | FALSE |
+      | Administration                                                           | TRUE  | TRUE  |
       | Administration->Authentication                                           | FALSE | TRUE  |
       | Administration->Authentication->Users                                    | FALSE | FALSE |
       | Administration->Authentication->Groups                                   | FALSE | FALSE |
@@ -2475,7 +2475,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | TRUE  | FALSE |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | TRUE  | FALSE |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | TRUE  | FALSE |
-      | Watchlist Manager->Synonyms                                              | TRUE  | FALSE |
+      | Watchlist Manager->Synonyms                                              | TRUE  | TRUE  |
       | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | FALSE |
       | Watchlist Manager->Email Admin Table                                     | TRUE  | FALSE |
       | Watchlist Manager->Test Message                                          | TRUE  | FALSE |

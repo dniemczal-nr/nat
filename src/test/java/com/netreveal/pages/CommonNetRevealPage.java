@@ -5,6 +5,7 @@ import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -21,7 +22,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
     protected WebElement processingTable;
     @FindBy(xpath = "//div[contains(@class,'notification warning')]//p[contains(text(),'locked')] "
-            + "| //div[contains(@class,'notification warning')]//p[contains(text(),'in use by other')]")
+                    + "| //div[contains(@class,'notification warning')]//p[contains(text(),'in use by other')]")
     protected WebElement entityLockedNotification;
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     protected WebElement noRecordsFound;
@@ -183,23 +184,23 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return true;
     }
 
-    private WebElement getLastLevelMenuItem(WebElement iterElement, String submenuText) {
+    private WebElement findChildElementByXpath(WebElement iterElement, String xpath) {
         WebElement toReturn = null;
         try {
-            toReturn = iterElement.findElement(By.xpath("./div/ul/li/a[text()='%s']".formatted(submenuText)));
-        } catch (org.openqa.selenium.NoSuchElementException e) {
-            logger.info("No element: " + submenuText);
+            toReturn = iterElement.findElement(By.xpath(xpath));
+        } catch (NoSuchElementException e) {
+            logger.debug("No element found for xpath: {}", xpath);
         }
         return toReturn;
     }
 
+    private WebElement getLastLevelMenuItem(WebElement iterElement, String submenuText) {
+        String xpath = "./div/ul/li/a[text()='%s']".formatted(submenuText);
+        return findChildElementByXpath(iterElement, xpath);
+    }
+
     private WebElement getSubmenuByText(WebElement iterElement, String submenuText) {
-        WebElement toReturn = null;
-        try {
-            toReturn = iterElement.findElement(By.xpath("./div/ul/li/span[text()='%s']/..".formatted(submenuText)));
-        } catch (org.openqa.selenium.NoSuchElementException e) {
-            logger.info("No element: " + submenuText);
-        }
-        return toReturn;
+        String xpath = "./div/ul/li/span[text()='%s']/..".formatted(submenuText);
+        return findChildElementByXpath(iterElement, xpath);
     }
 }
