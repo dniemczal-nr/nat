@@ -74,6 +74,7 @@ Feature: SSSMP1VUIO-213-SSU Investigator Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next TF Alert"
+
     Examples:
       | users            |
       | ssu_investigator |
