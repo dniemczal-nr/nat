@@ -929,6 +929,15 @@ public class TestDataHandler {
         scenarioDataContainer.putList("atTransactionGroupIdList", atTransactionGroupIdList);
     }
 
+    public void getAndStoreListOfHitOrNoHitFromResponseInfo() {
+        List<String> hitOrNotList = new ArrayList<>();
+        for (Map.Entry<String, LinkedHashMap<String, String>> responseInfoEntry
+                : scenarioDataContainer.getMapOfMaps("responseInfo").entrySet()) {
+            hitOrNotList.add(responseInfoEntry.getValue().get("hitOrNot"));
+        }
+        scenarioDataContainer.putList("hitOrNotList", hitOrNotList);
+    }
+
     public boolean areGeneratedAlertsFromRtMessagesSavedInDbAsExpected() throws Exception {
         List<AlertCheckEntry> generatedAlertsDataFromDb = scenarioDataContainer.getAlertCheckEntries();
         Map<String, LinkedHashMap<String, String>> expectedDataFromXmlRtMessage = scenarioDataContainer

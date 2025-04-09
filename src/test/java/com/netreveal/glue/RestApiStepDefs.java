@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.support.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.testng.Assert;
 
 import static com.google.common.truth.Truth.assertWithMessage;
 
@@ -10,6 +11,7 @@ public class RestApiStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private TerminalCommandExecutor terminalCommandExecutor;
     DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
+    TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
     @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
             + "to generate new Real Time Alerts")
@@ -30,10 +32,19 @@ public class RestApiStepDefs {
     @Then("I assert that response to RT messages sent is as expected")
     public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        TestDataHandler testDataHandler = TestDataHandler.getInstance();
         boolean result = testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
                 scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile"),
                 scenarioDataContainer.getMapOfMaps("responseInfo"));
         assertWithMessage(scenarioDataContainer.getTestFinalMessage()).that(result).isTrue();
+    }
+
+    @Then("I assert that there is a hit or not hit {string} in response after sending WLM message")
+    public void iAssertThatThereIsAHitOrNotHitInResponseAfterSendingWlmMessage(String expectedResponse) {
+        testDataHandler.getAndStoreListOfHitOrNoHitFromResponseInfo();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        if (!(expectedResponse.equalsIgnoreCase(scenarioDataContainer.getList("hitOrNotList").get(0)))) {
+            Assert.fail(String.format("Actual response is %s, but should be %s",
+                    scenarioDataContainer.getList("hitOrNotList").get(0), expectedResponse));
+        }
     }
 }
