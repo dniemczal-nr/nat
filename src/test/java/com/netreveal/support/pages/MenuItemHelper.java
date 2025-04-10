@@ -31,7 +31,7 @@ public class MenuItemHelper {
             }
             areAllPresent = areAllPresent && isCurrentPresent;
             if (!isCurrentPresent) {
-                logger.error("The expected element absent: " + expectedMenuItem.name());
+                logger.error("The expected element absent: {}", expectedMenuItem.name());
             }
             // logger.trace("The item:%s\nIs present:%s\nAnd is submenu:%s"
             //         .formatted(expectedMenuItem.name(),
@@ -53,7 +53,7 @@ public class MenuItemHelper {
             }
             areAllAbsent = areAllAbsent && isCurrentAbsent;
             if (!isCurrentAbsent) {
-                logger.error("The non-expected element present: " + expectedMenuItem.name());
+                logger.error("The non-expected element present: {}", expectedMenuItem.name());
             }
             // logger.trace("The item:%s\nIs present:%s\nAnd is submenu:%s"
             //         .formatted(expectedMenuItem.name(),
