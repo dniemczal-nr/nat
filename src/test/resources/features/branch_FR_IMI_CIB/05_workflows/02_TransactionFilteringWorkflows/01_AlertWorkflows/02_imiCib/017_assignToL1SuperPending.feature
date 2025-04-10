@@ -29,7 +29,7 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Assign to L1 supervisor" on Alert Details Page TF without remembering the alert ID
-    And I search for "0100871_tf_l1_supervisor_1" user and select it in group on the Search EIM User Page
+    And I search for "0100871TF L1 Supervisor 1" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be reviewed by supervisor |
     And I fill the comment, reason and hit save on "To be reviewed by supervisor" and Comment screen
@@ -67,7 +67,7 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Assign" on Alert Details Page TF without remembering the alert ID
-    And I search for "0100871_tf_l1_supervisor_1" user and select it in group on the Search EIM User Page
+    And I search for "0100871TF L1 Supervisor 1" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert that Workflow completion success message is visible on Alert Details Page

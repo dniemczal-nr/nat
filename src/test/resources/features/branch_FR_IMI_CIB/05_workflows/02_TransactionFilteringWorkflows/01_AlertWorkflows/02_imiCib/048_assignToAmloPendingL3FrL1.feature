@@ -29,7 +29,7 @@ Feature: 05 TF Alert IC Workflows - 048 - Assign To AMLO on a Pending L3 From L1
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Assign to AMLO" on Alert Details Page TF without remembering the alert ID
-    And I search for "0100871_tf_l3_aml_function_1" user and select it in group on the Search EIM User Page
+    And I search for "0100871TF L3 AML Function 1" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be investigated |
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
@@ -67,7 +67,7 @@ Feature: 05 TF Alert IC Workflows - 048 - Assign To AMLO on a Pending L3 From L1
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Assign to AMLO" on Alert Details Page TF without remembering the alert ID
-    And I search for "0100871_tf_l3_aml_function_1" user and select it in group on the Search EIM User Page
+    And I search for "0100871TF L3 AML Function 1" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation AMLO From L1"
 

@@ -24,13 +24,13 @@ Feature: 05 TF Alert IC Workflows - 090 - Assign on any active TF alert
       | Status          | Pending               |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page TF without remembering the alert ID
-    And I search for "0100871_tf_l1_analyst_maker_1" user and select it in group on the Search EIM User Page
+    And I search for "0100871TF L1 Analyst Maker" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | Investigation required |
     And I fill the comment, reason and hit save on "Investigation required" and Comment screen
     Then I assert that Alert status is "Pending"
     And I assert TF alert is assigned by "System User"
-    And I assert TF alert is assigned to "0100871_tf_l1_analyst_maker_1"
+    And I assert TF alert is assigned to "0100871_tf_l1_analyst_maker"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment           |
@@ -57,7 +57,7 @@ Feature: 05 TF Alert IC Workflows - 090 - Assign on any active TF alert
       | Status          | <status>              |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page TF without remembering the alert ID
-    And I search for "0100871_tf_l1_analyst_maker_1" user and select it in group on the Search EIM User Page
+    And I search for "0100871TF L1 Analyst Maker" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "<status>"
     And I assert that Workflow completion success message is visible on Alert Details Page
