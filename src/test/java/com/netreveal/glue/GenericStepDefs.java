@@ -589,12 +589,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
     public void iSeeValueInDropdownListWithName(String value, String dropdownName) {
         Select select = new Select(driver.findElement(By.xpath(".//select[@name='" + dropdownName + "']")));
-        List<WebElement> optionsWeb = select.getOptions();
-        List<String> optionsStr = new ArrayList<String>();
-        for (WebElement o : optionsWeb) {
-            optionsStr.add(o.getText());
+        List<WebElement> options = select.getOptions();
+        List<String> optionsTexts = new ArrayList<String>();
+        for (WebElement option : options) {
+            optionsTexts.add(option.getText());
         }
-        assertThat(optionsStr.contains(value)).isTrue();
+        assertThat(optionsTexts).contains(value);
     }
 
     @Then("^I assert that value: \"([^\"]*)\" is selected in dropdown list with name: \"([^\"]*)\"$")
