@@ -18,11 +18,11 @@ Feature: Project Specific - 405 - SOF/SOW - Close Fail
     And I open menu item: "Group Work->All Alerts"
     And I make sure that select view is set to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field                | value         |
-      | Created Between/From | 02/02/2015    |
-      | Active/Inactive      | Active        |
-      | Type/Sub-Type        | CDD - SOF/SOW |
-      | Status               | <status>      |
+      | field           | value         |
+      | Date From       | 01/03/2016    |
+      | Active/Inactive | Active        |
+      | Type/Sub-Type   | CDD - SOF/SOW |
+      | Status          | <status>      |
     And I select the first not locked alert on All Alerts Page
     When I select key action "Close Fail" on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page

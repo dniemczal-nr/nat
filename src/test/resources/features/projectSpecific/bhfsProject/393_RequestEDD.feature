@@ -17,11 +17,11 @@ Feature: Project Specific - 393 - EDD - Request EDD
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     When I am providing and submitting a search criteria on All Alerts:
-      | field                | value        |
-      | Created Between/From | 01/01/2020   |
-      | Active/Inactive      | Active       |
-      | Type/Sub-Type        | CDD - ODD    |
-      | Status               | EDD Required |
+      | field           | value        |
+      | Date From       | 01/01/2020   |
+      | Active/Inactive | Active       |
+      | Type/Sub-Type   | CDD - ODD    |
+      | Status          | EDD Required |
     And I select the first not locked alert on All Alerts Page
     And I click on tab with label: "EDD Management"
     And I click element by text: "Request EDD Documentation"

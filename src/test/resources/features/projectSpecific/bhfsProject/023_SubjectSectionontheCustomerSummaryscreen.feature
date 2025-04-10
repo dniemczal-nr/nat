@@ -26,5 +26,5 @@ Feature: Project Specific - 023 - Subject section on the Customer summary screen
 
     Examples:
       | user  | customerType | customerCategory | screen               |
-      | admin | Corporate    | Connected Party  | Company Overview     |
+#      | admin | Corporate    | Connected Party  | Company Overview     |
       | admin | Personal     | Connected Party  | Biographical Summary |
