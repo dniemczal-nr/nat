@@ -203,7 +203,7 @@ public class SshStepDefs {
         String model = Config.getAmlConfig() == null ? smModel : Config.getAmlConfig();
 
         String command = """
-                cd /opt/netreveal_smbd/amldet/bin_local/
+                cd /opt/netreveal_smbd/amldet/bin/
                 ./run_profiling.sh -processing_date %s -output_mode parquet -profile_period all -domain "SUSPICIOUS_ACTIVITY" -keepSetterProfilesValues -data_source Transaction -modelID %s
                                 
                 """.formatted(day, model);
