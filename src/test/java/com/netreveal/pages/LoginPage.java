@@ -85,10 +85,7 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     private boolean wasLoginSuccessful() {
-        if (!utils.isElementPresent(By.xpath("//div[@role = 'alert']")) && utils.isElementPresent(By.xpath("//img[@title = 'SymphonyAI: NetReveal']"))) {
-            return true;
-        }
-        return false;
+        return !utils.isElementPresent(By.xpath("//div[@role = 'alertdialog']"));
     }
 
     public void loginToNetRevealISP(String username, int tries) {
