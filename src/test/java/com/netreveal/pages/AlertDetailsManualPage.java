@@ -79,6 +79,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
 
+    @FindBy(xpath = "//input[contains(@name,'MESSAGE_ID')]")
+    private WebElement messageIdentifier;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
     private WebElement firstAction;
 
@@ -919,6 +922,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForProcessingToFinish(processingTable);
         String alertId = alertIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("alertId", alertId);
+    }
+
+    public void getMessageIdFromMainContent() {
+        waits.waitForElementVisibility(getHeader());
+        waits.waitForProcessingToFinish(processingTable);
+        String alertId = messageIdentifier.getAttribute("value");
+        scenarioDataContainer.putValue("messageId", alertId);
     }
 
     public void comeBackToAllAlertsPage() {

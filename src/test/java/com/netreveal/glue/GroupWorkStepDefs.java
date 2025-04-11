@@ -1210,6 +1210,15 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("I search remembered Alert by Message ID on All Alerts Page")
+    public void iSearchRememberedMessageIdOnAllAlertsPage() throws Throwable {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.resetResultView();
+        allAlertsPage.iMaximiseLinkedToSection();
+        allAlertsPage.searchRememberedAlert();
+        allAlertsPage.clickSearch();
+    }
+
     @When("^I search first remembered Alert on All Alerts Page$")
     public void iSearchFirstRememberedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -1896,6 +1905,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
         alertDetailsManualPage.getAlertIdFromMainContent();
+    }
+
+    @When("^I get Message ID from main content on Alert Details Page$")
+    public void iGetMessageIdFromMainContentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+        alertDetailsManualPage.getMessageIdFromMainContent();
     }
 
     @When("I get Alert ID from main content on WLM Alert Details Page")
