@@ -1,10 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
-import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
-import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
-import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
-import com.netreveal.pages.menuItems.groupWork.QueryTeamAlertsPage;
+import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
@@ -32,6 +29,7 @@ public class GroupWorkStepDefs {
     private SimpleSupport simpleSupport;
     private Utils utils;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private TransactionWorklistPage transactionWorklist;
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -103,6 +101,13 @@ public class GroupWorkStepDefs {
         allAlertsPage.applyFiltersToWlmResultView(list);
     }
 
+    @When("^I apply the following filters on Transaction Worklist Page:$")
+    public void iApplyTheFollowingFiltersTransactionWorklist(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        transactionWorklist = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklist.applyFiltersToTransactionWorklist(list);
+    }
+
     @When("I apply the following filters in Related Cases view on Case Details Page:")
     public void iApplyTheFollowingFiltersInRelatedCasesViewOnCaseDetailsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -151,10 +156,28 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.isColumnVisible(column)).isFalse();
     }
 
+    @Then("^I double-check if the \"(.*)\" column can be added and deleted from Transaction Worklist page$")
+    public void iDoubleCheckIfTheColumnCanBeAddedAndDeletedFromTransactionWorklist(String column) {
+        transactionWorklist = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklist.selectColumnToBeVisible(column);
+        assertThat(transactionWorklist.isColumnVisible(column)).isTrue();
+        transactionWorklist.selectColumnToBeInvisible(column);
+        assertThat(transactionWorklist.isColumnVisible(column)).isFalse();
+    }
+
     @Then("^I add the \"(.*)\" column to the result section on all alerts$")
     public void iAddTheColumnToTheResultSectionOnAllAlerts(String column) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectColumnToBeVisible(column);
+        assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
+    }
+
+    @Then("^I add the \"(.*)\" column to the result section on Transaction Worklist if not visible$")
+    public void iAddTheColumnToTheResultSectionOnTransactionWorklistIfNotVisible(String column) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        if (!allAlertsPage.isColumnVisible(column)) {
+            allAlertsPage.selectColumnToBeVisible(column);
+        }
         assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
     }
 
