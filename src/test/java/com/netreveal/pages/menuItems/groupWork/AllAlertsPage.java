@@ -148,6 +148,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
     private WebElement searchAlertId;
 
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_MessageID') or contains(@id, 'SNB_WLM_AlertsSearch__WLM_AlertsSearch_MessageID')]")
+    private WebElement searchAlerbyMessageId;
+
     @FindBy(xpath = "//*[@class='ab-icon ab-icon-add-remove-columns']")
     private WebElement plusMinusColumns;
 
@@ -325,6 +328,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//input[contains(@id,'EIM_searchEIMUser')]")
     private WebElement searchEimUserInput;
+
+    @FindBy(id = "WLM_AlertsSearch_LinkedTo_Static")
+    private WebElement linkedToSection;
+
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -954,9 +961,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void searchRememberedAlert() {
         resetResultView();
         clearButton.click();
-        waits.waitForElementVisibility(searchAlertId);
-        searchAlertId.clear();
-        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+        waits.waitForElementVisibility(searchAlerbyMessageId);
+        searchAlerbyMessageId.clear();
+        searchAlerbyMessageId.sendKeys(scenarioDataContainer.getValue("messageId"));
     }
 
     public void searchFirstRememberedAlert() {
@@ -1205,5 +1212,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void fillSearchMainCustomerIdField(String id) {
         mainCustomerId.clear();
         mainCustomerId.sendKeys(id);
+    }
+
+    public void iMaximiseLinkedToSection() {
+        if (utils.isElementPresent(linkedToSection)) {
+            linkedToSection.click();
+            waits.waitForProcessingToFinish(processingTable);
+        } else {
+            System.out.println("Section unavailable");
+        }
     }
 }
