@@ -43,5 +43,6 @@ Feature:  OOTB - Notes and Files - Add and delete files
       | payment_ops_investigator  | Payment Operations    |
       | payment_ops_supervisor    | Payment Operations    |
       | compliance_investigator   | Compliance            |
+      | compliance_supervisor     | Compliance            |
       | ssu_investigator          | SSU                   |
       | ssu_supervisor            | SSU                   |

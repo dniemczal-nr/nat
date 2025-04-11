@@ -15,7 +15,7 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
-    And I create a new Daily Task if there is no Daily Task added on Daily Tasks Page
+    And I create a new Daily Task on Daily Tasks Page
     And I mark first task as To Do on Daily Tasks Page
     Then I assert that task is marked as "To Do" on Daily Tasks Page
     When I am on Main Menu
@@ -36,5 +36,6 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
       | payment_ops_investigator|
       | payment_ops_supervisor  |
       | compliance_investigator |
+      | compliance_supervisor   |
       | ssu_investigator        |
       | ssu_supervisor          |
