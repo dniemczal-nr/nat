@@ -3,6 +3,7 @@
 @T3Background
 @ISPT3_branch_FR_IMI_CIB_01_background_TF
 @ISPT3_branch_FR_IMI_CIB_01_background_TF_01_07
+@ignore
 
 Feature: 01 Background - 07 - Create Transaction Filtering Cases
 

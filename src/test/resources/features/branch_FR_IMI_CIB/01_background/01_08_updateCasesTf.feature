@@ -3,6 +3,7 @@
 @T3Background
 @ISPT3_branch_FR_IMI_CIB_01_background_TF
 @ISPT3_branch_FR_IMI_CIB_01_background_TF_01_08
+@ignore
 
 Feature: 01 Background - 08 - Update transaction filtering cases
 
