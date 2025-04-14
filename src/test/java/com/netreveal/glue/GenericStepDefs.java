@@ -297,6 +297,41 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("^And I select value: \"([^\"]*)\" from dropdown list name: \"([^\"]*)\" in the popup with id: \"([^\"]*)\"$")
+    public void iSelectValueFromPopupDropdownListWithName(String value, String listName, String popupId) throws Throwable {
+        waits.waitForElementVisibility(By.id(popupId));
+
+        if (value.isEmpty()) {
+            iSelectFirstValueFromDropdownListWithName(listName);
+        } else {
+            String cssSelector = String.format("#%s select[name='%s']", popupId, listName);
+
+            waits.waitForElementVisibility(By.cssSelector(cssSelector));
+
+            Select ddList = new Select(driver.findElement(By.cssSelector(cssSelector)));
+            ddList.selectByVisibleText(utils.getOrConvertValue(value));
+
+            iWaitForProcessingEnd();
+        }
+    }
+
+
+    @When("^I input text: \"([^\"]*)\" into comment field with id: \"([^\"]*)\" in popup with id: \"([^\"]*)\"$")
+    public void iInputTextIntoCommentFieldInPopupWithId(String text, String commentFieldId, String popupId) throws Throwable {
+        waits.waitForElementVisibility(By.id(popupId));
+
+        String cssSelector = String.format("#%s textarea[id='%s']", popupId, commentFieldId);
+        waits.waitForElementVisibility(By.cssSelector(cssSelector));
+
+        WebElement commentField = driver.findElement(By.cssSelector(cssSelector));
+        commentField.clear();
+        commentField.sendKeys(text);
+
+        iWaitForProcessingEnd();
+    }
+
+
+
     @When("I select value: {string} from WLM dropdown list with name: {string}")
     public void iSelectValueFromWlmDropdownListWithName(String value, String listName) throws Throwable {
         if (value.isEmpty()) {
