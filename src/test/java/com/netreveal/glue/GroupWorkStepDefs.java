@@ -1238,7 +1238,7 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.resetResultView();
         allAlertsPage.iMaximiseLinkedToSection();
-        allAlertsPage.searchRememberedAlert();
+        allAlertsPage.searchRememberedAlertByMessageId();
         allAlertsPage.clickSearch();
     }
 

@@ -961,6 +961,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void searchRememberedAlert() {
         resetResultView();
         clearButton.click();
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+    }
+
+    public void searchRememberedAlertByMessageId() {
+        resetResultView();
+        clearButton.click();
         waits.waitForElementVisibility(searchAlerbyMessageId);
         searchAlerbyMessageId.clear();
         searchAlerbyMessageId.sendKeys(scenarioDataContainer.getValue("messageId"));
