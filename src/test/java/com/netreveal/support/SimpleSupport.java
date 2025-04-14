@@ -40,12 +40,33 @@ public class SimpleSupport {
         return allAlerts;
     }
 
+    private TransactionWorklist allTransactions;
+
+    public TransactionWorklist getAllTransactions() {
+        return allTransactions;
+    }
+
     public void setAllAlerts(List<Map<String, String>> list) {
         allAlerts = new AllAlerts();
         for (Map<String, String> aList : list) {
             String field = aList.get("field");
             String value = aList.get("value");
             allAlerts.setValues(field, value);
+        }
+    }
+
+    public void setAllTransactions(List<Map<String, String>> list) {
+        allTransactions = new TransactionWorklist();
+
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+
+            if (field != null && value != null) {
+                allTransactions.setValues(field, value);
+            } else {
+                System.out.println("Field or Value is null. Field: " + field + ", Value: " + value);
+            }
         }
     }
 
