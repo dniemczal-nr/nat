@@ -158,7 +158,9 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     public boolean isNewTaskPresent() throws InterruptedException {
         String today = java.time.LocalDateTime.now().getDayOfWeek().toString().toLowerCase();
         String output = today.substring(0, 1).toUpperCase() + today.substring(1);
-
+        if (output.equals("Monday")) {
+            output += "s";
+        }
         String id = "EIM_ListTask" + output + "_sort1";
         String myElementXPath = "//a[contains(@id, '" + id + "')]";
         String todayNextButton = "//form[contains(@onsubmit,'" + output + "')]//span[contains(@class,'chevron-right')]";
