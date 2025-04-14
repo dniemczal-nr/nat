@@ -29,6 +29,7 @@ public class CommonDataHolder {
     private HashMap<String, String> parsedFields;
     private String currentAlertId;
     private String mxResponse;
+    private int numberOfSuccessfulBatches;
 
     private CommonDataHolder() {
         customerId = "";
@@ -224,5 +225,13 @@ public class CommonDataHolder {
 
     public String getMxResponse() {
         return mxResponse;
+    }
+
+    public void setNumberOfSuccessfulBatches(int numberOfSuccessfulBatches) {
+        this.numberOfSuccessfulBatches = numberOfSuccessfulBatches;
+    }
+
+    public int getNumberOfSuccessfulBatches() {
+        return numberOfSuccessfulBatches;
     }
 }

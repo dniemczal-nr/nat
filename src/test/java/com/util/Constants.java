@@ -4,6 +4,7 @@ public class Constants {
 
     public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
+    public static final int BATCHWATCH_TIMEOUT_SECONDS = 1200;
     public static final String appPortKey = "application.port";
     public static final String appTestEnvironmentKey = "application.environment";
     public static final String sAppHostname = "ui-lb.qa3.ispfb.fs.caws.local";
