@@ -24,6 +24,9 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
 
     @FindBy(xpath = "(//td[contains(@class, 'cell_DSTR_Edit_Txn_StartAction')]//a)[1]")
     private WebElement editFirstStartingActionButton;
+
+    @FindBy(xpath = "(//td[contains(@class, 'cell_DSTR_Edit_Txn_CompleteAction')]//a)[1]")
+    private WebElement editFirstCompletingActionButton;
     @FindBy(xpath = "//tr[contains(@id, 'DISC_step2_AddressListrow0')]//label")
     private WebElement addressCheckbox;
 
@@ -47,6 +50,10 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
 
     public void clickEditFirstStartingActionButton() {
         waits.waitForElementToBeClickableAndClick(editFirstStartingActionButton);
+    }
+
+    public void clickEditFirstCompletingActionButton() {
+        waits.waitForElementToBeClickableAndClick(editFirstCompletingActionButton);
     }
 
     public boolean isAddressAdded() {

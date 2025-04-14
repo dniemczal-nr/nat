@@ -52,16 +52,22 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @When("^I click on first edit disclosure action button on Fintrac STR Home Page$")
-    public void iClickOnFirstEditDisclosureActionButtonOnFintracStrHomePage() {
+    @When("^I click on first unlocked edit disclosure action button on Fintrac STR Home Page$")
+    public void iClickOnFirstUnlockedEditDisclosureActionButtonOnFintracStrHomePage() {
         fintracStrHomePage = FintracStrHomePage.initFintracStrHomePage();
-        fintracStrHomePage.clickFirstEditDisclosureActionButton();
+        fintracStrHomePage.clickFirstUnlockedEditDisclosureActionButton();
     }
 
     @When("^I click on first edit starting action for transaction on Disclosure Details Page$")
     public void iClickOnFirstEditStartingActionForTransactionOnDisclosureDetailsPage() {
         disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
         disclosureDetailsPage.clickEditFirstStartingActionButton();
+    }
+
+    @When("^I click on first edit completing action for transaction on Disclosure Details Page$")
+    public void iClickOnFirstEditCompletingActionForTransactionOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickEditFirstCompletingActionButton();
     }
 
     @Then("^I see at least: \"(.*)\" rows in All Alerts section$")
