@@ -77,6 +77,26 @@ public class TestFilesStepDefs {
         remoteServerOperations.checkifConfigIsDeployed();
     }
 
+    @Then("I check if kafka processes are present on Batch$")
+    public void iCheckIfKafkaProcessesArePresentNnBatch() throws JSchException {
+        remoteServerOperations.checkifKafkaWorks();
+    }
+
+    @Then("I check if IGS processes are present on Batch$")
+    public void iCheckIfIgsProcessesArePresentNnBatch() throws JSchException {
+        remoteServerOperations.checkifIgsWorks();
+    }
+
+    @Then("I check if pulsar processes are present on Batch$")
+    public void iCheckIfPulsarProcessesArePresentNnBatch() throws JSchException {
+        remoteServerOperations.checkifNPulsarWorks();
+    }
+
+    @Then("I check if norkom processes are present on Batch$")
+    public void iCheckIfNorkomProcessesArePresentNnBatch() throws JSchException {
+        remoteServerOperations.checkifNorkomWorks();
+    }
+
     @Then("I check if .ear files are deployed on \\\"([^\\\"]*)\\\" host$")
     public void iCheckIfRarFilesAreDeployedOn(String host) throws JSchException {
         remoteServerOperations.checkWlmShared(host);

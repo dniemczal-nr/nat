@@ -175,6 +175,166 @@ public class RemoteServerOperations {
         }
     }
 
+    public Boolean checkifIgsWorks() throws JSchException {
+        setConnection(Config.getAppServerUserName(),
+                Config.getBatchServerHost(1), Integer.parseInt(Config.getAppServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(1));
+        try {
+            sftpChannel = (ChannelSftp) session.openChannel("sftp");
+            sftpChannel.connect();
+            logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+
+            channelExec.setCommand("ps -ef | grep 'NetReveal_IGS_1' | wc -l\n");
+            BufferedReader reader = new BufferedReader(new InputStreamReader(channelExec.getInputStream()));
+            channelExec.connect();
+            String line = reader.readLine();
+            if (line != null) {
+                if (line.length() > 0) {
+
+                    if (line.contains("4")) {
+                        return true;
+                    }
+                    return false;
+                }
+            }
+        } catch (JSchException | IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (channelExec != null) {
+                channelExec.disconnect();
+            }
+            if (sftpChannel != null) {
+                sftpChannel.disconnect();
+            }
+        }
+        return null;
+    }
+
+    public Boolean checkifNPulsarWorks() throws JSchException {
+        setConnection(Config.getAppServerUserName(),
+                Config.getBatchServerHost(1), Integer.parseInt(Config.getAppServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(1));
+        try {
+            sftpChannel = (ChannelSftp) session.openChannel("sftp");
+            sftpChannel.connect();
+            logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+
+            channelExec.setCommand("ps -ef | grep 'pulsar' | wc -l\n");
+            BufferedReader reader = new BufferedReader(new InputStreamReader(channelExec.getInputStream()));
+            channelExec.connect();
+            String line = reader.readLine();
+            if (line != null) {
+                if (line.length() > 0) {
+
+                    if (line.contains("16")) {
+                        return true;
+                    }
+                    return false;
+                }
+            }
+        } catch (JSchException | IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (channelExec != null) {
+                channelExec.disconnect();
+            }
+            if (sftpChannel != null) {
+                sftpChannel.disconnect();
+            }
+        }
+        return null;
+    }
+
+    public Boolean checkifKafkaWorks() throws JSchException {
+        setConnection(Config.getAppServerUserName(),
+                Config.getBatchServerHost(1), Integer.parseInt(Config.getAppServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(1));
+        try {
+            sftpChannel = (ChannelSftp) session.openChannel("sftp");
+            sftpChannel.connect();
+            logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+
+            channelExec.setCommand("ps -ef | grep 'kafka' | wc -l\n");
+            BufferedReader reader = new BufferedReader(new InputStreamReader(channelExec.getInputStream()));
+            channelExec.connect();
+            String line = reader.readLine();
+            if (line != null) {
+                if (line.length() > 0) {
+
+                    if (line.contains("4")) {
+                        return true;
+                    }
+                    return false;
+                }
+            }
+        } catch (JSchException | IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (channelExec != null) {
+                channelExec.disconnect();
+            }
+            if (sftpChannel != null) {
+                sftpChannel.disconnect();
+            }
+        }
+        return null;
+    }
+
+    public Boolean checkifNorkomWorks() throws JSchException {
+        setConnection(Config.getAppServerUserName(),
+                Config.getBatchServerHost(1), Integer.parseInt(Config.getAppServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(1));
+        try {
+            sftpChannel = (ChannelSftp) session.openChannel("sftp");
+            sftpChannel.connect();
+            logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+
+            channelExec.setCommand("ps -ef | grep 'norkom' | wc -l\n");
+            BufferedReader reader = new BufferedReader(new InputStreamReader(channelExec.getInputStream()));
+            channelExec.connect();
+            String line = reader.readLine();
+            if (line != null) {
+                if (line.length() > 0) {
+
+                    if (line.contains("3")) {
+                        return true;
+                    }
+                    return false;
+                }
+            }
+        } catch (JSchException | IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (channelExec != null) {
+                channelExec.disconnect();
+            }
+            if (sftpChannel != null) {
+                sftpChannel.disconnect();
+            }
+        }
+        return null;
+    }
+
     public Boolean checkifConfigIsDeployed() throws JSchException {
         setConnection(Config.getAppServerUserName(),
                 Config.getAppServerHost(), Integer.parseInt(Config.getAppServerPort()),
