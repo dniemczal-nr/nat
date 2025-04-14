@@ -21,9 +21,9 @@ Feature: 05 TF Alert IC Workflows - 005 - Assign to me a new TF alert (mass acti
       | Status          | New                   |
     And I click on Assign To Me link on the All Alerts Page
     Then I assert that Alert status is "Assigned"
-    And I assert TF alert is last updated by "0100871_tf_l1_analyst_maker"
-    And I assert TF alert is assigned to "0100871_tf_l1_analyst_maker"
-    And I assert TF alert is assigned by "0100871_tf_l1_analyst_maker"
+    And I assert TF alert is last updated by "0100871TF L1 Analyst Maker"
+    And I assert TF alert is assigned to "0100871TF L1 Analyst Maker"
+    And I assert TF alert is assigned by "0100871TF L1 Analyst Maker"
     And I assert audit log contains the following entries
       |                      |
       | Assign to me         |
