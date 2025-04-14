@@ -24,6 +24,8 @@ Feature: Project Specific - 403 - SOF/SOW - Recommend to Pass
     And I select the first not locked alert on All Alerts Page
     When I select key action "Assign" on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I logout from application
+    And I open NetReveal Environment
 
   Scenario Outline: EDD - 403 - CDD SOF/SOW - Recommend to Pass
     When I log into NetReveal as "<user>"
