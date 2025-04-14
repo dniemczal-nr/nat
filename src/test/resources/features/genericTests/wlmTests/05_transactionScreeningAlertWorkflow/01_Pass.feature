@@ -7,6 +7,7 @@
 @WlmTsAlerts
 @01_Pass
 @QuickRegressionAlerts
+  @WIP
 
 Feature: WLM - TS - 001 - Alert - Pass key action
 
@@ -21,6 +22,8 @@ Feature: WLM - TS - 001 - Alert - Pass key action
     And I select today date for field: "WLMRB_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM"
     And I click element by id: "Search_spanicon"
     And I enter value: "<status>" to text field with title: "Consolidated Status"
+    And I click element by class "ALERT_DATETIME sorting ui-state-default"
+    And I click element by class "ALERT_DATETIME sorting ui-state-default sorting_asc"
     And I select the first not locked Transaction on Alerted RT Transactions
     And I select the first not locked "<status>" alert on Alerted RT Transactions
     And I select key action "Pass" and reason "True Positive" on RBI Alert Details Page

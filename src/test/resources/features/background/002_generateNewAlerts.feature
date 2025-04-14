@@ -2,7 +2,7 @@
 
 @Background
 @GenerateNewAlerts
-@QuickRegressionAlerts
+#@QuickRegressionAlerts
 
 Feature: QA Data - Generate Alerts
 

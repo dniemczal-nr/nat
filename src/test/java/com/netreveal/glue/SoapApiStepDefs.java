@@ -41,7 +41,7 @@ public class SoapApiStepDefs {
             // Send the SOAP message and receive the response
             SOAPMessage soapResponse = soapConnection.call(soapMessage, url);
 
-            assertThat(containsTradeFinance(soapMessage)).isTrue();
+            assertThat(containsTradeFinance(soapResponse)).isTrue();
 
             // Close the connection
             soapConnection.close();
@@ -80,7 +80,7 @@ public class SoapApiStepDefs {
             ByteArrayOutputStream stream = new ByteArrayOutputStream();
             soapResponse.writeTo(stream);
             String message = new String(stream.toByteArray(), "utf-8");
-
+            System.out.println(message);
             // Check if the message contains the target string
             return message.contains("TRADE_FINANCE");
         } catch (Exception e) {

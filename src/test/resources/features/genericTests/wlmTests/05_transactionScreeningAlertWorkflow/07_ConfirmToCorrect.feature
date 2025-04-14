@@ -22,6 +22,8 @@ Feature: WLM - TS - 007 - Alert - Confirm to Correct action
     And I wait for end of the processing
     And I click element by id: "Search_spanicon"
     And I enter value: "<status>" to text field with title: "Consolidated Status"
+    And I click element by class "ALERT_DATETIME sorting ui-state-default"
+    And I click element by class "ALERT_DATETIME sorting ui-state-default sorting_asc"
     And I select the first not locked Transaction on Alerted RT Transactions
     And I select the first not locked "<status>" alert on Alerted RT Transactions
     And I select key action "Fail" and reason "Not mentioned" on RBI Alert Details Page
