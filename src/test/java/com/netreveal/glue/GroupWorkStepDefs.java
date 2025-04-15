@@ -2555,4 +2555,10 @@ public class GroupWorkStepDefs {
                 alertDetailsManualPage.isButtonGreyedOut(id)
         ).isFalse();
     }
+
+    @When("^I open first Alert on Transaction Worklist Page$")
+    public void iOpenFirstTransactionOnTransactionWorklistPage() {
+        TransactionWorklistPage transactionWorklistPage = new TransactionWorklistPage();
+        transactionWorklistPage.openTransaction();
+    }
 }

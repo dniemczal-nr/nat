@@ -2,10 +2,7 @@ package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.TransactionWorklist;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -196,6 +193,20 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(labelPath)));
         if (utils.isElementPresent(processingField)) {
             wait.until(ExpectedConditions.invisibilityOf(processingField));
+        }
+    }
+
+    public void openTransaction() {
+        boolean found = false;
+        int row = 1;
+        while (!found) {
+            try {
+                String path = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[" + row + "]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                found = true;
+            } catch (StaleElementReferenceException e) {
+                // catch exception and retry without message
+            }
         }
     }
 
