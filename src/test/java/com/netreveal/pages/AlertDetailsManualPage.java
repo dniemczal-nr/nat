@@ -3090,6 +3090,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return keyActions.isEmpty();
     }
 
+    public boolean isButtonGreyedOut(String buttonName) {
+        List<WebElement> buttons = driver.findElements(By.tagName("a"));
+        for (WebElement button : buttons) {
+            if (button.getText().equals(buttonName) && button.getAttribute("class").contains("disabledButton")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public String getLastUpdatedUser() {
         return lastUpdatedBy.getText();
     }
