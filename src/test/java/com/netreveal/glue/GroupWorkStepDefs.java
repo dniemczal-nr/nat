@@ -2539,4 +2539,20 @@ public class GroupWorkStepDefs {
                 alertDetailsManualPage.isKeyActionAbsentOrNotClickable(keyAction)
         ).isTrue();
     }
+
+    @Then("^I assert that button with name: \"(.*)\" is greyed out")
+    public void iAssertThatSaveButtonIsGreyedOut(String buttonName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(
+                alertDetailsManualPage.isButtonGreyedOut(buttonName)
+        ).isTrue();
+    }
+
+    @Then("^I assert that save button with id: \"(.*)\" is not greyed out")
+    public void iAssertThatSaveButtonIsNotGreyedOut(String id) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(
+                alertDetailsManualPage.isButtonGreyedOut(id)
+        ).isFalse();
+    }
 }
