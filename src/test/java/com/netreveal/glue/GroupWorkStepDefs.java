@@ -120,8 +120,6 @@ public class GroupWorkStepDefs {
         transactionWorklist.applyFiltersToTransactionWorklist(list);
     }
 
-
-
     @When("I apply the following filters in Related Cases view on Case Details Page:")
     public void iApplyTheFollowingFiltersInRelatedCasesViewOnCaseDetailsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
