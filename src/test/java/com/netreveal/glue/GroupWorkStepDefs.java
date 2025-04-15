@@ -101,12 +101,26 @@ public class GroupWorkStepDefs {
         allAlertsPage.applyFiltersToWlmResultView(list);
     }
 
+    @When("^I apply the following search criteria on Transaction Worklist Page:$")
+    public void iApplyTheFollowingCriteriaTransactionWorklist(DataTable dataTable) {
+        transactionWorklist = TransactionWorklistPage.initTransactionWorklistPage();
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        transactionWorklist = TransactionWorklistPage.initTransactionWorklistPage();
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllTransactions(list);
+        transactionWorklist = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklist.applyCriteriaToTransactionWorklist(simpleSupport.getAllTransactions(), list);
+        transactionWorklist.clickSearch();
+    }
+
     @When("^I apply the following filters on Transaction Worklist Page:$")
     public void iApplyTheFollowingFiltersTransactionWorklist(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         transactionWorklist = TransactionWorklistPage.initTransactionWorklistPage();
         transactionWorklist.applyFiltersToTransactionWorklist(list);
     }
+
+
 
     @When("I apply the following filters in Related Cases view on Case Details Page:")
     public void iApplyTheFollowingFiltersInRelatedCasesViewOnCaseDetailsPage(DataTable dataTable) {
@@ -1238,7 +1252,7 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.resetResultView();
         allAlertsPage.iMaximiseLinkedToSection();
-        allAlertsPage.searchRememberedAlert();
+        allAlertsPage.searchRememberedAlertByMessageId();
         allAlertsPage.clickSearch();
     }
 

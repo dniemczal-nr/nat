@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.pages.TransactionWorklist;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
@@ -36,8 +37,24 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
     private WebElement processingField;
 
+    @FindBy(xpath = "//input[@id='WLM_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM']")
+    private WebElement dateFrom;
+
+    @FindBy(xpath = "//*[@id='WLM_TransactionWorklist_Parameters__ALERT_ASSIGNED_FLAG']")
+    private WebElement assignedToField;
+
+    @FindBy(xpath = "//*[@id='WLM_TransactionWorklist_Parameters__ACTIVE_ALERT_FLAG']")
+    private WebElement activeFlag;
+
+    @FindBy(xpath = "//*[@id='outerSectionWLM_TransactionWorklist_Parameters']")
+    private WebElement sectionName;
 
 
+
+
+    public WebElement getDateFrom() {
+        return dateFrom;
+    }
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -46,14 +63,64 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         }
     }
 
+    public void iMaximiseSection() throws Throwable {
+        waits.waitForElementVisibility(sectionName);
+        if (sectionName.getText().equals("Transaction Worklist Parameters")) {
+            WebElement minMaxButton = sectionName.findElement(By.className("minMaxButton"));
+            if (minMaxButton.getAttribute("title").contains("Maximise")) {
+                minMaxButton.click();
+            }
+        }
+    }
+
+
     public void resetResultView() {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
     }
 
+    public void applyCriteriaToTransactionWorklist(TransactionWorklist allTransactions, List<Map<String, String>> mapList) {
+        resetResultView();
+        WebElement sectionToExpand = driver.findElement(By.xpath("//span[contains(@class,'minMaxButton ab-collapse collapsed')]"));
+        sectionToExpand.click();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+
+            if (value != null) {
+                System.out.println("Field: " + field + ", Value: " + value);
+                switch (field) {
+                    case "Assigned":
+                        waits.waitForElementVisibility(assignedToField);
+                        utils.chooseValueFromSelectDropdown(assignedToField, allTransactions.getAssigned());
+                        break;
+                    case "Active":
+                        waits.waitForElementVisibility(activeFlag);
+                        utils.chooseValueFromSelectDropdown(activeFlag, allTransactions.getActiveInactive());
+                        break;
+                    case "Date From":
+                        waits.waitForElementVisibility(dateFrom);
+                        if (dateFrom != null && allTransactions.getDateFrom() != null) {
+                            dateFrom.clear();
+                            dateFrom.sendKeys(allTransactions.getDateFrom());
+                        } else {
+                            logger.error("'Date From' WebElement or Value is null.");
+                        }
+                        break;
+                    default:
+                        logger.info("\"" + field + "\"" + " - SUCH CRITERIA IS NOT IMPLEMENTED");
+                        break;
+                }
+            } else {
+                logger.error("Value is null.");
+                return;
+            }
+        }
+    }
+
     public void applyFiltersToTransactionWorklist(List<Map<String, String>> mapList) {
-        /* resetResultView(); */
+        resetResultView();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
