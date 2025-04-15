@@ -126,6 +126,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public void applyFiltersToTransactionWorklist(List<Map<String, String>> mapList) {
         Utils utils = new Utils();
         resetResultView();
+        WebElement sectionToExpand = driver.findElement(By.xpath("//span[contains(@class,'minMaxButton ab-collapse collapsed')]"));
+        sectionToExpand.click();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
