@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.Utils;
 import com.netreveal.support.pages.TransactionWorklist;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
@@ -36,6 +37,12 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     @FindBy(xpath = "//input[@id='WLM_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM']")
     private WebElement dateFrom;
+
+    @FindBy(xpath = "//input[@id='SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable_WLM_SelectedTransactions_AlertDateTime_filterCell_0']")
+    private WebElement dateFromFilter;
+
+    @FindBy(xpath = "//input[@id='SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable_WLM_SelectedTransactions_AlertDateTime_filterCell_1']")
+    private WebElement dateToFilter;
 
     @FindBy(xpath = "//*[@id='WLM_TransactionWorklist_Parameters__ALERT_ASSIGNED_FLAG']")
     private WebElement assignedToField;
@@ -117,6 +124,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void applyFiltersToTransactionWorklist(List<Map<String, String>> mapList) {
+        Utils utils = new Utils();
         resetResultView();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
@@ -133,9 +141,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                             messageIdInput.sendKeys(Keys.ENTER);
                         }
                         break;
-
                     default:
-                        logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
+                        utils.filterResultsByColumnAndValue(field, value);
                         break;
                 }
             }
