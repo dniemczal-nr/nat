@@ -778,7 +778,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void openFirstNotLockedAlert() {
-        resetResultView();
         goToNextPageIfNotLockedAlertIsNotPresent();
         waits.waitForProcessingToFinish(processingTable);
         utils.scrollPageDown();

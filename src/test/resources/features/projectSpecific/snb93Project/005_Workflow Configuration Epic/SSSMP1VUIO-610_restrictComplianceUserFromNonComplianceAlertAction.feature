@@ -16,7 +16,6 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     When I log into NetReveal as "compliance_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/11/2024 |
