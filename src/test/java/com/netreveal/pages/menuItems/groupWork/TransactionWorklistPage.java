@@ -224,12 +224,23 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         while (!found) {
             try {
                 String path = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[" + row + "]";
-                waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                WebDriverWait wait = new WebDriverWait(driver, 10);
+                By locator = By.xpath(path);
+
+                // Add this line to wait until the element is clickable
+                wait.until(ExpectedConditions.elementToBeClickable(locator));
+
+                try {
+                    waits.waitForElementToBeClickableAndClick(locator);
+                } catch (ElementClickInterceptedException e) {
+                    WebElement element = driver.findElement(locator);
+                    ((JavascriptExecutor)driver).executeScript("arguments[0].click();", element);
+                }
+
                 found = true;
             } catch (StaleElementReferenceException e) {
                 // catch exception and retry without message
             }
         }
     }
-
 }
