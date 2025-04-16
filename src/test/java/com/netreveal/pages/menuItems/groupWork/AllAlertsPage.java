@@ -588,7 +588,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectColumnToBeVisible(String column) {
         clickColumnIfNotSelectedOnPlusMinusDropdown(column);
-        clickColumnOnPlusMinusDropdown(column);
         String labelPath = "//div[text()=\"" + column + "\"]";
         WebElement columnLabel = driver.findElement(By.xpath(labelPath));
         waits.waitForElementVisibility(columnLabel);
