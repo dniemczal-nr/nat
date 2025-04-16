@@ -14,12 +14,12 @@ Feature: SSSMP1VUIO-96-Workflow Action Compliance Request Release
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value    |
+      | Alert ID        | <alerts> |
+      | Active/Inactive | Active   |
+      | Status          | New      |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     #Checking Investigator wizard screen
     And I select key action type: "Assign"

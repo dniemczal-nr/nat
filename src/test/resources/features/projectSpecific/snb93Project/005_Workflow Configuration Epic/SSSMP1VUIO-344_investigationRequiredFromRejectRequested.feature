@@ -15,13 +15,13 @@ Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/11/2024 |
+      | Alert ID        | %W%        |
+      | Active/Inactive | Active     |
+      | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
       #MAKING ASSIGN ACTION ON ALERT

@@ -14,11 +14,12 @@ Feature: SSSMP1VUIO-612-Workflow Action Assign to me
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value    |
+      | Alert ID        | <alerts> |
+      | Active/Inactive | Active   |
+      | Status          | New      |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Status" column with "New" value
     And I click on Assign To Me link on the All Alerts Page
     And I assert that Alert status is "Under Investigation"
     #Check audit log

@@ -21,7 +21,6 @@ Feature: SSSMP1VUIO-97 New action: Compliance Investigation Required from Releas
       | Active/Inactive | Active     |
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute Assign to Under Investigation action
     And I select key action type: "Assign"
