@@ -127,7 +127,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public void applyFiltersToTransactionWorklist(List<Map<String, String>> mapList) {
         resetResultView();
-
         Utils utils = new Utils();
         WebElement sectionToExpand = driver.findElement(By.xpath("//span[contains(@class,'minMaxButton ab-collapse')]"));
         boolean isCollapsed = sectionToExpand.getAttribute("class").contains("collapsed");
@@ -140,25 +139,20 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             String field = aList.get("field");
             String value = aList.get("value");
 
-            WebDriverWait wait = new WebDriverWait(driver, 20); // wait instance
-
             if (value != null) {
                 switch (field) {
                     case "Message Id":
-                        // Wait for the element to be clickable OR visible
-                        wait.until(ExpectedConditions.or(
-                                ExpectedConditions.elementToBeClickable(messageIdInput),
-                                ExpectedConditions.visibilityOf(messageIdInput)
-                        ));
+                        WebDriverWait wait = new WebDriverWait(driver, 20);
 
-                        if (value.equals("remembered")) {
-                            messageIdInput.sendKeys(scenarioDataContainer.getValue("messageId"));
-                            messageIdInput.sendKeys(Keys.ENTER);
-                        } else {
-                            messageIdInput.sendKeys(value);
-                            messageIdInput.sendKeys(Keys.ENTER);
-                        }
+                        // Wait for the element to be visible and enabled
+                        wait.until(ExpectedConditions.visibilityOf(messageIdInput));
+                        wait.until(ExpectedConditions.elementToBeClickable(messageIdInput));
+
+                        // Use JavaScript to set the value
+                        ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", messageIdInput, value);
+                        messageIdInput.sendKeys(Keys.ENTER);
                         break;
+
                     default:
                         utils.filterResultsByColumnAndValue(field, value);
                         break;
