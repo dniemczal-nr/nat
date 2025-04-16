@@ -60,7 +60,7 @@ public final class WlmBackendStepDefs {
                 increased = true;
                 break;
             }
-            waits.wait(100l);
+            waits.waitForSeconds("1");
         }
         Assertions.assertTrue(increased, String.format(
                 "The number of successful batches has not increased by at least %s within %d seconds.",
