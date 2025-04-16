@@ -140,13 +140,16 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             String field = aList.get("field");
             String value = aList.get("value");
 
-            WebDriverWait wait = new WebDriverWait(driver, 20);
+            WebDriverWait wait = new WebDriverWait(driver, 20); // wait instance
 
             if (value != null) {
                 switch (field) {
                     case "Message Id":
-                        // Wait until the element is clickable
-                        wait.until(ExpectedConditions.elementToBeClickable(messageIdInput));
+                        // Wait for the element to be clickable OR visible
+                        wait.until(ExpectedConditions.or(
+                                ExpectedConditions.elementToBeClickable(messageIdInput),
+                                ExpectedConditions.visibilityOf(messageIdInput)
+                        ));
 
                         if (value.equals("remembered")) {
                             messageIdInput.sendKeys(scenarioDataContainer.getValue("messageId"));
