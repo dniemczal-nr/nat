@@ -185,12 +185,13 @@ public class GroupWorkStepDefs {
     }
 
     @Then("^I add the \"(.*)\" column to the result section on Transaction Worklist if not visible$")
-    public void iAddTheColumnToTheResultSectionOnTransactionWorklistIfNotVisible(String column) {
+    public void iAddTheColumnToTheResultSectionOnTransactionWorklistIfNotVisible(String column) throws InterruptedException {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         if (!allAlertsPage.isColumnVisible(column)) {
             allAlertsPage.selectColumnToBeVisible(column);
         }
         assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
+        Thread.sleep(1000 * Integer.parseInt(String.valueOf(5)));
     }
 
     @Then("^I add the \"(.*)\" column to the result section on all alerts if not visible$")
