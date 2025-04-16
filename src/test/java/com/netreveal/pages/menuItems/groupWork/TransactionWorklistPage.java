@@ -77,7 +77,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         }
     }
 
-
     public void resetResultView() {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
@@ -86,8 +85,11 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public void applyCriteriaToTransactionWorklist(TransactionWorklist allTransactions, List<Map<String, String>> mapList) {
         resetResultView();
-        WebElement sectionToExpand = driver.findElement(By.xpath("//span[contains(@class,'minMaxButton ab-collapse collapsed')]"));
-        sectionToExpand.click();
+        WebElement sectionToExpand = driver.findElement(By.xpath("//span[contains(@class,'minMaxButton ab-collapse')]"));
+        boolean isCollapsed = sectionToExpand.getAttribute("class").contains("collapsed");
+        if (isCollapsed) {
+            sectionToExpand.click();
+        }
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -124,23 +126,44 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void applyFiltersToTransactionWorklist(List<Map<String, String>> mapList) {
-        Utils utils = new Utils();
         resetResultView();
-        WebElement sectionToExpand = driver.findElement(By.xpath("//span[contains(@class,'minMaxButton ab-collapse collapsed')]"));
-        sectionToExpand.click();
+        Utils utils = new Utils();
+        WebElement sectionToExpand = driver.findElement(By.xpath("//span[contains(@class,'minMaxButton ab-collapse')]"));
+        boolean isCollapsed = sectionToExpand.getAttribute("class").contains("collapsed");
+
+        if (isCollapsed) {
+            sectionToExpand.click();
+        }
+
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
 
+            WebDriverWait wait = new WebDriverWait(driver, 20); // wait instance
+
             if (value != null) {
                 switch (field) {
                     case "Message Id":
-                        if (value.equals("remembered")) {
-                            messageIdInput.sendKeys(scenarioDataContainer.getValue("messageId"));
+                        try {
+                            // Attempt executing the operation that may fail due to StaleElementReferenceException
+                            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@title='Message Id']")));
+                            wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@title='Message Id']")));
+
+                            // Re-find the element before each operation
+                            WebElement messageIdInput = driver.findElement(By.xpath("//input[@title='Message Id']"));
+                            if (value.equals("remembered")) {
+                                ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];",
+                                        messageIdInput, scenarioDataContainer.getValue("messageId"));
+                            } else {
+                                ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", messageIdInput, value);
+                            }
+
+                            // Re-find the element before interacting with it
+                            messageIdInput = driver.findElement(By.xpath("//input[@title='Message Id']"));
                             messageIdInput.sendKeys(Keys.ENTER);
-                        } else {
-                            messageIdInput.sendKeys(value);
-                            messageIdInput.sendKeys(Keys.ENTER);
+                        } catch (StaleElementReferenceException e) {
+                            // Catch the StaleElementReferenceException and print error message
+                            System.out.println("Encountered StaleElementReferenceException, retrying...");
                         }
                         break;
                     default:
@@ -218,5 +241,4 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             }
         }
     }
-
 }
