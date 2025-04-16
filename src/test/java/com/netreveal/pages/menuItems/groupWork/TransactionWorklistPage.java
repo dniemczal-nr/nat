@@ -77,7 +77,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         }
     }
 
-
     public void resetResultView() {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
@@ -86,8 +85,11 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public void applyCriteriaToTransactionWorklist(TransactionWorklist allTransactions, List<Map<String, String>> mapList) {
         resetResultView();
-        WebElement sectionToExpand = driver.findElement(By.xpath("//span[contains(@class,'minMaxButton ab-collapse collapsed')]"));
-        sectionToExpand.click();
+        WebElement sectionToExpand = driver.findElement(By.xpath("//span[contains(@class,'minMaxButton ab-collapse')]"));
+        boolean isCollapsed = sectionToExpand.getAttribute("class").contains("collapsed");
+        if (isCollapsed) {
+            sectionToExpand.click();
+        }
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -124,10 +126,13 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void applyFiltersToTransactionWorklist(List<Map<String, String>> mapList) {
-        Utils utils = new Utils();
         resetResultView();
-        WebElement sectionToExpand = driver.findElement(By.xpath("//span[contains(@class,'minMaxButton ab-collapse collapsed')]"));
-        sectionToExpand.click();
+        Utils utils = new Utils();
+        WebElement sectionToExpand = driver.findElement(By.xpath("//span[contains(@class,'minMaxButton ab-collapse')]"));
+        boolean isCollapsed = sectionToExpand.getAttribute("class").contains("collapsed");
+        if (isCollapsed) {
+            sectionToExpand.click();
+        }
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
