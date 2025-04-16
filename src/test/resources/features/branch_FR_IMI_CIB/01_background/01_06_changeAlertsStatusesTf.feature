@@ -30,7 +30,7 @@ Feature: 01 Background - 06 - Change Transaction Filtering Alert Statuses
       | S_WLM_WL_032 |
       | S_WLM_WL_070 |
       | S_WLM_WL_094 |
-      # | S_WLM_WL_016 |
+      # | S_WLM_WL_016 | # Linked
       | S_WLM_WL_101 |
       | S_WLM_WL_054 |
       | S_WLM_WL_077 |
