@@ -13,6 +13,9 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
     @FindBy(xpath = "(//td[contains(@class, 'BATCH_NAME')]//a)[1]")
     private WebElement firstAvailableBatch;
 
+    @FindBy(xpath = "//input[contains(@title,'Start Date From')]")
+    private WebElement startFromDateInput;
+
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')][1]/a")
     private WebElement firstMatchingAlertIdentifierSubject;
 
@@ -34,5 +37,12 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
             logger.info("Different datasource used");
             return false;
         }
+    }
+
+    public void setTodaysDateInStartFromDateInput() {
+        waits.waitForElementToBeClickable(startFromDateInput);
+        startFromDateInput.click();
+        startFromDateInput.clear();
+        startFromDateInput.sendKeys(utils.getCurrentDateFormatted("dd/MM/YYYY"));
     }
 }

@@ -10,6 +10,8 @@
 @MBv9-938
 @MBv9-1147
 @MBv9-1370
+  # Zephyr
+@MBV9-1364
 
 Feature: Regression testing WLM
 
@@ -118,6 +120,8 @@ Feature: Regression testing WLM
       # 52_SWIFT_Country_iso
       | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
 
+    # TO DO Implementing customer incrementation for UI
+
   @MetroBaseRegression_WLM_Action
     @MetroBatchLoading
     @MetroBatchLoading_WLM
@@ -175,7 +179,7 @@ Feature: Regression testing WLM
 
     # TO DO
 
-  @test2
+  @MetroBaseRegression_WLM_Action
   Scenario Outline: Sending SWIFT messages
     When I send xml RT messages via REST API from file "<fileName>" and store Response Info
     And I assert that there is a hit or not hit "<response>" in response after sending WLM message
@@ -247,7 +251,6 @@ Feature: Regression testing WLM
       # Delta Subject Name and DOB against InternalList
       | admin | TA-1370-001 |
 
-    # TO DO : fix issue with SWIFT messages
 
   @MetroBaseRegression_WLM_Validation
   Scenario Outline: Batchwatch - validation
@@ -255,6 +258,7 @@ Feature: Regression testing WLM
     And I am on Main Menu
     And I open menu item: "Group Work->All Screening Batches"
     And I select value: "<dataSource>" from tokenized list with name: "WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_ActiveWLMBatchesFilter_EimInt"
+    And I am sending today's date in Start From Date field on All Screening Batches Page
     And I click button with label: "Submit"
     And I filter results by "Batch name" column with "WLM_<batchFileName>" value
     And I click first available batch on All Screening Batches Page

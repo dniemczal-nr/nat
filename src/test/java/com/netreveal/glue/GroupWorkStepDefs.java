@@ -67,6 +67,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.resetResultView();
     }
 
+    @When("^I am sending today's date in Start From Date field on All Screening Batches Page$")
+    public void iAmSendingTodaysDateInStartFromDateFieldOnAllScreeningBatchesPage() {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        allScreeningBatchesPage.setTodaysDateInStartFromDateInput();
+    }
+
     @Then("^I assert that Matching Alerts table is empty on All Alerts Page$")
     public void iAssertThatMatchingAlertsTableIsEmptyOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();

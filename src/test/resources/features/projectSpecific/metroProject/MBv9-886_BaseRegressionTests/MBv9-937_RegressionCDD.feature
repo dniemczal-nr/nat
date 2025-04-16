@@ -11,6 +11,8 @@
 @MBv9-937
 @MBv9-1149
 @MBv9-1372
+  # Zephyr
+@MBV9-1205
 
 Feature: Regression testing CDD
 
@@ -131,8 +133,6 @@ Feature: Regression testing CDD
       | admin | Customer_MBv9-937.txt |
 
   @MetroBaseRegression_CDD_Action
-    @MetroBatchLoading
-    @MetroBatchLoading_CDD
     @MetroBatchLoading_CDD_BaseRegression
     @MetroBaseRegression_CDD_CustLoading
   Scenario Outline: Batch Rescore
