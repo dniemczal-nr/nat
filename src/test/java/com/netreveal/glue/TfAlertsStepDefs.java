@@ -1,19 +1,17 @@
 package com.netreveal.glue;
 
-import static com.google.common.truth.Truth.assertThat;
-
 import com.netreveal.pages.alert.WlmRtAlertDetailsSwiftEimIntDetailsSection;
 import com.netreveal.pages.alert.WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection;
 import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.helperRecords.AuditLogEntry;
-
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.util.List;
+
+import static com.google.common.truth.Truth.assertThat;
 
 public class TfAlertsStepDefs {
     private final Logger logger = LogManager.getLogger();
@@ -51,7 +49,7 @@ public class TfAlertsStepDefs {
                 WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage();
         logger.info("Expected assigned by: {}", assignedBy);
         logger.info("Actual assigned by: {}", wlmRtAlertDetailsSwiftEimInt.getAssignedTo());
-        assertThat(wlmRtAlertDetailsSwiftEimInt.getAssignedTo()).isEqualTo(assignedBy);
+        assertThat(wlmRtAlertDetailsSwiftEimInt.getAssignedBy()).isEqualTo(assignedBy);
     }
 
     @Then("^I assert TF alert is assigned to \"([^\"]*)\" if was unassigned$")

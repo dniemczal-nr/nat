@@ -16,13 +16,11 @@ import java.util.List;
 public class WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection
         extends CommonNetRevealPage<WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection> {
     private static final Logger logger;
-    private static final Utils utils;
-    private static final Waits waits;
+    private Utils utils;
+    private Waits waits;
 
     static {
         logger = LogManager.getLogger();
-        utils = new Utils();
-        waits = new Waits();
     }
 
     private AuditLogEntry[] auditLogEntries;
@@ -48,6 +46,7 @@ public class WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection
         // There are two elements but i'm going for the first one
         By locator = By.xpath(
                 "//*[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable_checkAll']");
+        waits = new Waits();
         waits.waitForElementToBeClickable(locator);
         WebElement allMatchesCheckbox =
                 driver.findElements(
@@ -56,6 +55,7 @@ public class WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection
                         .get(0);
         if (!allMatchesCheckbox.isSelected()) {
             logger.debug("Checkbox is not selected, selecting it");
+            utils = new Utils();
             utils.clickElement(allMatchesCheckbox);
         } else {
             logger.debug("Checkbox is already selected");
@@ -63,6 +63,7 @@ public class WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection
     }
 
     private void clickAuditLogTab() {
+        utils = new Utils();
         utils.clickElement(auditLogTab);
     }
 
@@ -76,6 +77,7 @@ public class WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection
         auditLogTab = driver.findElement(By.xpath("//a[text()='Audit Log']"));
         for (int i = 0; i < 3; i++) {
             try {
+                waits = new Waits();
                 logger.debug("Attempting to load audit log entries, attempt {}", i + 1);
                 // Wait for the audit log table to be present
                 waits.waitForElementVisibility(

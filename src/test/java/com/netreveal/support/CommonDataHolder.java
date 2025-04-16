@@ -29,7 +29,8 @@ public class CommonDataHolder {
     private HashMap<String, String> parsedFields;
     private String currentAlertId;
     private String mxResponse;
-    private int numberOfSuccessfulBatches;
+    private int setNumberOfSuccessfulBatches;
+    private boolean skipOutcome;
 
     private CommonDataHolder() {
         customerId = "";
@@ -228,10 +229,18 @@ public class CommonDataHolder {
     }
 
     public void setNumberOfSuccessfulBatches(int numberOfSuccessfulBatches) {
-        this.numberOfSuccessfulBatches = numberOfSuccessfulBatches;
+        this.setNumberOfSuccessfulBatches = numberOfSuccessfulBatches;
     }
 
     public int getNumberOfSuccessfulBatches() {
-        return numberOfSuccessfulBatches;
+        return setNumberOfSuccessfulBatches;
+    }
+
+    public void setSkipOutcome(boolean skipOutcome) {
+        this.skipOutcome = skipOutcome;
+    }
+
+    public boolean isSkipOutcome() {
+        return skipOutcome;
     }
 }

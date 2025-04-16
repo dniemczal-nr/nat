@@ -15,6 +15,7 @@ import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
 import org.testng.Assert;
 
 import java.util.List;
@@ -771,8 +772,12 @@ public class GroupWorkStepDefs {
 
     @When("I click save in Outcome Window on Alert Details Page TF")
     public void iClickSaveInOutcomeWindowOnAlertDetailsPageTf() {
-        OutcomePage.initOutcomePage()
-                .clickSaveButtonTf();
+        if (!CommonDataHolder.getInstance().isSkipOutcome()) {
+            OutcomePage.initOutcomePage()
+                    .clickSaveButtonTf();
+        } else {
+            LogManager.getLogger().info("Skipping outcome saving");
+        }
     }
 
     @When("^I perform an Outcome action in Individual Score Details Section "
@@ -789,9 +794,14 @@ public class GroupWorkStepDefs {
 
     @When("^I select \"(.*)\" as Outcome in Outcome Window on Alert Details Page$")
     public void iSelectAsOutcomeInOutcomeWindowOnAlertDetailsPage(String outcome) {
-        OutcomePage
-                .initOutcomePage()
-                .selectOutcomeByText(outcome);
+        boolean skipOutcome = CommonDataHolder.getInstance().isSkipOutcome();
+        if (!skipOutcome) {
+            OutcomePage
+                    .initOutcomePage()
+                    .selectOutcomeByText(outcome);
+        } else {
+            LogManager.getLogger().info("Skipping Outcome selection");
+        }
     }
 
     @When("I select {string} as Outcome Details in Outcome Window on Alert Details Page")
@@ -2229,13 +2239,18 @@ public class GroupWorkStepDefs {
     
     @When("I fill and remember Comment on Alert Details Page TF")
     public void iFillAndRememberCommentOnAlertDetailsPageTf() {
-        utils = new Utils();
-        String comment = utils.getTextWithUniqueTimestamp("Test");
-        var scenarioDataContainer = ScenarioDataContainer.getInstance();
-        scenarioDataContainer.putValue("Comment", comment);
-        OutcomePage.initOutcomePage()
-                .fillCommentTf(comment)
-                .deselectAddToExclusion();
+        if (!CommonDataHolder.getInstance().isSkipOutcome()) {
+
+            utils = new Utils();
+            String comment = utils.getTextWithUniqueTimestamp("Test");
+            var scenarioDataContainer = ScenarioDataContainer.getInstance();
+            scenarioDataContainer.putValue("Comment", comment);
+            OutcomePage.initOutcomePage()
+                    .fillCommentTf(comment)
+                    .deselectAddToExclusion();
+        } else {
+            LogManager.getLogger().info("Skipping adding comment on outcome page");
+        }
     }
 
     @When("I fill and remember Comment on Alert Details Page and get next alert")

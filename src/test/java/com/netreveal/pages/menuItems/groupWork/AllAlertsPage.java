@@ -217,6 +217,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
+            logger.debug("Filling field: {}", field);
+            logger.debug("Value: {}", value);
             if (value != null) {
                 switch (field) {
                     case "Type/Sub-Type" -> {
@@ -984,7 +986,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void selectAssignToMeLink() {
         JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript("window.scrollBy(0,1000)", "");
-        waits.waitForElementToBeClickableAndClick(assignToMeLink);
+        try {
+            waits.waitForElementToBeClickableAndClick(assignToMeLink);
+        } catch (Exception e) {
+            utils.clickUsingJavascript(assignToMeLink);
+        }
     }
 
     public boolean assertThatIAmOnWatchListManagerScreen() {

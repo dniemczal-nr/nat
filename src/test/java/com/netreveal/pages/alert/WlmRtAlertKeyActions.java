@@ -15,13 +15,12 @@ import org.openqa.selenium.WebElement;
 public class WlmRtAlertKeyActions extends CommonNetRevealPage<WlmRtAlertKeyActions> {
 
     private static final Logger logger;
-    private static final Utils utils;
+    private Utils utils;
     private static final Waits waits;
     private final String keyActionTemplate = "//form/div/div/a/span[text()='%s']/..";
 
     static {
         logger = LogManager.getLogger();
-        utils = new Utils();
         waits = new Waits();
     }
 
@@ -44,8 +43,8 @@ public class WlmRtAlertKeyActions extends CommonNetRevealPage<WlmRtAlertKeyActio
     
     public void clickKeyAction(String keyAction) { 
         WebElement action = locateKeyAction(keyAction);
+        utils = new Utils();
         utils.clickUsingJavascript(action);
     }
-
 }
 
