@@ -127,19 +127,27 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public void applyFiltersToTransactionWorklist(List<Map<String, String>> mapList) {
         resetResultView();
+
         Utils utils = new Utils();
         WebElement sectionToExpand = driver.findElement(By.xpath("//span[contains(@class,'minMaxButton ab-collapse')]"));
         boolean isCollapsed = sectionToExpand.getAttribute("class").contains("collapsed");
+
         if (isCollapsed) {
             sectionToExpand.click();
         }
+
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
 
+            WebDriverWait wait = new WebDriverWait(driver, 20);
+
             if (value != null) {
                 switch (field) {
                     case "Message Id":
+                        // Wait until the element is clickable
+                        wait.until(ExpectedConditions.elementToBeClickable(messageIdInput));
+
                         if (value.equals("remembered")) {
                             messageIdInput.sendKeys(scenarioDataContainer.getValue("messageId"));
                             messageIdInput.sendKeys(Keys.ENTER);
