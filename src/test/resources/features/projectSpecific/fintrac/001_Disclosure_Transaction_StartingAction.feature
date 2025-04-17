@@ -5,8 +5,6 @@
 
 Feature: Validation of Transaction for Disclosure - Starting Action
 
-  # TODO - select unlocked disclosure in case of paraller run
-
   Background:
     Given I open NetReveal Environment
 
@@ -39,10 +37,60 @@ Feature: Validation of Transaction for Disclosure - Starting Action
       | strinvestigator | Email/mobile money transfer  |
       | strinvestigator | International funds transfer |
       | strinvestigator | Investment product           |
-      #| strinvestigator | Jewellery                    |
       | strinvestigator | Mobile money transfer        |
       | strinvestigator | Money order                  |
       #| strinvestigator | Other                        |
-      #| strinvestigator | Precious metals              |
-      #| strinvestigator | Precious stones              |
       #| strinvestigator | Virtual currency             |
+
+  @test2
+  Scenario Outline: Additional fields have to be populated for Type of Funds: Jewellery, Precious metals, Precious stones
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    # Searching Disclosure
+    And I open menu item: "Group Work->FINTRAC STR Home"
+    And I click on tab with label: "Disclosures - New"
+    And I click on first unlocked edit disclosure action button on Fintrac STR Home Page
+    # Transaction Information
+    And I click on link with text: "Transaction Information"
+    # Edit Transaction
+    And I click on link in row: "1" in field "cell_DSTR_Edit_linked_Transaction" in section name: "List of Linked Transactions"
+    And I click on tab with label: "Starting Action"
+    # Edit Starting Action
+    And I click on first edit starting action for transaction on Disclosure Details Page
+    # Storing errorous values
+    And I store value in field: "ACT_ACCOUNT_NUM"
+    And I store value in field: "FIN_INSTITUTION_NUM"
+    And I store value selected in dropdown with name: "ACCOUNT_CURRENCY"
+    And I store value selected in dropdown with name: "ACCOUNT_STATUS"
+    And I store value selected in dropdown with name: "TYPE_OF_FUNDS"
+    # Selecting given value from type of funds dropdown
+    And I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
+    And I click button with label: "Validate and Save"
+    # Error validation
+    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
+    And I assert that there is error message "Account Number should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Type of Funds." for field: "Account Number" on Disclosure Details Page
+    And I assert that there is error message "Financial Institution Number should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Type of Funds." for field: "Financial Inst Number" on Disclosure Details Page
+    And I assert that there is error message "Account Currency should be empty when one of 'Jewellery', 'Precious metals', 'Precious stones', or 'Virtual currency' is selected as Type of Funds." for field: "Account Currency" on Disclosure Details Page
+    And I assert that there is error message "Account Status should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Type of Funds." for field: "Status of Account at time of Transaction" on Disclosure Details Page
+    # Populating correct values
+    And I clear input text field with name: "ACT_ACCOUNT_NUM"
+    And I clear input text field with name: "FIN_INSTITUTION_NUM"
+    And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I select value: "" from dropdown list with name: "ACCOUNT_STATUS"
+    And I click button with label: "Validate and Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    # Populating previous values to return to previous state
+    When I enter value: "ACT_ACCOUNT_NUM->" to text field: "ACT_ACCOUNT_NUM"
+    And I enter value: "FIN_INSTITUTION_NUM->" to text field: "FIN_INSTITUTION_NUM"
+    And I select value: "ACCOUNT_CURRENCY->" from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I select value: "ACCOUNT_STATUS->" from dropdown list with name: "ACCOUNT_STATUS"
+    And I select value: "TYPE_OF_FUNDS->" from dropdown list with name: "TYPE_OF_FUNDS"
+    And I click button with label: "Validate and Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I logout
+
+    Examples:
+      | user            | dropdownValue   |
+      | strinvestigator | Jewellery       |
+      | strinvestigator | Precious metals |
+      | strinvestigator | Precious stones |

@@ -27,15 +27,14 @@ public class FintracStrHomePage extends CommonNetRevealPage<FintracStrHomePage> 
         while (!isDisclosureOpened) {
             i++;
             String editDisclosureXpath = String.format("(//td[contains(@class, 'cell_DSTR_EditAction')]//a)[%d]", i);
-            WebElement editDisclosureActionButton = driver.findElement(By.xpath(editDisclosureXpath));
-            waits.waitForElementToBeClickableAndClick(editDisclosureActionButton);
+            waits.waitForElementToBeClickableAndClick(By.xpath(editDisclosureXpath));
             if (utils.isElementPresent(disclosurePageTitle)) {
                 isDisclosureOpened = true;
             } else {
                 try {
                     waits.waitForElementVisibility(lockedEntryWarningMessage);
                 } catch (Exception e) {
-                    System.out.println("test");
+                    e.printStackTrace();
                 }
             }
         }

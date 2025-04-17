@@ -64,6 +64,12 @@ public class GroupWorkStepDefs {
         disclosureDetailsPage.clickEditFirstStartingActionButton();
     }
 
+    @Then("I assert that there is error message {string} for field: {string} on Disclosure Details Page")
+    public void iAssertThatThereIsErrorMessageForFieldOnDisclosureDetailsPage(String errorMessage, String fieldName) {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        assertThat(disclosureDetailsPage.getErrorTextFromField(fieldName).equalsIgnoreCase(errorMessage)).isTrue();
+    }
+
     @When("^I click on first edit completing action for transaction on Disclosure Details Page$")
     public void iClickOnFirstEditCompletingActionForTransactionOnDisclosureDetailsPage() {
         disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();

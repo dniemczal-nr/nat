@@ -2,6 +2,7 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.DatabaseDataHandler;
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -50,6 +51,12 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
 
     public void clickEditFirstStartingActionButton() {
         waits.waitForElementToBeClickableAndClick(editFirstStartingActionButton);
+    }
+
+    public String getErrorTextFromField(String fieldName) {
+        String xpath = String.format("//label[contains(text(), '%s')]//ancestor::span//following-sibling::span//span",
+                fieldName);
+        return driver.findElement(By.xpath(xpath)).getAttribute("data-content");
     }
 
     public void clickEditFirstCompletingActionButton() {

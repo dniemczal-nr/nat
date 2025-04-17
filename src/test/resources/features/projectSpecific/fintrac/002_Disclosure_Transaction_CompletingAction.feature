@@ -5,8 +5,6 @@
 
 Feature: Validation of Transaction for Disclosure - Completing Action
 
-  # TODO - select unlocked disclosure in case of paraller run
-
   Background:
     Given I open NetReveal Environment
 
