@@ -36,7 +36,7 @@ Feature: Project Specific - 389 - Partner PEP Dashboard
     And I see text: "Count of PEPs" in: ""
 #    And I see text: "Matches by PEP Country of Residence" in: ""
 #    And I click button with label: "Export to CSV"
-    And I click button with label: "Reset All"
+    And I click button with label: "Clear"
 
 #  Scenario: Verify Graphs and Data Table
 #    Given I log into NetReveal as "admin"
