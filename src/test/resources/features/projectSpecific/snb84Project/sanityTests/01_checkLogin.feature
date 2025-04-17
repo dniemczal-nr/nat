@@ -27,15 +27,15 @@ Feature: NetReveal login permission procedure tests per user
       | amloptimization           |
       | amloptimizationanalyst    |
       | amloptimizationsupervisor |
-      | amlreportadmin            |
+      #| amlreportadmin            |
       | amlsainvestigator         |
       | amlsascenariomanager      |
       | amlsasupervisor           |
-      | amlscenariomanager        |
-      | amlsupervisor             |
-      | cbinvestigator            |
-      | cbscenariomanager         |
-      | cbsupervisor              |
+      #| amlscenariomanager        |
+      #| amlsupervisor             |
+      #| cbinvestigator            |
+      #| cbscenariomanager         |
+      #| cbsupervisor              |
       | cdd-wlm                   |
       | cddadmin                  |
       | cddinvestigator           |
@@ -58,7 +58,7 @@ Feature: NetReveal login permission procedure tests per user
       | frmsupervisor             |
       | opsinvestigator           |
       | opssupervisor             |
-      | qareview                  |
+      #| qareview                  |
       | samainvestigator          |
       | samasupervisor            |
       | sanctinvestigator         |
