@@ -1,0 +1,22 @@
+<Message>
+<Id>SWIFT_IL_NA#001</Id>
+<Type>SWIFT</Type>
+<Sequence>WLMAGS_Swift_RT_REST</Sequence>
+<Data>
+{1:F01MYMBGB2L0000000000}{2:I103MYMBGB2LXN}{3:{108:ROUTREF123456}}{4:
+:20:REFERENCE123456
+:23B:CRED
+:32A:230928USD1000,00
+:50K:Anna Test
+:52D:Anna Test
+:53D:Anna Test
+:54D:Anna Test
+:55D:Anna Test
+:56D:Anna Test
+:57D:Anna Test
+:59D:Anna Test
+:70:Anna Test
+:72:Anna Test
+-}
+</Data>
+</Message>

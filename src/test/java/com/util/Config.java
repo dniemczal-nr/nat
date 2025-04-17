@@ -262,13 +262,14 @@ public class Config {
         return getProperty(sRestApiPassword, false);
     }
 
-    public static String getRestApiUrlToGetToken() {
-        return getProperty(sRestApiUrlToGetToken, false);
-
+    public static String getRestApiUrlToGetToken(String xmlMessage) {
+        return xmlMessage.contains("CDD") ? getProperty(sRestApiUrlToGetTokenCdd, false)
+                : getProperty(sRestApiUrlToGetTokenWlm, false);
     }
 
-    public static String getRestApiUrlToProcessRtMessage() {
-        return getProperty(sRestApiUrlToProcessRtMessage, false);
+    public static String getRestApiUrlToProcessRtMessage(String xmlMessage) {
+        return xmlMessage.contains("CDD") ? getProperty(sRestApiUrlToProcessRtMessageCdd, false)
+                : getProperty(sRestApiUrlToProcessRtMessageWlm, false);
     }
 
     public static String getAppHostName() {

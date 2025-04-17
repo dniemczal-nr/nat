@@ -758,12 +758,12 @@ public class TestDataHandler {
 
     public String getElementTextFromXmlByXpath(String xmlData, String xpath) {
         try {
+            // Remove BOM to ensure consistency
+            xmlData = xmlData.replaceAll("ï»¿", "");
+
             DocumentBuilderFactory factory =
                     DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();
-
-            StringBuilder xmlStringBuilder = new StringBuilder();
-            xmlStringBuilder.append("<?xml version = \"1.0\"?> <class> </class>");
             ByteArrayInputStream input = new ByteArrayInputStream(
                     xmlData.getBytes(StandardCharsets.UTF_8));
             Document doc = builder.parse(input);
@@ -927,6 +927,15 @@ public class TestDataHandler {
             atTransactionGroupIdList.add(responseInfoEntry.getValue().get("atTransactionGroupId"));
         }
         scenarioDataContainer.putList("atTransactionGroupIdList", atTransactionGroupIdList);
+    }
+
+    public void getAndStoreListOfHitOrNoHitFromResponseInfo() {
+        List<String> hitOrNotList = new ArrayList<>();
+        for (Map.Entry<String, LinkedHashMap<String, String>> responseInfoEntry
+                : scenarioDataContainer.getMapOfMaps("responseInfo").entrySet()) {
+            hitOrNotList.add(responseInfoEntry.getValue().get("hitOrNot"));
+        }
+        scenarioDataContainer.putList("hitOrNotList", hitOrNotList);
     }
 
     public boolean areGeneratedAlertsFromRtMessagesSavedInDbAsExpected() throws Exception {

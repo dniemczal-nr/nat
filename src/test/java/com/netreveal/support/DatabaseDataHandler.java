@@ -97,8 +97,7 @@ public class DatabaseDataHandler {
     }
 
     public int getNumberUndeletedCalendarSignals() {
-        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
-                "SELECT COUNT(*) FROM CALENDAR_SIGNAL WHERE DELETED='N'", "count"));
+        return getNumberOfRowsInTable("CALENDAR_SIGNAL", "DELETED='N'");
     }
 
     public void getHighScoreForRiskAndOrgUnitRiskModelCurrentlyInProduction(String risk, String orgUnit) {
@@ -796,10 +795,8 @@ public class DatabaseDataHandler {
         for (String[] dataRow : cddData) {
             String customerId = dataRow[0].replaceAll("\"", "").trim();
             String cddAlertId = "CDDRT%";
-            String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
-                    + "AND CUSTOMER_ID = '%s'", cddAlertId, customerId);
-            int numberOfAlerts = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
-                    "count"));
+            int numberOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("ALERT_IDENTIFIER "
+                    + "LIKE '%s' AND CUSTOMER_ID = '%s'", cddAlertId, customerId));
 
             if (numberOfAlerts == 1) {
                 listOfCustomersWithCddAlerts.add(customerId);
@@ -807,7 +804,9 @@ public class DatabaseDataHandler {
                 Assert.fail("Customer should have maximum one CDD Alert, but has " + numberOfAlerts);
             }
         }
-        scenarioDataContainer.putList("listOfCustomersWithCddAlerts", listOfCustomersWithCddAlerts);
+        if (!(listOfCustomersWithCddAlerts.isEmpty())) {
+            scenarioDataContainer.putList("listOfCustomersWithCddAlerts", listOfCustomersWithCddAlerts);
+        }
     }
 
     public void checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(String inputType) throws IOException {
@@ -822,10 +821,8 @@ public class DatabaseDataHandler {
             if (riskModelEntry != null) {
                 String generateAlertFlag = riskModelEntry[5];
                 String cddAlertId = "CDDRT%";
-                String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
-                        + "AND CUSTOMER_ID = '%s'", cddAlertId, customerId);
-                int numberOfAlerts = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
-                        "count"));
+                int numberOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("ALERT_IDENTIFIER "
+                        + "LIKE '%s' AND CUSTOMER_ID = '%s'", cddAlertId, customerId));
                 String reason;
                 if (generateAlertFlag.equals("Y") && numberOfAlerts == 0) {
                     reason = "Alert should have been generated but it was not";
@@ -1039,14 +1036,11 @@ public class DatabaseDataHandler {
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String checkNameCond = "%" + scenarioName + "%";
             String viewIdCond = checkNameCond + scenarioVariant + "%";
-            String query = String.format("  SELECT COUNT(*)\n"
-                    + "FROM smbd_detection sd\n"
-                    + "WHERE VIEW_ID LIKE '%s'\n"
+            int numberOfDetections = getNumberOfRowsInTable("SMBD_DETECTION", String.format(""
+                    + "VIEW_ID LIKE '%s'\n"
                     + "  AND check_name LIKE '%s'\n"
                     + "AND DETECTION_TIMESTAMP BETWEEN DATE('%s')\n"
-                    + "              AND CURRENT_DATE", viewIdCond, checkNameCond, getDateOfLastSmbdRun());
-            int numberOfDetections = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
-                    "count"));
+                    + "              AND CURRENT_DATE", viewIdCond, checkNameCond, getDateOfLastSmbdRun()));
             String[] errorMessage = new String[] {
                     scenarioName,
                     scenarioVariant,
@@ -1069,19 +1063,18 @@ public class DatabaseDataHandler {
         }
     }
 
-    public int getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariantOnlyFromLastSmbdRun(String scenarioName,
-                                                                                       String scenarioVariant) {
+    public int getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariantOnlyFromLastSmbdRun(
+            String scenarioName, String scenarioVariant) {
         String firstReason = "%" + scenarioName + "%";
         String customerSourceRefId =  firstReason + scenarioVariant + "%";
-        String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s' "
+        return getNumberOfRowsInTable("ALERT_HEADER", String.format("FIRST_REASON LIKE '%s' "
                 + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'"
                 + "AND WW_CREATION_TIMESTAMP BETWEEN (\n"
                 + "                     SELECT DATE(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
                 + "                     FROM AMLORCH_JOB_RUN\n"
                 + "                     ORDER BY LAST_UPDATED_TIMESTAMP DESC\n"
                 + "                     LIMIT 1\n"
-                + "                 ) AND CURRENT_DATE", firstReason, customerSourceRefId);
-        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count"));
+                + "                 ) AND CURRENT_DATE", firstReason, customerSourceRefId));
     }
 
     public boolean isReadyToOutputFlagSetToDForAllRecordsInLastSmbdRun() {
@@ -1111,29 +1104,26 @@ public class DatabaseDataHandler {
             String alertIdentifier = "A%";
 
             //Standard situation: Alert is generated for the desired scenario
-            String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE CUSTOMER_SOURCE_REF_ID LIKE '%s'"
-                    + "AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
-                    + "                AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
-                    customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier);
-            int numOfAlerts = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
-                    "count"));
+            int numOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
+                            + "LIKE '%s' "
+                            + "AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
+                            + "                AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
+                    customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier));
             String[] errorMessage = new String[] {
                     scenarioName,
                     scenarioVariant,
             };
             //Alert is generated for negative scenario
             if (numOfAlerts >= 1 && scenarioVariant.contains("N")) {
-                String queryForDifferentFirstReason = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE "
-                                + "CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
-                                + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND FIRST_REASON NOT LIKE '%s'",
-                        customerSourceRefId, getDateOfLastSmbdRun(), firstReason);
                 // if alert is generated for the same scenario i.e. SSOO1 cust with SS001 scenario,
                 // we add it to error table
-                if (Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(queryForDifferentFirstReason,
-                        "count")) < 1) {
+                if (getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' "
+                                + "AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
+                                + "                AND SOURCE_SYSTEM = 'SM' AND FIRST_REASON NOT LIKE '%s'",
+                        customerSourceRefId, getDateOfLastSmbdRun(), firstReason)) < 1) {
                     errorMessages.add(errorMessage);
                 }
-            //Alert is not generated for positive scenario, we add it to error table
+                //Alert is not generated for positive scenario, we add it to error table
             } else if (numOfAlerts < 1 && scenarioVariant.contains("P")) {
                 errorMessages.add(errorMessage);
             }
