@@ -34,15 +34,6 @@ Feature: QA Data - Generate Alerts
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
 
 
   @GenerateTfAlerts
@@ -64,8 +55,6 @@ Feature: QA Data - Generate Alerts
       | users     | values           |
       | rbi-admin | AL MAZIDIH       |
       | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
 
@@ -84,12 +73,7 @@ Feature: QA Data - Generate Alerts
       | rbi-admin |
       | rbi-admin |
       | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
+
 
   Scenario Outline: Generate RT SOAP Transaction Filtering Alert
     When I log into NetReveal as "<users>"
