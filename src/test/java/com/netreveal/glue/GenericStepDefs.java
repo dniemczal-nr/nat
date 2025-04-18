@@ -1497,15 +1497,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iStoreValueSelectedInDropdownWithName(String dropdownName) {
         String xpath = String.format("//select[contains(@name, '%s')]", dropdownName);
         String value = new Select(driver.findElement(By.xpath(xpath))).getFirstSelectedOption().getText();
-        //        if (value.isEmpty()) {
-        //            JavascriptExecutor executor = (JavascriptExecutor) driver;
-        //            String script = String.format("var selectElement = document.getElementsByName('%s')[0];"
-        //                    + "var selectedOption = selectElement.options[selectElement.selectedIndex];"
-        //                    + "return selectedOption.text;", dropdownName);
-        //            value = (String) executor.executeScript(script);
-        //            System.out.println("I'm inside if");
-        //        }
-        //        System.out.println(value);
         utils.putVariable(dropdownName, value);
     }
 

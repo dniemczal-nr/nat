@@ -39,6 +39,4 @@ public class FintracStrHomePage extends CommonNetRevealPage<FintracStrHomePage> 
             }
         }
     }
-
-
 }

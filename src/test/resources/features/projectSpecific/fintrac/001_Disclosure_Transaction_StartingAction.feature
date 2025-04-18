@@ -42,7 +42,6 @@ Feature: Validation of Transaction for Disclosure - Starting Action
       #| strinvestigator | Other                        |
       #| strinvestigator | Virtual currency             |
 
-  @test2
   Scenario Outline: Additional fields have to be populated for Type of Funds: Jewellery, Precious metals, Precious stones
     When I log into NetReveal as "<user>"
     And I am on Main Menu
