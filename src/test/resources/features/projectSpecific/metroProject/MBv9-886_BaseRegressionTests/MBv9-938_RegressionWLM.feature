@@ -120,8 +120,6 @@ Feature: Regression testing WLM
       # 52_SWIFT_Country_iso
       | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
 
-    # TO DO Implementing customer incrementation for UI
-
   @MetroBaseRegression_WLM_Action
     @MetroBatchLoading
     @MetroBatchLoading_WLM
@@ -211,20 +209,20 @@ Feature: Regression testing WLM
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Operations->Lock Manager"
-    And I search for locked customerId "<customerId>" and unlock it if it is needed on Lock Manager Page
+    And I search for locked customerId from row <row> from CUSTOMERS file in the batch directory "MBV9-938" and unlock it if it is needed on Lock Manager Page
     And I logout
 
     Examples:
-      | user  | customerId  |
+      | user  | row |
        # Delta Subject Name and DOBS and CTRY against WC Special Interest
-      | admin | TA-1147-001 |
+      | admin | 1   |
       # Delta Subject Name and DOBS against WC Appl Sanctions
-      | admin | TA-1147-002 |
-      | admin | TA-938-001  |
+      | admin | 2   |
+      | admin | 3   |
       # Delta Subject Name and DOBS and CTRY against WC PEPs
-      | admin | TA-938-002  |
+      | admin | 4   |
       # Delta Subject Name and DOB against InternalList
-      | admin | TA-1370-002 |
+      | admin | 5   |
 
   @MetroBaseRegression_WLM_Validation
     @MetroBatchValidation
@@ -232,24 +230,24 @@ Feature: Regression testing WLM
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for customer with id "<customerId>" on Customers Page
+    And I am searching for customer from CUSTOMERS file in the directory "MBV9-938" in row <row> on Customers Page
     And I select the first available Customer on Customers Page
-    When I navigate to "Alerts" tab on Customer Details Page
-    When I navigate to "Open WLM Alerts" tab in Alerts tab on Customer Details Page
+    And I navigate to "Alerts" tab on Customer Details Page
+    And I navigate to "Open WLM Alerts" tab in Alerts tab on Customer Details Page
     Then I assert that in Open WLM Alerts Tab has at least one record on Customer Page
     And I logout
 
     Examples:
-      | user  | customerId  |
+      | user  | row |
       # Delta Subject Name and DOBS and CTRY against WC Special Interest
-      | admin | TA-1147-001 |
+      | admin | 1   |
       # Delta Subject Name and DOBS against WC Appl Sanctions
-      | admin | TA-1147-002 |
-      | admin | TA-938-001  |
+      | admin | 2   |
+      | admin | 3   |
       # Delta Subject Name and DOBS and CTRY against WC PEPs
-      | admin | TA-938-002  |
+      | admin | 4   |
       # Delta Subject Name and DOB against InternalList
-      | admin | TA-1370-001 |
+      | admin | 5   |
 
 
   @MetroBaseRegression_WLM_Validation

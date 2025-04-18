@@ -116,10 +116,14 @@ public class AdministrationStepDefs {
         lockManagerPage.searchForLockedDisclosureAndDeleteIt();
     }
 
-    @When("I search for locked customerId {string} and unlock it if it is needed on Lock Manager Page")
-    public void iSearchForLockedCustomerIdAndUnlockItIfItIsNeededOnLockManagerPage(String customerId) {
+    @When("I search for locked customerId from row {int} from CUSTOMERS file in the batch directory {string} and unlock it "
+            + "if it is needed on Lock Manager Page")
+    public void iSearchForLockedCustomerIdFromRowFromCustomersFileInTheBatchDirectoryAndUnlockItIfItIsNeededOnLockManagerPage(int row, String fileName)
+            throws IOException {
         lockManagerPage = LockManagerPage.initLockManagerPage();
-        lockManagerPage.searchForCustomerIdAndDeleteIt(customerId);
+        row = row - 1;
+        lockManagerPage.searchForCustomerIdAndDeleteIt(testDataHandler.getCustomerIdFromBatchFileInRow(fileName)
+                .get(row));
     }
 
     @When("I search for locked customer from message {string} with incremented number and unlock it if it is needed "
