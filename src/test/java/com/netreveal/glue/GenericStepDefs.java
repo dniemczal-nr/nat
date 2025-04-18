@@ -334,6 +334,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click on date column$")
+    public void iClickOnDateColumn() throws Throwable {
+        By elementXpath = By.xpath("//th[contains(@class, 'ALERT_DATETIME')]");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+        iWaitForProcessingEnd();
+    }
+
     @When("^I click on link with text: \"([^\"]*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
         waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
@@ -2493,7 +2501,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I can see any build time on index id row$")
     public void iCanSeeAnyBuildTimeNnIndexIdRow()
     {
-        String xpath = "//tr[@id='sys_wlm_section_SearchIndexesrow13']/td[5]/span";
+        String xpath = "//tr[(child::td/child::span[contains(text(),\"id\")])]"
+                + "/td[contains(@class,'cell_sys_wlm_field_LastBuildTime')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         WebElement element = driver.findElement(By.xpath(xpath));
         String elementText = element.getText();

@@ -14,7 +14,6 @@ import java.util.Scanner;
 import java.util.Vector;
 import java.util.concurrent.TimeUnit;
 
-
 public class RemoteServerOperations {
 
     private final JSch jsch = new JSch();
