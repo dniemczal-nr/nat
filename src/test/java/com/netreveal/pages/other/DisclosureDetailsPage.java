@@ -54,7 +54,8 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     }
 
     public String getErrorTextFromField(String fieldName) {
-        String xpath = String.format("//label[contains(text(), '%s')]//ancestor::span//following-sibling::span//span",
+        // has to be '=', because it returns few xpaths with use of 'Currency' fieldName
+        String xpath = String.format("//label[text()= '%s']//ancestor::span//following-sibling::span//span",
                 fieldName);
         return driver.findElement(By.xpath(xpath)).getAttribute("data-content");
     }

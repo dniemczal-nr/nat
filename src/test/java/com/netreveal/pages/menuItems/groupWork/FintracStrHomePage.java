@@ -39,4 +39,10 @@ public class FintracStrHomePage extends CommonNetRevealPage<FintracStrHomePage> 
             }
         }
     }
+
+    public void clickEditDisclosureButtonRelatedToCaseId(String caseId) {
+        String xpath = String.format("//span[contains(text(), '%s')]//ancestor::td[contains(@class, 'CaseId')]"
+                + "//following-sibling::td[contains(@class, 'EditAction')]//a", caseId);
+        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
+    }
 }
