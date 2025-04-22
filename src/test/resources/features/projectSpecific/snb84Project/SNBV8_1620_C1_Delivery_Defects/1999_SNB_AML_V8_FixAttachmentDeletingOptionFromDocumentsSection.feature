@@ -14,7 +14,7 @@ Feature: SNBV8-1999 - Fix attachment deleting option from Documents section
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value          |
-      | Type/Sub-Type   | Operations WLM |
+      | Type/Sub-Type   | <type>         |
       | Date From       | 01/01/2000     |
       | Active/Inactive | Active         |
       | Status          | New            |
@@ -49,7 +49,7 @@ Feature: SNBV8-1999 - Fix attachment deleting option from Documents section
     Then I assert that remembered document is deleted on Alert Details Page
 
     Examples:
-      | user1           | user2         |  username2                 | assignedToUser2                     | group2                       | fileName | docType |
-      | opsinvestigator | opssupervisor | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Supervisory Group | test     | txt     |
-      | ssuinvestigator | ssusupervisor | SNB SSU Supervisor* | SNB SSU Supervisor Test User | SSU Supervisory Group | test     | txt     |
-      | samainvestigator | samasupervisor | SNB SAMA Supervisor* | SNB SAMA Supervisor Test User | SAMA Supervisory Group | test     | txt     |
+      | user1           | user2         |  username2                 | assignedToUser2                     | group2                       | fileName | docType | type |
+      | opsinvestigator | opssupervisor | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Supervisory Group | test     | txt     | Operations WLM |
+      | ssuinvestigator | ssusupervisor | SNB SSU Supervisor* | SNB SSU Supervisor Test User | SSU Supervisory Group | test     | txt     | SSU WLM |
+      | samainvestigator | samasupervisor | SNB SAMA Supervisor* | SNB SAMA Supervisor Test User | SAMA Supervisory Group | test     | txt     | SAMA WLM |
