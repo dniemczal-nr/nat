@@ -2,6 +2,7 @@
 
 @ABAmlTestsPrereq
 @03_monitorAdding
+  @monitorAndParameters
 
 Feature: 03 Testing scenario DS01 - UI actions
 
