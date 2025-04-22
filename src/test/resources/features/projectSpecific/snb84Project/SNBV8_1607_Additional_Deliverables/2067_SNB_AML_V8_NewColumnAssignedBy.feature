@@ -21,9 +21,16 @@ Feature: SNBV8-2067 - Add Assigned By to Matching Alert results screen
     Then I see column: "Assigned By" in section: "Matching Alerts"
 
     Examples:
-      | user  |
-      | admin |
-      | opsinvestigator |
+      | user              |
+      | admin             |
+      | opsinvestigator   |
+      | opssupervisor     |
+      | ssuinvestigator   |
+      | ssusupervisor     |
+      | samainvestigator  |
+      | samasupervisor    |
+      | sanctinvestigator |
+      | sanctsupervisor   |
 
   Scenario Outline: Column Assigned By visibility verification on My Alerts screen
     When I log into NetReveal as "<user>"
@@ -37,6 +44,13 @@ Feature: SNBV8-2067 - Add Assigned By to Matching Alert results screen
     Then I see column: "Assigned By" in section: "My Alerts"
 
     Examples:
-      | user  |
-      | admin |
-      | opsinvestigator |
+      | user              |
+      | admin             |
+      | opsinvestigator   |
+      | opssupervisor     |
+      | ssuinvestigator   |
+      | ssusupervisor     |
+      | samainvestigator  |
+      | samasupervisor    |
+      | sanctinvestigator |
+      | sanctsupervisor   |
