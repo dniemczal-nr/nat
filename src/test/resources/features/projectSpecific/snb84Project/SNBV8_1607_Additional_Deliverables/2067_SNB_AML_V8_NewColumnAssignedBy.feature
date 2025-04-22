@@ -23,6 +23,7 @@ Feature: SNBV8-2067 - Add Assigned By to Matching Alert results screen
     Examples:
       | user  |
       | admin |
+      | opsinvestigator |
 
   Scenario Outline: Column Assigned By visibility verification on My Alerts screen
     When I log into NetReveal as "<user>"
@@ -38,3 +39,4 @@ Feature: SNBV8-2067 - Add Assigned By to Matching Alert results screen
     Examples:
       | user  |
       | admin |
+      | opsinvestigator |
