@@ -51,5 +51,5 @@ Feature: SNBV8-1999 - Fix attachment deleting option from Documents section
     Examples:
       | user1           | user2         |  username2                 | assignedToUser2                     | group2                       | fileName | docType | type |
       | opsinvestigator | opssupervisor | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Supervisory Group | test     | txt     | Operations WLM |
-      | ssuinvestigator | ssusupervisor | SNB SSU Supervisor* | SNB SSU Supervisor Test User | SSU Supervisory Group | test     | txt     | SSU WLM |
+      | ssuinvestigator | ssusupervisor | SSU Supervisor* | SNB SSU Supervisor Test User | SSU Supervisory Group | test     | txt     | SSU WLM |
       | samainvestigator | samasupervisor | SNB SAMA Supervisor* | SNB SAMA Supervisor Test User | SAMA Supervisory Group | test     | txt     | SAMA WLM |
