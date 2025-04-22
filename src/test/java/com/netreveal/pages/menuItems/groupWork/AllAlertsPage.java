@@ -561,12 +561,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
         String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
-        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
             waits.waitForElementToBeClickable(By.xpath(checkboxPath));
             if (!columnCheckbox.isSelected()) {
                 columnCheckbox.click();
             }
+            new Actions(driver).moveToElement(columnCheckbox)
+                    .moveByOffset(-300, 0)
+                    .pause(1000)
+                    .click()
+                    .pause(2000)
+                    .build()
+                    .perform();
+            waits.waitForElementInvisibility(columnCheckbox);
         } catch (Exception e) {
             System.out.println("Could not find the checkbox for the column");
         }

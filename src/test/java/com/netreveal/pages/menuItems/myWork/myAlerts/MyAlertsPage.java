@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
+
     public static MyAlertsPage initMyAlertsPage() {
         return new MyAlertsPage().get();
     }
@@ -20,7 +21,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//span[contains(text(),'+/- Columns']")
     private WebElement plusMinusColumns;
 
-    @FindBy(xpath = "//*[@class='ab-icon ab-icon-add-remove-columns']")
+    @FindBy(xpath = "//a[contains(@title, 'Select to hide or show columns')]")
     private WebElement addColumnsMyAlerts;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]")
@@ -113,8 +114,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void selectColumnToBeVisible(String column) {
-        waits.waitForElementToBeClickable(plusMinusColumns);
-        clickColumnIfNotSelectedOnPlusMinusDropdown(column);
+        waits.waitForElementToBeClickableAndClick(addColumnsMyAlerts);
         clickColumnOnPlusMinusDropdown(column);
         String labelPath = "//div[text()=\"" + column + "\"]";
         WebElement columnLabel = driver.findElement(By.xpath(labelPath));
@@ -125,13 +125,13 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void selectColumnToBeVisibleMyAlerts(String column) {
+        waits.waitForElementToBeClickableAndClick(addColumnsMyAlerts);
         clickColumnIfNotSelectedOnPlusMinusDropdownMyAlerts(column);
-        clickColumnOnPlusMinusDropdown(column);
         String labelPath = "//div[text()=\"" + column + "\"]";
         WebElement columnLabel = driver.findElement(By.xpath(labelPath));
         waits.waitForElementVisibility(columnLabel);
         if (utils.isElementPresent(processingField)) {
-            waits.waitForElementInvisibility(processingField, 10);
+            waits.waitForElementInvisibility(processingField, 5);
         }
     }
 
@@ -160,20 +160,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
         String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
-        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
-        try {
-            waits.waitForElementToBeClickable(By.xpath(checkboxPath));
-            if (!columnCheckbox.isSelected()) {
-                columnCheckbox.click();
-            }
-        } catch (Exception e) {
-            System.out.println("Could not find the checkbox for the column");
-        }
-    }
-
-    public void clickColumnIfNotSelectedOnPlusMinusDropdownMyAlerts(String column) {
-        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input[@type='columnCheckbox']";
-        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
         waits.waitForElementToBeClickableAndClick(addColumnsMyAlerts);
         try {
             waits.waitForElementToBeClickable(By.xpath(checkboxPath));
@@ -185,10 +171,31 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         }
     }
 
-    public void clickColumnOnPlusMinusDropdown(String column) {
-        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+    public void clickColumnIfNotSelectedOnPlusMinusDropdownMyAlerts(String column) {
+        String checkboxPath = "//span[text()=\"" + column + "\"]";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
-        waits.waitForElementToBeClickable(columnCheckbox);
+        try {
+            waits.waitForElementToBeClickable(By.xpath(checkboxPath));
+            if (!columnCheckbox.isSelected()) {
+                columnCheckbox.click();
+            }
+            new Actions(driver).moveToElement(columnCheckbox)
+                    .moveByOffset(-300, 0)
+                    .pause(1000)
+                    .click()
+                    .pause(2000)
+                    .build()
+                    .perform();
+            waits.waitForElementInvisibility(columnCheckbox);
+        } catch (Exception e) {
+            System.out.println("Could not find the checkbox for the column");
+        }
+    }
+
+    public void clickColumnOnPlusMinusDropdown(String column) {
+        String checkboxPath = "//span[text()=\"" + column + "\"]";
+        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
+        waits.waitForElementToBeClickableAndClick(columnCheckbox);
         new Actions(driver).moveToElement(columnCheckbox)
                 .moveByOffset(-300, 0)
                 .pause(1000)
