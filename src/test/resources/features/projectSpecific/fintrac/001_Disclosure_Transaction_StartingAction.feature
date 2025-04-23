@@ -7,9 +7,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
 
   Background:
     Given I open NetReveal Environment
-
-  Scenario Outline: Positive test cases - no need to fulfill additional fields
-    When I log into NetReveal as "<user>"
+    And I log into NetReveal as "strinvestigator"
     And I am on Main Menu
     # Searching Disclosure
     And I open menu item: "Group Work->FINTRAC STR Home"
@@ -23,42 +21,30 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I click on tab with label: "Starting Action"
     # Edit Starting Action
     And I click on first edit starting action for transaction on Disclosure Details Page
-    And I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
+
+  Scenario Outline: Positive test cases - no need to fulfill additional fields
+    When I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout
 
     Examples:
-      | user            | dropdownValue                |
-      | strinvestigator | Bank draft                   |
-      | strinvestigator | Cash                         |
-      | strinvestigator | Casino product               |
-      | strinvestigator | Cheque                       |
-      | strinvestigator | Domestic funds transfer      |
-      | strinvestigator | Email/mobile money transfer  |
-      | strinvestigator | International funds transfer |
-      | strinvestigator | Investment product           |
-      | strinvestigator | Mobile money transfer        |
-      | strinvestigator | Money order                  |
+      | dropdownValue                |
+      | Bank draft                   |
+      | Cash                         |
+      | Casino product               |
+      | Cheque                       |
+      | Domestic funds transfer      |
+      | Email/mobile money transfer  |
+      | International funds transfer |
+      | Investment product           |
+      | Mobile money transfer        |
+      | Money order                  |
       #| strinvestigator | Other                        |
 
   Scenario Outline: Additional fields have to be populated for Type of Funds: Jewellery, Precious metals, Precious stones
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    # Searching Disclosure
-    And I open menu item: "Group Work->FINTRAC STR Home"
-    And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to case id: "C250401537" on Fintrac STR Home Page
-    #And I click on first unlocked edit disclosure action button on Fintrac STR Home Page
-    # Transaction Information
-    And I click on link with text: "Transaction Information"
-    # Edit Transaction
-    And I click on link in row: "1" in field "cell_DSTR_Edit_linked_Transaction" in section name: "List of Linked Transactions"
-    And I click on tab with label: "Starting Action"
-    # Edit Starting Action
-    And I click on first edit starting action for transaction on Disclosure Details Page
     # Storing errorous values
-    And I store value in field: "ACT_ACCOUNT_NUM"
+    When I store value in field: "ACT_ACCOUNT_NUM"
     And I store value in field: "FIN_INSTITUTION_NUM"
     And I store value selected in dropdown with name: "ACCOUNT_CURRENCY"
     And I store value selected in dropdown with name: "ACCOUNT_STATUS"
@@ -90,28 +76,14 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I logout
 
     Examples:
-      | user            | dropdownValue   |
-      | strinvestigator | Jewellery       |
-      | strinvestigator | Precious metals |
-      | strinvestigator | Precious stones |
+      | dropdownValue   |
+      | Jewellery       |
+      | Precious metals |
+      | Precious stones |
 
   Scenario Outline: Additional fields have to be populated for Type of Funds: Virtual currency
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    # Searching Disclosure
-    And I open menu item: "Group Work->FINTRAC STR Home"
-    And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to case id: "C250401537" on Fintrac STR Home Page
-    #And I click on first unlocked edit disclosure action button on Fintrac STR Home Page
-    # Transaction Information
-    And I click on link with text: "Transaction Information"
-    # Edit Transaction
-    And I click on link in row: "1" in field "cell_DSTR_Edit_linked_Transaction" in section name: "List of Linked Transactions"
-    And I click on tab with label: "Starting Action"
-    # Edit Starting Action
-    And I click on first edit starting action for transaction on Disclosure Details Page
     # Storing errorous values
-    And I store value selected in dropdown with name: "ACCOUNT_CURRENCY"
+    When I store value selected in dropdown with name: "ACCOUNT_CURRENCY"
     And I store value selected in dropdown with name: "VC_CURRENCY_CODE"
     And I store value selected in dropdown with name: "TYPE_OF_FUNDS"
     And I store value selected in dropdown with name: "CURRENCY_CODE"
@@ -139,5 +111,5 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I logout
 
     Examples:
-      | user            | dropdownValue    |
-      | strinvestigator | Virtual currency |
+      | dropdownValue    |
+      | Virtual currency |
