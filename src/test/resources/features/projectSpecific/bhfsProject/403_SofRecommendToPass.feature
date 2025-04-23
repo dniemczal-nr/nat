@@ -39,6 +39,7 @@ Feature: Project Specific - 403 - SOF/SOW - Recommend to Pass
       | Type/Sub-Type        | CDD - SOF/SOW                 |
       | Status               | Under Investigation (SOF/SOW) |
     And I select the first not locked alert on All Alerts Page
+    And I wait for end of the processing
     When I select key action "Recommend to Pass" on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
