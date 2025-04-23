@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags=@DS01_Dets -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @ABAmlAll
+@DetectionsChecks
 @05_DetectionCheck
 
 Feature: 05 Testing all scenarios - Detection check
