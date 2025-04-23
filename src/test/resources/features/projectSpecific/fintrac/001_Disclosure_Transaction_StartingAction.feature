@@ -23,8 +23,20 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I click on first edit starting action for transaction on Disclosure Details Page
 
   Scenario Outline: Positive test cases - no need to fulfill additional fields
-    When I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
+    # Storing values
+    When I store value selected in dropdown with name: "TYPE_OF_FUNDS"
+    And I store value selected in dropdown with name: "SOURCE_INFO_OBTAINED"
+    And I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
+    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I click button with label: "Validate and Save"
+    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
+    And I assert that there is error message "This field cannot be 'No' and have Account Holders/Source of Funds" for field: "Source Info Obtained?" on Disclosure Details Page
+    # Populating correct values
+    When I select value: "SOURCE_INFO_OBTAINED->" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I click button with label: "Validate and Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    # Populating previous type of funds
+    When I select value: "TYPE_OF_FUNDS->" from dropdown list with name: "TYPE_OF_FUNDS"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout
 
