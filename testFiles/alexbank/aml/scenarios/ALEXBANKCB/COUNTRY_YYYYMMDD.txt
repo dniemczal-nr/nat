@@ -1,0 +1,20 @@
+CH|Switzerland||||Y|Y||||||||||||||
+CZ|Czech Republic||||N|N||||||||||||||
+JP|Japan||||Y|Y||||||||||||||
+DE|Germany|||||Y||||||||||||||
+BR|Brazil||||N|N||||||||||||||
+BJ|Benin|||||Y||||||||||||||
+IT|Italy|||||Y||||||||||||||
+BS|Bahamas||||N|N||||||||||||||
+PL|Poland||||||||||Y|||||||||
+PM|Saint Pierre And Miquelon||||||||||Y|||||||||
+DZ|Algieria||||||||||Y|||||||||
+SO|Somalia||||||||||N|||||||||
+US|United States||||||||||N|||||||||
+TO|Tonga||||||||||Y|||||||||
+FI|Finland||||Y|||||||||||||||
+AF|Afghanistan||||Y|||||||||||||||
+SZ|Swaziland||||Y|||||||||||||||
+SN|Senegal||||Y|||||||||||||||
+SY|Syria||||Y|||||||||||||||
+TC|Turks and Caicos Islands||||Y|||||||||||||||
