@@ -4420,6 +4420,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TAB"), label);
         utils.waitForElementVisibility(By.xpath(xpath));
         WebElement element = driver.findElement(By.xpath(xpath));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
         try {
             element.click();
         } catch (ElementNotInteractableException e) {
@@ -6364,10 +6367,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             if (!driver.findElement(By.xpath("//a[span[text()='" + columnName + "']]/input")).isSelected()) {
                 waits.waitForElementToBeClickableAndClick(
                         driver.findElement(By.xpath("//a[span[text()='" + columnName + "']]")));
-                WebElement element = driver.findElement(By.xpath("//a[span[text()='" + columnName + "']]"));
-                Actions actions = new Actions(driver);
-                actions.moveToElement(element).moveByOffset(-100, 0).click().build().perform();
+
             }
+            WebElement element = driver.findElement(By.xpath("//a[span[text()='" + columnName + "']]"));
+            Actions actions = new Actions(driver);
+            actions.moveToElement(element).moveByOffset(-100, 0).click().build().perform();
         }
         iWaitForProcessingEnd();
     }

@@ -175,6 +175,15 @@ public class CaseStepDefs {
         caseDetailsPage.selectFirstAvailableCustomer();
     }
 
+    @When("^I link Customer with ID \"(.*)\"  to current Case in Customers tab on Case Details Page$")
+    public void iLinkCustomerWithIdToCurrentCaseInCustomersTabOnCaseDetailsPage(String ID) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkCustomerToCaseArrow();
+        caseDetailsPage.findCustomerById(ID);
+        caseDetailsPage.getFirstAvailableCustomerName();
+        caseDetailsPage.selectFirstAvailableCustomer();
+    }
+
     @Then("^I assert that remembered Customer is present on Case Details Page$")
     public void iAssertThatRememberedCustomerIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
