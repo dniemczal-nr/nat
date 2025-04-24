@@ -18,14 +18,15 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     # Edit Transaction
     And I click on link in row: "1" in field "cell_DSTR_Edit_linked_Transaction" in section name: "List of Linked Transactions"
     And I click on tab with label: "Completing Action"
+    # Edit Starting Action
+    And I click on first edit completing action for transaction on Disclosure Details Page
     # Storing value
     And I store value selected in dropdown with name: "SOURCE_INFO_OBTAINED"
     And I store value selected in dropdown with name: "DIRECTION"
 
   Scenario Outline: Testcases, which require only Source Info Obtained value set to 'No' to be successful
-    # Edit Starting Action
-    When I click on first edit completing action for transaction on Disclosure Details Page
-    And I select value: "<dropdownValue>" from dropdown list with name: "DIRECTION"
+    # Action
+    When I select value: "<dropdownValue>" from dropdown list with name: "DIRECTION"
     And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I click button with label: "Validate and Save"
     # Error validation

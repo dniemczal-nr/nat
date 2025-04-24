@@ -110,7 +110,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     # Populating correct values
     And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
     And I select value: "" from dropdown list with name: "CURRENCY_CODE"
-    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
+    And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous values to return to previous state
