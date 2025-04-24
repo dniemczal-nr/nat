@@ -270,15 +270,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\"$")
     public void iSelectValueFromDropdownListWithName(String value, String listName) throws Throwable {
-        if (value.isEmpty()) {
-            iSelectFirstValueFromDropdownListWithName(listName);
-        } else {
-            waits.waitForElementVisibility(By.name(listName));
-            String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
-            Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
-            ddList.selectByVisibleText(utils.getOrConvertValue(value));
-            iWaitForProcessingEnd();
-        }
+        waits.waitForElementVisibility(By.name(listName));
+        String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
+        Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
+        ddList.selectByVisibleText(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
     }
 
     @When("I select value: {string} from WLM dropdown list with name: {string}")
@@ -1497,6 +1493,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.putVariable(variableName, value);
     }
 
+    @When("I store value selected in dropdown with name: {string}")
+    public void iStoreValueSelectedInDropdownWithName(String dropdownName) {
+        String xpath = String.format("//select[contains(@name, '%s')]", dropdownName);
+        String value = new Select(driver.findElement(By.xpath(xpath))).getFirstSelectedOption().getText();
+        utils.putVariable(dropdownName, value);
+    }
+
     @When("^I search FTS for text: \"([^\"]*)\"$")
     public void iSearchFTSForText(String searchText) throws Throwable {
         String xpath = utils.getLocatorPropValue("XPATH_FTS_SEARCH_BUTTON");
@@ -2298,6 +2301,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String all = Keys.chord(Keys.CONTROL, "a");
         driver.findElement(elementXpath).sendKeys(all);
         driver.findElement(elementXpath).clear();
+        iWaitForProcessingEnd();
+    }
+
+    @When("I clear input text field with name: {string}")
+    public void iClearInputTextFieldWithName(String fieldName) throws Throwable {
+        String xpath = String.format("//input[contains(@name,'%s')]", fieldName);
+        driver.findElement(By.xpath(xpath)).clear();
         iWaitForProcessingEnd();
     }
 

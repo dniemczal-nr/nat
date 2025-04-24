@@ -1,10 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
-import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
-import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
-import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
-import com.netreveal.pages.menuItems.groupWork.AllScreeningBatchesPage;
+import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.DisclosureDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
@@ -33,6 +30,8 @@ public class GroupWorkStepDefs {
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private Utils utils;
     private DisclosureDetailsPage disclosureDetailsPage;
+
+    private FintracStrHomePage fintracStrHomePage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("I assign one of alerts to me on All Alerts screen")
@@ -51,6 +50,36 @@ public class GroupWorkStepDefs {
     public void iAmSearchingDefaultAlerts() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clickSearch();
+    }
+
+    @When("^I click on first unlocked edit disclosure action button on Fintrac STR Home Page$")
+    public void iClickOnFirstUnlockedEditDisclosureActionButtonOnFintracStrHomePage() {
+        fintracStrHomePage = FintracStrHomePage.initFintracStrHomePage();
+        fintracStrHomePage.clickFirstUnlockedEditDisclosureActionButton();
+    }
+
+    @When("I click on edit disclosure action button related to case id: {string} on Fintrac STR Home Page")
+    public void iClickOnEditDisclosureActionButtonRelatedToCaseIdOnFintracStrHomePage(String caseId) {
+        fintracStrHomePage = FintracStrHomePage.initFintracStrHomePage();
+        fintracStrHomePage.clickEditDisclosureButtonRelatedToCaseId(caseId);
+    }
+
+    @When("^I click on first edit starting action for transaction on Disclosure Details Page$")
+    public void iClickOnFirstEditStartingActionForTransactionOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickEditFirstStartingActionButton();
+    }
+
+    @Then("I assert that there is error message {string} for field: {string} on Disclosure Details Page")
+    public void iAssertThatThereIsErrorMessageForFieldOnDisclosureDetailsPage(String errorMessage, String fieldName) {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        assertThat(disclosureDetailsPage.getErrorTextFromField(fieldName).equalsIgnoreCase(errorMessage)).isTrue();
+    }
+
+    @When("^I click on first edit completing action for transaction on Disclosure Details Page$")
+    public void iClickOnFirstEditCompletingActionForTransactionOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickEditFirstCompletingActionButton();
     }
 
     @Then("^I see at least: \"(.*)\" rows in All Alerts section$")

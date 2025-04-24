@@ -2,6 +2,7 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.DatabaseDataHandler;
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -22,6 +23,11 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     @FindBy(xpath = "//div[contains(@id, 'Addresses')]//a")
     private WebElement addedAddressLink;
 
+    @FindBy(xpath = "(//td[contains(@class, 'cell_DSTR_Edit_Txn_StartAction')]//a)[1]")
+    private WebElement editFirstStartingActionButton;
+
+    @FindBy(xpath = "(//td[contains(@class, 'cell_DSTR_Edit_Txn_CompleteAction')]//a)[1]")
+    private WebElement editFirstCompletingActionButton;
     @FindBy(xpath = "//tr[contains(@id, 'DISC_step2_AddressListrow0')]//label")
     private WebElement addressCheckbox;
 
@@ -41,6 +47,21 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     public void getDisclosureId() {
         String disclosureIdStr = disclosureId.getText().split(": ")[1];
         scenarioDataContainer.putValue("disclosureId", disclosureIdStr);
+    }
+
+    public void clickEditFirstStartingActionButton() {
+        waits.waitForElementToBeClickableAndClick(editFirstStartingActionButton);
+    }
+
+    public String getErrorTextFromField(String fieldName) {
+        // has to be '=', because it returns few xpaths with use of 'Currency' fieldName
+        String xpath = String.format("//label[text()= '%s']//ancestor::span//following-sibling::span//span",
+                fieldName);
+        return driver.findElement(By.xpath(xpath)).getAttribute("data-content");
+    }
+
+    public void clickEditFirstCompletingActionButton() {
+        waits.waitForElementToBeClickableAndClick(editFirstCompletingActionButton);
     }
 
     public boolean isAddressAdded() {
