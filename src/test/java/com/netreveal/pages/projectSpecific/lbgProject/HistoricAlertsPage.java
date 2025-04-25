@@ -10,6 +10,132 @@ public class HistoricAlertsPage extends CommonNetRevealPage<HomePage> {
     @FindBy(name = "ALERT_ID_CHAR")
     public static WebElement inputAlertId;
 
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintPersonalNameDetails;
+
+    @FindBy(name = "")
+    public static WebElement buttonExportToCsv;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintDisclosureCode;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintInstitutionName;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintElmerIntelId;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintConsent;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsSummaryDisclosureType;
+
+    @FindBy(name = "")
+    public static WebElement labelHistoricalAlertIdDisclosure;
+
+    @FindBy(name = "")
+    public static WebElement labelFurtherInformationDisclosure;
+
+    @FindBy(name = "")
+    public static WebElement labelFinInstitutionNameDisclosure;
+
+    @FindBy(name = "")
+    public static WebElement labelFinInstitutionAddressDisclosure;
+
+    @FindBy(name = "")
+    public static WebElement labelElmerIntelIdDisclosure;
+
+    @FindBy(name = "")
+    public static WebElement labelConstructiveTrustDisclosure;
+
+    @FindBy(name = "")
+    public static WebElement labelBranchCodeDisclosure;
+
+    @FindBy(name = "")
+    public static WebElement labelDisclosureTypeDisclosure;
+
+    @FindBy(name = "")
+    public static WebElement labelDisclosureDateDisclosure;
+
+    @FindBy(name = "")
+    public static WebElement labelDisclosureCodeDisclosure;
+
+    @FindBy(name = "")
+    public static WebElement labelConsentDisclosure;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsSummaryReason;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsSummaryInstitutionAddress;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsSummaryFurtherInformation;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsSummaryElmerIntelId;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsSummaryBranchCode;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsSummaryDisclosureCode;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsSummaryConsent;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintBranchCode;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintFurtherInformation;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintDisclosureDate;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintTrust;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintDisclosureType;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintInstitutionAddress;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintHaId;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintReasonForDisclosure;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetails_Print;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintDob;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintReason;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintGender;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintName;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintOccupation;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintEmployer;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintMainOrAssociated;
+
+    @FindBy(name = "")
+    public static WebElement disclosureDetailsPrintStatus;
+
     @FindBy(name = "SOURCE_REFERENCE_CHAR")
     public static WebElement inputSourceReference;
 

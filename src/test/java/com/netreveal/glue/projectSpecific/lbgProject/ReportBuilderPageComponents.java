@@ -189,6 +189,7 @@ public class ReportBuilderPageComponents extends Common {
         columnNameList.remove(0);
         boolean isEqual = columnNameList.equals(UIDetailViewList);
         if (isEqual) {
+            System.out.println("todo");
         } else {
             fail("assosiated counter party is not linked successfully");
         }
@@ -220,6 +221,7 @@ public class ReportBuilderPageComponents extends Common {
         String[] detailedViewArray = detailedView.split(",");
         List<String> DetailViewList =  new ArrayList<>(Arrays.asList(detailedViewArray));
         if ((UIDetailViewList.get(0)).contains(DetailViewList.get(0))) {
+            System.out.println("todo");
         } else {
             fail("First Column is not same.");
         }
@@ -227,6 +229,7 @@ public class ReportBuilderPageComponents extends Common {
         DetailViewList.remove(0);
         boolean isEqual = UIDetailViewList.equals(DetailViewList);
         if (isEqual) {
+            System.out.println("todo");
         } else {
             fail("Column order are not same.");
         }
@@ -263,6 +266,7 @@ public class ReportBuilderPageComponents extends Common {
         String[] detailedViewArray = detailedView.split(",");
         List<String> DetailViewList =  new ArrayList<>(Arrays.asList(detailedViewArray));
         if ((UIDetailViewList.get(0)).contains(DetailViewList.get(0))) {
+            System.out.println("todo");
         } else {
             fail("First Column is not same.");
         }
@@ -270,6 +274,7 @@ public class ReportBuilderPageComponents extends Common {
         DetailViewList.remove(0);
         boolean isEqual = UIDetailViewList.equals(DetailViewList);
         if (isEqual) {
+            System.out.println("todo");
         } else {
             fail("Column order are not same.");
         }
@@ -288,6 +293,7 @@ public class ReportBuilderPageComponents extends Common {
         String[] summaryViewArray = summaryView.split(",");
         List<String> SummaryViewList =  new ArrayList<>(Arrays.asList(summaryViewArray));
         if ((UISummaryViewList.get(0)).contains(SummaryViewList.get(0))) {
+            System.out.println("todo");
         } else {
             fail("First Column is not same.");
         }
@@ -295,6 +301,7 @@ public class ReportBuilderPageComponents extends Common {
         SummaryViewList.remove(0);
         boolean isEqual = UISummaryViewList.equals(UISummaryViewList);
         if (isEqual) {
+            System.out.println("todo");
         } else {
             fail("Column order are not same.");
         }
@@ -326,6 +333,7 @@ public class ReportBuilderPageComponents extends Common {
         UISummaryViewList.remove(0);
         List<String> SummaryViewList =  new ArrayList<>(Arrays.asList(summaryViewArray));
         if ((UISummaryViewList.get(0)).contains(SummaryViewList.get(0))) {
+            System.out.println("todo");
         } else {
             fail("First Column is not same.");
         }
@@ -333,6 +341,7 @@ public class ReportBuilderPageComponents extends Common {
         SummaryViewList.remove(0);
         boolean isEqual = UISummaryViewList.equals(UISummaryViewList);
         if (isEqual) {
+            System.out.println("todo");
         } else {
             fail("Column order are not same.");
         }
@@ -363,6 +372,7 @@ public class ReportBuilderPageComponents extends Common {
         summaryView = summaryView.replaceAll("\\s", "");
         String[] summaryViewArray = summaryView.split(",");
         List<String> SummaryViewList =  new ArrayList<>(Arrays.asList(summaryViewArray));
+        System.out.println(SummaryViewList);
         Element.click(ReportBuilderPage.exportSummaryView, "ExportDetailView");
         Element.waitFor(25000);
         List<String> columnNames = null;
@@ -382,6 +392,7 @@ public class ReportBuilderPageComponents extends Common {
             columnNameListOne.add(name.replaceAll("\\s", "").replace("\"", ""));
         }
         if ((SummaryViewList.get(0)).contains(columnNameListOne.get(0))) {
+            System.out.println("todo");
         } else {
             fail("First Column is not same.");
         }
@@ -428,6 +439,7 @@ public class ReportBuilderPageComponents extends Common {
         }
         boolean isEqual = actualGraphs.equals(expectedGraphs);
         if (isEqual) {
+            System.out.println("todo");
         } else {
             fail("Graphs in FM dashboard are displayed");
         }
@@ -464,6 +476,7 @@ public class ReportBuilderPageComponents extends Common {
         Element.waitFor(2000);
         String alertIDFromHeader = Element.getText(AllAlertsPage.alertDetailsHeader);
         if (alertIDFromHeader.contains(alertID)) {
+            System.out.println("todo");
         } else {
             fail("Not Navigated to alert details from dashboard");
         }
@@ -486,6 +499,7 @@ public class ReportBuilderPageComponents extends Common {
         Element.waitFor(2000);
         String CustomerIDFromHeader = Element.getText(AllAlertsPage.alertDetailsHeader);
         if (CustomerIDFromHeader.contains(cutomerID)) {
+            System.out.println("todo");
         } else {
             fail("Not Navigated to customer details from dashboard");
         }

@@ -102,6 +102,7 @@ public class CreateAlertPageComponents extends Common {
         Allure.step("Generated Alert ID is " + Constants.alertId);
         if (e2e.equalsIgnoreCase("Y") && alertTypeOrSubType.equals("AML - Manual SAR")
                 && alertOrgUnit.equals("United Kingdom")) {
+            System.out.println("todo");
         }
     }
 

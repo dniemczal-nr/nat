@@ -297,6 +297,7 @@ public class TransactionsPageComponents extends Common {
     @When("^SearchTransactionByTransactionDate \"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void searchTransactionByTransactionDate(String TransactionDate, String AccountNumber) throws ParseException {
         String[] transactionDate = TransactionDate.split("-");
+        System.out.println(transactionDate);
         Element.click(TransactionsPage.buttonSelectView, "View");
         if (Element.isDisplayed(TransactionsPage.buttonTransactions)) {
             Element.click(TransactionsPage.buttonTransactions, "Transaction");

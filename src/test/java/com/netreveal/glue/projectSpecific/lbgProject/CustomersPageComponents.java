@@ -121,6 +121,7 @@ public class CustomersPageComponents extends Common {
             Element.click(CustomersPage.buttonViewFullDetails, "View Full Details");
             String branchName1 = Element.getText(CustomersPage.linkBranchName);
             if (branchName1.equals(branchName)) {
+                System.out.println("todo");
             } else {
                 tax = false;
             }
@@ -149,6 +150,7 @@ public class CustomersPageComponents extends Common {
             String relManagerName = Element.getText(CustomersPage.linkRelationshipManagerName);
 
             if (relManagerName.equals(relationshipManager)) {
+                System.out.println("todo");
             } else {
                 tax = false;
             }
@@ -215,6 +217,7 @@ public class CustomersPageComponents extends Common {
             String[] summary = Element.getText(CustomersPage.labelCustomerSummary).split(" ");
             String cusType = summary[0];
             if (cusType.equals(customerType)) {
+                System.out.println("todo");
             } else {
                 tax = false;
             }
@@ -245,6 +248,7 @@ public class CustomersPageComponents extends Common {
             Element.javaScriptClickWebElement(searchTableRows1.get(i), "search result");
             String orgUnit = Element.getText(CustomersPage.labelOrgUnit);
             if (orgUnit.equals(organizationUnit)) {
+                System.out.println("todo");
             } else {
                 tax = false;
             }
@@ -354,6 +358,7 @@ public class CustomersPageComponents extends Common {
             Element.click(CustomersPage.linkCddKycTab, "CDD/KYC Risk Factors Tab");
             String pepStatus = Element.getText(CustomersPage.labelSanctionedStatus).replace(" ", "");
             if (pepStatus.equals(sanctionedStatus)) {
+                System.out.println("todo");
             } else {
                 tax = false;
                 fail("Sanctioned Status not shown as expected");
@@ -387,6 +392,7 @@ public class CustomersPageComponents extends Common {
             Element.click(CustomersPage.linkCddKycTab, "CDD/KYC Risk Factors Tab");
             String pepStatus = Element.getText(CustomersPage.labelOnOtherWatchlist).replace(" ", "");
             if (pepStatus.equals(onOtherWatchlist)) {
+                System.out.println("todo");
             } else {
                 tax = false;
             }
@@ -418,6 +424,7 @@ public class CustomersPageComponents extends Common {
             Element.click(CustomersPage.linkCddKycTab, "CDD/KYC Risk Factors Tab");
             String pepStatus = Element.getText(CustomersPage.labelBankrupt).replace(" ", "");
             if (pepStatus.equals(bankrupt)) {
+                System.out.println("todo");
             } else {
                 tax = false;
             }
@@ -464,6 +471,7 @@ public class CustomersPageComponents extends Common {
             Element.javaScriptClickWebElement(searchTableRows1.get(i), "results");
             String pepStatus = Element.getText(CustomersPage.linkEmployeeFlag).replace(" ", "");
             if (pepStatus.equals(onlyIncludeEmployees)) {
+                System.out.println("todo");
             } else {
                 tax = false;
             }
@@ -513,36 +521,43 @@ public class CustomersPageComponents extends Common {
             String cstmrFor = customerFor;
             if (cstmrFor.equals("0 - 6 months")) {
                 if (diffMonth >= 0 && diffMonth <= 6) {
+                    System.out.println("todo");
                 } else {
                     customerAssociated = false;
                 }
             } else if (cstmrFor.equals("6 months - 1 year")) {
                 if (diffMonth >= 6 && diffMonth <= 12) {
+                    System.out.println("todo");
                 } else {
                     customerAssociated = false;
                 }
             } else if (cstmrFor.equals("1 - 2 years")) {
                 if (diffMonth >= 12 && diffMonth <= 24) {
+                    System.out.println("todo");
                 } else {
                     customerAssociated = false;
                 }
             } else if (cstmrFor.equals("2 - 4 years")) {
                 if (diffMonth >= 24 && diffMonth <= 48) {
+                    System.out.println("todo");
                 } else {
                     customerAssociated = false;
                 }
             } else if (cstmrFor.equals("4 - 7 years")) {
                 if (diffMonth >= 48 && diffMonth <= 84) {
+                    System.out.println("todo");
                 } else {
                     customerAssociated = false;
                 }
             } else if (cstmrFor.equals("7 - 10 years")) {
                 if (diffMonth >= 84 && diffMonth <= 120) {
+                    System.out.println("todo");
                 } else {
                     customerAssociated = false;
                 }
             } else if (cstmrFor.equals("> 10 years")) {
                 if (diffMonth > 120) {
+                    System.out.println("todo");
                 } else {
                     customerAssociated = false;
                 }
@@ -2502,6 +2517,7 @@ public class CustomersPageComponents extends Common {
         je.executeScript("arguments[0].scrollIntoView(true);", tableResults);
         Element.click(CustomersPage.selectCustomerByCheckBoxOdd, "customer checkbox");
         String customerName = Element.getText(CustomersPage.getCustomerName);
+        System.out.println(customerName);
         Element.click(CustomersPage.createAlertOnSelecteCustomer, "create alert on customer");
         Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", alertDescription);
         Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", alertTypeOrSubType);
@@ -2545,6 +2561,7 @@ public class CustomersPageComponents extends Common {
         By selectCheckBoxBy = By.xpath(selectCheckbox);
         Element.click(selectCheckBoxBy, "customer checkbox");
         String apName = Element.getText(CustomersPage.getAssociatedPartyName);
+        System.out.println(apName);
         WebElement alertIcon = driver.findElement(By.xpath(CustomersPage.createAlertAp));
         je.executeScript("arguments[0].scrollIntoView(true);", alertIcon);
         Element.waitFor(1000);
@@ -2647,6 +2664,7 @@ public class CustomersPageComponents extends Common {
         By selectCheckboxBy = By.xpath(selectCheckbox);
         Element.click(selectCheckboxBy, "account checkbox");
         String accIDName = Element.getText(CustomersPage.getAccRefId);
+        System.out.println(accIDName);
         WebElement alertIcon = driver.findElement(By.xpath(CustomersPage.createAlertAccId));
         je.executeScript("arguments[0].scrollIntoView(true);", alertIcon);
         Element.waitFor(1000);
@@ -2705,6 +2723,7 @@ public class CustomersPageComponents extends Common {
         By selectCheckBoxBy = By.xpath(selectCheckBox);
         Element.click(selectCheckBoxBy, "account checkbox");
         String txnIdName = Element.getText(CustomersPage.getTxnRefId);
+        System.out.println(txnIdName);
         WebElement alertIcon = driver.findElement(By.xpath(CustomersPage.createAlertTxn));
         je.executeScript("arguments[0].scrollIntoView(true);", alertIcon);
         Element.waitFor(1000);
@@ -2735,6 +2754,7 @@ public class CustomersPageComponents extends Common {
         String alertStatusList = "Alert Identifier,Alert Date,Alert Type,Sub Type,Orgunit,Customer Id,Customer Name,Alert Status,Last Updated,Assigned To,Assigned By,Created By,Alert Source,Original Score,Alert Score,Alert Age,Due Timestamp,Close Reason,Reporting Sort Code,Previous Status,Division,Branch Name,Account ID,Customer Sort Code,Customer Type,Type,Bureau,Original Organization Unit,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Case ID,Case Status,Disclosure ID,Disclosure Status,FM Book Entity";
         String[] alertStatuslist = alertStatusList.split(",");
         List<String> UIDetailViewList = new ArrayList<>(Arrays.asList(alertStatuslist));
+        System.out.println(UIDetailViewList);
         Element.click(ReportBuilderPage.exportDetailView, "ExportDetailView");
         Element.waitFor(20000);
         List<String> columnNames = null;
@@ -2774,6 +2794,7 @@ public class CustomersPageComponents extends Common {
         String caseStatusList = "Case ID,Case Type,Sub Type,Assigned By,Assigned To,Created By,Creation Date,Case Age,Case Reason,Last Updated,Org Unit,Case Status,Due Timestamp,Disclosure Status,Consent Timestamp,Reporting Branch code,Acknowledgment Timestamp,Previous Status,Previous Previous Status,Customer Type,Type,Bureau,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Latest Close Reason,Customer Management Category";
         String[] caseStatuslist = caseStatusList.split(",");
         List<String> UIDetailViewList = new ArrayList<>(Arrays.asList(caseStatuslist));
+        System.out.println(UIDetailViewList);
         Element.click(ReportBuilderPage.exportDetailView, "ExportDetailView");
         Element.waitFor(6000);
         List<String> columnNames = null;
@@ -2857,6 +2878,7 @@ public class CustomersPageComponents extends Common {
                         }
                     }
                     if (alertIDValue && custName) {
+                        System.out.println("todo");
                     } else {
                         fail("Both alert id and cus name not found in CSV file: " + path);
                     }
@@ -2957,6 +2979,7 @@ public class CustomersPageComponents extends Common {
         }
         String assignedTo = Element.getText(CustomersPage.getAssignedToDetails);
         if (assignedTo.equalsIgnoreCase(user)) {
+            System.out.println("todo");
         } else {
             fail("Unable to assign alert to the: " + user);
         }
@@ -2977,6 +3000,7 @@ public class CustomersPageComponents extends Common {
         Element.waitFor(2000);
         String assignedTo = Element.getText(CustomersPage.getAssignedtoDetailsInTable);
         if (assignedTo.equalsIgnoreCase(user)) {
+            System.out.println("todo");
         } else {
             fail("Unable to assign alert to the: " + user);
         }
@@ -3011,6 +3035,7 @@ public class CustomersPageComponents extends Common {
         }
         String assignedTo = Element.getText(CustomersPage.getAssignedToDetails);
         if (assignedTo.equalsIgnoreCase(user)) {
+            System.out.println("todo");
         } else {
             fail("Unable to assign alert to the: " + user);
         }
@@ -3437,6 +3462,7 @@ public class CustomersPageComponents extends Common {
         String caseStatusList = "Case ID,Case Type,Sub Type,Creation Date,Case Reason,Case Status,Case Risk,Case Priority,Assigned By,Assigned To,Created By,Org Unit,Last Updated,Case Age,Status Timestamp,Due Timestamp,Latest Close Reason,Previous Status,Previous Previous Status,Pending Days,Current Time in Pending,Wake Up Date,Division,Customer Type,Type,Bureau,HRCM Pending Reason,Category,Consent,Initial Consent Timestamp,Latest Consent Timestamp,Customer Management Category,Latest Decision,Decision Changed?,Latest Pending Reason";
         String[] caseStatuslist = caseStatusList.split(",");
         List<String> UIDetailViewList = new ArrayList<>(Arrays.asList(caseStatuslist));
+        System.out.println(UIDetailViewList);
         Element.click(ReportBuilderPage.exportDetailView, "ExportDetailView");
         Element.waitFor(6000);
         List<String> columnNames = null;

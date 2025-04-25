@@ -1928,6 +1928,7 @@ public class NCADisclosureManagement extends Common {
         for (WebElement text : dropdownReason) {
             String actual = text.getText();
             if (Expected.contains(actual)) {
+                System.out.println("todo");
             } else {
                 assertFalse("Option not found ", true);
             }

@@ -652,6 +652,9 @@ public class LoginStepDefs extends Common {
             case "l2investigatoris":
                 Constants.currentUserRole = "L2 Investigator IS";
                 Constants.currentUsername = "L2 Investigator IS";
+                break;
+            default:
+                System.out.println("default");
         }
     }
 }
