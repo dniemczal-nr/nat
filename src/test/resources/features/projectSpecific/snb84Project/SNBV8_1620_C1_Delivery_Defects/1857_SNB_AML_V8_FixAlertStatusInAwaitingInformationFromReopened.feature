@@ -211,6 +211,7 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
       | Type/Sub Type   | Operations WLM |
       | Active/Inactive | Active         |
       | Status          | Reopened       |
+    And I enter value: "<type>" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I navigate to Alert Management on Alert Details Page
     Then I am getting Alert ID from main content on Alert Details Page
@@ -256,5 +257,5 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     And I logout
 
     Examples:
-      | user1             | user2           | username1                   | assignedToUser1                      | username2                 | assignedToUser2                    | group1                        | group2                      |
-      | sanctinvestigator | sanctsupervisor | SNB Sanctions Investigator* | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor* | SNB Sanctions Supervisor Test User | Sanctions Investigation Group | Sanctions Supervisory Group |
+      | user1             | user2           | username1                   | assignedToUser1                      | username2                 | assignedToUser2                    | group1                        | group2                      | type          |
+      | sanctinvestigator | sanctsupervisor | SNB Sanctions Investigator* | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor* | SNB Sanctions Supervisor Test User | Sanctions Investigation Group | Sanctions Supervisory Group | Sanctions WLM |

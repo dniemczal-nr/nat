@@ -11,21 +11,25 @@ Feature: Generating alerts with status Reopened
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value          |
-      | Type/Sub-Type   | <type>         |
-      | Date From       | 01/01/2000     |
-      | Active/Inactive | Inactive       |
-      | Status          | Closed         |
+      | field           | value      |
+      | Type/Sub-Type   | <type>     |
+      | Date From       | 01/01/2000 |
+      | Active/Inactive | Inactive   |
+      | Status          | Closed     |
+    And I wait here for: "1" seconds
+    And I enter value: "<type>" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Closed" on Alert Details Page
     When I hove over Key Actions button
     And I select key action "Reopen" on Alert Details Page
+    And I search and select for "<assignToUser>" user in "<group>" group on the Search EIM User Page Investigator Only
     And I continue reopening action "without" removing from Exclusion List & reason "<reason>" on Alert Details Page
     Then I assert that Alert status is "Reopened" on Alert Details Page
 
     Examples:
-      | user            | reason | type           |
-      | samasupervisor  | Other  | SAMA WLM       |
-      | ssusupervisor   | Other  | SSU WLM        |
-      | sanctsupervisor | Other  | Sanctions WLM  |
+      | user            | reason | type          | assignToUser       | group                         |
+      | samasupervisor  | Other  | SAMA WLM      | SNB SAMA Inv*      | SAMA Investigation Group      |
+      | ssusupervisor   | Other  | SSU WLM       | SNB SSU Inv*       | SSU Investigation Group       |
+      | sanctsupervisor | Other  | Sanctions WLM | SNB Sanctions Inv* | Sanctions Investigation Group |
