@@ -7,7 +7,7 @@ Feature: Generating alerts with status Reopened
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user <user> can perform Reopen action from Confirmed status
+  Scenario Outline: Check if <user> can perform Reopen action from Confirmed status
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
