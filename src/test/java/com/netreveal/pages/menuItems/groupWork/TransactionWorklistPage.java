@@ -230,7 +230,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public void openTransaction() {
         boolean found = false;
-        int row = 1;
+        int row = 0;
         while (!found) {
             try {
                 String path = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[" + row + "]";
