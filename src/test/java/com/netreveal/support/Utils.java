@@ -203,7 +203,7 @@ public class Utils extends BasePage<Utils> {
 
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
-        String lastElementXpath = "//nav//li[contains(.,\'" + menuPath.get(0) + "\')]";
+        String lastElementXpath = "//nav//li[child::span[text()=\'" + menuPath.get(0) + "\']]";
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
                 waits.waitForElementToBeClickable(By.xpath(lastElementXpath));

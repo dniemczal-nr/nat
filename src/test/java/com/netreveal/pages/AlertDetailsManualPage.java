@@ -118,6 +118,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[@id='topButtons-WLM_TF_AlertDetailsAllMatches']/div/a")
     private WebElement outcomeButtonInAllMatchesTab;
 
+    @FindBy(xpath = "//div[@id='topButtons-WLMRB_BatchMatchResult_ListMatches_Limited']/div/a[1]")
+    private WebElement outcomeButtonInAllMatchesTabEs;
+
     @FindBy(xpath = "//label[text()='Select All']")
     private WebElement outcomeRbiButtonInAllMatchesTab;
 
@@ -986,9 +989,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTab);
     }
 
-    public void clickOutcomeInnTradeFinanceAllMatchesTab() {
+    public void clickOutcomeInTradeFinanceAllMatchesTab() {
         waits.waitForElementToBeClickableAndClick(outcomeRbiButtonInAllMatchesTab);
         waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTab);
+    }
+
+    public void clickOutcomeInAlertedEntitiesAllMatchesTab() {
+        waits.waitForElementToBeClickableAndClick(outcomeRbiButtonInAllMatchesTab);
+        waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTabEs);
     }
 
     public void clickOutcomeInIndividualScoreDetailsSection() {

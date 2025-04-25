@@ -67,6 +67,41 @@ public class TestFilesStepDefs {
         remoteServerOperations.executeBashScript(Config.getDBUserName(), part);
     }
 
+    @Then("I check WLM Shared mount on \\\"([^\\\"]*)\\\" host$")
+    public void iCheckWlmSharedMountOnHost(String host) throws JSchException {
+        remoteServerOperations.checkWlmShared(host);
+    }
+
+    @Then("I check if configuration is deployed$")
+    public void iCheckifConfigIsDeployed() throws JSchException {
+        remoteServerOperations.checkifConfigIsDeployed();
+    }
+
+    @Then("I check if kafka processes are present on Batch$")
+    public void iCheckIfKafkaProcessesArePresentNnBatch() throws JSchException {
+        remoteServerOperations.checkifKafkaWorks();
+    }
+
+    @Then("I check if IGS processes are present on Batch$")
+    public void iCheckIfIgsProcessesArePresentNnBatch() throws JSchException {
+        remoteServerOperations.checkifIgsWorks();
+    }
+
+    @Then("I check if pulsar processes are present on Batch$")
+    public void iCheckIfPulsarProcessesArePresentNnBatch() throws JSchException {
+        remoteServerOperations.checkifNPulsarWorks();
+    }
+
+    @Then("I check if norkom processes are present on Batch$")
+    public void iCheckIfNorkomProcessesArePresentNnBatch() throws JSchException {
+        remoteServerOperations.checkifNorkomWorks();
+    }
+
+    @Then("I check if .ear files are deployed on \\\"([^\\\"]*)\\\" host$")
+    public void iCheckIfRarFilesAreDeployedOn(String host) throws JSchException {
+        remoteServerOperations.checkWlmShared(host);
+    }
+
     @Given("I check if WLM import was successfully ended")
     public void  iIfWlmImportWasSuccessful() throws JSchException, InterruptedException {
         assertThat(remoteServerOperations.checkWlmImportSuccess()).isTrue();

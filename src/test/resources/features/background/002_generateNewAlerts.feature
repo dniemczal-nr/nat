@@ -4,7 +4,7 @@
 @GenerateNewAlerts
 @QuickRegressionAlerts
 
-Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
+Feature: QA Data - Generate Alerts
 
   Background:
     Given I open NetReveal Environment
@@ -25,12 +25,6 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
 
     Examples:
       | users     | values                         |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
-      | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
@@ -64,18 +58,14 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | users     | values           |
       | rbi-admin | AL MAZIDIH       |
       | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
 
-
+  @GenerateTsAlerts
   Scenario Outline: Generate RT JMS Transaction Screening Alert
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    And I open menu item: "Services Manager->Send Test Message"
-    And I enter test file: "testFiles/templates/template.txt" to text field with Id: "acq_send_realtime_message_section__acq_message_text"
-    And I click element by id: "acq_send_realtime_message_sectionacq_send_realtime_jms_message_button1_spanicon"
+    And I send xml RT messages via JMS API from file "./testFiles/templates/template.txt"
 
     Examples:
       | users     |
@@ -85,12 +75,62 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin |
       | rbi-admin |
       | rbi-admin |
+
+
+  Scenario Outline: Generate RT SOAP Transaction Filtering Alert
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I send messages via SOAP API from file "./testFiles/realTimeMessages/SOAP_message.xml"
+
+    Examples:
+      | users     |
       | rbi-admin |
       | rbi-admin |
+
+  Scenario Outline: Generate RT Pulsar Transaction Filtering Alert
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I send messages via Pulsar from file "./testFiles/realTimeMessages/SOAP_message.xml"
+
+    Examples:
+      | users     |
       | rbi-admin |
       | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
+
+#  @GenerateEsAlerts
+#  @WlmEsAlerts
+#  Scenario Outline: Generate Single Lookup Entity Screening Alert for value: "<values>"
+#    When I log into NetReveal as "<users>"
+#    And I am on Main Menu
+#    And I open menu item: "WLM->Manual Name Screening"
+#    And I select value: "AVAL" from dropdown list with name: "ORGUNIT_CODE"
+#    And I enter value: "<values>" to text field with Id: "WLMRB__ManualNameScreening__WLMRB_BankName_E_Text"
+#    And I click on Worldcheck box
+#    And I click element by text: "Screen"
+#    And I wait here for: "2" seconds
+#    Then I see at least: "2" rows in section: "WLMRB_ResultsManualNameScreening_EimInt_interactiveListTable"
+#
+#    Examples:
+#      | users     | values                                         |
+#      | rbi-admin | FC BELSHINA BOBRUISK                           |
+#      | rbi-admin | FC BELSHINA BOBRUISK                           |
+#      | rbi-admin | FC BELSHINA BOBRUISK                           |
+#      | rbi-admin | FC BELSHINA BOBRUISK                           |
+#      | rbi-admin | FC BELSHINA BOBRUISK                           |
+#      | rbi-admin | FC BELSHINA BOBRUISK                           |
+#      | rbi-admin | CENTRAL BANK OF THE RUSSIAN FEDERATION         |
+#      | rbi-admin | VTB BANK PUBLIC JOINT STOCK COMPANY            |
+#   #   | rbi-admin | PUBLIC JOINT STOCK COMPANY SBERBANK OF RUSSIA  |
+#      | rbi-admin | JOINT STOCK COMPANY RUSSIAN AGRICULTURAL BANK  |
+#      | rbi-admin | PROMSVYAZBANK PUBLIC JOINT STOCK COMPANY       |
+#      | rbi-admin | NATIONAL WEALTH FUND OF THE RUSSIAN FEDERATION |
+#      | rbi-admin | ADVANCED RESEARCH FOUNDATION                   |
+#      | rbi-admin | ALPHA TRADING INVESTMENTS LIMITED              |
+#      | rbi-admin | TOV TORHOVYI DIM LK-UKRAINA                    |
+#      | rbi-admin | ROSSIISKAJA GAZETA                             |
+#      | rbi-admin | LIMITED LIABILITY COMPANY RSB-GROUP            |
+#      | rbi-admin | FC BELSHINA BOBRUISK                           |
+
 
 #  Scenario Outline: Generate RT REST Transaction Screening Alert
 #    When I log into NetReveal as "<users>"

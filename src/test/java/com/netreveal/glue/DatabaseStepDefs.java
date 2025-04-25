@@ -46,6 +46,18 @@ public class DatabaseStepDefs {
         assertThat(databaseDataHandler.waitForIndexationEnd()).isTrue();
     }
 
+    @Given("I check if indexation has ended")
+    public void iCheckIfIndexationHasEnded() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(databaseDataHandler.checkIfIndexationEnded()).isTrue();
+    }
+
+    @Given("I check if list import has ended")
+    public void iCheckIfListImportHasEnded() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(databaseDataHandler.checkIfListImportEnded()).isTrue();
+    }
+
     @Given("I execute WLM configuration SQL clean up matching")
     public void iExecuteWlmConfigurationSqlCleanUpMatching() throws SQLException {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();

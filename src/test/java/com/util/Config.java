@@ -184,6 +184,14 @@ public class Config {
         return getProperty(sAutoTestDBPassword, false);
     }
 
+    public static String getProcServerHost() {
+        return getProperty(sProcServerHost, false);
+    }
+
+    public static String getRtServerHost() {
+        return getProperty(sRtServerHost, false);
+    }
+
     public static String getDBDriverName() {
         return getProperty(Constants.sDBDriverName, false);
     }
@@ -359,6 +367,22 @@ public class Config {
 
     public static String getWlmImiCibInputQueueName() {
         return getProperty(sWlmImiCibInputQueueName, false);
+    }
+
+    public static String getSoapUsername() {
+        return getProperty(sSoapUsername, false);
+    }
+
+    public static String getSoapPassword() {
+        return getProperty(sSoapPassword, false);
+    }
+
+    public static String getSoapServerHost() {
+        return getProperty(sSoapServerHost, false);
+    }
+
+    public static String getPulsarServerHost() {
+        return getProperty(sPulsarServerHost, false);
     }
 
 }

@@ -281,6 +281,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I enter value: \"([^\"]*)\" to alerted entities organization unit text field")
+    public void iEnterValueToAlertedEntitiesOrganizationUnitTextField(String value) throws Throwable {
+        By elementXpath = By.xpath("//div[contains("
+                + "@id,'WLMRB_OrganizationUnit_COMBO_tokenised_dropdown_WLMRB_CustomerFilter_select_tokenised_chosen')]/ul/li/input");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).clear();
+        driver.findElement(elementXpath).sendKeys(utils.getOrConvertValue(value) + Keys.ENTER);
+        iWaitForProcessingEnd();
+    }
+
     @When("^I enter value: \"([^\"]*)\" to trade finance organization unit text field")
     public void iEnterValueToTradeFinanceOrganizationUnitTextField(String value) throws Throwable {
         By elementXpath = By.xpath("//div[contains("
@@ -313,6 +323,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickElementById(String elementId) throws Throwable {
         waits.waitForElementVisibility(By.id(elementId));
         driver.findElement(By.id(elementId)).click();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click element by class \"([^\"]*)\"$")
+    public void iClickElementByClass(String elementClassName) throws Throwable {
+        By elementXpath = By.xpath("//*[@class='" + elementClassName + "']");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on date column$")
+    public void iClickOnDateColumn() throws Throwable {
+        By elementXpath = By.xpath("//th[contains(@class, 'ALERT_DATETIME')]");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
         iWaitForProcessingEnd();
     }
 
@@ -670,6 +696,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("^I add BEAST role to ES")
+    public void iAddBeastRoleToEs() throws Throwable {
+        while (driver.findElements(By.xpath("//*[@id='base_PermissionRoles__fromListField']/option[text()='ES_access']")).size() > 0) {
+            driver.findElement(By.xpath("//*[@id='base_PermissionRoles__fromListField']/option[text()='ES_access']")).click();
+            driver.findElement(By.xpath("//span[contains(@class,'ab-icon ab-icon-next')]")).click();
+        }
+    }
+
     @When("^I check and create RBI admin")
     public void iCheckAndCreateRbiAdmin() throws Throwable {
         if (driver.findElements(By.xpath("//a[@title='Login: rbi-admin']")).isEmpty()) {
@@ -729,6 +763,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='WLMRB RT Transactions Workflows Rol']")).isEmpty() ) {
             iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
             iSelectValueFromDropdownListWithName("WLMRB RT Transactions Workflows Role","ROLE_ID");
+            iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
+            iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+            iClickElementById("save");
+        }
+        if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='ES_access']")).isEmpty() ) {
+            iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
+            iSelectValueFromDropdownListWithName("ES_access","ROLE_ID");
             iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
             iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
             iClickElementById("save");
@@ -870,9 +911,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I see at least: \"([^\"]*)\" rows in section: \"([^\"]*)\"$")
     public void iSeeAtLeastRowsInSection(String rowNumber, String sectionName) {
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
-                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName + "'] | .//table[@id='"
+                + "[not(contains(@id,'Limiter'))] | .//table[@id='"
                 + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] "
                 + "| .//h3/a[text()='" + sectionName + "']/ancestor::div";
+        System.out.println(xpath);
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(Integer.parseInt(rowNumber));
     }
@@ -1134,7 +1176,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click on Worldcheck box")
     public void iClickOnWorldcheckBox() throws Throwable {
-        String xpath = "//span[contains(@class,'pairRight fieldspan_WLMRB_Worldcheck_E_TEXT_3 ')]/label";
+        String xpath = "//span[contains(@class,'pairRight fieldspan_WLMRB_Worldcheck_E')]/label";
         new Actions(driver).moveToElement(driver.findElement(By.xpath(xpath)), 1, 1).click().perform();
         iWaitForProcessingEnd();
     }
@@ -2456,6 +2498,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 
+    @When("^I can see any build time on index id row$")
+    public void iCanSeeAnyBuildTimeNnIndexIdRow() {
+        String xpath = "//tr[(child::td/child::span[contains(text(),\"id\")])]"
+                + "/td[contains(@class,'cell_sys_wlm_field_LastBuildTime')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String elementText = element.getText();
+        assertThat(elementText != null && elementText.length() > 5);
+    }
+
+    @When("^I can see any row on List Data$")
+    public void iCanSeeAnyRowOnListData() {
+        String xpath = "//tr[@id='sys_wlm_section_ListDataNewrow0']/td[3]/span";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String elementText = element.getText();
+        assertThat(elementText != null && elementText.length() > 5);
+    }
+
     @When("^I see text in \"(.*)\" and \"(.*)\" on Alert Details Page$")
     public void iSeeAnyStatusOnAlertDetailsPage(String sectionName,String secondSectionName) throws Throwable {
         String xpath = "//span[contains(@class,'" + sectionName + "')]"
@@ -2496,7 +2557,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click element by text: \"(.*)\"$")
     public void iClickElementByText(String elementText) throws Throwable {
-        String xpath = ".//label[text()='" + elementText + "'] | .//span[text()='" + elementText + "']";
+        String xpath = ".//label[text()='" + elementText + "'] | .//span[text()='" + elementText + "'] | .//img[text()='" + elementText + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();

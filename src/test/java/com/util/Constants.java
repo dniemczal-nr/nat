@@ -23,7 +23,8 @@ public class Constants {
     public static final String sAutoTestDBConnectionString = "AutoTestDbConnectionString";
     public static final String sAutoTestDBUsername = "AutoTestDbUsername";
     public static final String sAutoTestDBPassword = "AutoTestDbPassword";
-
+    public static final String sProcServerHost = "procServerHost";
+    public static final String sRtServerHost = "rtServerHost";
     public static final String sRestApiLoginName = "restApiLoginName";
     public static final String sRestApiPassword = "restApiPassword";
     public static final String sRestApiUrlToGetToken = "restApiUrlToGetToken";
@@ -92,4 +93,8 @@ public class Constants {
     public static final String sMqUserPassword = "mqUserPassword";
     public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
     public static final String sMqServerHost = "mqServerHost";
+    public static final String sSoapUsername = "soapUsername";
+    public static final String sSoapPassword = "soapPassword";
+    public static final String sSoapServerHost = "soapServerHost";
+    public static final String sPulsarServerHost = "pulsarServerHost";
 }
