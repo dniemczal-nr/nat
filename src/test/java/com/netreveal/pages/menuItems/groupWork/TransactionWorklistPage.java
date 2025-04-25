@@ -146,11 +146,11 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                     case "Message Id":
                         try {
                             // Attempt executing the operation that may fail due to StaleElementReferenceException
-                            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@title='Message Id']")));
-                            wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@title='Message Id']")));
+                            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@id='SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']")));
+                            wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@id='SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']")));
 
                             // Re-find the element before each operation
-                            WebElement messageIdInput = driver.findElement(By.xpath("//input[@title='Message Id']"));
+                            WebElement messageIdInput = driver.findElement(By.xpath("//input[@id='SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']"));
                             if (value.equals("remembered")) {
                                 ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];",
                                         messageIdInput, scenarioDataContainer.getValue("messageId"));
