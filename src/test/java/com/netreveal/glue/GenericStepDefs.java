@@ -2499,8 +2499,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I can see any build time on index id row$")
-    public void iCanSeeAnyBuildTimeNnIndexIdRow()
-    {
+    public void iCanSeeAnyBuildTimeNnIndexIdRow() {
         String xpath = "//tr[(child::td/child::span[contains(text(),\"id\")])]"
                 + "/td[contains(@class,'cell_sys_wlm_field_LastBuildTime')]";
         waits.waitForElementVisibility(By.xpath(xpath));
@@ -2510,8 +2509,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I can see any row on List Data$")
-    public void iCanSeeAnyRowOnListData()
-    {
+    public void iCanSeeAnyRowOnListData() {
         String xpath = "//tr[@id='sys_wlm_section_ListDataNewrow0']/td[3]/span";
         waits.waitForElementVisibility(By.xpath(xpath));
         WebElement element = driver.findElement(By.xpath(xpath));
