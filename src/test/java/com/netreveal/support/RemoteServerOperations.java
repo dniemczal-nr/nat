@@ -135,7 +135,6 @@ public class RemoteServerOperations {
         ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
         try {
 
-
             // Open an exec channel
             channelExec = (ChannelExec) session.openChannel("exec");
 
@@ -160,8 +159,6 @@ public class RemoteServerOperations {
             System.out.println(certContent);
 
             return  certContent;
-
-
         } catch (JSchException | IOException e) {
             throw new RuntimeException(e);
         } finally {

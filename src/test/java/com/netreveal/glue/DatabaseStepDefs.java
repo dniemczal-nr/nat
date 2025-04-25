@@ -52,7 +52,6 @@ public class DatabaseStepDefs {
         assertThat(databaseDataHandler.checkIfIndexationEnded()).isTrue();
     }
 
-
     @Given("I check if list import has ended")
     public void iCheckIfListImportHasEnded() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();

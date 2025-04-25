@@ -34,6 +34,9 @@ Feature: QA Data - Generate Alerts
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
+      | rbi-admin | Hans Bring Meflammenwerfer     |
+      | rbi-admin | Hans Bring Meflammenwerfer     |
+      | rbi-admin | Hans Bring Meflammenwerfer     |
 
 
   @GenerateTfAlerts
@@ -66,7 +69,6 @@ Feature: QA Data - Generate Alerts
 
     Examples:
       | users     |
-      | rbi-admin |
       | rbi-admin |
       | rbi-admin |
       | rbi-admin |

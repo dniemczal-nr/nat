@@ -54,7 +54,6 @@ public class JmsApiStepDefs {
                 // Create a consumer for the reply queue
                 JMSConsumer consumer = context.createConsumer(replyQueue);
 
-
                 // Send the message
                 producer.send(inputQueue, message);
                 System.out.println("Sent message: " + messageText + " with JMSReplyTo set to " + replyQueue.getQueueName());

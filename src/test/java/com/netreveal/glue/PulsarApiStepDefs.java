@@ -18,7 +18,6 @@ public class PulsarApiStepDefs {
         try {
             RemoteServerOperations remoteHost = new RemoteServerOperations();
 
-
             String certFilePath = writeStringToTempFile(remoteHost.readCertForPulsarConsumer());;
 
             // Read the entire message content from the file
