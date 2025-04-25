@@ -8,7 +8,7 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verification for Operation WLM Alerts
+  Scenario Outline: Verification of audit logs for Operation WLM Alerts
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -70,7 +70,7 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
       | user1           | user2         | user3             | user4           | assignToUser1          | group1                       | assignToUser2         | group2                        | assignToUser3         | group3                      | comment                                                                                                                                                                                                                                                                  | cellNo | rowNo | section                      |
       | opsinvestigator | opssupervisor | sanctinvestigator | sanctsupervisor | SNB Operations Superv* | Operations Supervisory Group | SNB Sanctions Invest* | Sanctions Investigation Group | SNB Sanctions Superv* | Sanctions Supervisory Group | Customer flags updated. Values before action: On Sanctions List - Y, On PEP List - N, On Other Watch List - Y, RCA flag - N, PEP Type - FOREIGN. Values after action: On Sanctions List - Y, On PEP List - Y, On Other Watch List - Y, RCA flag - Y, PEP Type - DOMESTIC | 7      | 1     | WLM_AuditLogs_New_EimInt_v47 |
 
-  Scenario Outline: Verification for SSU Alerts
+  Scenario Outline: Verification of audit logs for SSU Alerts
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -113,7 +113,7 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
       | user1           | user2         | assignToUser             | group                 | comment                                                                                                                                                                                                                                                                  | cellNo | rowNo | section                      |
       | ssuinvestigator | ssusupervisor | SSU Supervisor Test User | SSU Supervisory Group | Customer flags updated. Values before action: On Sanctions List - Y, On PEP List - N, On Other Watch List - Y, RCA flag - N, PEP Type - FOREIGN. Values after action: On Sanctions List - Y, On PEP List - Y, On Other Watch List - Y, RCA flag - Y, PEP Type - DOMESTIC | 7      | 1     | WLM_AuditLogs_New_EimInt_v47 |
 
-  Scenario Outline: Verification for SAMA Alerts
+  Scenario Outline: Verification of audit logs for SAMA Alerts
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

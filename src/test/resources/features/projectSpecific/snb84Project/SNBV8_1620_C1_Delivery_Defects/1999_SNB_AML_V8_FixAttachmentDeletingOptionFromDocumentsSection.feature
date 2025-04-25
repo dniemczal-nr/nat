@@ -8,7 +8,7 @@ Feature: SNBV8-1999 - Fix attachment deleting option from Documents section
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Fix attachment deleting option from Documents section
+  Scenario Outline: Fix attachment deleting option from Documents section for "<type>"
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

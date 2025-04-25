@@ -8,7 +8,7 @@ Feature: Generating alerts with status Closed
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Prepare alert with status: Closed Requested
+  Scenario Outline: Prepare alert with status: Closed Requested for "<type>"
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
