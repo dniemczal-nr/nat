@@ -5,812 +5,819 @@ import com.netreveal.pages.HomePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.WebElement;
 
+public class CustomersPage extends CommonNetRevealPage<HomePage> {
 
-public  class CustomersPage extends CommonNetRevealPage<HomePage> {
+    /****************************
+     * Input fields
+     ************************************************************************/
+    @FindBy(xpath = "//input[contains(@name,'CUSTOMER_SOURCE_REF_ID')]")
+    public static WebElement inputCustomerId;
 
-	/****************************
-	 * Input fields
-	 ************************************************************************/
-	@FindBy(xpath = "//input[contains(@name,'CUSTOMER_SOURCE_REF_ID')]")
-	public static WebElement input_Customer_ID;
+    @FindBy(name = "TAX_NUMBER")
+    public static WebElement inputTaxNumber;
 
-	@FindBy(name = "TAX_NUMBER")
-	public static WebElement input_Tax_Number;
+    @FindBy(name = "")
+    public static WebElement cbTransactionsTab;
 
-	@FindBy(name = "RELATIONSHIP_MANAGER")
-	public static WebElement input_Relationship_Manager;
+    @FindBy(name = "")
+    public static WebElement labelCustomerCategory;
 
-	@FindBy(name = "CS_ASSOCIATED_RESPONDENT_ID")
-	public static WebElement input_Associated_RespondentID;
+    @FindBy(name = "")
+    public static WebElement labelCustomerSummary;
 
-	@FindBy(name = "CUSTOMER_NAME")
-	public static WebElement input_Customer_Name;
+    @FindBy(name = "RELATIONSHIP_MANAGER")
+    public static WebElement inputRelationshipManager;
 
-	@FindBy(name = "BRANCH_NAME")
-	public static WebElement input_Branch_Name;
+    @FindBy(name = "CS_ASSOCIATED_RESPONDENT_ID")
+    public static WebElement inputAssociatedRespondentId;
 
-	@FindBy(name = "SORT_CODE")
-	public static WebElement input_Sort_Code;
+    @FindBy(name = "CUSTOMER_NAME")
+    public static WebElement inputCustomerName;
 
-	@FindBy(name = "CS_ASSOCIATED_RESPONDENT_NAME")
-	public static WebElement input_Associated_Respondent_Name;
+    @FindBy(name = "BRANCH_NAME")
+    public static WebElement inputBranchName;
 
-	// Supplementary Attributes
-	@FindBy(name = "CUSTOMER_SEGMENT")
-	public static WebElement input_Customer_Segment;
+    @FindBy(name = "SORT_CODE")
+    public static WebElement inputSortCode;
 
-	@FindBy(name = "DATE_OF_BIRTH_FROM")
-	public static WebElement input_DATE_OF_BIRTH_FROM;
+    @FindBy(name = "CS_ASSOCIATED_RESPONDENT_NAME")
+    public static WebElement inputAssociatedRespondentName;
 
-	@FindBy(name = "DATE_OF_BIRTH_TO")
-	public static WebElement input_DATE_OF_BIRTH_TO;
+    // Supplementary Attributes
+    @FindBy(name = "CUSTOMER_SEGMENT")
+    public static WebElement inputCustomerSegment;
 
-	@FindBy(name = "OCCUPATION")
-	public static WebElement input_OCCUPATION;
+    @FindBy(name = "DATE_OF_BIRTH_FROM")
+    public static WebElement inputDateOfBirthFrom;
 
-	@FindBy(name = "EMPLOYER_NAME")
-	public static WebElement input_EMPLOYER_NAME;
+    @FindBy(name = "DATE_OF_BIRTH_TO")
+    public static WebElement inputDateOfBirthTo;
 
-	@FindBy(name = "REGISTERED_NUMBER")
-	public static WebElement input_Company_Reg_No;
+    @FindBy(name = "OCCUPATION")
+    public static WebElement inputOccupation;
 
-	@FindBy(name = "CONCAT_NATIONALITIES")
-	public static WebElement input_NATIONALITIY;
+    @FindBy(name = "EMPLOYER_NAME")
+    public static WebElement inputEmployerName;
 
-	@FindBy(name = "FIRST_NAME")
-	public static WebElement input_Cutomer_First_Name;
+    @FindBy(name = "REGISTERED_NUMBER")
+    public static WebElement inputCompanyRegNo;
 
-	@FindBy(name = "LAST_NAME")
-	public static WebElement input_Customer_Last_Name;
+    @FindBy(name = "CONCAT_NATIONALITIES")
+    public static WebElement inputNationality;
 
-	@FindBy(name = "LBG_LEGAL_ENTITY_NUMBER")
-	public static WebElement input_Legal_Entity_Number;
+    @FindBy(name = "FIRST_NAME")
+    public static WebElement inputCustomerFirstName;
 
-	/********************************
-	 * Drop Down
-	 *****************************************************************************/
+    @FindBy(name = "LAST_NAME")
+    public static WebElement inputCustomerLastName;
 
-	// Supplementary Attributes
-	@FindBy(name = "CUSTOMER_TYPE_CODE")
-	public static WebElement dropdown_CUSTOMER_TYPE;
+    @FindBy(name = "LBG_LEGAL_ENTITY_NUMBER")
+    public static WebElement inputLegalEntityNumber;
 
-	@FindBy(name = "RANGE_NAME")
-	public static WebElement dropdown_Customer_For;
+    /********************************
+     * Drop Down
+     *****************************************************************************/
 
-	@FindBy(name = "ORGUNIT_ID")
-	public static WebElement dropdown_ORGUNIT;
+    // Supplementary Attributes
+    @FindBy(name = "CUSTOMER_TYPE_CODE")
+    public static WebElement dropdownCustomerType;
 
-	@FindBy(name = "RISK_SCORE_NAME")
-	public static WebElement dropdown_CDD_Risk;
+    @FindBy(name = "RANGE_NAME")
+    public static WebElement dropdownCustomerFor;
 
-	@FindBy(name = "CUSTOMER_CATEGORY_CODE")
-	public static WebElement dropdown_CUSTOMER_CATEGORY;
+    @FindBy(name = "ORGUNIT_ID")
+    public static WebElement dropdownOrgUnit;
 
-	// CDD/KYC Risk Attributes
-	@FindBy(name = "PEP_FLAG")
-	public static WebElement dropdown_PEP;
+    @FindBy(name = "RISK_SCORE_NAME")
+    public static WebElement dropdownCddRisk;
 
-	@FindBy(name = "ON_OTHER_WATCH_LIST_FLAG")
-	public static WebElement dropdown_ON_OTHER_WATCH_LIST;
+    @FindBy(name = "CUSTOMER_CATEGORY_CODE")
+    public static WebElement dropdownCustomerCategory;
 
-	@FindBy(name = "SANCTIONED_FLAG")
-	public static WebElement dropdown_SANCTIONED;
+    // CDD/KYC Risk Attributes
+    @FindBy(name = "PEP_FLAG")
+    public static WebElement dropdownPep;
 
-	@FindBy(name = "BANKRUPT_FLAG")
-	public static WebElement dropdown_BANKRUPT;
+    @FindBy(name = "ON_OTHER_WATCH_LIST_FLAG")
+    public static WebElement dropdownOnOtherWatchlist;
 
-	// list dropdown
-	@FindBy(xpath = "//*[@id='LBG_EIM_ListCustomersMatchingAML_SA_CustomerSearchBOCreateCaseOneClickLBG_EIM_MatchingCustomers_CustomerSearchBOCreateCase20_spanicon']")
-	public static WebElement listdropdown_AML_Suspicious_Activity;
+    @FindBy(name = "SANCTIONED_FLAG")
+    public static WebElement dropdownSanctioned;
 
-	/*******************************
-	 * Check Box
-	 *****************************************************************************/
+    @FindBy(name = "BANKRUPT_FLAG")
+    public static WebElement dropdownBankrupt;
 
-	@FindBy(name = "LBG_ADVERSE_MEDIA")
-	public static WebElement checkbox_Adverse_Media;
+    // list dropdown
+    @FindBy(xpath = "//*[@id='LBG_EIM_ListCustomersMatchingAML_SA_CustomerSearchBOCreateCaseOneClickLBG_EIM_MatchingCustomers_CustomerSearchBOCreateCase20_spanicon']")
+    public static WebElement listDropdownAmlSuspiciousActivity;
 
-	@FindBy(xpath = "//input[@name='EMPLOYEE_FLAG']")
-	public static WebElement checkbox_Only_Include_Employees;
+    /*******************************
+     * Check Box
+     *****************************************************************************/
 
-	@FindBy(name = "checkedRow2923")
-	public static WebElement check_Customer_Box;
+    @FindBy(name = "LBG_ADVERSE_MEDIA")
+    public static WebElement checkboxAdverseMedia;
 
-	@FindBy(xpath = "//span[contains(@id,'ListCustomersMatchingEIM')]/img[contains(@src,'LinkNewCases.png')]")
-	public static WebElement create_Case_Icon;
+    @FindBy(xpath = "//input[@name='EMPLOYEE_FLAG']")
+    public static WebElement checkboxOnlyIncludeEmployees;
 
-	@FindBy(xpath = "//label[text()='Select All']")
-	public static WebElement selectAll;
+    @FindBy(name = "checkedRow2923")
+    public static WebElement checkCustomerBox;
 
-	/****************************
-	 * Button
-	 ***********************************************************************************/
+    @FindBy(xpath = "//span[contains(@id,'ListCustomersMatchingEIM')]/img[contains(@src,'LinkNewCases.png')]")
+    public static WebElement createCaseIcon;
 
-	@FindBy(xpath = "//span/img[@alt='Create an Alert on this customer']")
-	public static WebElement btn_create_New_Alert_On_Customer;
+    @FindBy(xpath = "//label[text()='Select All']")
+    public static WebElement selectAll;
 
-	@FindBy(xpath = "//span/img[@alt='Create a new case on customer']")
-	public static WebElement btn_create_New_Case_On_Customer;
+    /****************************
+     * Button
+     ***********************************************************************************/
 
-	@FindBy(xpath = "//*[@id='LBG_CustAccountCasesPersonal_1LBG_EIM_SubjectCaseListAddCase_1_12_spanicon']/img")
-	public static WebElement btn_create_New_Case_On_Customer1;
+    @FindBy(xpath = "//span/img[@alt='Create an Alert on this customer']")
+    public static WebElement buttonCreateNewAlertOnCustomer;
 
-	@FindBy(id = "clear_spanicon")
-	public static WebElement button_Clear;
+    @FindBy(xpath = "//span/img[@alt='Create a new case on customer']")
+    public static WebElement buttonCreateNewCaseOnCustomer;
 
-	@FindBy(xpath = "//*[text()='Search']")
-	public static WebElement button_search;
+    @FindBy(xpath = "//*[@id='LBG_CustAccountCasesPersonal_1LBG_EIM_SubjectCaseListAddCase_1_12_spanicon']/img")
+    public static WebElement buttonCreateNewCaseOnCustomer1;
 
-	@FindBy(xpath = "//*[@alt='View Full Details']")
-	public static WebElement button_View_Full_Details;
+    @FindBy(id = "clear_spanicon")
+    public static WebElement buttonClear;
 
-	@FindBy(xpath = "//*[@id='back']")
-	public static WebElement button_Back;
+    @FindBy(xpath = "//*[text()='Search']")
+    public static WebElement buttonSearch;
 
-	@FindBy(xpath = "//span[text()='+/- Columns']")
-	public static WebElement button_addRemoveColumns;
+    @FindBy(xpath = "//*[@alt='View Full Details']")
+    public static WebElement buttonViewFullDetails;
 
-	@FindBy(xpath = "//span[text()='CDD Risk']")
-	public static WebElement button_CDDRisk;
+    @FindBy(xpath = "//*[@id='back']")
+    public static WebElement buttonBack;
 
-	@FindBy(xpath = "//span[text()='Customer Category']")
-	public static WebElement button_Customer_category;
+    @FindBy(xpath = "//span[text()='+/- Columns']")
+    public static WebElement buttonAddRemoveColumns;
 
-	@FindBy(xpath = "//button[text()='Done']")
-	public static WebElement button_Done;
+    @FindBy(xpath = "//span[text()='CDD Risk']")
+    public static WebElement buttonCddRisk;
 
-	@FindBy(xpath = "//*[@id='topButtons-LBG_EIM_ListCustomersMatching']/div[1]/span[1]/ul/li/span|//img[@alt='Create a new case on customer']")
-	public static WebElement imgbuttoon_CreateCaseOnSelectedCustomers;
+    @FindBy(xpath = "//span[text()='Customer Category']")
+    public static WebElement buttonCustomerCategory;
 
-	@FindBy(xpath = "//a/span/img[@alt='Create Alert on selected customer(s)']")
-	public static WebElement imgbutton_CreateAlertOnSelectCustomers;
+    @FindBy(xpath = "//button[text()='Done']")
+    public static WebElement buttonDone;
 
-	@FindBy(xpath = "//span/img[@alt='Link selected customer(s) to the current case']")
-	public static WebElement imgbuttoon_LinkSelectedCustomersToCurrentCase;
+    @FindBy(xpath = "//*[@id='topButtons-LBG_EIM_ListCustomersMatching']/div[1]/span[1]/ul/li/span|//img[@alt='Create a new case on customer']")
+    public static WebElement imgButtonCreateCaseOnSelectedCustomers;
 
-	@FindBy(xpath = "//img[@alt='Link to Current Alert']|//*[text()='Link to Current Alert']")
-	public static WebElement imgbuttoon_LinkSelectedCustomersToCurrentAlert;
+    @FindBy(xpath = "//a/span/img[@alt='Create Alert on selected customer(s)']")
+    public static WebElement imgButtonCreateAlertOnSelectCustomers;
 
-	@FindBy(xpath = "//span/img[@alt='Link customer(s) to an existing case']")
-	public static WebElement imgbuttoon_LinkSelectedCustomersToExistingCase;
+    @FindBy(xpath = "//span/img[@alt='Link selected customer(s) to the current case']")
+    public static WebElement imgButtonLinkSelectedCustomersToCurrentCase;
 
-	@FindBy(xpath = "*//a[contains(@id,'OtherCustAttributesPartition')]")
-	public static WebElement plusbutton_Supplementary_Attributes;
+    @FindBy(xpath = "//img[@alt='Link to Current Alert']|//*[text()='Link to Current Alert']")
+    public static WebElement imgButtonLinkSelectedCustomersToCurrentAlert;
 
-	@FindBy(xpath = "*//a[contains(@id,'CDDRiskPartition')]")
-	public static WebElement plusbutton_CDDRisk_Attributes;
+    @FindBy(xpath = "//span/img[@alt='Link customer(s) to an existing case']")
+    public static WebElement imgButtonLinkSelectedCustomersToExistingCase;
 
-	/*****************************
-	 * Tab
-	 *************************************************************************************/
+    @FindBy(xpath = "*//a[contains(@id,'OtherCustAttributesPartition')]")
+    public static WebElement plusButtonSupplementaryAttributes;
 
-	@FindBy(xpath = "//li/h3/a[contains(@id,'SearchCustomertab')]")
-	public static WebElement tab_Search_Cutomer;
+    @FindBy(xpath = "")
+    public static WebElement imgButtonLinkAssociatedPartyArrow;
 
-	/**************************************
-	 * Table
-	 *************************************************************************/
+    @FindBy(xpath = "*//a[contains(@id,'CDDRiskPartition')]")
+    public static WebElement plusButtonCddRiskAttributes;
 
-	@FindBy(xpath = "//table[contains(@id,'CustomersMatching')]//tbody/tr")
-	public static WebElement tablerow_Customer;
+    /*****************************
+     * Tab
+     *************************************************************************************/
 
-	@FindBy(xpath = "//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')]")
-	public static WebElement tablecell_CutomerID;
+    @FindBy(xpath = "//li/h3/a[contains(@id,'SearchCustomertab')]")
+    public static WebElement tabSearchCustomer;
 
-	@FindBy(xpath = "//td[contains(@class,'TAX_NUMBER')]")
-	public static WebElement tablecell_TaxNumber;
+    /**************************************
+     * Table
+     *************************************************************************/
 
-	@FindBy(xpath = "//td[contains(@class,'CUSTOMER_SEGMENT')]")
-	public static WebElement tablecell_Customer_Segment;
+    @FindBy(xpath = "//table[contains(@id,'CustomersMatching')]//tbody/tr")
+    public static WebElement tableRowCustomer;
 
-	@FindBy(xpath = "//td[contains(@class,'CUSTOMER_CATEGORY')]")
-	public static WebElement tablecell_Customer_category;
+    @FindBy(xpath = "//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')]")
+    public static WebElement tableCellCustomerId;
 
-	@FindBy(xpath = "//td[contains(@class,'RISK_SCORE')]")
-	public static WebElement tablecell_CDD_Risk;
+    @FindBy(xpath = "//td[contains(@class,'TAX_NUMBER')]")
+    public static WebElement tableCellTaxNumber;
 
-	@FindBy(xpath = "//td[contains(@class,'NATIONALITY_1')]")
-	public static WebElement tablecell_Nationality_1;
+    @FindBy(xpath = "//td[contains(@class,'CUSTOMER_SEGMENT')]")
+    public static WebElement tableCellCustomerSegment;
 
-	@FindBy(xpath = "//td[contains(@class,'DATE_OF_BIRTH')]")
-	public static WebElement tablecell_Date_Of_Birth;
+    @FindBy(xpath = "//td[contains(@class,'CUSTOMER_CATEGORY')]")
+    public static WebElement tableCellCustomerCategory;
 
-	@FindBy(xpath = "//td[contains(@class,'OCCUPATION')]")
-	public static WebElement tablecell_Occupation;
+    @FindBy(xpath = "//td[contains(@class,'RISK_SCORE')]")
+    public static WebElement tableCellCddRisk;
 
-	// @FindBy(xpath = "//td[contains(@class,'check')]")
-	// public static WebElement table_column_checkBox;
+    @FindBy(xpath = "//td[contains(@class,'NATIONALITY_1')]")
+    public static WebElement tableCellNationality1;
 
-	@FindBy(xpath = "//th[contains(@class,'CustDiscURN')]/a")
-	public static WebElement table_header_Disclosure_NCA_URN;
+    @FindBy(xpath = "//td[contains(@class,'DATE_OF_BIRTH')]")
+    public static WebElement tableCellDateOfBirth;
 
-	@FindBy(xpath = "//td[contains(@class,'Counterparty')]/a")
-	public static WebElement table_CounterPartyName;
+    @FindBy(xpath = "//td[contains(@class,'OCCUPATION')]")
+    public static WebElement tableCellOccupation;
 
-	/***************************************
-	 * Link
-	 **************************************************************************/
+    @FindBy(xpath = "//td[contains(@class,'check')]")
+    public static WebElement tableColumnCheckbox;
 
-	@FindBy(xpath = "//span[contains(@class,'branchName')]//b")
-	public static WebElement link_Branch_Name;
+    @FindBy(xpath = "//th[contains(@class,'CustDiscURN')]/a")
+    public static WebElement tableHeaderDisclosureNcaUrn;
 
-	@FindBy(xpath = "//span[contains(@class,'relManager')]//b")
-	public static WebElement link_RelationshipManagerName;
+    @FindBy(xpath = "//td[contains(@class,'Counterparty')]/a")
+    public static WebElement tableCounterpartyName;
 
-	@FindBy(xpath = "//span[contains(@class,'EmployeeYesNo')]//b")
-	public static WebElement link_EmployeeFlag;
+    /***************************************
+     * Link
+     **************************************************************************/
 
-	@FindBy(xpath = "//*[text()='Content']")
-	public static WebElement link_Content;
+    @FindBy(xpath = "//span[contains(@class,'branchName')]//b")
+    public static WebElement linkBranchName;
 
-	@FindBy(xpath = "//li[a='Disclosures']/a")
-	public static WebElement link_Disclosures;
+    @FindBy(xpath = "//span[contains(@class,'relManager')]//b")
+    public static WebElement linkRelationshipManagerName;
 
-	@FindBy(xpath = "//a[text()='CDD/KYC Risk Factors']")
-	public static WebElement link_CDD_KYC_Tab;
+    @FindBy(xpath = "//span[contains(@class,'EmployeeYesNo')]//b")
+    public static WebElement linkEmployeeFlag;
 
-// public static static By edit_Input_Number=By.id("EIM_EditPassport_4__EIM_AddPassport_Number_5");
-//	public static static By edit_ddn_CountryOfIssue=By.id("EIM_EditPassport_4__COUNTRYOFISSUE");
-// public static static By Btn_AddPassport_Save=By.id("EIM_AddPassport_2EIM_CreateAssociatedInfoStep2_141_spanicon");
+    @FindBy(xpath = "//*[text()='Content']")
+    public static WebElement linkContent;
 
-	@FindBy(xpath = "//a[@title='Add Address']")
-	public static WebElement Btn_AddAddress;
+    @FindBy(xpath = "//li[a='Disclosures']/a")
+    public static WebElement linkDisclosures;
 
-	// public static static By Btn_AddAddress_Save=By.xpath("//a[@title='Save']//span");
-	@FindBy(xpath = "//span[text()='Copy']")
-	public static WebElement btn_Copy;
+    @FindBy(xpath = "//a[text()='CDD/KYC Risk Factors']")
+    public static WebElement linkCddKycTab;
 
-	@FindBy(xpath = "//a[@id='LBG_EIM_AssocInfo_TreeViewEIM_AssocInfo_AddPhoneNoItem_1EIM_AssocInfo_AddInfoItem_17']")
-	public static WebElement Button_addPhoneNumber;
+    /* public static static By edit_Input_Number=By.id("EIM_EditPassport_4__EIM_AddPassport_Number_5");
+     public static static By edit_ddn_CountryOfIssue=By.id("EIM_EditPassport_4__COUNTRYOFISSUE");
+     public static static By Btn_AddPassport_Save=By.id("EIM_AddPassport_2EIM_CreateAssociatedInfoStep2_141_spanicon");
+    */
 
-	@FindBy(xpath = "//span[@class='ab-icon ab-icon-arrow-left']")
-	public static WebElement back_Arrow;
+    @FindBy(xpath = "//a[@title='Add Address']")
+    public static WebElement buttonAddAddress;
 
-	@FindBy(xpath = "//a[text()='Subjects']")
-	public static WebElement Subject;
+    // public static static By Btn_AddAddress_Save=By.xpath("//a[@title='Save']//span");
 
-	@FindBy(id = "ab-notification-description")
-	public static WebElement errorMsg;
+    @FindBy(xpath = "//span[text()='Copy']")
+    public static WebElement buttonCopy;
 
-	@FindBy(xpath = "//span[@title='Go To Next Page']")
-	public static WebElement btn_NextPage;
+    @FindBy(xpath = "//a[@id='LBG_EIM_AssocInfo_TreeViewEIM_AssocInfo_AddPhoneNoItem_1EIM_AssocInfo_AddInfoItem_17']")
+    public static WebElement buttonAddPhoneNumber;
 
-	@FindBy(xpath = "//div[contains(@id,'Passport')]//a[@title='Save']")
-	public static WebElement btn_PassportSave;
+    @FindBy(xpath = "//span[@class='ab-icon ab-icon-arrow-left']")
+    public static WebElement backArrow;
 
-	@FindBy(xpath = "//div[contains(@id,'OtherSt')]//a[@title='Save']")
-	public static WebElement btn_OtherStandardSave;
+    @FindBy(xpath = "//a[text()='Subjects']")
+    public static WebElement subjects;
 
-	@FindBy(xpath = "//a[text()='Associated Information']")
-	public static WebElement tab_AssociatedInformation;
+    @FindBy(id = "ab-notification-description")
+    public static WebElement errorMessage;
 
-	@FindBy(xpath = "//a[text()='Biographical Summary']")
-	public static WebElement tab_BiographicalSummary;
+    @FindBy(xpath = "//span[@title='Go To Next Page']")
+    public static WebElement buttonNextPage;
 
-	@FindBy(xpath = "//div[@id='dAddresses']//div//a")
-	public static WebElement Address_treeView;
+    @FindBy(xpath = "//div[contains(@id,'Passport')]//a[@title='Save']")
+    public static WebElement buttonPassportSave;
 
-	@FindBy(xpath = "//div[contains(@id,'AssociatedInformation')]//a[@title='Save']")
-	public static WebElement edit_Save;
+    @FindBy(xpath = "//div[contains(@id,'OtherSt')]//a[@title='Save']")
+    public static WebElement buttonOtherStandardSave;
 
-	@FindBy(xpath = "//div[@id='dAddresses']//img")
-	public static WebElement edit_Address;
+    @FindBy(xpath = "//a[text()='Associated Information']")
+    public static WebElement tabAssociatedInformation;
 
-	@FindBy(xpath = "//input[@name='ADDRESSLINE1']")
-	public static WebElement edit_line1;
+    @FindBy(xpath = "//a[text()='Biographical Summary']")
+    public static WebElement tabBiographicalSummary;
 
-	@FindBy(xpath = "//select[@name='ADDRESS_TYPE_CODE']")
-	public static WebElement edit_Type;
+    @FindBy(xpath = "//div[@id='dAddresses']//div//a")
+    public static WebElement addressTreeView;
 
-	@FindBy(xpath = "//select[@name='ADDRESS_TYPE_CODE']//option[@selected]")
-	public static WebElement edit_typeSelected;
+    @FindBy(xpath = "//div[contains(@id,'AssociatedInformation')]//a[@title='Save']")
+    public static WebElement editSave;
 
-	@FindBy(xpath = "//select[@name='CURRENTADDRESS']//option[@selected]")
-	public static WebElement edit_CurrentAddressSelected;
+    @FindBy(xpath = "//div[@id='dAddresses']//img")
+    public static WebElement editAddress;
 
-	@FindBy(xpath = "//span[text()=\"Delete\"]")
-	public static WebElement edit_Delete;
+    @FindBy(xpath = "//input[@name='ADDRESSLINE1']")
+    public static WebElement editAddressLine1;
 
-	@FindBy(xpath = "//div[@id='dEmail Addresses']//img")
-	public static WebElement edit_Email;
+    @FindBy(xpath = "//select[@name='ADDRESS_TYPE_CODE']")
+    public static WebElement editType;
 
-	// public static static By Email_Save=By.xpath("//div[contains(@id,'NewAssociatedInformationEmail')]//span[text()=\"Save\"]");
-	@FindBy(xpath = "//div[@id='dPhones']//img")
-	public static WebElement Edit_phone;
+    @FindBy(xpath = "//select[@name='ADDRESS_TYPE_CODE']//option[@selected]")
+    public static WebElement editTypeSelected;
 
-	@FindBy(xpath = "//a[@id='popup_LBG_EIM_AssocInfo_PhoneNodebranch0__LBG_EIM_NODETITLE__LBG_EIM_EditAssociatedInformationPhoneNumber_4']")
-	public static WebElement Edit_Number;
+    @FindBy(xpath = "//select[@name='CURRENTADDRESS']//option[@selected]")
+    public static WebElement editCurrentAddressSelected;
 
-	@FindBy(xpath = "//div[@id='dPhones']//div//a")
-	public static WebElement PhoneTreeView;
+    @FindBy(xpath = "//span[text()=\"Delete\"]")
+    public static WebElement editDelete;
 
-	@FindBy(xpath = "//a[@id='popup_LBG_EIM_CustomerAssociatedCustomersrow0__EIM_CusAssocCus_LinkedAs_1__LBG_EIM_ChangeCustomerToCustomerAssociation']//img[@alt='Related as']")
-	public static WebElement Edit_relatedas;
+    @FindBy(xpath = "//div[@id='dEmail Addresses']//img")
+    public static WebElement editEmail;
 
-	@FindBy(xpath = "//div[@id='dEmail Addresses']//div//a")
-	public static WebElement Email_treeView;
+    // public static static By Email_Save=By.xpath("//div[contains(@id,'NewAssociatedInformationEmail')]//span[text()=\"Save\"]");
+    @FindBy(xpath = "//div[@id='dPhones']//img")
+    public static WebElement editPhone;
 
-	@FindBy(xpath = "//td[@data-smt='{collapsed=false, collapsible=false, direction=standard, collapsibleClass=opened_horizontal}'][2]")
-	public static WebElement disclosurestep4;
+    @FindBy(xpath = "//a[@id='popup_LBG_EIM_AssocInfo_PhoneNodebranch0__LBG_EIM_NODETITLE__LBG_EIM_EditAssociatedInformationPhoneNumber_4']")
+    public static WebElement editNumber;
 
-	@FindBy(xpath = "//span[@class='cs-icon cs-icon-delete']|//button[@title='Close']")
-	public static WebElement link_Close;
+    @FindBy(xpath = "//div[@id='dPhones']//div//a")
+    public static WebElement phoneTreeView;
 
-	@FindBy(xpath = "//span[text()=\"Email Address\"]")
-	public static WebElement link_AddEmail;
+    @FindBy(xpath = "//a[@id='popup_LBG_EIM_CustomerAssociatedCustomersrow0__EIM_CusAssocCus_LinkedAs_1__LBG_EIM_ChangeCustomerToCustomerAssociation']//img[@alt='Related as']")
+    public static WebElement editRelatedAs;
 
-	@FindBy(xpath = "//span[text()='Other (Standard)']")
-	public static WebElement link_AddOtherStandard;
+    @FindBy(xpath = "//div[@id='dEmail Addresses']//div//a")
+    public static WebElement emailTreeView;
 
-	@FindBy(xpath = "//span[text()='Other Identification']")
-	public static WebElement link_AddOtherIdentification;
+    @FindBy(xpath = "//td[@data-smt='{collapsed=false, collapsible=false, direction=standard, collapsibleClass=opened_horizontal}'][2]")
+    public static WebElement disclosureStep4;
 
-	@FindBy(xpath = "//a[@title='Add Passport Details']")
-	public static WebElement link_AddPassport;
+    @FindBy(xpath = "//span[@class='cs-icon cs-icon-delete']|//button[@title='Close']")
+    public static WebElement linkClose;
 
-	@FindBy(id = "LBG_EIM_AssocInfo_TreeViewEIM_AssocInfo_AddInfoItem_11_spanicon")
-	public static WebElement img_AddItem;
+    @FindBy(xpath = "//span[text()=\"Email Address\"]")
+    public static WebElement linkAddEmail;
 
-	@FindBy(xpath = "//div[@id='dOther Identification']//img")
-	public static WebElement img_OtherIdentification;
+    @FindBy(xpath = "//span[text()='Other (Standard)']")
+    public static WebElement linkAddOtherStandard;
 
-	@FindBy(xpath = "//a[contains(@id,'EditPassport')]")
-	public static WebElement img_EditPassPort;
+    @FindBy(xpath = "//span[text()='Other Identification']")
+    public static WebElement linkAddOtherIdentification;
 
-	@FindBy(xpath = "//table[contains(@id,'LBG_EIM_CaseAssociatedCustomers_interactiveListTable')]//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]")
-	public static WebElement list_CustomersName;
+    @FindBy(xpath = "//a[@title='Add Passport Details']")
+    public static WebElement linkAddPassport;
 
-	@FindBy(xpath = "//table[@id='LBG_EIM__SearchCustomer_SearchResult_interactiveListTable']//tbody//tr//td[2]/a")
-	public static WebElement tablecell_select_Customer;
+    @FindBy(id = "LBG_EIM_AssocInfo_TreeViewEIM_AssocInfo_AddInfoItem_11_spanicon")
+    public static WebElement imgAddItem;
 
-	@FindBy(xpath = "//div[@id='dPassports']//a")
-	public static WebElement treeView_Passport;
+    @FindBy(xpath = "//div[@id='dOther Identification']//img")
+    public static WebElement imgOtherIdentification;
 
-	@FindBy(xpath = "//input[@name='ADDRESSLINE1']")
-	public static WebElement input_AddAddress_line1;
+    @FindBy(xpath = "//a[contains(@id,'EditPassport')]")
+    public static WebElement imgEditPassport;
 
-	@FindBy(xpath = "//input[@name='ADDRESSLINE2']")
-	public static WebElement input_AddAddress_line2;
+    @FindBy(xpath = "//table[contains(@id,'LBG_EIM_CaseAssociatedCustomers_interactiveListTable')]//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]")
+    public static WebElement listCustomersName;
 
-	@FindBy(xpath = "//input[@name='ADDRESSLINE3']")
-	public static WebElement input_AddAddress_line3;
+    @FindBy(xpath = "//table[@id='LBG_EIM__SearchCustomer_SearchResult_interactiveListTable']//tbody//tr//td[2]/a")
+    public static WebElement tableCellSelectCustomer;
 
-	@FindBy(xpath = "//input[@name='CITY']")
-	public static WebElement input_State;
+    @FindBy(xpath = "//div[@id='dPassports']//a")
+    public static WebElement treeViewPassport;
 
-	@FindBy(xpath = "//input[@name='NUMBERID']")
-	public static WebElement input_Number;
+    @FindBy(xpath = "//input[@name='ADDRESSLINE1']")
+    public static WebElement inputAddressLine1;
 
-	@FindBy(xpath = "//input[@name='ZIP']")
-	public static WebElement input_Zip;
+    @FindBy(xpath = "//input[@name='ADDRESSLINE2']")
+    public static WebElement inputAddressLine2;
 
-	@FindBy(xpath = "//input[@name='VALID_FROM']")
-	public static WebElement input_From;
+    @FindBy(xpath = "//input[@name='ADDRESSLINE3']")
+    public static WebElement inputAddAddressLine3;
 
-	@FindBy(xpath = "//input[@name='VALID_TO']")
-	public static WebElement input_To;
+    @FindBy(xpath = "//input[@name='CITY']")
+    public static WebElement inputState;
 
-	@FindBy(xpath = "//input[@name='EMAIL']")
-	public static WebElement input_Email;
+    @FindBy(xpath = "//input[@name='NUMBERID']")
+    public static WebElement inputNumber;
 
-	@FindBy(xpath = "//input[contains(@id,'Value')]")
-	public static WebElement input_InformationValue; // updated on 24/08/2022
+    @FindBy(xpath = "//input[@name='ZIP']")
+    public static WebElement inputZip;
 
-	@FindBy(xpath = "//input[@name='ID_NUMBER']")
-	public static WebElement input_IdNumber;
+    @FindBy(xpath = "//input[@name='VALID_FROM']")
+    public static WebElement inputFrom;
 
-	@FindBy(xpath = "//textarea[@name='ID_DETAILS']")
-	public static WebElement input_IdDetails;
+    @FindBy(xpath = "//input[@name='VALID_TO']")
+    public static WebElement inputTo;
 
-	@FindBy(xpath = "//input[@name='PHONENUMBER']")
-	public static WebElement input_phonenumber;
+    @FindBy(xpath = "//input[@name='EMAIL']")
+    public static WebElement inputEmail;
 
-	@FindBy(xpath = "//input[@name='VALID_FROM']")
-	public static WebElement input_ValidFrom;
+    @FindBy(xpath = "//input[contains(@id,'Value')]")
+    public static WebElement inputInformationValue;
 
-	@FindBy(xpath = "//input[@name='VALID_TO']")
-	public static WebElement input_ValidTo;
+    @FindBy(xpath = "//input[@name='ID_NUMBER']")
+    public static WebElement inputIdNumber;
 
-	@FindBy(xpath = "//input[@name='TRADE_TIMESTAMP_FROM']")
-	public static WebElement input_tradeTimeStamp;
+    @FindBy(xpath = "//textarea[@name='ID_DETAILS']")
+    public static WebElement inputIdDetails;
 
-	@FindBy(xpath = "//input[@name='TRADE_TIMESTAMP_TO']")
-	public static WebElement input_tradeTimeStampTo;
+    @FindBy(xpath = "//input[@name='PHONENUMBER']")
+    public static WebElement inputPhoneNumber;
 
-	@FindBy(xpath = "//input[@name='SETTLEMENT_DATE_FROM']")
-	public static WebElement input_SettlementDate;
+    @FindBy(xpath = "//input[@name='VALID_FROM']")
+    public static WebElement inputValidFrom;
 
-	@FindBy(xpath = "//input[@name='SETTLEMENT_DATE_TO']")
-	public static WebElement input_SettlementDateTo;
+    @FindBy(xpath = "//input[@name='VALID_TO']")
+    public static WebElement inputValidTo;
 
-	@FindBy(xpath = "//select[@name='COUNTRYOFISSUE']")
-	public static WebElement dropdown_CountryIssue;
+    @FindBy(xpath = "//input[@name='TRADE_TIMESTAMP_FROM']")
+    public static WebElement inputTradeTimestampFrom;
 
-	@FindBy(xpath = "//select[@name='CONSENT']")
-	public static WebElement dropdown_Consent;
+    @FindBy(xpath = "//input[@name='TRADE_TIMESTAMP_TO']")
+    public static WebElement inputTradeTimestampTo;
 
-	@FindBy(xpath = "//select[@name='ADDRESS_TYPE_CODE']")
-	public static WebElement dropdown_AddAddress_Type;
+    @FindBy(xpath = "//input[@name='SETTLEMENT_DATE_FROM']")
+    public static WebElement inputSettlementDateFrom;
 
-	@FindBy(xpath = "//select[@name='CURRENTADDRESS']")
-	public static WebElement dropdown_CurrentAddress;
+    @FindBy(xpath = "//input[@name='SETTLEMENT_DATE_TO']")
+    public static WebElement inputSettlementDateTo;
 
-	@FindBy(xpath = "//select[@name='CURRENT_EMAIL_FLAG']")
-	public static WebElement dropdown_CurrentAddressEmail;
+    @FindBy(xpath = "//select[@name='COUNTRYOFISSUE']")
+    public static WebElement dropdownCountryOfIssue;
 
-	@FindBy(xpath = "//select[@name='EMAIL_TYPE']")
-	public static WebElement dropdown_EmailType;
+    @FindBy(xpath = "//select[@name='CONSENT']")
+    public static WebElement dropdownConsent;
 
-	@FindBy(xpath = "//select[@name='STYPE']")
-	public static WebElement dropdown_InformationType;
+    @FindBy(xpath = "//select[@name='ADDRESS_TYPE_CODE']")
+    public static WebElement dropdownAddAddressType;
 
-	@FindBy(xpath = "//select[@name='ID_TYPE']")
-	public static WebElement dropdown_IdType;
+    @FindBy(xpath = "//select[@name='CURRENTADDRESS']")
+    public static WebElement dropdownCurrentAddress;
 
-	@FindBy(xpath = "//select[contains(@name,'COUNTRY')]//option[@selected='selected']")
-	public static WebElement edit_ddn_CountryOfIssueSelected;
+    @FindBy(xpath = "//select[@name='CURRENT_EMAIL_FLAG']")
+    public static WebElement dropdown_CurrentAddressEmail;
 
-	@FindBy(xpath = "//select[@id='LBG_EIM_NewAssociatedInformationPhoneNumber_2__BUSINESSUSE']")
-	public static WebElement dropdown_Num_perBus;
+    @FindBy(xpath = "//select[@name='EMAIL_TYPE']")
+    public static WebElement dropdownEmailType;
 
-	@FindBy(xpath = "//select[@id='LBG_EIM_EditAssociatedInformationPhoneNumber_4__BUSINESSUSE']")
-	public static WebElement dropdown_edit_perBus;
+    @FindBy(xpath = "//select[@name='STYPE']")
+    public static WebElement dropdownInformationType;
 
-	@FindBy(xpath = "//select[@name='PHONETYPE']")
-	public static WebElement dropdown_Edit_NumberType;
+    @FindBy(xpath = "//select[@name='ID_TYPE']")
+    public static WebElement dropdownIdType;
 
-	@FindBy(xpath = "//select[@id='LBG_EIM_ChangeCustomerToCustomerAssociation__RELATED_AS']")
-	public static WebElement dropdown_relatedas;
+    @FindBy(xpath = "//select[contains(@name,'COUNTRY')]//option[@selected='selected']")
+    public static WebElement editDropdownCountryOfIssueSelected;
 
-	@FindBy(xpath = "//select[@name='BUSINESSUSE']//option[@selected]")
-	public static WebElement PersonalorBusiness_Selected;
+    @FindBy(xpath = "//select[@id='LBG_EIM_NewAssociatedInformationPhoneNumber_2__BUSINESSUSE']")
+    public static WebElement dropdownNumPersonalBusiness;
 
-	@FindBy(xpath = "//select[@name='PHONETYPE']//option[@selected]")
-	public static WebElement Numtype_Selected;
+    @FindBy(xpath = "//select[@id='LBG_EIM_EditAssociatedInformationPhoneNumber_4__BUSINESSUSE']")
+    public static WebElement dropdownEditPerBus;
 
-	@FindBy(xpath = "//label[text()='Nationality']//parent::span//following-sibling::span//span")
-	public static WebElement label_Nationality;
+    @FindBy(xpath = "//select[@name='PHONETYPE']")
+    public static WebElement dropdownEditNumberType;
 
-	@FindBy(xpath = "//label[text()='Select All']")
-	public static WebElement checkbox_CustomerAll;
+    @FindBy(xpath = "//select[@id='LBG_EIM_ChangeCustomerToCustomerAssociation__RELATED_AS']")
+    public static WebElement dropdownRelatedAs;
 
-	@FindBy(xpath = "/html[1]/body[1]/table[1]/tbody[1]/tr[3]/td[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/form[1]/div[1]/div[4]/table[1]/tbody[1]/tr[1]/td[4]/a[1]")
-	public static WebElement Table_cust1;
+    @FindBy(xpath = "//select[@name='BUSINESSUSE']//option[@selected]")
+    public static WebElement personalOrBusinessSelected;
 
-	@FindBy(xpath = "/html[1]/body[1]/table[1]/tbody[1]/tr[3]/td[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/form[1]/div[1]/div[4]/table[1]/tbody[1]/tr[2]/td[4]/a[1]")
-	public static WebElement Table_cust2;
+    @FindBy(xpath = "//select[@name='PHONETYPE']//option[@selected]")
+    public static WebElement numberTypeSelected;
 
-	// Updated on 02/09/2022
-	@FindBy(xpath = "//span[text()='Driving License']")
-	public static WebElement Button_addDrivingLicence;
+    @FindBy(xpath = "//label[text()='Nationality']//parent::span//following-sibling::span//span")
+    public static WebElement labelNationality;
 
-	@FindBy(xpath = "//a[@title='Cancel']")
-	public static WebElement btn_cancel;
+    @FindBy(xpath = "//label[text()='Select All']")
+    public static WebElement checkboxCustomerAll;
 
-	@FindBy(xpath = "//select[contains(@name,'COUNTRY')]")
-	public static WebElement dropdown_CountryofIssue;
+    @FindBy(xpath = "/html[1]/body[1]/table[1]/tbody[1]/tr[3]/td[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/form[1]/div[1]/div[4]/table[1]/tbody[1]/tr[1]/td[4]/a[1]")
+    public static WebElement tableCust1;
 
-	@FindBy(xpath = "//input[@name='NUMBERID']")
-	public static WebElement input_DLnumber;
+    @FindBy(xpath = "/html[1]/body[1]/table[1]/tbody[1]/tr[3]/td[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/form[1]/div[1]/div[4]/table[1]/tbody[1]/tr[2]/td[4]/a[1]")
+    public static WebElement tableCust2;
 
-	@FindBy(xpath = "(//a[contains(@id,'EditOtherStd')]//img)[1]")
-	public static WebElement Edit_OtherStd;
+    // Updated on 02/09/2022
+    @FindBy(xpath = "//span[text()='Driving License']")
+    public static WebElement buttonAddDrivingLicense;
 
-	@FindBy(xpath = "//div[@id='dOther - Standard']//a")
-	public static WebElement treeView_OtherStd;
+    @FindBy(xpath = "//a[@title='Cancel']")
+    public static WebElement buttonCancel;
 
-	@FindBy(xpath = "//div[@id='dDriving Licenses']//img")
-	public static WebElement Edit_DrivingLicence;
+    @FindBy(xpath = "//input[@name='NUMBERID']")
+    public static WebElement inputDrivingLicenseNumber;
 
-	@FindBy(xpath = "//div[@id='dDriving Licenses']//div//a")
-	public static WebElement DLTreeView;
+    @FindBy(xpath = "(//a[contains(@id,'EditOtherStd')]//img)[1]")
+    public static WebElement editOtherStandard;
 
-	@FindBy(xpath = "//input[contains(@name,'VAT_NUMBER')]")
-	public static WebElement input_VAT_NUMBER;
+    @FindBy(xpath = "//div[@id='dOther - Standard']//a")
+    public static WebElement treeViewOtherStandard;
 
-	@FindBy(xpath = "//td[contains(@class,'check')]//label")
-	public static WebElement table_column_checkBox; // xpath modified by BAE
+    @FindBy(xpath = "//div[@id='dDriving Licenses']//img")
+    public static WebElement editDrivingLicense;
 
-	public static By table_column_checkBox1 = By.xpath("//td[contains(@class,'check')]//label");
+    @FindBy(xpath = "//div[@id='dDriving Licenses']//div//a")
+    public static WebElement drivingLicenceTreeView;
 
-	@FindBy(xpath = "//td[contains(@class,'CUSTOMER_NAME')]/a")
-	public static WebElement tablecell_CutomerName;
+    @FindBy(xpath = "//input[contains(@name,'VAT_NUMBER')]")
+    public static WebElement inputVatNumber;
 
-	@FindBy(xpath = "(//*[text()='Save'])[2]")
-	public static WebElement edit_Save1;
+    @FindBy(xpath = "//td[contains(@class,'check')]//label")
+    public static WebElement tableColumnCheckBox;
 
-	@FindBy(xpath = "(//*[text()='Save'])[3]")
-	public static WebElement edit_Save2;
+    public static By tableColumnCheckbox1 = By.xpath("//td[contains(@class,'check')]//label");
 
-	@FindBy(xpath = "//span[contains(@id,'SaveAssociatedInformationPhone')] | //span[contains(@id,'_CreateAssociatedInfoStep2')]")
-	public static WebElement edit_PhoneSave;
+    @FindBy(xpath = "//td[contains(@class,'CUSTOMER_NAME')]/a")
+    public static WebElement tableCellCustomerName;
 
-	@FindBy(xpath = "//select[contains(@name,'COUNTRY')]")
-	public static WebElement dropdown_Nationality;
+    @FindBy(xpath = "(//*[text()='Save'])[2]")
+    public static WebElement editSave1;
 
-	@FindBy(xpath = "//span[text()='Entities']//img")
-	public static WebElement Tab_Entities;
+    @FindBy(xpath = "(//*[text()='Save'])[3]")
+    public static WebElement editSave2;
 
-	@FindBy(xpath = "//a[text()='Current Alerts']")
-	public static WebElement Tab_Current_Alerts;
+    @FindBy(xpath = "//span[contains(@id,'SaveAssociatedInformationPhone')] | //span[contains(@id,'_CreateAssociatedInfoStep2')]")
+    public static WebElement editPhoneSave;
 
-	@FindBy(xpath = "//span[text()='CB Transactions']")
-	public static WebElement Tab_CBTransaction;
+    @FindBy(xpath = "//select[contains(@name,'COUNTRY')]")
+    public static WebElement dropdownNationality;
 
-	@FindBy(xpath = "//a[text()='Alerts *']|//a[@id='LBG_AML_CustomerAlerts_Alerts_1tab']")
-	public static WebElement Tab_Alerts;
+    @FindBy(xpath = "//span[text()='Entities']//img")
+    public static WebElement tabEntities;
 
-	@FindBy(xpath = "//a[text()='Cases *']")
-	public static WebElement Tab_Cases;
+    @FindBy(xpath = "//a[text()='Current Alerts']")
+    public static WebElement tabCurrentAlerts;
 
-	@FindBy(xpath = "//a[text()='Trades']")
-	public static WebElement Tab_Trades;
+    @FindBy(xpath = "//span[text()='CB Transactions']")
+    public static WebElement tabCbTransactions;
 
-	@FindBy(xpath = "//img[@alt='Export to CSV']")
-	public static WebElement Btn_ExportToCSU;
+    @FindBy(xpath = "//a[text()='Alerts *']|//a[@id='LBG_AML_CustomerAlerts_Alerts_1tab']")
+    public static WebElement tabAlerts;
 
-	@FindBy(xpath = "//img[@alt='MainActionButton']")
-	public static WebElement Button_MainActionButton;
+    @FindBy(xpath = "//a[text()='Cases *']")
+    public static WebElement tabCases;
 
-	@FindBy(xpath = "//a[@title='Create an Alert on this customer']")
-	public static WebElement btn_CreateAlertOnCustomer;
+    @FindBy(xpath = "//a[text()='Trades']")
+    public static WebElement tabTrades;
 
-	// Trade List view
+    @FindBy(xpath = "//img[@alt='Export to CSV']")
+    public static WebElement buttonExportToCsv;
 
-	@FindBy(xpath = "//input[@title='Trade Timestamp From'][@placeHolder='from']")
-	public static WebElement filter_TradeTimestampFrom;
+    @FindBy(xpath = "//img[@alt='MainActionButton']")
+    public static WebElement buttonMainActionButton;
 
-	@FindBy(xpath = "//input[@title='Trade Timestamp To'][@placeHolder='to']")
-	public static WebElement filter_TradeTimestampTo;
+    @FindBy(xpath = "//a[@title='Create an Alert on this customer']")
+    public static WebElement buttonCreateAlertOnCustomer;
 
-	@FindBy(xpath = "//input[@title='Settlement Date From'][@placeHolder='from']")
-	public static WebElement filter_SettlementDateFrom;
+    // Trade List view
 
-	@FindBy(xpath = "//input[@title='Settlement Date To'][@placeHolder='to']")
-	public static WebElement filter_SettlementDateTo;
+    @FindBy(xpath = "//input[@title='Trade Timestamp From'][@placeHolder='from']")
+    public static WebElement filterTradeTimestampFrom;
 
-	@FindBy(xpath = "//td[@class=' TRADE_TIMESTAMP']")
-	public static WebElement table_TradeTimestamp;
+    @FindBy(xpath = "//input[@title='Trade Timestamp To'][@placeHolder='to']")
+    public static WebElement filterTradeTimestampTo;
 
-	@FindBy(xpath = "//td[@class=' SETTLEMENT_DATE']")
-	public static WebElement table_SettlementDate;
+    @FindBy(xpath = "//input[@title='Settlement Date From'][@placeHolder='from']")
+    public static WebElement filterSettlementDateFrom;
 
-	@FindBy(xpath = "//table[contains(@id,'ListCustomersMatching_interactiveListTable')]//tr[1]//td[@clASS=' CUSTOMER_NAME']")
-	public static WebElement moveToCustomerFromTableTo;
+    @FindBy(xpath = "//input[@title='Settlement Date To'][@placeHolder='to']")
+    public static WebElement filterSettlementDateTo;
 
-	@FindBy(xpath = "//table[contains(@id,'ListCustomersMatching_interactiveListTable')]//tr[1]//td[@clASS=' CUSTOMER_NAME']/a")
-	public static WebElement selectCustomerFromTable;
+    @FindBy(xpath = "//td[@class=' TRADE_TIMESTAMP']")
+    public static WebElement tableTradeTimestamp;
 
-	@FindBy(xpath = "//a[@id='LBG_EIM_CustAssocSubjectsHeadSubjectstab']")
-	public static WebElement subjectTabInCustomerDetail;
+    @FindBy(xpath = "//td[@class=' SETTLEMENT_DATE']")
+    public static WebElement tableSettlementDate;
 
-	@FindBy(xpath = "//a[@id='EIM_CustSubj_SearchCounterpartiestab']")
-	public static WebElement counterPartyTabSelect;
+    @FindBy(xpath = "//table[contains(@id,'ListCustomersMatching_interactiveListTable')]//tr[1]//td[@clASS=' CUSTOMER_NAME']")
+    public static WebElement moveToCustomerFromTableTo;
 
-	@FindBy(xpath = "//input[@id='LBG_EIM_CustSubj_SearchCounterparties__LBG_EIM_CustSubj_Counterparty_ID']")
-	public static WebElement enterCounterPartyID;
+    @FindBy(xpath = "//table[contains(@id,'ListCustomersMatching_interactiveListTable')]//tr[1]//td[@clASS=' CUSTOMER_NAME']/a")
+    public static WebElement selectCustomerFromTable;
 
-	@FindBy(xpath = "//*[@id='LBG_EIM_CustSubj_SupplementaryAttribs' and @title='Expand']")
-	public static WebElement supplementaryAttribute;
+    @FindBy(xpath = "//a[@id='LBG_EIM_CustAssocSubjectsHeadSubjectstab']")
+    public static WebElement subjectTabInCustomerDetail;
 
-	@FindBy(name = "CS_ORGUNIT_CODE")
-	public static WebElement selectSupplementaryDropdown;
+    @FindBy(xpath = "//a[@id='EIM_CustSubj_SearchCounterpartiestab']")
+    public static WebElement counterpartyTabSelect;
 
-	@FindBy(xpath = "//*[contains(text(),'System Error! A general error occurred while trying to perform the requested action')]")
-	public static WebElement counterPartyErrorText;
+    @FindBy(xpath = "//input[@id='LBG_EIM_CustSubj_SearchCounterparties__LBG_EIM_CustSubj_Counterparty_ID']")
+    public static WebElement enterCounterpartyId;
 
-	@FindBy(xpath = "(//tr[@role='row' and @class='odd']//*[contains(@class,'check')]//input[@type='checkbox'])[1]")
-	public static WebElement selectCustomerCheckBoxOdd;
+    @FindBy(xpath = "//*[@id='LBG_EIM_CustSubj_SupplementaryAttribs' and @title='Expand']")
+    public static WebElement supplementaryAttribute;
 
-	@FindBy(xpath = "//img[contains(@alt,'Create Alert on selected customer')]")
-	public static WebElement createAlertOnSelecteCustomer;
+    @FindBy(name = "CS_ORGUNIT_CODE")
+    public static WebElement selectSupplementaryDropdown;
 
-	@FindBy(xpath = "//img[contains(@alt,'Create Alert on selected Counterparties')]")
-	public static WebElement createAlertOnSelectedCP;
+    @FindBy(xpath = "//*[contains(text(),'System Error! A general error occurred while trying to perform the requested action')]")
+    public static WebElement counterpartyErrorText;
 
-	@FindBy(xpath = "//img[contains(@alt,'Create Alert on selected Associated Parties')]")
-	public static WebElement createAlertOnAP;
+    @FindBy(xpath = "(//tr[@role='row' and @class='odd']//*[contains(@class,'check')]//input[@type='checkbox'])[1]")
+    public static WebElement selectCustomerCheckBoxOdd;
 
-	@FindBy(xpath = "//img[contains(@alt,'Create Alert on selected customer')]")
-	public static WebElement createAlertIcon;
+    @FindBy(xpath = "//img[contains(@alt,'Create Alert on selected customer')]")
+    public static WebElement createAlertOnSelecteCustomer;
 
-	@FindBy(xpath = "(//tr[@role='row' and @class='odd']//*[contains(@class,'check')]//label)[1]")
-	public static WebElement selectCustomerByCheckBoxOdd;
+    @FindBy(xpath = "//img[contains(@alt,'Create Alert on selected Counterparties')]")
+    public static WebElement createAlertOnSelectedCp;
 
-	@FindBy(xpath = "//tr[@role='row' and contains(@class,'selected')]//td[contains(@class,'CUSTOMER_NAME')]")
-	public static WebElement getCustomerName;
+    @FindBy(xpath = "//img[contains(@alt,'Create Alert on selected Associated Parties')]")
+    public static WebElement createAlertOnAp;
 
-	@FindBy(xpath = "//*[contains(@class,'cs-heading-navigation')]//h1")
-	public static WebElement getHeaderDetails;
+    @FindBy(xpath = "//img[contains(@alt,'Create Alert on selected customer')]")
+    public static WebElement createAlertIcon;
 
-	@FindBy(xpath = "//tr[@role='row' and contains(@class,'selected')]//td[contains(@class,'ASSOCIATED_PARTY_NAME')]")
-	public static WebElement getAssPartyName;
+    @FindBy(xpath = "(//tr[@role='row' and @class='odd']//*[contains(@class,'check')]//label)[1]")
+    public static WebElement selectCustomerByCheckBoxOdd;
 
-	@FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//parent::tr//td[contains(@class,' ROW_LOCK')]/img)[X]")
-	public static WebElement checkAPlockedState;
+    @FindBy(xpath = "//tr[@role='row' and contains(@class,'selected')]//td[contains(@class,'CUSTOMER_NAME')]")
+    public static WebElement getCustomerName;
 
-	@FindBy(xpath = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//parent::tr//td[contains(@class,' ROW_LOCK')]")
-	public static WebElement totalAP;
+    @FindBy(xpath = "//*[contains(@class,'cs-heading-navigation')]//h1")
+    public static WebElement getHeaderDetails;
 
-	@FindBy(xpath = "(//tr[@role='row' and @class='odd']//*[contains(@class,'check')]//label)[X]")
-	public static WebElement selectAPByCheckBoxOdd;
+    @FindBy(xpath = "//tr[@role='row' and contains(@class,'selected')]//td[contains(@class,'ASSOCIATED_PARTY_NAME')]")
+    public static WebElement getAssociatedPartyName;
 
-	@FindBy(xpath = "//img[contains(@alt,'Create Alert on selected Associated Parties')]")
-	public static WebElement createAlertAP;
+    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//parent::tr//td[contains(@class,' ROW_LOCK')]/img)[X]")
+    public static WebElement checkAPlockedState;
 
-	@FindBy(xpath = "(//tr[@class='odd']//*[contains(@class,'checkbox')])[1]")
-	public static WebElement selectCP;
+    @FindBy(xpath = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//parent::tr//td[contains(@class,' ROW_LOCK')]")
+    public static WebElement totalAp;
 
-	@FindBy(xpath = "(//tr[@class='odd']//*[contains(@class,'checkbox')])[1]")
-	public static WebElement selectCounterParty;
+    @FindBy(xpath = "(//tr[@role='row' and @class='odd']//*[contains(@class,'check')]//label)[X]")
+    public static WebElement selectApByCheckboxOdd;
 
-	@FindBy(xpath = "(//tr[@class='odd']//*[contains(@class,'Counterparty')]//span)[1]")
-	public static WebElement getCPName;
+    @FindBy(xpath = "//img[contains(@alt,'Create Alert on selected Associated Parties')]")
+    public static WebElement createAlertAp;
 
-	@FindBy(xpath = "//*[contains(@title,'People and businesses related to the alert')][1]")
-	public static WebElement subjectDropdown;
+    @FindBy(xpath = "(//tr[@class='odd']//*[contains(@class,'checkbox')])[1]")
+    public static WebElement selectCp;
 
+    @FindBy(xpath = "(//tr[@class='odd']//*[contains(@class,'checkbox')])[1]")
+    public static WebElement selectCounterparty;
 
-		@FindBy(xpath = "//*[contains(@id,'AssembleViewAlertInformation')]//*[text()='Other Associated Parties']")
-		public static WebElement OtherAssosiatedParty;
+    @FindBy(xpath = "(//tr[@class='odd']//*[contains(@class,'Counterparty')]//span)[1]")
+    public static WebElement getCpName;
 
-		@FindBy(xpath = "//*[@title='Link another Associated Party']")
-		public static WebElement linkAssosiatedParty;
+    @FindBy(xpath = "//*[contains(@title,'People and businesses related to the alert')][1]")
+    public static WebElement subjectDropdown;
 
-		@FindBy(xpath = "//input[contains(@id,'SearchAssocParty_TaxNumber')]")
-		public static WebElement searchByTaxNumber;
+    @FindBy(xpath = "//*[contains(@id,'AssembleViewAlertInformation')]//*[text()='Other Associated Parties']")
+    public static WebElement otherAssociatedParty;
 
-		@FindBy(xpath = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a")
-		public static WebElement linkAP;
+    @FindBy(xpath = "//*[@title='Link another Associated Party']")
+    public static WebElement linkAssociatedParty;
 
-		@FindBy(xpath = "//*[contains(@id,'AssembleViewAlertInformation')]//*[text()='Entities']")
-		public static WebElement entityDropdown;
+    @FindBy(xpath = "//input[contains(@id,'SearchAssocParty_TaxNumber')]")
+    public static WebElement searchByTaxNumber;
 
-		@FindBy(xpath = "//*[contains(@id,'AssembleViewAlertInformation')]//*[text()='Related Alerts']")
-		public static WebElement relatedAlerts;
+    @FindBy(xpath = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a")
+    public static WebElement linkAp;
 
-		@FindBy(xpath = "//*[text()='Select All']")
-		public static WebElement selectAllAlert;
+    @FindBy(xpath = "//*[contains(@id,'AssembleViewAlertInformation')]//*[text()='Entities']")
+    public static WebElement entityDropdown;
 
-		@FindBy(xpath = "//a[@class='iconbutton left']//*[text()='Assign']")
-		public static WebElement assignButton;
+    @FindBy(xpath = "//*[contains(@id,'AssembleViewAlertInformation')]//*[text()='Related Alerts']")
+    public static WebElement relatedAlerts;
 
-		@FindBy(xpath = "//*[contains(@class,'ALERT_IDENTIFIER')]/a[contains(@title,'Alert Identifier')]")
-		public static WebElement selectAlertID;
+    @FindBy(xpath = "//*[text()='Select All']")
+    public static WebElement selectAllAlerts;
 
-		public static  String moveAlertID = "//*[contains(@class,'ALERT_IDENTIFIER')]/a[contains(@title,'Alert Identifier')]";
-		public static  String scrollToMatchingAlert = "//input[contains(@id,'checkedRow')]";
+    @FindBy(xpath = "//a[@class='iconbutton left']//*[text()='Assign']")
+    public static WebElement assignButton;
 
-		@FindBy(xpath = "//*[@title='Assign']")
-		public static WebElement assignSearchAlert;
+    @FindBy(xpath = "//*[contains(@class,'ALERT_IDENTIFIER')]/a[contains(@title,'Alert Identifier')]")
+    public static WebElement selectAlertId;
 
-		@FindBy(xpath = "//input[contains(@id,'checkedRow')]//parent::td//label")
-		public static WebElement selectMatchingAlert;
+    public static String moveAlertId = "//*[contains(@class,'ALERT_IDENTIFIER')]/a[contains(@title,'Alert Identifier')]";
+    public static String scrollToMatchingAlert = "//input[contains(@id,'checkedRow')]";
 
-		@FindBy(xpath = "//*[contains(text(),'System Error! A general error occurred while trying to perform the requested action')]")
-		public static WebElement errorText;
+    @FindBy(xpath = "//*[@title='Assign']")
+    public static WebElement assignSearchAlert;
 
-		@FindBy(xpath = "//select[@name='PEP_FLAG']")
-		public static WebElement pepFlag;
+    @FindBy(xpath = "//input[contains(@id,'checkedRow')]//parent::td//label")
+    public static WebElement selectMatchingAlert;
 
-		@FindBy(xpath = "//select[@name='SANCTIONED_FLAG']")
-		public static WebElement sanctionedFlag;
+    @FindBy(xpath = "//*[contains(text(),'System Error! A general error occurred while trying to perform the requested action')]")
+    public static WebElement errorText;
 
-		@FindBy(xpath = "//li/a[text()='Subjects']")
-		public static WebElement subjectTab;
+    @FindBy(xpath = "//select[@name='PEP_FLAG']")
+    public static WebElement pepFlag;
 
-		@FindBy(xpath = "//*[contains(text(),'CFG-80017')]")
-		public static WebElement lockedCustomerMsg;
+    @FindBy(xpath = "//select[@name='SANCTIONED_FLAG']")
+    public static WebElement sanctionedFlag;
 
-		public static  String moveToCustomerDetails = "//table[contains(@id,'ListCustomersMatching_interactiveListTable')]//tr[X]//td[@clASS=' CUSTOMER_NAME']";
-		public static  String selectCustomerFromTableToDtls = "//table[contains(@id,'ListCustomersMatching_interactiveListTable')]//tr[X]//td[@clASS=' CUSTOMER_NAME']/a";
+    @FindBy(xpath = "//li/a[text()='Subjects']")
+    public static WebElement subjectsTab;
 
-		@FindBy(xpath = "//li/a[text()='Content']")
-		public static WebElement contentTabSelect;
+    @FindBy(xpath = "//*[contains(text(),'CFG-80017')]")
+    public static WebElement lockedCustomerMessage;
 
-		@FindBy(xpath = "//li/a[text()='Notes']")
-		public static WebElement notesTabSelect;
+    public static String moveToCustomerDetails = "//table[contains(@id,'ListCustomersMatching_interactiveListTable')]//tr[X]//td[@clASS=' CUSTOMER_NAME']";
+    public static String selectCustomerFromTableToDtls = "//table[contains(@id,'ListCustomersMatching_interactiveListTable')]//tr[X]//td[@clASS=' CUSTOMER_NAME']/a";
 
-		@FindBy(xpath = "//img[contains(@alt,'Add a New Note')]")
-		public static WebElement addNewNote;
+    @FindBy(xpath = "//li/a[text()='Content']")
+    public static WebElement contentTabSelect;
 
-		@FindBy(xpath = "//textarea[contains(@name,'NOTE')]")
-		public static WebElement label_first_row_Note;
+    @FindBy(xpath = "//li/a[text()='Notes']")
+    public static WebElement notesTabSelect;
 
-		@FindBy(xpath = "//li/a[text()='Customers']")
-		public static WebElement customerTab;
+    @FindBy(xpath = "//img[contains(@alt,'Add a New Note')]")
+    public static WebElement addNewNote;
 
-		@FindBy(xpath = "//li/a[text()='Summary']")
-		public static WebElement summaryTab;
+    @FindBy(xpath = "//textarea[contains(@name,'NOTE')]")
+    public static WebElement labelFirstRowNote;
 
-		@FindBy(xpath = "(//td[contains(@class,'SELECT_CUSTOMER')]/a)[1]")
-		public static WebElement selectCutomer;
+    @FindBy(xpath = "//li/a[text()='Customers']")
+    public static WebElement customerTab;
 
-		@FindBy(xpath = "//img[@alt='Link another Customer']")
-		public static WebElement linkAnotheCustomer;
+    @FindBy(xpath = "//li/a[text()='Summary']")
+    public static WebElement summaryTab;
 
-		@FindBy(xpath = "//select[contains(@name,'CUSTOMER_CATEGORY_CODE')]")
-		public static WebElement selectCategory;
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CUSTOMER')]/a)[1]")
+    public static WebElement selectCustomer;
 
-		@FindBy(xpath = "//img[@alt='Create New Alert']")
-		public static WebElement createNewAlertImg;
+    @FindBy(xpath = "//img[@alt='Link another Customer']")
+    public static WebElement linkAnotherCustomer;
 
-		@FindBy(xpath = "//img[@alt='MainActionButton']")
-		public static WebElement customerMainAction;
+    @FindBy(xpath = "//select[contains(@name,'CUSTOMER_CATEGORY_CODE')]")
+    public static WebElement selectCategory;
 
-		@FindBy(xpath = "//*[text()='Link to New Alert']")
-		public static WebElement createNewAlertFromMain;
+    @FindBy(xpath = "//img[@alt='Create New Alert']")
+    public static WebElement createNewAlertImg;
 
-		@FindBy(xpath = "(//td[contains(@class,'check')]//label[contains(@for,'checkedRow')])[1]")
-		public static WebElement selectCheckBox;
+    @FindBy(xpath = "//img[@alt='MainActionButton']")
+    public static WebElement customerMainAction;
 
-		@FindBy(xpath = "//img[@alt='Create Alert on selected customer(s)']")
-		public static WebElement createNewAlertFromSelectedCus;
+    @FindBy(xpath = "//*[text()='Link to New Alert']")
+    public static WebElement createNewAlertFromMainAction;
 
-		@FindBy(xpath = "//img[@alt='Create New Case']")
-		public static WebElement createNewCaseImg;
+    @FindBy(xpath = "(//td[contains(@class,'check')]//label[contains(@for,'checkedRow')])[1]")
+    public static WebElement selectCheckbox;
 
-		@FindBy(xpath = "//*[text()='Link to New Case']")
-		public static WebElement createNewCaseFromMain;
+    @FindBy(xpath = "//img[@alt='Create Alert on selected customer(s)']")
+    public static WebElement createNewAlertFromSelectedCus;
 
-		@FindBy(xpath = "//img[@alt='Create case on selected customer(s)']")
-		public static WebElement createNewCaseFromSelectedCus;
+    @FindBy(xpath = "//img[@alt='Create New Case']")
+    public static WebElement createNewCaseImg;
 
-		@FindBy(xpath = "//a[contains(@id,'LBG_AML_CustomerAlerts')]")
-		public static WebElement alertTab;
+    @FindBy(xpath = "//*[text()='Link to New Case']")
+    public static WebElement createNewCaseFromMain;
 
-		@FindBy(xpath = "//img[@alt='Create an Alert on this customer']")
-		public static WebElement createAlertOnCustomer;
+    @FindBy(xpath = "//img[@alt='Create case on selected customer(s)']")
+    public static WebElement createNewCaseFromSelectedCus;
 
-		@FindBy(xpath = "//a[text()='Alerts']")
-		public static WebElement alertTabCP;
+    @FindBy(xpath = "//a[contains(@id,'LBG_AML_CustomerAlerts')]")
+    public static WebElement alertTab;
 
-		@FindBy(xpath = "//img[@alt='Create an Alert on this counterparty']")
-		public static WebElement createAlertOnCP;
+    @FindBy(xpath = "//img[@alt='Create an Alert on this customer']")
+    public static WebElement createAlertOnCustomer;
 
-		@FindBy(xpath = "//img[@alt='Create an Alert on this Account']")
-		public static WebElement createAlertOnAccount;
+    @FindBy(xpath = "//a[text()='Alerts']")
+    public static WebElement alertTabCp;
 
-		@FindBy(xpath = "//img[@alt='Create an Alert on Transaction']")
-		public static WebElement createAlertOnTRX;
+    @FindBy(xpath = "//img[@alt='Create an Alert on this counterparty']")
+    public static WebElement createAlertOnCp;
 
-		@FindBy(xpath = "//a[contains(text(),'Cases *')]")
-		public static WebElement caseTabCustomer;
+    @FindBy(xpath = "//img[@alt='Create an Alert on this Account']")
+    public static WebElement createAlertOnAccount;
 
-		@FindBy(xpath = "//img[@alt='Create a new case on customer']")
-		public static WebElement createCaseOnCus;
+    @FindBy(xpath = "//img[@alt='Create an Alert on Transaction']")
+    public static WebElement createAlertOnTxn;
 
-		@FindBy(xpath = "//a[text()='Cases']")
-		public static WebElement caseTab;
+    @FindBy(xpath = "//a[contains(text(),'Cases *')]")
+    public static WebElement caseTabCustomer;
 
-		@FindBy(xpath = "//img[@alt='Create a new case on Associated Party']")
-		public static WebElement createCaseAP;
+    @FindBy(xpath = "//img[@alt='Create a new case on customer']")
+    public static WebElement createCaseOnCus;
 
-		@FindBy(xpath = "//img[@alt='Create a new case on counterparty']")
-		public static WebElement createCaseCP;
+    @FindBy(xpath = "//a[text()='Cases']")
+    public static WebElement caseTab;
 
-		@FindBy(xpath = "//img[@alt='Create new case on Account']")
-		public static WebElement createCaseAcnt;
+    @FindBy(xpath = "//img[@alt='Create a new case on Associated Party']")
+    public static WebElement createCaseAp;
 
-		@FindBy(xpath = "//img[@alt='Create a new Case on this transaction']")
-		public static WebElement createCaseTrx;
+    @FindBy(xpath = "//img[@alt='Create a new case on counterparty']")
+    public static WebElement createCaseCp;
 
-		@FindBy(name = "csr.CUSTOMER_TYPE_CODE")
-		public static WebElement customerTypeDropDown;
+    @FindBy(xpath = "//img[@alt='Create new case on Account']")
+    public static WebElement createCaseOnNewAccount;
 
-		@FindBy(xpath = "(//a[text()='Assign to me'])[1]")
-		public static WebElement assignToMeLink;
+    @FindBy(xpath = "//img[@alt='Create a new Case on this transaction']")
+    public static WebElement createCaseTxn;
 
-		@FindBy(xpath = "//img[@alt='Related As']")
-		public static WebElement relatedAsBubble;
+    @FindBy(name = "csr.CUSTOMER_TYPE_CODE")
+    public static WebElement customerTypeDropDown;
 
-		@FindBy(xpath = "//a[contains(text(),'12 Month Counterparty CB Transaction Dashboard')]")
-		public static WebElement twelveMonthsTrxTab;
+    @FindBy(xpath = "(//a[text()='Assign to me'])[1]")
+    public static WebElement assignToMeLink;
 
-		@FindBy(xpath = "//*[contains(text(),'has been locked by user')]")
-		public static WebElement lockedNotification;
+    @FindBy(xpath = "//img[@alt='Related As']")
+    public static WebElement relatedAsBubble;
 
+    @FindBy(xpath = "//a[contains(text(),'12 Month Counterparty CB Transaction Dashboard')]")
+    public static WebElement twelveMonthsTxnTab;
+
+    @FindBy(xpath = "//*[contains(text(),'has been locked by user')]")
+    public static WebElement lockedNotification;
 
 }

@@ -305,7 +305,7 @@ public class AlertStepDefs {
     @Then("I assert that the assignee did not change if the alert was assigned already")
     public void iAssertThatTheAssigneeDidNotChangeIfTheAlertWasAssignedAlready() {
         String expectedAssignee = CommonDataHolder.getInstance().getAssignedToUser();
-        if (!expectedAssignee.isBlank()) {
+        if (!expectedAssignee.isEmpty()) {
             var page = AlertDetailsManualPage.initAlertDetailsManualPage();
             page.clickOnAlertManagementTabPage();
             String assignedToUser = page.getAssignedToUser();
@@ -316,7 +316,7 @@ public class AlertStepDefs {
     @Then("^I assert that the alert is assigned to a \"(.*)\" if it was unassigned$")
     public void iAssertThatTheAlertIsAssignedToAIfItWasUnassigned(String currentUser) {
         String expectedAssignee = CommonDataHolder.getInstance().getAssignedToUser();
-        if (expectedAssignee.isBlank()) {
+        if (expectedAssignee.isEmpty()) {
             var page = AlertDetailsManualPage.initAlertDetailsManualPage();
             page.clickOnAlertManagementTabPage();
             String assignedToUser = page.getAssignedToUser();
@@ -327,7 +327,7 @@ public class AlertStepDefs {
     @Then("I assert that the assigner did not change if the alert was assigned already")
     public void iAssertThatTheAssignerDidNotChangeIfTheAlertWasAssignedAlready() {
         String expectedAssigner = CommonDataHolder.getInstance().getAssignedByUser();
-        if (!expectedAssigner.isBlank()) {
+        if (!expectedAssigner.isEmpty()) {
             var page = AlertDetailsManualPage.initAlertDetailsManualPage();
             page.clickOnAlertManagementTabPage();
             String assignedToUser = page.getAssignedByUser();
@@ -338,7 +338,7 @@ public class AlertStepDefs {
     @Then("I assert that the second alert's assignee did not change if the alert was assigned already")
     public void iAssertThatTheSecondAlertsAssignerDidNotChangeIfTheAlertWasAssignedAlready() {
         String expectedAssignee = CommonDataHolder.getInstance().getSecondAlertAssignee();
-        if (!expectedAssignee.isBlank()) {
+        if (!expectedAssignee.isEmpty()) {
             var page = AlertDetailsManualPage.initAlertDetailsManualPage();
             page.clickOnAlertManagementTabPage();
             String assignedToUser = page.getAssignedToUser();
@@ -349,7 +349,7 @@ public class AlertStepDefs {
     @Then("^I assert that the alert is assigned by a \"(.*)\" if it was unassigned$")
     public void iAssertThatTheAlertIsAssignedByAIfItWasUnassigned(String currentUser) {
         String expectedAssigner = CommonDataHolder.getInstance().getAssignedToUser();
-        if (expectedAssigner.isBlank()) {
+        if (expectedAssigner.isEmpty()) {
             String assignedByUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedByUser();
             assertThat(assignedByUser).isEqualTo(currentUser);
         }

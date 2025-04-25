@@ -16,6 +16,7 @@ import java.io.*;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.*;
 
 import static com.util.Config.*;
@@ -111,7 +112,8 @@ public class SvnClient {
             editor.openRoot(-1);
             editor.addFile(fileNameToPut, null, -1);
             editor.applyTextDelta(fileNameToPut, null);
-            byte[] data = Files.readAllBytes(Path.of(localSourcePath + File.separator + fileNameToPut));
+            Path path = Paths.get(localSourcePath + File.separator + fileNameToPut);
+            byte[] data = Files.readAllBytes(path);
 
             SVNDeltaGenerator deltaGenerator = new SVNDeltaGenerator();
             String checksum = deltaGenerator.sendDelta(fileNameToPut, new ByteArrayInputStream(data), editor, true);

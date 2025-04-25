@@ -3,6 +3,7 @@
 @NetReveal
 @NetRevealSanity
 @NetRevealLogin
+@Sanity
 
 Feature: NetReveal login permission procedure tests per user
 
