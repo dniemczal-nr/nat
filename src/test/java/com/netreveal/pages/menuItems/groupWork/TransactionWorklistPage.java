@@ -230,14 +230,13 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public void openTransaction() {
         boolean found = false;
-        int row = 0;
         while (!found) {
             try {
-                String path = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[" + row + "]";
+                String path = "(//td[@class='NO_OF_ALERTS sorting_1']/following-sibling::td/a)[1]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 found = true;
             } catch (StaleElementReferenceException e) {
-                // catch exception and retry without message
+                // catch
             }
         }
     }
