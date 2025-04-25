@@ -262,8 +262,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I select the Alert Details subpage on the Alert Details page
-    And I get Alert ID from main content on Alert Details Page
+    And I search remembered Alert on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #execute Reject action
