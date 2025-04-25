@@ -15,8 +15,6 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
-    And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value               |
       | Date From       | 01/05/2009          |
@@ -47,8 +45,6 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
-    And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value               |
       | Date From       | 01/05/2009          |
@@ -95,8 +91,6 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
-    And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value               |
       | Date From       | 01/05/2009          |
