@@ -91,10 +91,10 @@ Feature: Generating alerts with status Closed
     And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Request to Close" on Alert Details Page
-    And I search and select for "<assignToUser3>" user in "<group3>" group on the Search EIM User Page Supervisor Only
+    And I search and select for "<assignedToUser3>" user in "<group3>" group on the Search EIM User Page Supervisor Only
     And I add and save comment on the Reason and Comment page
     And I logout
 
     Examples:
-      | user1            | user2           | user3             | user4           | username1                  | group1                       | assignedToUser2 		            | username2          | group2                        | username3                 | assignedToUser3                    | group3 | type           |
+      | user1            | user2           | user3             | user4           | username1                  | group1                       | assignedToUser2             | username2          | group2                        | username3                 | assignedToUser3           | group3                     | type           |
       | opsinvestigator  | opssupervisor   | sanctinvestigator | sanctsupervisor | SNB Operations Supervisor* | Operations Supervisory Group | SNB Sanctions Investigator* | SNB Sanctions Inv* | Sanctions Investigation Group | SNB Sanctions Supervisor* | SNB Sanctions Supervisor* | Sanctions Supervisor Group | Operations WLM |
