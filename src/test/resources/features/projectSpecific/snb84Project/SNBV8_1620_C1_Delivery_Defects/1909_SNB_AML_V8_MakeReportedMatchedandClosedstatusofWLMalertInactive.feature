@@ -144,5 +144,5 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I logout
 
     Examples:
-      | user1            | user2          | username1              | username2        | assignedToUser2           | group1                   | group2                 | type     |
-      | samainvestigator | samasupervisor | SNB SAMA Investigator* | SAMA Supervisor* | SAMA Supervisor Test User | SAMA Investigation Group | SAMA Supervisory Group | SAMA WLM |
+      | user1            | user2          | username1              | username2            | assignedToUser2               | group1                   | group2                 | type     |
+      | samainvestigator | samasupervisor | SNB SAMA Investigator* | SNB SAMA Supervisor* | SNB SAMA Supervisor Test User | SAMA Investigation Group | SAMA Supervisory Group | SAMA WLM |
