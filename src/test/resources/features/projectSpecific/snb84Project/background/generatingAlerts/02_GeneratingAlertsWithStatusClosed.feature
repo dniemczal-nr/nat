@@ -103,6 +103,15 @@ Feature: Generating alerts with status Closed
     And I change search view to "Watch List Manager" on All Alerts Page
     And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
+    When I select all checkboxes in All Matches tab on Alert Details Page
+    And I click button with label: "Close"
+    And I click radio button with label: "Stay on this alert"
+    And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5"
+    And I wait here for: "3" seconds
+    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
+    #And I click on Save button in Outcome popup on Alert Details Page
+    #And I add and save comment on the Reason and Comment page
+    Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
 
     Examples:
