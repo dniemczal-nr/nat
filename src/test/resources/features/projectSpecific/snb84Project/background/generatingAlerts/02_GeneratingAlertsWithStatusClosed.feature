@@ -53,7 +53,7 @@ Feature: Generating alerts with status Closed
 
 
   @SNBv8_GeneratingAlertsWithStatusClosedForSanctionUser
-    Scenario Outline: Prepare alert with status: Closed for "<type>"
+    Scenario Outline: Prepare alert with status: Closed for Sanction User
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
