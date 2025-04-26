@@ -97,4 +97,4 @@ Feature: Generating alerts with status Closed
 
     Examples:
       | user1            | user2           | user3             | user4           | username1                  | group1                       | assignedToUser2 		            | username2          | group2                        | username3                 | assignedToUser3                    | group3 | type           |
-      | opsinvestigator  | opssupervisor   | sanctinvestigator | sanctsupervisor | SNB Operations Supervisor* | Operations Supervisory Group | SNB Sanctions Investigator Test User | SNB Sanctions Inv* | Sanctions Investigation Group | SNB Sanctions Supervisor* | SNB Sanctions Supervisor Test User | Sanctions Supervisor Group | Sanctions WLM |
+      | opsinvestigator  | opssupervisor   | sanctinvestigator | sanctsupervisor | SNB Operations Supervisor* | Operations Supervisory Group | SNB Sanctions Investigator Test User | SNB Sanctions Inv* | Sanctions Investigation Group | SNB Sanctions Supervisor* | SNB Sanctions Supervisor Test User | Sanctions Supervisor Group | Operations WLM |
