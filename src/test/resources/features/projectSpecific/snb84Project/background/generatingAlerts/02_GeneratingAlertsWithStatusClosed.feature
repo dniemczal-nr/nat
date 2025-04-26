@@ -73,6 +73,7 @@ Feature: Generating alerts with status Closed
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is exactly "Close Requested" on Alert Details Page
     And I logout
+    
     And I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -84,6 +85,7 @@ Feature: Generating alerts with status Closed
     And I search and select for "<assignedToUser2>" user in "<group2>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I logout
+    
     When I log into NetReveal as "<user3>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -91,9 +93,17 @@ Feature: Generating alerts with status Closed
     And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Request to Close" on Alert Details Page
-    And I search and select for "<assignedToUser3>" user in "<group3>" group on the Search EIM User Page Supervisor Only
+    And I search and select for "<assignedToUser3>" user in "<group3>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I logout
+    
+    When I log into NetReveal as "<user4>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I search remembered Alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+
 
     Examples:
       | user1            | user2           | user3             | user4           | username1                  | group1                       | assignedToUser2             | username2          | group2                        | username3                 | assignedToUser3           | group3                     | type           |
