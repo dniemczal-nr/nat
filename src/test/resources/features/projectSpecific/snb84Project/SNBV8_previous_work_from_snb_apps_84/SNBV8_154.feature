@@ -35,8 +35,8 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
       | admin | Samir Zayn      | SAMA Internal List                | SAMA Internal List      |
       | admin | Chantal Laporte | AML Internal List                 | AML Internal List       |
       | admin | Kaitlyn Heaphy  | Sanctions Internal List           | Sanctions Internal List |
-      #| admin | AUTO-BEDYSWI-212121 | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
-      #| admin | AUTO-XHELHMV-724323 | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List |
+      | admin | Alexey Vasilyevich GORDEYEV  | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
+      | admin | Vladimir Vladimirovich PUTIN | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List |
 
   @SNBV8_154b
   Scenario Outline: Alert distribution - Alert Rollup - One Alert Three Matches - WC Applicable, AML and Sanctions - WC Non Applicable, AML and Sanctions
