@@ -33,7 +33,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Then I assert that Alert status is "New" on Alert Details Page
     When I hove over Key Actions button
     And I click button with label: "Request to Match"
-    And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page Supervisor Only
+    And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page Supervisor Only
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Match Requested" on Alert Details Page
 
