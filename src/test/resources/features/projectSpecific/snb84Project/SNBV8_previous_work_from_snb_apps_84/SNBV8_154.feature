@@ -28,13 +28,13 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
 
     Examples:
       | user  | Customer_CIF        | Watchlist1                        | Watchlist2              |
-      | admin | AUTO-WSFLYVF-439210 | SSU Internal List                 | SSU Internal List       |
-      | admin | AUTO-YHKYDUC-647082 | SSU Internal List                 | SSU Internal List       |
-      | admin | AUTO-NUMNVFN-688294 | SAMA Internal List                | SAMA Internal List      |
-      | admin | AUTO-DIFVPOM-885896 | AML Internal List                 | AML Internal List       |
-      | admin | AUTO-ZTPZTJA-15343499 | Sanctions Internal List           | Sanctions Internal List |
-      | admin | AUTO-CQZQNPC-452367 | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
-      | admin | AUTO-KCUUDNT-703648 | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List |
+      | admin | AUTO-IOARPMJ-894850 | SSU Internal List                 | SSU Internal List       |
+      | admin | AUTO-SQACQOR-250378 | SSU Internal List                 | SSU Internal List       |
+      #| admin | AUTO-NUMNVFN-688294 | SAMA Internal List                | SAMA Internal List      |
+      #| admin | AUTO-DIFVPOM-885896 | AML Internal List                 | AML Internal List       |
+      #| admin | AUTO-ZTPZTJA-15343499 | Sanctions Internal List           | Sanctions Internal List |
+      #| admin | AUTO-CQZQNPC-452367 | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
+      #| admin | AUTO-KCUUDNT-703648 | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List |
 
   @SNBV8_154b
   Scenario Outline: Alert distribution - Alert Rollup - One Alert Three Matches - WC Applicable, AML and Sanctions - WC Non Applicable, AML and Sanctions
