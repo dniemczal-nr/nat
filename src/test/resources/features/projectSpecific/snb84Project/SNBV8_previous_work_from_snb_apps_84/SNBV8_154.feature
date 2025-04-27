@@ -15,7 +15,7 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
     And I open menu item: "Back Office->Subjects->Customers"
     And I click element by id: "EIM_OtherCustAttributesPartition"
     #And I enter value: "<Customer_CIF>" to text field: "CUSTOMER_SOURCE_REF_ID"
-    And I enter value: "<Customer_CIF>" to text field: "CUSTOMER_NAME"
+    And I enter value: "<Customer_Name>" to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I navigate to "Alerts" tab on Customer Details Page
@@ -28,11 +28,11 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
       | Watchlist | <Watchlist2> |
 
     Examples:
-      | user  | Customer_CIF        | Watchlist1                        | Watchlist2              |
-      | admin | David Alexson | SSU Internal List                 | SSU Internal List       |
+      | user  | Customer_Name        | Watchlist1                        | Watchlist2              |
+      #| admin | David Alexson | SSU Internal List                 | SSU Internal List       |
       #| admin | AUTO-IOARPMJ-894850 | SSU Internal List                 | SSU Internal List       |
       #| admin | AUTO-SQACQOR-250378 | SSU Internal List                 | SSU Internal List       |
-      #| admin | AUTO-SWFEMWY-782210 | SAMA Internal List                | SAMA Internal List      |
+      | admin | Samir Zayn0 | SAMA Internal List                | SAMA Internal List      |
       #| admin | AUTO-QKAVSQW-165243 | AML Internal List                 | AML Internal List       |
       #| admin | AUTO-CIBABSE-757254 | Sanctions Internal List           | Sanctions Internal List |
       #| admin | AUTO-BEDYSWI-212121 | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
