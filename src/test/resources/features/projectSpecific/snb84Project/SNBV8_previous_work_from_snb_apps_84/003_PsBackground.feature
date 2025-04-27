@@ -51,6 +51,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
 
       | source    | user1           | user2         | username1                      | assignedToUser1                | username2                  | assignedToUser2      | group1                         | group2                       | type    |
       | Real Time | opsinvestigator | opssupervisor | SNB Ops Investigator Test User | SNB Ops Investigator Test User | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group | Operations WLM |
+      | Single Lookup | opsinvestigator | opssupervisor | SNB Ops Investigator Test User | SNB Ops Investigator Test User | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group | Operations WLM |
 
   @QAWFA_1a
   Scenario Outline: Switching Alerts from Status New to Match Requested of domains SANC_WLM and WLMView
