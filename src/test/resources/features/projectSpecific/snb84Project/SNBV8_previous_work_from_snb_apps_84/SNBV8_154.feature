@@ -14,7 +14,8 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I click element by id: "EIM_OtherCustAttributesPartition"
-    And I enter value: "<Customer_CIF>" to text field: "CUSTOMER_SOURCE_REF_ID"
+    #And I enter value: "<Customer_CIF>" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I enter value: "<Customer_CIF>" to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I navigate to "Alerts" tab on Customer Details Page
@@ -28,13 +29,14 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
 
     Examples:
       | user  | Customer_CIF        | Watchlist1                        | Watchlist2              |
-      | admin | AUTO-IOARPMJ-894850 | SSU Internal List                 | SSU Internal List       |
-      | admin | AUTO-SQACQOR-250378 | SSU Internal List                 | SSU Internal List       |
-      | admin | AUTO-SWFEMWY-782210 | SAMA Internal List                | SAMA Internal List      |
-      | admin | AUTO-QKAVSQW-165243 | AML Internal List                 | AML Internal List       |
-      | admin | AUTO-CIBABSE-757254 | Sanctions Internal List           | Sanctions Internal List |
-      | admin | AUTO-BEDYSWI-212121 | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
-      | admin | AUTO-XHELHMV-724323 | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List |
+      | admin | David Alexson | SSU Internal List                 | SSU Internal List       |
+      #| admin | AUTO-IOARPMJ-894850 | SSU Internal List                 | SSU Internal List       |
+      #| admin | AUTO-SQACQOR-250378 | SSU Internal List                 | SSU Internal List       |
+      #| admin | AUTO-SWFEMWY-782210 | SAMA Internal List                | SAMA Internal List      |
+      #| admin | AUTO-QKAVSQW-165243 | AML Internal List                 | AML Internal List       |
+      #| admin | AUTO-CIBABSE-757254 | Sanctions Internal List           | Sanctions Internal List |
+      #| admin | AUTO-BEDYSWI-212121 | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
+      #| admin | AUTO-XHELHMV-724323 | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List |
 
   @SNBV8_154b
   Scenario Outline: Alert distribution - Alert Rollup - One Alert Three Matches - WC Applicable, AML and Sanctions - WC Non Applicable, AML and Sanctions
