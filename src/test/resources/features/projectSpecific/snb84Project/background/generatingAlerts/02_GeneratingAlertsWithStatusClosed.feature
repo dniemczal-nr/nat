@@ -52,7 +52,6 @@ Feature: Generating alerts with status Closed
       | samainvestigator | samasupervisor  | SNB SAMA Supervisor*       | SAMA Supervisory Group       | SAMA WLM       |
 
 
-  @SNBv8_GeneratingAlertsWithStatusClosedForSanctionUser
     Scenario Outline: Prepare alert with status: Closed for Sanction User
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
