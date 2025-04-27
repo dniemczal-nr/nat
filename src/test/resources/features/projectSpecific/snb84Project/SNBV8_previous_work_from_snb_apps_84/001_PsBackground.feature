@@ -34,4 +34,3 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
       | admin | Eric Kambs-Tröst |
       | admin | pani Nela Pachla |
       | admin | Ioan MURESAN |
-      | admin | Steward Ernestson |
