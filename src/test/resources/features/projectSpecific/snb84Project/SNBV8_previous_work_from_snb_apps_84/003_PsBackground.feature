@@ -33,7 +33,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Then I assert that Alert status is "New" on Alert Details Page
     When I hove over Key Actions button
     And I click button with label: "Request to Match"
-    And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page Supervisor Only
+    And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page Supervisor Only
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Match Requested" on Alert Details Page
 
@@ -49,8 +49,8 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       #| Batch         |
       #| Batch         |
 
-      | source    | user1           | user2         | username1                      | assignedToUser1                | username2            | assignedToUser2      | group1                         | group2                       | type    |
-      | Real Time | opsinvestigator | opssupervisor | SNB Ops Investigator Test User | SNB Ops Investigator Test User | Operations Test User | Supervisor Test User | Operations Investigation Group | Operations Supervisory Group | Operations WLM |
+      | source    | user1           | user2         | username1                      | assignedToUser1                | username2                  | assignedToUser2      | group1                         | group2                       | type    |
+      | Real Time | opsinvestigator | opssupervisor | SNB Ops Investigator Test User | SNB Ops Investigator Test User | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group | Operations WLM |
 
   @QAWFA_1a
   Scenario Outline: Switching Alerts from Status New to Match Requested of domains SANC_WLM and WLMView
