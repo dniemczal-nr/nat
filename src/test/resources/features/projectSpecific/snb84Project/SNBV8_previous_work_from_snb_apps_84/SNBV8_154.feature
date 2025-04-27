@@ -28,13 +28,13 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
       | Watchlist | <Watchlist2> |
 
     Examples:
-      | user  | Customer_Name        | Watchlist1                        | Watchlist2              |
-      #| admin | David Alexson | SSU Internal List                 | SSU Internal List       |
-      #| admin | AUTO-IOARPMJ-894850 | SSU Internal List                 | SSU Internal List       |
-      #| admin | AUTO-SQACQOR-250378 | SSU Internal List                 | SSU Internal List       |
-      | admin | Samir Zayn0 | SAMA Internal List                | SAMA Internal List      |
-      #| admin | AUTO-QKAVSQW-165243 | AML Internal List                 | AML Internal List       |
-      #| admin | AUTO-CIBABSE-757254 | Sanctions Internal List           | Sanctions Internal List |
+      | user  | Customer_Name   | Watchlist1                        | Watchlist2              |
+      | admin | Ricardo Rangel  | SSU Internal List                 | SSU Internal List       |
+      | admin | Sergei SHOIGU   | SSU Internal List                 | SSU Internal List       |
+      | admin | Fatimah Al-Badr | SSU Internal List                 | SSU Internal List       |
+      | admin | Samir Zayn      | SAMA Internal List                | SAMA Internal List      |
+      | admin | Chantal Laporte | AML Internal List                 | AML Internal List       |
+      | admin | Kaitlyn Heaphy  | Sanctions Internal List           | Sanctions Internal List |
       #| admin | AUTO-BEDYSWI-212121 | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
       #| admin | AUTO-XHELHMV-724323 | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List |
 
