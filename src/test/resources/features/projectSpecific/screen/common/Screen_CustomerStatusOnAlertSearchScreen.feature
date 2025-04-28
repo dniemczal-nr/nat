@@ -9,12 +9,15 @@ Feature: [EIM SCREENS] Add Customer Status to Search for Customer
     When I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-6592
-  Scenario:
+  Scenario: GUI verification
     When I select menu option: "Back Office->Subjects->Customers" to call screen
     And I open section with text: "Supplementary Attributes" if it is not opened
-    And I see value: "Passive" in dropdown list with name: "CUSTOMER_STATUS_CODE"
-    And I see value: "Transferred" in dropdown list with name: "CUSTOMER_STATUS_CODE"
     And I enter value: "%0%" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I see following values in dropdown field
+      | VALUE       | DROPDOWN FIELD NAME  |
+      | Active      | CUSTOMER_STATUS_CODE |
+      | Passive     | CUSTOMER_STATUS_CODE |
+      | Transferred | CUSTOMER_STATUS_CODE |
     And I select value: "Active" from dropdown list with id: "EIM_SearchCustomer__CUSTOMER_STATUS_CODE"
     And I click button with label: "Search"
     And I add column "Customer Status" to Table
