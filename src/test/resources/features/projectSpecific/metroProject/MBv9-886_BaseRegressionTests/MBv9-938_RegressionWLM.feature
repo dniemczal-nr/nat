@@ -161,19 +161,19 @@ Feature: Regression testing WLM
     Then I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
 
     Examples:
-      | data source | fields:values                                                                                    |
+      | data source | fields:values                                                                               |
       # ASOP_remname_benname_50_na_59_na
       #| SWIFT       | 50_na_l1:Jeremiah Doe 789 Oak Drive Dallas,59_na:something,59_na_l1:Jezebel Doe 5 High Street Edinburgh,50_na:test,mti:103 |
       # 50_Il_na
-      | SWIFT       | 50_na:Test Auto                                                                                  |
+      | SWIFT       | 50_na:Test Auto                                                                             |
       #  51_SWIFT_Country_iso
-      | SWIFT       | 51_iso2:AF                                                                                       |
+      | SWIFT       | 51_iso2:AF                                                                                  |
       # ASOP_benname_am_59_na_32_amount
       #| SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something                                        |
       # Delta Subject Name and Country against WC SIE
-      | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET                 |
+      | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET            |
       # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
-      | Subject     | delta_record_flag:Y,subject_country:ITALY,subject_name:Antonino CORRITORE,subject_dob:04/08/1976 |
+      | Subject     | delta_record_flag:Y,subject_country:CHINA,subject_name:Jicheng ZHANG,subject_dob:12/11/1973 |
 
     # TO DO
 
@@ -190,9 +190,8 @@ Feature: Regression testing WLM
       # 50_SWIFT_Country, 51_SWIFT_Country, 52_SWIFT_Country, 53_SWIFT_Country, 54_SWIFT_Country, 55_SWIFT_Country,
       # 56_SWIFT_Country, 57_SWIFT_Country, 59_SWIFT_Country, 70_SWIFT_Country, 72_SWIFT_Country
       | SWIFT_COUNTRY.txt | HIT      |
-
   # MBv9-2005 - defect, come back to ASOP checks, when it's solved
-      #| ASOP_1.txt            | HIT |
+#      | ASOP_1.txt            | HIT |
 #      | ASOP_2.txt            | HIT |
 #      | ASOP_3.txt            | HIT |
 #      | ASOP_4.txt            | HIT |

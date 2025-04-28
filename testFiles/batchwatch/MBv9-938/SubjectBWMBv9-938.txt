@@ -1,2 +1,2 @@
 subject_id|delta_record_flag|organization|subject_type|subject_address|subject_name|subject_dob|subject_city|subject_country|subject_dpflag|subject_role
-BATCH_TEST2|Y|METRO|P|Test Str|Chong Suk PARK||Testcity|KOREA, SOUTH|ACTIVE|CUSTOMER
+BATCH_TEST2|Y|METRO|C|Test Str|JAM PETROCHEMICAL COMPANY||Testcity|IRAN|ACTIVE|CUSTOMER
