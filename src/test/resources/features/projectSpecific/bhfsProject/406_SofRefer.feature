@@ -25,6 +25,7 @@ Feature: Project Specific - 406 - SOF/SOW - Refer
       | Status          | <status>      |
     And I select the first not locked alert on All Alerts Page
     When I select key action "Refer" on Alert Details Page
+    And I select user "cdd l4" to whom the Case will be assigned on Case Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 

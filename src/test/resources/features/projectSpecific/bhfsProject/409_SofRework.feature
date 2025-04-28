@@ -24,7 +24,7 @@ Feature: Project Specific - 409 - SOF/SOW - Rework
       | Type/Sub-Type   | CDD - SOF/SOW |
       | Status          | <status>      |
     And I select the first not locked alert on All Alerts Page
-    When I select key action "Re-work" on Alert Details Page
+    When I select key action "Rework" on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
