@@ -15,7 +15,7 @@ Feature: Generating alerts with status Reopened
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
       | Type/Sub-Type   | <type>     |
-      | Date From       | 01/01/2000 |
+      | Date From       | 28/04/2025 |
       | Active/Inactive | Inactive   |
       | Status          | Closed     |
     And I wait here for: "1" seconds
