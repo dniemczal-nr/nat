@@ -449,6 +449,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(text(),'Reopen')]")
     private WebElement reopenKeyActionButton;
 
+    @FindBy(xpath = "//span[contains(text(),'Rework')]")
+    private WebElement reworkKeyActionButton;
+
     @FindBy(xpath = "//span[contains(text(),'Unlink')]")
     private WebElement unlinkKeyActionButton;
 
@@ -710,10 +713,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(text(),'Recommend to Fail')]")
     private WebElement recommendToFailKeyActionButton;
 
-
     @FindBy(xpath = "//span[contains(text(),'Recommend to Pass')]")
     private WebElement recommendToPassKeyActionButton;
 
+    @FindBy(xpath = "//span[contains(text(),'Close Pass')]")
+    private WebElement closePassKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Close Fail')]")
+    private WebElement closeFailKeyActionButton;
 
     public boolean isThereSuccessLabel() {
         waits.waitForElementVisibility(getHeader());
@@ -2123,6 +2130,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Reopen":
                 keyAction(reopenKeyActionButton);
                 break;
+            case "Rework":
+                keyAction(reworkKeyActionButton);
+                break;
             case "Unlink":
                 keyAction(unlinkKeyActionButton);
                 break;
@@ -2173,6 +2183,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Recommend to Pass":
                 keyAction(recommendToPassKeyActionButton);
+                break;
+            case "Close Pass":
+                keyAction(closePassKeyActionButton);
+                break;
+            case "Close Fail":
+                keyAction(closeFailKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
