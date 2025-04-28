@@ -34,7 +34,7 @@ Feature: 05 TF Alert IC Workflows - 063 - Assign to L3 on a Block Proposed L2 (C
       | To be investigated |
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "Block Investigation L3"
-    And I assert TF alert is assigned to "0100871_tf_l3_aml_function_1" if was unassigned
+    And I assert TF alert is assigned to "0100871TF L3 AML Function 1"
     And I assert TF alert is assigned by "System User" if was unassigned
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries

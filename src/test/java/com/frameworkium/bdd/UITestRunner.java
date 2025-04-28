@@ -60,7 +60,7 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
             get().afterTestMethod();
         } catch (Exception ex) {
             get().getWebDriver().close();
-            get().getWebDriver().quit();
+            // get().getWebDriver().quit();
         }
         logResult(result);
     }

@@ -10,6 +10,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.util.List;
+import java.util.Optional;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -54,6 +55,7 @@ public class TfAlertsStepDefs {
 
     @Then("^I assert TF alert is assigned to \"([^\"]*)\" if was unassigned$")
     public void iAssertTfAlertIsAssignedToIfWasUnassigned(String assignedTo) {
+        commonDataHolder = CommonDataHolder.getInstance();
         if (commonDataHolder.getAssignedToUser().isBlank()) {
             iAssertTfAlertIsAssignedTo(assignedTo);
         }
@@ -61,13 +63,16 @@ public class TfAlertsStepDefs {
 
     @Then("^I assert TF alert is assigned by \"([^\"]*)\" if was unassigned$")
     public void iAssertTfAlertIsAssignedByIfWasUnassigned(String assignedBy) {
-        if (commonDataHolder.getAssignedByUser().isBlank()) {
+        commonDataHolder = CommonDataHolder.getInstance();
+        Optional<String> assignedByUser = Optional.ofNullable(commonDataHolder.getAssignedByUser());
+        if (assignedByUser.isEmpty() || assignedByUser.get().isBlank()) {
             iAssertTfAlertIsAssignedBy(assignedBy);
         }
     }
 
     @Then("^I assert TF alert assigned to not changed if was assigned$")
     public void iAssertTfAlertAssignedToNotChangedIfWasAssigned() {
+        commonDataHolder = CommonDataHolder.getInstance();
         if (!commonDataHolder.getAssignedToUser().isBlank()) {
             iAssertTfAlertIsAssignedTo(commonDataHolder.getAssignedToUser());
         }
@@ -75,6 +80,7 @@ public class TfAlertsStepDefs {
 
     @Then("^I assert TF alert assigned by not changed if was assigned$")
     public void iAssertTfAlertAssignedByNotChangedIfWasAssigned() {
+        commonDataHolder = CommonDataHolder.getInstance();
         if (!commonDataHolder.getAssignedByUser().isBlank()) {
             iAssertTfAlertIsAssignedBy(commonDataHolder.getAssignedByUser());
         }
@@ -82,11 +88,13 @@ public class TfAlertsStepDefs {
 
     @Then("^I assert TF alert assigned to not changed$")
     public void iAssertTfAlertAssignedToNotChanged() {
+        commonDataHolder = CommonDataHolder.getInstance();
         iAssertTfAlertIsAssignedTo(commonDataHolder.getAssignedToUser());
     }
 
     @Then("^I assert TF alert assigned by not changed$")
     public void iAssertTfAlertAssignedByNotChanged() {
+        commonDataHolder = CommonDataHolder.getInstance();
         iAssertTfAlertIsAssignedBy(commonDataHolder.getAssignedByUser());
     }
 

@@ -70,7 +70,7 @@ Feature: 05 TF Alert IC Workflows - 062 - Release L2 on Release Proposed L2 (M) 
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Release L2" on Alert Details Page TF without remembering the alert ID
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Match Closed as False Positive" and Comment screen
     Then I assert that Alert status is "Released L2"
     And I assert that Workflow completion success message is visible on Alert Details Page
 

@@ -65,7 +65,7 @@ Feature: 05 TF Alert IC Workflows - 031 - False Positive L3 on an Under Investig
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "False positive L3" on Alert Details Page TF without remembering the alert ID
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Other" and Comment screen
     Then I assert that Alert status is "False Positive L3 From L1"
 
     Examples:

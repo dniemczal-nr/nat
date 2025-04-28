@@ -1,16 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_088 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
-@T3Workflows
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_088
+@T3Workflows @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_088
 Feature: 05 TF Alert IC Workflows - 088 - Block and Reject L3 on Under Investigation AMLO From L1 TF alert
 
   Background:
     Given I open NetReveal Environment
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_04
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_04
   Scenario: Testing Block and Reject L3 on Under Investigation AMLO From L1 alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -44,8 +39,7 @@ Feature: 05 TF Alert IC Workflows - 088 - Block and Reject L3 on Under Investiga
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_04
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_04
   Scenario Outline: Testing Block and Reject L3 on Under Investigation AMLO From L1 alert action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -69,11 +63,10 @@ Feature: 05 TF Alert IC Workflows - 088 - Block and Reject L3 on Under Investiga
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user                         |
-      | 0108884_tf_l3_aml_function_1 |
+      | user                       |
+      | 0100871_tf_l3_aml_function |
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_04
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_04
   Scenario Outline: Checking if user without enough permissions cannot perform Block and Reject L3 on an Under Investigation AMLO From L1 Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
@@ -92,22 +85,19 @@ Feature: 05 TF Alert IC Workflows - 088 - Block and Reject L3 on Under Investiga
     And I assert that "Block and Reject L3" action is absent or not clickable
 
     Examples:
-      | user                                      |
-      | 0108884_tf_l1_analyst_maker_1             |
-      | 0108884_tf_l1_analyst_checker_1           |
-      | 0108884_tf_l1_supervisor_1                |
-      | 0108884_tf_l2_fiuac_ho_maker_1            |
-      | 0108884_tf_l2_fiuac_ho_checker_1          |
-      | 0108884_tf_l2_local_analyst_maker_1       |
-      | 0108884_tf_l2_local_aml_officer_checker_1 |
-      | 0108884_tf_l1_local_aml_officer_maker_1   |
-      | 0108884_tf_l1_local_aml_officer_checker_1 |
-      | tf_first_level_control                    |
-      | tf_second_level_control                   |
-      | tf_third_level_control                    |
-      | tf_governance_2                           |
-      | tf_compliance_audit                       |
-      | 0108884_tf_compliance_audit               |
-      | 0108884_tf_qa_team_1                      |
-      | 0108884_tf_competence_center_manager_1    |
-
+      | user                                    |
+      |             0100871_tf_l1_analyst_maker |
+      |           0100871_tf_l1_analyst_checker |
+      |                0100871_tf_l1_supervisor |
+      |            0100871_tf_l2_fiuac_ho_maker |
+      |          0100871_tf_l2_fiuac_ho_checker |
+      |   0100871_tf_l1_local_aml_officer_maker |
+      | 0100871_tf_l1_local_aml_officer_checker |
+      | tf_first_level_control                  |
+      | tf_second_level_control                 |
+      | tf_third_level_control                  |
+      | tf_governance_2                         |
+      | tf_compliance_audit                     |
+      |             0100871_tf_compliance_audit |
+      |                      0100871_tf_qa_team |
+      |    0100871_tf_competence_center_manager |

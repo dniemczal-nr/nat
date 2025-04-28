@@ -86,5 +86,5 @@ public class Constants {
     public static final String sMqPort = "mqPort";
     public static final String sAppTestEnvironment = "application.environment";
     public static final String sApplicationHostName = "application.hostname";
-    public static final int DEFAULT_WAIT_INTERVAL_IN_SECONDS = 30;
+    public static final int DEFAULT_WAIT_INTERVAL_IN_SECONDS = 6;
 }

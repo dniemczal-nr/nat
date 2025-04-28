@@ -34,16 +34,16 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
       | To be reviewed by supervisor |
     And I fill the comment, reason and hit save on "To be reviewed by supervisor" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
-    And I assert TF alert is assigned by "0100871_tf_l1_supervisor_1"
-    And I assert TF alert is assigned to "System User"
+    And I assert TF alert is assigned by "System User"
+    And I assert TF alert is assigned to "0100871TF L1 Supervisor 1"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
-      | Test comment                   |
-      | Assign to L1 supervisor        |
-      | System User                    |
-      | Pending                        |
-      | Under Investigation L1         |
-      | Further investigation required |
+      | Test comment                 |
+      | Assign to L1 supervisor      |
+      | System User                  |
+      | Pending                      |
+      | Under Investigation L1       |
+      | To be reviewed by supervisor |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
@@ -66,7 +66,7 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Assign" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Assign to L1 supervisor" on Alert Details Page TF without remembering the alert ID
     And I search for "0100871TF L1 Supervisor 1" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation L1"
@@ -82,6 +82,7 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
+      | field           | value                 |
       | Alert ID        | WS%                   |
       | field           | value                 |
       | Active/Inactive | Active                |

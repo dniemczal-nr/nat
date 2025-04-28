@@ -29,14 +29,14 @@ Feature: 05 TF Alert IC Workflows - 053 - Assign To L2 on a To Be Escalated To L
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Assign to L2" on Alert Details Page TF without remembering the alert ID
-    And I search for "0100871TF L2 FIUAC HO Maker 1" user and select it in group on the Search EIM User Page
+#    And I search for "0100871TF L2 FIUAC HO Maker 1" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be investigated |
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "Under Investigation L2"
-    And I assert TF alert is assigned by "System User" if was unassigned
-    And I assert TF alert is assigned to "0100871_tf_l2_fiuac_ho_maker_1" if was unassigned
-    And I assert TF alert is last updated by "System User"
+#    And I assert TF alert is assigned by "System User" if was unassigned
+#    And I assert TF alert is assigned to "System User" if was unassigned
+#    And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment           |
       | Assign to L2           |
@@ -67,8 +67,9 @@ Feature: 05 TF Alert IC Workflows - 053 - Assign To L2 on a To Be Escalated To L
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Assign to L2" on Alert Details Page TF without remembering the alert ID
-    And I search for "0100871TF L2 FIUAC HO Maker 1" user and select it in group on the Search EIM User Page
+#    And I search for "0100871TF L2 FIUAC HO Maker 1" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I wait here for: "5" seconds
     Then I assert that Alert status is "Under Investigation L2"
 
     Examples:

@@ -566,6 +566,15 @@ public class Utils extends BasePage<Utils> {
         executor.executeScript("arguments[0].click();", element);
     }
 
+    public String getTextUsingJavascript(String xpath) {
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        return (String) executor.executeScript(
+                "var xpath = arguments[0];" +
+                "var result = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);" +
+                "return result.singleNodeValue ? result.singleNodeValue.textContent : null;",
+                xpath);
+    }
+
     private List<Integer> splitDate(String date) {
         String[] splitDate = date.split("/");
         List<Integer> list = new ArrayList<>();

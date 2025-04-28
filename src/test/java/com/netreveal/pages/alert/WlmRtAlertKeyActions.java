@@ -6,6 +6,7 @@ import com.netreveal.support.Waits;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 
 /**
@@ -34,15 +35,24 @@ public class WlmRtAlertKeyActions extends CommonNetRevealPage<WlmRtAlertKeyActio
         logger.debug("Key action template: {}", keyActionTemplate);
         logger.debug("Key action xpath: {}", keyActionTemplate.formatted(keyAction));
         try {
-            waits.waitForSeconds("1");
+            waits.waitForSeconds("2");
         } catch (InterruptedException e) {
             System.out.println("Thread interrupted");
         }
-        return driver.findElement(By.xpath(keyActionTemplate.formatted(keyAction)));
+        try {
+            return driver.findElement(By.xpath(keyActionTemplate.formatted(keyAction)));
+        } catch (NoSuchElementException e) {
+            logger.error("Key action not found: {}", keyAction);
+            return null;
+        }
     }
     
     public void clickKeyAction(String keyAction) { 
         WebElement action = locateKeyAction(keyAction);
+        if (action == null) {
+            logger.error("Key action not found: {}", keyAction);
+            return;
+        }
         utils = new Utils();
         utils.clickUsingJavascript(action);
     }

@@ -95,3 +95,7 @@ chromedriver.exe
 /external/chromedriver_update/utils/chromedriver-mac-arm64/
 output*.txt
 .factorypath
+.vscode/launch.json
+.vscode/settings.json
+.vscode/tasks.json
+src/test/resources/features/branch_FR_IMI_CIB/05_workflows/02_TransactionFilteringWorkflows/01_AlertWorkflows/02_imiCib/update.sh

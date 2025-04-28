@@ -398,8 +398,14 @@ public class GroupWorkStepDefs {
     @Then("^I assert that Alert status is \"(.*)\"$")
     public void iAssertThatAlertStatusIs(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        //        WSB250331000000007120
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @Then("^I assert that TF Alert status is \"(.*)\"$")
+    public void iAssertThatTfAlertStatusIs(String status) {
+        String statusActual =
+                WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage().getStatusResourceKey();
+        assertThat(statusActual).contains(status);
     }
 
     @Then("I assert that Alert status did not change( or returned to previous one)")
@@ -2239,8 +2245,8 @@ public class GroupWorkStepDefs {
     
     @When("I fill and remember Comment on Alert Details Page TF")
     public void iFillAndRememberCommentOnAlertDetailsPageTf() {
+        LogManager.getLogger().info("Skip outcome: {}", CommonDataHolder.getInstance().isSkipOutcome());
         if (!CommonDataHolder.getInstance().isSkipOutcome()) {
-
             utils = new Utils();
             String comment = utils.getTextWithUniqueTimestamp("Test");
             var scenarioDataContainer = ScenarioDataContainer.getInstance();

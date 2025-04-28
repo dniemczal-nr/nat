@@ -25,10 +25,10 @@ Feature: 05 TF Alert IC Workflows - 005 - Assign to me a new TF alert (mass acti
     And I assert TF alert is assigned to "0100871TF L1 Analyst Maker"
     And I assert TF alert is assigned by "0100871TF L1 Analyst Maker"
     And I assert audit log contains the following entries
-      |                      |
-      | Assign to me         |
-      | System User          |
-      | New                  |
-      | Assigned             |
-      | Investigation Needed |
+      |                            |
+      | Assign to me               |
+      | 0100871TF L1 Analyst Maker |
+      | New                        |
+      | Assigned                   |
+      | Investigation Needed       |
 

@@ -63,7 +63,7 @@ Feature: 05 TF Alert IC Workflows - 013 - Close L1 on QA Review TF alert
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Close" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Close L1G" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Released L1"
 

@@ -45,7 +45,7 @@ public class WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection
         logger.debug("Selecting all matches");
         // There are two elements but i'm going for the first one
         By locator = By.xpath(
-                "//*[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable_checkAll']");
+               "//*[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable_checkAll']");
         waits = new Waits();
         waits.waitForElementToBeClickable(locator);
         WebElement allMatchesCheckbox =

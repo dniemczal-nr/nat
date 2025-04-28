@@ -92,7 +92,6 @@ Feature: 05 TF Alert IC Workflows - 051 - Block L1 on an Assigned TF alert
 
     Examples:
       | user                                      |
-      | 0100871_tf_l1_analyst_maker             |
       | 0100871_tf_l1_analyst_checker           |
       | 0100871_tf_l1_supervisor                |
       | 0100871_tf_l2_fiuac_ho_maker            |

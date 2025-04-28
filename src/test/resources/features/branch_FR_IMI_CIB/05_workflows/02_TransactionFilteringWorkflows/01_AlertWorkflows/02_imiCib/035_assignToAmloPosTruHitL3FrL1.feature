@@ -28,18 +28,19 @@ Feature: 05 TF Alert IC Workflows - 035 - Assign To AMLO on a Possible True Hit 
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
+    And I remember the TF assigned to and assigned by users
     And I select key action "Assign to AMLO" on Alert Details Page TF without remembering the alert ID
-    And I search for "0100871TF L1 Local AML Officer Checker 1" user and select it in group on the Search EIM User Page
+    And I search for "0100871%l AML Officer Checker 1" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be investigated |
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "Block Investigation AMLO From L1"
     And I assert TF alert is assigned by "System User" if was unassigned
-    And I assert TF alert is assigned to "0100871_tf_l1_local_aml_officer_checker_1"
+    And I assert TF alert is assigned to "0100871TF L1 Local AML Officer Checker 1"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment                     |
-      | Assign to AMLo                   |
+      | Assign to AMLO                   |
       | System User                      |
       | Possible True Hit L3 From L1     |
       | Block Investigation AMLO From L1 |
@@ -67,7 +68,7 @@ Feature: 05 TF Alert IC Workflows - 035 - Assign To AMLO on a Possible True Hit 
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Assign to AMLO" on Alert Details Page TF without remembering the alert ID
-    And I search for "0100871TF L1 Local AML Officer Checker 1" user and select it in group on the Search EIM User Page
+    And I search for "0100871%l AML Officer Checker 1" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Block Investigation AMLO From L1"
 

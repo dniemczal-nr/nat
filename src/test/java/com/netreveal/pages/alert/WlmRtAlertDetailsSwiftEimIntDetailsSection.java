@@ -3,8 +3,11 @@ package com.netreveal.pages.alert;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
-
-import org.apache.logging.log4j.*;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -16,15 +19,10 @@ import org.openqa.selenium.support.FindBy;
 public class WlmRtAlertDetailsSwiftEimIntDetailsSection
         extends CommonNetRevealPage<WlmRtAlertDetailsSwiftEimIntDetailsSection> {
 
-    private static final Logger logger;
-    private static final Utils utils;
-    private static final Waits waits;
 
-    static {
-        logger = LogManager.getLogger();
-        utils = new Utils();
-        waits = new Waits();
-    }
+    private final Logger logger = LogManager.getLogger();
+    private final Utils utils = new Utils();
+    private final Waits waits = new Waits();
 
     @FindBy(xpath = "//a[contains(text(), 'Alert Details')]")
     private WebElement alertDetailsHeaderLink;
@@ -43,6 +41,11 @@ public class WlmRtAlertDetailsSwiftEimIntDetailsSection
     
     @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER']/../span")
     private WebElement alertIdentifierSpan;
+    @FindBy(xpath = "//input[@name='STATUS_RESOURCE_KEY']/../span")
+    private WebElement statusResourceKeySpan;
+
+    private By statusResourceKeyLocator = By.xpath("//input[@name='STATUS_RESOURCE_KEY']/../span");
+    private String statusResourceKeyLocatorXpath = "//input[@name='STATUS_RESOURCE_KEY']/../span";
 
     public static WlmRtAlertDetailsSwiftEimIntDetailsSection initAlertDetailsManualPage() {
         return new WlmRtAlertDetailsSwiftEimIntDetailsSection().get();
@@ -64,14 +67,32 @@ public class WlmRtAlertDetailsSwiftEimIntDetailsSection
         return getAlertDetailsField(alertIdentifierSpan);
     }
 
-    private String getAlertDetailsField(WebElement field) {
-        if (isAlertDetailsOpened()) {
-            return field.getText();
-        } else {
-            openAlertDetails();
-            waits.waitForElementVisibility(field);
-            return field.getText();
+    public String getStatusResourceKey() {
+        try {
+            return getAlertDetailsField(statusResourceKeySpan);
+        } catch (TimeoutException | NoSuchElementException e) {
+            logger.info("Status Resource Key field not found or not visible, trying to find it by locator.");
+            try {
+                waits.waitForSeconds(5);
+            } catch (InterruptedException ex) {
+                logger.error("Thread interrupted while waiting for seconds", ex);
+            }
+            String status = utils.getTextUsingJavascript(statusResourceKeyLocatorXpath);
+            if (status == null || status.isEmpty()) {
+                logger.error("Status Resource Key field not found or not visible.");
+                return null;
+            } else {
+                return status;
+            }
         }
+    }
+
+    private String getAlertDetailsField(WebElement field) {
+        if (!isAlertDetailsOpened()) {
+            openAlertDetails();
+            waits.waitForElementVisibility(field, 20);
+        }
+        return field.getText();
     }
 
     private void openAlertDetails() {

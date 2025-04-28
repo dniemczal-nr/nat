@@ -1,11 +1,12 @@
 package com.netreveal.pages;
 
+import com.netreveal.support.Utils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.util.HashSet;
 import java.util.stream.Collectors;
@@ -102,7 +103,13 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
         } catch (NoSuchElementException ignored) {
             logger.info("Stay on this alert button not found");
         }
-        saveButton.click();
+        utils = new Utils();
+        utils.clickUsingJavascript(saveButton);
+        try {
+            waits.waitForSeconds("1");
+        } catch (InterruptedException e) {
+            logger.error("Thread interrupted", e);
+        }
     }
 
     public void submitWorkflowAndGetNextAlert() {

@@ -410,7 +410,7 @@ public class AlertStepDefs {
         ReasonAndCommentPage
                 .initAlertDetailsManualPage()
                 .writeComment()
-                .submitWorkflow();
+                .submitWorkflowAndStayOnThisAlert();
     }
     
     @When("^I fill the comment, reason and go to next alert from Reason and Comment screen$")

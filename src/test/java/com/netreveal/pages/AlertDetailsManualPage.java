@@ -789,11 +789,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickOutcomeInAllMatchesTab() {
         try {
             waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTab);
+            CommonDataHolder.getInstance().setSkipOutcome(false);
         } catch (NoSuchElementException | TimeoutException exception) {
             logger.error("Element not found");
             CommonDataHolder.getInstance().setSkipOutcome(true);
         } catch (Exception e) {
             utils.clickUsingJavascript(outcomeButtonInAllMatchesTab);
+            CommonDataHolder.getInstance().setSkipOutcome(false);
         }
     }
 
@@ -820,6 +822,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isCorrectStatusPresent(String status) {
         String path = "//a[contains(text(),'" + status + ": Key Actions')]";
+        boolean isPresent = utils.isElementPresent(By.xpath(path));
+        if (!isPresent) {
+            path = "//a[contains(text(),': Key Actions')]";
+            String statusText = driver.findElement(By.xpath(path)).getText();
+            logger.error("Current status is: " + statusText);
+            logger.error("Expected status is: " + status);
+            return false;
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 

@@ -63,7 +63,7 @@ Feature: 05 TF Alert IC Workflows - 015 - False Positive on Possible True Hit TF
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "False Positive" on Alert Details Page TF without remembering the alert ID
+    And I select key action "False positive" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Pending"
 

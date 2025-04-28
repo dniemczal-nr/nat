@@ -31,11 +31,11 @@ Feature: 05 TF Alert IC Workflows - 011 - QA review a released L1 TF alert (mass
     And I am clearing search criteria on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "QA Review (WLM TF)"
-    And I assert TF alert is last updated by "System User"
+    And I assert TF alert is last updated by "0100871TF QA Team"
     And I assert audit log contains the following entries
       | Test comment       |
       | QA Review          |
-      | System User        |
+      | 0100871TF QA Team  |
       | Released L1        |
       | QA Review (WLM TF) |
       | All                |
@@ -46,11 +46,11 @@ Feature: 05 TF Alert IC Workflows - 011 - QA review a released L1 TF alert (mass
     And I am clearing search criteria on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "QA Review (WLM TF)"
-    And I assert TF alert is last updated by "System User"
+    And I assert TF alert is last updated by "0100871TF QA Team"
     And I assert audit log contains the following entries
       | Test comment         |
       | Assign               |
-      | System User          |
+      | 0100871TF QA Team    |
       | New                  |
       | Assigned             |
       | Investigation Needed |

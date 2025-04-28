@@ -87,7 +87,7 @@ Feature: 05 TF Alert IC Workflows - 008 - Outcome on any active TF alert
       | 0100871_tf_l2_fiuac_ho_maker            | Under Investigation L3 From L1    |
       | 0100871_tf_l2_fiuac_ho_checker          | Under Investigation L3 (M) (FL 2) |
       | 0100871_tf_l1_local_aml_officer_maker   | Under Investigation AMLO From L1  |
-      | 0100871_tf_l1_local_aml_officer_checker | Under Investigation AMLO From L3  |
+      | 0100871_tf_l1_local_aml_officer_checker | Under Investigation AMLO L3  |
       | 0100871_tf_l3_aml_function              | False Positive                    |
       | 0100871_tf_l1_analyst_maker             | False Positive L3 From L1         |
       | 0100871_tf_l1_analyst_checker           | False Positive L3 (M) (FL 2)      |
