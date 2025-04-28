@@ -17,7 +17,7 @@ Feature: SNBV8-1637 - Check if Operation Supervisor is able to perform workflow 
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value          |
       | Type/Sub-Type     | Operations WLM |
-      | Date From         | 01/01/2000     |
+      | Date From         | 28/04/2025     |
       | Active/Inactive   | Active         |
       | Status            | New            |
       | Assignment Status | Unassigned     |
