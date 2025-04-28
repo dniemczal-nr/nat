@@ -15,7 +15,7 @@ Feature: SNBV8-1999 - Fix attachment deleting option from Documents section
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value          |
       | Type/Sub-Type   | <type>         |
-      | Date From       | 01/01/2000     |
+      | Date From       | 28/04/2025     |
       | Active/Inactive | Active         |
       | Status          | New            |
     And I select the first not locked alert on All Alerts Page
