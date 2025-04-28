@@ -16,7 +16,7 @@ Feature: SNBV8-1813 - Fix for uploading document file types
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value          |
       | Type/Sub-Type   | Operations WLM |
-      | Date From       | 01/01/2000     |
+      | Date From       | 28/04/2025     |
       | Active/Inactive | Active         |
       | Status          | New            |
     And I select the first available alert on All Alerts Page
