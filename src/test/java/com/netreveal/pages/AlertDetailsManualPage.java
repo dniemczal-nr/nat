@@ -443,6 +443,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(text(),'Assign')]")
     private WebElement assignKeyActionButton;
 
+    @FindBy(xpath = "//span[contains(text(),'Assign to me')]")
+    private WebElement assignToMeKeyActionButton;
+
     @FindBy(xpath = "//span[contains(text(),'Reopen')]")
     private WebElement reopenKeyActionButton;
 
@@ -703,6 +706,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(text(),'Recommend to Accept')]")
     private WebElement recommendToAcceptKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Recommend to Fail')]")
+    private WebElement recommendToFailKeyActionButton;
+
+
+    @FindBy(xpath = "//span[contains(text(),'Recommend to Pass')]")
+    private WebElement recommendToPassKeyActionButton;
+
 
     public boolean isThereSuccessLabel() {
         waits.waitForElementVisibility(getHeader());
@@ -2106,6 +2117,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Assign":
                 keyAction(assignKeyActionButton);
                 break;
+            case "Assign to me":
+                keyAction(assignToMeKeyActionButton);
+                break;
             case "Reopen":
                 keyAction(reopenKeyActionButton);
                 break;
@@ -2153,6 +2167,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Recommend to Reject":
                 keyAction(recommendToRejectKeyActionButton);
+                break;
+            case "Recommend to Fail":
+                keyAction(recommendToFailKeyActionButton);
+                break;
+            case "Recommend to Pass":
+                keyAction(recommendToPassKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
