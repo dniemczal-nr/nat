@@ -101,6 +101,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I store value selected in dropdown with name: "CURRENCY_CODE"
     # Selecting given value from type of funds dropdown
     And I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
+    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
     # Error validation
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
