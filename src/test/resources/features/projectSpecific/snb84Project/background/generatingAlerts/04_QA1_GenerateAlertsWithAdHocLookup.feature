@@ -30,7 +30,7 @@ Feature: Check if Ad Hoc Lookup works properly
       | Subject     | delta_record_flag:Y,subject_name:Iwo Pituła              |
       | Subject     | delta_record_flag:Y,company_registration:37543976973166  |
       | Subject     | delta_record_flag:Y,subject_name:John White              |
-      | Subject     | delta_record_flag:Y,subject_name:Grace MUGABE          Y |
+      | Subject     | delta_record_flag:Y,subject_name:Grace MUGABE            |
       | Subject     | delta_record_flag:Y,subject_name:السيدة جيلان آل رفيع     |
       # SSU
       | Subject     | delta_record_flag:Y,subject_name:Dr. Derek West          |
