@@ -59,18 +59,27 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     When I log into NetReveal as "sanctinvestigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field             | value      |
+      | Date From         | 28/04/2025 |
+      #| Assignment Status | Unassigned |
+      | Active/Inactive   | Active     |
+      | Status            | New        |
+    #And I click button with label: "Select View"
+    #And I click on link with text: "Watch List Manager"
+    #And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    #And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    #And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
-    Then I select the first not locked alert on All Alerts Page
+    #Then I select the first not locked alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     When I hove over Key Actions button
     And I click button with label: "Assign"
     And I enter value: "SNB*" to text field: "USER_NAME"
