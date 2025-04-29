@@ -1,11 +1,9 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-343 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-
 @snb_apps_93
 @SSSMP1VUIO-76
 @snb_apps_93_1.3.0
-@screenshot
 
 Feature: SSSMP1VUIO-76-Workflow Action Request Release From No-Response
 
