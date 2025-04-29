@@ -20,7 +20,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | Assignment Status | Unassigned |
       | Active/Inactive   | Active     |
       | Status            | New        |
-      | Type/Sub-Type     | <Type>     |
+      | Type/Sub-Type     | <type>     |
     #And I click button with label: "Select View"
     #And I click on link with text: "Watch List Manager"
     #And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
