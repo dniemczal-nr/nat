@@ -78,7 +78,7 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
     And I am clearing search criteria on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value          |
-      | Date From         | 01/01/2000     |
+      | Date From         | 28/04/2025     |
       | Assignment Status | Unassigned     |
       | Subject Name      | Brooke Holland |
       | Active/Inactive   | Active         |
@@ -121,9 +121,9 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
     And I am clearing search criteria on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value      |
-      | Date From         | 01/01/2000 |
+      | Date From         | 28/04/2025 |
       | Assignment Status | Unassigned |
-      | Subject Name      | Grace MUGABE |
+      | Subject Name      | Iwo Pituła |
       | Active/Inactive   | Active     |
       | Status            | New        |
       | Type/Sub-Type     | SAMA WLM   |
