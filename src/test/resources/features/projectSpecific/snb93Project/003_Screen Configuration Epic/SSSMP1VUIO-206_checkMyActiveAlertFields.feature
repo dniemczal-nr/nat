@@ -41,9 +41,9 @@ Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB f
     And I see value: "Organization Unit" in field: "pairLeft captionspan_WLM_AlertsSearch_OrganizationUnit"
     And I see value: "Customer Segment" in field: "pairLeft captionspan_WLM_AlertsSearch_CustomerSegment"
     #search for some alerts
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value    |
-      | Alert ID        | %W% |
+    And I am providing and submitting a search criteria on My Alerts:
+      | field    | value |
+      | Alert ID | %W%   |
     #Check matching alerts section column
     And I see value: "Alert Identifier" in field: "DataTables_sort_wrapper"
     And I see value: "Type/Sub-Type" in field: "DataTables_sort_wrapper"

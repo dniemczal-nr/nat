@@ -139,18 +139,16 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             String field = aList.get("field");
             String value = aList.get("value");
 
-            WebDriverWait wait = new WebDriverWait(driver, 20); // wait instance
-
             if (value != null) {
                 switch (field) {
                     case "Message Id":
+                        WebDriverWait wait = new WebDriverWait(driver, 20);
                         try {
-                            // Attempt executing the operation that may fail due to StaleElementReferenceException
-                            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@id='SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']")));
-                            wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@id='SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']")));
+                            WebElement messageIdInput = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@id='SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']")));
+                            wait.until(ExpectedConditions.elementToBeClickable(messageIdInput));
 
-                            // Re-find the element before each operation
-                            WebElement messageIdInput = driver.findElement(By.xpath("//input[@id='SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']"));
+                            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", messageIdInput);
+
                             if (value.equals("remembered")) {
                                 ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];",
                                         messageIdInput, scenarioDataContainer.getValue("messageId"));
@@ -158,11 +156,10 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                                 ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", messageIdInput, value);
                             }
 
-                            // Re-find the element before interacting with it
-                            messageIdInput = driver.findElement(By.xpath("//input[@title='Message Id']"));
                             messageIdInput.sendKeys(Keys.ENTER);
+                        } catch (ElementNotInteractableException e) {
+                            System.out.println("Element not interactable: " + e.getMessage());
                         } catch (StaleElementReferenceException e) {
-                            // Catch the StaleElementReferenceException and print error message
                             System.out.println("Encountered StaleElementReferenceException, retrying...");
                         }
                         break;
