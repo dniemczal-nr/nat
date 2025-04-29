@@ -38,6 +38,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
       And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
       And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
       And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
+      And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
       And I click button with label: "Validate and Save"
       Then I see success containing message: "CFG-20009 - Workflow action completed."
       And I logout
@@ -154,6 +155,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I clear input text field with name: "DATE_OPENED"
     And I select value: "" from dropdown list with name: "ACCOUNT_STATUS"
     And I clear input text field with name: "BRANCH_NUM"
+    And I enter value: "ACT_ACCOUNT_NUM->" to text field: "ACT_ACCOUNT_NUM"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous values to return to previous state
@@ -162,7 +164,6 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
     And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
-    And I enter value: "ACT_ACCOUNT_NUM->" to text field: "ACT_ACCOUNT_NUM"
     And I enter value: "FIN_INSTITUTION_NUM->" to text field: "FIN_INSTITUTION_NUM"
     And I enter value: "DATE_OPENED->" to text field: "DATE_OPENED"
     And I enter value: "BRANCH_NUM->" to text field: "BRANCH_NUM"
@@ -233,6 +234,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
     And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
+    And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout

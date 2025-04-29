@@ -25,7 +25,6 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I store value in field: "ACT_ACCOUNT_NUM"
     And I store value in field: "FIN_INSTITUTION_NUM"
 
-    @test2
   Scenario: Prerequirement - Setting test data for tests and storing values
     When I store value selected in dropdown with name: "TYPE_OF_FUNDS" in scenarioContainer on Disclosure Details Page
     And I store value selected in dropdown with name: "CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
@@ -158,7 +157,6 @@ Feature: Validation of Transaction for Disclosure - Starting Action
       | dropdownValue    |
       | Virtual currency |
 
-  @test2
   Scenario: Setting previous stored values
     When I set previous stored value from scenarioContainer in dropdown with name: "TYPE_OF_FUNDS" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in dropdown with name: "CURRENCY_CODE" on Disclosure Details Page
