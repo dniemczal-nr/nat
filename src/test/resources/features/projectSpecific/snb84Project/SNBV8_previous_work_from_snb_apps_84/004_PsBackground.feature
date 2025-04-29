@@ -61,8 +61,8 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
     And I click element by id: "EIM_AssociatedParty_CreatePersonalEIM_AssociatedParties_CreateAP1"
 
     Examples:
-      | Users | APFirstName  | APLastName |
-      | admin | Personal Admin | Test       |
+      | Users           | APFirstName      | APLastName |
+      | admin           | Personal Admin   | Test       |
       | opsinvestigator | Personal Ops Inv | Test       |
 
   @QACorporate
@@ -76,6 +76,6 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
     And I click element by id: "EIM_AssociatedParty_CreateCorporateEIM_AssociatedParties_CreateAP1"
 
     Examples:
-      | Users | Name               |
-      | admin | Corporate Admin Test |
+      | Users           | Name                   |
+      | admin           | Corporate Admin Test   |
       | opsinvestigator | Corporate Ops Inv Test |
