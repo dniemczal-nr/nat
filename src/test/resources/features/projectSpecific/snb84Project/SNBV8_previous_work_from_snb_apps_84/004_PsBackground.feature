@@ -14,14 +14,22 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
     When I log into NetReveal as "<Users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field             | value      |
+      | Date From         | 28/04/2025 |
+      | Assignment Status | Unassigned |
+      | Active/Inactive   | Active     |
+      | Status            | New        |
+    #And I click button with label: "Select View"
+    #And I click on link with text: "Watch List Manager"
+    #And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    #And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    #And I select value: "New" from dropdown list with name: "STATUS_ID"
+    #And I click button with label: "Search"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "<Type>" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
