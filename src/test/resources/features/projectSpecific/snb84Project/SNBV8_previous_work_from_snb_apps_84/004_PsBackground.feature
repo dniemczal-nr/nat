@@ -10,7 +10,7 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
     Given I open NetReveal Environment
 
   @QAAssign
-  Scenario Outline: Assigning alert to current user
+  Scenario Outline: Assigning alert to current user "<Users>"
     When I log into NetReveal as "<Users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -41,15 +41,13 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
     And I click button with label: "Save"
 
     Examples:
-      | Users             | Type           | GroupId                        | TestUser                                           |
-      | opsinvestigator   | Operations WLM | Operations Investigation Group | Select User: SNB Ops Investigator Test User        |
-      | opssupervisor     | Operations WLM | Operations Supervisory Group   | Select User: SNB Operations Supervisor Test User   |
-      | ssuinvestigator   | SSU WLM | SSU Investigation Group | Select User: SNB SSU Investigator Test User        |
-      | ssusupervisor     | SSU WLM | SSU Supervisory Group   | Select User: SSU Supervisor Test User   |
-      | samainvestigator   | SAMA WLM | SAMA Investigation Group | Select User: SNB SAMA Investigator Test User        |
-      | samasupervisor     | SAMA WLM | SAMA Supervisory Group   | Select User: SNB SAMA Supervisor Test User    |
-      #| sanctinvestigator | Sanctions WLM  | Sanctions Investigation Group  | Select User: SNB Sanctions Investigator Test User  |
-      #| sanctsupervisor   | Sanctions WLM  | Sanctions Supervisory Group    | Select User: SNB Sanctions Supervisor Test User    |
+      | Users            | Type           | GroupId                        | TestUser                                         |
+      | opsinvestigator  | Operations WLM | Operations Investigation Group | Select User: SNB Ops Investigator Test User      |
+      | opssupervisor    | Operations WLM | Operations Supervisory Group   | Select User: SNB Operations Supervisor Test User |
+      | ssuinvestigator  | SSU WLM        | SSU Investigation Group        | Select User: SNB SSU Investigator Test User      |
+      | ssusupervisor    | SSU WLM        | SSU Supervisory Group          | Select User: SSU Supervisor Test User            |
+      | samainvestigator | SAMA WLM       | SAMA Investigation Group       | Select User: SNB SAMA Investigator Test User     |
+      | samasupervisor   | SAMA WLM       | SAMA Supervisory Group         | Select User: SNB SAMA Supervisor Test User       |
 
   @QAPersonal
   Scenario Outline: Personal Associated Party Creation
@@ -64,7 +62,8 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
 
     Examples:
       | Users | APFirstName  | APLastName |
-      | admin | APPersonalQA | Test       |
+      | admin | Personal Admin | Test       |
+      | opsinvestigator | Personal Ops Inv | Test       |
 
   @QACorporate
   Scenario Outline: Corporate Associated Party Creation
@@ -78,4 +77,5 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
 
     Examples:
       | Users | Name               |
-      | admin | APCorporateQA Test |
+      | admin | Corporate Admin Test |
+      | opsinvestigator | Corporate Ops Inv Test |
