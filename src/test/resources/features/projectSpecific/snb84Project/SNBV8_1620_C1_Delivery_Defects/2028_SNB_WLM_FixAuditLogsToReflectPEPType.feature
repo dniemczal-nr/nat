@@ -14,13 +14,13 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field             | value          |
-      | Type/Sub-Type     | Operations WLM |
-      | Date From         | 01/01/2000     |
-      | Assignment Status | Unassigned     |
-      | Subject Name      | George Adamson |
-      | Active/Inactive   | Active         |
-      | Status            | New            |
+      | field             | value           |
+      | Type/Sub-Type     | Operations WLM  |
+      | Date From         | 28/04/2025      |
+      | Assignment Status | Unassigned      |
+      | Subject Name      | Chantal Laporte |
+      | Active/Inactive   | Active          |
+      | Status            | New             |
     And I will remember First Available Alert Id on All Alerts Page
     And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     And I select key action "Request to Match" on Alert Details Page
