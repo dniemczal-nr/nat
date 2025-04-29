@@ -44,6 +44,10 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
       | Users             | Type           | GroupId                        | TestUser                                           |
       | opsinvestigator   | Operations WLM | Operations Investigation Group | Select User: SNB Ops Investigator Test User        |
       | opssupervisor     | Operations WLM | Operations Supervisory Group   | Select User: SNB Operations Supervisor Test User   |
+      | ssuinvestigator   | SSU WLM | SSU Investigation Group | Select User: SNB SSU Investigator Test User        |
+      | ssusupervisor     | SSU WLM | SSU Supervisory Group   | Select User: SSU Supervisor Test User   |
+      | samainvestigator   | SAMA WLM | SAMA Investigation Group | Select User: SNB SAMA Investigator Test User        |
+      | samasupervisor     | SAMA WLM | SAMA Supervisory Group   | Select User: SNB SAMA Supervisor Test User    |
       #| sanctinvestigator | Sanctions WLM  | Sanctions Investigation Group  | Select User: SNB Sanctions Investigator Test User  |
       #| sanctsupervisor   | Sanctions WLM  | Sanctions Supervisory Group    | Select User: SNB Sanctions Supervisor Test User    |
 
