@@ -6,6 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetailsPage> {
     DatabaseDataHandler databaseDataHandler;
@@ -58,6 +59,19 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
         String xpath = String.format("//label[text()= \"%s\"]//ancestor::span//following-sibling::span//span",
                 fieldName);
         return driver.findElement(By.xpath(xpath)).getAttribute("data-content");
+    }
+
+    public void storeSelectedValueInDropdownInScenarioDataContainer(String dropdownName) {
+        String xpath = String.format("//select[contains(@name, '%s')]", dropdownName);
+        String value = new Select(driver.findElement(By.xpath(xpath))).getFirstSelectedOption().getText();
+        scenarioDataContainer.putValue(dropdownName, value);
+    }
+
+    public void setValueFromScenarioContainerInDropdown(String dropdownName) {
+        String xpath = String.format("//select[contains(@name, '%s')]", dropdownName);
+        String value = scenarioDataContainer.getValue(dropdownName);
+        Select select = new Select(driver.findElement(By.xpath(xpath)));
+        select.selectByVisibleText(value);
     }
 
     public void clickEditFirstCompletingActionButton() {

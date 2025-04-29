@@ -82,6 +82,18 @@ public class GroupWorkStepDefs {
         disclosureDetailsPage.clickEditFirstCompletingActionButton();
     }
 
+    @When("I store value selected in dropdown with name: {string} in scenarioContainer on Disclosure Details Page")
+    public void iStoreValueSelectedInDropdownWithNameInScenarioContainerOnDisclosureDetailsPage(String dropdownName) {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.storeSelectedValueInDropdownInScenarioDataContainer(dropdownName);
+    }
+
+    @When("I set previous stored value from scenarioContainer in dropdown with name: {string} on Disclosure Details Page")
+    public void iSetPreviousStoredValueFromScenarioContainerInDropdownWithNameOnDisclosureDetailsPage(String dropdownName) {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.setValueFromScenarioContainerInDropdown(dropdownName);
+    }
+
     @Then("^I see at least: \"(.*)\" rows in All Alerts section$")
     public void iSeeAtLeastRowsInAllAlertsSection(String rowNumber) {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));

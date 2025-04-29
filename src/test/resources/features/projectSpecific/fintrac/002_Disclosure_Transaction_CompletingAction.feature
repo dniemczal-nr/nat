@@ -5,6 +5,12 @@
 
 Feature: Validation of Transaction for Disclosure - Completing Action
 
+  # Entry test data:
+  # - Currency (CURRENCY_CODE) - any value
+  # - Account Currency (ACCOUNT_CURRENCY) - any value
+  # - VC Currency (VC_CURRENCY_CODE) - empty
+  # - Disposition Details (DIRECTION) - Cash Out
+
   Background:
     Given I open NetReveal Environment
     And I log into NetReveal as "strinvestigator"
@@ -20,9 +26,22 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I click on tab with label: "Completing Action"
     # Edit Starting Action
     And I click on first edit completing action for transaction on Disclosure Details Page
-    # Storing value
-    And I store value selected in dropdown with name: "SOURCE_INFO_OBTAINED"
-    And I store value selected in dropdown with name: "DIRECTION"
+
+    Scenario: Prerequirement - Setting test data for tests and storing values
+      When I store value selected in dropdown with name: "SOURCE_INFO_OBTAINED" in scenarioContainer on Disclosure Details Page
+      And I store value selected in dropdown with name: "DIRECTION" in scenarioContainer on Disclosure Details Page
+      And I store value selected in dropdown with name: "CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
+      And I store value selected in dropdown with name: "ACCOUNT_CURRENCY" in scenarioContainer on Disclosure Details Page
+      And I store value selected in dropdown with name: "VC_CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
+      And I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+      And I select first value from dropdown list with name: "CURRENCY_CODE"
+      And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
+      And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+      And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
+      And I click button with label: "Validate and Save"
+      Then I see success containing message: "CFG-20009 - Workflow action completed."
+      And I logout
+
 
   Scenario Outline: Testcases, which require only Source Info Obtained value set to 'No' to be successful
     # Action
@@ -32,12 +51,17 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     # Error validation
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
     And I assert that there is error message "This field cannot be 'Yes' and have NO Account Holders/Involvements" for field: "Source Info Obtained?" on Disclosure Details Page
-    # Populating correct values
+    # Populating correct values for given dropdown
     When I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous values
-    When I select value: "DIRECTION->" from dropdown list with name: "DIRECTION"
+    # Except Source info obtained - here we change it separately through scenario
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+    And I select first value from dropdown list with name: "CURRENCY_CODE"
+    And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout
@@ -67,12 +91,8 @@ Feature: Validation of Transaction for Disclosure - Completing Action
       | Real estate purchase or deposit           |
 
   Scenario Outline: Additional fields have to be populated for Disposition Details - Added to virtual currency wallet, Outgoing virtual currency transfer
-    # Storing errorous values
-    When I store value selected in dropdown with name: "CURRENCY_CODE"
-    And I store value selected in dropdown with name: "ACCOUNT_CURRENCY"
-    And I store value selected in dropdown with name: "VC_CURRENCY_CODE"
     # Selecting given value from type of funds dropdown
-    And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    When I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select value: "<dropdownValue>" from dropdown list with name: "DIRECTION"
     And I click button with label: "Validate and Save"
     # Error validation
@@ -89,11 +109,11 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous values to return to previous state
-    When I select value: "CURRENCY_CODE->" from dropdown list with name: "CURRENCY_CODE"
-    And I select value: "DIRECTION->" from dropdown list with name: "DIRECTION"
-    And I select value: "ACCOUNT_CURRENCY->" from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "SOURCE_INFO_OBTAINED->" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I select value: "VC_CURRENCY_CODE->" from dropdown list with name: "VC_CURRENCY_CODE"
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+    And I select first value from dropdown list with name: "CURRENCY_CODE"
+    And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout
@@ -137,10 +157,11 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous values to return to previous state
-    When I select value: "DIRECTION->" from dropdown list with name: "DIRECTION"
-    And I select value: "ACCOUNT_CURRENCY->" from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "SOURCE_INFO_OBTAINED->" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I select value: "ACCOUNT_STATUS->" from dropdown list with name: "ACCOUNT_STATUS"
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+    And I select first value from dropdown list with name: "CURRENCY_CODE"
+    And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
     And I enter value: "ACT_ACCOUNT_NUM->" to text field: "ACT_ACCOUNT_NUM"
     And I enter value: "FIN_INSTITUTION_NUM->" to text field: "FIN_INSTITUTION_NUM"
     And I enter value: "DATE_OPENED->" to text field: "DATE_OPENED"
@@ -179,11 +200,11 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous values to return to previous state
-    When I select value: "CURRENCY_CODE->" from dropdown list with name: "CURRENCY_CODE"
-    And I select value: "SOURCE_INFO_OBTAINED->" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I select value: "ACCOUNT_CURRENCY->" from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "VC_CURRENCY_CODE->" from dropdown list with name: "VC_CURRENCY_CODE"
-    And I select value: "DIRECTION->" from dropdown list with name: "DIRECTION"
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+    And I select first value from dropdown list with name: "CURRENCY_CODE"
+    And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout
@@ -207,9 +228,11 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous values to return to previous state
-    When I select value: "DIRECTION->" from dropdown list with name: "DIRECTION"
-    And I select value: "SOURCE_INFO_OBTAINED->" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+    And I select first value from dropdown list with name: "CURRENCY_CODE"
+    And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout
@@ -217,3 +240,12 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     Examples:
       | dropdownValue |
       | Other         |
+
+    Scenario: Setting previous stored values
+      When I set previous stored value from scenarioContainer in dropdown with name: "DIRECTION" on Disclosure Details Page
+      And I set previous stored value from scenarioContainer in dropdown with name: "CURRENCY_CODE" on Disclosure Details Page
+      And I set previous stored value from scenarioContainer in dropdown with name: "SOURCE_INFO_OBTAINED" on Disclosure Details Page
+      And I set previous stored value from scenarioContainer in dropdown with name: "VC_CURRENCY_CODE" on Disclosure Details Page
+      And I click button with label: "Validate and Save"
+      Then I see success containing message: "CFG-20009 - Workflow action completed."
+      And I logout
