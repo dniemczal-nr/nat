@@ -28,11 +28,35 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I click on first edit completing action for transaction on Disclosure Details Page
 
     Scenario: Prerequirement - Setting test data for tests and storing values
-      When I store value selected in dropdown with name: "SOURCE_INFO_OBTAINED" in scenarioContainer on Disclosure Details Page
-      And I store value selected in dropdown with name: "DIRECTION" in scenarioContainer on Disclosure Details Page
+      # First column
+      When I store value in text field with name: "AMOUNT" in scenarioContainer on Disclosure Details Page
       And I store value selected in dropdown with name: "CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "ACT_ACCOUNT_NUM" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "FIN_INSTITUTION_NUM" in scenarioContainer on Disclosure Details Page
+      And I store value selected in dropdown with name: "ACCOUNT_VC_CURRENCY" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "ACCOUNT_VC_CURRENCY_OTHER" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "VALUE_IN_CAD" in scenarioContainer on Disclosure Details Page
+      And I store value selected in dropdown with name: "SOURCE_INFO_OBTAINED" in scenarioContainer on Disclosure Details Page
+      # Second column
+      And I store value selected in dropdown with name: "DIRECTION" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "TYPE_OF_FUNDS_OTHER" in scenarioContainer on Disclosure Details Page
       And I store value selected in dropdown with name: "ACCOUNT_CURRENCY" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "REF_NUMBER_OTHER" in scenarioContainer on Disclosure Details Page
+      And I store value selected in dropdown with name: "ACT_ACCOUNT_TYPE" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "ACCOUNT_TYPE_OTHER" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "DATE_OPENED" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "DATE_CLOSED" in scenarioContainer on Disclosure Details Page
+      # Third column
       And I store value selected in dropdown with name: "VC_CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "VC_CURRENCY_CODE_OTHER" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "EXCHANGE_RATE" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "VC_CURRENCY_TXN_ID" in scenarioContainer on Disclosure Details Page
+      And I store value selected in dropdown with name: "ACCOUNT_STATUS" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "BRANCH_NUM" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "SENDING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
+      And I store value in text field with name: "RECEIVING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
+      And I store value selected in dropdown with name: "HAS_BENEFICIARY" in scenarioContainer on Disclosure Details Page
+      # Selecting testing data
       And I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
       And I select first value from dropdown list with name: "CURRENCY_CODE"
       And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
@@ -155,7 +179,6 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I clear input text field with name: "DATE_OPENED"
     And I select value: "" from dropdown list with name: "ACCOUNT_STATUS"
     And I clear input text field with name: "BRANCH_NUM"
-    And I enter value: "ACT_ACCOUNT_NUM->" to text field: "ACT_ACCOUNT_NUM"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous values to return to previous state
@@ -167,6 +190,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I enter value: "FIN_INSTITUTION_NUM->" to text field: "FIN_INSTITUTION_NUM"
     And I enter value: "DATE_OPENED->" to text field: "DATE_OPENED"
     And I enter value: "BRANCH_NUM->" to text field: "BRANCH_NUM"
+    And I enter value: "ACT_ACCOUNT_NUM->" to text field: "ACT_ACCOUNT_NUM"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout

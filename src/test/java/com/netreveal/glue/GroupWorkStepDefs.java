@@ -88,8 +88,21 @@ public class GroupWorkStepDefs {
         disclosureDetailsPage.storeSelectedValueInDropdownInScenarioDataContainer(dropdownName);
     }
 
+    @When("I store value in text field with name: {string} in scenarioContainer on Disclosure Details Page")
+    public void iStoreValueInTextfieldWithNameInScenarioContainerOnDisclosureDetailsPage(String fieldName) {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.storeValueInTextFieldInScenarioDataContainer(fieldName);
+    }
+
+
     @When("I set previous stored value from scenarioContainer in dropdown with name: {string} on Disclosure Details Page")
     public void iSetPreviousStoredValueFromScenarioContainerInDropdownWithNameOnDisclosureDetailsPage(String dropdownName) {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.setValueFromScenarioContainerInDropdown(dropdownName);
+    }
+
+    @When("I set previous stored value from scenarioContainer in textfield with name: {string} on Disclosure Details Page")
+    public void iSetPreviousStoredValueFromScenarioContainerInTextfieldWithNameOnDisclosureDetailsPage(String dropdownName) {
         disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
         disclosureDetailsPage.setValueFromScenarioContainerInDropdown(dropdownName);
     }

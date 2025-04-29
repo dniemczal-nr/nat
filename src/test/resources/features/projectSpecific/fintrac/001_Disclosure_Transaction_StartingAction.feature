@@ -52,7 +52,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous type of funds
     # Source info obtained is populated separately in the scenario
-    When I select value: "TYPE_OF_FUNDS" from dropdown list with name: "TYPE_OF_FUNDS"
+    When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
     And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
@@ -99,7 +99,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous type of funds
     # Source info obtained is populated separately in the scenario
-    When I select value: "TYPE_OF_FUNDS" from dropdown list with name: "TYPE_OF_FUNDS"
+    When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
     And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
@@ -138,7 +138,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     Then I see success containing message: "CFG-20009 - Workflow action completed."
    # Populating previous type of funds
     # Source info obtained is populated separately in the scenario
-    When I select value: "TYPE_OF_FUNDS" from dropdown list with name: "TYPE_OF_FUNDS"
+    When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
     And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
