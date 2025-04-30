@@ -57,7 +57,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_wrapper')]")
     private WebElement alertsSearchResultsTable;
 
-    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    @FindBy(xpath = "//a[@data-cspid='Search_SNB_WLM_MyAlertsSearch_right_bottom']")
     private WebElement searchButton;
 
     @FindBy(xpath = "//a[contains(@class,'minMaxButton')]")
