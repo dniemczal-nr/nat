@@ -16,8 +16,6 @@ public class PulsarApiStepDefs {
     @When("I send messages via Pulsar from file {string}")
     public void iSendMessagesViaPulsarFromFile(String messagesFileName) {
         try {
-            java.security.Security.setProperty("networkaddress.cache.ttl", "60");
-            java.security.Security.setProperty("networkaddress.cache.negative.ttl", "10");
             RemoteServerOperations remoteHost = new RemoteServerOperations();
 
             String certFilePath = writeStringToTempFile(remoteHost.readCertForPulsarConsumer());
