@@ -65,4 +65,4 @@
 
      Examples:
        | users | Action         | Comment          | AuditFromStatus     | AuditToStatus    | Reason | Domain             |
-       | admin | Release         | Autotest Comment | Release Requested    | Released         | Others | Payment Operations |
+       | admin | Release        | Autotest Comment | Release Requested   | Released         | Others | Payment Operations |

@@ -223,6 +223,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
+      | Data Source     | SarieMX    |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -234,7 +235,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
-        #MAKING REQUEST RELEASE ACTION ON ALERT
+    #MAKING REQUEST RELEASE ACTION ON ALERT
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
@@ -249,7 +250,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I search remembered Alert on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
-    #Assert
+    #Execute Release action
     And I assert that Key Action "<FinalAction>" is present on Alert Details Page
 
     Examples:
@@ -374,3 +375,56 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | users                 | Action                     | Status            |
       | Compliance_supervisor | Compliance Request Release | Release Requested |
       | Compliance_supervisor | Compliance Request Reject  | Reject Requested  |
+
+
+  Scenario Outline: 8 - Positive test Release for Compliance Supervisor from Release Requested status
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Alert ID        | <Alerts>   |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I filter results by "Data source" column with "SarieMX" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
+    #Execute Assign action
+    And I select key action type: "Assign"
+    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Alert status is "Under Investigation"
+    #MAKING REQUEST RELEASE ACTION ON ALERT
+    And I select key action type: "<Action>"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    Then I assert that Alert status is "<Status>"
+    And I logout
+    #login as Compliance Supervisor
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I search remembered Alert on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    #Release Action
+    And I hove over Key Actions button
+    And I select key action type: "<FinalAction>"
+    And I select value: "<Reason>" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I wait here for: "5" seconds
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "<FinalStatus>"
+
+    Examples:
+      | users                 | Action          | Status            | FinalAction | Alerts | Domain     | Reason | FinalStatus |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    |
