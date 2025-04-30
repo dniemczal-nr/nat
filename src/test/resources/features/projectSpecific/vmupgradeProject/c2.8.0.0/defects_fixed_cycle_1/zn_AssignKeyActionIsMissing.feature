@@ -3,7 +3,6 @@
 #VMNRUPGRX-4581
 @release_c2.8.0.0
 @zn_tst
-@jc_testing
 
 Feature: CDD - Customer - Assign alert to user
 

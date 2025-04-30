@@ -1,5 +1,5 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
-#snb_qa1 -Dcucumber.filter.tags=@SNBv8_NetRevealLoginWithSanity
+#vm_qa28 -Dcucumber.filter.tags=@jc_testing
 
 @VMUv8_NetRevealLoginWithSanity
 @jc_testing
