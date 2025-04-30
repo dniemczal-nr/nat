@@ -17,7 +17,7 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
-      | Date From       | 01/01/2000      |
+      | Date From       | 28/04/2025      |
       | Active/Inactive | Active          |
       | Status          | Close Requested |
     And I select the first not locked alert on All Alerts Page
