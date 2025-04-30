@@ -243,13 +243,65 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
 #    And I wait here for: "5" seconds
 #    And I click button with label: "Confirm"
 #    And I assert that Alert status is "Rejected"
-    And I logout
+
 
     Examples:
       | Alerts | Domain | Status            |
       | W%     | AML    | Reject Requested  |
 
+  Scenario Outline: - Positive test Release for AML Supervisor from Release Requested status
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Alert ID        | <Alerts>   |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+      | Data Source     | SarieMX    |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I filter results by "Data source" column with "SarieMX" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    #Execute Assign action
+    And I select key action type: "Assign"
+    And I select value: "AML Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Alert status is "Under Investigation"
+    #MAKING REQUEST RELEASE ACTION ON ALERT
+    And I select key action type: "<Action>"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%_%" user in "AML Supervisor Group" group on the Search EIM User Page
+    Then I assert that Alert status is "<Status>"
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
+    And I logout
+    #login as AML Supervisor
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I search remembered Alert on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    #Release Action
+    And I hove over Key Actions button
+    And I select key action type: "<FinalAction>"
+    And I select value: "<Reason>" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I wait here for: "5" seconds
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "<FinalStatus>"
 
+
+    Examples:
+      | users          | Action          | Status            | FinalAction | Alerts | Domain  | Reason | FinalStatus |
+      | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML     | Others | Released    |
   #Scenario: Verify if AML Supervisor can perform Exclude action from the Release Requested and from Released statuses.
   #Exclude action is not yet agreed with the SNB
 
