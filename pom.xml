@@ -288,7 +288,10 @@
                     </dependency>
                 </dependencies>
                 <configuration>
-                    <argLine>--add-opens java.base/sun.net=ALL-UNNAMED</argLine>
+                    <argLine>
+                        --add-opens java.base/sun.net=ALL-UNNAMED
+                        -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
+                    </argLine>
                     <properties>
                         <property>
                             <!-- Used to run scenarios in parallel -->
@@ -297,7 +300,6 @@
                         </property>
                     </properties>
                     <parallel>classes</parallel>
-                    <!-- 1 runs API and UI runners sequentially, change to 2 to run in parallel -->
                     <threadCount>1</threadCount>
                     <systemPropertyVariables>
                         <!-- For Frameworkium screenshots on test failure -->
@@ -308,9 +310,6 @@
                     <includes>
                         <include>**/*TestRunner.java</include>
                     </includes>
-                    <argLine>
-                        -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
-                    </argLine>
                     <failIfNoTests>false</failIfNoTests>
                     <testFailureIgnore>true</testFailureIgnore>
                 </configuration>
