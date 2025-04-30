@@ -400,5 +400,5 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I assert that Alert status is "Released"
 
     Examples:
-      | users                   | Action          | Status             | Alerts    |  Domain                |
-      | payment_ops_supervisor  | Request Release | Release Requested  | W%        |  Payment Operations    |
+      | users                   | Action          | Status             | Domain                |
+      | payment_ops_supervisor  | Request Release | Release Requested  | Payment Operations    |
