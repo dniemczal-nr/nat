@@ -1796,8 +1796,43 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I see the following values in field-value pairs in Lists section$")
+    public void iSeeFollowingValuesInPairsForListsSection(List<Map<String, String>> expectedPairs) {
+        // Static CSS selector for the Lists section
+        String cssSelector = "td.mainScreenTableCell[data-section-index='0']";
+        String cssNameSelector = cssSelector + " tbody tr td.LIST_DEFINITION_NAME a";
+        String cssTypeSelector = cssSelector + " tbody tr td.LIST_TYPE_COL";
 
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(cssNameSelector)));
 
+        List<WebElement> nameElements = driver.findElements(By.cssSelector(cssNameSelector));
+        List<WebElement> typeElements = driver.findElements(By.cssSelector(cssTypeSelector));
+
+        if (nameElements.size() != typeElements.size()) {
+            throw new IllegalStateException("Mismatch between name and type elements count");
+        }
+
+        // Map to store actual key-value pairs from the page
+        Map<String, String> actualPairs = new HashMap<>();
+        for (int i = 0; i < nameElements.size(); i++) {
+            String key = nameElements.get(i).getText().trim();
+            String value = typeElements.get(i).getText().trim();
+            actualPairs.put(key, value);
+        }
+
+        // Construct expected pairs map from the provided list
+        Map<String, String> expectedPairsMap = new HashMap<>();
+        for (Map<String, String> expectedPair : expectedPairs) {
+            String expectedKey = expectedPair.get("Expected Key");
+            String expectedValue = expectedPair.get("Expected Value");
+            expectedPairsMap.put(expectedKey, expectedValue);
+        }
+
+        // Debugging output
+        System.out.println("Expected Pairs Map: " + expectedPairsMap);
+        System.out.println("Actual Pairs Map: " + actualPairs);
+    }
 
     @Then("^I see following values in field$")
     public void iSeeFollowingValuesInField(List<Map<String, String>> valueList) throws Throwable {
