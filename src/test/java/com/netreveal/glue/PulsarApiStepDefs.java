@@ -32,7 +32,6 @@ public class PulsarApiStepDefs {
             PulsarClient client = PulsarClient.builder()
                     .serviceUrl(Config.getPulsarServerHost())
                     .authentication(auth)
-                    .enableTls(true)
                     .tlsTrustCertsFilePath(certFilePath)
                     .allowTlsInsecureConnection(false)
                     .enableTlsHostnameVerification(false)
