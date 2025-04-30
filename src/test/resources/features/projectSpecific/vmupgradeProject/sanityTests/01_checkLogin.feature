@@ -2,6 +2,7 @@
 #snb_qa1 -Dcucumber.filter.tags=@SNBv8_NetRevealLoginWithSanity
 
 @VMUv8_NetRevealLoginWithSanity
+@jc_testing
 
 Feature: NetReveal login permission procedure tests per user
 
@@ -14,6 +15,7 @@ Feature: NetReveal login permission procedure tests per user
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
+    @jc_testing
     @VMUv8_Sanity
     Examples:
       | user  |
