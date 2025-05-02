@@ -1,7 +1,6 @@
-#mvn clean verify -Dcucumber.filter.tags="@jc_testing" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=10.222.85.14
+#mvn clean verify -Dcucumber.filter.tags="@VMUv8_Sanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=10.222.85.14
 
 @VMUv8_NetRevealLoginWithSanity
-@jc_testing
 
 Feature: NetReveal login permission procedure tests per user
 
@@ -14,7 +13,6 @@ Feature: NetReveal login permission procedure tests per user
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
-    @jc_testing
     @VMUv8_Sanity
     Examples:
       | user  |
