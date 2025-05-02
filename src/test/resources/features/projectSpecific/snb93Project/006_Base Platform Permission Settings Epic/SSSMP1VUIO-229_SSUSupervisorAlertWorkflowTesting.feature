@@ -319,7 +319,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
     And I logout
-    #login as AML Supervisor
+    #login as SSU Supervisor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
