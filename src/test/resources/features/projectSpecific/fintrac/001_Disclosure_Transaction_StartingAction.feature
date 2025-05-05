@@ -26,11 +26,36 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I store value in field: "FIN_INSTITUTION_NUM"
 
   Scenario: Prerequirement - Setting test data for tests and storing values
-    When I store value selected in dropdown with name: "TYPE_OF_FUNDS" in scenarioContainer on Disclosure Details Page
+    # First column
+    When I store value selected in dropdown with name: "DIRECTION" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "AMOUNT" in scenarioContainer on Disclosure Details Page
     And I store value selected in dropdown with name: "CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
-    And I store value selected in dropdown with name: "ACCOUNT_CURRENCY" in scenarioContainer on Disclosure Details Page
-    And I store value selected in dropdown with name: "VC_CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "ACT_ACCOUNT_NUM" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "FIN_INSTITUTION_NUM" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "ACCOUNT_VC_CURRENCY" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "ACCOUNT_VC_CURRENCY_OTHER" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "HOW_FUNDS_OBTAINED" in scenarioContainer on Disclosure Details Page
     And I store value selected in dropdown with name: "SOURCE_INFO_OBTAINED" in scenarioContainer on Disclosure Details Page
+      # Second column
+    And I store value selected in dropdown with name: "TYPE_OF_FUNDS" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "TYPE_OF_FUNDS_OTHER" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "ACCOUNT_CURRENCY" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "REF_NUMBER_OTHER" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "ACT_ACCOUNT_TYPE" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "ACCOUNT_TYPE_OTHER" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "DATE_OPENED" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "DATE_CLOSED" in scenarioContainer on Disclosure Details Page
+      # Third column
+    And I store value selected in dropdown with name: "VC_CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "VC_CURRENCY_CODE_OTHER" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "EXCHANGE_RATE" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "VC_CURRENCY_TXN_ID" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "ACCOUNT_STATUS" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "BRANCH_NUM" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "SENDING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "RECEIVING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "HAS_CONDUCTOR" in scenarioContainer on Disclosure Details Page
+    # Selecting entry values
     And I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
@@ -158,11 +183,36 @@ Feature: Validation of Transaction for Disclosure - Starting Action
       | Virtual currency |
 
   Scenario: Setting previous stored values
-    When I set previous stored value from scenarioContainer in dropdown with name: "TYPE_OF_FUNDS" on Disclosure Details Page
+    # First column
+    When I set previous stored value from scenarioContainer in dropdown with name: "DIRECTION" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "AMOUNT" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in dropdown with name: "CURRENCY_CODE" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "ACT_ACCOUNT_NUM" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "FIN_INSTITUTION_NUM" on Disclosure Details Page
+    When I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_VC_CURRENCY" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "ACCOUNT_VC_CURRENCY_OTHER" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "HOW_FUNDS_OBTAINED" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in dropdown with name: "SOURCE_INFO_OBTAINED" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in dropdown with name: "VC_CURRENCY_CODE" on Disclosure Details Page
+    # Second column
+    And I set previous stored value from scenarioContainer in dropdown with name: "TYPE_OF_FUNDS" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "TYPE_OF_FUNDS_OTHER" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_CURRENCY" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "REF_NUMBER_OTHER" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in dropdown with name: "ACT_ACCOUNT_TYPE" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "ACCOUNT_TYPE_OTHER" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "DATE_OPENED" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "DATE_CLOSED" on Disclosure Details Page
+    # Third column
+    And I set previous stored value from scenarioContainer in dropdown with name: "VC_CURRENCY_CODE" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "VC_CURRENCY_CODE_OTHER" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "EXCHANGE_RATE" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "VC_CURRENCY_TXN_ID" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_STATUS" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "BRANCH_NUM" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "SENDING_VC_ADDRESS" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "RECEIVING_VC_ADDRESS" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in dropdown with name: "HAS_CONDUCTOR" on Disclosure Details Page
+    # Confirming
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout

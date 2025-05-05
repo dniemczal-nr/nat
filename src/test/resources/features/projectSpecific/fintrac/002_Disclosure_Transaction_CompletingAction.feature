@@ -267,11 +267,36 @@ Feature: Validation of Transaction for Disclosure - Completing Action
       | dropdownValue |
       | Other         |
 
-    Scenario: Setting previous stored values
-      When I set previous stored value from scenarioContainer in dropdown with name: "DIRECTION" on Disclosure Details Page
-      And I set previous stored value from scenarioContainer in dropdown with name: "CURRENCY_CODE" on Disclosure Details Page
-      And I set previous stored value from scenarioContainer in dropdown with name: "SOURCE_INFO_OBTAINED" on Disclosure Details Page
-      And I set previous stored value from scenarioContainer in dropdown with name: "VC_CURRENCY_CODE" on Disclosure Details Page
-      And I click button with label: "Validate and Save"
-      Then I see success containing message: "CFG-20009 - Workflow action completed."
-      And I logout
+  Scenario: Setting previous stored values
+    # First column
+    When I set previous stored value from scenarioContainer in textfield with name: "AMOUNT" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in dropdown with name: "CURRENCY_CODE" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "ACT_ACCOUNT_NUM" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "FIN_INSTITUTION_NUM" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_VC_CURRENCY" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "ACCOUNT_VC_CURRENCY_OTHER" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "VALUE_IN_CAD" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in dropdown with name: "SOURCE_INFO_OBTAINED" on Disclosure Details Page
+    # Second column
+    And I set previous stored value from scenarioContainer in dropdown with name: "DIRECTION" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "TYPE_OF_FUNDS_OTHER" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_CURRENCY" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "REF_NUMBER_OTHER" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in dropdown with name: "ACT_ACCOUNT_TYPE" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "ACCOUNT_TYPE_OTHER" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "DATE_OPENED" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "DATE_CLOSED" on Disclosure Details Page
+    # Third column
+    And I set previous stored value from scenarioContainer in dropdown with name: "VC_CURRENCY_CODE" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "VC_CURRENCY_CODE_OTHER" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "EXCHANGE_RATE" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "VC_CURRENCY_TXN_ID" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_STATUS" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "BRANCH_NUM" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "SENDING_VC_ADDRESS" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "RECEIVING_VC_ADDRESS" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in dropdown with name: "HAS_BENEFICIARY" on Disclosure Details Page
+    # Confirming
+    And I click button with label: "Validate and Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I logout
