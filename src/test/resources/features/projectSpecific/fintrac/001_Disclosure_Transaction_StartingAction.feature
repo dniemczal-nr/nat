@@ -95,19 +95,50 @@ Feature: Validation of Transaction for Disclosure - Starting Action
       | dropdownValue                |
       | Bank draft                   |
       | Cash                         |
-      | Casino product               |
       | Cheque                       |
       | Domestic funds transfer      |
       | Email/mobile money transfer  |
       | International funds transfer |
-      | Investment product           |
       | Mobile money transfer        |
       | Money order                  |
-      #| strinvestigator | Other                        |
+
+  Scenario Outline: Values where Virtual Currency needs to be empty - Casino product, Investment product
+    When I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
+    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
+    And I assert that there is error message "This field cannot be 'No' and have Account Holders/Source of Funds" for field: "Source Info Obtained?" on Disclosure Details Page
+    And I assert that there is error message "Virtual currency type is entered but Currency Code is not blank and Field 'Type of funds, assets or virtual currency' is one of 'Casino product', 'Investment product', 'Other' in starting Actions." for field: "Virtual Currency Type" on Disclosure Details Page
+    # Populating correct values
+    When I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
+    And I click button with label: "Validate and Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    # Populating previous type of funds
+    # Source info obtained is populated separately in the scenario
+    When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
+    And I select first value from dropdown list with name: "CURRENCY_CODE"
+    And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
+    And I click button with label: "Validate and Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I clear input text field with name: "ACT_ACCOUNT_NUM"
+    And I clear input text field with name: "FIN_INSTITUTION_NUM"
+    And I enter value: "FIN_INSTITUTION_NUM->" to text field: "FIN_INSTITUTION_NUM"
+    And I enter value: "ACT_ACCOUNT_NUM->" to text field: "ACT_ACCOUNT_NUM"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I logout
+
+    Examples:
+      | dropdownValue                |
+      | Casino product               |
+      | Investment product           |
 
   Scenario Outline: Additional fields have to be populated for Type of Funds: Jewellery, Precious metals, Precious stones
     # Selecting given value from type of funds dropdown
     When I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
+    And I enter value: "ACT_ACCOUNT_NUM->" to text field: "ACT_ACCOUNT_NUM"
     And I click button with label: "Validate and Save"
     # Error validation
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
@@ -181,6 +212,41 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     Examples:
       | dropdownValue    |
       | Virtual currency |
+
+  Scenario Outline: Additional fields have to be populated for Type of Funds: Other
+    # Selecting given value from type of funds dropdown
+    When I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
+    And I click button with label: "Validate and Save"
+    # Error validation
+    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
+    And I assert that there is error message "Field is required as Type of Funds or Virtual Currency is 'Other'." for field: "If 'Other', please specify" on Disclosure Details Page
+    And I assert that there is error message "Virtual currency type is entered but Currency Code is not blank and Field 'Type of funds, assets or virtual currency' is one of 'Casino product', 'Investment product', 'Other' in starting Actions." for field: "Virtual Currency Type" on Disclosure Details Page
+    # Populating correct values
+    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
+    And I enter value: "test" to text field: "TYPE_OF_FUNDS_OTHER"
+    And I click button with label: "Validate and Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+   # Populating previous type of funds
+    # Source info obtained is populated separately in the scenario
+    When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
+    And I select first value from dropdown list with name: "CURRENCY_CODE"
+    And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
+    And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
+    And I click button with label: "Validate and Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I clear input text field with name: "ACT_ACCOUNT_NUM"
+    And I clear input text field with name: "FIN_INSTITUTION_NUM"
+    And I enter value: "FIN_INSTITUTION_NUM->" to text field: "FIN_INSTITUTION_NUM"
+    And I enter value: "ACT_ACCOUNT_NUM->" to text field: "ACT_ACCOUNT_NUM"
+    And I click button with label: "Validate and Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I logout
+
+    Examples:
+      | dropdownValue |
+      | Other         |
 
   Scenario: Setting previous stored values
     # First column

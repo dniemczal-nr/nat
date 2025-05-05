@@ -104,7 +104,7 @@ public class GroupWorkStepDefs {
     @When("I set previous stored value from scenarioContainer in textfield with name: {string} on Disclosure Details Page")
     public void iSetPreviousStoredValueFromScenarioContainerInTextfieldWithNameOnDisclosureDetailsPage(String dropdownName) {
         disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
-        disclosureDetailsPage.setValueFromScenarioContainerInDropdown(dropdownName);
+        disclosureDetailsPage.setValueFromScenarioContainerInTextfield(dropdownName);
     }
 
     @Then("^I see at least: \"(.*)\" rows in All Alerts section$")

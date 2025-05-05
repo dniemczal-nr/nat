@@ -115,6 +115,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
       | Purchase of prepaid payment product/card  |
       | Real estate purchase or deposit           |
 
+
   Scenario Outline: Additional fields have to be populated for Disposition Details - Added to virtual currency wallet, Outgoing virtual currency transfer
     # Selecting given value from type of funds dropdown
     When I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
@@ -167,9 +168,8 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I assert that there is error message "'Financial institution number' is entered but Details of Disposition is selected from one of 'Purchase jewellery', 'Purchase precious metals', 'Holding funds', 'Purchase of precious stones' in Completing Action." for field: "Financial Inst Number" on Disclosure Details Page
     And I assert that there is error message "This field cannot be 'Yes' and have NO Account Holders/Involvements" for field: "Source Info Obtained?" on Disclosure Details Page
     And I assert that there is error message "This field cannot have a value and have Direction Details be one of the following 'Purchase jewellery', 'Purchase precious metals', 'Added to virtual currency wallet', 'Outgoing virtual currency transfer', 'Holding funds', 'Purchase of precious stones'" for field: "Account Currency" on Disclosure Details Page
-    # TO DO different xpath, but first ask about it
-    #And I assert that there is error message "DSTRWRN1023" for field: "Date Account Opened" on Disclosure Details Page
-    #And I assert that there is error message "DSTRWRN1023" for field: "Status of Account at time of Transaction" on Disclosure Details Page
+    And I assert that there is error message "This field cannot have a value and have Direction selected Purchase of jewellery, Purchase precious metals, Holding funds, or Purchase of precious Stones " for field: "Date Account Opened" on Disclosure Details Page
+    And I assert that there is error message "This field cannot have a value and have Direction selected Purchase of jewellery, Purchase precious metals, Holding funds, or Purchase of precious Stones " for field: "Status of Account at time of Transaction" on Disclosure Details Page
     And I assert that there is error message "Branch Number should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Type of Funds." for field: "Branch Number" on Disclosure Details Page
     # Populating correct values
     When I clear input text field with name: "ACT_ACCOUNT_NUM"
