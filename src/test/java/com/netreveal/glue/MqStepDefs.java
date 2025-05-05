@@ -36,13 +36,14 @@ public class MqStepDefs {
     @Then("^I save the response for containing \"(.*)\" on queue \"(.*)\"$")
     public void iSaveTheResponseForContainingOnQueue(String containing, String queue) throws JMSException {
         mqHandler = new MqHandler(hostname, port, channel, queueManager, inputQueueName, userId, userPwd);
-        CommonDataHolder.getInstance().setMxResponse(mqHandler.getMsgContaining(mqHandler.getMessages(queue), containing));
+        String response = mqHandler.getLastMessageAndClearPrevious(queue);
+        CommonDataHolder.getInstance().setMxResponse(response);
     }
     
     @Then("^I save the response for \"([^\"]+)\"$")
     public void iSaveTheResponseFor(String containing) throws JMSException {
         mqHandler = new MqHandler(hostname, port, channel, queueManager, inputQueueName, userId, userPwd);
-        response = mqHandler.getMsgContaining(mqHandler.getMessages(outSloOneQueue), containing);
+        response = mqHandler.getLatestMessageContaining(outSloOneQueue, containing);
     }
 
     @Then("^I assert that the response contains \"(.*)\"$")

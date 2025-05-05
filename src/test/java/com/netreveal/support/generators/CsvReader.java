@@ -1,11 +1,11 @@
-package com.adhoc.mx.generators;
+package com.netreveal.support.generators;
 
 import com.netreveal.support.FileReaderSupport;
 
 import java.util.ArrayList;
 
-class CsvReader {
-    ArrayList<MessageCsvRow> read(String filename) {
+public class CsvReader {
+    public ArrayList<MessageCsvRow> read(String filename) {
         ArrayList<MessageCsvRow> messageCsvRows = new ArrayList<>();
         String fileContent = FileReaderSupport.read(filename);
         String[] lines = fileContent.split("\n");

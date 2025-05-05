@@ -348,4 +348,8 @@ public class Config {
     public static String getSvnBatchwatchCustomersFileDirectory() {
         return null;
     }
+
+    public static String getMessageEnvelope() {
+        return sMxMessageEnvelope;
+    }
 }

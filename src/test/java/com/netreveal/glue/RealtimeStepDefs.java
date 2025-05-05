@@ -1,15 +1,21 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.*;
+import com.netreveal.support.generators.CsvReader;
+import com.netreveal.support.generators.MessageCsvRow;
 import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
 import org.xml.sax.SAXException;
 
 import javax.jms.JMSException;
 import javax.xml.parsers.ParserConfigurationException;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -22,16 +28,20 @@ public class RealtimeStepDefs {
     private final String userId = Config.getMqUserId();
     private final String userPwd = Config.getMqUserPassword();
     private final CommonDataHolder commonDataHolder = CommonDataHolder.getInstance();
+    private final String wlmInputQueueNameIMICib = Config.getWlmImiCibInputQueueName();
+    private final String wlmInputQueueNameHO = Config.getWlmHoInputQueueName();
+    private final Waits waits = new Waits();
+    private final String messageEnvelope = Config.getMessageEnvelope();
     private String outputQueue;
     private String customerId;
     private ObXmlHandler obXmlHandler;
     private MqHandler mqHandler;
     private String response;
     private WlmXmlHandler wlmXmlHandler;
-    private final String wlmInputQueueNameIMICib = Config.getWlmImiCibInputQueueName();
-    private final String wlmInputQueueNameHO = Config.getWlmHoInputQueueName();
     private String messageId;
-    private final Waits waits = new Waits();
+    private String message;
+    private String checkContentActual;
+    private String expectedCheck;
 
     @When("^I prepare a message an onboarding message for orgUnit \"([^\"]*)\" and save customer id$")
     public void iPrepareAMessageAnOnboardingMessageForOrgUnitAndSaveCustomerId(String orgUnit) {
@@ -95,11 +105,11 @@ public class RealtimeStepDefs {
     public void iSaveTheResponseForSavedCustomer() throws JMSException, InterruptedException {
         Thread.sleep(2500);
         outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
-        response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), customerId);
+        response = mqHandler.getLatestMessageContaining(outputQueue, customerId);
         for (int i = 2; i > 0 && Objects.equals(response, ""); i--) {
             System.out.println("Response not fetched, waiting 2.5s to retry. Number of retry: " + i);
             Thread.sleep(2500);
-            response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), customerId);
+            response = mqHandler.getLatestMessageContaining(outputQueue, customerId);
         }
     }
 
@@ -120,7 +130,7 @@ public class RealtimeStepDefs {
         mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
 
         try {
-            response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), messageId);
+            response = mqHandler.getLatestMessageContaining(outputQueue, messageId);
         } catch (JMSException e) {
             throw new RuntimeException(e);
         }
@@ -129,7 +139,7 @@ public class RealtimeStepDefs {
             System.out.println("Response not fetched, waiting 2.5s to retry. Number of retry: " + i);
             waits.waitForMilliseconds(2500);
             try {
-                response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), messageId);
+                response = mqHandler.getLatestMessageContaining(outputQueue, messageId);
             } catch (JMSException e) {
                 throw new RuntimeException(e);
             }
@@ -139,7 +149,7 @@ public class RealtimeStepDefs {
     @Then("I save the latest response for saved customer")
     public void iSaveTheLatestResponseForSavedCustomer() throws JMSException {
         outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
-        response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), customerId);
+        response = mqHandler.getLatestMessageContaining(outputQueue, customerId);
     }
 
 
@@ -168,12 +178,96 @@ public class RealtimeStepDefs {
     @When("^I send the message from file \"(.*)\" for \"(.*)\"$")
     public void iSendTheMessageFromFileFor(String inputFile, String ignoredOrgunit) {
         // to change queue later based on orgunit
-        mqHandler = new MqHandler(hostname, port, channel, queueManager, Config.getWlmImiCibInputQueueName(), userId, userPwd);
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, Config.getWlmImiCibInputQueueName(), userId,
+                userPwd);
         String message = FileReaderSupport.read(inputFile);
         try {
             mqHandler.send(message);
         } catch (JMSException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    @When("^I prepare a WLM TF message from path \"(.*)\"$")
+    public void iPrepareAWlmTfMessageFromPath(String arg0) {
+        message = messageEnvelope.replace("QWERTY", FileReaderSupport.read(arg0));
+    }
+
+    @When("^I send the prepared WLM TF message for IMI CIB on queue \"(.*)\"$")
+    public void iSendThePreparedWlmTFMessageForImicibOnQueue(String arg0) {
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, arg0, userId, userPwd);
+        try {
+            mqHandler.send(message);
+        } catch (JMSException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @When("^I save the WLM TF response on queue \"(.*)\"$")
+    public void iSaveTheWlmTfResponseOnQueue(String arg0) {
+        outputQueue = arg0;
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
+        try {
+            response = mqHandler.getLastMessageAndClearPrevious(outputQueue);
+        } catch (JMSException e) {
+            throw new AssertionError("Failed to get the last message from the queue: " + outputQueue);
+        }
+    }
+
+    @When("^I save the response to file \"(.*)\"$")
+    public void iSaveTheResponseToFile(String arg0) {
+        FileWriterSupport.write(arg0, response);
+    }
+
+    @When("^I clear the message queue \"(.*)\"$")
+    public void iClearTheMessageQueue(String queue) {
+        try {
+            mqHandler = new MqHandler(hostname, port, channel, queueManager, queue, userId, userPwd);
+            mqHandler.clearQueue();
+        } catch (JMSException e) {
+            LogManager.getLogger().error(e.getMessage());
+            e.printStackTrace();
+            throw new AssertionError("Failed to clear the message queue: " + queue);
+        }
+    }
+
+    @When("^I read and save the expected check from file \"(.*)\" for number \"(.*)\"$")
+    public void iReadAndSaveTheExpectedCheckFromFileForNumber(String arg0, String arg1) {
+        CsvReader csvReader = new CsvReader();
+        ArrayList<MessageCsvRow> messageCsvRowArrayList = csvReader.read(arg0);
+        for (MessageCsvRow messageCsvRow : messageCsvRowArrayList) {
+            if (messageCsvRow.id().equalsIgnoreCase(arg1)) {
+                expectedCheck = messageCsvRow.checkName();
+                break;
+            }
+        }
+    }
+
+    @When("^I read the actual checks from the response file \"(.*)\"$")
+    public void iReadTheActualChecksFromTheResponseFile(String responseFile) {
+        String xmlContent = FileReaderSupport.read(responseFile);
+        Pattern pattern = Pattern.compile("<check>(.*?)</check>", Pattern.DOTALL);
+        Matcher matcher = pattern.matcher(xmlContent);
+        boolean foundAny = false;
+        checkContentActual = "";
+        StringBuilder stringBuilder = new StringBuilder();
+        while (matcher.find()) {
+            foundAny = true;
+            stringBuilder.append(matcher.group(1).trim());
+        }
+        if (!foundAny) {
+            System.out.println("No <check> tags found in the file.");
+        } else {
+            checkContentActual = stringBuilder.toString();
+            System.out.println("check: " + checkContentActual);
+        }
+    }
+
+    @Then("^I compare the expected checks with the actual checks$")
+    public void iCompareTheExpectedChecksWithTheActualChecks() {
+        if (!checkContentActual.contains(expectedCheck)) {
+            String message = "Exppected check: %s\nActual check: %s".formatted(expectedCheck, checkContentActual);
+            throw new AssertionError(message);
         }
     }
 }

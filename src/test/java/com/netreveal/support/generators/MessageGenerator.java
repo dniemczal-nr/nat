@@ -1,4 +1,4 @@
-package com.adhoc.mx.generators;
+package com.netreveal.support.generators;
 
 import com.netreveal.support.FileReaderSupport;
 import com.netreveal.support.FileWriterSupport;

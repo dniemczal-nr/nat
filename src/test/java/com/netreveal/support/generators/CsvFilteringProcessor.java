@@ -1,4 +1,4 @@
-package com.adhoc.mx.generators;
+package com.netreveal.support.generators;
 
 import java.util.ArrayList;
 

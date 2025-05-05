@@ -1,4 +1,4 @@
-package com.adhoc.mx.generators;
+package com.netreveal.support.generators;
 
 import com.netreveal.glue.StepDefs;
 import com.netreveal.glue.WatchlistManagerStepDefs;
