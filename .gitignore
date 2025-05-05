@@ -99,3 +99,4 @@ output*.txt
 .vscode/settings.json
 .vscode/tasks.json
 src/test/resources/features/branch_FR_IMI_CIB/05_workflows/02_TransactionFilteringWorkflows/01_AlertWorkflows/02_imiCib/update.sh
+*.out
