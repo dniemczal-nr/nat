@@ -270,4 +270,12 @@ public class RealtimeStepDefs {
             throw new AssertionError(message);
         }
     }
+    
+    @Then("^I assert the actual checks contain \"([^\"]*)\"$")
+    public void iAssertTheActualChecksContain(String check) {
+        if (!checkContentActual.contains(check)) {
+            String message = "Expected check: %s\nActual check: %s".formatted(check, checkContentActual);
+            throw new AssertionError(message);
+        }
+    }
 }
