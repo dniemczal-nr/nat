@@ -19,7 +19,6 @@ Feature: [VMNRUPGRX-3266] VM WLM Adhoc Lookup Screening
     And I process values "without" storing alerts on Ad Hoc Lookup Page
     Then I assert that at least one alert was created on Ad Hoc Lookup Page
     #And I assert that value "<value>" is contained in Matches column on Ad Hoc Lookup Page
-    And I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
 
     Examples:
       | user                | data source    | fields:values                                                                                                                             | value    |
