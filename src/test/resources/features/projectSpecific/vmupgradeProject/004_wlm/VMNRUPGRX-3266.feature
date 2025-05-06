@@ -24,7 +24,7 @@ Feature: [VMNRUPGRX-3266] VM WLM Adhoc Lookup Screening
       | user                | data source    | fields:values                                                                                                                             | value    |
       | test_live_risksysmgr | Subjects VM FF | delta_record_flag:N,organization:Virgin Money UK,run_adhoc:Y,run_hmt:Y,run_hrpep:Y,run_owl:Y,run_paper:Y,run_san:Y,run_srpep:Y,subject_name:AL-JIHAD | AL-JIHAD |
 
-  Scenario Outline: Run Ad Hoc Lookup with Subjects VM FF datasource and storing Alert
+  Scenario Outline: Run Ad Hoc Lookup with AML Analytics FF datasource and storing Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Ad hoc Lookup"
@@ -38,8 +38,8 @@ Feature: [VMNRUPGRX-3266] VM WLM Adhoc Lookup Screening
     Then I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
 
     Examples:
-      | user                | data source    | fields:values                                                                                                                             | value    |
-      | test_live_risksysmgr | Subjects VM FF | delta_record_flag:N,organization:Virgin Money AMLA,run_adhoc:Y,run_hmt:Y,run_hrpep:Y,run_owl:Y,run_paper:Y,run_san:Y,run_srpep:Y,subject_name:AL-JIHAD | AL-JIHAD |
+      | user                | data source    | fields:values                                                              | value    |
+      | test_live_risksysmgr | AML Analytics FF | delta_record_flag:N,organization:Virgin Money AMLA,subject_name:AL-JIHAD | AL-JIHAD |
 
   Scenario Outline: Run Ad Hoc Lookup with Subjects VM datasource and storing Alert
     When I log into NetReveal as "<user>"
@@ -55,5 +55,5 @@ Feature: [VMNRUPGRX-3266] VM WLM Adhoc Lookup Screening
     Then I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
 
     Examples:
-      | user                | data source    | fields:values                                                                                                                             | value    |
-      | test_live_risksysmgr | Subjects VM FF | delta_record_flag:Y,organization:Virgin Money AMLA,run_adhoc:Y,run_hmt:Y,run_hrpep:Y,run_owl:Y,run_paper:Y,run_san:Y,run_srpep:Y,subject_name:AL-JIHAD | AL-JIHAD |
+      | user                | data source    | fields:values                                                                      | value    |
+      | test_live_risksysmgr | Subjects VM | delta_record_flag:Y,organization:Virgin Money Beneficial Owners,subject_name:AL-JIHAD | AL-JIHAD |
