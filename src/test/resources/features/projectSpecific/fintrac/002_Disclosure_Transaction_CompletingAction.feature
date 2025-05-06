@@ -18,7 +18,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     # Searching Disclosure
     And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to case id: "C250401537" on Fintrac STR Home Page
+    And I click on edit disclosure action button related to case id: "C250301518" on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
     # Edit Transaction
