@@ -5,6 +5,14 @@
 
 Feature: Validation of Transaction for Disclosure - Starting Action
 
+  # Entry test data:
+  # Account Number - not empty
+  # Financial Institution Number - not empty
+  # Status of Account at time of Transaction - not empty
+  # Branch number - not empty
+  # Virtual Currency type - not empty
+  # Type of funds - Bank Draft
+
   Background:
     Given I open NetReveal Environment
     And I log into NetReveal as "strinvestigator"
@@ -25,6 +33,8 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I store value in field: "ACT_ACCOUNT_NUM"
     And I store value in field: "FIN_INSTITUTION_NUM"
 
+    @StartingAction_Prerequirement
+      @test2
   Scenario: Prerequirement - Setting test data for tests and storing values
     # First column
     When I store value selected in dropdown with name: "DIRECTION" in scenarioContainer on Disclosure Details Page
@@ -61,6 +71,12 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
     And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
+    And I select first value from dropdown list with name: "ACCOUNT_STATUS"
+    And I enter value: "ACC-ATTEST-9998-01" to text field: "ACT_ACCOUNT_NUM" if it is empty
+    And I enter value: "000010" to text field: "FIN_INSTITUTION_NUM" if it is empty
+    And I enter value: "2005-07-17" to text field: "DATE_OPENED" if it is empty
+    And I enter value: "1" to text field: "BRANCH_NUM" if it is empty
+    And I enter value: "0.02" to text field: "EXCHANGE_RATE" if it is empty
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout
@@ -138,9 +154,9 @@ Feature: Validation of Transaction for Disclosure - Starting Action
   Scenario Outline: Additional fields have to be populated for Type of Funds: Jewellery, Precious metals, Precious stones
     # Selecting given value from type of funds dropdown
     When I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I set previous stored value from scenarioContainer in textfield with name: "ACT_ACCOUNT_NUM" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in textfield with name: "FIN_INSTITUTION_NUM" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_STATUS" on Disclosure Details Page
+    And I enter value: "ACC-ATTEST-9998-01" to text field: "ACT_ACCOUNT_NUM" if it is empty
+    And I enter value: "000010" to text field: "FIN_INSTITUTION_NUM" if it is empty
+    And I select first value from dropdown list with name: "ACCOUNT_STATUS"
     And I click button with label: "Validate and Save"
     # Error validation
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
