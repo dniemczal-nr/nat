@@ -35,7 +35,6 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I store value in field: "FIN_INSTITUTION_NUM"
 
     @StartingAction_Prerequirement
-      @test2
   Scenario: Prerequirement - Setting test data for tests and storing values
     # First column
     When I store value selected in dropdown with name: "DIRECTION" in scenarioContainer on Disclosure Details Page
@@ -70,7 +69,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_STATUS"
     And I enter value: "ACC-ATTEST-9998-01" to text field: "ACT_ACCOUNT_NUM" if it is empty
