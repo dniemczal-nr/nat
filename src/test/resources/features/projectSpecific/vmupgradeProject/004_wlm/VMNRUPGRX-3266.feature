@@ -26,7 +26,5 @@ Feature: [VMNRUPGRX-3266] VM WLM Adhoc Lookup Screening
     And I assert that value "<value>" is contained in Matches column on Ad Hoc Lookup Page
 
     Examples:
-
-    Examples:
-      | user  				 | data source    | fields:values                                                                                                                             | value    |
+      | user                | data source    | fields:values                                                                                                                             | value    |
       | test_live_risksysmgr | Subjects VM FF | delta_record_flag:N,organization:VMUK,run_adhoc:Y,run_hmt:Y,run_hrpep:Y,run_owl:Y,run_paper:Y,run_san:Y,run_srpep:Y,subject_name:AL-JIHAD | AL-JIHAD |
