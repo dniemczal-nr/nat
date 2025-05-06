@@ -138,7 +138,9 @@ Feature: Validation of Transaction for Disclosure - Starting Action
   Scenario Outline: Additional fields have to be populated for Type of Funds: Jewellery, Precious metals, Precious stones
     # Selecting given value from type of funds dropdown
     When I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I enter value: "ACT_ACCOUNT_NUM->" to text field: "ACT_ACCOUNT_NUM"
+    And I set previous stored value from scenarioContainer in textfield with name: "ACT_ACCOUNT_NUM" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in textfield with name: "FIN_INSTITUTION_NUM" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_STATUS" on Disclosure Details Page
     And I click button with label: "Validate and Save"
     # Error validation
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."

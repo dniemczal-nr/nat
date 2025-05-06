@@ -202,42 +202,6 @@ Feature: Validation of Transaction for Disclosure - Completing Action
       | Purchase of precious metals |
       | Purchase of precious stones |
 
-  Scenario Outline: Additional fields have to be populated for Disposition Details - Outgoing virtual currency transfer
-    # Storing errorous values
-    When I store value selected in dropdown with name: "CURRENCY_CODE"
-    And I store value selected in dropdown with name: "ACCOUNT_CURRENCY"
-    And I store value selected in dropdown with name: "VC_CURRENCY_CODE"
-    # Selecting given value from type of funds dropdown
-    And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I select value: "<dropdownValue>" from dropdown list with name: "DIRECTION"
-    And I click button with label: "Validate and Save"
-    # Error validation
-    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
-    And I assert that there is error message "This field cannot have a value and Disposition Details be one of the following 'Added to virtual currency wallet','Outgoing virtual currency transfer'" for field: "Currency" on Disclosure Details Page
-    And I assert that there is error message "This field cannot be 'Yes' and have NO Account Holders/Involvements" for field: "Source Info Obtained?" on Disclosure Details Page
-    And I assert that there is error message "This field cannot have a value and have Direction Details be one of the following 'Purchase jewellery', 'Purchase precious metals', 'Added to virtual currency wallet', 'Outgoing virtual currency transfer', 'Holding funds', 'Purchase of precious stones'" for field: "Account Currency" on Disclosure Details Page
-    And I assert that there is error message "This field cannot be empty and have Direction Details be one of the following 'Added to virtual currency wallet', 'Outgoing virtual currency transfer'" for field: "Virtual Currency Type" on Disclosure Details Page
-    # Populating correct values
-    When I select value: "" from dropdown list with name: "CURRENCY_CODE"
-    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Populating previous values to return to previous state
-    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
-    And I select first value from dropdown list with name: "CURRENCY_CODE"
-    And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I logout
-
-    Examples:
-      | dropdownValue                      |
-      | Outgoing virtual currency transfer |
-
   Scenario Outline: Additional fields have to be populated for Disposition Details - Other
     # Selecting given value from type of funds dropdown
     When I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"

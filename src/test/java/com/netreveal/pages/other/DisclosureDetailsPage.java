@@ -58,7 +58,14 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
         // has to be '=', because it returns few xpaths with use of 'Currency' fieldName
         String xpath = String.format("//label[text()= \"%s\"]//ancestor::span//following-sibling::span//span",
                 fieldName);
-        return driver.findElement(By.xpath(xpath)).getAttribute("data-content");
+        String errorText = driver.findElement(By.xpath(xpath)).getAttribute("data-content");
+        if (errorText == null) {
+            // workaround, for field Date Account Opened, there 2 elements are found
+            xpath = String.format("(//label[text()= \"%s\"]//ancestor::span//following-sibling::span//span)[2]",
+                    fieldName);
+            errorText = driver.findElement(By.xpath(xpath)).getAttribute("data-content");
+        }
+        return errorText;
     }
 
     public void storeSelectedValueInDropdownInScenarioDataContainer(String dropdownName) {
