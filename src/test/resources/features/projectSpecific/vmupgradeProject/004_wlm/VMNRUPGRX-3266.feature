@@ -27,4 +27,4 @@ Feature: [VMNRUPGRX-3266] VM WLM Adhoc Lookup Screening
 
     Examples:
       | user                | data source    | fields:values                                                                                                                             | value    |
-      | test_live_risksysmgr | Subjects VM FF | delta_record_flag:N,organization:VMUK,run_adhoc:Y,run_hmt:Y,run_hrpep:Y,run_owl:Y,run_paper:Y,run_san:Y,run_srpep:Y,subject_name:AL-JIHAD | AL-JIHAD |
+      | test_live_risksysmgr | Subjects VM FF | delta_record_flag:N,organization:Virgin Money UK,run_adhoc:Y,run_hmt:Y,run_hrpep:Y,run_owl:Y,run_paper:Y,run_san:Y,run_srpep:Y,subject_name:AL-JIHAD | AL-JIHAD |
