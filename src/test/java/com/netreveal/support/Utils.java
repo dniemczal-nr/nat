@@ -398,7 +398,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String getSampleDate() {
-        return "30/04/2025, 00:00:00";
+        return "30/10/2025, 00:00:00";
     }
 
     public String getSampleDueDate() {
