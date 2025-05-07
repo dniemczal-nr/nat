@@ -2,7 +2,6 @@
 
 @eim_regression
 @full_regression
-@jc_testing
 
 Feature: Permissions - 013 - Alert - Link Customer(s) To New Alert
 
