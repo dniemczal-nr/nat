@@ -33,13 +33,13 @@ Feature: [VMNRUPGRX-3266] VM WLM Adhoc Lookup Screening
     And I enter following values to datasource fields on Ad Hoc Lookup Page: "<fields:values>"
     And I process values "with" storing alerts on Ad Hoc Lookup Page
     Then I assert that at least one alert was created on Ad Hoc Lookup Page
-    #And I assert that value "<value>" is contained in Matches column on Ad Hoc Lookup Page
+    And I assert that value "<value>" is contained in Matches column on Ad Hoc Lookup Page
     When I click first Alert Icon in result table on Ad Hoc Lookup Page
     Then I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
 
     Examples:
       | user                | data source    | fields:values                                                              | value    |
-      | test_live_risksysmgr | AML Analytics FF | delta_record_flag:N,organization:Virgin Money AMLA,subject_name:AL-JIHAD | AL-JIHAD |
+      | test_live_risksysmgr | AML Analytics FF | delta_record_flag:N,organization:Virgin Money AMLA,subject_name:HAMAS | HAMAS |
 
   Scenario Outline: Run Ad Hoc Lookup with Subjects VM datasource and storing Alert
     When I log into NetReveal as "<user>"
@@ -50,10 +50,10 @@ Feature: [VMNRUPGRX-3266] VM WLM Adhoc Lookup Screening
     And I enter following values to datasource fields on Ad Hoc Lookup Page: "<fields:values>"
     And I process values "with" storing alerts on Ad Hoc Lookup Page
     Then I assert that at least one alert was created on Ad Hoc Lookup Page
-    #And I assert that value "<value>" is contained in Matches column on Ad Hoc Lookup Page
+    And I assert that value "<value>" is contained in Matches column on Ad Hoc Lookup Page
     When I click first Alert Icon in result table on Ad Hoc Lookup Page
     Then I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
 
     Examples:
       | user                | data source    | fields:values                                                                      | value    |
-      | test_live_risksysmgr | Subjects VM | delta_record_flag:Y,organization:Virgin Money Beneficial Owners,subject_name:AL-JIHAD | AL-JIHAD |
+      | test_live_risksysmgr | Subjects VM | delta_record_flag:Y,organization:Virgin Money Beneficial Owners,subject_name:EUZKADI TA ASKATASUNA | EUZKADI TA ASKATASUNA |
