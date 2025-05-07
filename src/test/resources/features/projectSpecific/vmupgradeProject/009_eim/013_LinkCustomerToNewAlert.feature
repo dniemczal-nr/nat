@@ -14,7 +14,8 @@ Feature: Permissions - 013 - Alert - Link Customer(s) To New Alert
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers on Customers Page
-    And I get and store first Customer Id on Customers Page
+    And I get first Customer Name on Customers Page
+    #And I get and store first Customer Id on Customers Page
     And I select first Customer checkbox on Customers Page
     And I link Customer To new Alert on Customers Page (Mass Action)
     And I navigate to "Subjects" tab on Alert Details Page
