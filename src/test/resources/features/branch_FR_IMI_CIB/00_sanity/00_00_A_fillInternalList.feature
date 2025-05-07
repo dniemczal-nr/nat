@@ -11,7 +11,7 @@ Feature: 00 A WLM Import Internal lists
     And I set SFTP Channel connection with BATCH server
     When I copy file "./testFiles/ispt3/sanity/watchlists_IMICIB/<ListFile>" into remote directory "/opt/netreveal_batch/conf/wlm/listImport/<RemoteDirectory>"
     And I copy file "./testFiles/ispt3/sanity/watchlists_IMICIB/definition.properties" into remote directory "/opt/netreveal_batch/conf/wlm/listImport/<RemoteDirectory>"
-    And I copy file "<ListFile>.flag" into remote directory "/opt/netreveal_batch/conf/wlm/listImport/<RemoteDirectory>"
+    And I copy file "./testFiles/ispt3/sanity/watchlists_IMICIB/<ListFile>.flag" into remote directory "/opt/netreveal_batch/conf/wlm/listImport/<RemoteDirectory>"
 
     Examples:
       | ListFile                                              | RemoteDirectory                                           |
