@@ -190,6 +190,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select value: "<dropdownValue>" from dropdown list with name: "DIRECTION"
     And I select first value from dropdown list with name: "ACCOUNT_STATUS"
+    And I enter value: "ACC-ATTEST-9998-01" to text field: "ACT_ACCOUNT_NUM" if it is empty
     And I click button with label: "Validate and Save"
     # Error validation
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
