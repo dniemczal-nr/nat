@@ -12,7 +12,7 @@ Feature: SSSMP1VUIO-268-Verify Non SSU Admin user
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify Non SSU Admin user can access expected Standard Lists and Worldcheck
+  Scenario Outline: 1-Verify Non SSU Admin user can access expected Standard Lists and Worldcheck
 
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -42,7 +42,7 @@ Feature: SSSMP1VUIO-268-Verify Non SSU Admin user
       | user          |
       | non_ssu_admin |
 
-  Scenario Outline: Verify if SSU Investigator can navigate to all required menu items
+  Scenario Outline: 2-Verify if Non SSU Admin user can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     #Test Main Menu Administration Queuing and Routing accessibility
@@ -157,7 +157,7 @@ Feature: SSSMP1VUIO-268-Verify Non SSU Admin user
       | users         |
       | non_ssu_admin |
 
-  Scenario Outline: Verify if Non SSU Admin does not see unpermitted menu items
+  Scenario Outline: 3-Verify if Non SSU Admin does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I fetch and store all of the menu items available
