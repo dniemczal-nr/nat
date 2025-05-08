@@ -232,7 +232,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @And("^I do not see menu option: \"([^\"]*)\"$")
     public void iDoNotSeeMenuOption(String menuItem) throws Throwable {
         utils.goToMainMenuSection();
-        assert (!utils.isScreenVisible(menuItem));
+        assert (!utils.isScreenNotVisible(menuItem));
     }
 
     /**
