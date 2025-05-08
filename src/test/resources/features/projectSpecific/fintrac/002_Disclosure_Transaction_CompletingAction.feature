@@ -122,7 +122,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     # Error validation
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
     And I assert that there is error message "This field cannot be 'Yes' and have NO Account Holders/Involvements" for field: "Source Info Obtained?" on Disclosure Details Page
-    And I assert that there is error message "Account Number should not be entered when Disposition Details is one ofof Deposit to account or Payment to account" for field: "Source Info Obtained?" on Disclosure Details Page
+    And I assert that there is error message "Account Number should not be entered when Disposition Details is one ofof Deposit to account or Payment to account" for field: "Account Number" on Disclosure Details Page
     # Populating correct values for given dropdown
     When I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I clear input text field with name: "ACT_ACCOUNT_NUM"
@@ -190,7 +190,6 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select value: "<dropdownValue>" from dropdown list with name: "DIRECTION"
     And I select first value from dropdown list with name: "ACCOUNT_STATUS"
-    And I clear input text field with name: "ACT_ACCOUNT_NUM"
     And I click button with label: "Validate and Save"
     # Error validation
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
