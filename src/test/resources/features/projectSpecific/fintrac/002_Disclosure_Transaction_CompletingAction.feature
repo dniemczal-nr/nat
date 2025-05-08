@@ -200,7 +200,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I assert that there is error message "This field cannot have a value and have Direction Details be one of the following 'Purchase jewellery', 'Purchase precious metals', 'Added to virtual currency wallet', 'Outgoing virtual currency transfer', 'Holding funds', 'Purchase of precious stones'" for field: "Account Currency" on Disclosure Details Page
     And I assert that there is error message "This field cannot have a value and have Direction selected Purchase of jewellery, Purchase precious metals, Holding funds, or Purchase of precious Stones " for field: "Date Account Opened" on Disclosure Details Page
     And I assert that there is error message "This field cannot have a value and have Direction selected Purchase of jewellery, Purchase precious metals, Holding funds, or Purchase of precious Stones " for field: "Status of Account at time of Transaction" on Disclosure Details Page
-    And I assert that there is error message "Branch Number should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Type of Funds." for field: "Branch Number" on Disclosure Details Page
+    And I assert that there is error message "Branch Number should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Details of Disposition." for field: "Branch Number" on Disclosure Details Page
     # Populating correct values
     When I clear input text field with name: "ACT_ACCOUNT_NUM"
     And I clear input text field with name: "FIN_INSTITUTION_NUM"
