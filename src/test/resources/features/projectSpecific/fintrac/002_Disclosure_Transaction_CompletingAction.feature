@@ -18,7 +18,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     # Searching Disclosure
     And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to case id: "C250301518" on Fintrac STR Home Page
+    And I click on edit disclosure action button related to case id: "C250401537" on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
     # Edit Transaction
@@ -27,45 +27,45 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     # Edit Starting Action
     And I click on first edit completing action for transaction on Disclosure Details Page
 
-    Scenario: Prerequirement - Setting test data for tests and storing values
+  Scenario: Prerequirement - Setting test data for tests and storing values
       # First column
-      When I store value in text field with name: "AMOUNT" in scenarioContainer on Disclosure Details Page
-      And I store value selected in dropdown with name: "CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "ACT_ACCOUNT_NUM" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "FIN_INSTITUTION_NUM" in scenarioContainer on Disclosure Details Page
-      And I store value selected in dropdown with name: "ACCOUNT_VC_CURRENCY" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "ACCOUNT_VC_CURRENCY_OTHER" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "VALUE_IN_CAD" in scenarioContainer on Disclosure Details Page
-      And I store value selected in dropdown with name: "SOURCE_INFO_OBTAINED" in scenarioContainer on Disclosure Details Page
+    When I store value in text field with name: "AMOUNT" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "ACT_ACCOUNT_NUM" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "FIN_INSTITUTION_NUM" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "ACCOUNT_VC_CURRENCY" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "ACCOUNT_VC_CURRENCY_OTHER" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "VALUE_IN_CAD" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "SOURCE_INFO_OBTAINED" in scenarioContainer on Disclosure Details Page
       # Second column
-      And I store value selected in dropdown with name: "DIRECTION" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "TYPE_OF_FUNDS_OTHER" in scenarioContainer on Disclosure Details Page
-      And I store value selected in dropdown with name: "ACCOUNT_CURRENCY" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "REF_NUMBER_OTHER" in scenarioContainer on Disclosure Details Page
-      And I store value selected in dropdown with name: "ACT_ACCOUNT_TYPE" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "ACCOUNT_TYPE_OTHER" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "DATE_OPENED" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "DATE_CLOSED" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "DIRECTION" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "TYPE_OF_FUNDS_OTHER" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "ACCOUNT_CURRENCY" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "REF_NUMBER_OTHER" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "ACT_ACCOUNT_TYPE" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "ACCOUNT_TYPE_OTHER" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "DATE_OPENED" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "DATE_CLOSED" in scenarioContainer on Disclosure Details Page
       # Third column
-      And I store value selected in dropdown with name: "VC_CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "VC_CURRENCY_CODE_OTHER" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "EXCHANGE_RATE" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "VC_CURRENCY_TXN_ID" in scenarioContainer on Disclosure Details Page
-      And I store value selected in dropdown with name: "ACCOUNT_STATUS" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "BRANCH_NUM" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "SENDING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
-      And I store value in text field with name: "RECEIVING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
-      And I store value selected in dropdown with name: "HAS_BENEFICIARY" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "VC_CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "VC_CURRENCY_CODE_OTHER" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "EXCHANGE_RATE" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "VC_CURRENCY_TXN_ID" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "ACCOUNT_STATUS" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "BRANCH_NUM" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "SENDING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
+    And I store value in text field with name: "RECEIVING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "HAS_BENEFICIARY" in scenarioContainer on Disclosure Details Page
       # Selecting testing data
-      And I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
-      And I select first value from dropdown list with name: "CURRENCY_CODE"
-      And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
-      And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-      And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
-      And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
-      And I click button with label: "Validate and Save"
-      Then I see success containing message: "CFG-20009 - Workflow action completed."
-      And I logout
+    And I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+    And I select first value from dropdown list with name: "CURRENCY_CODE"
+    And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
+    And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
+    And I click button with label: "Validate and Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I logout
 
 
   Scenario Outline: Testcases, which require only Source Info Obtained value set to 'No' to be successful
@@ -96,7 +96,6 @@ Feature: Validation of Transaction for Disclosure - Completing Action
       | Cash Out (non-account based)              |
       | Cash Withdrawal (account based)           |
       | Denomination exchange                     |
-      | Deposit to account                        |
       | Exchange to fiat currency                 |
       | Exchange to virtual currency              |
       | Investment product purchase or deposit    |
@@ -106,7 +105,6 @@ Feature: Validation of Transaction for Disclosure - Completing Action
       | Outgoing email money transfer             |
       | Outgoing international funds transfer     |
       | Outgoing mobile money transfer            |
-      | Payment to account                        |
       | Purchase of / Payment for goods           |
       | Purchase of / Payment for services        |
       | Purchase of bank draft                    |
@@ -115,7 +113,37 @@ Feature: Validation of Transaction for Disclosure - Completing Action
       | Purchase of prepaid payment product/card  |
       | Real estate purchase or deposit           |
 
+  Scenario Outline: Additional fields have to be populated for Disposition Details - Deposit to account, Payment to account
+    # Action
+    When I select value: "<dropdownValue>" from dropdown list with name: "DIRECTION"
+    And I enter value: "ACC-ATTEST-9998-01" to text field: "ACT_ACCOUNT_NUM" if it is empty
+    And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I click button with label: "Validate and Save"
+    # Error validation
+    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
+    And I assert that there is error message "This field cannot be 'Yes' and have NO Account Holders/Involvements" for field: "Source Info Obtained?" on Disclosure Details Page
+    And I assert that there is error message "Account Number should not be entered when Disposition Details is one ofof Deposit to account or Payment to account" for field: "Source Info Obtained?" on Disclosure Details Page
+    # Populating correct values for given dropdown
+    When I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I clear input text field with name: "ACT_ACCOUNT_NUM"
+    And I click button with label: "Validate and Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    # Populating previous values
+    # Except Source info obtained - here we change it separately through scenario
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+    And I select first value from dropdown list with name: "CURRENCY_CODE"
+    And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
+    And I click button with label: "Validate and Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I logout
 
+    Examples:
+      | dropdownValue      |
+      | Deposit to account |
+      | Payment to account |
+    
   Scenario Outline: Additional fields have to be populated for Disposition Details - Added to virtual currency wallet, Outgoing virtual currency transfer
     # Selecting given value from type of funds dropdown
     When I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
@@ -162,6 +190,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select value: "<dropdownValue>" from dropdown list with name: "DIRECTION"
     And I select first value from dropdown list with name: "ACCOUNT_STATUS"
+    And I clear input text field with name: "ACT_ACCOUNT_NUM"
     And I click button with label: "Validate and Save"
     # Error validation
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."

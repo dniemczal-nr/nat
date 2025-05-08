@@ -20,8 +20,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     # Searching Disclosure
     And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
-    # C250401537
-    And I click on edit disclosure action button related to case id: "C250301518" on Fintrac STR Home Page
+    And I click on edit disclosure action button related to case id: "C250401537" on Fintrac STR Home Page
     #And I click on first unlocked edit disclosure action button on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
@@ -69,7 +68,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+    And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_STATUS"
     And I enter value: "ACC-ATTEST-9998-01" to text field: "ACT_ACCOUNT_NUM" if it is empty
