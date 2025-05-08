@@ -28,8 +28,7 @@ Feature: [VMNRUPGRX-3261] Worldcheck List Import and Worldcheck List Manager Lis
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
-    Then I see link with text: "WORLDCHECK"
-    And I click on link with text: "List Name: WORLDCHECK"
+    And I click on link with text: "WORLDCHECK"
     And I wait here for: "1" seconds
     Then I assert that the title of the page contains: "Worldcheck List Manager - Common List"
     And I assert that I can see any element with text "worldcheck_id"
