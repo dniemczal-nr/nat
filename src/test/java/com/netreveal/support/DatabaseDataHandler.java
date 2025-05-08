@@ -303,4 +303,18 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         }
         return null;
     }
+
+    public ArrayList<String> getCheckListForAlertIdentifier(String alertIdentifier) {
+        String query = """
+                SELECT DISTINCT reason_group
+                FROM alert_reasons
+                WHERE alert_key IN (
+                    SELECT alert_key
+                    FROM alert_header
+                    WHERE alert_identifier = '%s'
+                )
+                """.formatted(alertIdentifier);
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("reason_group");
+    }
 }

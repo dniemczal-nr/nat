@@ -18,8 +18,10 @@ Feature: 07 WLM TF - 03 -
     And I save the response to file "<path>.out"
     And I read and save the expected check from file "msgGenerationTemplate.csv" for number "<messageNumber>"
     And I read the actual checks from the response file "<path>.out"
+    And I read the alert identifier for the response in file "<path>.out"
+    And I read the actual checks for the alert identifier from database
     And I compare the expected checks with the actual checks
-    
+
 
     @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group1
     Examples:
