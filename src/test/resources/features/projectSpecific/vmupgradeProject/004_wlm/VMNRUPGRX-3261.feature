@@ -24,6 +24,22 @@ Feature: [VMNRUPGRX-3261] Worldcheck List Import and Worldcheck List Manager Lis
       | user  |
       | test_live_risksysmgr |
 
+  Scenario Outline: Verify the Worldcheck List Filters configuration on screen
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Worldcheck"
+    And I click on link with text: "WORLDCHECK"
+    And I wait here for: "1" seconds
+    Then I assert that the title of the page contains: "Worldcheck List Manager - Common List"
+    And I assert that I can see any element with text "WC High Risk PEP Categories Delta VM"
+    And I assert that I can see any element with text "WC High Risk PEP Categories Full"
+    And I assert that I can see any element with text "WC Standard Risk PEP Categories Delta VM"
+    And I assert that I can see any element with text "WC Standard Risk PEP Categories Full"
+
+    Examples:
+      | user  |
+      | test_live_risksysmgr |
+
   Scenario Outline: Verify the Worldcheck indexes configuration on screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
