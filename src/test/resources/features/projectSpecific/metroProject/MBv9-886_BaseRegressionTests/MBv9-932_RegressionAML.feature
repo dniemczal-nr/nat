@@ -45,17 +45,34 @@ Feature: Regression testing AML
       | directory |
       | MBv9-932  |
 
-  # Scenario DS02a
-  @MetroAML_Stage1
-  Scenario: Check ACCOUNT_MONITORING_LIST table and insert row if it's empty
-    When I insert value into ACCOUNT_MONITORING_LIST table if it is empty
-
   @MetroAML_Stage1
   Scenario: Check METRO_HRKEYWORDS table and insert rows if it's empty
     When I insert values into METRO_HRKEYWORDS table if it is empty
 
+  # Scenario DS02a
+  # Needs to be launched when batch data is loaded, otherwise it throws constraint violation error
+  @MetroAML_Stage2
+  Scenario: Check ACCOUNT_MONITORING_LIST table and insert row if it's empty
+    When I insert value into ACCOUNT_MONITORING_LIST table if it is empty
+
   @MetroBaseRegression_AML_Action
     @MetroAML_Stage2
+  Scenario Outline: Check if AML configuration is accessible
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+    And I click on the Configuration in Production on AML Scenario Manager Page
+    Then I assert that error message is not displayed on AML Scenario Manager Page
+    And I see page with title: "Configuration"
+    And I logout
+
+    Examples:
+      | user  |
+      | admin |
+
+
+  @MetroBaseRegression_AML_Action
+    @MetroAML_Stage3
     @Metro_RunSmbd
   Scenario Outline: Run SMBD
     When I run smbd using database with start timestamp "<date> 00:00:00" and end timestamp "<date> 23:59:59" and processName "<processName>"
@@ -82,27 +99,13 @@ Feature: Regression testing AML
       | 2024-06-30 | AML_Detection |
       | 2024-06-30 | AML_Tagging   |
 
-  @MetroBaseRegression_AML_Action
-    @MetroAML_Stage2
-  Scenario Outline: Check if AML configuration is accessible
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
-    And I click on the Configuration in Production on AML Scenario Manager Page
-    Then I assert that error message is not displayed on AML Scenario Manager Page
-    And I see page with title: "Configuration"
-    And I logout
-
-    Examples:
-      | user  |
-      | admin |
 
   @MetroBaseRegression_AML_Validation
-  @MetroAML_Stage3
+  @MetroAML_Stage4
   Scenario: Validation of SMBD run
     Then I assert that smbd run without any errors
 
   @MetroBaseRegression_AML_Validation
-  @MetroAML_Stage3
+  @MetroAML_Stage4
   Scenario: Verify if there is at least one SMBD Detection
     Then I assert that there is at least one SMBD detection

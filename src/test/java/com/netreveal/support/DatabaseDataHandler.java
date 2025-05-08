@@ -88,9 +88,9 @@ public class DatabaseDataHandler {
     public int getNumberOfSmbdDetections() {
         String query = "SELECT COUNT(*) FROM SMBD_DETECTION \"\n"
                 + "WHERE DETECTION_TIMESTAMP BETWEEN ("
-                + "SELECT DATE(DETECTION_TIMESTAMP - INTERVAL '1 day')"
-                + "FROM SMBD_DETECTION"
-                + "ORDER BY DETECTION_TIMESTAMP DESC"
+                + "SELECT DATE(DETECTION_TIMESTAMP - INTERVAL '1 day') "
+                + "FROM SMBD_DETECTION "
+                + "ORDER BY DETECTION_TIMESTAMP DESC "
                 + "LIMIT 1"
                 + ") AND CURRENT_DATE";
         return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count"));
