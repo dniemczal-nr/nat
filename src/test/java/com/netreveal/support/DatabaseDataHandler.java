@@ -71,18 +71,21 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         Alert phantomAlert = simpleSupport.getPhantomAlert();
 
         String withs = "";
-        withs = phantomAlert.getActionNotInAuditLog() != null ? new StringBuilder().append(withs).append(", ").append("alerts_with_action_in_audit_log as(\n").append("        select ah.alert_key from alert_header "
-                + "ah\n").append("        join workflow_action_log wal on wal").append(".entity_key = ah.alert_key\n").append("        join workflow_actions wa on wa.id = wal").append(".workflow_action_id\n").append("        where ww_domain_code = 'WLM_PEP'\n").append("        and wal.entity_name").append(" = 'WL Alert'\n").append("        and wa.name like '%ZIC%").append(phantomAlert.getActionNotInAuditLog()).append("%'\n").append("        )\n").toString() : withs;
+        withs = phantomAlert.getActionNotInAuditLog() != null ?
+                new StringBuilder().append(withs).append(", ").append("alerts_with_action_in_audit_log as(\n").append("        select ah.alert_key from alert_header "
+                                                                                                                                                                      + "ah\n").append("        join workflow_action_log wal on wal").append(".entity_key = ah.alert_key\n").append("        join workflow_actions wa on wa.id = wal").append(".workflow_action_id\n").append("        where ww_domain_code = 'WLM_PEP'\n").append("        and wal.entity_name").append(" = 'WL Alert'\n").append("        and wa.name like '%ZIC%").append(phantomAlert.getActionNotInAuditLog()).append("%'\n").append("        )\n").toString() : withs;
 
         String joins = "";
         joins = phantomAlert.getActionInAuditLog() != null ? joins + "join workflow_action_log wal on wal.entity_key "
-                + "= ah.alert_key\n" + "join workflow_actions wa on wa.id = wal.workflow_action_id\n" : joins;
+                                                             + "= ah.alert_key\n" + "join workflow_actions wa on wa" +
+                                                             ".id = wal.workflow_action_id\n" : joins;
 
         String conditions = "";
         if (phantomAlert.getAlertId() != null) {
             conditions = conditions + " and alert_identifier = '" + phantomAlert.getAlertId() + "'\n";
         }
-        conditions = phantomAlert.getStatus() != null ? new StringBuilder().append(conditions).append(" and ws.name =").append(" '").append(phantomAlert.getStatus()).append("'\n").toString() : conditions;
+        conditions = phantomAlert.getStatus() != null ? new StringBuilder().append(conditions).append(" and ws.name " +
+                                                                                                      "=").append(" '").append(phantomAlert.getStatus()).append("'\n").toString() : conditions;
         if (phantomAlert.getNumberOfMatches() != null) {
             conditions = conditions + " and wl_counts = " + phantomAlert.getNumberOfMatches() + "\n";
         }
@@ -95,7 +98,11 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
 
 
         String query = "with mrcte as(\n" + "select * from (\n" + "select count(distinct ar.REASON_RAISED_ON_REF_ID) "
-                + "as wl_counts\n" + ",ar.ALERT_KEY\n" + "from alert_reasons ar\n" + "group by ar.alert_key)arcte\n" + "where arcte.wl_counts > 0\n" + ")\n" + withs + "select " + "mrcte.*\n" + ",ah.alert_identifier\n" + ",ws.name as alert_status\n" + "from mrcte\n" + "join alert_header ah on mrcte.alert_key = ah" + ".alert_key\n" + "join workflow_statuses ws on ws.id = ah.ww_status_id\n" + joins + "where " + "ww_domain_code = 'WLM_PEP'\n" + conditions + "limit 1\n";
+                       + "as wl_counts\n" + ",ar.ALERT_KEY\n" + "from alert_reasons ar\n" + "group by ar.alert_key)" +
+                       "arcte\n" + "where arcte.wl_counts > 0\n" + ")\n" + withs + "select " + "mrcte.*\n" + ",ah" +
+                       ".alert_identifier\n" + ",ws.name as alert_status\n" + "from mrcte\n" + "join alert_header ah " +
+                       "on mrcte.alert_key = ah" + ".alert_key\n" + "join workflow_statuses ws on ws.id = ah" +
+                       ".ww_status_id\n" + joins + "where " + "ww_domain_code = 'WLM_PEP'\n" + conditions + "limit 1\n";
         netRevealDatabase.loadQueryResultSet(query);
 
         ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet("wl_counts");
@@ -204,7 +211,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 where list_definition_name = '%s'
                 and import_state <> '-5'
                 """.formatted(listName);
-        boolean isImportedWithErrors = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryForError, "ERROR"));
+        boolean isImportedWithErrors = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryForError,
+                "ERROR"));
         logger.info("is imported with errors: " + isImportedWithErrors);
         return isImportedWithErrors;
     }
@@ -218,7 +226,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 and import_start_timestamp > current_timestamp - 0.15
                 and import_completed_timestamp > import_start_timestamp
                 """.formatted(listName);
-        boolean isImportedLately = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported, "IS_IMPORTED"));
+        boolean isImportedLately = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported, 
+                "IS_IMPORTED"));
         logger.info("is imported lately: " + isImportedLately);
         return isImportedLately;
     }
@@ -267,5 +276,31 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             e.printStackTrace();
         }
         return orgunits;
+    }
+    
+    public String getAlertIdentifierForResponseTxnId(String transactionId) throws InterruptedException {
+        String query = """
+                select alert_identifier from alert_header
+                where alert_key in (
+                select alert_key from alert_reasons
+                where DATASOURCE_RECORD_ID in
+                (select at_id from transaction_worklist
+                where at_transaction_group_id = '%s'
+                ))
+                """.formatted(transactionId);
+        String result;
+        for (int i = 0; i < 10; i++) {
+            try {
+                result = executeSelectStatementAndGetSpecificColumn(query, "alert_identifier");
+            } catch (Exception e) {
+                System.out.println("Exception: " + e);
+                waits.waitForSeconds("2");
+                continue;
+            }
+            if (result != null) {
+                return result;
+            }
+        }
+        return null;
     }
 }

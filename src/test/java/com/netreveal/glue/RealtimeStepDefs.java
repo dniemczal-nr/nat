@@ -42,6 +42,7 @@ public class RealtimeStepDefs {
     private String message;
     private String checkContentActual;
     private String expectedCheck;
+    private String alertIdentifier;
 
     @When("^I prepare a message an onboarding message for orgUnit \"([^\"]*)\" and save customer id$")
     public void iPrepareAMessageAnOnboardingMessageForOrgUnitAndSaveCustomerId(String orgUnit) {
@@ -204,14 +205,10 @@ public class RealtimeStepDefs {
     }
 
     @When("^I save the WLM TF response on queue \"(.*)\"$")
-    public void iSaveTheWlmTfResponseOnQueue(String arg0) {
+    public void iSaveTheWlmTfResponseOnQueue(String arg0) throws JMSException {
         outputQueue = arg0;
         mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
-        try {
-            response = mqHandler.getLastMessageAndClearPrevious(outputQueue);
-        } catch (JMSException e) {
-            throw new AssertionError("Failed to get the last message from the queue: " + outputQueue);
-        }
+        response = mqHandler.getLastMessageAndClearPrevious(outputQueue);
     }
 
     @When("^I save the response to file \"(.*)\"$")
@@ -244,7 +241,7 @@ public class RealtimeStepDefs {
     }
 
     @When("^I read the actual checks from the response file \"(.*)\"$")
-    public void iReadTheActualChecksFromTheResponseFile(String responseFile) {
+    public void iReadTheActualChecksFromTheResponseFile(String responseFile) throws InterruptedException {
         String xmlContent = FileReaderSupport.read(responseFile);
         Pattern pattern = Pattern.compile("<check>(.*?)</check>", Pattern.DOTALL);
         Matcher matcher = pattern.matcher(xmlContent);
@@ -259,22 +256,35 @@ public class RealtimeStepDefs {
             System.out.println("No <check> tags found in the file.");
         } else {
             checkContentActual = stringBuilder.toString();
-            System.out.println("check: " + checkContentActual);
+        }
+
+        pattern = Pattern.compile(
+                "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
+                Pattern.DOTALL
+        );
+        matcher = pattern.matcher(xmlContent);
+        if (matcher.find()) {
+            String transactionId = matcher.group(1).trim();
+            alertIdentifier =
+                    DatabaseDataHandler.initDatabaseDataHandler().getAlertIdentifierForResponseTxnId(transactionId);
+            System.out.println("Alert identifier: " + alertIdentifier);
         }
     }
 
     @Then("^I compare the expected checks with the actual checks$")
     public void iCompareTheExpectedChecksWithTheActualChecks() {
         if (!checkContentActual.contains(expectedCheck)) {
-            String message = "Exppected check: %s\nActual check: %s".formatted(expectedCheck, checkContentActual);
+            String message = "Exppected check: %s\nActual check: %s\nAlert identifier: %s".formatted(expectedCheck,
+                    checkContentActual, alertIdentifier);
             throw new AssertionError(message);
         }
     }
-    
+
     @Then("^I assert the actual checks contain \"([^\"]*)\"$")
     public void iAssertTheActualChecksContain(String check) {
         if (!checkContentActual.contains(check)) {
-            String message = "Expected check: %s\nActual check: %s".formatted(check, checkContentActual);
+            String message = "Exppected check: %s\nActual check: %s\nAlert identifier: %s".formatted(check,
+                    checkContentActual, alertIdentifier);
             throw new AssertionError(message);
         }
     }
