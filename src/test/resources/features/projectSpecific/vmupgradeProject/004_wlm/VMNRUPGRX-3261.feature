@@ -66,6 +66,43 @@ Feature: [VMNRUPGRX-3261] Worldcheck List Import and Worldcheck List Manager Lis
       | user  |
       | test_live_risksysmgr |
 
+  Scenario Outline: Verify the Worldcheck list data structure on screen
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Worldcheck"
+    And I click on link with text: "WORLDCHECK"
+    And I wait here for: "1" seconds
+    Then I assert that the title of the page contains: "Worldcheck List Manager - Common List"
+    When I click icon button with hint: "Edit Column"
+    And I assert that the title of the page contains: "Worldcheck List Manager Edit Column"
+    And I click element by id: "sys_wlm_section_EditAllColumnsList_sort0"
+    Then I see value: "UID" in field: "sectionContent"
+    And I see value: "FIRST NAME" in field: "sectionContent"
+    And I see value: "LAST NAME" in field: "sectionContent"
+    And I see value: "ALIASES" in field: "sectionContent"
+    And I see value: "ALTERNATIVE SPELLING" in field: "sectionContent"
+    And I see value: "CATEGORY" in field: "sectionContent"
+    And I see value: "TITLE" in field: "sectionContent"
+    And I see value: "SUB-CATEGORY" in field: "sectionContent"
+    And I see value: "POSITION" in field: "sectionContent"
+    And I see value: "AGE" in field: "sectionContent"
+    And I see value: "DOB" in field: "sectionContent"
+    And I see value: "PLACE OF BIRTH" in field: "sectionContent"
+    And I see value: "DECEASED" in field: "sectionContent"
+    And I see value: "PASSPORTS" in field: "sectionContent"
+    And I see value: "SSN" in field: "sectionContent"
+    And I see value: "LOCATIONS" in field: "sectionContent"
+    And I see value: "COUNTRIES" in field: "sectionContent"
+    And I see value: "COMPANIES" in field: "sectionContent"
+    And I see value: "E/I" in field: "sectionContent"
+    And I see value: "LINKED TO" in field: "sectionContent"
+    And I see value: "FURTHER INFORMATION" in field: "sectionContent"
+    And I see value: "KEYWORDS" in field: "sectionContent"
+
+    Examples:
+      | user  |
+      | test_live_risksysmgr |
+
   Scenario Outline: Perform a Worldcheck watchlist import through application frontend
     When I log into NetReveal as "<user>"
     And I am on Main Menu
