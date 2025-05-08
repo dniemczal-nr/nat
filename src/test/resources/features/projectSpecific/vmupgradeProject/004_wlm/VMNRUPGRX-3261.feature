@@ -78,6 +78,9 @@ Feature: [VMNRUPGRX-3261] Worldcheck List Import and Worldcheck List Manager Lis
     #And I click element by id: "sys_wlm_section_EditAllColumnsList_sort0"
     #Then I see value: "UID" in field: "sectionContent"
     And I assert that I can see any element with text "UID"
+    And I see following headers in table in section
+      | UID                                |
+      | FIRST NAME                         |
     And I see value: "FIRST NAME" in field: "sys_wlm_section_ListDataNew_listTable"
     And I see value: "LAST NAME" in field: "sectionContent"
     And I see value: "ALIASES" in field: "sectionContent"
