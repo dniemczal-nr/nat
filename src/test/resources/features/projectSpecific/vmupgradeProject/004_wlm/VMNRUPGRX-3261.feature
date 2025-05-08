@@ -4,10 +4,52 @@
 @wlm_regression
 @full_regression
 
-Feature: [VMNRUPGRX-3261] Worldcheck watchlist import through application frontend
+Feature: [VMNRUPGRX-3261] Worldcheck List Import and Worldcheck List Manager List Group Structure And Fields
 
   Background:
     Given I open NetReveal Environment
+
+  Scenario Outline: Verify the Worldcheck sublist configurations on screen
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Worldcheck"
+    And I click button with label: "List Group Manager"
+    Then I assert that the title of the page contains: "Worldcheck List Manager List Group Manager"
+    And I assert that I can see any element with text "WC OWL GROUP"
+    And I assert that I can see any element with text "WC SANCTIONS GROUP"
+    And I assert that I can see any element with text "^FSA-UIB$|^FSA-UOF$|^FSA-UFI$"
+    And I assert that I can see any element with text "^ANS-TERR$|^BISN$|^DAB-EO$|^DFAT$|^DFAT-ASFSR$|^DFAT-TB$|^EU$|^EU-AN$|^EU-TCO$|^EUFSR-BLR$|^EUFSR-RUS$|^EUFSR-SYR$|^EUTB$|^OFAC$|^OFAC-NONSDN$|^SDTEL$|^UKHMT-AN$|^UKHMT-DU$|^UKHMT-IB$|^UKHO$|^UKSANC$|^UN$|^UN-CIAC$|^UNTB$|^US-EO13959$|^US-EO14024-DIR1$|^US-EO14024-DIR2$|^US-EO14024-DIR2-WC$|^US-EO14024-DIR3$|^US-EO14024-DIR3-WC$|^US-EO14024-DIR4$|^USCBW-WC$|^USCRL$|^USTREAS.311$"
+
+    Examples:
+      | user  |
+      | test_live_risksysmgr |
+
+  Scenario Outline: Verify the Worldcheck indexes configuration on screen
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Worldcheck"
+    Then I see link with text: "WORLDCHECK"
+    And I click on link with text: "WORLDCHECK"
+    And I wait here for: "1" seconds
+    Then I assert that the title of the page contains: "Worldcheck List Manager - Common List"
+    And I assert that I can see any element with text "worldcheck_id"
+    And I assert that I can see any element with text "listentry_sfp_upload_timestamp"
+    And I assert that I can see any element with text "WC_DOBS_Standard_Risk_PEP_Full"
+    And I assert that I can see any element with text "WC_DOBS_Standard_Risk_PEP_Delta"
+    And I assert that I can see any element with text "WC_DOBS_High_Risk_PEP_Full"
+    And I assert that I can see any element with text "WC_DOBS_High_Risk_PEP_Delta"
+    And I assert that I can see any element with text "WC_Citizenship_Standard_Risk_PEP_Full"
+    And I assert that I can see any element with text "WC_Citizenship_Standard_Risk_PEP_Delta"
+    And I assert that I can see any element with text "WC_Citizenship_High_Risk_PEP_Full"
+    And I assert that I can see any element with text "WC_Citizenship_High_Risk_PEP_Delta"
+    And I assert that I can see any element with text "EXTENDED_WC_Name_Standard_Risk_PEP_Full"
+    And I assert that I can see any element with text "EXTENDED_WC_Name_Standard_Risk_PEP_Delta_VM"
+    And I assert that I can see any element with text "EXTENDED_WC_Name_High_Risk_PEP_Full"
+    And I assert that I can see any element with text "EXTENDED_WC_Name_High_Risk_PEP_Delta_VM"
+
+    Examples:
+      | user  |
+      | test_live_risksysmgr |
 
   Scenario Outline: Perform a Worldcheck watchlist import through application frontend
     When I log into NetReveal as "<user>"
@@ -22,17 +64,11 @@ Feature: [VMNRUPGRX-3261] Worldcheck watchlist import through application fronte
       | user  | list_name | method  |
       | test_live_risksysmgr | Worldcheck | Merge |
 
- Scenario Outline: Verify the Worldcheck sublist configurations on screen
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Lists->Worldcheck"
-    And I click button with label: "List Group Manager"
-    Then I assert that the title of the page contains: "Worldcheck List Manager List Group Manager"
-    And I assert that I can see any element with text "WC OWL GROUP"
-    And I assert that I can see any element with text "WC SANCTIONS GROUP"
-    And I assert that I can see any element with text "^FSA-UIB$|^FSA-UOF$|^FSA-UFI$"
-    And I assert that I can see any element with text "^ANS-TERR$|^BISN$|^DAB-EO$|^DFAT$|^DFAT-ASFSR$|^DFAT-TB$|^EU$|^EU-AN$|^EU-TCO$|^EUFSR-BLR$|^EUFSR-RUS$|^EUFSR-SYR$|^EUTB$|^OFAC$|^OFAC-NONSDN$|^SDTEL$|^UKHMT-AN$|^UKHMT-DU$|^UKHMT-IB$|^UKHO$|^UKSANC$|^UN$|^UN-CIAC$|^UNTB$|^US-EO13959$|^US-EO14024-DIR1$|^US-EO14024-DIR2$|^US-EO14024-DIR2-WC$|^US-EO14024-DIR3$|^US-EO14024-DIR3-WC$|^US-EO14024-DIR4$|^USCBW-WC$|^USCRL$|^USTREAS.311$"
+  #Scenario Outline: Perform a Worldcheck watchlist import through the batch server
+  #  Given I set connection with BATCH server
+  #  When I get file "<watchlistName1>" from SVN "WATCHLIST" folder and put it locally in "WATCHLIST" test files
+  #  And I create test file "<saveLastWatchlistNameFile>" with content "<watchlistName2>" in "WATCHLIST" test files directory
 
-    Examples:
-      | user  |
-      | test_live_risksysmgr |
+  #  Examples:
+  #    | user  | list_name | method  |
+  #    | test_live_risksysmgr | Worldcheck | Merge |
