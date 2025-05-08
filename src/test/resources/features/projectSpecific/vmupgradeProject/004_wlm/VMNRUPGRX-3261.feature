@@ -80,9 +80,9 @@ Feature: [VMNRUPGRX-3261] Worldcheck List Import and Worldcheck List Manager Lis
     And I assert that I can see any element with text "UID"
     And I see following headers in table in section
       | HEADER NAME                           | SECTION NAME                          |
-      | UID                                   | sectionContent                        |
-      | FIRST NAME                            | sectionContent                        |
-      | LAST NAME                             | sectionContent                        |
+      | UID                                   | sort2140_HeaderRow                        |
+      | FIRST NAME                            | sort2140_HeaderRow                        |
+      | LAST NAME                             | sort2140_HeaderRow                        |
     And I see value: "FIRST NAME" in field: "sys_wlm_section_ListDataNew_listTable"
     And I see value: "LAST NAME" in field: "sectionContent"
     And I see value: "ALIASES" in field: "sectionContent"
