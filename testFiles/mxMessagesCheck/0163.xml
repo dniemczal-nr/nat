@@ -29,7 +29,7 @@
                 </FinInstnId>
             </FIId>
         </To>
-        <BizMsgIdr>TEST_PACS004_EIMHDR_32</BizMsgIdr>
+        <BizMsgIdr>TEST_PACS004_EIMHDR_abafgsuya</BizMsgIdr>
         <MsgDefIdr>camt.106.001.02</MsgDefIdr>
         <BizSvc>bsp.philpass.01</BizSvc>
         <CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
@@ -41,35 +41,35 @@
                 <CreDtTm>2023-07-07T09:47:05.842+08:00</CreDtTm>
                 <ChrgsRqstr>
                     <FinInstnId>
-                        <Nm>charge_requestor_name_1</Nm>
+                        <Nm>charge_requestor_name_abafgsuya</Nm>
                     </FinInstnId>
                     <BrnchId>
-                        <Nm>charge_requestor_name_2</Nm>
+                        <Nm>charge_requestor_name_abafgsuya</Nm>
                     </BrnchId>
                 </ChrgsRqstr>
                 <ChrgsAcctAgt>
                     <FinInstnId>
-                        <Nm>charges_agent_name_1</Nm>
+                        <Nm>charges_agent_name_abafgsuya</Nm>
                     </FinInstnId>
                     <BrnchId>
-                        <Nm>charges_agent_name_2</Nm>
+                        <Nm>charges_agent_name_abafgsuya</Nm>
                     </BrnchId>
                 </ChrgsAcctAgt>
                 <ChrgsAcctAgtAcct>
                     <Id>
                         <IBAN>IR00000000000000000000</IBAN>
                     </Id>
-                    <Nm>charges_agent_account_name_1</Nm>
+                    <Nm>charges_agent_account_name_abafgsuya</Nm>
                 </ChrgsAcctAgtAcct>
             </GrpHdr>
             <Chrgs>
                 <Sngl>
                     <ChrgsRqstr>
                         <FinInstnId>
-                            <Nm>charge_requestor_name_3</Nm>
+                            <Nm>charge_requestor_name_abafgsuya</Nm>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>charge_requestor_name_4</Nm>
+                            <Nm>charge_requestor_name_abafgsuya</Nm>
                         </BrnchId>
                     </ChrgsRqstr>
                     <UndrlygTx>
@@ -78,24 +78,24 @@
                     <Amt Ccy="RUB">123000.12</Amt>
                     <DbtrAgt>
                         <FinInstnId>
-                            <Nm>debtor_agent_name_1</Nm>
+                            <Nm>debtor_agent_name_abafgsuya</Nm>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>debtor_agent_name_2</Nm>
+                            <Nm>debtor_agent_name_abafgsuya</Nm>
                         </BrnchId>
                     </DbtrAgt>
                     <DbtrAgtAcct>
                         <Id>
                             <IBAN>IR00000000000000000000</IBAN>
                         </Id>
-                        <Nm>debtor_agent_name_3</Nm>
+                        <Nm>debtor_agent_name_abafgsuya</Nm>
                     </DbtrAgtAcct>
                     <ChrgsAcctAgt>
                         <FinInstnId>
-                            <Nm>charges_agent_name_3</Nm>
+                            <Nm>charges_agent_name_abafgsuya</Nm>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>charges_agent_name_4</Nm>
+                            <Nm>charges_agent_name_abafgsuya</Nm>
                         </BrnchId>
                     </ChrgsAcctAgt>
                     <ChrgsAcctAgtAcct>

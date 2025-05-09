@@ -12,7 +12,7 @@
         <CharSet>UTF-8</CharSet>
         <Fr>
             <OrgId>
-                <Nm>sender_name_1</Nm>
+                <Nm>sender_name_abafgsuya</Nm>
                 <CtctDtls>
                     <Nm>sender_contact_details_name</Nm>
                 </CtctDtls>
@@ -20,27 +20,27 @@
 <!--            <FIId>-->
 <!--                <FinInstnId>-->
 <!--                    <BICFI>AB12CD34XYZ</BICFI>-->
-<!--                    <Nm>sender_financial_institution_name_1</Nm>-->
+<!--                    <Nm>sender_financial_institution_name_abafgsuya</Nm>-->
 <!--                </FinInstnId>-->
 <!--                <BrnchId>-->
-<!--                    <Nm>sender_branch_name_1</Nm>-->
+<!--                    <Nm>sender_branch_name_abafgsuya</Nm>-->
 <!--                </BrnchId>-->
 <!--            </FIId>-->
         </Fr>
         <To>
             <OrgId>
-                <Nm>receiver_name_1</Nm>
+                <Nm>receiver_name_abafgsuya</Nm>
                 <CtctDtls>
-                    <Nm>receiver_contact_details_name_1</Nm>
+                    <Nm>receiver_contact_details_name_abafgsuya</Nm>
                 </CtctDtls>
             </OrgId>
 <!--            <FIId>-->
 <!--                <BrnchId>-->
-<!--                    <Nm>receiver_branch_name_1</Nm>-->
+<!--                    <Nm>receiver_branch_name_abafgsuya</Nm>-->
 <!--                </BrnchId>-->
 <!--                <FinInstnId>-->
 <!--                    <BICFI>AB12CD34XYZ</BICFI>-->
-<!--                    <Nm>receiver_financial_institution_name_1</Nm>-->
+<!--                    <Nm>receiver_financial_institution_name_abafgsuya</Nm>-->
 <!--                </FinInstnId>-->
 <!--            </FIId>-->
         </To>

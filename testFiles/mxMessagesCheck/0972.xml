@@ -29,7 +29,7 @@
                 </FinInstnId>
             </FIId>
         </To>
-        <BizMsgIdr>TEST_PACS004_EIMHDR_32</BizMsgIdr>
+        <BizMsgIdr>TEST_PACS004_EIMHDR_abafgsuya</BizMsgIdr>
         <MsgDefIdr>pain.008.001.11</MsgDefIdr>
         <BizSvc>bsp.philpass.01</BizSvc>
         <CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
@@ -41,14 +41,14 @@
                 <CreDtTm>2023-07-07T09:47:05.842+08:00</CreDtTm>
                 <NbOfTxs>1</NbOfTxs>
                 <InitgPty>
-                    <Nm>initiator_name_1</Nm>
+                    <Nm>initiator_name_abafgsuya</Nm>
                     <CtctDtls>
-                        <Nm>initiator_contact_details_name_1</Nm>
+                        <Nm>initiator_contact_details_name_abafgsuya</Nm>
                     </CtctDtls>
                 </InitgPty>
                 <FwdgAgt>
                     <FinInstnId>
-                        <Nm>forwarding_agent_name_2</Nm>
+                        <Nm>forwarding_agent_name_abafgsuya</Nm>
                     </FinInstnId>
                     <BrnchId>
                         <Nm>forwarding_agent_name</Nm>
@@ -60,46 +60,46 @@
                 <PmtMtd>DD</PmtMtd>
                 <ReqdColltnDt>2032-09-12</ReqdColltnDt>
                 <Cdtr>
-                    <Nm>creditor_name_1</Nm>
+                    <Nm>creditor_name_abafgsuya</Nm>
                     <CtctDtls>
-                        <Nm>creditor_contact_details_name_1</Nm>
+                        <Nm>creditor_contact_details_name_abafgsuya</Nm>
                     </CtctDtls>
                 </Cdtr>
                 <CdtrAcct>
-                    <Nm>creditor_contact_details_1</Nm>
+                    <Nm>creditor_contact_details_abafgsuya</Nm>
                 </CdtrAcct>
                 <CdtrAgt>
                     <FinInstnId>
-                        <Nm>creditor_agent_name_1</Nm>
+                        <Nm>creditor_agent_name_abafgsuya</Nm>
                     </FinInstnId>
                     <BrnchId>
-                        <Nm>creditor_agent_name_2</Nm>
+                        <Nm>creditor_agent_name_abafgsuya</Nm>
                     </BrnchId>
                 </CdtrAgt>
                 <CdtrAgtAcct>
-                    <Nm>creditor_agent_account_name_1</Nm>
+                    <Nm>creditor_agent_account_name_abafgsuya</Nm>
                 </CdtrAgtAcct>
                 <UltmtCdtr>
-                    <Nm>ultimate_creditor_contact_details_name_3</Nm>
+                    <Nm>ultimate_creditor_contact_details_name_abafgsuya</Nm>
                     <CtctDtls>
-                        <Nm>ultimate_creditor_contact_details_name_2</Nm>
+                        <Nm>ultimate_creditor_contact_details_name_abafgsuya</Nm>
                     </CtctDtls>
                 </UltmtCdtr>
                 <ChrgsAcct>
-                    <Nm>charges_account_name_1</Nm>
+                    <Nm>charges_account_name_abafgsuya</Nm>
                 </ChrgsAcct>
                 <ChrgsAcctAgt>
                     <FinInstnId>
-                        <Nm>charges_agent_name_1</Nm>
+                        <Nm>charges_agent_name_abafgsuya</Nm>
                     </FinInstnId>
                     <BrnchId>
-                        <Nm>branch_identification_name_1</Nm>
+                        <Nm>branch_identification_name_abafgsuya</Nm>
                     </BrnchId>
                 </ChrgsAcctAgt>
                 <CdtrSchmeId>
-                    <Nm>creditor_schema_name_2</Nm>
+                    <Nm>creditor_schema_name_abafgsuya</Nm>
                     <CtctDtls>
-                        <Nm>creditor_schema_name_1</Nm>
+                        <Nm>creditor_schema_name_abafgsuya</Nm>
                     </CtctDtls>
                 </CdtrSchmeId>
                 <DrctDbtTxInf>
@@ -111,92 +111,92 @@
                         <MndtRltdInf>
                             <AmdmntInfDtls>
                                 <OrgnlCdtrSchmeId>
-                                    <Nm>original_creditor_scheme_name_1</Nm>
+                                    <Nm>original_creditor_scheme_name_abafgsuya</Nm>
                                     <CtctDtls>
-                                        <Nm>original_creditor_scheme_contact_details_name_1</Nm>
+                                        <Nm>original_creditor_scheme_contact_details_name_abafgsuya</Nm>
                                     </CtctDtls>
                                 </OrgnlCdtrSchmeId>
                                 <OrgnlCdtrAgt>
                                     <FinInstnId>
-                                        <Nm>original_creditor_agent_name_1</Nm>
+                                        <Nm>original_creditor_agent_name_abafgsuya</Nm>
                                     </FinInstnId>
                                     <BrnchId>
-                                        <Nm>original_creditor_agent_name_2</Nm>
+                                        <Nm>original_creditor_agent_name_abafgsuya</Nm>
                                     </BrnchId>
                                 </OrgnlCdtrAgt>
                                 <OrgnlCdtrAgtAcct>
-                                    <Nm>original_creditor_agent_acc_name_1</Nm>
+                                    <Nm>original_creditor_agent_acc_name_abafgsuya</Nm>
                                 </OrgnlCdtrAgtAcct>
                                 <OrgnlDbtr>
-                                    <Nm>original_debtor_name_1</Nm>
+                                    <Nm>original_debtor_name_abafgsuya</Nm>
                                     <CtctDtls>
-                                        <Nm>original_debtor_contact_details_name_1</Nm>
+                                        <Nm>original_debtor_contact_details_name_abafgsuya</Nm>
                                     </CtctDtls>
                                 </OrgnlDbtr>
                                 <OrgnlDbtrAcct>
-                                    <Nm>original_debtor_acc_name_1</Nm>
+                                    <Nm>original_debtor_acc_name_abafgsuya</Nm>
                                 </OrgnlDbtrAcct>
                                 <OrgnlDbtrAgt>
                                     <FinInstnId>
-                                        <Nm>original_debtor_agent_name_1</Nm>
+                                        <Nm>original_debtor_agent_name_abafgsuya</Nm>
                                     </FinInstnId>
                                     <BrnchId>
-                                        <Nm>original_debtor_acc_name_2</Nm>
+                                        <Nm>original_debtor_acc_name_abafgsuya</Nm>
                                     </BrnchId>
                                 </OrgnlDbtrAgt>
                                 <OrgnlDbtrAgtAcct>
-                                    <Nm>original_debtor_agent_acc_name_1</Nm>
+                                    <Nm>original_debtor_agent_acc_name_abafgsuya</Nm>
                                 </OrgnlDbtrAgtAcct>
                             </AmdmntInfDtls>
                         </MndtRltdInf>
                         <CdtrSchmeId>
-                            <Nm>original_creditor_scheme_name_2</Nm>
+                            <Nm>original_creditor_scheme_name_abafgsuya</Nm>
                             <CtctDtls>
-                                <Nm>original_creditor_scheme_contact_details_name_2</Nm>
+                                <Nm>original_creditor_scheme_contact_details_name_abafgsuya</Nm>
                             </CtctDtls>
                         </CdtrSchmeId>
                     </DrctDbtTx>
                     <UltmtCdtr>
-                        <Nm>ultimate_creditor_name_1</Nm>
+                        <Nm>ultimate_creditor_name_abafgsuya</Nm>
                         <CtctDtls>
-                            <Nm>ultimate_creditor_contact_details_name_1</Nm>
+                            <Nm>ultimate_creditor_contact_details_name_abafgsuya</Nm>
                         </CtctDtls>
                     </UltmtCdtr>
                     <DbtrAgt>
                         <FinInstnId>
-                            <Nm>debtor_agent_name_1</Nm>
+                            <Nm>debtor_agent_name_abafgsuya</Nm>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>debtor_agent_name_2</Nm>
+                            <Nm>debtor_agent_name_abafgsuya</Nm>
                         </BrnchId>
                     </DbtrAgt>
                     <DbtrAgtAcct>
-                        <Nm>debtor_agent_acc_name_1</Nm>
+                        <Nm>debtor_agent_acc_name_abafgsuya</Nm>
                     </DbtrAgtAcct>
                     <Dbtr>
-                        <Nm>debtor_name_1</Nm>
+                        <Nm>debtor_name_abafgsuya</Nm>
                         <CtctDtls>
-                            <Nm>debtor_contact_details_name_1</Nm>
+                            <Nm>debtor_contact_details_name_abafgsuya</Nm>
                         </CtctDtls>
                     </Dbtr>
                     <DbtrAcct>
-                        <Nm>debtor_account_name_1</Nm>
+                        <Nm>debtor_account_name_abafgsuya</Nm>
                     </DbtrAcct>
                     <UltmtDbtr>
-                        <Nm>ultimate_debtor_name_1</Nm>
+                        <Nm>ultimate_debtor_name_abafgsuya</Nm>
                         <CtctDtls>
-                            <Nm>ultimate_debtor_contact_details_name_1</Nm>
+                            <Nm>ultimate_debtor_contact_details_name_abafgsuya</Nm>
                         </CtctDtls>
                     </UltmtDbtr>
                     <RgltryRptg>
                         <Authrty>
-                            <Nm>regulatory_reporting_authority_name_1</Nm>
+                            <Nm>regulatory_reporting_authority_name_abafgsuya</Nm>
                         </Authrty>
                     </RgltryRptg>
                     <Tax>
                         <Dbtr>
                             <Authstn>
-                                <Nm>debtor_authorisation_name_1</Nm>
+                                <Nm>debtor_authorisation_name_abafgsuya</Nm>
                             </Authstn>
                         </Dbtr>
                     </Tax>
@@ -204,7 +204,7 @@
                         <RmtLctnDtls>
                             <Mtd>URID</Mtd>
                             <PstlAdr>
-                                <Nm>remittance_location_name_1</Nm>
+                                <Nm>remittance_location_name_abafgsuya</Nm>
                                 <Adr>
                                     <TwnNm>Salerno</TwnNm>
                                 </Adr>
@@ -214,27 +214,27 @@
                     <RmtInf>
                         <Strd>
                             <Invcr>
-                                <Nm>invoicer_name_1</Nm>
+                                <Nm>invoicer_name_abafgsuya</Nm>
                                 <CtctDtls>
-                                    <Nm>invoicer_contact_details_name_1</Nm>
+                                    <Nm>invoicer_contact_details_name_abafgsuya</Nm>
                                 </CtctDtls>
                             </Invcr>
                             <Invcee>
-                                <Nm>invoicee_name_1</Nm>
+                                <Nm>invoicee_name_abafgsuya</Nm>
                                 <CtctDtls>
-                                    <Nm>invoicee_contact_details_name_1</Nm>
+                                    <Nm>invoicee_contact_details_name_abafgsuya</Nm>
                                 </CtctDtls>
                             </Invcee>
                             <TaxRmt>
                                 <Dbtr>
                                     <Authstn>
-                                        <Nm>remittance_tax_debtor_authorization_1</Nm>
+                                        <Nm>remittance_tax_debtor_authorization_abafgsuya</Nm>
                                     </Authstn>
                                 </Dbtr>
                                 <UltmtDbtr>
                                     <Authstn>
                                         <Titl>Title</Titl>
-                                        <Nm>remittance_tax_ultimate_debtor_authorization_1</Nm>
+                                        <Nm>remittance_tax_ultimate_debtor_authorization_abafgsuya</Nm>
                                     </Authstn>
                                 </UltmtDbtr>
                             </TaxRmt>
@@ -245,15 +245,15 @@
                                     </CdOrPrtry>
                                 </Tp>
                                 <Grnshee>
-                                    <Nm>remittance_garnishee_name_1</Nm>
+                                    <Nm>remittance_garnishee_name_abafgsuya</Nm>
                                     <CtctDtls>
-                                        <Nm>garnishee_name_1</Nm>
+                                        <Nm>garnishee_name_abafgsuya</Nm>
                                     </CtctDtls>
                                 </Grnshee>
                                 <GrnshmtAdmstr>
-                                    <Nm>remittance_garnish_adm_name_1</Nm>
+                                    <Nm>remittance_garnish_adm_name_abafgsuya</Nm>
                                     <CtctDtls>
-                                        <Nm>garnishment_admin_name_1</Nm>
+                                        <Nm>garnishment_admin_name_abafgsuya</Nm>
                                     </CtctDtls>
                                 </GrnshmtAdmstr>
                             </GrnshmtRmt>

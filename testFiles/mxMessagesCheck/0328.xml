@@ -29,7 +29,7 @@
                 </FinInstnId>
             </FIId>
         </To>
-        <BizMsgIdr>TEST_PACS004_EIMHDR_32</BizMsgIdr>
+        <BizMsgIdr>TEST_PACS004_EIMHDR_abafgsuya</BizMsgIdr>
         <MsgDefIdr>camt.107.001.02</MsgDefIdr>
         <BizSvc>bsp.philpass.01</BizSvc>
         <CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
@@ -46,29 +46,29 @@
                 <IsseDt>2023-07-07</IsseDt>
                 <Amt Ccy="NOK">7.11</Amt>
                 <Pyer>
-                    <Nm>payer_name_1</Nm>
+                    <Nm>payer_name_abafgsuya</Nm>
                     <Id>
                         <OrgId>
                             <AnyBIC>HBUKGB4106W</AnyBIC>
                         </OrgId>
                     </Id>
                     <CtctDtls>
-                        <Nm>payer_contact_details_name_1</Nm>
+                        <Nm>payer_contact_details_name_abafgsuya</Nm>
                     </CtctDtls>
                 </Pyer>
                 <PyerAcct>
-                    <Nm>payer_account_name_1</Nm>
+                    <Nm>payer_account_name_abafgsuya</Nm>
                 </PyerAcct>
                 <DrwrAgt>
                     <FinInstnId>
-                        <Nm>drawer_agent_name_1</Nm>
+                        <Nm>drawer_agent_name_abafgsuya</Nm>
                     </FinInstnId>
                     <BrnchId>
-                        <Nm>drawer_agent_name_2</Nm>
+                        <Nm>drawer_agent_name_abafgsuya</Nm>
                     </BrnchId>
                 </DrwrAgt>
                 <DrwrAgtAcct>
-                    <Nm>drawer_agent_acc_name_1</Nm>
+                    <Nm>drawer_agent_acc_name_abafgsuya</Nm>
                 </DrwrAgtAcct>
                 <Pyee>
                     <Nm>payee_name_msg1P</Nm>
@@ -78,11 +78,11 @@
                         </OrgId>
                     </Id>
                     <CtctDtls>
-                        <Nm>payee_contact_details_name_1</Nm>
+                        <Nm>payee_contact_details_name_abafgsuya</Nm>
                     </CtctDtls>
                 </Pyee>
                 <PyeeAcct>
-                    <Nm>payee_acc_name_1</Nm>
+                    <Nm>payee_acc_name_abafgsuya</Nm>
                 </PyeeAcct>
             </Chq>
             <SplmtryData>

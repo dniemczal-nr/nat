@@ -29,7 +29,7 @@
                 </FinInstnId>
             </FIId>
         </To>
-        <BizMsgIdr>TEST_PACS004_EIMHDR_32</BizMsgIdr>
+        <BizMsgIdr>TEST_PACS004_EIMHDR_abafgsuya</BizMsgIdr>
         <MsgDefIdr>camt.056.001.11</MsgDefIdr>
         <BizSvc>bsp.philpass.01</BizSvc>
         <CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
@@ -40,9 +40,9 @@
                 <Id>CaseAssignment Id</Id>
                 <Assgnr>
                     <Pty>
-                        <Nm>assigner_name_1</Nm>
+                        <Nm>assigner_name_abafgsuya</Nm>
                         <CtctDtls>
-                            <Nm>assigner_name_2</Nm>
+                            <Nm>assigner_name_abafgsuya</Nm>
                         </CtctDtls>
                     </Pty>
                 </Assgnr>
@@ -50,7 +50,7 @@
                     <Pty>
                         <Nm>assignee_name_msg1S</Nm>
                         <CtctDtls>
-                            <Nm>assignee_name_2</Nm>
+                            <Nm>assignee_name_abafgsuya</Nm>
                         </CtctDtls>
                     </Pty>
                 </Assgne>
@@ -60,9 +60,9 @@
                 <Id>Case identification</Id>
                 <Cretr>
                     <Pty>
-                        <Nm>creator_name_1</Nm>
+                        <Nm>creator_name_abafgsuya</Nm>
                         <CtctDtls>
-                            <Nm>creator_name_2</Nm>
+                            <Nm>creator_name_abafgsuya</Nm>
                         </CtctDtls>
                     </Pty>
                 </Cretr>
@@ -73,9 +73,9 @@
                         <Id>Identification f case</Id>
                         <Cretr>
                             <Pty>
-                                <Nm>creator_name_5</Nm>
+                                <Nm>creator_name_abafgsuya</Nm>
                                 <CtctDtls>
-                                    <Nm>creator_name_6</Nm>
+                                    <Nm>creator_name_abafgsuya</Nm>
                                 </CtctDtls>
                             </Pty>
                         </Cretr>
@@ -84,9 +84,9 @@
                     <OrgnlMsgNmId>Original Msg Name Identifier</OrgnlMsgNmId>
                     <CxlRsnInf>
                         <Orgtr>
-                            <Nm>originator_name_1</Nm>
+                            <Nm>originator_name_abafgsuya</Nm>
                             <CtctDtls>
-                                <Nm>originator_name_2</Nm>
+                                <Nm>originator_name_abafgsuya</Nm>
                             </CtctDtls>
                         </Orgtr>
                     </CxlRsnInf>
@@ -96,42 +96,42 @@
                         <Id>Identification of case</Id>
                         <Cretr>
                             <Pty>
-                                <Nm>creator_name_9</Nm>
+                                <Nm>creator_name_abafgsuya</Nm>
                                 <CtctDtls>
-                                    <Nm>creator_name_10</Nm>
+                                    <Nm>creator_name_abafgsuya</Nm>
                                 </CtctDtls>
                             </Pty>
                         </Cretr>
                     </Case>
                     <Assgnr>
                         <FinInstnId>
-                            <Nm>assigner_name_5</Nm>
+                            <Nm>assigner_name_abafgsuya</Nm>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>assigner_name_6</Nm>
+                            <Nm>assigner_name_abafgsuya</Nm>
                         </BrnchId>
                     </Assgnr>
                     <Assgne>
                         <FinInstnId>
-                            <Nm>assignee_name_5</Nm>
+                            <Nm>assignee_name_abafgsuya</Nm>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>assignee_name_6</Nm>
+                            <Nm>assignee_name_abafgsuya</Nm>
                         </BrnchId>
                     </Assgne>
                     <CxlRsnInf>
                         <Orgtr>
-                            <Nm>originator_name_3</Nm>
+                            <Nm>originator_name_abafgsuya</Nm>
                             <CtctDtls>
-                                <Nm>originator_name_4</Nm>
+                                <Nm>originator_name_abafgsuya</Nm>
                             </CtctDtls>
                         </Orgtr>
                     </CxlRsnInf>
                     <OrgnlTxRef>
                         <CdtrSchmeId>
-                            <Nm>creditor_schema_name_1</Nm>
+                            <Nm>creditor_schema_name_abafgsuya</Nm>
                             <CtctDtls>
-                                <Nm>creditor_schema_name_2</Nm>
+                                <Nm>creditor_schema_name_abafgsuya</Nm>
                             </CtctDtls>
                         </CdtrSchmeId>
                         <SttlmInf>
@@ -140,58 +140,58 @@
                                 <Id>
                                     <IBAN>IR00000000000000000000</IBAN>
                                 </Id>
-                                <Nm>settlement_account_name_1</Nm>
+                                <Nm>settlement_account_name_abafgsuya</Nm>
                                 <Prxy>
                                     <Id>Id</Id>
                                 </Prxy>
                             </SttlmAcct>
                             <InstgRmbrsmntAgt>
                                 <FinInstnId>
-                                    <Nm>instructing_reimbursement_agent_name_1</Nm>
+                                    <Nm>instructing_reimbursement_agent_name_abafgsuya</Nm>
                                 </FinInstnId>
                                 <BrnchId>
-                                    <Nm>instructing_reimbursement_agent_name_2</Nm>
+                                    <Nm>instructing_reimbursement_agent_name_abafgsuya</Nm>
                                 </BrnchId>
                             </InstgRmbrsmntAgt>
                             <InstgRmbrsmntAgtAcct>
                                 <Id>
                                     <IBAN>IR00000000000000000000</IBAN>
                                 </Id>
-                                <Nm>instructing_reimbursement_agent_name_3</Nm>
+                                <Nm>instructing_reimbursement_agent_name_abafgsuya</Nm>
                                 <Prxy>
                                     <Id>Id</Id>
                                 </Prxy>
                             </InstgRmbrsmntAgtAcct>
                             <InstdRmbrsmntAgt>
                                 <FinInstnId>
-                                    <Nm>instructed_reimbursement_agent_name_1</Nm>
+                                    <Nm>instructed_reimbursement_agent_name_abafgsuya</Nm>
                                 </FinInstnId>
                                 <BrnchId>
-                                    <Nm>instructed_reimbursement_agent_name_2</Nm>
+                                    <Nm>instructed_reimbursement_agent_name_abafgsuya</Nm>
                                 </BrnchId>
                             </InstdRmbrsmntAgt>
                             <InstdRmbrsmntAgtAcct>
                                 <Id>
                                     <IBAN>IR00000000000000000000</IBAN>
                                 </Id>
-                                <Nm>instructed_reimbursement_agent_name_3</Nm>
+                                <Nm>instructed_reimbursement_agent_name_abafgsuya</Nm>
                                 <Prxy>
                                     <Id>Id</Id>
                                 </Prxy>
                             </InstdRmbrsmntAgtAcct>
                             <ThrdRmbrsmntAgt>
                                 <FinInstnId>
-                                    <Nm>3rd_reimbursement_agent_name_1</Nm>
+                                    <Nm>3rd_reimbursement_agent_name_abafgsuya</Nm>
                                 </FinInstnId>
                                 <BrnchId>
-                                    <Nm>3rd_reimbursement_agent_name_2</Nm>
+                                    <Nm>3rd_reimbursement_agent_name_abafgsuya</Nm>
                                 </BrnchId>
                             </ThrdRmbrsmntAgt>
                             <ThrdRmbrsmntAgtAcct>
                                 <Id>
                                     <IBAN>IR00000000000000000000</IBAN>
                                 </Id>
-                                <Nm>3rd_reimbursement_agent_name_3</Nm>
+                                <Nm>3rd_reimbursement_agent_name_abafgsuya</Nm>
                                 <Prxy>
                                     <Id>Id</Id>
                                 </Prxy>
@@ -205,26 +205,26 @@
                         <RmtInf>
                             <Strd>
                                 <Invcr>
-                                    <Nm>invoicer_name_1</Nm>
+                                    <Nm>invoicer_name_abafgsuya</Nm>
                                     <CtctDtls>
-                                        <Nm>invoicer_name_2</Nm>
+                                        <Nm>invoicer_name_abafgsuya</Nm>
                                     </CtctDtls>
                                 </Invcr>
                                 <Invcee>
-                                    <Nm>invoicee_name_1</Nm>
+                                    <Nm>invoicee_name_abafgsuya</Nm>
                                     <CtctDtls>
-                                        <Nm>invoicee_name_2</Nm>
+                                        <Nm>invoicee_name_abafgsuya</Nm>
                                     </CtctDtls>
                                 </Invcee>
                                 <TaxRmt>
                                     <Dbtr>
                                         <Authstn>
-                                            <Nm>debtor_name_1</Nm>
+                                            <Nm>debtor_name_abafgsuya</Nm>
                                         </Authstn>
                                     </Dbtr>
                                     <UltmtDbtr>
                                         <Authstn>
-                                            <Nm>debtor_name_2</Nm>
+                                            <Nm>debtor_name_abafgsuya</Nm>
                                         </Authstn>
                                     </UltmtDbtr>
                                 </TaxRmt>
@@ -235,15 +235,15 @@
                                         </CdOrPrtry>
                                     </Tp>
                                     <Grnshee>
-                                        <Nm>garnishee_name_1</Nm>
+                                        <Nm>garnishee_name_abafgsuya</Nm>
                                         <CtctDtls>
-                                            <Nm>garnishee_name_2</Nm>
+                                            <Nm>garnishee_name_abafgsuya</Nm>
                                         </CtctDtls>
                                     </Grnshee>
                                     <GrnshmtAdmstr>
-                                        <Nm>garnishment_administrator_name_1</Nm>
+                                        <Nm>garnishment_administrator_name_abafgsuya</Nm>
                                         <CtctDtls>
-                                            <Nm>garnishment_administrator_name_2</Nm>
+                                            <Nm>garnishment_administrator_name_abafgsuya</Nm>
                                         </CtctDtls>
                                     </GrnshmtAdmstr>
                                 </GrnshmtRmt>
@@ -251,17 +251,17 @@
                         </RmtInf>
                         <UltmtDbtr>
                             <Pty>
-                                <Nm>ultimate_debtor_name_1</Nm>
+                                <Nm>ultimate_debtor_name_abafgsuya</Nm>
                                 <CtctDtls>
-                                    <Nm>ultimate_debtor_name_2</Nm>
+                                    <Nm>ultimate_debtor_name_abafgsuya</Nm>
                                 </CtctDtls>
                             </Pty>
                         </UltmtDbtr>
                         <Dbtr>
                             <Pty>
-                                <Nm>debtor_name_3</Nm>
+                                <Nm>debtor_name_abafgsuya</Nm>
                                 <CtctDtls>
-                                    <Nm>debtor_name_4</Nm>
+                                    <Nm>debtor_name_abafgsuya</Nm>
                                 </CtctDtls>
                             </Pty>
                         </Dbtr>
@@ -269,50 +269,50 @@
                             <Id>
                                 <IBAN>IR00000000000000000000</IBAN>
                             </Id>
-                            <Nm>debtor_account_name_1</Nm>
+                            <Nm>debtor_account_name_abafgsuya</Nm>
                             <Prxy>
                                 <Id>Id</Id>
                             </Prxy>
                         </DbtrAcct>
                         <DbtrAgt>
                             <FinInstnId>
-                                <Nm>debtor_agent_name_3</Nm>
+                                <Nm>debtor_agent_name_abafgsuya</Nm>
                             </FinInstnId>
                             <BrnchId>
-                                <Nm>debtor_agent_name_4</Nm>
+                                <Nm>debtor_agent_name_abafgsuya</Nm>
                             </BrnchId>
                         </DbtrAgt>
                         <DbtrAgtAcct>
                             <Id>
                                 <IBAN>IR00000000000000000000</IBAN>
                             </Id>
-                            <Nm>debtor_agent_acc_name_1</Nm>
+                            <Nm>debtor_agent_acc_name_abafgsuya</Nm>
                             <Prxy>
                                 <Id>Id</Id>
                             </Prxy>
                         </DbtrAgtAcct>
                         <CdtrAgt>
                             <FinInstnId>
-                                <Nm>creditor_agent_name_1</Nm>
+                                <Nm>creditor_agent_name_abafgsuya</Nm>
                             </FinInstnId>
                             <BrnchId>
-                                <Nm>creditor_agent_name_2</Nm>
+                                <Nm>creditor_agent_name_abafgsuya</Nm>
                             </BrnchId>
                         </CdtrAgt>
                         <CdtrAgtAcct>
                             <Id>
                                 <IBAN>IR00000000000000000000</IBAN>
                             </Id>
-                            <Nm>creditor_agent_account_name_1</Nm>
+                            <Nm>creditor_agent_account_name_abafgsuya</Nm>
                             <Prxy>
                                 <Id>Id</Id>
                             </Prxy>
                         </CdtrAgtAcct>
                         <Cdtr>
                             <Pty>
-                                <Nm>creditor_name_1</Nm>
+                                <Nm>creditor_name_abafgsuya</Nm>
                                 <CtctDtls>
-                                    <Nm>creditor_name_2</Nm>
+                                    <Nm>creditor_name_abafgsuya</Nm>
                                 </CtctDtls>
                             </Pty>
                         </Cdtr>
@@ -320,16 +320,16 @@
                             <Id>
                                 <IBAN>IR00000000000000000000</IBAN>
                             </Id>
-                            <Nm>creditor_agent_account_name_2</Nm>
+                            <Nm>creditor_agent_account_name_abafgsuya</Nm>
                             <Prxy>
                                 <Id>Id</Id>
                             </Prxy>
                         </CdtrAcct>
                         <UltmtCdtr>
                             <Pty>
-                                <Nm>ultimate_creditor_name_1</Nm>
+                                <Nm>ultimate_creditor_name_abafgsuya</Nm>
                                 <CtctDtls>
-                                    <Nm>ultimate_creditor_name_2</Nm>
+                                    <Nm>ultimate_creditor_name_abafgsuya</Nm>
                                 </CtctDtls>
                             </Pty>
                         </UltmtCdtr>
