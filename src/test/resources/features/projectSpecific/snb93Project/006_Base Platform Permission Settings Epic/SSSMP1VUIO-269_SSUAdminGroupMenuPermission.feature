@@ -19,10 +19,8 @@ Feature: SSSMP1VUIO-269-Verify SSU Admin user
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     Then I see the following values in field-value pairs in Lists section
     | Expected Key                                   | Expected Value          |
-    | SNB Block Exclusion List                       |  Generic List           |
-    | SNB Block List                                 |  Generic List           |
-    And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Lists->Accuity"
+    | SSU Block Exclusion List                       |  Generic List           |
+    | SSU Block List                                 |  Generic List           |
 
     Examples:
 
