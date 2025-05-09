@@ -46,11 +46,8 @@
        | No match between the watchperson and the party involved | REASON_CODE         |
        | No concern after reviewing the provided information     | REASON_CODE         |
        | Others                                                  | REASON_CODE         |
-
      And I select value: "Others" from dropdown list with name: "REASON_CODE"
-     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
-     And I click radio button with label: "Stay on this alert"
-     And I click button with label: "Save"
+     And I add and save comment on the Reason and Comment page staying on the current Alert
      And I wait here for: "5" seconds
      And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
@@ -65,4 +62,4 @@
 
      Examples:
        | users | Action         | Comment          | AuditFromStatus     | AuditToStatus    | Reason | Domain             |
-       | admin | Release         | Autotest Comment | Release Requested    | Released         | Others | Payment Operations |
+       | admin | Release        | Autotest Comment | Release Requested   | Released         | Others | Payment Operations |
