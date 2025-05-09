@@ -4,6 +4,7 @@ import com.netreveal.pages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.*;
 import com.netreveal.support.pages.*;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 import io.qameta.allure.Step;
 
@@ -75,6 +76,28 @@ public class StepDefs {
     @When("^I open menu item: \"(.*)\"$")
     public void iOpenMenuItem(String pageName) {
         commonNetRevealPage = mainMenuPage.goToPage(pageName);
+    }
+
+    @When("^I open menu item \"(.*)\" and confirm the page name is: \"(.*)\"$")
+    public void iOpenMenuItemAndConfirmPageName(String menuItemPath, String pageName) {
+        // Initialize and navigate to the main menu
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.goToMainMenuSection();
+
+        // Navigate to the page using the menu item path
+        commonNetRevealPage = mainMenuPage.goToPage(menuItemPath);
+
+        // Confirm the page name
+        commonNetRevealPage.iSeePageWithName(pageName);
+    }
+
+    @When("I open menu item with following path:")
+    public void iOpenMenuItemWithFollowingPath(io.cucumber.datatable.DataTable dataTable) {
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> row : rows) {
+            String pathToMenuItem = row.get("PATH");
+            commonNetRevealPage = mainMenuPage.goToPage(pathToMenuItem);
+        }
     }
 
     @When("^I open menu item: \"(.*)\" - step \"(.*)\" active")
