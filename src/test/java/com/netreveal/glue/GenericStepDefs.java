@@ -1826,8 +1826,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             expectedPairsMap.put(expectedKey, expectedValue);
         }
 
-        System.out.println("Expected Pairs Map: " + expectedPairsMap);
-        System.out.println("Actual Pairs Map: " + actualPairs);
+        if (!actualPairs.equals(expectedPairsMap)) {
+            throw new AssertionError("Mismatch between actual and expected field-value pairs.\n"
+                    + "Expected: " + expectedPairsMap + "\nActual: " + actualPairs);
+        }
     }
 
     @Then("^I see following values in field$")
