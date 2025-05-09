@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.google.common.base.Splitter;
 import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.pages.menuItems.watchlistManager.Lists.ListsPage;
+import com.netreveal.pages.menuItems.watchlistManager.SendTestMessageWlmPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
@@ -23,11 +24,30 @@ public class WatchlistManagerStepDefs {
     private ListsPage listsPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private Utils utils = new Utils();
+    private SendTestMessageWlmPage sendTestMessageWlmPage;
 
     @When("^I change Data Source to \"(.*)\" on Ad Hoc Lookup Page$")
     public void iChangeDataSourceToOnAdHocLookupPage(String dataSource) {
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         adHocLookupPage.changeDataSourceTo(dataSource);
+    }
+
+    @When("^I change the data source on test message screen to \"([^\"]+)\"$")
+    public void iChangeTheDataSourceOnTestMessageScreenTo(String dataSource) {
+        sendTestMessageWlmPage = SendTestMessageWlmPage.initSendTestMessageWlmPage();
+        sendTestMessageWlmPage.selectDataSourceDropdown(dataSource);
+    }
+
+    @When("^I submit the test message wlm$")
+    public void iSubmitTheTestMessageWlm() {
+        sendTestMessageWlmPage = SendTestMessageWlmPage.initSendTestMessageWlmPage();
+        sendTestMessageWlmPage.clickSubmitButton();
+    }
+
+    @Then("I read and remember all of the parsed fields")
+    public void iReadAndRememberAllOfTheParsedFields() {
+        sendTestMessageWlmPage = SendTestMessageWlmPage.initSendTestMessageWlmPage();
+        sendTestMessageWlmPage.readAndRememberAllParsedFields();
     }
 
     @When("^I change Processing Group to \"(.*)\" on Ad Hoc Lookup Page$")

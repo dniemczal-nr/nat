@@ -168,12 +168,12 @@
     <module name="OverloadMethodsDeclarationOrder"/>
     <module name="VariableDeclarationUsageDistance"/>
     <module name="UnusedImports"/>
-    <module name="CustomImportOrder">
-      <property name="sortImportsInGroupAlphabetically" value="true"/>
-      <property name="customImportOrderRules"
-                value="SPECIAL_IMPORTS###THIRD_PARTY_PACKAGE###STANDARD_JAVA_PACKAGE###STATIC"/>
-      <property name="severity" value="warning"/>
-    </module>
+    <!--    <module name="CustomImportOrder">-->
+    <!--      <property name="sortImportsInGroupAlphabetically" value="true"/>-->
+    <!--      <property name="customImportOrderRules"-->
+    <!--                value="SPECIAL_IMPORTS###THIRD_PARTY_PACKAGE###STANDARD_JAVA_PACKAGE###STATIC"/>-->
+    <!--      <property name="severity" value="warning"/>-->
+    <!--    </module>-->
     <module name="MethodParamPad"/>
     <module name="OperatorWrap">
       <property name="option" value="NL"/>

@@ -1798,7 +1798,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I see the following values in field-value pairs in Lists section$")
     public void iSeeFollowingValuesInPairsForListsSection(List<Map<String, String>> expectedPairs) {
-        // Static CSS selector for the Lists section
         String cssSelector = "td.mainScreenTableCell[data-section-index='0']";
         String cssNameSelector = cssSelector + " tbody tr td.LIST_DEFINITION_NAME a";
         String cssTypeSelector = cssSelector + " tbody tr td.LIST_TYPE_COL";
@@ -1813,7 +1812,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new IllegalStateException("Mismatch between name and type elements count");
         }
 
-        // Map to store actual key-value pairs from the page
         Map<String, String> actualPairs = new HashMap<>();
         for (int i = 0; i < nameElements.size(); i++) {
             String key = nameElements.get(i).getText().trim();
@@ -1821,7 +1819,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             actualPairs.put(key, value);
         }
 
-        // Construct expected pairs map from the provided list
         Map<String, String> expectedPairsMap = new HashMap<>();
         for (Map<String, String> expectedPair : expectedPairs) {
             String expectedKey = expectedPair.get("Expected Key");
@@ -1829,7 +1826,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             expectedPairsMap.put(expectedKey, expectedValue);
         }
 
-        // Debugging output
         System.out.println("Expected Pairs Map: " + expectedPairsMap);
         System.out.println("Actual Pairs Map: " + actualPairs);
     }

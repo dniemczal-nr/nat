@@ -24,15 +24,79 @@ public class CommonDataHolder {
     private String secondAlertAssignee;
     private HashSet<Orgunit> orgunits;
     private String customers;
+    private String mtMessage;
+    private HashMap<String, String> parsedFields;
+    private String currentAlertId;
+    private String mxResponse;
+    private int setNumberOfSuccessfulBatches;
+    private boolean skipOutcome;
 
 
     private CommonDataHolder() {
         customerId = "";
         orgUnit = "";
+        customers = "";
         accounts = "";
         cusAccLink = "";
         numberOfMatchingReasons = 0;
-        customers = "";
+    }
+
+    public void setParsedFields(HashMap<String, String> parsedFields) {
+        logger.trace("Setting parsed fields to: %s".formatted(parsedFields));
+        this.parsedFields = parsedFields;
+    }
+
+    public HashMap<String, String> getParsedFields() {
+        return parsedFields;
+    }
+
+    public void setMtMessage(String mtMessage) {
+        this.mtMessage = mtMessage;
+    }
+
+    public String getMtMessage() {
+        logger.trace("Fetching mt message as: %s".formatted(mtMessage));
+        return mtMessage;
+    }
+
+    public String getFirstLevelResponseOutputQueueOne() {
+        if (orgUnit.equals("80007")) {
+            return Config.getCusRomOneQueueName();
+        }
+        return Config.getCusSloOneQueueName();
+    }
+
+    public void setCurrentAlertId(String alertIdFromAlertManagement) {
+        this.currentAlertId = alertIdFromAlertManagement;
+    }
+
+    public String getCurrentAlertId() {
+        return currentAlertId;
+    }
+
+    public void setMxResponse(String msgContaining) {
+        logger.info("Setting mx response to: %s".formatted(msgContaining));
+        this.mxResponse = msgContaining;
+    }
+
+    public String getMxResponse() {
+        return mxResponse;
+    }
+
+    public void setNumberOfSuccessfulBatches(int numberOfSuccessfulBatches) {
+        this.setNumberOfSuccessfulBatches = numberOfSuccessfulBatches;
+    }
+
+    public int getNumberOfSuccessfulBatches() {
+        return setNumberOfSuccessfulBatches;
+    }
+
+    public void setSkipOutcome(boolean skipOutcome) {
+        this.skipOutcome = skipOutcome;
+    }
+
+    public boolean isSkipOutcome() {
+        return skipOutcome;
     }
 
     public static CommonDataHolder getInstance() {
