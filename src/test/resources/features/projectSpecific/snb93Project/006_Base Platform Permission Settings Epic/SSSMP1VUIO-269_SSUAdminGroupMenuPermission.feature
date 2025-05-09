@@ -19,17 +19,8 @@ Feature: SSSMP1VUIO-269-Verify SSU Admin user
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     Then I see the following values in field-value pairs in Lists section
     | Expected Key                                   | Expected Value          |
-    | AML Monitoring Exclusion List-SARIE            |  Generic List           |
-    | AML Monitoring List - SARIE                    |  Generic List           |
-    | AML Monitoring List - SWIFT                    |  Generic List           |
-    | High Risk Countries List                       |  Generic List           |
-    | Internal BIC Codes List                        |  Generic List           |
-    | Internal Currency List                         |  Generic List           |
-    | Internal Keywords List                         |  Generic List           |
-    | OFAC Country List                              |  Generic List           |
-    | SNB Internal Exclusion List                    |  Generic List           |
-    | SNB Internal List                              |  Generic List           |
-    | Worldcheck SARIE Exclusion List                |  Generic List           |
+    | SNB Block Exclusion List                       |  Generic List           |
+    | SNB Block List                                 |  Generic List           |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Accuity"
 
