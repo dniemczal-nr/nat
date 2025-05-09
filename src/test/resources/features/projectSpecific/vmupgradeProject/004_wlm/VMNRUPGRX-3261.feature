@@ -73,16 +73,15 @@ Feature: [VMNRUPGRX-3261] Worldcheck List Import and Worldcheck List Manager Lis
     And I click on link with text: "WORLDCHECK"
     And I wait here for: "1" seconds
     Then I assert that the title of the page contains: "Worldcheck List Manager - Common List"
-    #When I click icon button with hint: "Edit Column"
-    #And I assert that the title of the page contains: "Worldcheck List Manager Edit Column"
-    #And I click element by id: "sys_wlm_section_EditAllColumnsList_sort0"
-    #Then I see value: "UID" in field: "sectionContent"
-    And I assert that I can see any element with text "UID"
+    When I click icon button with hint: "Edit Column"
+    And I assert that the title of the page contains: "Worldcheck List Manager Edit Column"
+    And I click element by id: "sys_wlm_section_EditAllColumnsList_sort0"
+    Then I assert that I can see any element with text "UID"
     And I see following headers in table in section
       | HEADER NAME                           | SECTION NAME                          |
-      | UID                                   | sort2140_HeaderRow                        |
-      | FIRST NAME                            | sort2140_HeaderRow                        |
-      | LAST NAME                             | sort2140_HeaderRow                        |
+      | UID                                   | sys_wlm_section_EditAllColumnsList_listTable                        |
+      | FIRST NAME                            | sys_wlm_section_EditAllColumnsList_listTable                       |
+      | LAST NAME                             | sys_wlm_section_EditAllColumnsList_listTable                        |
     And I see value: "FIRST NAME" in field: "sys_wlm_section_ListDataNew_listTable"
     And I see value: "LAST NAME" in field: "sectionContent"
     And I see value: "ALIASES" in field: "sectionContent"
