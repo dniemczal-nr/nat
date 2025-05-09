@@ -79,9 +79,9 @@ Feature: [VMNRUPGRX-3261] Worldcheck List Import and Worldcheck List Manager Lis
     Then I assert that I can see any element with text "UID"
     And I see following headers in table in section
       | HEADER NAME                           | SECTION NAME                          |
-      | UID                                   | sys_wlm_section_EditAllColumnsList_listTable                        |
-      | FIRST NAME                            | sys_wlm_section_EditAllColumnsList_listTable                       |
-      | LAST NAME                             | sys_wlm_section_EditAllColumnsList_listTable                        |
+      | UID                                   | ab-list-wrapper                        |
+      | FIRST NAME                            | ab-list-wrapper                       |
+      | LAST NAME                             | ab-list-wrapper                        |
     And I see value: "FIRST NAME" in field: "sys_wlm_section_ListDataNew_listTable"
     And I see value: "LAST NAME" in field: "sectionContent"
     And I see value: "ALIASES" in field: "sectionContent"
@@ -114,11 +114,15 @@ Feature: [VMNRUPGRX-3261] Worldcheck List Import and Worldcheck List Manager Lis
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     Then I assert that the title of the page contains: "Worldcheck List Manager - Select List"
     And I click element by id: "sys_wlm_section_leftbarsys_wlm_button_importLists1_spanicon"
+    Then I assert that the title of the page contains: "Worldcheck List Manager Import Lists"
+    #And I click browse button with id: "<choose_file>" and upload file: "<method>"
+    #And I click element by id: "sys_wlm_section_ListImport_WC__LIST_LOAD_METHOD"
+    And I click button with label: "Import Now"
     #And I upload Standard List with name "<list_name>" and choose load method "<method>" on Lists Page
     #Then I assert that WORLDCHECK WATCHLIST has already been imported after the last QA build
 
     Examples:
-      | user  | list_name | method  |
+      | user  | choose_file | method  |
       | test_live_risksysmgr | Worldcheck | Merge |
 
   #Scenario Outline: Perform a Worldcheck watchlist import through the batch server
