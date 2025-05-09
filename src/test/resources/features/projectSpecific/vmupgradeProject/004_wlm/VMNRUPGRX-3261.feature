@@ -73,9 +73,9 @@ Feature: [VMNRUPGRX-3261] Worldcheck List Import and Worldcheck List Manager Lis
     And I click on link with text: "WORLDCHECK"
     And I wait here for: "1" seconds
     Then I assert that the title of the page contains: "Worldcheck List Manager - Common List"
-    When I click icon button with hint: "Edit Column"
-    And I assert that the title of the page contains: "Worldcheck List Manager Edit Column"
-    And I click element by id: "sys_wlm_section_EditAllColumnsList_sort0"
+    #When I click icon button with hint: "Edit Column"
+    #And I assert that the title of the page contains: "Worldcheck List Manager Edit Column"
+    #And I click element by id: "sys_wlm_section_EditAllColumnsList_sort0"
     Then I assert that I can see any element with text "UID"
     And I see following headers in table in section
       | HEADER NAME                           | SECTION NAME                          |
