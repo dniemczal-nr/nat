@@ -6,6 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetailsPage> {
     DatabaseDataHandler databaseDataHandler;
@@ -55,9 +56,44 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
 
     public String getErrorTextFromField(String fieldName) {
         // has to be '=', because it returns few xpaths with use of 'Currency' fieldName
-        String xpath = String.format("//label[text()= '%s']//ancestor::span//following-sibling::span//span",
+        String xpath = String.format("//label[text()= \"%s\"]//ancestor::span//following-sibling::span//span",
                 fieldName);
-        return driver.findElement(By.xpath(xpath)).getAttribute("data-content");
+        String errorText = driver.findElement(By.xpath(xpath)).getAttribute("data-content");
+        if (errorText == null) {
+            // workaround, for field Date Account Opened, there 2 elements are found
+            xpath = String.format("(//label[text()= \"%s\"]//ancestor::span//following-sibling::span//span)[2]",
+                    fieldName);
+            errorText = driver.findElement(By.xpath(xpath)).getAttribute("data-content");
+        }
+        return errorText;
+    }
+
+    public void storeSelectedValueInDropdownInScenarioDataContainer(String dropdownName) {
+        String xpath = String.format("//select[contains(@name, '%s')]", dropdownName);
+        String value = new Select(driver.findElement(By.xpath(xpath))).getFirstSelectedOption().getText();
+        scenarioDataContainer.putValue(dropdownName, value);
+    }
+
+    public void storeValueInTextFieldInScenarioDataContainer(String fieldName) {
+        String xpath = String.format("//input[contains(@name, '%s')]", fieldName);
+        String value = driver.findElement(By.xpath(xpath)).getAttribute("value");
+        scenarioDataContainer.putValue(fieldName, value);
+    }
+
+    public void setValueFromScenarioContainerInDropdown(String dropdownName) {
+        String xpath = String.format("//select[contains(@name, '%s')]", dropdownName);
+        String value = scenarioDataContainer.getValue(dropdownName);
+        Select select = new Select(driver.findElement(By.xpath(xpath)));
+        select.selectByVisibleText(value);
+    }
+
+    public void setValueFromScenarioContainerInTextfield(String fieldName) {
+        String xpath = String.format("//input[contains(@name, '%s')]", fieldName);
+        String value = scenarioDataContainer.getValue(fieldName);
+        waits.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        element.clear();
+        element.sendKeys(value);
     }
 
     public void clickEditFirstCompletingActionButton() {

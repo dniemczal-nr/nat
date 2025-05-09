@@ -177,6 +177,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + "';", element);
     }
 
+    @When("^I enter value: \"([^\"]*)\" to text field: \"([^\"]*)\" if it is empty$")
+    public void iEnterValueToTextFieldIfItIsEmpty(String value, String fieldName) throws Throwable {
+        String xpath = String.format("//input[contains(@name, '%s')]", fieldName);
+        WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
+        if (element.getAttribute("value").equals("")) {
+            JavascriptExecutor executor = (JavascriptExecutor) driver;
+            executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
+                    .replace("\n", "\\n")
+                    .replace("\r", "\\r")
+                    + "';", element);
+        }
+    }
+
     @When("^I enter value: \"([^\"]*)\" to text field: \"([^\"]*)\" in popup section$")
     public void iEnterValueToPopUpTextField(String value, String fieldName) throws Throwable {
         WebElement section = utils.getPopupSectionByName("");
