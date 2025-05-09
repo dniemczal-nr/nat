@@ -107,6 +107,7 @@ public class MqHandler {
         }
         return latestMessageContaining;
     }
+
     public String getAlertId(String response) throws Exception {
         System.out.println("Response: " + response);
         int startIndex = response.indexOf("<identifier>");
@@ -198,26 +199,49 @@ public class MqHandler {
         connectionFactory.setQueueManager(queueManager);
         connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
 
-        Connection connection = connectionFactory.createConnection(userId, userPwd);
-        connection.start();
-        Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
-        Queue queue = session.createQueue(queueNm);
-        MessageConsumer consumer = session.createConsumer(queue);
+        try (
+                Connection connection = connectionFactory.createConnection(userId, userPwd);
+        ) {
+            connection.start();
+            try (
+                    Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+                    MessageConsumer consumer = session.createConsumer(session.createQueue(queueNm));
+            ) {
+                Message message;
+                String lastMessage = null;
 
-        Message message;
-        String lastMessage = null;
+                // Define timeout (in milliseconds)
+                long timeout = 8000; // 8 seconds
+                long startTime = System.currentTimeMillis();
+                long timeElapsed;
 
-        // Consume all messages and keep the last one
-        while ((message = consumer.receiveNoWait()) != null) {
-            if (message instanceof TextMessage) {
-                lastMessage = ((TextMessage) message).getText();
+                // First consume any existing messages
+                while ((message = consumer.receiveNoWait()) != null) {
+                    if (message instanceof TextMessage) {
+                        lastMessage = ((TextMessage) message).getText();
+                    }
+                }
+
+                // If no message was found or we want to wait for more recent messages
+                timeElapsed = System.currentTimeMillis() - startTime;
+                while (timeElapsed < timeout) {
+                    long remainingTime = timeout - timeElapsed;
+                    message = consumer.receive(remainingTime);
+
+                    if (message == null) {
+                        break; // No more messages within the timeout
+                    }
+
+                    if (message instanceof TextMessage) {
+                        lastMessage = ((TextMessage) message).getText();
+                    }
+
+                    // Update elapsed time
+                    timeElapsed = System.currentTimeMillis() - startTime;
+                }
+
+                return lastMessage;  // Return the last message received or null
             }
         }
-
-        consumer.close();
-        session.close();
-        connection.close();
-
-        return lastMessage;  // Last message read from the queue
     }
 }
