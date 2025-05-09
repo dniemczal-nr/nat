@@ -15,8 +15,7 @@ Feature: SNBV8-2018 - Sanction users should not perform any action on Ops WLM al
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value          |
-      | Date From       | 01/01/2000     |
-      | Alert Source    | Single Lookup  |
+      | Date From       | 01/05/2025     |
       | Alert Source    | <alert_source> |
       | Active/Inactive | Active         |
       | Status          | New            |
@@ -47,8 +46,7 @@ Feature: SNBV8-2018 - Sanction users should not perform any action on Ops WLM al
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value          |
-      | Date From       | 01/01/2000     |
-      | Alert Source    | Single Lookup  |
+      | Date From       | 01/05/2025     |
       | Alert Source    | <alert_source> |
       | Active/Inactive | Active         |
       | Status          | New            |
