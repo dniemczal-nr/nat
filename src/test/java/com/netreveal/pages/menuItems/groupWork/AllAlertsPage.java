@@ -106,7 +106,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
     private WebElement alertSearchResultsTableProcessing;
 
-    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
+    @FindBy(xpath = "//select[contains(@id,'SNB_WLM_AlertsSearch__DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
 
     @FindBy(xpath = "//input[contains(@title,'Type/Sub')]")
@@ -145,7 +145,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'CreatedBetween') and contains(@id,'FROM')]")
     private WebElement dateFrom;
 
-    @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
+    @FindBy(xpath = "//input[contains(@id,'AssignedTo')]")
     private WebElement assignedToField;
 
     @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
@@ -429,9 +429,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         if (value.equalsIgnoreCase("unassigned")) {
                             unassignedRadioButton.click();
                         } else if (value.equalsIgnoreCase("assigned")) {
-                            unassignedRadioButton.click();
+                            assignedRadioButton.click();
                         } else if (value.equalsIgnoreCase("all")) {
-                            unassignedRadioButton.click();
+                            allRadioButton.click();
                         } else {
                             logger.error("No such radio button for Assignment Status");
                         }
@@ -720,6 +720,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void assignToMe() {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", assignToMe);
         waits.waitForElementToBeClickableAndClick(assignToMe);
     }
 
