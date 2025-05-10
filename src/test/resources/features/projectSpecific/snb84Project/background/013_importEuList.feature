@@ -14,13 +14,13 @@ Feature: Watchlist Manager Standard List Rebuild indexes
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I wait here for: "1" seconds
-    And I click link with title: "List Name: AML Internal List"
+    And I click link with title: "List Name: <List>"
     And I wait here for: "1" seconds
     And I click element by id: "sys_wlm_section_ListData_StdListsys_wlm_button_StdList_Import8_spanicon"
     And I wait here for: "1" seconds
     And I click button with label: "Next"
     And I wait here for: "1" seconds
-    And I upload Standard List with name "EU_list_OOOOOOTB.txt" and choose load method "Merge" on Lists Page
+    And I upload Standard List with name "<List File>" and choose load method "Refresh" on Lists Page
     And I wait here for: "1" seconds
     And I click button with label: "Import"
     And I wait here for: "3" seconds
@@ -28,5 +28,5 @@ Feature: Watchlist Manager Standard List Rebuild indexes
     Then I assert that I can see any element with text "Importing Lists completed successfully"
 
     Examples:
-      | user  |
-      | admin |
+      | user  | List              | List File            |
+      | admin | AML Internal List | EU_list_OOOOOOTB.txt |
