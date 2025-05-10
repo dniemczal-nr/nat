@@ -1,7 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@RebuildEuListIndexes" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@PsBackground
-@SNBV8_workflowactions
+@Background
 @RebuildEuListIndexes
 
 Feature: Watchlist Manager Standard List Rebuild indexes
@@ -12,7 +11,7 @@ Feature: Watchlist Manager Standard List Rebuild indexes
   Scenario Outline: Watchlist Manager Standard List Rebuild indexes for "EU list"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+    And I open menu item: "Watchlist Manager->Lists->Lists"
     And I wait here for: "1" seconds
     And I click link with title: "List Name: AML Internal List"
     And I wait here for: "1" seconds
