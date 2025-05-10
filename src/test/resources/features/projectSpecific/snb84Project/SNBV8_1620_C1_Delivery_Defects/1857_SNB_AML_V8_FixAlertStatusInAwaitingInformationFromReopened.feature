@@ -15,7 +15,7 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
-      | Date From       | 28/04/2025 |
+      | Date From       | 01/05/2025 |
       | Active/Inactive | Active     |
       | Status          | New        |
     And I select the first not locked alert on All Alerts Page
@@ -111,7 +111,7 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
-      | Date From       | 28/04/2025 |
+      | Date From       | 01/05/2025 |
       | Active/Inactive | Active     |
       | Status          | New        |
     And I select the first not locked alert on All Alerts Page
@@ -207,7 +207,7 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value          |
-      | Date From       | 28/04/2025     |
+      | Date From       | 01/05/2025     |
       | Type/Sub Type   | Operations WLM |
       | Active/Inactive | Active         |
       | Status          | Reopened       |

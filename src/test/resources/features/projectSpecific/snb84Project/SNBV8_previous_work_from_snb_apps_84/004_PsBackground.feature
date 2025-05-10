@@ -18,7 +18,7 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
     And I am clearing search criteria on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value      |
-      | Date From         | 28/04/2025 |
+      | Date From         | 01/05/2025 |
       | Assignment Status | Unassigned |
       | Active/Inactive   | Active     |
       | Status            | New        |

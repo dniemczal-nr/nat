@@ -16,7 +16,7 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value           |
       | Type/Sub-Type     | Operations WLM  |
-      | Date From         | 28/04/2025      |
+      | Date From         | 01/05/2025      |
       | Assignment Status | Unassigned      |
       | Subject Name      | Chantal Laporte |
       | Active/Inactive   | Active          |
@@ -78,7 +78,7 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
     And I am clearing search criteria on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value          |
-      | Date From         | 28/04/2025     |
+      | Date From         | 01/05/2025     |
       | Assignment Status | Unassigned     |
       | Subject Name      | Brooke Holland |
       | Active/Inactive   | Active         |
@@ -121,7 +121,7 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
     And I am clearing search criteria on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value      |
-      | Date From         | 28/04/2025 |
+      | Date From         | 01/05/2025 |
       | Assignment Status | Unassigned |
       | Subject Name      | Iwo Pituła |
       | Active/Inactive   | Active     |

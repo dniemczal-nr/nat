@@ -15,7 +15,7 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value          |
-      | Date From       | 28/04/2025     |
+      | Date From       | 01/05/2025     |
       | Type/Sub Type   | Operations WLM |
       | Active/Inactive | Active         |
       | Status          | New            |
@@ -61,7 +61,7 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
-      | Date From       | 28/04/2025 |
+      | Date From       | 01/05/2025 |
       | Type/Sub Type   | SSU WLM    |
       | Active/Inactive | Active     |
       | Status          | New        |
@@ -108,7 +108,7 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
-      | Date From       | 28/04/2025 |
+      | Date From       | 01/05/2025 |
       | Type/Sub Type   | SSU WLM    |
       | Active/Inactive | Active     |
       | Status          | New        |

@@ -16,7 +16,7 @@ Feature: Generating alerts with status Closed
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value          |
       | Type/Sub-Type     | <type>         |
-      | Date From         | 28/04/2025     |
+      | Date From         | 01/05/2025     |
       | Active/Inactive   | Active         |
       | Status            | New            |
       | Assignment Status | Unassigned     |
@@ -57,7 +57,7 @@ Feature: Generating alerts with status Closed
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value          |
       | Type/Sub-Type     | <type>         |
-      | Date From         | 28/04/2025     |
+      | Date From         | 01/05/2025     |
       | Active/Inactive   | Active         |
       | Status            | New            |
       | Assignment Status | Unassigned     |

@@ -15,7 +15,7 @@ Feature: SNBV8-1900 - Fix Customer PEP status field on All Alerts Screen
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field               | value      |
-      | Date From           | 01/01/2000 |
+      | Date From           | 01/05/2025 |
       | Type/Sub Type       | WLM        |
     And I click element by id: "SNB_WLM_AlertsSearch__PEP_FLAG"
     And I select value: "Yes" from dropdown list with name: "PEP_FLAG"
