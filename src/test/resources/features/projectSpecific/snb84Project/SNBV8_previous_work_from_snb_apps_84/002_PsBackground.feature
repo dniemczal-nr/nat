@@ -10,18 +10,10 @@ Feature: SNB Workflow Actions - Sanctions WLM
     Given I open NetReveal Environment
 
   Scenario Outline: Escalate To Sanctions - WLMView
-    When I log into NetReveal as "opsinvestigator"
+  When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    #And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    #And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    #And I select value: "New" from dropdown list with name: "STATUS_ID"
-    #And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
-    #And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
-    #And I click button with label: "Search"
-    #And I select the first not locked alert on All Alerts Page
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value          |
       | Type/Sub-Type     | Operations WLM |
@@ -30,48 +22,51 @@ Feature: SNB Workflow Actions - Sanctions WLM
       | Active/Inactive   | Active         |
       | Status            | New            |
     And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
-    And I hove over Key Actions button
-    And I click button with label: "Assign"
-    And I enter value: "SNB*" to text field: "USER_NAME"
-    And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click element by id: "Search"
-    And I click on link with text: "SNB Ops Investigator Test User"
+    And I navigate to Alert Management on Alert Details Page
+    And I am getting Alert ID from main content on Alert Details Page
+    And I select key action "Request to Match" on Alert Details Page
+    And I enter value: "<assignToUser>" to text field: "USER_NAME"
+    And I select value: "<group>" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "SNB_EIM_AlertUserNameResults" in section id: "SNB_EIM_MatchingUserResults_2"
     And I add and save comment on the Reason and Comment page
-    And I hove over Key Actions button
-    And I click button with label: "Request to Match"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Match Requested" on Alert Details Page
-    And I logout
-    And I log into NetReveal as "opssupervisor"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
-    And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
-    And I click button with label: "Search"
-    And I select the first not locked alert on All Alerts Page
-    And I hove over Key Actions button
-    And I click button with label: "Assign"
-    And I enter value: "SNB*" to text field: "USER_NAME"
-    And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
-    And I click element by id: "Search"
-    And I click on link with text: "SNB Operations Supervisor Test User"
+    When I select key action "Assign" on Alert Details Page
+    And I search and select for "<assignedToUserToSearch>" user in "Operations Supervisory Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    When I click button with label: "Escalate To Sanctions"
-    And I enter value: "snb *" to text field: "USER_NAME"
-    And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I click element with label: "Select User: SNB Sanctions Investigator Test User"
-    When I enter value: "Test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_EIM_Comment"
-    And I click button with label: "Save"
+    And I navigate to Alert Management on Alert Details Page
+    Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
+    And I logout
 
     Examples:
-      | domain         | source        |
-      | Operations WLM | Single Lookup |
-      | Operations WLM | Real Time     |
+      | user            | assignedToUserToSearch     | assignedToUser                      | assignToUser | group                        | source        |
+      | opsinvestigator | SNB Operations Supervisor* | SNB Operations Supervisor Test User | System User  | Operations Supervisory Group | Single Lookup |
+
+
+  Scenario Outline: Escalating to sanctions
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I select key action "Escalate To Sanctions" on Alert Details Page
+    And I search and select for "SNB Sanctions Investigator*" user in "Sanctions Investigation Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I am clearing search criteria on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
+    Then I assert that icon "Go back to Alert" is not displayed on All Alerts Page
+    And I see text: "No records found" in : "dataTables_empty"
+
+    Examples:
+      | user          |
+      | opssupervisor |
+
+    #Examples:
+      #| domain         | source        |
+      #| Operations WLM | Single Lookup |
+      #| Operations WLM | Real Time     |
       #| Operations WLM | Single Lookup |
       #| Operations WLM | Real Time     |
       #| Operations WLM | Single Lookup |
