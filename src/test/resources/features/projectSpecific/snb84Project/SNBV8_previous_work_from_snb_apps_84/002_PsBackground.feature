@@ -19,7 +19,7 @@ Feature: SNB Workflow Actions - Sanctions WLM
     #And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     #And I select value: "New" from dropdown list with name: "STATUS_ID"
     #And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
+    #And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
     #And I click button with label: "Search"
     #And I select the first not locked alert on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
