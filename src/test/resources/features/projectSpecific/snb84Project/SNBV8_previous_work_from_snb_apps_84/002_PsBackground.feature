@@ -18,6 +18,8 @@ Feature: SNB Workflow Actions - Sanctions WLM
       | field             | value           |
       | Type/Sub-Type     | Operations WLM  |
       | Date From         | 01/05/2025      |
+      | Assignment Status | Unassigned      |
+      | Source            | <source>        |
       | Active/Inactive   | Active          |
       | Status            | New             |
     And I will remember First Available Alert Id on All Alerts Page
