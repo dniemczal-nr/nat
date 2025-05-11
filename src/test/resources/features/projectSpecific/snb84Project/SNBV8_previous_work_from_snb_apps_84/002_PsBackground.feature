@@ -15,13 +15,21 @@ Feature: SNB Workflow Actions - Sanctions WLM
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
+    #And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    #And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    #And I select value: "New" from dropdown list with name: "STATUS_ID"
+    #And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
     And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
-    And I click button with label: "Search"
-    And I select the first not locked alert on All Alerts Page
+    #And I click button with label: "Search"
+    #And I select the first not locked alert on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field             | value          |
+      | Type/Sub-Type     | Operations WLM |
+      | Date From         | 01/05/2025     |
+      | Assignment Status | Unassigned     |
+      | Active/Inactive   | Active         |
+      | Status            | New            |
+    And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Assign"
     And I enter value: "SNB*" to text field: "USER_NAME"
@@ -64,9 +72,9 @@ Feature: SNB Workflow Actions - Sanctions WLM
       | domain         | source        |
       | Operations WLM | Single Lookup |
       | Operations WLM | Real Time     |
-      | Operations WLM | Single Lookup |
-      | Operations WLM | Real Time     |
-      | Operations WLM | Single Lookup |
-      | Operations WLM | Real Time     |
+      #| Operations WLM | Single Lookup |
+      #| Operations WLM | Real Time     |
+      #| Operations WLM | Single Lookup |
+      #| Operations WLM | Real Time     |
       #| Operations WLM | Batch         |
       #| Operations WLM | Batch         |

@@ -4,7 +4,7 @@
 @SNBV8_workflowactions
 @ImportEuList
 
-Feature: Watchlist Manager Standard List Rebuild indexes
+Feature: Watchlist Manager Standard List Import Standard List
 
   Background:
     Given I open NetReveal Environment
@@ -28,5 +28,8 @@ Feature: Watchlist Manager Standard List Rebuild indexes
     Then I assert that I can see any element with text "Importing Lists completed successfully"
 
     Examples:
-      | user  | List              | List File            |
-      | admin | AML Internal List | EU_list_OOOOOOTB.txt |
+      | user  | List                    | List File                   |
+      | admin | AML Internal List       | AML_Internal_List.txt       |
+      | admin | SAMA Internal List      | SAMA_Internal_List.txt      |
+      | admin | SSU Internal List       | SSU_Internal_List.txt       |
+      | admin | Sanctions Internal List | Sanctions_Internal_List.txt |
