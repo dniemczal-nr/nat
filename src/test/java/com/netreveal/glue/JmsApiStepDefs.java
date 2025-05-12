@@ -21,7 +21,7 @@ import static com.google.common.truth.Truth.assertThat;
 public class JmsApiStepDefs {
 
     @When("I send xml RT messages via JMS API from file {string} and return {string} with {string}")
-    public void iSendXmlRtMessagesViaJMSApiFromFile(String messagesFileName, String OutputOneQueueName, String HitNoHit) {
+    public void iSendXmlRtMessagesViaJMSApiFromFilAndReturnWith(String messagesFileName, String OutputOneQueueName, String HitNoHit) {
         JMSContext context = null;
         String messages = readMessagesFromFile(messagesFileName);
         try {
