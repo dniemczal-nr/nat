@@ -7,6 +7,7 @@
 @WlmTfAlerts
 @06_Fail
 @QuickRegressionAlerts
+@Regression
 
 Feature: WLM - TF - 006 - Alert - Fail key action
 

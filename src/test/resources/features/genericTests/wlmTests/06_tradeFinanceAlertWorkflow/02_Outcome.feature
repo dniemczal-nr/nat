@@ -7,6 +7,7 @@
 @WlmTfAlerts
 @02_Outcome
 @QuickRegressionAlerts
+@Regression
 
 Feature: WLM - TF - 002 - Alert - Outcome
 

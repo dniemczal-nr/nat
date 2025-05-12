@@ -1932,6 +1932,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectRbiAlertKeyActionWlm(keyAction,reason);
     }
 
+    @When("I see reason {string} under {string} key action on {string} position on RBI Alert Details Page")
+    public void iSeeReasonUnderKeyActionNnPositioOnRbiAlertDetailsPage(String keyAction ,String reason ,String position) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.checkRbiAlertAndReasonKeyActionWlm(keyAction, reason, position);
+    }
+
     @When("I select key action {string} on Case Details Page")
     public void iSelectKeyActionOnCaseDetailsPage(String keyAction) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

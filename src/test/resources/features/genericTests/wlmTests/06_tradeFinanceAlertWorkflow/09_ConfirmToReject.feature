@@ -7,6 +7,7 @@
 @WlmTfAlerts
 @09_ConfirmToReject
 @QuickRegressionAlerts
+@Regression
 
 Feature: WLM - TF - 009 - Alert - Confirm to Reject key action
 

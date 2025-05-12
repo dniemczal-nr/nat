@@ -28,7 +28,7 @@ Feature: 003 - Smoke - Create one Alert each method
   Scenario Outline: Generate RT JMS Transaction Screening Alert
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    And I send xml RT messages via JMS API from file "./testFiles/templates/template.txt"
+    And I send xml RT messages via JMS API from file "./testFiles/templates/template.txt" and return "BAE.TRXSUSPECTACKQUEUE" with "HIT"
 
     Examples:
       | users     |

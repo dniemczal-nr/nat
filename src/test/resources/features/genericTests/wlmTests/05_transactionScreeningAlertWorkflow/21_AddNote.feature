@@ -8,6 +8,7 @@
 @21_AddNote
 @TESTAUTOAI-628
 @QuickRegressionAlerts
+@Regression
 
 Feature: WLM - TS - 021 - Alert - Add Note
 

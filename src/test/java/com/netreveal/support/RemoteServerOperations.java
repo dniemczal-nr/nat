@@ -104,7 +104,7 @@ public class RemoteServerOperations {
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(in))) {
                 String line;
                 while ((line = reader.readLine()) != null) {
-                    System.out.println(line);
+                    System.out.println("token is :" + line);
                     return line;
                 }
             }

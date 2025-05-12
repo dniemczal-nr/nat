@@ -7,6 +7,7 @@
 @WlmTfAlerts
 @05_RequestFail
 @QuickRegressionAlerts
+@Regression
 
 Feature: WLM - TF - 005 - Alert - Request Fail key action
 

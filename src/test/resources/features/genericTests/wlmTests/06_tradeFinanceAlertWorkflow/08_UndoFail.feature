@@ -7,6 +7,7 @@
 @WlmTfAlerts
 @08_UndoFail
 @QuickRegressionAlerts
+@Regression
 
 Feature: WLM - TF - 008 - Alert - Undo Fail key action
 

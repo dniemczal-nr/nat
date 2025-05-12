@@ -7,6 +7,7 @@
 @WlmTsAlerts
 @04_RequestFail
 @QuickRegressionAlerts
+@Regression
 
 Feature: WLM - TS - 004 - Alert - Request Fail action
 

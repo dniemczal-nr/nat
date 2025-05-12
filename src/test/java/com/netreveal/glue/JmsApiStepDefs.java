@@ -8,19 +8,22 @@ import com.ibm.msg.client.wmq.WMQConstants;
 
 import javax.jms.*;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.List;
-import java.util.stream.Collectors;
+import java.nio.file.Path;
+import java.util.LinkedList;
+import java.util.Objects;
+import java.util.Queue;
+
 
 import static com.google.common.truth.Truth.assertThat;
 
 public class JmsApiStepDefs {
 
-    @When("I send xml RT messages via JMS API from file {string}")
-    public void iSendXmlRtMessagesViaJMSApiFromFile(String messagesFileName) {
+    @When("I send xml RT messages via JMS API from file {string} and return {string} with {string}")
+    public void iSendXmlRtMessagesViaJMSApiFromFilAndReturnWith(String messagesFileName, String OutputOneQueueName, String HitNoHit) {
         JMSContext context = null;
-        List<String> messages = readMessagesFromFile(messagesFileName);
+        String messages = readMessagesFromFile(messagesFileName);
         try {
             // Factory setup
             JmsFactoryFactory factoryFactory = JmsFactoryFactory.getInstance(WMQConstants.WMQ_PROVIDER);
@@ -37,34 +40,54 @@ public class JmsApiStepDefs {
             context = connectionFactory.createContext(JMSContext.AUTO_ACKNOWLEDGE);
 
             // Define the queue
-            Queue inputQueue = context.createQueue("queue:///" + Config.getWlmImiCibInputQueueName());
-
-            Queue replyQueue = context.createQueue("queue://" + Config.getQManager() + "/" + Config.getWlmImiCibOutputOneQueueName());
+            javax.jms.Queue inputQueue = context.createQueue("queue:///" + Config.getWlmImiCibInputQueueName());
+            javax.jms.Queue replyQueue = context.createQueue("queue://" + Config.getQManager() + "/" + OutputOneQueueName);
 
             // Producer and message sending
             JMSProducer producer = context.createProducer();
 
-            for (String messageText : messages) {
-                // Create a new TextMessage
-                TextMessage message = context.createTextMessage(messageText);
+            // Create a new TextMessage
+            TextMessage message = context.createTextMessage(messages);
 
-                // Set the JMSReplyTo field to the reply queue
-                message.setJMSReplyTo(replyQueue);
+            // Set the JMSReplyTo field to the reply queue
+            message.setJMSReplyTo(replyQueue);
 
-                // Create a consumer for the reply queue
-                JMSConsumer consumer = context.createConsumer(replyQueue);
+            // Create a consumer for the reply queue
+            JMSConsumer consumer = context.createConsumer(replyQueue);
 
-                // Send the message
-                producer.send(inputQueue, message);
-                System.out.println("Sent message: " + messageText + " with JMSReplyTo set to " + replyQueue.getQueueName());
+            // Send the message
+            producer.send(inputQueue, message);
+            System.out.println("Sent message: " + messages + " with JMSReplyTo set to " + replyQueue.getQueueName());
 
-                // Receive the reply message
-                Message replyMessage = consumer.receive(5000); // Wait for up to 5 seconds for a reply
-                String replyText = ((TextMessage) replyMessage).getText();
-                System.out.println("Received reply: " + replyText);
+            // Receive the reply message
+            Queue<TextMessage> messageQueue = new LinkedList<>();
 
-                assertThat(containsHit(replyText)).isTrue();
+            Message msg;
+            while ((msg = consumer.receive(5000)) != null) {
+                if (msg instanceof TextMessage) {
+                    messageQueue.add((TextMessage) msg);
+                }
             }
+            String replyMessage = "";
+            if (!messageQueue.isEmpty()) {
+                TextMessage lastMessage = null;
+                for (TextMessage msgtemp : messageQueue) {
+                    lastMessage = msgtemp; // Keep updating to the last message
+                }
+                replyMessage = lastMessage.getText();
+                if (replyMessage != null) {
+                    System.out.println("Processing last received reply: " + replyMessage);
+                }
+            } else {
+                System.out.println("No messages received.");
+            }
+
+            if (Objects.equals(HitNoHit, "HIT")) {
+                assertThat(containsHit(replyMessage)).isTrue();
+            } else {
+                assertThat(containsNoHit(replyMessage)).isTrue();
+            }
+
 
         } catch (JMSException e) {
             e.printStackTrace();
@@ -77,21 +100,29 @@ public class JmsApiStepDefs {
 
     public static boolean containsHit(String jmsResponse) {
         try {
-            // Check if the message contains the target string
-            return jmsResponse.contains("message=\"HIT\"");
+            return jmsResponse.contains("message=\"HIT\"") || jmsResponse.contains("CDATA[HIT]") || jmsResponse.contains("#HIT");
         } catch (Exception e) {
             e.printStackTrace();
             return false;
         }
     }
 
-    private List<String> readMessagesFromFile(String filename) {
+    public static boolean containsNoHit(String jmsResponse) {
         try {
-            return Files.lines(Paths.get(filename))
-                    .collect(Collectors.toList());
+            // Check if the message contains the target string
+            return jmsResponse.contains("NOHIT");
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public String readMessagesFromFile(String filename) {
+        try {
+            return Files.readString(Path.of(filename), StandardCharsets.UTF_8);
         } catch (IOException e) {
             e.printStackTrace();
-            return List.of();
+            return "";
         }
     }
 }

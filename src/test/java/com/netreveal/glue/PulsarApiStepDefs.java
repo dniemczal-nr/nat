@@ -18,7 +18,7 @@ public class PulsarApiStepDefs {
         try {
             RemoteServerOperations remoteHost = new RemoteServerOperations();
 
-            String certFilePath = writeStringToTempFile(remoteHost.readCertForPulsarConsumer());;
+            String certFilePath = writeStringToTempFile(remoteHost.readCertForPulsarConsumer());
 
             // Read the entire message content from the file
             String messageContent = readMessagesFromFile(messagesFileName);
@@ -32,7 +32,6 @@ public class PulsarApiStepDefs {
             PulsarClient client = PulsarClient.builder()
                     .serviceUrl(Config.getPulsarServerHost())
                     .authentication(auth)
-                    .enableTls(true)
                     .tlsTrustCertsFilePath(certFilePath)
                     .allowTlsInsecureConnection(false)
                     .enableTlsHostnameVerification(false)
