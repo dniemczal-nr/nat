@@ -7,6 +7,7 @@
 @WlmTfAlerts
 @11_ConfirmToReport
 @QuickRegressionAlerts
+@Regression
 
 Feature: WLM - TF - 011 - Alert - Confirm to Report key action
 

@@ -7,6 +7,7 @@
 @WlmTsAlerts
 @08_ConfirmToReport
 @QuickRegressionAlerts
+@Regression
 
 Feature: WLM - TS - 007 - Alert - Confirm to Report action
 
