@@ -45,15 +45,3 @@ Examples:
       | opsinvestigator | opssupervisor | sanctinvestigator | sanctsupervisor | SNB Operations Superv* | Operations Supervisory Group | SNB Sanctions Invest* | Sanctions Investigation Group | SNB Sanctions Superv* | Sanctions Supervisory Group | Single Lookup |
       #| opsinvestigator | opssupervisor | sanctinvestigator | sanctsupervisor | SNB Operations Superv* | Operations Supervisory Group | SNB Sanctions Invest* | Sanctions Investigation Group | SNB Sanctions Superv* | Sanctions Supervisory Group | Real Time     |
       #| opsinvestigator | opssupervisor | sanctinvestigator | sanctsupervisor | SNB Operations Superv* | Operations Supervisory Group | SNB Sanctions Invest* | Sanctions Investigation Group | SNB Sanctions Superv* | Sanctions Supervisory Group | Batch         |
-
-
-    #Examples:
-      #| domain         | source        |
-      #| Operations WLM | Single Lookup |
-      #| Operations WLM | Real Time     |
-      #| Operations WLM | Single Lookup |
-      #| Operations WLM | Real Time     |
-      #| Operations WLM | Single Lookup |
-      #| Operations WLM | Real Time     |
-      #| Operations WLM | Batch         |
-      #| Operations WLM | Batch         |
