@@ -2,7 +2,7 @@
 
 @PsBackground
 @SNBV8_workflowactions
-@RebuildEuListIndexes
+@SNBV8_RebuildEuListIndexes
 
 Feature: Watchlist Manager Standard List Rebuild Indexes
 
