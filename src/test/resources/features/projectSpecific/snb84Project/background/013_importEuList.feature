@@ -2,7 +2,7 @@
 
 @PsBackground
 @SNBV8_workflowactions
-@ImportEuList
+@SNBV8_ImportEuList
 
 Feature: Watchlist Manager Standard List Import Standard List
 
