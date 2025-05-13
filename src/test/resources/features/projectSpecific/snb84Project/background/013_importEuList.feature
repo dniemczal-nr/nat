@@ -9,7 +9,7 @@ Feature: Watchlist Manager Standard List Import Standard List
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Watchlist Manager Standard List Rebuild indexes for "EU list"
+  Scenario Outline: Watchlist Manager Standard List Rebuild indexes for "<List>"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
