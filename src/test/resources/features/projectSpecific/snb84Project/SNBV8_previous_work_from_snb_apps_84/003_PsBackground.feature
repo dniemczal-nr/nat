@@ -195,7 +195,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I add and save comment on the Reason and Comment page
     When I hove over Key Actions button
     And I click button with label: "Request to Close"
-    And I select value: "SSU Investigation Group" from dropdown list with name: "GROUP_ID"
+    And I select value: "SSU Investigation Group*" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB SSU Investigator Test User"
     And I add and save comment on the Reason and Comment page
