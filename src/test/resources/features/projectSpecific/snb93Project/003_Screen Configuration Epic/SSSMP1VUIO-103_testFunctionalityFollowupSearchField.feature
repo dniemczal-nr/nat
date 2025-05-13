@@ -1,0 +1,205 @@
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-104 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+
+@Background
+
+@snb_apps_93
+@SSSMP1VUIO-103
+@snb_apps_93_1.3.0
+
+Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario: Check if the Follow-up flag is working and is reset when Request Information from No Response status is performed
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->Query Team Alert Search"
+    And I am providing and submitting a search criteria on Query Team Alerts:
+      | field                           | value         |
+      | Date From                       | 01/05/2009    |
+      | Active/Inactive                 | Active        |
+      | Information Requested?          | No            |
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Status" column with "New" value
+    And I open first Alert on Query Team Alerts Page
+    And I wait here for: "5" seconds
+    #Execute Assign action
+    And I select key action type: "Assign"
+    And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    #Execute Request Information action
+    And I select key action type: "Request Information"
+    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Information Requested"
+    #Change the Follow-up Flag value to "Y"
+    And I click element by id: "popup_null__SNB_WLM_AlertDetails_FollowUpFlag__SNB_WLM_FollowUp_Popup"
+    And And I select value: "Yes" from dropdown list name: "SNB_FOLLOW_UP_FLAG" in the popup with id: "SNB_WLM_FollowUp_Popup"
+    And I input text: "Inf_Req_FollowUp_Y" into comment field with id: "SNB_WLM_FollowUp_Popup__SNB_WLM_FollowUp_Comment" in popup with id: "SNB_WLM_FollowUp_Popup"
+    And I click element by id: "SNB_WLM_FollowUp_PopupSNB_WLM_FollowUp_Popup_Save0"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Set Follow-up Flag" is present on Alert Audit Log page
+    Then I assert that following reason: "Require follow-up with the customer" is present on Alert Audit Log page
+    Then I assert that following comment: "Inf_Req_FollowUp_Y" is present on Alert Audit Log page
+    Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    #Execute No Response action to have access to the Request Information action again
+    And I hove over Key Actions button
+    And I click button with label: "No Response"
+    And I add and save comment on the Reason and Comment page
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I assert that Alert status is "No Response"
+    And I see value: "Yes" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_FollowUpFlag "
+    #Execute Request Information action again to see if the flag will reset
+    And I select key action type: "Request Information"
+    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Information Requested"
+    And I see value: "No" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_FollowUpFlag "
+    Then I assert that following action: "Request Information" is present on Alert Audit Log page
+    Then I assert that following reason: "Follow-up flag auto reset" is present on Alert Audit Log page
+    Then I assert that following comment: "Follow-up flag auto reset" is present on Alert Audit Log page
+    Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+
+  Scenario: Check if the Follow-up flag is working and is reset when Request Information from Under Investigation status is performed
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->Query Team Alert Search"
+    And I am providing and submitting a search criteria on Query Team Alerts:
+      | field                           | value         |
+      | Date From                       | 01/05/2009    |
+      | Active/Inactive                 | Active        |
+      | Information Requested?          | No            |
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Status" column with "New" value
+    And I open first Alert on Query Team Alerts Page
+    And I wait here for: "5" seconds
+    #Execute Assign action
+    And I select key action type: "Assign"
+    And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    #Execute Request Information action
+    And I select key action type: "Request Information"
+    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Information Requested"
+    #Change the Follow-up Flag value to "Y"
+    And I click element by id: "popup_null__SNB_WLM_AlertDetails_FollowUpFlag__SNB_WLM_FollowUp_Popup"
+    And And I select value: "Yes" from dropdown list name: "SNB_FOLLOW_UP_FLAG" in the popup with id: "SNB_WLM_FollowUp_Popup"
+    And I input text: "Inf_Req_FollowUp_Y" into comment field with id: "SNB_WLM_FollowUp_Popup__SNB_WLM_FollowUp_Comment" in popup with id: "SNB_WLM_FollowUp_Popup"
+    And I click element by id: "SNB_WLM_FollowUp_PopupSNB_WLM_FollowUp_Popup_Save0"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Set Follow-up Flag" is present on Alert Audit Log page
+    Then I assert that following reason: "Require follow-up with the customer" is present on Alert Audit Log page
+    Then I assert that following comment: "Inf_Req_FollowUp_Y" is present on Alert Audit Log page
+    Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    #Execute Information Received action to have access to the Request Information action again
+    And I hove over Key Actions button
+    And I click button with label: "Information Received"
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I assert that Alert status is "Under Investigation"
+    And I see value: "Yes" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_FollowUpFlag "
+    #Execute Request Information action again to see if the flag will reset
+    And I select key action type: "Request Information"
+    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Information Requested"
+    And I see value: "No" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_FollowUpFlag "
+    Then I assert that following action: "Request Information" is present on Alert Audit Log page
+    Then I assert that following reason: "Follow-up flag auto reset" is present on Alert Audit Log page
+    Then I assert that following comment: "Follow-up flag auto reset" is present on Alert Audit Log page
+    Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+
+  Scenario: Check if the Follow-up flag is working and is reset when Request Information from Compliance Confirmation status is performed
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->Query Team Alert Search"
+    And I am providing and submitting a search criteria on Query Team Alerts:
+      | field                           | value         |
+      | Date From                       | 01/05/2009    |
+      | Active/Inactive                 | Active        |
+      | Information Requested?          | No            |
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Status" column with "New" value
+    And I open first Alert on Query Team Alerts Page
+    And I wait here for: "5" seconds
+    #Execute Assign action
+    And I select key action type: "Assign"
+    And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    #Execute Request Escalation action
+    And I select key action type: "Request Escalation"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Escalation Requested"
+    #Execute Escalate to Compliance action
+    And I select key action type: "Escalate to Compliance"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Compliance Confirmation"
+   #Execute Compliance Request Information action
+    And I select key action type: "Compliance Request Information"
+    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Information Requested"
+    #Change the Follow-up Flag value to "Y"
+    And I click element by id: "popup_null__SNB_WLM_AlertDetails_FollowUpFlag__SNB_WLM_FollowUp_Popup"
+    And And I select value: "Yes" from dropdown list name: "SNB_FOLLOW_UP_FLAG" in the popup with id: "SNB_WLM_FollowUp_Popup"
+    And I input text: "Inf_Req_FollowUp_Y" into comment field with id: "SNB_WLM_FollowUp_Popup__SNB_WLM_FollowUp_Comment" in popup with id: "SNB_WLM_FollowUp_Popup"
+    And I click element by id: "SNB_WLM_FollowUp_PopupSNB_WLM_FollowUp_Popup_Save0"
+    #And I click on tab with label: "Audit Log"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Set Follow-up Flag" is present on Alert Audit Log page
+    Then I assert that following reason: "Require follow-up with the customer" is present on Alert Audit Log page
+    Then I assert that following comment: "Inf_Req_FollowUp_Y" is present on Alert Audit Log page
+    Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    #Execute Compliance Information Received action to have access to the Compliance Request Information action again
+    And I hove over Key Actions button
+    And I click button with label: "Compliance Information Received"
+    And I add and save comment on the Reason and Comment page
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I assert that Alert status is "Compliance Confirmation"
+    And I see value: "Yes" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_FollowUpFlag "
+    #Execute Compliance Request Information action again to see if the flag will reset
+    And I select key action type: "Compliance Request Information"
+    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Information Requested"
+    And I see value: "No" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_FollowUpFlag "
+    Then I assert that following action: "Compliance Request Information" is present on Alert Audit Log page
+    Then I assert that following reason: "Follow-up flag auto reset" is present on Alert Audit Log page
+    Then I assert that following comment: "Follow-up flag auto reset" is present on Alert Audit Log page
+    Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
