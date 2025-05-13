@@ -4,7 +4,7 @@
 @SNBV8_workflowactions
 @SNBV8_ImportEuList
 
-Feature: Watchlist Manager Standard List Import Standard List
+Feature: Watchlist Manager Standard List Import
 
   Background:
     Given I open NetReveal Environment
