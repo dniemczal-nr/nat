@@ -18,11 +18,9 @@ Feature: Regression testing WLM
   Background:
     Given I open NetReveal Environment
 
-    # TO DO Divide file for DEV2 and QA
-
-  @Metro_Background
-    @MetroWLM_AddingValuesToStandardLists
-    @MetroBaseRegression_WLM_Action
+  @Metro_Background_QA
+    @MetroWLM_AddingValuesToStandardLists_QA
+    @MetroBaseRegression_WLM_Action_QA
   Scenario Outline: Adding values to standard lists if the list is empty
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -40,9 +38,9 @@ Feature: Regression testing WLM
       | admin | Standard Lists | Blocked Payment List         | ID:1,DATA_SOURCE_NAME:SourceA,MESSAGE_ID:MSG12345,AMOUNT:1000,CURRENCY:USD,TRAN_REF:TR123456,RELATED_TRAN_REF:RT123456,ORDERING_ACCOUNT:ACC123456789,ORDERING_BIC:BICUS33XXX,ORDERING_CNTRY:US,ORDERING_NAME:John Doe,ORDERING_NA:NA1,BENEFICIARY_ACCOUNT:ACC987654321,BENEFICIARY_BIC:BICGB22XXX,BENEFICIARY_CNTRY:GB,BENEFICIARY_NA:NA1,BENEFICIARY_NAME:Jane Smith,BLOCK_ACTION_COMMENT:Comment 1,TRANSACTION_ID:TX12345,ORDERING_PID:PID123456,ORDERING_NA_L1:Jeremiah Doe 789 Oak Drive Dallas,BENEFICIARY_NA_L1:Jezebel Doe 5 High Street Edinburgh,ORDERING_NA_L2:L2 info,BENEFICIARY_NA_L2:L2 info |
       | admin | Standard Lists | Vessel Associated Words List | ENTRY_ID:0001,VESSEL_ASSOCIATED_WORD:Test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
-  @Metro_Background
-    @MetroWLM_RebuildingIndexes
-    @MetroBaseRegression_WLM_Action
+  @Metro_Background_QA
+    @MetroWLM_RebuildingIndexes_QA
+    @MetroBaseRegression_WLM_Action_QA
   Scenario Outline: Rebuild indexes
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -62,7 +60,7 @@ Feature: Regression testing WLM
       | admin | Worldcheck     | WC APPLICABLE SOCA GROUP      |
       | admin | Worldcheck     | WC APPLICABLE SANCTIONS GROUP |
 
-  @MetroBaseRegression_WLM_Action
+  @MetroBaseRegression_WLM_Action_QA
   Scenario Outline: Confirmation that WLM configuration is loaded correctly - checks
     Then I assert that data source check "<checkName>" is active
 
@@ -90,7 +88,7 @@ Feature: Regression testing WLM
       | Full Subject Name and DOBS and CTRY against WC Appl SOCA  |
       | Full Subject Name and DOBS and CTRY against WC PEPs       |
 
-  @MetroBaseRegression_WLM_Action
+  @MetroBaseRegression_WLM_Action_QA
   Scenario Outline: Batchwatch
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -116,16 +114,14 @@ Feature: Regression testing WLM
     And I logout
 
     Examples:
-      | user  | dataSource | batchFileName         | dataSourceTransformer                | fieldSepChar |
+      | user  | dataSource | batchFileName            | dataSourceTransformer                | fieldSepChar |
       # Delta Subject Name and Country against WC SOE
-      | admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
+      | admin | Subject    | SubjectBWMBv9-938_QA.txt | Generic Separated Values Transformer | Pipe         |
       # 52_SWIFT_Country_iso
-      | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
+      | admin | SWIFT      | SWIFTBWMBv9-938_QA.txt   | Generic Separated Values Transformer | Pipe         |
 
-  @MetroBaseRegression_WLM_Action
-    @MetroBatchLoading
-    @MetroBatchLoading_WLM
-    @MetroBatchLoading_WLM_BaseRegression
+  @MetroBaseRegression_WLM_Action_QA
+    @MetroBatchLoading_WLM_BaseRegression_QA
   Scenario Outline: Batch Rescore
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
@@ -149,7 +145,7 @@ Feature: Regression testing WLM
       | directory |
       | MBv9-938  |
 
-  @MetroBaseRegression_WLM_Action
+  @MetroBaseRegression_WLM_Action_QA
   Scenario Outline: Generating alerts using Ad hoc lookup
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -163,24 +159,24 @@ Feature: Regression testing WLM
     Then I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
 
     Examples:
-      | data source | fields:values                                                                                        |
+      | data source | fields:values                                                                                    |
       # ASOP_remname_benname_50_na_59_na
       #| SWIFT       | 50_na_l1:Jeremiah Doe 789 Oak Drive Dallas,59_na:something,59_na_l1:Jezebel Doe 5 High Street Edinburgh,50_na:test,mti:103 |
       # 50_Il_na
-      | SWIFT       | 50_na:Test Auto                                                                                      |
+      | SWIFT       | 50_na:Test Auto                                                                                  |
       #  51_SWIFT_Country_iso
-      | SWIFT       | 51_iso2:AF                                                                                           |
+      | SWIFT       | 51_iso2:AF                                                                                       |
       # ASOP_benname_am_59_na_32_amount
       #| SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something                                        |
       # Delta Subject Name and Country against WC SIE
-      | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET                     |
+      | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET                 |
       # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
       # Data for DEV2
-      | Subject     | delta_record_flag:Y,subject_country:FRANCE,subject_name:Jean Louis BOURLANGES,subject_dob:13/07/1946 |
+      | Subject     | delta_record_flag:Y,subject_country:ITALY,subject_name:Antonino CORRITORE,subject_dob:04/08/1976 |
 
     # TO DO
 
-  @MetroBaseRegression_WLM_Action
+  @MetroBaseRegression_WLM_Action_QA
   Scenario Outline: Sending SWIFT messages
     When I send xml RT messages via REST API from file "<fileName>" and store Response Info
     And I assert that there is a hit or not hit "<response>" in response after sending WLM message
@@ -208,7 +204,7 @@ Feature: Regression testing WLM
 #      | SWIFT_na.txt          | HIT |
 #     | SWIFT_Vessel_na.txt   | HIT |
 
-  @MetroBaseRegression_WLM_Validation
+  @MetroBaseRegression_WLM_Validation_QA
   Scenario Outline: Unlocking customer when needed
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -228,8 +224,8 @@ Feature: Regression testing WLM
       # Delta Subject Name and DOB against InternalList
       | admin | 5   |
 
-  @MetroBaseRegression_WLM_Validation
-    @MetroBatchValidation
+  @MetroBaseRegression_WLM_Validation_QA
+    @MetroBatchValidation_QA
   Scenario Outline: Checking batch alerts generation
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -254,7 +250,7 @@ Feature: Regression testing WLM
       | admin | 5   |
 
 
-  @MetroBaseRegression_WLM_Validation
+  @MetroBaseRegression_WLM_Validation_QA
   Scenario Outline: Batchwatch - validation
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -267,8 +263,8 @@ Feature: Regression testing WLM
     Then I assert that there is at least one record for datasource "<dataSource>" in All Batches Alerts tab on All Screening Batches Page
 
     Examples:
-      | user  | dataSource | batchFileName         |
+      | user  | dataSource | batchFileName            |
       # Delta Subject Name and Country against WC SOE
-      | admin | Subject    | SubjectBWMBv9-938.txt |
+      | admin | Subject    | SubjectBWMBv9-938_QA.txt |
       # 52_SWIFT_Country_iso
-      | admin | SWIFT      | SWIFTBWMBv9-938.txt   |
+      | admin | SWIFT      | SWIFTBWMBv9-938_QA.txt   |

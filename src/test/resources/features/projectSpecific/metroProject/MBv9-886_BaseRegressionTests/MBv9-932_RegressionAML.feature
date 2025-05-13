@@ -17,6 +17,9 @@ Feature: Regression testing AML
   Background:
     Given I open NetReveal Environment
 
+    # NOTE on DEV2: Before running a batch loading data, make sure that partition for transactions
+    # are added. Otherwise it will be aquisition error.
+
   @MetroBaseRegression_AML_Action
     @MetroAML_Stage1
     @MetroBatchLoading_AML
