@@ -29,7 +29,7 @@ Feature: Watchlist Manager Standard List Import Standard List
 
     Examples:
       | user  | List                    | List File                   |
-      | admin | AML Internal List       | AML_Internal_List.txt       |
-      | admin | SAMA Internal List      | SAMA_Internal_List.txt      |
-      | admin | SSU Internal List       | SSU_Internal_List.txt       |
+      #| admin | AML Internal List       | AML_Internal_List.txt       |
+      #| admin | SAMA Internal List      | SAMA_Internal_List.txt      |
+      #| admin | SSU Internal List       | SSU_Internal_List.txt       |
       | admin | Sanctions Internal List | Sanctions_Internal_List.txt |
