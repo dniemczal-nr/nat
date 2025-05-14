@@ -44,13 +44,12 @@ Feature: Test for AML detection
   Scenario: Checking if ready_to_output flag is set for all detections from last smbd run
     Then I assert that ready_to_output flag is set to D for all records in last smdb run
 
-  Scenario Outline: Checking detections
-    Then I assert that alert is generated based on file "AmlDetection_<fileName>.csv"
+  Scenario: Checking alert generation - positive
+    Then I assert that alert is generated based on file AmlDetection_positive.csv
 
-    Examples:
-      | fileName |
-      | positive |
-      | negative |
+    # not ready
+  Scenario: Checking alert generation - negative
+    Then I assert that alert is not generated based on file AmlDetection_negative.csv
 
   Scenario: Checking if alert were generated with correct texts
     Then I assert that aml alerts have correct alert text

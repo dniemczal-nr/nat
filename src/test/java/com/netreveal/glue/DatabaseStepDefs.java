@@ -192,9 +192,14 @@ public class DatabaseStepDefs {
         }
     }
 
-    @Then("I assert that alert is generated based on file {string}")
-    public void iAssertThatAlertIsGeneratedBasedOnFile(String fileName) throws IOException {
-        databaseDataHandler.checkNumberOfGeneratedAlertsForSmbd(fileName);
+    @Then("I assert that alert is generated based on file AmlDetection_positive.csv")
+    public void iAssertThatAlertIsGeneratedBasedOnFileAmlDetectionPositiveCsv() throws IOException {
+        databaseDataHandler.checkNumberOfGeneratedAlertsForSmbdForPositiveScenarios();
+    }
+
+    @Then("I assert that alert is not generated based on file AmlDetection_negative.csv")
+    public void iAssertThatAlertIsGeneratedBasedOnFileAmlDetectionNegativeCsv() throws IOException {
+        databaseDataHandler.checkNumberOfGeneratedAlertsForSmbdForNegativeScenarios();
     }
 
     @Then("I assert that ready_to_output flag is set to D for all records in last smdb run")

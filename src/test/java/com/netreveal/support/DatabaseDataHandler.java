@@ -1086,9 +1086,9 @@ public class DatabaseDataHandler {
         String scenarioConcat = "%SS001%";
         String condition;
         if (Config.getAppHostName().contains("dev2")) {
-            condition = String.format("VIEW_ID LIKE '%s' AND check_name NOT LIKE '%s'", ootbCustomer, scenarioConcat);
+            condition = String.format("VIEW_ID LIKE '%s' AND check_name LIKE '%s'", ootbCustomer, scenarioConcat);
         } else {
-            condition = String.format("VIEW_ID LIKE '%s' AND check_name NOT LIKE '%s' "
+            condition = String.format("VIEW_ID LIKE '%s' AND check_name LIKE '%s' "
                     + "AND DETECTION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE", ootbCustomer, scenarioConcat,
                     getDateOfLastSmbdRun());
         }
@@ -1186,11 +1186,11 @@ public class DatabaseDataHandler {
     }
 
     //AML
-    public void checkNumberOfGeneratedAlertsForSmbd(String fileName) throws IOException {
+    public void checkNumberOfGeneratedAlertsForSmbdForNegativeScenarios() throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + fileName);
+                + File.separator + "AmlDetection_negative.csv");
 
         for (String[] dataRow : data) {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
@@ -1209,8 +1209,8 @@ public class DatabaseDataHandler {
             } else {
                 //Standard situation: Alert is generated for the desired scenario
                 numOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
-                        + "LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
-                        + "                AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
+                                + "LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
+                                + "                AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
                         customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier));
             }
 
@@ -1237,13 +1237,72 @@ public class DatabaseDataHandler {
         if (!errorMessages.isEmpty()) {
             String[] headerColumns = {"scenarioName", "scenarioVariant"};
             simpleSupport = new SimpleSupport();
-            if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
-                Assert.fail("No alerts found (ALERT_HEADER table): \n"
-                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+            Assert.fail("Alert found for negative cases (ALERT_HEADER table): \n"
+                    +  simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+        }
+    }
+
+    //AML
+    public void checkNumberOfGeneratedAlertsForSmbdForPositiveScenarios() throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "AmlDetection_positive.csv");
+
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
+            String firstReason = "%" + scenarioName + "%";
+            String customerSourceRefId = firstReason + scenarioVariant + "%";
+            String alertIdentifier = "A%";
+
+            // For DEV2 selecting by timestamp doesn't work correctly, here is workaround. Because dev2 is used for full
+            //build, using timestamp is not so relevant
+            int numOfAlertsWithDesiredCheck;
+            if (Config.getAppHostName().contains("dev2")) {
+                numOfAlertsWithDesiredCheck = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
+                                + "LIKE '%s' AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s' "
+                                + "AND FIRST_REASON LIKE '%s'",
+                        customerSourceRefId, alertIdentifier, firstReason));
             } else {
-                Assert.fail("Alert found for negative cases (ALERT_HEADER table): \n"
-                        +  simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+                //Standard situation: Alert is generated for the desired scenario
+                numOfAlertsWithDesiredCheck = getNumberOfRowsInTable("ALERT_HEADER",
+                        String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
+                                        + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s' "
+                                        + "AND FIRST_REASON LIKE '%s'", customerSourceRefId, getDateOfLastSmbdRun(),
+                                alertIdentifier, firstReason));
             }
+
+            String errorReason = "";
+            // Scenario: Alert is not generated for a given check
+            if (numOfAlertsWithDesiredCheck < 1) {
+                // Checking if alert is generated for a different check
+                String conditionForAlert = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
+                                + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
+                        customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier);
+                int numOfAlertsWithDifferentChecks = getNumberOfRowsInTable("ALERT_HEADER", conditionForAlert);
+                // if no, we add it to error table
+                if (numOfAlertsWithDifferentChecks == 0) {
+                    errorReason = "AML Alert have not been generated at all for this customer";
+                    errorMessages.add(new String[]{scenarioName, scenarioVariant, errorReason});
+                } else {
+                    // if yes, we check if our check is included in alert_reasons table
+                    int numOfReasonsWithDesiredCheckInAlertReasonsTable = getNumberOfRowsInTable("ALERT_REASONS",
+                            String.format("ALERT_KEY = (SELECT ALERT_KEY FROM ALERT_HEADER WHERE %s) "
+                                    + "AND REASON_NAME LIKE '%s'", conditionForAlert, firstReason));
+                    // if no, we add it to error table
+                    if (numOfReasonsWithDesiredCheckInAlertReasonsTable < 1) {
+                        errorReason = "Generated alert doesn't return a hit for this check";
+                        errorMessages.add(new String[]{scenarioName, scenarioVariant, errorReason});
+                    }
+                }
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"scenarioName", "scenarioVariant", "errorReason"};
+            simpleSupport = new SimpleSupport();
+            Assert.fail("No alerts found (ALERT_HEADER table): \n"
+                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }
     }
 
