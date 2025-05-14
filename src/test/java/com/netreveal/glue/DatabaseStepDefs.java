@@ -156,6 +156,8 @@ public class DatabaseStepDefs {
         boolean isFinished = signals == previousSignals + signalsIncrement;
         for (int i = 0; i < seconds && !isFinished; i += 30) {
             waits.waitForSeconds("30");
+            databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler(); // This part is getting re-initialized
+            // Because the database connection is closed after each query
             signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
             isFinished = signals == previousSignals + signalsIncrement;
         }
