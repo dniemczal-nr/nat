@@ -1220,9 +1220,9 @@ public class DatabaseDataHandler {
             };
             //Alert is generated for negative scenario
             if (numOfAlerts >= 1 && scenarioVariant.contains("N")) {
+                
                 // if alert is generated for the same scenario i.e. SSOO1 cust with SS001 scenario,
                 // we add it to error table
-
                 if (getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' "
                                 + "AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
                                 + "                AND SOURCE_SYSTEM = 'SM' AND FIRST_REASON NOT LIKE '%s'",
