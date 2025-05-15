@@ -183,6 +183,8 @@ public class Config {
         return getProperty(sProjectName);
     }
 
+    public static final String sDBConnectionString = "dbConnectionString";
+
     public static String getDBConnectString() {
         return getProperty(sDBConnectionString);
     }
