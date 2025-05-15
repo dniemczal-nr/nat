@@ -6840,6 +6840,12 @@ public class StepDefs {
         assertThat(alertDetailsPage.getCssAlertStatus()).contains(status);
     }
 
+    @Then("^I assert that the alert status is \"(.*)\" on the Securities Alert Details screen$")
+    public void iAssertThatTheAlertStatusIsOnTheSecuritiesAlertDetailsScreen(String status) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getSecuritiesAlertStatus()).contains(status);
+    }
+
     @Then("^I assert that latest entry in the Audit Log contains the following data on the CSS Alert Details screen:$")
     public void iAssertThatLatestEntryInTheAuditLogContainsTheFollowingDataOnTheCssAlertDetailsScreen(
             DataTable dataTable) {

@@ -462,6 +462,10 @@ public class LoginHelper {
             case "tss sepa all level investigator":
                 loginPage.loginToNetReveal(Config.getUserDataTssSepaAllLevelInvestigatorUsername());
                 break;
+                // User is missing in DB / OTHER
+            case "l3 securities investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL3SecuritiesInvesigatorUsername());
+                break;
                 //   CSS user roles
             case "l1 css investigator":
                 loginPage.loginToNetReveal(Config.getUserDataL1CssInvesigatorUsername());
