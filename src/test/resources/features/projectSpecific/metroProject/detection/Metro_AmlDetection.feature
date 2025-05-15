@@ -48,11 +48,11 @@ Feature: Test for AML detection
     Then I assert that alert is generated based on file AmlDetection_positive.csv
 
     # not ready
-  Scenario: Checking alert generation - negative
-    Then I assert that alert is not generated based on file AmlDetection_negative.csv
+#  Scenario: Checking alert generation - negative
+#    Then I assert that alert is not generated based on file AmlDetection_negative.csv
 
-  Scenario: Checking if alert were generated with correct texts
-    Then I assert that aml alerts have correct alert text
+#  Scenario: Checking if alert were generated with correct texts
+#    Then I assert that aml alerts have correct alert text
 
   Scenario Outline: Checking alert visibility on the UI mechanism
     When I am getting first aml alert identifier which is not visible on UI

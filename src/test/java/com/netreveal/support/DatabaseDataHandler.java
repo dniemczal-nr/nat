@@ -87,10 +87,10 @@ public class DatabaseDataHandler {
 
     //AML
     public int getNumberOfSmbdDetections() {
-        // For DEV2 selecting by timestamp doesn't work correctly, here is workaround. Because dev2 is used for full
+        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
         //build, using timestamp is not so relevant
         String condition;
-        if (Config.getAppHostName().contains("dev2")) {
+        if (Config.getAppHostName().contains("dev")) {
             condition = "1=1";
         } else {
             condition = "DETECTION_TIMESTAMP BETWEEN (\"\n"
@@ -355,8 +355,8 @@ public class DatabaseDataHandler {
 
     //WLM
     public int checkIfGivenDataSourceCheckExistInDbAndItIsActive(String checkName) {
-        return getNumberOfRowsInTable("CHECK_DEFINITION", String.format("IS_DELETED=0 AND ACTIVE = -2 \"\n"
-                + "AND CHECK_NAME = '%s'\\n", checkName));
+        return getNumberOfRowsInTable("CHECK_DEFINITION", String.format("IS_DELETED=0 AND ACTIVE = -2"
+                + " AND CHECK_NAME = '%s'", checkName));
     }
 
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
@@ -630,10 +630,10 @@ public class DatabaseDataHandler {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String txnId = "%" + scenarioName + "%" + scenarioVariant + "%";
-            // For DEV2 selecting by timestamp doesn't work correctly, here is workaround. Because dev2 is used for full
+            // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
             //build, using timestamp is not so relevant
             String condition;
-            if (Config.getAppHostName().contains("dev2")) {
+            if (Config.getAppHostName().contains("dev")) {
                 condition = String.format("v.source_txn_unique_id like '%s'", txnId);
             } else {
                 condition = String.format("v.source_txn_unique_id like '%s' and tt.last_updated_timestamp between "
@@ -659,10 +659,10 @@ public class DatabaseDataHandler {
 
     //AML
     public boolean hasTransactionForSs001ScenarioProperAmount(String ootbCustomer) {
-        // For DEV2 selecting by timestamp doesn't work correctly, here is workaround. Because dev2 is used for full
+        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
         //build, using timestamp is not so relevant
         String condition;
-        if (Config.getAppHostName().contains("dev2")) {
+        if (Config.getAppHostName().contains("dev")) {
             condition = String.format("v.primary_customer_id='%s' and tt.instrument in ('CASH') "
                     + "and v.credit_debit_code='Credit'", ootbCustomer);
         } else {
@@ -1081,11 +1081,11 @@ public class DatabaseDataHandler {
 
     //AML
     public boolean checkDetectionsAmountForSs001ScenariosNegative(String ootbCustomer) {
-        // For DEV2 selecting by timestamp doesn't work correctly, here is workaround. Because dev2 is used for full
+        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
         //build, using timestamp is not so relevant
         String scenarioConcat = "%SS001%";
         String condition;
-        if (Config.getAppHostName().contains("dev2")) {
+        if (Config.getAppHostName().contains("dev")) {
             condition = String.format("VIEW_ID LIKE '%s' AND check_name LIKE '%s'", ootbCustomer, scenarioConcat);
         } else {
             condition = String.format("VIEW_ID LIKE '%s' AND check_name LIKE '%s' "
@@ -1107,10 +1107,10 @@ public class DatabaseDataHandler {
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String checkNameCond = "%" + scenarioName + "%";
             String viewIdCond = checkNameCond + scenarioVariant + "%";
-            // For DEV2 selecting by timestamp doesn't work correctly, here is workaround. Because dev2 is used for full
+            // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
             //build, using timestamp is not so relevant
             int numberOfDetections;
-            if (Config.getAppHostName().contains("dev2")) {
+            if (Config.getAppHostName().contains("dev")) {
                 numberOfDetections = getNumberOfRowsInTable("SMBD_DETECTION", String.format(""
                         + "VIEW_ID LIKE '%s'\n"
                         + "  AND check_name LIKE '%s'\n", viewIdCond, checkNameCond));
@@ -1149,10 +1149,10 @@ public class DatabaseDataHandler {
             String scenarioName, String scenarioVariant) {
         String firstReason = "%" + scenarioName + "%";
         String customerSourceRefId =  firstReason + scenarioVariant + "%";
-        // For DEV2 selecting by timestamp doesn't work correctly, here is workaround. Because dev2 is used for full
+        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
         //build, using timestamp is not so relevant
         String condition;
-        if (Config.getAppHostName().contains("dev2")) {
+        if (Config.getAppHostName().contains("dev")) {
             condition = String.format("FIRST_REASON LIKE '%s' "
                     + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'", firstReason, customerSourceRefId);
         } else {
@@ -1167,11 +1167,11 @@ public class DatabaseDataHandler {
 
     //AML
     public boolean isReadyToOutputFlagSetToDForAllRecordsInLastSmbdRun() {
-        // For DEV2 selecting by timestamp doesn't work correctly, here is workaround. Because dev2 is used for full
+        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
         //build, using timestamp is not so relevant
         int numOfAllDetections;
         int numOfAllDetectionsWithD;
-        if (Config.getAppHostName().contains("dev2")) {
+        if (Config.getAppHostName().contains("dev")) {
             numOfAllDetections = getNumberOfRowsInTable("SMBD_DETECTION", "1=1");
             numOfAllDetectionsWithD = getNumberOfRowsInTable("SMBD_DETECTION",
                     "READY_TO_OUTPUT = 'D'");
@@ -1199,10 +1199,10 @@ public class DatabaseDataHandler {
             String customerSourceRefId =  firstReason + scenarioVariant + "%";
             String alertIdentifier = "A%";
 
-            // For DEV2 selecting by timestamp doesn't work correctly, here is workaround. Because dev2 is used for full
+            // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
             //build, using timestamp is not so relevant
             int numOfAlerts;
-            if (Config.getAppHostName().contains("dev2")) {
+            if (Config.getAppHostName().contains("dev")) {
                 numOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
                                 + "LIKE '%s' AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
                         customerSourceRefId, alertIdentifier));
@@ -1256,10 +1256,10 @@ public class DatabaseDataHandler {
             String customerSourceRefId = firstReason + scenarioVariant + "%";
             String alertIdentifier = "A%";
 
-            // For DEV2 selecting by timestamp doesn't work correctly, here is workaround. Because dev2 is used for full
+            // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
             //build, using timestamp is not so relevant
             int numOfAlertsWithDesiredCheck;
-            if (Config.getAppHostName().contains("dev2")) {
+            if (Config.getAppHostName().contains("dev")) {
                 numOfAlertsWithDesiredCheck = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
                                 + "LIKE '%s' AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s' "
                                 + "AND FIRST_REASON LIKE '%s'",

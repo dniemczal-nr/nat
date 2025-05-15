@@ -62,6 +62,7 @@ Feature: Regression testing WLM
       | admin | Worldcheck     | WC APPLICABLE SANCTIONS GROUP |
 
   @MetroBaseRegression_WLM_Action_DEV2
+    @MetroBaseRegression_WLM_CheckValidation_DEV2
   Scenario Outline: Confirmation that WLM configuration is loaded correctly - checks
     Then I assert that data source check "<checkName>" is active
 
@@ -167,11 +168,10 @@ Feature: Regression testing WLM
       #  51_SWIFT_Country_iso
       | SWIFT       | 51_iso2:AF                                                                                           |
       # ASOP_benname_am_59_na_32_amount
-      #| SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something                                        |
+      | SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something                  |
       # Delta Subject Name and Country against WC SIE
       | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET                     |
       # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
-      # Data for DEV2
       | Subject     | delta_record_flag:Y,subject_country:FRANCE,subject_name:Jean Louis BOURLANGES,subject_dob:13/07/1946 |
 
     # TO DO
@@ -264,3 +264,4 @@ Feature: Regression testing WLM
       | admin | Subject    | SubjectBWMBv9-938_DEV2.txt |
       # 52_SWIFT_Country_iso
       | admin | SWIFT      | SWIFTBWMBv9-938_DEV2.txt   |
+
