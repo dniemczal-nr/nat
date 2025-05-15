@@ -3217,7 +3217,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
         utils.waitForElementVisibility(By.xpath(xpath));
-
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String value;
