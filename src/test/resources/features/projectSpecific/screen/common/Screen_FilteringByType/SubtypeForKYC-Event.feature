@@ -2,7 +2,6 @@
 @screen
 @P2
 @Screen_FilteringByType/SubtypeForKYC-Event
-@MStag
 Feature: [DNBPLATMIG-6667] Incorrect filtering by Type/Subtype for KYC-Event domains - All Alerts and My Alerts screens
 
   Background:
