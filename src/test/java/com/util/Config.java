@@ -843,6 +843,11 @@ public class Config {
         return getProperty(sUserDataL3TssFraudInvestigatorFiRoleUsername, false);
     }
 
+    //Securities user roles
+    public static String getUserDataL3SecuritiesInvesigatorUsername() {
+        return getProperty(sUserDataL3SecuritiesInvestigatorUsername, false);
+    }
+
     //CSS user roles
     public static String getUserDataL1CssInvesigatorUsername() {
         return getProperty(sUserDataL1CssInvestigatorUsername, false);

@@ -519,6 +519,10 @@ public class Constants {
     public static final String sUserDataL3TssFraudInvestigatorFiRoleUsername =
             "userDataL3TssFraudInvestigatorFiRoleUsername";
 
+    //Secutities user roles
+    public static final String sUserDataL3SecuritiesInvestigatorUsername =
+            "userDataL3SecuritiesInvestigatorUsername";
+
     //CSS user roles
     public static final String sUserDataL1CssInvestigatorUsername =
             "userDataL1CssInvestigatorUsername";

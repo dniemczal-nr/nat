@@ -91,6 +91,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//textarea[contains(@id, '_EIM_Comment')]")
     private WebElement commentInputEim;
 
+    @FindBy(xpath = "//textarea[contains(@id, '_NORDWLMSec_Comment')]")
+    private WebElement commentInputSecurities;
+
     @FindBy(xpath = "//input[contains(@id, 'checkbox_WLM__Reason')]")
     private WebElement onPepListCheckbox;
 
@@ -105,6 +108,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     @FindBy(xpath = "//a[contains(@id, 'Actions_EimInt_v47_1tab')]")
     private WebElement cssAlertStatus;
+
+    @FindBy(xpath = "//a[contains(@id, 'Actions_EimInt_v47tab')]")
+    private WebElement securitiesAlertStatus;
 
     @FindBy(xpath = "//label[contains(text(), 'Stay')]")
     private WebElement stayOnTheAlertCheckbox;
@@ -199,6 +205,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 break;
             case "WLM__BatchAlertDetails_Swift_EimInt_v46":
             case "NORDWLM__CSSBatchAlertDetails":
+            case "NORDWLM__SecBatchAlertDetails":
                 alertDetailsPage = AlertDetailsWlmSwiftBatchPage.initAlertDetailsWlmSwiftBatchPage();
                 break;
             case "AMLNORD__iAlertDetails_SM_v45":
@@ -217,9 +224,12 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             case "WLM__SelectReasonAndComment_Edit":
             case "WLM__SelectReasonCommentFlags":
             case "NORDWLM_CSSSelectReasonAndComment_ConfirmEmail":
+            case "NORDWLM_SecSelectReasonAndComment_ConfirmEmail":
             case "WLM__SelectReasonAndComment_GetNext":
             case "NORDWLM_CSSSelectReasonMandatoryAndCommentMandatory":
+            case "NORDWLM_SecSelectReasonMandatoryAndCommentMandatory":
             case "NORDWLM_CSSSelectReasonMandatoryAndCommentMandatory_GetNext":
+            case "NORDWLM_SecSelectReasonMandatoryAndCommentMandatory_GetNext":
             case "EIM_Alert_Assign":
             case "WLMCSS__AlertSearch":
                 alertDetailsPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
@@ -488,6 +498,12 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 commentInputEim.clear();
                 commentInputEim.sendKeys("Autotest comment");
                 break;
+            case "Securities save":
+                waits.waitForElementVisibility(actionCommentSectionTitle);
+                waits.waitForElementToBeClickableAndClick(commentInputSecurities);
+                commentInputSecurities.clear();
+                commentInputSecurities.sendKeys("Autotest comment");
+                break;
             case "Comment with list choice":
                 waits.waitForElementVisibility(actionCommentSectionTitle);
                 waits.waitForElementToBeClickableAndClick(onPepListCheckbox);
@@ -540,6 +556,11 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public String getCssAlertStatus() {
         waits.waitForElementVisibility(cssAlertStatus);
         return cssAlertStatus.getText();
+    }
+
+    public String getSecuritiesAlertStatus() {
+        waits.waitForElementVisibility(securitiesAlertStatus);
+        return securitiesAlertStatus.getText();
     }
 
     public boolean statusesInAuditLogs(String action, String statusBefore, String statusAfter) {
