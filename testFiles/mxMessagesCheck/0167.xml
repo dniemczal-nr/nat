@@ -10,6 +10,15 @@
     </EimHdr>
     <AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.04">
         <CharSet>UTF-8</CharSet>
+        <Rltd>
+            <To>
+                <OrgId>
+                    <CtctDtls>
+                        <Nm>related_receiver_contact_details_name_msg1S</Nm>
+                    </CtctDtls>
+                </OrgId>
+            </To>
+        </Rltd>
         <Fr>
             <OrgId>
                 <Nm>sender_name_abafgsuya</Nm>

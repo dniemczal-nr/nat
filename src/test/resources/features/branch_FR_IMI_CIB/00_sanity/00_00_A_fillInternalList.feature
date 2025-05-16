@@ -15,7 +15,7 @@ Feature: 00 A WLM Import Internal lists
 
     Examples:
       | ListFile                                              | RemoteDirectory                                           |
-#      | ArmementConstrolList.txt                              | ???                                                       |
+      | ArmementConstrolList.txt                              | Armament Control list@default                             |
       | Bad_Guys_Amsterdam.txt                                | Bad_Guys_Amsterdam@default                                |
       | Bad_Guys_Dublin.txt                                   | Bad_Guys_Dublin@default                                   |
       | Bad_Guys_Frankfurt.txt                                | Bad_Guys_Frankfurt@default                                |
@@ -26,23 +26,20 @@ Feature: 00 A WLM Import Internal lists
       | Bad_Guys_Warsaw.txt                                   | Bad_Guys_Warsaw@default                                   |
       | Bad_Guys_all_Intesasanpaolo.txt                       | Bad_Guys_all_IntesaSanpaolo@default                       |
       | Bad_Guys_custom_IntesaSanPaolo.txt                    | Bad_Guys_custom_IntesaSanPaolo@default                    |
-#      | Cuba non USD Intesasanpaolo.txt                       | ???                                                       |
-#      | DowJones TF MT.txt                                    | ???                                                       |
+      | Cuba non USD Intesasanpaolo.txt                       | Cuba non USD Intesasanpaolo@default                       |
       | EU_Frozen.txt                                         | EU_Frozen@default                                         |
       | ISF_BL_Intesa_Sanpaolo_Paris.txt                      | ISF_BL_Intesa_Sanpaolo_Paris@default                      |
-#      | ISO EUEMBARGO Countries.txt                           | ???                                                       |
-#      | ISO USEMBARGO Countries.txt                           | ???                                                       |
+      | ISO EUEMBARGO Countries.txt                           | ISO EUEMBARGO COUNTRIES@default                           |
+      | ISO USEMBARGO Countries.txt                           | ISO USEMBARGO COUNTRIES@default                           |
       | ISP NY MSD.txt                                        | ISP NY MSD internal list@default                          |
       | ISP WC sanctions keywords list-W1W2NY.txt             | ISP WC sanctions keywords list@default                    |
-#      | keywords.txt                                          | ISP WC sanctions keywords list@default                    |
       | ISP org unit codes.txt                                | ISP org unit codes@default                                |
-#      | orgunits.txt                              | ISP org unit codes@default             |
       | Internal List CFT.txt                                 | Internal List CFT@default                                 |
       | Lettres de la CSSF.txt                                | Lettres de la CSSF@default                                |
       | List_of_subjetcs_with_note18.txt                      | List_of_subjects_with_Note_18@default                     |
       | Manchester_Terrorists.txt                             | Manchester_Terrorists@default                             |
       | Moodys Watchlist.txt                                  | Moodys Watchlist@default                                  |
-#      | NBU National Bank Ukraine.txt                         | ???                                                       |
+      | NBU National Bank Ukraine.txt                         | NBU National Bank Ukraine@default                         |
       | NL_Terrorists.txt                                     | NL_Terrorists@default                                     |
       | Ordonnances-2017 Detections.txt                       | Ordonnances-2017@default                                  |
       | Ordonnances-2018 Detections.txt                       | Ordonnances-2018@default                                  |
@@ -57,16 +54,19 @@ Feature: 00 A WLM Import Internal lists
       | Parquet Personne physique.txt                         | Parquet Personne physique@default                         |
       | Parquet Russian List.txt                              | Parquet Russian List@default                              |
       | Sanction Management Rules Luxembourg Pays A and B.txt | Sanction Management Rules Luxembourg Pays A and B@default |
-#      | Stop Descriptor Crimea.txt                            | ???                                                       |
-#      | Stop Descriptor Donbass Republic.txt                  | ???                                                       |
-#      | Stop descriptor Transnistria IntesaSanpolo.txt        | ???                                                       |
-#      | Stop descriptor USD IntesaSanpa.txt                   | ???                                                       |
-#      | Stop descriptor all IntesaSanpa.txt                   | ???                                                       |
-#      | Town Cuba IntesaSanpaolo.txt                          | ???                                                       |
-#      | Town EU IntesaSanpaolo.txt                            | ???                                                       |
-#      | Town Ofac Intesasanpaolo.txt                          | ???                                                       |
-#      | White List.txt                                        | ???                                                       |
+      | Stop Descriptor Crimea.txt                            | Stop Descriptor Crimea@default                            |
+      | Stop Descriptor Donbass Republic.txt                  | Stop Descriptor Donbass Republic@default                  |
+      | Stop descriptor Transnistria IntesaSanpolo.txt        | Stop descriptor Transnistria IntesaSanpaolo@default       |
+      | Stop descriptor USD IntesaSanpa.txt                   | Stop descriptor USD IntesaSanpaolo@default                |
+      | Stop descriptor all IntesaSanpa.txt                   | Stop descriptor all IntesaSanpaolo@default                |
+      | Town Cuba IntesaSanpaolo.txt                          | Town Cuba IntesaSanpaolo@default                          |
+      | Town EU IntesaSanpaolo.txt                            | Town EU Intesasanpaolo@default                            |
+      | Town Ofac Intesasanpaolo.txt                          | Town OFAC Intesasanpaolo@default                          |
+      | White List.txt                                        | White List@default                                        |
+#      | DowJones TF MT.txt                                    |   White List@default                                                       |
   #OLD
+#      | orgunits.txt                              | ISP org unit codes@default             |
+#      | keywords.txt                                          | ISP WC sanctions keywords list@default                    |
 #      | ./testFiles/ispt3/sanity/watchlists_IMICIB/Bad_Guys_Amsterdam.txt                                | /opt/netreveal_batch/conf/wlm/listImport/Bad_Guys_Amsterdam@default                                | ./testFiles/ispt3/sanity/watchlists_IMICIB/Bad_Guys_Amsterdam.txt.flag                                |
 #      | ./testFiles/ispt3/sanity/watchlists_IMICIB/Bad_Guys_Dublin.txt                                   | /opt/netreveal_batch/conf/wlm/listImport/Bad_Guys_Dublin@default                                   | ./testFiles/ispt3/sanity/watchlists_IMICIB/Bad_Guys_Dublin.txt.flag                                   |
 #      | ./testFiles/ispt3/sanity/watchlists_IMICIB/Bad_Guys_Frankfurt.txt                                | /opt/netreveal_batch/conf/wlm/listImport/Bad_Guys_Frankfurt@default                                | ./testFiles/ispt3/sanity/watchlists_IMICIB/Bad_Guys_Frankfurt.txt.flag                                |
