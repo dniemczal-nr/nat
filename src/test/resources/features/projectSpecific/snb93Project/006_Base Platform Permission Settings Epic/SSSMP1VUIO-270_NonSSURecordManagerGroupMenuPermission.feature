@@ -24,12 +24,20 @@ Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
     | AML Monitoring List - SWIFT                    |  Generic List           |
     | High Risk Countries List                       |  Generic List           |
     | Internal BIC Codes List                        |  Generic List           |
-    | Internal Currency List                         |  Generic List           |
-    | Internal Keywords List                         |  Generic List           |
+    | Internal Currency list                         |  Generic List           |
+    | Internal Keywords list                         |  Generic List           |
     | OFAC Country List                              |  Generic List           |
     | SNB Internal Exclusion List                    |  Generic List           |
-    | SNB Internal List                              |  Generic List           |
+    | SNB Internal list                              |  Generic List           |
     | Worldcheck SARIE Exclusion List                |  Generic List           |
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Worldcheck"
+    And I filter results by "List Name" column with "WC_Sanctions" value
+    And I wait here for: "3" seconds
+    Then I see the following values in field-value pairs in Lists section
+      | Expected Key                                   | Expected Value          |
+      | WC_SANCTIONS_SARIE                             |  Group List             |
+      | WC_SANCTIONS_SWIFT                             |  Group List             |
 
     Examples:
 
