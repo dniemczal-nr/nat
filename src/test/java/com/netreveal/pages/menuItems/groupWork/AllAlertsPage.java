@@ -145,7 +145,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'CreatedBetween') and contains(@id,'FROM')]")
     private WebElement dateFrom;
 
-    @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
+    @FindBy(xpath = "//input[contains(@id,'WLM_AlertsSearch_AssignedTo')]")
     private WebElement assignedToField;
 
     @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
