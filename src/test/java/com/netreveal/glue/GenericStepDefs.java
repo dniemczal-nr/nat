@@ -249,6 +249,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+
+
     @When("^I click on link with text: \"([^\"]*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
         waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
@@ -1361,6 +1363,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         Thread.sleep(1000 * Integer.parseInt(time));
     }
 
+    @When("^I scroll screen down$")
+    public void iScrollScreenDown() {
+        utils.scrollPageDown();
+    }
+
     @Then("^I see value: \"([^\"]*)\" in cell: \"([^\"]*)\" in row: \"([^\"]*)\" in section id: \"([^\"]*)\"$")
     public void iSeeValueInCellInRowInSectionId(String expectedValue, String cellNumber,
                                                 String rowNumber, String sectionId) throws Throwable {
@@ -1809,6 +1816,32 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             WebElement row = section.findElements(By.xpath(".//tr[not(contains(@id,'Header'))]")).get(i);
             assertThat(row.findElement(By.xpath(".//td[" + position + "]")).getText().trim()).isEmpty();
         }
+    }
+
+    @When("^I see element with id: \"([^\"]*)\"$")
+    public void iSeeElementWithId(String elementId) throws Throwable {
+        String xpath = "//a[contains(@id, '" + elementId + "')]";
+        List<WebElement> elements = driver.findElements(By.xpath(xpath));
+        boolean isElementVisible = false;
+        for (WebElement element : elements) {
+            if (element.isDisplayed()) {
+                isElementVisible = true;
+                break;
+            }
+        }
+        if (!isElementVisible) {
+            throw new Exception("Element with ID: " + elementId + " is not visible while it should be.");
+        }
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I do not see element with id: \"([^\"]*)\"$")
+    public void iDoNotSeeElementWithId(String elementId) throws Throwable {
+        String xpath = "//a[contains(@id, '" + elementId + "')]";
+        if (!driver.findElements(By.xpath(xpath)).isEmpty()) {
+            throw new Exception("Element with ID: " + elementId + " was found while it should not be available.");
+        }
+        iWaitForProcessingEnd();
     }
 
     @When("^I see text: \"([^\"]*)\" in section: \"([^\"]*)\"$")

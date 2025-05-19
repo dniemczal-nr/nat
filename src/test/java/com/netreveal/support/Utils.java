@@ -660,7 +660,7 @@ public class Utils extends BasePage<Utils> {
 
     public WebElement getSectionByName(String sectionName) {
         try {
-            String xpath = ".//h3/a[text()='" + sectionName + "']/ancestor::div";
+            String xpath = ".//h3/a[contains(text(),'" + sectionName + "')]/ancestor::div";
             waits.waitForElementVisibility(By.xpath(xpath));
             return driver.findElement(By.xpath(xpath));
         } catch (NoSuchElementException ex) {
