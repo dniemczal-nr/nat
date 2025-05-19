@@ -3043,10 +3043,10 @@ Feature: 07 WLM TF - 03 -
  @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group2
  @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group3
  Scenario: Generate test results report
-   Given I create a new CSV file "test_results.csv"
-   When I collect all test results from output files in "testFiles/mxMessagesCheck/*.out"
+   Given all test results are available in output files
+   When I read all test results from "testFiles/mxMessagesCheck/*.out"
    And I read test configurations from "msgGenerationTemplate.csv"
-   Then I generate a report with columns:
+   Then I generate a CSV report with columns:
      | Test ID      |
      | Message Type |
      | Field Name   |
@@ -3054,4 +3054,3 @@ Feature: 07 WLM TF - 03 -
      | Status       |
      | Alert ID     |
      | Timestamp    |
-   And I save the report to "test_results.csv"
