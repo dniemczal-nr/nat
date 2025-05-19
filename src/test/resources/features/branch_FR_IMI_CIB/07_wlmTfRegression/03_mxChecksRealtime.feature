@@ -3038,3 +3038,20 @@ Feature: 07 WLM TF - 03 -
       | 3069          | testFiles/mxMessagesCheck/3069.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 3070          | testFiles/mxMessagesCheck/3070.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 3071          | testFiles/mxMessagesCheck/3071.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+
+ @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group1
+ @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group2
+ @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group3
+ Scenario: Generate test results report
+   Given I create a new CSV file "test_results.csv"
+   When I collect all test results from output files in "testFiles/mxMessagesCheck/*.out"
+   And I read test configurations from "msgGenerationTemplate.csv"
+   Then I generate a report with columns:
+     | Test ID      |
+     | Message Type |
+     | Field Name   |
+     | Check Name   |
+     | Status       |
+     | Alert ID     |
+     | Timestamp    |
+   And I save the report to "test_results.csv"
