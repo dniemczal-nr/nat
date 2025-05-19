@@ -2,6 +2,8 @@ package com.netreveal.support;
 
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.util.Config;
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
 import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -609,6 +611,15 @@ public class TestDataHandler {
             subjectIdList.add(row.getValue().get("subject_id"));
         }
         return subjectIdList;
+    }
+
+    public void getAndStoreListOfHitOrNoHitFromResponseInfo() {
+        List<String> hitOrNotList = new ArrayList<>();
+        for (Map.Entry<String, LinkedHashMap<String, String>> responseInfoEntry
+                : scenarioDataContainer.getMapOfMaps("responseInfo").entrySet()) {
+            hitOrNotList.add(responseInfoEntry.getValue().get("hitOrNot"));
+        }
+        scenarioDataContainer.putList("hitOrNotList", hitOrNotList);
     }
 
     public List<String> getListOfCustomersIdsFromCustomerFile(String customerFileName) {
