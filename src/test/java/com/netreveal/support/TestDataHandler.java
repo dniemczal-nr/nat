@@ -2,8 +2,6 @@ package com.netreveal.support;
 
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.util.Config;
-import io.restassured.RestAssured;
-import io.restassured.response.Response;
 import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
