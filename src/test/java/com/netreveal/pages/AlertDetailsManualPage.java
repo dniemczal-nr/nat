@@ -2450,8 +2450,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowActionId']/option[text()='" + action + "']")));
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowReasonCode']")));
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowReasonCode']/option[text()='" + reason + "']")));
-        fillCommentField();
-        clickPerform();
+    }
+
+    public void checkRbiAlertAndReasonKeyActionWlm(String action, String reason, String position) {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowActionId']")));
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowActionId']/option[text()='" + action + "']")));
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowReasonCode']")));
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowReasonCode']/option[" + position + "][text()='" + reason + "']")));
     }
 
     public void selectKeyActionCDD(String action) {
