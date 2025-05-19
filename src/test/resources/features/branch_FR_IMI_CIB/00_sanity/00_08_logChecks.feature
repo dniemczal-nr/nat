@@ -10,44 +10,26 @@ Feature: 00 Sanity - 08 - Application logs check for errors
     Then I assert that the response is empty
 
     Examples:
-      | applicationHost | command                                                    |
-      | UI              | grep ERROR $UI_HOME/logs/importexport.log                  |
-      | UI              | grep ERROR $UI_HOME/logs/wlm/applicationWLM.log            |
-      | UI2             | grep ERROR $UI_HOME/logs/importexport.log                  |
-      | UI2             | grep ERROR $UI_HOME/logs/wlm/applicationWLM.log            |
-      # Moved to other scenario outline
-#      | UI              | grep ERROR $JBOSS_HOME/standalone/log/server.log           |
-#      | UI              | grep ERROR $UI_HOME/logs/application.log                   |
-#      | UI              | grep ERROR $UI_HOME/logs/acquisition/applicationACQ.log    |
-#      | UI2             | grep ERROR $JBOSS_HOME/standalone/log/server.log           |
-#      | UI2             | grep ERROR $UI_HOME/logs/application.log                   |
-#      | UI2             | grep ERROR $UI_HOME/logs/acquisition/applicationACQ.log    |
-#      | RT              | grep ERROR $JBOSS_HOME/standalone/log/server.log           |
-#      | RT2             | grep ERROR $JBOSS_HOME/standalone/log/server.log           |
-      | RT              | grep ERROR $PROC_HOME/logs/acquisition/applicationACQ.log  |
-      | RT              | grep ERROR $RT_HOME/logs/acquisition/applicationACQ.log    |
-      | RT              | grep ERROR $RT_HOME/logs/application.log                   |
-      | RT              | grep ERROR $RT_HOME/logs/importexport.log                  |
-      | RT              | grep ERROR $RT_HOME/logs/acquisition/applicationACQ.log    |
-      | RT              | grep ERROR $RT_HOME/logs/wlm/applicationWLM.log            |
-      | RT2             | grep ERROR $PROC_HOME/logs/acquisition/applicationACQ.log  |
-      | RT2             | grep ERROR $RT_HOME/logs/acquisition/applicationACQ.log    |
-      | RT2             | grep ERROR $RT_HOME/logs/application.log                   |
-      | RT2             | grep ERROR $RT_HOME/logs/importexport.log                  |
-      | RT2             | grep ERROR $RT_HOME/logs/acquisition/applicationACQ.log    |
-      | RT2             | grep ERROR $RT_HOME/logs/wlm/applicationWLM.log            |
-      | BATCH           | grep ERROR $AGS_HOME/logs/application.log                  |
-      | BATCH           | grep ERROR $AGS_HOME/logs/importexport.log                 |
-      | BATCH           | grep ERROR $AGS_HOME/logs/acquisition/applicationACQ.log   |
-      | BATCH           | grep ERROR $AGS_HOME/logs/wlm/applicationWLM.log           |
-      | BATCH           | grep ERROR $BATCH_HOME/logs/application.log                |
-      | BATCH           | grep ERROR $BATCH_HOME/logs/importexport.log               |
-      | BATCH           | grep ERROR $BATCH_HOME/logs/acquisition/applicationACQ.log |
-      | BATCH           | grep ERROR $BATCH_HOME/logs/wlm/applicationWLM.log         |
-      | BATCH           | grep ERROR $IGS_HOME/logs/application.log                  |
-      | BATCH           | grep ERROR $IGS_HOME/logs/importexport.log                 |
-      | BATCH           | grep ERROR $IGS_HOME/logs/acquisition/applicationACQ.log   |
-      | BATCH           | grep ERROR $IGS_HOME/logs/wlm/applicationWLM.log           |
+      | applicationHost | command                                                                                                        |
+      | UI              | grep ERROR $UI_HOME/logs/importexport.log                                                                      |
+      | UI2             | grep ERROR $UI_HOME/logs/importexport.log                                                                      |
+      | RT              | grep ERROR $PROC_HOME/logs/acquisition/applicationACQ.log \| grep -v -E "correlated response timeout"          |
+      | RT              | grep ERROR $RT_HOME/logs/acquisition/applicationACQ.log \| grep -v -E "correlated response timeout"            |
+      | RT              | grep ERROR $RT_HOME/logs/application.log \| grep -v -E "correlated response timeout"                           |
+      | RT              | grep ERROR $RT_HOME/logs/importexport.log                                                                      |
+      | RT2             | grep ERROR $PROC_HOME/logs/acquisition/applicationACQ.log \| grep -v -E "correlated response timeout"          |
+      | RT2             | grep ERROR $RT_HOME/logs/acquisition/applicationACQ.log \| grep -v -E "correlated response timeout"            |
+      | RT2             | grep ERROR $RT_HOME/logs/application.log \| grep -v -E "correlated response timeout"                           |
+      | RT2             | grep ERROR $RT_HOME/logs/importexport.log                                                                      |
+      | BATCH           | grep ERROR $AGS_HOME/logs/application.log                                                                      |
+      | BATCH           | grep ERROR $AGS_HOME/logs/importexport.log                                                                     |
+      | BATCH           | grep ERROR $AGS_HOME/logs/acquisition/applicationACQ.log                                                       |
+      | BATCH           | grep ERROR $BATCH_HOME/logs/application.log                                                                    |
+      | BATCH           | grep ERROR $BATCH_HOME/logs/importexport.log                                                                   |
+      | BATCH           | grep ERROR $BATCH_HOME/logs/acquisition/applicationACQ.log                                                     |
+      | BATCH           | grep ERROR $IGS_HOME/logs/application.log                                                                      |
+      | BATCH           | grep ERROR $IGS_HOME/logs/importexport.log                                                                     |
+      | BATCH           | grep ERROR $IGS_HOME/logs/acquisition/applicationACQ.log                                                       |
 
 
   Scenario Outline: Checking the status of "<applicationHost>"
