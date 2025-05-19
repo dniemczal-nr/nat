@@ -672,7 +672,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@name, 'COUNT_WLM_Batch')]")
     private WebElement totalMatchListCount;
 
-    @FindBy(xpath = "//tr[contains(@id, 'ListMatches')]/td/label[(contains(@for,'listrow'))]")
+    @FindBy(xpath = "//td[contains(@class, 'check')]/input[contains(@id, 'listRow0')]")
     private WebElement firstMatchingAlertCheckbox;
 
     @FindBy(xpath = "//label[(contains(@for,'listRow'))][1]")
@@ -1285,8 +1285,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectMatchingAlertCheckbox() {
-        waits.waitForElementToBeClickable(firstMatchingAlertCheckbox);
-        firstMatchingAlertCheckbox.click();
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].click();", firstMatchingAlertCheckbox);
     }
 
     public void selectSlMatchingAlertCheckbox() {

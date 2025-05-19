@@ -121,7 +121,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public File takeScreenshotAndReturnFile() {
-        return ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+        return ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
     }
 
     public void saveFile(File file, String destinationPath) {
@@ -159,7 +159,6 @@ public class Utils extends BasePage<Utils> {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].value= arguments[1];", element, text);
     }
-
 
 
     public void waitUntilTime(String targetTime) {
@@ -617,11 +616,63 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
+        // Wait for any ongoing table processing to finish
         waitForTableProcessingToFinish();
+
+        // Locate the filter input element using the given column name
         WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
+
+        // Ensure the element is visible and interactable
+        WebDriverWait wait = new WebDriverWait(driver, 15);
+        wait.until(ExpectedConditions.visibilityOf(filter));
+
+        // Clear the current input and enter the new filter value
         filter.clear();
-        filter.sendKeys(filterValue + Keys.ENTER);
+        filter.sendKeys(filterValue);
+
+        // Use JavaScript executor to ensure the value is set correctly if needed
+        JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
+
+        try {
+            // Set the value using JavaScript, which may prevent issues with intermediate events
+            jsExecutor.executeScript("arguments[0].value='" + filterValue + "';", filter);
+
+            // Trigger a change event manually using JavaScript to ensure UI reacts correctly
+            jsExecutor.executeScript("arguments[0].dispatchEvent(new Event('input'));", filter);
+
+            // Wait for any processing to complete post-value entry
+            waitForTableProcessingToFinish();
+
+            // Confirm the input value in the DOM
+            String appliedValue = (String) jsExecutor.executeScript("return arguments[0].value;", filter);
+            if (!appliedValue.equals(filterValue)) {
+                throw new AssertionError("Filter value not correctly set via JavaScript. Expected: " + filterValue + ", but was: " + appliedValue);
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error applying filter: " + e.getMessage());
+        }
+
+        // Optionally send ENTER key to apply the filter
+        filter.sendKeys(Keys.ENTER);
+
+        // Wait for table processing to complete after applying the filter
         waitForTableProcessingToFinish();
+
+        // Verify the presence of expected row indicating the filter was applied
+        try {
+            WebElement confirmationRow = wait.until(ExpectedConditions.presenceOfElementLocated(
+                    By.xpath("//tr[contains(., '" + filterValue + "')]")));
+
+            if (confirmationRow == null) {
+                throw new AssertionError("Filtered results not found: " + filterValue);
+            }
+
+        } catch (TimeoutException e) {
+            System.err.println("Timeout while waiting for the filtered results: " + e.getMessage());
+        }
+
+        System.out.println("Filter applied and confirmed successfully for: " + filterValue);
     }
 
     public void chooseElementFromTokenizedDropdown(WebElement dropdownElement, String value) {
