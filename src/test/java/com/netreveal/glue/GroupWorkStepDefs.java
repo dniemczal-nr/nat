@@ -1,11 +1,9 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
-import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
-import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
-import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
-import com.netreveal.pages.menuItems.groupWork.QueryTeamAlertsPage;
+import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.other.CaseDetailsPage;
+import com.netreveal.pages.other.DisclosureDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
@@ -32,6 +30,9 @@ public class GroupWorkStepDefs {
     private SimpleSupport simpleSupport;
     private Utils utils;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private DisclosureDetailsPage disclosureDetailsPage;
+
+    private FintracStrHomePage fintracStrHomePage;
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -54,6 +55,61 @@ public class GroupWorkStepDefs {
     @Then("^I see at least: \"(.*)\" rows in All Alerts section$")
     public void iSeeAtLeastRowsInAllAlertsSection(String rowNumber) {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
+    }
+
+    @When("^I click on first unlocked edit disclosure action button on Fintrac STR Home Page$")
+    public void iClickOnFirstUnlockedEditDisclosureActionButtonOnFintracStrHomePage() {
+        fintracStrHomePage = FintracStrHomePage.initFintracStrHomePage();
+        fintracStrHomePage.clickFirstUnlockedEditDisclosureActionButton();
+    }
+
+    @When("I click on edit disclosure action button related to case id: {string} on Fintrac STR Home Page")
+    public void iClickOnEditDisclosureActionButtonRelatedToCaseIdOnFintracStrHomePage(String caseId) {
+        fintracStrHomePage = FintracStrHomePage.initFintracStrHomePage();
+        fintracStrHomePage.clickEditDisclosureButtonRelatedToCaseId(caseId);
+    }
+
+    @When("^I click on first edit starting action for transaction on Disclosure Details Page$")
+    public void iClickOnFirstEditStartingActionForTransactionOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickEditFirstStartingActionButton();
+    }
+
+    @Then("I assert that there is error message {string} for field: {string} on Disclosure Details Page")
+    public void iAssertThatThereIsErrorMessageForFieldOnDisclosureDetailsPage(String errorMessage, String fieldName) {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        assertThat(disclosureDetailsPage.getErrorTextFromField(fieldName).equalsIgnoreCase(errorMessage)).isTrue();
+    }
+
+    @When("^I click on first edit completing action for transaction on Disclosure Details Page$")
+    public void iClickOnFirstEditCompletingActionForTransactionOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickEditFirstCompletingActionButton();
+    }
+
+    @When("I store value selected in dropdown with name: {string} in scenarioContainer on Disclosure Details Page")
+    public void iStoreValueSelectedInDropdownWithNameInScenarioContainerOnDisclosureDetailsPage(String dropdownName) {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.storeSelectedValueInDropdownInScenarioDataContainer(dropdownName);
+    }
+
+    @When("I store value in text field with name: {string} in scenarioContainer on Disclosure Details Page")
+    public void iStoreValueInTextfieldWithNameInScenarioContainerOnDisclosureDetailsPage(String fieldName) {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.storeValueInTextFieldInScenarioDataContainer(fieldName);
+    }
+
+
+    @When("I set previous stored value from scenarioContainer in dropdown with name: {string} on Disclosure Details Page")
+    public void iSetPreviousStoredValueFromScenarioContainerInDropdownWithNameOnDisclosureDetailsPage(String dropdownName) {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.setValueFromScenarioContainerInDropdown(dropdownName);
+    }
+
+    @When("I set previous stored value from scenarioContainer in textfield with name: {string} on Disclosure Details Page")
+    public void iSetPreviousStoredValueFromScenarioContainerInTextfieldWithNameOnDisclosureDetailsPage(String dropdownName) {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.setValueFromScenarioContainerInTextfield(dropdownName);
     }
 
     @When("^I am providing and submitting a search criteria on All Alerts:$")

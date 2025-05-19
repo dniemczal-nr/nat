@@ -107,6 +107,33 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         while (driver.findElements(By.xpath(xpath)).size() == 0);
     }
 
+    @When("I clear input text field with name: {string}")
+    public void iClearInputTextFieldWithName(String fieldName) throws Throwable {
+        String xpath = String.format("//input[contains(@name,'%s')]", fieldName);
+        driver.findElement(By.xpath(xpath)).clear();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter value: \"([^\"]*)\" to text field: \"([^\"]*)\" if it is empty$")
+    public void iEnterValueToTextFieldIfItIsEmpty(String value, String fieldName) throws Throwable {
+        String xpath = String.format("//input[contains(@name, '%s')]", fieldName);
+        WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
+        if (element.getAttribute("value").equals("")) {
+            JavascriptExecutor executor = (JavascriptExecutor) driver;
+            executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
+                    .replace("\n", "\\n")
+                    .replace("\r", "\\r")
+                    + "';", element);
+        }
+    }
+
+    @When("I store value selected in dropdown with name: {string}")
+    public void iStoreValueSelectedInDropdownWithName(String dropdownName) {
+        String xpath = String.format("//select[contains(@name, '%s')]", dropdownName);
+        String value = new Select(driver.findElement(By.xpath(xpath))).getFirstSelectedOption().getText();
+        utils.putVariable(dropdownName, value);
+    }
+
     @When("^I search for dropdown called: \"([^\"]*)\"$")
     public void iSearchForDropdownField(String field) throws Throwable {
         String xpath = ".//select[@name='" + field + "']";
