@@ -85,21 +85,29 @@ public class DatabaseDataHandler {
         scenarioDataContainer.putUsers(usersList);
     }
 
+    //AML
     public int getNumberOfSmbdDetections() {
-        String query = "SELECT COUNT(*) FROM SMBD_DETECTION \"\n"
-                + "WHERE DETECTION_TIMESTAMP BETWEEN ("
-                + "SELECT DATE(DETECTION_TIMESTAMP - INTERVAL '1 day')"
-                + "FROM SMBD_DETECTION"
-                + "ORDER BY DETECTION_TIMESTAMP DESC"
-                + "LIMIT 1"
-                + ") AND CURRENT_DATE";
-        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count"));
+        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
+        //build, using timestamp is not so relevant
+        String condition;
+        if (Config.getAppHostName().contains("dev")) {
+            condition = "1=1";
+        } else {
+            condition = "DETECTION_TIMESTAMP BETWEEN (\"\n"
+                    + " SELECT DATE(DETECTION_TIMESTAMP - INTERVAL '1 day') \"\n"
+                    + " FROM SMBD_DETECTION \"\n"
+                    + " ORDER BY DETECTION_TIMESTAMP DESC \"\n"
+                    + " LIMIT 1\"\n"
+                    + ") AND CURRENT_DATE\"";
+        }
+        return getNumberOfRowsInTable("SMBD_DETECTION", condition);
     }
 
     public int getNumberUndeletedCalendarSignals() {
         return getNumberOfRowsInTable("CALENDAR_SIGNAL", "DELETED='N'");
     }
 
+    //CDD
     public void getHighScoreForRiskAndOrgUnitRiskModelCurrentlyInProduction(String risk, String orgUnit) {
         String query = String.format("SELECT HIGH_SCORE FROM RISK_LEVEL WHERE RISK_LEVEL='%s' \n"
                 + "AND ORGUNIT_ID=(\n"
@@ -330,12 +338,14 @@ public class DatabaseDataHandler {
                 "log_message_args"));
     }
 
+    //CDD
     public void getRiskModelCurrentlyInProduction() {
         String query = "SELECT ID FROM RISK_MODEL WHERE CURRENT_PRODUCTION = 1";
         scenarioDataContainer.putValue("riskModelCurrentlyInProduction", String.valueOf(
                 executeSelectStatementAndGetSpecificColumnFirstValue(query, "id")));
     }
 
+    //CDD
     public void getCddConfigurationCurrentlyInProduction() {
         String query = "SELECT ID FROM SCENARIO_MODEL WHERE CURRENT_PRODUCTION = 1 AND APPLICATION_DOMAIN_ID = "
                 + "(SELECT ID FROM apps.domains WHERE NAME = 'CDD - Customer Acceptance')\n";
@@ -343,10 +353,10 @@ public class DatabaseDataHandler {
                 executeSelectStatementAndGetSpecificColumnFirstValue(query, "id")));
     }
 
+    //WLM
     public int checkIfGivenDataSourceCheckExistInDbAndItIsActive(String checkName) {
-        String query = String.format("SELECT COUNT(*) FROM CHECK_DEFINITION WHERE IS_DELETED=0 AND ACTIVE = -2 "
-                + "AND CHECK_NAME = '%s'\n", checkName);
-        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count"));
+        return getNumberOfRowsInTable("CHECK_DEFINITION", String.format("IS_DELETED=0 AND ACTIVE = -2"
+                + " AND CHECK_NAME = '%s'", checkName));
     }
 
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
@@ -588,6 +598,7 @@ public class DatabaseDataHandler {
         netRevealDatabase.executeSqlUpdateQuery(queries);
     }
 
+    //AML
     public void runSmbdUsingDatabaseProvidingStartTimestampEndTimestampAndProcessName(String startTimestamp,
                                                                                       String endTimestamp,
                                                                                       String processName) {
@@ -608,6 +619,7 @@ public class DatabaseDataHandler {
         executeUpdateStatementAndCommit(insertAmlorchJobRunBaseQuery);
     }
 
+    //AML
     public void checkTransactionsAmountForScenarioNameAndVariant(String fileName) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
@@ -618,12 +630,17 @@ public class DatabaseDataHandler {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String txnId = "%" + scenarioName + "%" + scenarioVariant + "%";
-            String query = String.format("select count(*) from v_sm_transactions v \n"
-                    + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code \n"
-                    + "where v.source_txn_unique_id like '%s' and tt.last_updated_timestamp between date('%s') "
-                    + "and current_date", txnId, getDateOfLastSmbdRun());
-            int numberOfTransactions = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
-                    "count"));
+            // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
+            //build, using timestamp is not so relevant
+            String condition;
+            if (Config.getAppHostName().contains("dev")) {
+                condition = String.format("v.source_txn_unique_id like '%s'", txnId);
+            } else {
+                condition = String.format("v.source_txn_unique_id like '%s' and tt.last_updated_timestamp between "
+                        + "date('%s') and current_date", txnId, getDateOfLastSmbdRun());
+            }
+            int numberOfTransactions = getNumberOfRowsInTable("v_sm_transactions v join transaction_type tt "
+                    + "on tt.txn_type_code =v.txn_source_type_code", condition);
             String[] errorMessage = new String[] {
                     scenarioName,
                     scenarioVariant,
@@ -640,24 +657,29 @@ public class DatabaseDataHandler {
         }
     }
 
+    //AML
     public boolean hasTransactionForSs001ScenarioProperAmount(String ootbCustomer) {
-        String query = String.format("select count(*) from v_sm_transactions v \n"
-                + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code\n"
-                + "join customers c on c.customer_id = v.primary_customer_id\n"
-                + "where v.primary_customer_id='%s' \n"
-                + "and tt.instrument in ('CASH') and v.credit_debit_code='Credit'\n"
-                + "and tt.last_updated_timestamp between date('%s') \n"
-                + "and current_date", ootbCustomer, getDateOfLastSmbdRun());
-        int numberOfTransactions = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
-                "count"));
+        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
+        //build, using timestamp is not so relevant
+        String condition;
+        if (Config.getAppHostName().contains("dev")) {
+            condition = String.format("v.primary_customer_id='%s' and tt.instrument in ('CASH') "
+                    + "and v.credit_debit_code='Credit'", ootbCustomer);
+        } else {
+            condition = String.format("v.primary_customer_id='%s' and tt.instrument in ('CASH') "
+                    + "and v.credit_debit_code='Credit' and tt.last_updated_timestamp between date('%s') \n"
+                    + "and current_date", ootbCustomer, getDateOfLastSmbdRun());
+        }
+        int numberOfTransactions = getNumberOfRowsInTable("v_sm_transactions v join transaction_type tt "
+                + "on tt.txn_type_code =v.txn_source_type_code\n"
+                + "join customers c on c.customer_id = v.primary_customer_id", condition);
         int desiredAmount = (ootbCustomer.equals("CUST-UNIQ-000085")) ? 3 : 2;
         return numberOfTransactions < desiredAmount;
     }
 
+    //AML
     public void insertRowIntoAccountMonitoringListIfItIsEmpty() throws SQLException {
-        String validationQuery = "SELECT COUNT(*) FROM ACCOUNT_MONITORING_LIST WHERE ACCOUNT_ID LIKE '%DS02a%'";
-        netRevealDatabase.loadQueryResultSet(validationQuery);
-        if (Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0)) == 0) {
+        if (getNumberOfRowsInTable("ACCOUNT_MONITORING_LIST", "ACCOUNT_ID LIKE '%DS02a%'") == 0) {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             String dateString = sdf.format(java.sql.Date.valueOf("2028-01-01"));
             String insertQuery = "INSERT INTO ACCOUNT_MONITORING_LIST "
@@ -675,6 +697,7 @@ public class DatabaseDataHandler {
         }
     }
 
+    //CDD
     public String[] navigateToCorrectRowInRiskModelCsvFileBasedOnCustomersFromCddDetectionCsv(String customerId)
             throws IOException {
         simpleSupport = new SimpleSupport();
@@ -702,9 +725,41 @@ public class DatabaseDataHandler {
         }
     }
 
+    //CDD
+    public void insertValuesIntoProductTableIfNotAlreadyThere(String productId, int versionId, String productName)
+            throws SQLException {
+        if (getNumberOfRowsInTable("product", String.format("product_id = '%s'", productId)) == 0) {
+            String insertQuery = "INSERT INTO product (product_id, version_id, product_name) VALUES (?, ?, ?)";
+            Connection connection = netRevealDatabase.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(insertQuery);
+            preparedStatement.setString(1, productId);
+            preparedStatement.setInt(2, versionId);
+            preparedStatement.setString(3, productName);
+            preparedStatement.executeUpdate();
+        }
+    }
+
+    //CDD
+    public void insertValuesIntoProductSourceTypeTableIfNotAlreadyThere(String productSourceTypeCode, String productId,
+                                                                        int versionId, String productSourceTypeDesc)
+            throws SQLException {
+        if (getNumberOfRowsInTable("product_source_type", String.format("product_source_type = '%s'",
+                productSourceTypeCode)) == 0) {
+            String insertQuery = "INSERT INTO product_source_type (product_source_type_code, product_id, version_id, "
+                    + "product_source_type_desc) VALUES (?, ?, ?, ?)";
+            Connection connection = netRevealDatabase.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(insertQuery);
+            preparedStatement.setString(1, productSourceTypeCode);
+            preparedStatement.setString(2, productId);
+            preparedStatement.setInt(3, versionId);
+            preparedStatement.setString(4, productSourceTypeDesc);
+            preparedStatement.executeUpdate();
+        }
+    }
+
+    //AML
     public void addEntriesToMetroHrKeywordsIfItIsEmpty() throws SQLException, IOException, CsvValidationException {
-        String query = "SELECT COUNT(*) FROM METRO_HRKEYWORDS";
-        if (Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count")) == 0) {
+        if (getNumberOfRowsInTable("METRO_HRKEYWORDS", "1=1") == 0) {
             String insertSQL = "INSERT INTO METRO_HRKEYWORDS (metro_hr_keyword_id, metro_keyword, metro_keyword_note, "
                     + "metro_keyword_added) VALUES (?, ?, ?, ?)";
             Connection connection = netRevealDatabase.getConnection();
@@ -728,6 +783,7 @@ public class DatabaseDataHandler {
         }
     }
 
+    //CDD
     public List<String> returnFileNameAndDomainForSpecificInputTypeForCdd(String inputType) {
         List<String> fields = new ArrayList<>();
         String fileName;
@@ -753,6 +809,7 @@ public class DatabaseDataHandler {
         return fields;
     }
 
+    //CDD
     public void checkIfRiskModelWasAssignedCorrectly(String inputType) throws IOException {
         simpleSupport = new SimpleSupport();
         List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
@@ -785,6 +842,7 @@ public class DatabaseDataHandler {
         }
     }
 
+    //CDD
     public void addCustomerToListOfCustomersWithCddAlertsList() throws IOException {
         List<String> listOfCustomersWithCddAlerts = new ArrayList<>();
         simpleSupport = new SimpleSupport();
@@ -809,6 +867,7 @@ public class DatabaseDataHandler {
         }
     }
 
+    //CDD
     public void checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(String inputType) throws IOException {
         simpleSupport = new SimpleSupport();
         List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
@@ -855,12 +914,14 @@ public class DatabaseDataHandler {
         }
     }
 
+    //CDD
     public int getCustomersCddContributions(String customerId) {
         String query = String.format("SELECT SUM(Contribution) FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
                         + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);
         return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "sum"));
     }
 
+    //CDD
     public int getCustomerCddContributionForDesiredCheckName(String customerId, String checkName) {
         String query = String.format("SELECT CONTRIBUTION FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
                 + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME = '%s'",
@@ -872,6 +933,7 @@ public class DatabaseDataHandler {
         }
     }
 
+    //CDD
     public String getTextForDesiredCddCheckNameForCustomer(String customerId, String checkName) {
         String query = String.format("SELECT INFO FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
                         + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME = '%s'",
@@ -883,6 +945,7 @@ public class DatabaseDataHandler {
         }
     }
 
+    //CDD
     public void compareCustomerCddCheckTextUsingCddDetectionCsvFile(String inputType) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
@@ -923,6 +986,7 @@ public class DatabaseDataHandler {
         }
     }
 
+    //CDD
     public void checkIfCddAlertWasGeneratedWithCorrectDomain(String inputType) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
@@ -974,6 +1038,7 @@ public class DatabaseDataHandler {
         }
     }
 
+    //CDD
     public void compareCustomerCddContributionUsingCddDetectionCsvFile(String inputType) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
@@ -1014,17 +1079,23 @@ public class DatabaseDataHandler {
         }
     }
 
+    //AML
     public boolean checkDetectionsAmountForSs001ScenariosNegative(String ootbCustomer) {
+        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
+        //build, using timestamp is not so relevant
         String scenarioConcat = "%SS001%";
-        String query = String.format("  SELECT COUNT(*)\n"
-                + "FROM smbd_detection sd\n"
-                + "WHERE VIEW_ID LIKE '%s'\n"
-                + "  AND check_name NOT LIKE '%s'\n"
-                + "AND DETECTION_TIMESTAMP BETWEEN DATE('%s')\n"
-                + "              AND CURRENT_DATE", ootbCustomer, scenarioConcat, getDateOfLastSmbdRun());
-        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count")) == 0;
+        String condition;
+        if (Config.getAppHostName().contains("dev")) {
+            condition = String.format("VIEW_ID LIKE '%s' AND check_name LIKE '%s'", ootbCustomer, scenarioConcat);
+        } else {
+            condition = String.format("VIEW_ID LIKE '%s' AND check_name LIKE '%s' "
+                    + "AND DETECTION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE", ootbCustomer, scenarioConcat,
+                    getDateOfLastSmbdRun());
+        }
+        return getNumberOfRowsInTable("smbd_detection sd", condition) == 0;
     }
 
+    //AML
     public void checkDetectionsAmount(String fileName) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
@@ -1036,11 +1107,21 @@ public class DatabaseDataHandler {
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String checkNameCond = "%" + scenarioName + "%";
             String viewIdCond = checkNameCond + scenarioVariant + "%";
-            int numberOfDetections = getNumberOfRowsInTable("SMBD_DETECTION", String.format(""
-                    + "VIEW_ID LIKE '%s'\n"
-                    + "  AND check_name LIKE '%s'\n"
-                    + "AND DETECTION_TIMESTAMP BETWEEN DATE('%s')\n"
-                    + "              AND CURRENT_DATE", viewIdCond, checkNameCond, getDateOfLastSmbdRun()));
+            // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
+            //build, using timestamp is not so relevant
+            int numberOfDetections;
+            if (Config.getAppHostName().contains("dev")) {
+                numberOfDetections = getNumberOfRowsInTable("SMBD_DETECTION", String.format(""
+                        + "VIEW_ID LIKE '%s'\n"
+                        + "  AND check_name LIKE '%s'\n", viewIdCond, checkNameCond));
+            } else {
+                numberOfDetections = getNumberOfRowsInTable("SMBD_DETECTION", String.format(""
+                        + "VIEW_ID LIKE '%s'\n"
+                        + "  AND check_name LIKE '%s'\n"
+                        + "AND DETECTION_TIMESTAMP BETWEEN DATE('%s')\n"
+                        + "              AND CURRENT_DATE", viewIdCond, checkNameCond, getDateOfLastSmbdRun()));
+            }
+
             String[] errorMessage = new String[] {
                     scenarioName,
                     scenarioVariant,
@@ -1063,38 +1144,53 @@ public class DatabaseDataHandler {
         }
     }
 
+    //AML
     public int getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariantOnlyFromLastSmbdRun(
             String scenarioName, String scenarioVariant) {
         String firstReason = "%" + scenarioName + "%";
         String customerSourceRefId =  firstReason + scenarioVariant + "%";
-        return getNumberOfRowsInTable("ALERT_HEADER", String.format("FIRST_REASON LIKE '%s' "
-                + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'"
-                + "AND WW_CREATION_TIMESTAMP BETWEEN (\n"
-                + "                     SELECT DATE(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
-                + "                     FROM AMLORCH_JOB_RUN\n"
-                + "                     ORDER BY LAST_UPDATED_TIMESTAMP DESC\n"
-                + "                     LIMIT 1\n"
-                + "                 ) AND CURRENT_DATE", firstReason, customerSourceRefId));
+        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
+        //build, using timestamp is not so relevant
+        String condition;
+        if (Config.getAppHostName().contains("dev")) {
+            condition = String.format("FIRST_REASON LIKE '%s' "
+                    + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'", firstReason, customerSourceRefId);
+        } else {
+            condition = String.format("FIRST_REASON LIKE '%s' "
+                    + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s' "
+                    + "AND WW_CREATION_TIMESTAMP BETWEEN (SELECT DATE(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')"
+                    + " FROM AMLORCH_JOB_RUN ORDER BY LAST_UPDATED_TIMESTAMP DESC LIMIT 1) AND CURRENT_DATE",
+                    firstReason, customerSourceRefId);
+        }
+        return getNumberOfRowsInTable("ALERT_HEADER", condition);
     }
 
+    //AML
     public boolean isReadyToOutputFlagSetToDForAllRecordsInLastSmbdRun() {
-        String queryForAllDetection = String.format("SELECT COUNT(*) FROM smbd_detection sd WHERE DETECTION_TIMESTAMP "
-                + "BETWEEN DATE('%s') AND CURRENT_DATE", getDateOfLastSmbdRun());
-        int numOfAllDetections = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
-                queryForAllDetection, "count"));
-        String queryForAllRecordWithDFlag = String.format("SELECT COUNT(*) FROM smbd_detection sd WHERE "
-                + "READY_TO_OUTPUT = 'D' AND DETECTION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE",
-                getDateOfLastSmbdRun());
-        int numOfAllDetectionsWithD = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
-                queryForAllRecordWithDFlag, "count"));
+        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
+        //build, using timestamp is not so relevant
+        int numOfAllDetections;
+        int numOfAllDetectionsWithD;
+        if (Config.getAppHostName().contains("dev")) {
+            numOfAllDetections = getNumberOfRowsInTable("SMBD_DETECTION", "1=1");
+            numOfAllDetectionsWithD = getNumberOfRowsInTable("SMBD_DETECTION",
+                    "READY_TO_OUTPUT = 'D'");
+        } else {
+            numOfAllDetections = getNumberOfRowsInTable("SMBD_DETECTION",
+                    String.format("DETECTION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE", getDateOfLastSmbdRun()));
+            numOfAllDetectionsWithD = getNumberOfRowsInTable("SMBD_DETECTION",
+                    String.format("READY_TO_OUTPUT = 'D' AND DETECTION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE",
+                            getDateOfLastSmbdRun()));
+        }
         return numOfAllDetections == numOfAllDetectionsWithD;
     }
 
-    public void checkNumberOfGeneratedAlertsForSmbd(String fileName) throws IOException {
+    //AML
+    public void checkNumberOfGeneratedAlertsForSmbdForNegativeScenarios() throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + fileName);
+                + File.separator + "AmlDetection_negative.csv");
 
         for (String[] dataRow : data) {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
@@ -1103,18 +1199,28 @@ public class DatabaseDataHandler {
             String customerSourceRefId =  firstReason + scenarioVariant + "%";
             String alertIdentifier = "A%";
 
-            //Standard situation: Alert is generated for the desired scenario
-            int numOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
-                            + "LIKE '%s' "
-                            + "AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
-                            + "                AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
-                    customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier));
+            // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
+            //build, using timestamp is not so relevant
+            int numOfAlerts;
+            if (Config.getAppHostName().contains("dev")) {
+                numOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
+                                + "LIKE '%s' AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
+                        customerSourceRefId, alertIdentifier));
+            } else {
+                //Standard situation: Alert is generated for the desired scenario
+                numOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
+                                + "LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
+                                + "                AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
+                        customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier));
+            }
+
             String[] errorMessage = new String[] {
                     scenarioName,
                     scenarioVariant,
             };
             //Alert is generated for negative scenario
             if (numOfAlerts >= 1 && scenarioVariant.contains("N")) {
+                
                 // if alert is generated for the same scenario i.e. SSOO1 cust with SS001 scenario,
                 // we add it to error table
                 if (getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' "
@@ -1131,16 +1237,76 @@ public class DatabaseDataHandler {
         if (!errorMessages.isEmpty()) {
             String[] headerColumns = {"scenarioName", "scenarioVariant"};
             simpleSupport = new SimpleSupport();
-            if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
-                Assert.fail("No alerts found (ALERT_HEADER table): \n"
-                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
-            } else {
-                Assert.fail("Alert found for negative cases (ALERT_HEADER table): \n"
-                        +  simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
-            }
+            Assert.fail("Alert found for negative cases (ALERT_HEADER table): \n"
+                    +  simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }
     }
 
+    //AML
+    public void checkNumberOfGeneratedAlertsForSmbdForPositiveScenarios() throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "AmlDetection_positive.csv");
+
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
+            String firstReason = "%" + scenarioName + "%";
+            String customerSourceRefId = firstReason + scenarioVariant + "%";
+            String alertIdentifier = "A%";
+
+            // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
+            //build, using timestamp is not so relevant
+            int numOfAlertsWithDesiredCheck;
+            if (Config.getAppHostName().contains("dev")) {
+                numOfAlertsWithDesiredCheck = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
+                                + "LIKE '%s' AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s' "
+                                + "AND FIRST_REASON LIKE '%s'",
+                        customerSourceRefId, alertIdentifier, firstReason));
+            } else {
+                //Standard situation: Alert is generated for the desired scenario
+                numOfAlertsWithDesiredCheck = getNumberOfRowsInTable("ALERT_HEADER",
+                        String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
+                                        + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s' "
+                                        + "AND FIRST_REASON LIKE '%s'", customerSourceRefId, getDateOfLastSmbdRun(),
+                                alertIdentifier, firstReason));
+            }
+
+            String errorReason = "";
+            // Scenario: Alert is not generated for a given check
+            if (numOfAlertsWithDesiredCheck < 1) {
+                // Checking if alert is generated for a different check
+                String conditionForAlert = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
+                                + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
+                        customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier);
+                int numOfAlertsWithDifferentChecks = getNumberOfRowsInTable("ALERT_HEADER", conditionForAlert);
+                // if no, we add it to error table
+                if (numOfAlertsWithDifferentChecks == 0) {
+                    errorReason = "AML Alert have not been generated at all for this customer";
+                    errorMessages.add(new String[]{scenarioName, scenarioVariant, errorReason});
+                } else {
+                    // if yes, we check if our check is included in alert_reasons table
+                    int numOfReasonsWithDesiredCheckInAlertReasonsTable = getNumberOfRowsInTable("ALERT_REASONS",
+                            String.format("ALERT_KEY = (SELECT ALERT_KEY FROM ALERT_HEADER WHERE %s) "
+                                    + "AND REASON_NAME LIKE '%s'", conditionForAlert, firstReason));
+                    // if no, we add it to error table
+                    if (numOfReasonsWithDesiredCheckInAlertReasonsTable < 1) {
+                        errorReason = "Generated alert doesn't return a hit for this check";
+                        errorMessages.add(new String[]{scenarioName, scenarioVariant, errorReason});
+                    }
+                }
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"scenarioName", "scenarioVariant", "errorReason"};
+            simpleSupport = new SimpleSupport();
+            Assert.fail("No alerts found (ALERT_HEADER table): \n"
+                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+        }
+    }
+
+    //AML
     public void compareActualAlertTextWithAlertTextFromAmlDetectionPositiveFile() throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
@@ -1185,6 +1351,7 @@ public class DatabaseDataHandler {
         }
     }
 
+    //AML
     public void getFirstAmlAlertNotVisibleOnUiFromAlertHeaderTable() {
         String query = "SELECT ALERT_IDENTIFIER FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE 'A%' AND VALID_FLAG='N'";
         scenarioDataContainer.putValue("firstNotInUiAmlAlert", executeSelectStatementAndGetSpecificColumnFirstValue(
@@ -1203,18 +1370,20 @@ public class DatabaseDataHandler {
         executeUpdateStatementAndCommit(query);
     }
 
+    //AML
     public String getDateOfLastSmbdRun() {
         String query = "SELECT TO_CHAR(DETECTION_TIMESTAMP, 'yyyy-MM-dd') FROM SMBD_DETECTION ORDER BY "
                 + "DETECTION_TIMESTAMP DESC";
         return executeSelectStatementAndGetSpecificColumnFirstValue(query, "to_char");
     }
 
+    //AML
     public int getNotSuccessfulSmbdRecords() {
-        String query = String.format("SELECT COUNT(*) FROM AMLORCH_JOB_RUN WHERE STATUS != 'SUCCEEDED' \n"
-                + "AND TO_CHAR(CREATED_TIMESTAMP, 'yyyy-MM-dd') = '%s'", getDateOfLastSmbdRun());
-        return Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query, "count"));
+        return getNumberOfRowsInTable("AMLORCH_JOB_RUN", String.format("STATUS != 'SUCCEEDED' "
+                + "AND TO_CHAR(CREATED_TIMESTAMP, 'yyyy-MM-dd') = '%s'", getDateOfLastSmbdRun()));
     }
 
+    //AML
     public void updateReadyToOutputFlagForLastSmbdDetection() {
         String updateQuery = String.format("update smbd_detection set ready_to_output = 'W' where ready_to_output='Y' "
                 + "and to_char(detection_timestamp, 'yyyy-MM-dd') = '%s'", getDateOfLastSmbdRun());

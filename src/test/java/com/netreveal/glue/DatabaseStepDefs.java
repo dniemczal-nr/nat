@@ -46,6 +46,20 @@ public class DatabaseStepDefs {
         databaseDataHandler.addEntriesToMetroHrKeywordsIfItIsEmpty();
     }
 
+    @When("I insert values prod_src_type_code: {string}, prod_id: {string}, vers_id: {int} "
+            + "and prod_src_type_desc: {string} for table Prod_src_type if values are not already there")
+    public void iInsertValuesProdSrcTypeCodeProdIdVersIdAndProdSrcTypeDescForTableProdSrcTypeIfValuesAreNotAlreadyThere(
+            String prodSrcTypeCode, String prodId, int versId, String prodSrcTypeDesc) throws SQLException {
+        databaseDataHandler.insertValuesIntoProductSourceTypeTableIfNotAlreadyThere(prodSrcTypeCode, prodId, versId,
+                prodSrcTypeDesc);
+    }
+
+    @When("I insert values product_id: {string}, version_id: {int} and product_name: {string} for table Product "
+            + "if values are not already there")
+    public void iInsertValuesProductIdVersionIdAndProductNameForTableProductIfValuesAreNotAlreadyThere(String productId, int versionId, String productName) throws SQLException {
+        databaseDataHandler.insertValuesIntoProductTableIfNotAlreadyThere(productId, versionId, productName);
+    }
+
     @When("I search in DB and store an AlertCheckEntry Id that meets the following conditions:")
     public void iSearchInDbAndStoreAlertsThatMeetsTheFollowingConditions(DataTable dataTable) {
         List<Map<String, String>> listOfConditionMaps = dataTable.asMaps(String.class, String.class);
@@ -178,9 +192,14 @@ public class DatabaseStepDefs {
         }
     }
 
-    @Then("I assert that alert is generated based on file {string}")
-    public void iAssertThatAlertIsGeneratedBasedOnFile(String fileName) throws IOException {
-        databaseDataHandler.checkNumberOfGeneratedAlertsForSmbd(fileName);
+    @Then("I assert that alert is generated based on file AmlDetection_positive.csv")
+    public void iAssertThatAlertIsGeneratedBasedOnFileAmlDetectionPositiveCsv() throws IOException {
+        databaseDataHandler.checkNumberOfGeneratedAlertsForSmbdForPositiveScenarios();
+    }
+
+    @Then("I assert that alert is not generated based on file AmlDetection_negative.csv")
+    public void iAssertThatAlertIsGeneratedBasedOnFileAmlDetectionNegativeCsv() throws IOException {
+        databaseDataHandler.checkNumberOfGeneratedAlertsForSmbdForNegativeScenarios();
     }
 
     @Then("I assert that ready_to_output flag is set to D for all records in last smdb run")

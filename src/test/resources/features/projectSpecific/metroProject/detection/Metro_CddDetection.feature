@@ -12,8 +12,7 @@ Feature: Test for CDD detection
 
   # RT Message
 
-  @DataLoading_CDD_Detection
-    @DataLoading_CDD_Detection_Realtime
+  @DataLoading_CDD_Detection_Realtime
     @Metro_CDD_Detection_Realtime
   Scenario Outline: Loading data for detection CDD - RealTime
     When I am changing customer id in xml message for incrementing one in file "<fileName>"
@@ -62,11 +61,21 @@ Feature: Test for CDD detection
       | inputType |
       | realtime  |
 
-    # Batch
+     # Batch
+
+  @Metro_CDD_Detection_Action_Batch
+  Scenario Outline: Inserting product types for testing Customer Account Type check
+    When I insert values product_id: "<prodId>", version_id: <versProdId> and product_name: "<prodName>" for table Product if values are not already there
+    And I insert values prod_src_type_code: "<prodId>", prod_id: "<prodId>", vers_id: <versProdSrcTypeId> and prod_src_type_desc: "<prodSrcTypeDesc>" for table Prod_src_type if values are not already there
+
+    Examples:
+      | prodId | versProdId | prodName | versProdSrcTypeId | prodSrcTypeDesc |
+      | 100    | 1          | 100      | 0                 | Business        |
+      | 110    | 1          | 110      | 0                 | Business        |
+      | 105    | 1          | 105      | 0                 | Business        |
 
   @MetroBatchLoading_CDD
     @MetroBatchLoading_CDD_Detection
-    @DataLoading_CDD_Detection
     @DataLoading_CDD_Detection_Batch
     @Metro_CDD_Detection_Action_Batch
   Scenario Outline: Loading data for detection CDD - Batch
@@ -109,7 +118,7 @@ Feature: Test for CDD detection
     Then I check if risk was scored in accordance with Risk Model for customers from "batch" CddDetection.csv file
 
   @Metro_Detection_CDD_Validation_Batch
-    @Metro_CDD_Detection_Batch
+  @Metro_CDD_Detection_Batch
     @AlertGenerationValidation
   Scenario Outline: Check if alerts where generated
     Then I check if generation of CDD alerts is in accordance with Risk Model for customers from "<inputType>" CddDetection.csv file

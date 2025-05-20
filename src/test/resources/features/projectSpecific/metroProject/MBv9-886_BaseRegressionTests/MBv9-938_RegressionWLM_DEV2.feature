@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@MetroBaseRegression_WLM" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @MetroBaseRegression
-@MetroBaseRegression_WLM
+@MetroBaseRegression_WLM_DEV2
   # Grouping tickets
 @MBv9-886
 @MBv9-1144
@@ -18,9 +18,9 @@ Feature: Regression testing WLM
   Background:
     Given I open NetReveal Environment
 
-  @Metro_Background
-    @MetroWLM_AddingValuesToStandardLists
-    @MetroBaseRegression_WLM_Action
+  @Metro_Background_DEV2
+    @MetroWLM_AddingValuesToStandardLists_DEV2
+    @MetroBaseRegression_WLM_Action_DEV2
   Scenario Outline: Adding values to standard lists if the list is empty
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -34,13 +34,14 @@ Feature: Regression testing WLM
     Examples:
       | user  | listItem       | listName                     | fields:values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
       | admin | Standard Lists | SWIFTInternalList            | ENTITY_NAME:Test Auto,ENTITY_DOBDOE:12/12/1998,ENTITY_PASSPORT_NUMBER:ABC123,LIST_NAME:Test,COMMENT:Test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-      | admin | Standard Lists | SWIFT Country List           | ENTITY_ID:0001,COUNTRY_NAME:Afghanistan,COUNTRY_ISO_CODE:AF,COUNTRY_CITY_NAMES:Kabul,Remarks:Test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
       | admin | Standard Lists | Blocked Payment List         | ID:1,DATA_SOURCE_NAME:SourceA,MESSAGE_ID:MSG12345,AMOUNT:1000,CURRENCY:USD,TRAN_REF:TR123456,RELATED_TRAN_REF:RT123456,ORDERING_ACCOUNT:ACC123456789,ORDERING_BIC:BICUS33XXX,ORDERING_CNTRY:US,ORDERING_NAME:John Doe,ORDERING_NA:NA1,BENEFICIARY_ACCOUNT:ACC987654321,BENEFICIARY_BIC:BICGB22XXX,BENEFICIARY_CNTRY:GB,BENEFICIARY_NA:NA1,BENEFICIARY_NAME:Jane Smith,BLOCK_ACTION_COMMENT:Comment 1,TRANSACTION_ID:TX12345,ORDERING_PID:PID123456,ORDERING_NA_L1:Jeremiah Doe 789 Oak Drive Dallas,BENEFICIARY_NA_L1:Jezebel Doe 5 High Street Edinburgh,ORDERING_NA_L2:L2 info,BENEFICIARY_NA_L2:L2 info |
       | admin | Standard Lists | Vessel Associated Words List | ENTRY_ID:0001,VESSEL_ASSOCIATED_WORD:Test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
-  @Metro_Background
-    @MetroWLM_RebuildingIndexes
-    @MetroBaseRegression_WLM_Action
+    # Add manually: SWIFT Country List - ENTITY_ID:0001,COUNTRY_NAME:Afghanistan,COUNTRY_ISO_CODE:AF,COUNTRY_CITY_NAMES:Kabul,Remarks:Test
+
+  @Metro_Background_DEV2
+    @MetroWLM_RebuildingIndexes_DEV2
+    @MetroBaseRegression_WLM_Action_DEV2
   Scenario Outline: Rebuild indexes
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -60,7 +61,8 @@ Feature: Regression testing WLM
       | admin | Worldcheck     | WC APPLICABLE SOCA GROUP      |
       | admin | Worldcheck     | WC APPLICABLE SANCTIONS GROUP |
 
-  @MetroBaseRegression_WLM_Action
+  @MetroBaseRegression_WLM_Action_DEV2
+    @MetroBaseRegression_WLM_CheckValidation_DEV2
   Scenario Outline: Confirmation that WLM configuration is loaded correctly - checks
     Then I assert that data source check "<checkName>" is active
 
@@ -88,7 +90,7 @@ Feature: Regression testing WLM
       | Full Subject Name and DOBS and CTRY against WC Appl SOCA  |
       | Full Subject Name and DOBS and CTRY against WC PEPs       |
 
-  @MetroBaseRegression_WLM_Action
+  @MetroBaseRegression_WLM_Action_DEV2
   Scenario Outline: Batchwatch
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -114,18 +116,13 @@ Feature: Regression testing WLM
     And I logout
 
     Examples:
-      | user  | dataSource | batchFileName         | dataSourceTransformer                | fieldSepChar |
+      | user  | dataSource | batchFileName              | dataSourceTransformer                | fieldSepChar |
       # Delta Subject Name and Country against WC SOE
-      | admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
+      | admin | Subject    | SubjectBWMBv9-938_DEV2.txt | Generic Separated Values Transformer | Pipe         |
       # 52_SWIFT_Country_iso
-      | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
+      | admin | SWIFT      | SWIFTBWMBv9-938_DEV2.txt   | Generic Separated Values Transformer | Pipe         |
 
-    # TO DO Implementing customer incrementation for UI
-
-  @MetroBaseRegression_WLM_Action
-    @MetroBatchLoading
-    @MetroBatchLoading_WLM
-    @MetroBatchLoading_WLM_BaseRegression
+  @MetroBaseRegression_WLM_Action_DEV2
   Scenario Outline: Batch Rescore
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
@@ -149,7 +146,7 @@ Feature: Regression testing WLM
       | directory |
       | MBv9-938  |
 
-  @MetroBaseRegression_WLM_Action
+  @MetroBaseRegression_WLM_Action_DEV2
   Scenario Outline: Generating alerts using Ad hoc lookup
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -163,38 +160,36 @@ Feature: Regression testing WLM
     Then I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
 
     Examples:
-      | data source | fields:values                                                                                    |
+      | data source | fields:values                                                                                        |
       # ASOP_remname_benname_50_na_59_na
       #| SWIFT       | 50_na_l1:Jeremiah Doe 789 Oak Drive Dallas,59_na:something,59_na_l1:Jezebel Doe 5 High Street Edinburgh,50_na:test,mti:103 |
       # 50_Il_na
-      | SWIFT       | 50_na:Test Auto                                                                                  |
+      | SWIFT       | 50_na:Test Auto                                                                                      |
       #  51_SWIFT_Country_iso
-      | SWIFT       | 51_iso2:AF                                                                                       |
+      | SWIFT       | 51_iso2:AF                                                                                           |
       # ASOP_benname_am_59_na_32_amount
-      #| SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something                                        |
+      | SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something                  |
       # Delta Subject Name and Country against WC SIE
-      | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET                 |
+      | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET                     |
       # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
-      | Subject     | delta_record_flag:Y,subject_country:ITALY,subject_name:Antonino CORRITORE,subject_dob:04/08/1976 |
+      | Subject     | delta_record_flag:Y,subject_country:FRANCE,subject_name:Jean Louis BOURLANGES,subject_dob:13/07/1946 |
 
     # TO DO
 
-  @MetroBaseRegression_WLM_Action
+  @MetroBaseRegression_WLM_Action_DEV2
   Scenario Outline: Sending SWIFT messages
     When I send xml RT messages via REST API from file "<fileName>" and store Response Info
-    And I assert that there is a hit or not hit "<response>" in response after sending WLM message
+    Then I assert that there is a hit or not hit "<response>" in response after sending WLM message
 
     Examples:
       | fileName          | response |
       # Works correctly
-      # Intermediary BIC
-      | SWIFT_BIC2.txt    | HIT      |
       # 50_SWIFT_Country, 51_SWIFT_Country, 52_SWIFT_Country, 53_SWIFT_Country, 54_SWIFT_Country, 55_SWIFT_Country,
       # 56_SWIFT_Country, 57_SWIFT_Country, 59_SWIFT_Country, 70_SWIFT_Country, 72_SWIFT_Country
       | SWIFT_COUNTRY.txt | HIT      |
 
   # MBv9-2005 - defect, come back to ASOP checks, when it's solved
-      #| ASOP_1.txt            | HIT |
+#      | ASOP_1.txt            | HIT |
 #      | ASOP_2.txt            | HIT |
 #      | ASOP_3.txt            | HIT |
 #      | ASOP_4.txt            | HIT |
@@ -206,53 +201,52 @@ Feature: Regression testing WLM
 #      | SWIFT_na.txt          | HIT |
 #     | SWIFT_Vessel_na.txt   | HIT |
 
-  @MetroBaseRegression_WLM_Validation
+  @MetroBaseRegression_WLM_Validation_DEV2
   Scenario Outline: Unlocking customer when needed
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Operations->Lock Manager"
-    And I search for locked customerId "<customerId>" and unlock it if it is needed on Lock Manager Page
+    And I search for locked customerId from row <row> from CUSTOMERS file in the batch directory "MBV9-938" and unlock it if it is needed on Lock Manager Page
     And I logout
 
     Examples:
-      | user  | customerId  |
+      | user  | row |
        # Delta Subject Name and DOBS and CTRY against WC Special Interest
-      | admin | TA-1147-001 |
+      | admin | 1   |
       # Delta Subject Name and DOBS against WC Appl Sanctions
-      | admin | TA-1147-002 |
-      | admin | TA-938-001  |
+      | admin | 2   |
+      | admin | 3   |
       # Delta Subject Name and DOBS and CTRY against WC PEPs
-      | admin | TA-938-002  |
+      | admin | 4   |
       # Delta Subject Name and DOB against InternalList
-      | admin | TA-1370-002 |
+      | admin | 5   |
 
-  @MetroBaseRegression_WLM_Validation
-    @MetroBatchValidation
+  @MetroBaseRegression_WLM_Validation_DEV2
   Scenario Outline: Checking batch alerts generation
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for customer with id "<customerId>" on Customers Page
+    And I am searching for customer from CUSTOMERS file in the directory "MBV9-938" in row <row> on Customers Page
     And I select the first available Customer on Customers Page
-    When I navigate to "Alerts" tab on Customer Details Page
-    When I navigate to "Open WLM Alerts" tab in Alerts tab on Customer Details Page
+    And I navigate to "Alerts" tab on Customer Details Page
+    And I navigate to "Open WLM Alerts" tab in Alerts tab on Customer Details Page
     Then I assert that in Open WLM Alerts Tab has at least one record on Customer Page
     And I logout
 
     Examples:
-      | user  | customerId  |
+      | user  | row |
       # Delta Subject Name and DOBS and CTRY against WC Special Interest
-      | admin | TA-1147-001 |
+      | admin | 1   |
       # Delta Subject Name and DOBS against WC Appl Sanctions
-      | admin | TA-1147-002 |
-      | admin | TA-938-001  |
+      | admin | 2   |
+      | admin | 3   |
       # Delta Subject Name and DOBS and CTRY against WC PEPs
-      | admin | TA-938-002  |
+      | admin | 4   |
       # Delta Subject Name and DOB against InternalList
-      | admin | TA-1370-001 |
+      | admin | 5   |
 
 
-  @MetroBaseRegression_WLM_Validation
+  @MetroBaseRegression_WLM_Validation_DEV2
   Scenario Outline: Batchwatch - validation
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -265,8 +259,9 @@ Feature: Regression testing WLM
     Then I assert that there is at least one record for datasource "<dataSource>" in All Batches Alerts tab on All Screening Batches Page
 
     Examples:
-      | user  | dataSource | batchFileName         |
+      | user  | dataSource | batchFileName              |
       # Delta Subject Name and Country against WC SOE
-      | admin | Subject    | SubjectBWMBv9-938.txt |
+      | admin | Subject    | SubjectBWMBv9-938_DEV2.txt |
       # 52_SWIFT_Country_iso
-      | admin | SWIFT      | SWIFTBWMBv9-938.txt   |
+      | admin | SWIFT      | SWIFTBWMBv9-938_DEV2.txt   |
+

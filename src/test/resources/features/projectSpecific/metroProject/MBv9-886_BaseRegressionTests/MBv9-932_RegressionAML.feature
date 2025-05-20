@@ -17,6 +17,44 @@ Feature: Regression testing AML
   Background:
     Given I open NetReveal Environment
 
+    # NOTE on DEV2: Before running a batch loading data, make sure that partition for transactions
+    # are added. Otherwise it will be aquisition error.
+
+    # Query:
+    # SELECT inhrelid::regclass AS partition FROM pg_catalog.pg_inherits WHERE inhparent = 'transactions'::regclass;
+
+    # Partitions to add:
+    # Name      | From         | To            |
+    # txn201602 | '2016-02-01' | '2016-03-01' |
+    # txn201603 | '2016-03-01' | '2016-04-01' |
+    # txn201604 | '2016-04-01' | '2016-05-01' |
+    # txn201604 | '2016-04-01' | '2016-05-01' |
+    # txn201605 | '2016-05-01' | '2016-06-01' |
+    # txn202301 | '2023-01-01' | '2023-02-01' |
+    # txn202302 | '2023-02-01' | '2023-03-01' |
+    # txn202303 | '2023-03-01' | '2023-04-01' |
+    # txn202304 | '2023-04-01' | '2023-05-01' |
+    # txn202305 | '2023-05-01' | '2023-06-01' |
+    # txn202306 | '2023-06-01' | '2023-07-01' |
+    # txn202307 | '2023-07-01' | '2023-08-01' |
+    # txn202308 | '2023-08-01' | '2023-09-01' |
+    # txn202309 | '2023-09-01' | '2023-10-01' |
+    # txn202310 | '2023-10-01' | '2023-11-01' |
+    # txn202311 | '2023-11-01' | '2023-12-01' |
+    # txn202312 | '2023-12-01' | '2024-01-01' |
+    # txn202401 | '2024-01-01' | '2024-02-01' |
+    # txn202402 | '2024-02-01' | '2024-03-01' |
+    # txn202403 | '2024-03-01' | '2024-04-01' |
+    # txn202404 | '2024-04-01' | '2024-05-01' |
+    # txn202405 | '2024-05-01' | '2024-06-01' |
+    # txn202406 | '2024-06-01' | '2024-07-01' |
+    # txn202407 | '2024-07-01' | '2024-08-01' |
+    # txn202408 | '2024-08-01' | '2024-09-01' |
+    # txn202409 | '2024-09-01' | '2024-10-01' |
+    # txn202410 | '2024-10-01' | '2024-11-01' |
+    # txn202411 | '2024-11-01' | '2024-12-01' |
+    # txn202412 | '2024-12-01' | '2025-01-01' |
+
   @MetroBaseRegression_AML_Action
     @MetroAML_Stage1
     @MetroBatchLoading_AML
@@ -45,17 +83,34 @@ Feature: Regression testing AML
       | directory |
       | MBv9-932  |
 
-  # Scenario DS02a
-  @MetroAML_Stage1
-  Scenario: Check ACCOUNT_MONITORING_LIST table and insert row if it's empty
-    When I insert value into ACCOUNT_MONITORING_LIST table if it is empty
-
   @MetroAML_Stage1
   Scenario: Check METRO_HRKEYWORDS table and insert rows if it's empty
     When I insert values into METRO_HRKEYWORDS table if it is empty
 
+  # Scenario DS02a
+  # Needs to be launched when batch data is loaded, otherwise it throws constraint violation error
+  @MetroAML_Stage2
+  Scenario: Check ACCOUNT_MONITORING_LIST table and insert row if it's empty
+    When I insert value into ACCOUNT_MONITORING_LIST table if it is empty
+
   @MetroBaseRegression_AML_Action
     @MetroAML_Stage2
+  Scenario Outline: Check if AML configuration is accessible
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+    And I click on the Configuration in Production on AML Scenario Manager Page
+    Then I assert that error message is not displayed on AML Scenario Manager Page
+    And I see page with title: "Configuration"
+    And I logout
+
+    Examples:
+      | user  |
+      | admin |
+
+
+  @MetroBaseRegression_AML_Action
+    @MetroAML_Stage3
     @Metro_RunSmbd
   Scenario Outline: Run SMBD
     When I run smbd using database with start timestamp "<date> 00:00:00" and end timestamp "<date> 23:59:59" and processName "<processName>"
@@ -82,27 +137,13 @@ Feature: Regression testing AML
       | 2024-06-30 | AML_Detection |
       | 2024-06-30 | AML_Tagging   |
 
-  @MetroBaseRegression_AML_Action
-    @MetroAML_Stage2
-  Scenario Outline: Check if AML configuration is accessible
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
-    And I click on the Configuration in Production on AML Scenario Manager Page
-    Then I assert that error message is not displayed on AML Scenario Manager Page
-    And I see page with title: "Configuration"
-    And I logout
-
-    Examples:
-      | user  |
-      | admin |
 
   @MetroBaseRegression_AML_Validation
-  @MetroAML_Stage3
+  @MetroAML_Stage4
   Scenario: Validation of SMBD run
     Then I assert that smbd run without any errors
 
   @MetroBaseRegression_AML_Validation
-  @MetroAML_Stage3
+  @MetroAML_Stage4
   Scenario: Verify if there is at least one SMBD Detection
     Then I assert that there is at least one SMBD detection

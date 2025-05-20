@@ -719,6 +719,34 @@ public class TestDataHandler {
         }
     }
 
+    public List<String> getCustomerIdFromBatchFileInRow(String directoryName) throws IOException {
+        String directoryPath = Config.getBatchTestFilesPath() + File.separator + directoryName;
+        String filePrefix = "CUSTOMERS_";
+
+        // Get the directory file object
+        File directory = new File(directoryPath);
+
+        // List all files in the directory
+        File[] files = directory.listFiles((dir, name) -> name.startsWith(filePrefix));
+
+        if (files != null && files.length > 0) {
+            // Assuming you want the first file that matches the criteria
+            File targetFile = files[0];
+            String fileContent = new String(Files.readAllBytes(Paths.get(directoryPath + File.separator
+                    + targetFile.getName())));
+            Pattern pattern = Pattern.compile("(TA_(.*?)-\\d+)");
+            Matcher matcher = pattern.matcher(fileContent);
+            List<String> customerIdsFromBatchFile = new ArrayList<>();
+            while (matcher.find()) {
+                customerIdsFromBatchFile.add(matcher.group());
+            }
+            Set<String> set = new LinkedHashSet<>(customerIdsFromBatchFile);
+            List<String> customerIdsFromBatchFileWithoutDuplicates = new ArrayList<>(set);
+            return customerIdsFromBatchFileWithoutDuplicates;
+        }
+        return null;
+    }
+
     public void createNewLocalDirectory(String localPath, String directoryName) {
         File folder = new File(localPath + File.separator + directoryName);
         if (!folder.mkdir()) {

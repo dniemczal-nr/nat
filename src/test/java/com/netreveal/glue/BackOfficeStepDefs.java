@@ -50,6 +50,14 @@ public class BackOfficeStepDefs {
         customersPage.findCustomerById(testDataHandler.getCustomerIdFromMessageData(fileName));
     }
 
+    @When("I am searching for customer from CUSTOMERS file in the directory {string} in row {int} on Customers Page")
+    public void iAmSearchingForCustomerFromCustomersFileInTheDirectoryInRowCustomersPage(String fileName, int row)
+            throws IOException {
+        customersPage = CustomersPage.initCustomersPage();
+        row = row - 1;
+        customersPage.findCustomerById(testDataHandler.getCustomerIdFromBatchFileInRow(fileName).get(row));
+    }
+
     @Then("I make sure that customer has different risk model than currently in production on Customer Details Page")
     public void iMakeSureThatCustomerHasDifferentRiskModelThanCurrentlyInProductionOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
