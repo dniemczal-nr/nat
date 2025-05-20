@@ -1,1 +1,47 @@
-<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09"><CstmrCdtTrfInitn><PmtInf><ChrgsAcct><Ccy>USD</Ccy><Nm>Account Name</Nm><Id><Othr><Id>Acc123</Id></Othr></Id><Prxy><Id>Acc234</Id></Prxy></ChrgsAcct><ChrgsAcctAgt><BrnchId><PstlAdr><Ctry>IE</Ctry></PstlAdr></BrnchId><FinInstnId><PstlAdr><Ctry>US</Ctry></PstlAdr></FinInstnId></ChrgsAcctAgt></PmtInf></CstmrCdtTrfInitn></Document>
+<Message>
+    <Id>SentToMQ_Radek</Id>
+    <Type>SWIFT-MX</Type>
+    <Sequence>SARIE-MX-SNB</Sequence>
+    <Data><![CDATA[
+<Body>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
+    <FIToFICstmrCdtTrf>
+        <GrpHdr>
+            <MsgId>MSGID20230101ABC123</MsgId>
+            <CreDtTm>2025-03-19T14:21:00</CreDtTm>
+            <NbOfTxs>1</NbOfTxs>
+            <SttlmInf>
+                <SttlmMtd>CLRG</SttlmMtd>
+            </SttlmInf>
+        </GrpHdr>
+        <CdtTrfTxInf>
+            <PmtId>
+                <InstrId>INSTRID123</InstrId>
+                <EndToEndId>E2EID123</EndToEndId>
+                <UETR>123</UETR>
+            </PmtId>
+            <IntrBkSttlmAmt Ccy="EUR">100</IntrBkSttlmAmt>
+            <IntrBkSttlmDt>2025-03-19</IntrBkSttlmDt>
+            <Dbtr>
+                <Nm>Syria</Nm>
+            </Dbtr>
+            <DbtrAgt>
+                <FinInstnId>
+                    <BICFI>DEUTSYFFXXX</BICFI>
+                </FinInstnId>
+            </DbtrAgt>
+            <CdtrAgt>
+                <FinInstnId>
+                    <BICFI>SOGEFRPPXXX</BICFI>
+                </FinInstnId>
+            </CdtrAgt>
+            <Cdtr>
+                <Nm>AL-JIHAD</Nm>
+            </Cdtr>
+        </CdtTrfTxInf>
+    </FIToFICstmrCdtTrf>
+</Document>
+</Body>
+]]>
+    </Data>
+</Message>
