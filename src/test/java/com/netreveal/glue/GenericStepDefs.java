@@ -2442,6 +2442,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iClickButtonWithLabel("Today");
     }
 
+    @When("^I set today date for field with name: \"(.*)\"$")
+    public void iSetTodayDateForFieldWithName(String fieldName) throws Throwable {
+        DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+        String todayDate = dateFormat.format(new Date());
+
+        String xpath = String.format(".//input[@name='%s']", fieldName);
+        WebElement dateField = driver.findElement(By.xpath(xpath));
+        dateField.clear();
+        dateField.sendKeys(todayDate);
+    }
+
     @When("^I assert that due date available in Audit Log$")
     public void iAssertThatDueDateAvailableInAuditLog() {
         String xpath = "//*/tbody/tr/td[@class='ACTION_DATE sorting_1']";
