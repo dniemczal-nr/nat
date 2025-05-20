@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.util.Config;
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
 
 import java.io.*;
 import java.net.URI;
@@ -98,5 +100,66 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             e.printStackTrace();
         }
         scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
+    }
+
+    //version of sendRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) with restAssured. It works
+    //with REST WLM messages (Subject and SWIFT) and CDD
+    //it applies to SWIFT messages, which cannot be in posted in one line
+    public void sendRtMessagesFileViaRestAssuredAndStoreResponseInfo(String xmlMessagesFileName) {
+        BufferedReader reader;
+        LinkedHashMap<String, LinkedHashMap<String, String>> responseInfo = new LinkedHashMap<>();
+        try {
+            reader = new BufferedReader(new FileReader(Config.getRealTimeMessagesFolderPath()
+                    + File.separator + xmlMessagesFileName));
+
+            StringBuilder messageBuilder = new StringBuilder();
+            String line;
+            boolean inMessage = false;
+
+            while ((line = reader.readLine()) != null) {
+                if (line.contains("<Message>")) {
+                    // Start of a new message
+                    inMessage = true;
+                    messageBuilder.setLength(0); // Clear the builder for a new message
+                }
+
+                if (inMessage) {
+                    messageBuilder.append(line).append("\n");
+                }
+
+                if (inMessage && line.contains("</Message>")) {
+                    // End of a message, process it
+                    String fullMessage = messageBuilder.toString();
+
+                    // Process the full message
+                    String responseBody = sendRestAssuredRequestToProcessRtMessage(fullMessage);
+                    String messageId = testDataHandler.getElementTextFromXmlByXpath(fullMessage, "//Message/Id");
+                    responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
+
+                    inMessage = false; // Reset for the next message
+                }
+            }
+            reader.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
+    }
+
+    public String sendRestAssuredRequestToProcessRtMessage(String xmlMessage) {
+        try {
+            Response response = RestAssured.given()
+                    .baseUri(Config.getRestApiUrlToProcessRtMessage())
+                    .header("Content-Type", "application/xml")
+                    .header("Accept", "*/*")
+                    .header("Accept-Encoding", "gzip, deflate, br")
+                    .header("Authorization", "Bearer " + getToken())
+                    .body(xmlMessage)
+                    .post();
+            return response.getBody().asString();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 }
