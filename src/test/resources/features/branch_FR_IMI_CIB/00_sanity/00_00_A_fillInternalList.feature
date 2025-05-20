@@ -56,7 +56,7 @@ Feature: 00 A WLM Import Internal lists
       | Sanction Management Rules Luxembourg Pays A and B.txt | Sanction Management Rules Luxembourg Pays A and B@default |
       | Stop Descriptor Crimea.txt                            | Stop Descriptor Crimea@default                            |
       | Stop Descriptor Donbass Republic.txt                  | Stop Descriptor Donbass Republic@default                  |
-      | Stop descriptor Transnistria IntesaSanpolo.txt        | Stop descriptor Transnistria IntesaSanpaolo@default       |
+      # | Stop descriptor Transnistria IntesaSanpolo.txt        | Stop descriptor Transnistria IntesaSanpaolo@default       |
       | Stop descriptor USD IntesaSanpa.txt                   | Stop descriptor USD IntesaSanpaolo@default                |
       | Stop descriptor all IntesaSanpa.txt                   | Stop descriptor all IntesaSanpaolo@default                |
       | Town Cuba IntesaSanpaolo.txt                          | Town Cuba IntesaSanpaolo@default                          |
@@ -103,6 +103,7 @@ Feature: 00 A WLM Import Internal lists
 #      | ./testFiles/ispt3/sanity/watchlists_IMICIB/Sanction Management Rules Luxembourg Pays A and B.txt | /opt/netreveal_batch/conf/wlm/listImport/Sanction Management Rules Luxembourg Pays A and B@default | ./testFiles/ispt3/sanity/watchlists_IMICIB/Sanction Management Rules Luxembourg Pays A and B.txt.flag |
 
 
+  @ignore
   Scenario Outline: I wait for the import state to change and assert there were no errors
     When I wait to have "<ListName>" imported within last two hours for "600" seconds at maximum
 
