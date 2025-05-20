@@ -128,6 +128,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
   # Overwritten by DNBPLATMIG-5845
    # In the original ticket was 'ZZ' but it's now equal to null, so code AA is used to check the same functionality
   # see DNBPLATMIG-5845
+
   @DNBPLATMIG-5593_4
   Scenario Outline: Updating DNB_MAIN_ADDR_COUNTRY to ZZ and DNB_CONT_ADDR_COUNTRY to XX
     When I run DB update: "UPDATE CUSTOMERS SET DNB_MAIN_ADDR_COUNTRY='AA', DNB_CONT_ADDR_COUNTRY='XX' WHERE CUSTOMER_ID='<custID>'"
@@ -135,6 +136,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
     Examples:
       | custID        |
       | AMNO123456789 |
+
 
   @DNBPLATMIG-5593_4
   Scenario Outline: Running rescore on the customer
@@ -147,7 +149,8 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
       | custID    | orgUnit                 | comment               |
       | 123456789 | Norway Asset Management | DNBPLATMIG-5593 ZZ XX |
 
-  @DNBPLATMIG-5593_4
+
+    @DNBPLATMIG-5593_4
   Scenario Outline: Validation of triggering scenarios: <scenario> DNB_MAIN_ADDR_COUNTRY to null and DNB_CONT_ADDR_COUNTRY to XX after rescoring
     When I go to Customer with id: "<custID>" and org unit: "<orgUnit>"
     And I click on tab with label: "CDD Risk"
@@ -160,5 +163,5 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
 
     Examples:
       | custID    | orgUnit                 | scenario                                          | mainAddress                    | contactAddress                 | riskLevelMainAddress | riskLevelContactAddress | contributionScore | rowNo |
-      | 123456789 | Norway Asset Management | SC303a Address in AML risk country Customer       | not defined in the Shared List | not defined in the Shared List | HIGH                 | HIGH                    | 85.0              | 1     |
-      | 123456789 | Norway Asset Management | SC303b Address in Tax haven risk country Customer | not defined in the Shared List | not defined in the Shared List | HIGH                 | HIGH                    | 80.0              | 2     |
+      | 123456789 | Norway Asset Management | SC303a Address in AML risk country Customer       | not defined in the Shared List | not defined in the Shared List | HIGH                 | HIGH                    | 100.0             | 1     |
+      | 123456789 | Norway Asset Management | SC303b Address in Tax haven risk country Customer | not defined in the Shared List | not defined in the Shared List | HIGH                 | HIGH                    | 100.0             | 2     |

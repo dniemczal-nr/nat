@@ -330,6 +330,52 @@ public class Utils extends BasePage<Utils> {
         return false;
     }
 
+    /**
+     * When the main menu is opened, it checks if menu option is visible.
+     *
+     * @param menuOption e.g. menuOpiton="Level_0{@code ->}Level_1{@code ->}Level_2" e.g.
+     * menuOpiton="Administration{@code ->}Authentication{@code ->}Users"
+     */
+    public boolean isScreenNotVisible(String menuOption) {
+        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
+        if (menuPath.size() == 1) {
+            if (driver.findElements(By.linkText(menuPath.get(0))).size() == 0) {
+                return false;
+            }
+            WebElement menuElement = driver.findElement(By.linkText(menuPath.get(0)));
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+            Actions action = new Actions(driver);
+            action.sendKeys(Keys.ESCAPE).pause(2000).perform();
+            return true;
+        } else {
+            for (int i = 0; i <= menuPath.size() - 1; i++) {
+                if (i == 0) {
+                    if (driver.findElements(By.linkText(menuPath.get(i))).size() == 0) {
+                        return false;
+                    }
+                    waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
+                    WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
+                    clickActionForElement(menuElement, menuPath.get(i + 1));
+                } else {
+                    By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
+                            + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
+                    waits.waitForElementToBeClickable(submenuItem);
+                    WebElement menuElement = driver.findElement(submenuItem);
+                    if (i == menuPath.size() - 1) {  // last menu option must be clicked
+                        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                        waits.waitForElementToBeClickable(menuElement);
+                        Actions action = new Actions(driver);
+                        action.sendKeys(Keys.ESCAPE).pause(2000).perform();
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);

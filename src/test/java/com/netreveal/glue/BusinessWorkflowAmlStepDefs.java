@@ -551,6 +551,27 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     }
 
     /**
+     * I Create new AML Case
+     *
+     * @param narrativeCase e.g. narrativeCase="Case for Automated test"
+     * @param type e.g. type="AML"
+     * @param organizationUnit e.g. organizationUnit="DNB Bank Norway"
+     * @throws Throwable exception
+     */
+    @And("^I create new Case with narrativeCase: \"([^\"]*)\", type: \"([^\"]*)\", organizationUnit: \"([^\"]*)\", reportedBy: \"([^\"]*)\"$")
+    public void iCreateNewAMLCaseWithEmployee(String narrativeCase, String type, String organizationUnit, String reportedBy) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("My Work->My Cases->Create AML Case");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(narrativeCase, "CASE_NARRATIVE");
+        genericStep.iSelectValueFromDropdownListWithName(type, "DOMAIN_ID");
+        genericStep.iSelectValueFromDropdownListWithName(organizationUnit, "ORGANIZATION_UNIT");
+        genericStep.iSelectValueFromTokenizedListWithName(reportedBy, "DNB_AML_CreateCase_ReportingEmployeeAB_tokenised_dropdown_AML__DNB_CreateCase");
+        genericStep.iEnterValueToTextField("Internal", "DNB_REPORTING_EXTERNAL_INST");
+        genericStep.iClickButtonWithLabel("Save");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
      * I Create new Case with alternate identifier. Narrative text equals to alternate identifier.
      *
      * @param alternateIdentifier e.g. narrativeCase="Case for Automated test"
@@ -624,6 +645,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iStoreValueInField("ALERT_IDENTIFIER");
         genericStep.iWaitForProcessingEnd();
     }
+
 
     /**
      * I create new ODD Alert
@@ -1210,7 +1232,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iEnterValueToTextField(alertId, "ALERT_IDENTIFIER");
         genericStep.iOpenSectionWithTextIfItIsNotOpened("Linked To");
-        genericStep.iEnterValueToTextField(customerId, "CUSTOMER_SOURCE_REF_ID");
+        genericStep.iEnterValueToTextField(customerId, "Alerts.CUSTOMER_SOURCE_REF_ID");
         genericStep.iClickButtonWithLabel("Search");
         String sectionName;
         if (view.equals("Generic")) {

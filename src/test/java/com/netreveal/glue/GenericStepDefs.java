@@ -232,7 +232,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @And("^I do not see menu option: \"([^\"]*)\"$")
     public void iDoNotSeeMenuOption(String menuItem) throws Throwable {
         utils.goToMainMenuSection();
-        assert (!utils.isScreenVisible(menuItem));
+        assert (!utils.isScreenNotVisible(menuItem));
     }
 
     /**
@@ -589,12 +589,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
     public void iSeeValueInDropdownListWithName(String value, String dropdownName) {
         Select select = new Select(driver.findElement(By.xpath(".//select[@name='" + dropdownName + "']")));
-        List<WebElement> optionsWeb = select.getOptions();
-        List<String> optionsStr = new ArrayList<String>();
-        for (WebElement o : optionsWeb) {
-            optionsStr.add(o.getText());
+        List<WebElement> options = select.getOptions();
+        List<String> optionsTexts = new ArrayList<String>();
+        for (WebElement option : options) {
+            optionsTexts.add(option.getText());
         }
-        assertThat(optionsStr.contains(value)).isTrue();
+        assertThat(optionsTexts).contains(value);
     }
 
     @Then("^I assert that value: \"([^\"]*)\" is selected in dropdown list with name: \"([^\"]*)\"$")
@@ -3217,7 +3217,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
         utils.waitForElementVisibility(By.xpath(xpath));
-
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String value;
@@ -4420,6 +4419,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TAB"), label);
         utils.waitForElementVisibility(By.xpath(xpath));
         WebElement element = driver.findElement(By.xpath(xpath));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
         try {
             element.click();
         } catch (ElementNotInteractableException e) {
@@ -6364,10 +6366,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             if (!driver.findElement(By.xpath("//a[span[text()='" + columnName + "']]/input")).isSelected()) {
                 waits.waitForElementToBeClickableAndClick(
                         driver.findElement(By.xpath("//a[span[text()='" + columnName + "']]")));
-                WebElement element = driver.findElement(By.xpath("//a[span[text()='" + columnName + "']]"));
-                Actions actions = new Actions(driver);
-                actions.moveToElement(element).moveByOffset(-100, 0).click().build().perform();
+
             }
+            WebElement element = driver.findElement(By.xpath("//a[span[text()='" + columnName + "']]"));
+            Actions actions = new Actions(driver);
+            actions.moveToElement(element).moveByOffset(-100, 0).click().build().perform();
         }
         iWaitForProcessingEnd();
     }

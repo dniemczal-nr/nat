@@ -47,7 +47,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "* " to text field: "CUSTOMER_NAME"
+    And I enter value: "* " to text field: "AllAlerts.CUSTOMER_NAME"
     And I wait here for several seconds
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
@@ -99,7 +99,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "* " to text field: "CUSTOMER_NAME"
+    And I enter value: "* " to text field: "AllAlerts.CUSTOMER_NAME"
     And I wait here for several seconds
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
@@ -141,7 +141,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "* " to text field: "CUSTOMER_NAME"
+    And I enter value: "* " to text field: "AllAlerts.CUSTOMER_NAME"
     And I wait here for several seconds
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
@@ -204,7 +204,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "<customer>" to text field: "CUSTOMER_NAME"
+    And I enter value: "<customer>" to text field: "AllAlerts.CUSTOMER_NAME"
     And I wait here for several seconds
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
@@ -240,7 +240,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "* " to text field: "CUSTOMER_NAME"
+    And I enter value: "* " to text field: "AllAlerts.CUSTOMER_NAME"
     And I wait here for several seconds
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
@@ -283,7 +283,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "<customer>" to text field: "CUSTOMER_NAME"
+    And I enter value: "<customer>" to text field: "AllAlerts.CUSTOMER_NAME"
     And I wait here for several seconds
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
@@ -318,7 +318,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "* " to text field: "CUSTOMER_NAME"
+    And I enter value: "* " to text field: "AllAlerts.CUSTOMER_NAME"
     And I wait here for several seconds
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
@@ -365,7 +365,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "<customer>" to text field: "CUSTOMER_NAME"
+    And I enter value: "<customer>" to text field: "AllAlerts.CUSTOMER_NAME"
     And I wait here for several seconds
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
@@ -405,7 +405,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "* " to text field: "CUSTOMER_NAME"
+    And I enter value: "* " to text field: "AllAlerts.CUSTOMER_NAME"
     And I wait here for several seconds
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
@@ -450,7 +450,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "* " to text field: "CUSTOMER_NAME"
+    And I enter value: "* " to text field: "AllAlerts.CUSTOMER_NAME"
     And I wait here for several seconds
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
@@ -493,7 +493,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "* " to text field: "CUSTOMER_NAME"
+    And I enter value: "* " to text field: "AllAlerts.CUSTOMER_NAME"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
@@ -568,7 +568,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "<customer>" to text field: "CUSTOMER_NAME"
+    And I enter value: "<customer>" to text field: "AllAlerts.CUSTOMER_NAME"
     And I wait here for several seconds
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"

@@ -780,6 +780,15 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectFirstAvailableCustomer();
     }
 
+    @When("^I link Customer with ID \"(.*)\" To current Alert in Customers tab on Alert Details Page$")
+    public void iLinkSpecificCustomerToCurrentAlertInCustomersTabOnAlertDetailsPage(String customerId) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkCustomerToAlertArrow();
+        alertDetailsManualPage.findCustomerById(customerId);
+        alertDetailsManualPage.getFirstAvailableCustomerName();
+        alertDetailsManualPage.selectFirstAvailableCustomer();
+    }
+
     @When("^I navigate to \"(.*)\" Tab in Entities Tab on Alert Details Page$")
     public void iNavigateToTabInEntitiesTabOnAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
