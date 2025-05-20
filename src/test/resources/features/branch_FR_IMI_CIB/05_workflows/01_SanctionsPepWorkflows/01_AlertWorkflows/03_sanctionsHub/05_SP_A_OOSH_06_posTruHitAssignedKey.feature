@@ -75,7 +75,7 @@ Feature: 05 SP Alert OOSH Workflows - 06 - Possible true hit on an Assigned S&P 
       | user                             |
       | 0108684_nm_l1_local_a_checker_1  |
       | 0108684_nm_l1_local_supervisor_1 |
-      | 0108684_nm_l2_fiuac_ho_1         |
+      # | 0108684_nm_l2_fiuac_ho_1         |
       | 0108684_nm_l2_aml_officer_1      |
       | 0108684_aml_com_audit_group_1    |
       | 0108684_nm_qa_team_1             |

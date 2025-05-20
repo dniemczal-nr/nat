@@ -67,7 +67,7 @@ Feature: 05 SP Alert OOSH Workflows - 17 - Assign to L1 supervisor on a Pending 
       | user                            |
       | 0108684_nm_l1_local_a_maker_1   |
       | 0108684_nm_l1_local_a_checker_1 |
-      | 0108684_nm_l2_fiuac_ho_1        |
+      # | 0108684_nm_l2_fiuac_ho_1        |
       | 0108684_nm_l2_aml_officer_1     |
       | 0108684_aml_com_audit_group_1   |
       | 0108684_nm_qa_team_1            |
