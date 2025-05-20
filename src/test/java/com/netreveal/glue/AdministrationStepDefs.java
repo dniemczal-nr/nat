@@ -4,6 +4,7 @@ import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
 import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
+import com.netreveal.pages.menuItems.administration.connectivity.ExternalConnectorsPage;
 import com.netreveal.pages.menuItems.administration.scheduler.JobSchedulesPage;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
@@ -26,6 +27,7 @@ public class AdministrationStepDefs {
     private UsersPage usersPage;
     private ImportConfigurationPage importConfigurationPage;
     private JobSchedulesPage jobSchedulesPage;
+    private ExternalConnectorsPage externalConnectorsPage;
 
     @When("I search group {string} on Groups Page")
     public void iSearchGroupOnGroupPage(String expectedGroupName) {
@@ -107,5 +109,11 @@ public class AdministrationStepDefs {
     public void iClickOnImportButtonOnImportConfigurationPage() {
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
         importConfigurationPage.clickOnImportButton();
+    }
+
+    @Then("I assert that request body contains: {string} text on External Connectors Page")
+    public void iAssertThatRequestBodyContainsTextOnExternalConnectorsPage(String expectedText) {
+        externalConnectorsPage = ExternalConnectorsPage.initExternalConnectorsPage();
+        assertThat(externalConnectorsPage.isRequestBodyContainsText(expectedText)).isTrue();
     }
 }

@@ -1,0 +1,22 @@
+#mvn clean verify -Dcucumber.filter.tags="@385_PartnerRiskDashboard"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealGenericPermissions
+@All
+@410_ExternalConnectors
+@screenshot
+
+Feature: Project Specific - 410 - External Connectors
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Risk Output - 410 - External Connectors
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Administration->Connectivity->External Connectors"
+    When I click element by text: "BHFS_CDD_RiskOutputEndpoint"
+    And I assert that request body contains: "CDD_RiskOutput" text on External Connectors Page
+    
+    Examples:
+      | user  |
+      | admin |
