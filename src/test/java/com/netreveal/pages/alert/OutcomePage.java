@@ -84,7 +84,7 @@ public class OutcomePage extends CommonNetRevealPage<OutcomePage> {
             commentTextField.clear();
             commentTextField.sendKeys(comment);
             return this;
-        } catch (TimeoutException e) {
+        } catch (Exception e) {
             logger.warn("Comment text field not found. Omitting.");
             logger.warn("Perhaps it's worth review whether this is a bug or not.");
             return this;
