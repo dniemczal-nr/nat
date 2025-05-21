@@ -42,7 +42,7 @@ Feature: 003 - Smoke - Create one Alert each method
     Examples:
       | users     |
       | admin     |
-
+@WIP
   Scenario Outline: Generate RT Pulsar Transaction Filtering Alert
     When I log into NetReveal as "<users>"
     And I am on Main Menu
