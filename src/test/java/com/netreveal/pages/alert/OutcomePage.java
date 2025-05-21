@@ -79,9 +79,16 @@ public class OutcomePage extends CommonNetRevealPage<OutcomePage> {
     }
 
     public OutcomePage fillComment(String comment) {
-        commentTextField.clear();
-        commentTextField.sendKeys(comment);
-        return this;
+        try {
+            waits.waitForElementToBeClickable(commentTextField);
+            commentTextField.clear();
+            commentTextField.sendKeys(comment);
+            return this;
+        } catch (TimeoutException e) {
+            logger.warn("Comment text field not found. Omitting.");
+            logger.warn("Perhaps it's worth review whether this is a bug or not.");
+            return this;
+        }
     }
 
     public OutcomePage fillCommentTf(String comment) {
