@@ -13,23 +13,24 @@ import java.nio.file.Paths;
 
 public class PulsarApiStepDefs {
 
+    private volatile boolean keepRunning = true; // Use this to control the loop
+
     @When("I send messages via Pulsar from file {string}")
     public void iSendMessagesViaPulsarFromFile(String messagesFileName) {
+        PulsarClient client = null;
+        Producer<String> producer = null;
+        Consumer<String> consumer = null;
+
         try {
             RemoteServerOperations remoteHost = new RemoteServerOperations();
 
             String certFilePath = writeStringToTempFile(remoteHost.readCertForPulsarConsumer());
 
-            // Read the entire message content from the file
-            String messageContent = readMessagesFromFile(messagesFileName);
-
-            // Read JWT token from file
             String jwtToken = remoteHost.readTokenForPulsarConsumer();
 
             Authentication auth = AuthenticationFactory.token(jwtToken);
 
-            // Create Pulsar client with JWT and TLS
-            PulsarClient client = PulsarClient.builder()
+            client = PulsarClient.builder()
                     .serviceUrl(Config.getPulsarServerHost())
                     .authentication(auth)
                     .tlsTrustCertsFilePath(certFilePath)
@@ -37,51 +38,54 @@ public class PulsarApiStepDefs {
                     .enableTlsHostnameVerification(false)
                     .build();
 
-            // Create a consumer to read messages from a response topic
-            Consumer<String> consumer = client.newConsumer(Schema.STRING)
-                    .topic("response-topic") // Replace with your response topic
-                    .subscriptionName("my-subscription") // Unique subscription name
+            consumer = client.newConsumer(Schema.STRING)
+                    .topic("nr-wlm-RealtimeDump-main")
+                    .subscriptionName("my-subscription")
                     .subscribe();
 
-            // Create producer
-            Producer<String> producer = client.newProducer(Schema.STRING)
-                    .topic("my-topic") // Replace with your topic
+            producer = client.newProducer(Schema.STRING)
+                    .topic("my-topic")
                     .create();
 
-            // Send the message
+            String messageContent = readMessagesFromFile(messagesFileName);
+
             producer.send(messageContent);
-
-            // Infinite loop to read messages continuously
-            // Receive message
-            Message<String> msg = consumer.receive();
-            try {
-                // Do something with the message
-                System.out.println("Received message: " + msg.getValue());
-
-                // Acknowledge message so it is not received again
-                consumer.acknowledge(msg);
-
-            } catch (Exception e) {
-                // If something goes wrong, negatively acknowledge the message
-                consumer.negativeAcknowledge(msg);
-                e.printStackTrace();
-            }
-
             System.out.println("Message sent: " + messageContent);
 
-            // Close the producer and client
-            producer.close();
-            consumer.close();
-            client.close();
+            /*// Continuous loop to read and process messages
+            while (keepRunning) {
+                Message<String> msg = consumer.receive();
+                try {
+                    System.out.println("Received message: " + msg.getValue());
+                    consumer.acknowledge(msg);
+                } catch (Exception e) {
+                    consumer.negativeAcknowledge(msg);
+                    e.printStackTrace();
+                }
+            }*/
+
         } catch (Exception e) {
             System.err.println("Error occurred: " + e.getMessage());
             e.printStackTrace();
+        } finally {
+            try {
+                if (producer != null) {
+                    producer.close();
+                }
+                if (consumer != null) {
+                    consumer.close();
+                }
+                if (client != null) {
+                    client.close();
+                }
+            } catch (PulsarClientException e) {
+                System.err.println("Failed to close Pulsar client/producer/consumer: " + e.getMessage());
+            }
         }
     }
 
     private String readMessagesFromFile(String filename) {
         try {
-            // Read the file content as a single string
             return Files.readString(Paths.get(filename)).trim();
         } catch (Exception e) {
             e.printStackTrace();
@@ -91,17 +95,12 @@ public class PulsarApiStepDefs {
     }
 
     private static String writeStringToTempFile(StringBuilder content) throws IOException {
-        // Create a temporary file
         File tempFile = File.createTempFile("ca-cert", ".pem");
-        tempFile.deleteOnExit(); // Ensure the temp file is deleted on JVM exit
+        tempFile.deleteOnExit();
 
-        // Write the content to the temporary file
         try (FileWriter writer = new FileWriter(tempFile)) {
             writer.write(String.valueOf(content));
         }
-
-        // Return the absolute path of the file
         return tempFile.getAbsolutePath();
     }
-
 }
