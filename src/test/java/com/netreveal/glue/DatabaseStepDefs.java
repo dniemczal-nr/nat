@@ -123,20 +123,25 @@ public class DatabaseStepDefs {
                     select to_char(current_timestamp,'yyyymmdd') from dual
                 )
                 and deleted = 'Y'""";
+                
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
+        
         int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
         boolean isFinished = signals > previousSignals;
+        
         for (int i = 0; i < seconds && !isFinished; i += 30) {
             waits.waitForSeconds("30");
             signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
             isFinished = signals > previousSignals;
+            logger.debug("Checking signals - Current: {} Previous: {}", signals, previousSignals);
         }
+        
         if (isFinished) {
-            logger.info("The WLM full signal has been deleted.");
+            logger.info("The WLM full signal has been deleted. Signals: {} (previous: {})", signals, previousSignals);
         } else {
-            logger.warn("The WLM full signal has not been deleted, or something went wrong. Marking the feature as failed");
-            throw new Exception("Number of delted WLM calendar signals has not increased.");
+            logger.warn("The WLM full signal has not been deleted. Signals: {} (previous: {})", signals, previousSignals);
+            throw new Exception("Number of deleted WLM calendar signals has not increased after " + seconds + " seconds");
         }
     }
 

@@ -187,7 +187,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
 
     public String executeSelectStatementAndGetSpecificColumn(String query, String col) {
         netRevealDatabase.loadQueryResultSet(query);
-        String toReturn = netRevealDatabase.getSingleColumnValuesFromResultSet(col).get(0);
+        ArrayList<String> results = netRevealDatabase.getSingleColumnValuesFromResultSet(col);
+        String toReturn = results != null && !results.isEmpty() ? results.get(0) : "0";
         netRevealDatabase.closeConnection();
         return toReturn;
     }
