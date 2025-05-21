@@ -4,6 +4,7 @@
 @GenerateNewAlerts
 @QuickRegressionAlerts
 
+
 Feature: QA Data - Generate Alerts
 
   Background:
@@ -99,6 +100,7 @@ Feature: QA Data - Generate Alerts
 
 #  @GenerateEsAlerts
 #  @WlmEsAlerts
+#
 #  Scenario Outline: Generate Single Lookup Entity Screening Alert for value: "<values>"
 #    When I log into NetReveal as "<users>"
 #    And I am on Main Menu

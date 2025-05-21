@@ -2,7 +2,7 @@
 <Message>
   <Id>HITTEST.swift-mx-gpp-out#2_MX</Id>
    <Type>SWIFT-MX</Type>
-   <Sequence>swift-mx-flts-in</Sequence>
+   <Sequence>swift-mx-gpp-out</Sequence>
    <Data><![CDATA[<?xml version="1.0"?>
 <Envelope xmlns="urn:swift:xsd:envelope" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 <AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.02">

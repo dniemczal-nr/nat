@@ -1933,7 +1933,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I see reason {string} under {string} key action on {string} position on RBI Alert Details Page")
-    public void iSeeReasonUnderKeyActionNnPositioOnRbiAlertDetailsPage(String keyAction ,String reason ,String position) {
+    public void iSeeReasonUnderKeyActionNnPositioOnRbiAlertDetailsPage(String reason ,String keyAction ,String position) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.checkRbiAlertAndReasonKeyActionWlm(keyAction, reason, position);
     }

@@ -30,9 +30,6 @@ Feature: WLM - TF - 003 - Alert - Request Pass key action
     And I enter value: "<status>" to text field with Id: "WLMRB_TFBOLookupAssociatedAlerts_1_interactiveListTable_WLMRB_StatusName_E_TEXT_1_filterCell_0"
     And I select the first not locked alert on Trade Finance All Alerts Page
     And I select key action "Request Pass" and reason "Not mentioned" on RBI Alert Details Page
-    And I enter value: "RbiSystem User" to text field with Id: "EIM_searchEIMUser__EIM_searchEIMUser_userName"
-    And I click element by id: "Search"
-    And I click element by text: "RbiSystem User"
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is exactly "Approve Pass" on Alert Details Page
 

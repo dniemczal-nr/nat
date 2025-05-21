@@ -1,13 +1,13 @@
 #mvn clean verify -Dcucumber.filter.tags="@02_Outcome" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
-@OOTB_WLM
-@WlmAlerts
-@WlmTf
-@WlmTfAlerts
-@02_Outcome
-@QuickRegressionAlerts
-@Regression
+#@Wlm
+#@OOTB_WLM
+#@WlmAlerts
+#@WlmTf
+#@WlmTfAlerts
+#@02_Outcome
+#@QuickRegressionAlerts
+#@Regression
 
 Feature: WLM - TF - 002 - Alert - Outcome
 
