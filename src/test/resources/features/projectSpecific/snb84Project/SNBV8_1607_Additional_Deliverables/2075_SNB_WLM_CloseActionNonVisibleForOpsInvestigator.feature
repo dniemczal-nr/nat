@@ -2,12 +2,13 @@
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBv8_2075_SNB_WLM_CloseActionNonVisibleForOpsInvestigator
+
 Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visible to Ops Investigator
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check for Operation users
+  Scenario Outline: Check for "<domain>" user
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -49,7 +50,7 @@ Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visibl
       | user            | domain         | select_user         | group                        | user2         |
       | opsinvestigator | Operations WLM | SNB Operations Sup* | Operations Supervisory Group | opssupervisor |
 
-  Scenario Outline: Check for SAMA and SSU users
+  Scenario Outline: Check for "<domain>" user
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -92,7 +93,7 @@ Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visibl
       | samainvestigator | SAMA WLM | SNB SAMA Sup*   | SAMA Supervisory Group | samasupervisor |
       | ssuinvestigator  | SSU WLM  | SSU Supervisor* | SSU Supervisory Group  | ssusupervisor  |
 
-  Scenario Outline: Check for Sanction users
+  Scenario Outline: Check for "<domain>" user
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
