@@ -433,6 +433,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
+            System.out.println("Processing field: " + field + ", value: " + value); // Log the field and value
             if (value != null) {
                 switch (field) {
                     case "Alert ID":
@@ -466,9 +467,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(detectionCheckDropDown);
                         utils.chooseValueFromSelectDropdown(detectionCheckDropDown, value);
                         break;
-
                     default:
-                        break;
+                        System.out.println("Unsupported field encountered: " + field); // Log unsupported fields
+                        throw new IllegalArgumentException("Unsupported field: " + field);
                 }
             }
         }
