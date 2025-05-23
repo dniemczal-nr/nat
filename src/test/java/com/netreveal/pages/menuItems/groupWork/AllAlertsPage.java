@@ -485,6 +485,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         searchAlertId.sendKeys(value);
                         break;
                     case "Date From":
+                        if ("<today>".equalsIgnoreCase(value)) {
+                            value = java.time.LocalDate.now()
+                                    .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")); // Format today's date
+                        }
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(value);
