@@ -98,6 +98,3 @@ Feature: Test for AML Manual Functionality
     # TO DO: change file name and parametrize it in the method
   Scenario: Checking alert generation - positive
     Then I assert that alert is generated based on file AmlDetection_positive.csv
-
-
-
