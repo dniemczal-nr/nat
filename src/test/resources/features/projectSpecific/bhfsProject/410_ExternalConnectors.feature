@@ -14,9 +14,10 @@ Feature: Project Specific - 410 - External Connectors
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Connectivity->External Connectors"
-    When I click element by text: "BHFS_CDD_RiskOutputEndpoint"
-    And I assert that request body contains: "CDD_RiskOutput" text on External Connectors Page
-    
+    When I click element by text: "<externalConnector>"
+    And I assert that request body contains: "<requestBody>" text on External Connectors Page
+
     Examples:
-      | user  |
-      | admin |
+      | user  | externalConnector           | requestBody    |
+      | admin | BHFS_CDD_RiskOutputEndpoint | CDD_RiskOutput |
+      | admin | BHFS_CDD_RiskOutputEndpoint | CDD_RiskOutput |
