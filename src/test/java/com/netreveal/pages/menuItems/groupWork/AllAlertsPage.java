@@ -115,6 +115,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'SNB_WLM_AlertsSearch__REASON_GROUP_DEF_ID')]")
     private WebElement detectionCheckDropDown;
 
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__SNB_WLM_Transaction_Reference_20')]")
+    private WebElement transactionReference20;
+
     @FindBy(xpath = "//input[contains(@title,'Type/Sub')]")
     private WebElement typeSubTypeFilterInput;
 
@@ -329,6 +332,45 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
     private WebElement createdBetweenFromInput;
 
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Txn_Amount__FROM')]")
+    private WebElement amountBetween;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Requester_Account')]")
+    private WebElement requesterAccountNumberIban;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Requester_Name')]")
+    private WebElement requesterName;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Sender_BIC')]")
+    private WebElement senderBic;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Third_Party_BIC')]")
+    private WebElement thirdpartyBic;
+
+    @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_AlertsSearch__SNB_INFORMATION_REQUESTED_FLAG')]")
+    private WebElement informationRequested;
+
+    @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_AlertsSearch__SNB_FOLLOW_UP_FLAG')]")
+    private WebElement followUp;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Txn_Value_Date__FROM')]")
+    private WebElement valueDate;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__AT_TXN_CURRENCY')]")
+    private WebElement currencyValue;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Receiver_Account')]")
+    private WebElement receiverAccountNumberIban;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Receiver_Name')]")
+    private WebElement receiverName;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Receiver_BIC')]")
+    private WebElement receiverBic;
+
+    @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_AlertsSearch__SNB_PRIORITY_FLAG')]")
+    private WebElement priorityField;
+
     @FindBy(xpath = "//a[contains(text(), 'Assign to me')][1]")
     private WebElement assignToMeLink;
 
@@ -445,7 +487,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "Date From":
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
-                        dateFrom.sendKeys(allAlerts.getDateFrom());
+                        dateFrom.sendKeys(value);
                         break;
                     case "Active/Inactive":
                         waits.waitForElementVisibility(activeFlag);
@@ -466,6 +508,72 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "Detection Check":
                         waits.waitForElementVisibility(detectionCheckDropDown);
                         utils.chooseValueFromSelectDropdown(detectionCheckDropDown, value);
+                        break;
+                    case "Transaction Reference 20":
+                        waits.waitForElementVisibility(transactionReference20);
+                        transactionReference20.clear();
+                        transactionReference20.sendKeys(value);
+                        break;
+                    case "Amount Between":
+                        waits.waitForElementVisibility(amountBetween);
+                        amountBetween.clear();
+                        amountBetween.sendKeys(value);
+                        break;
+                    case "Requester Account Number - IBAN":
+                        waits.waitForElementVisibility(requesterAccountNumberIban);
+                        requesterAccountNumberIban.clear();
+                        requesterAccountNumberIban.sendKeys(value);
+                        break;
+                    case "Requester Name":
+                        waits.waitForElementVisibility(requesterName);
+                        requesterName.clear();
+                        requesterName.sendKeys(value);
+                        break;
+                    case "Sender BIC":
+                        waits.waitForElementVisibility(senderBic);
+                        senderBic.clear();
+                        senderBic.sendKeys(value);
+                        break;
+                    case "Third Party BIC":
+                        waits.waitForElementVisibility(thirdpartyBic);
+                        thirdpartyBic.clear();
+                        thirdpartyBic.sendKeys(value);
+                        break;
+                    case "Information Requested?":
+                        waits.waitForElementVisibility(informationRequested);
+                        utils.chooseValueFromSelectDropdown(informationRequested, value);
+                        break;
+                    case "Follow-up":
+                        waits.waitForElementVisibility(followUp);
+                        utils.chooseValueFromSelectDropdown(followUp, value);
+                        break;
+                    case "Value Date":
+                        waits.waitForElementVisibility(valueDate);
+                        valueDate.clear();
+                        valueDate.sendKeys(value);
+                        break;
+                    case "Currency":
+                        waits.waitForElementVisibility(currencyValue);
+                        utils.chooseValueFromSelectDropdown(currencyValue, value);
+                        break;
+                    case "Receiver Account Number - IBAN":
+                        waits.waitForElementVisibility(receiverAccountNumberIban);
+                        receiverAccountNumberIban.clear();
+                        receiverAccountNumberIban.sendKeys(value);
+                        break;
+                    case "Receiver Name":
+                        waits.waitForElementVisibility(receiverName);
+                        receiverName.clear();
+                        receiverName.sendKeys(value);
+                        break;
+                    case "Receiver BIC":
+                        waits.waitForElementVisibility(receiverBic);
+                        receiverBic.clear();
+                        receiverBic.sendKeys(value);
+                        break;
+                    case "Priority?":
+                        waits.waitForElementVisibility(priorityField);
+                        utils.chooseValueFromSelectDropdown(priorityField, value);
                         break;
                     default:
                         System.out.println("Unsupported field encountered: " + field); // Log unsupported fields
