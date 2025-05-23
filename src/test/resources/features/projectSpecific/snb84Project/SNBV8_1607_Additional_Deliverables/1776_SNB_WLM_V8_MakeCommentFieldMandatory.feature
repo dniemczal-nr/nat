@@ -2,7 +2,6 @@
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBv8_1776_MakeCommentFieldMandatory
-@MStag
 Feature: SNBV8-1776 - Make comment field mandatory
 
   Background:
