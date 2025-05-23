@@ -429,9 +429,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         if (value.equalsIgnoreCase("unassigned")) {
                             unassignedRadioButton.click();
                         } else if (value.equalsIgnoreCase("assigned")) {
-                            unassignedRadioButton.click();
+                            assignedRadioButton.click();
                         } else if (value.equalsIgnoreCase("all")) {
-                            unassignedRadioButton.click();
+                            allRadioButton.click();
                         } else {
                             logger.error("No such radio button for Assignment Status");
                         }
