@@ -108,7 +108,6 @@ Feature: Regression testing AML
       | user  |
       | admin |
 
-
   @MetroBaseRegression_AML_Action
     @MetroAML_Stage3
     @Metro_RunSmbd

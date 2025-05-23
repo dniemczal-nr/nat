@@ -86,6 +86,64 @@ public class DatabaseDataHandler {
     }
 
     //AML
+    public int getNumberOfAmlOrchProcessesAfterStartingAmlOperation(String processName, String date, String notes) {
+        String currentDate = "%" + executeSelectStatementAndGetSpecificColumnFirstValue("SELECT CURRENT_DATE",
+                "current_date") + "%";
+        int amlorchJobId = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
+                String.format("select amlorch_job_id from metro_amloperations where operation_type = '%s' "
+                                + "and to_char(begin_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' "
+                                + "and operation_notes = '%s' and processing_date = '%s'", processName, currentDate,
+                        notes, date), "amlorch_job_id"));
+        String condition = String.format("id = %d", amlorchJobId);
+        return getNumberOfRowsInTable("amlorch_job_run", condition);
+    }
+
+    //AML
+    public int getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(String processName, String date) {
+        String currentDate = "%" + executeSelectStatementAndGetSpecificColumnFirstValue("SELECT CURRENT_DATE",
+                "current_date") + "%";
+        date = "%" + date + "%";
+        String condition = String.format("process_name = '%s' and to_char(CREATED_TIMESTAMP, "
+                + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' and TO_CHAR(start_date, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'",
+                processName, currentDate, date);
+        return getNumberOfRowsInTable("amlorch_job_run", condition);
+    }
+
+    //AML
+    public String getStatusOfProceededAmlOperationWithProcessNameDateAndNotes(String processName, String date,
+                                                                              String notes) {
+        String currentDate = "%" + executeSelectStatementAndGetSpecificColumnFirstValue("SELECT CURRENT_DATE",
+                "current_date") + "%";
+        int amlorchJobId = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
+                String.format("select amlorch_job_id from metro_amloperations where operation_type = '%s'\n"
+                                + "and to_char(begin_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                                + "and operation_notes = '%s' and processing_date = '%s'",
+                        processName, currentDate, notes, date), "amlorch_job_id"));
+        String query = String.format("select status from amlorch_job_run where id = %d", amlorchJobId);
+        return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
+    }
+
+    public String getStatusOfAmlOrchWithProcessNameDate(String processName, String date) {
+        String currentDate = "%" + executeSelectStatementAndGetSpecificColumnFirstValue("SELECT CURRENT_DATE",
+                "current_date") + "%";
+        date = "%" + date + "%";
+        String query = String.format("select status from amlorch_job_run where process_name = '%s'\n"
+                + "and to_char(created_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') like '%s'\n"
+                + "and to_char(start_date, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", processName, currentDate, date);
+        return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
+    }
+
+    public String getParamValueFromAcqGroupRunParamForGroupName(String groupName) {
+        return executeSelectStatementAndGetSpecificColumnFirstValue(String.format("select param_value from "
+                        + "acq_batch_group_run_param where batch_group_name = '%s'", groupName), "param_value");
+    }
+
+    public String getEndofdayFromCalendarSignal() {
+        return executeSelectStatementAndGetSpecificColumnFirstValue("select endofday from calendar_state",
+                "endofday");
+    }
+
+    //AML
     public int getNumberOfSmbdDetections() {
         // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
         //build, using timestamp is not so relevant

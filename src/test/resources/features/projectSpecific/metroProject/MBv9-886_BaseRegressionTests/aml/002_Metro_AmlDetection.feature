@@ -47,7 +47,6 @@ Feature: Test for AML detection
   Scenario: Checking alert generation - positive
     Then I assert that alert is generated based on file AmlDetection_positive.csv
 
-
   Scenario: Checking alert generation - negative
     Then I assert that alert is not generated based on file AmlDetection_negative.csv
 
