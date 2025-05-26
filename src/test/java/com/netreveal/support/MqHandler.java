@@ -211,7 +211,7 @@ public class MqHandler {
                 String lastMessage = null;
 
                 // Define timeout (in milliseconds)
-                long timeout = 8000; // 8 seconds
+                long timeout = 16000; // 16 seconds
                 long startTime = System.currentTimeMillis();
                 long timeElapsed;
 
