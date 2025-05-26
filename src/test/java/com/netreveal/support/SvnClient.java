@@ -80,6 +80,11 @@ public class SvnClient {
         }
     }
 
+    public String getFileContentFromSvnRepository(String svnDirectory, String fileName) {
+        SVNRepository repository = getRepositoryOfDirectory(svnDirectory);
+        return getFileContentFromSvn(repository, fileName);
+    }
+
     public boolean doesEntryExistInSvnRepository(String svnDirectory, String expectedEntryName) {
         Map<String, String> repoContent = getMapOfFilesThatRepositoryContains(svnDirectory);
         for (Map.Entry<String, String> entry : repoContent.entrySet()) {
