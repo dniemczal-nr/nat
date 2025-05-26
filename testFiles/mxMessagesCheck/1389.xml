@@ -320,7 +320,7 @@
                         <Nm>Fi rel to name</Nm>
                     </FinInstnId>
                     <BrnchId>
-                        <Nm>Branch to related name</Nm>
+                        <Nm>receiver_branch_name</Nm>
                     </BrnchId>
                 </FIId>
             </To>
