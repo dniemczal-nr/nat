@@ -24,11 +24,11 @@ Feature: SSSMP1VUIO-268-Verify Non SSU Admin user
     | AML Monitoring List - SWIFT                    |  Generic List           |
     | High Risk Countries List                       |  Generic List           |
     | Internal BIC Codes List                        |  Generic List           |
-    | Internal Currency List                         |  Generic List           |
-    | Internal Keywords List                         |  Generic List           |
+    | Internal Currency list                         |  Generic List           |
+    | Internal Keywords list                         |  Generic List           |
     | OFAC Country List                              |  Generic List           |
     | SNB Internal Exclusion List                    |  Generic List           |
-    | SNB Internal List                              |  Generic List           |
+    | SNB Internal list                              |  Generic List           |
     | Worldcheck SARIE Exclusion List                |  Generic List           |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"

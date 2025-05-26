@@ -2453,6 +2453,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         dateField.sendKeys(todayDate);
     }
 
+    @When("^I set \"(.*)\" date for field name: \"(.*)\"$")
+    public void iSetDateForFieldName(String dateToSet, String fieldName) throws Throwable {
+        String xpath = String.format(".//input[@name='%s']", fieldName);
+        WebElement dateField = driver.findElement(By.xpath(xpath));
+        dateField.clear();
+        dateField.sendKeys(dateToSet);
+    }
+
     @When("^I assert that due date available in Audit Log$")
     public void iAssertThatDueDateAvailableInAuditLog() {
         String xpath = "//*/tbody/tr/td[@class='ACTION_DATE sorting_1']";

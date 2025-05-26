@@ -1,0 +1,80 @@
+<Message>
+	<Id>PACS008_MAP_00109</Id>
+	<Type>SWIFT-MX</Type>
+	<Sequence>SARIE-MX-SNB</Sequence>
+	<Data><![CDATA[
+<Body>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.09">
+    <FIToFICstmrCdtTrf>
+        <GrpHdr>
+            <MsgId>MsgTestPacs008Mappings</MsgId>
+            <CreDtTm>2025-03-20T09:07:00</CreDtTm>
+            <NbOfTxs>1</NbOfTxs>
+            <SttlmInf>
+                <SttlmMtd>CLRG</SttlmMtd>
+                <ThrdRmbrsmntAgtAcct><Id><Othr><Id>SNBIAcc333333333333333333333333333</Id></Othr></Id></ThrdRmbrsmntAgtAcct>
+                <InstdRmbrsmntAgt>
+                        <FinInstnId>
+                            <BICFI>SARIEMX0</BICFI>
+                        </FinInstnId>
+                    </InstdRmbrsmntAgt>
+                   <ThrdRmbrsmntAgt>
+               <FinInstnId>
+                  <BICFI>EFGHUS44XXX</BICFI>
+               </FinInstnId>
+            </ThrdRmbrsmntAgt>
+            </SttlmInf>
+            <InstgAgt>
+        <FinInstnId>
+          <BICFI>SENDERGTBIC</BICFI>
+        </FinInstnId>
+      </InstgAgt>
+      <InstdAgt>
+            <FinInstnId>
+               <BICFI>RECEIVERBIC</BICFI>
+            </FinInstnId>
+         </InstdAgt>
+        </GrpHdr>
+        <CdtTrfTxInf>
+      <PmtId>
+        <InstrId>PACS00800109</InstrId>
+        <EndToEndId>END_TO_END_ID</EndToEndId>
+      </PmtId>
+      <IntrBkSttlmAmt Ccy="EUR">1000.00</IntrBkSttlmAmt>
+      <IntrBkSttlmDt>2023-10-02</IntrBkSttlmDt>
+      <Cdtr>
+        <Nm>Creditor Name</Nm>
+        <Id>
+          <OrgId>
+            <AnyBIC>CREDITORBIC</AnyBIC>
+          </OrgId>
+        </Id>
+      </Cdtr>
+      <CdtrAcct>
+        <Id>
+          <IBAN>CR89370400440532013000</IBAN>
+        </Id>
+      </CdtrAcct>
+      <Dbtr>
+        <Nm>Debtor Name</Nm>
+        <Id>
+          <OrgId>
+            <AnyBIC>DEBTORBICxx</AnyBIC>
+          </OrgId>
+        </Id>
+      </Dbtr>
+      <DbtrAcct>
+        <Id>
+          <IBAN>DE21500105170123456789</IBAN>
+        </Id>
+      </DbtrAcct>
+      <RmtInf>
+        <Ustrd>Payment for Invoice 123456</Ustrd>
+      </RmtInf>
+    </CdtTrfTxInf>
+    </FIToFICstmrCdtTrf>
+    </Document>
+</Body>
+]]>
+	</Data>
+</Message>
