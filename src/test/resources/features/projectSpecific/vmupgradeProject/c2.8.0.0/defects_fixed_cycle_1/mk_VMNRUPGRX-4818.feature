@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@01_CreateAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@mk_testing
+
 
 Feature: IETWLMSP - 001 - Shared Lists - Testing specific behaviour
 
