@@ -13,11 +13,6 @@ Feature: NetReveal login permission procedure tests per user
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
-    @VMUv8_Sanity
-    Examples:
-      | user  |
-      | admin |
-
     @VMUv8_NetRevealLogin
     Examples:
       | user                      |

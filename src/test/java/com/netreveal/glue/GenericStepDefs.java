@@ -25,6 +25,7 @@ import java.sql.ResultSet;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.stream.Collectors;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -41,6 +42,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private RemoteServerOperations remoteServerOperations = RemoteServerOperations.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
+
+    private String tableContent;
+
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -592,6 +596,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("I click close button$")
     public void iClickCloseButton() {
         List<WebElement> elements = driver.findElements(By.className("ui-dialog-titlebar-close"));
+        elements.get(0).click();
+    }
+
+    @When("I click save button$")
+    public void iClickSaveButton() {
+        List<WebElement> elements = driver.findElements(By.className("ui-dialog-titlebar-save"));
         elements.get(0).click();
     }
 
@@ -2570,5 +2580,52 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         for (String expectedData : expectedDataList) {
             Assert.assertTrue(actualDataList.contains(expectedData));
         }
+    }
+
+    @Then("I get table with name {string} and store in TABLE_CONTENT")
+    public void iGetTableWithNameAndStoreInTableContent(String tableName) {
+        By tableXpath = By.xpath("//table[@id='" + tableName + "']");
+        WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+
+        List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
+
+        StringBuilder tableData = new StringBuilder();
+
+        for (WebElement row : rows) {
+            // Extract all cells (columns) from each row
+            List<WebElement> cells = row.findElements(By.tagName("td"));
+            // Collect text from each cell, separating by tab character
+            String rowText = cells.stream().map(WebElement::getText).collect(Collectors.joining("\t"));
+            tableData.append(rowText).append("\n");
+        }
+
+        tableContent = tableData.toString();
+
+        System.out.println("Extracted TABLE_CONTENT:\n" + tableContent);
+    }
+
+    @Then("I extract and compare value for row {string} with element {string}")
+    public void iExtractAndCompareValueForRowWithElement(String rowName, String elementXpath) {
+        // Find the value associated with the given row name
+        String extractedValue = null;
+        for (String line : tableContent.split("\n")) {
+            if (line.startsWith(rowName)) {
+                String[] parts = line.split("\t");
+                if (parts.length > 1) {
+                    extractedValue = parts[1].trim(); // Assume the desired value is in the second column
+                    break;
+                }
+            }
+        }
+
+        if (extractedValue == null) {
+            throw new AssertionError("No value found for row name: " + rowName);
+        }
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(elementXpath)));
+        String websiteValue = element.getText().trim();
+
+        // Assert that the extracted table value matches the value from the webpage
+        assertThat(websiteValue).isEqualTo(extractedValue);
+        System.out.println("Comparison successful: " + extractedValue + " equals " + websiteValue);
     }
 }
