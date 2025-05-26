@@ -272,7 +272,7 @@ public class RealtimeStepDefs {
         }
     }
 
-    @When("^I read the checks from the response file and confirm HIT for first <value> tags \"(.*)\"$")
+    @When("^I read the checks from the response file and confirm APPROVED for first <value> tags \"(.*)\"$")
     public void iReadTheChecksFromTheResponseFileAndConfirmHIT(String responseFile) {
         String xmlContent = FileReaderSupport.read(responseFile);
         Pattern resultItemPattern = Pattern.compile("<resultItem.*?>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>", Pattern.DOTALL);
@@ -281,7 +281,7 @@ public class RealtimeStepDefs {
 
         while (matcher.find()) {
             String valueContent = matcher.group(1).trim();
-            if (!"HIT".equals(valueContent)) {
+            if (!"APPROVED".equals(valueContent)) {
                 allCorrect = false;
                 System.out.println("Validation failed: <value> tag does not contain [HIT]. Found: " + valueContent);
             } else {
