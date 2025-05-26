@@ -154,6 +154,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
     private WebElement assignedToField;
 
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_AssignedBy')]")
+    private WebElement assignedByField;
+
     @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
     private WebElement searchAlertId;
 
@@ -444,6 +447,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(assignedToField);
                         assignedToField.clear();
                         assignedToField.sendKeys(value);
+                        break;
+                    case "Assigned by":
+                        waits.waitForElementVisibility(assignedByField);
+                        assignedByField.clear();
+                        assignedByField.sendKeys(value);
                         break;
                     case "Main Customer Id":
                         waits.waitForElementVisibility(linkedSubjectRefIdInput);

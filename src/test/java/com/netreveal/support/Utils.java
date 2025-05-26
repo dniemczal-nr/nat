@@ -738,11 +738,18 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String getTextWithUniqueTimestamp(String text) {
-        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-        if (text.equals("")) {
-            return timestamp.toString();
+        Calendar calendar = Calendar.getInstance();
+        int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK);
+
+        if (dayOfWeek == Calendar.SUNDAY) {
+            return "Monday";
         } else {
-            return text + " " + timestamp.toString();
+            Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+            if (text.equals("")) {
+                return timestamp.toString();
+            } else {
+                return text + " " + timestamp.toString();
+            }
         }
     }
 
