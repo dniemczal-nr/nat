@@ -203,3 +203,47 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
     Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+
+
+  Scenario: Check the availability of a Follow-up flag on different screens
+  #Verify My Active Alerts screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
+    And I maximise SEARCH MY ALERTS section
+    #And I click element by id: "SNB_WLM_SNBSearchAttributes_Static"
+    And I see value: "Follow-up" in field: "pairLeft captionspan_SNB_WLM_FollowUp"
+  #Verify All Alerts screen
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field     | value      |
+      | Date From | 01/05/2009 |
+      | Follow-up | Yes        |
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+  #Verify Alert Details screen
+    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I assert that I can see any element with text "Follow-up?"
+  #Verify Query Team Alert Search screen
+    And I am on Main Menu
+    And I open menu item: "Group Work->Query Team Alert Search"
+    And I am providing and submitting a search criteria on Query Team Alerts:
+      | field     | value      |
+      | Date From | 01/05/2009 |
+      | Follow-up | Yes        |
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+   #Verify Query Team Alert Details screen
+    And I assert that I can see any element with text "Follow-up?"
+    And I click element by id: "popup_null__SNB_WLM_AlertDetails_FollowUpFlag__SNB_WLM_FollowUp_Popup"
+    And I assert that I can see any element with the following texts
+      | Follow-up             |
+      | Comment               |
+    And I see following values in dropdown field
+      | VALUE | DROPDOWN FIELD NAME            |
+      | Yes   | SNB_FOLLOW_UP_FLAG             |
+      | No    | SNB_FOLLOW_UP_FLAG             |
+    And I click CLOSE button
