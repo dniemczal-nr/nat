@@ -20,8 +20,8 @@ Feature: Test for AML Manual Functionality
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
     And I remove envelope flag file from "<directory>" local batch directory
-    And I am changing ids in batch files for incrementing one in directory "<directory>"
     And I check if there are no undeleted calendar signals to proceed batch processing
+    And I am changing ids in batch files for incrementing one in directory "<directory>"
     # Test
     And I check & store CURRENTDAY date in NetReveal DB
     And I set connection with 1 BATCH server

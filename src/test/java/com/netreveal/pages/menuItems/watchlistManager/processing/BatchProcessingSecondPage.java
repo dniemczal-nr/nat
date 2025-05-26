@@ -82,7 +82,6 @@ public class BatchProcessingSecondPage extends CommonNetRevealPage<BatchProcessi
                     }
                     break;
                 case "multi field separator":
-                    System.out.println("MFS");
                     if (multiValueFieldSeparatorApp != null) {
                         assertThat(value.equalsIgnoreCase(multiValueFieldSeparatorApp.getText())).isTrue();
                     }
