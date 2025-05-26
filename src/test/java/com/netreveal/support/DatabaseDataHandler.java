@@ -1301,11 +1301,11 @@ public class DatabaseDataHandler {
     }
 
     //AML
-    public void checkNumberOfGeneratedAlertsForSmbdForPositiveScenarios() throws IOException {
+    public void checkNumberOfGeneratedAlertsForSmbdForPositiveScenarios(String fileName) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + "AmlDetection_positive.csv");
+                + File.separator + fileName);
 
         for (String[] dataRow : data) {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();

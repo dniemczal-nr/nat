@@ -82,19 +82,21 @@ Feature: Test for AML Manual Functionality
     When I change ready_to_output flag to W for last smbd run
 
   @AMLManual_Stage3
-    # TO DO: prepare file and change its name
   Scenario Outline: Checking detections
-    Then I check AML detections amount with file "AmlDetection_<fileName>.csv"
+    Then I check AML detections amount with file "<fileName>"
 
     Examples:
-      | fileName |
-      | positive |
+      | fileName            |
+      | AmlMan_positive.csv |
 
   @AMLManual_Stage4
   Scenario: Checking if ready_to_output flag is set for all detections from last smbd run
     Then I assert that ready_to_output flag is set to D for all records in last smdb run
 
   @AMLManual_Stage5
-    # TO DO: change file name and parametrize it in the method
-  Scenario: Checking alert generation - positive
-    Then I assert that alert is generated based on file AmlDetection_positive.csv
+  Scenario Outline: Checking alert generation - positive
+    Then I assert that alert is generated based on file "<fileName>" with positive cases
+
+    Examples:
+      | fileName            |
+      | AmlMan_positive.csv |
