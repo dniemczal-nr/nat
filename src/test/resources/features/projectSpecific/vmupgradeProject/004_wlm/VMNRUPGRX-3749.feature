@@ -3,16 +3,16 @@
 @VMNRUPGRX-3749
 @wlm_regression
 @full_regression
-@mk_testing
+
 Feature: [VMNRUPGRX-3749] - Verify that unauthorized users cannot modify the configuration of WLM alert types for IET
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified values are correctly displayed
+  Scenario Outline: Check if specified menu items are not displayed
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Administration->Maintenance"
+    And I assert that menu item: "Administration->Maintenance->IET WLM Alert Types" "is not" available
 
     Examples:
       | user  |
