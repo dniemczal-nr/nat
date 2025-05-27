@@ -127,11 +127,13 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
         
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
         boolean isFinished = signals > previousSignals;
         
         for (int i = 0; i < seconds && !isFinished; i += 30) {
             waits.waitForSeconds("30");
+            databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
             signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
             isFinished = signals > previousSignals;
             logger.debug("Checking signals - Current: {} Previous: {}", signals, previousSignals);

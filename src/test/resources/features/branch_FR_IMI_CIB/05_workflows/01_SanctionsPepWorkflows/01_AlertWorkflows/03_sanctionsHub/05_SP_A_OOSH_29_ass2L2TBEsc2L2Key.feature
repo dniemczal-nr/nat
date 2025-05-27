@@ -22,14 +22,14 @@ Feature: 05 SP Alert OOSH Workflows - 29 - Assign to L2 a To Be Escalated to L2 
     And I search for "0108684_nm_l2_aml_officer_1" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be investigated |
-    And I fill the comment, reason and hit save on "To be investigated" and Comment screen
+    And I fill the comment, reason and hit save on "Further investigation required" and Comment screen
     Then I assert that Alert status is "Under Investigation L2"
     And I assert that Alert is assigned to "0108684_nm_l2_aml_officer_1"
     And I assert that Alert is assigned by the "0108684_nm_l1_local_analyst_checker_1"
     And I assert that the last updated by field is filled with "0108684_nm_l1_local_analyst_checker_1"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "To be investigated" is present on Alert Audit Log page
+    And I assert that following reason: "Further investigation required" is present on Alert Audit Log page
     And I assert that following action: "Assign to L2" is present on Alert Audit Log page
 
   Scenario Outline: Checking if user with relevant permissions can assign to L2 a To Be Escalated to L2 Alert (key action)

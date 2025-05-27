@@ -2233,14 +2233,18 @@ public class GroupWorkStepDefs {
      */
     @When("I fill and remember Comment on Alert Details Page")
     public void iFillAndRememberCommentOnAlertDetailsPage() {
-        utils = new Utils();
-        String comment = utils.getTextWithUniqueTimestamp("Test");
-        var scenarioDataContainer = ScenarioDataContainer.getInstance();
-        scenarioDataContainer.putValue("Comment", comment);
-        OutcomePage.initOutcomePage()
-                .fillComment(comment)
-                .deselectAddToExclusion()
-                .selectStayOnThisAlertRadio();
+        if (!CommonDataHolder.getInstance().isSkipOutcome()) {
+            utils = new Utils();
+            String comment = utils.getTextWithUniqueTimestamp("Test");
+            var scenarioDataContainer = ScenarioDataContainer.getInstance();
+            scenarioDataContainer.putValue("Comment", comment);
+            OutcomePage.initOutcomePage()
+                    .fillComment(comment)
+                    .deselectAddToExclusion()
+                    .selectStayOnThisAlertRadio();
+        } else {
+            LogManager.getLogger().info("Skipping adding comment on outcome page");
+        }
     }
     
     @When("I fill and remember Comment on Alert Details Page TF")
@@ -2261,26 +2265,34 @@ public class GroupWorkStepDefs {
 
     @When("I fill and remember Comment on Alert Details Page and get next alert")
     public void iFillAndRememberCommentOnAlertDetailsPageAndGetNextAlert() {
-        utils = new Utils();
-        String comment = utils.getTextWithUniqueTimestamp("Test");
-        var scenarioDataContainer = ScenarioDataContainer.getInstance();
-        scenarioDataContainer.putValue("Comment", comment);
-        OutcomePage.initOutcomePage()
-                .fillComment(comment)
-                .deselectAddToExclusion()
-                .selectGetNextAlertRadio();
+        if (!CommonDataHolder.getInstance().isSkipOutcome()) {
+            utils = new Utils();
+            String comment = utils.getTextWithUniqueTimestamp("Test");
+            var scenarioDataContainer = ScenarioDataContainer.getInstance();
+            scenarioDataContainer.putValue("Comment", comment);
+            OutcomePage.initOutcomePage()
+                    .fillComment(comment)
+                    .deselectAddToExclusion()
+                    .selectGetNextAlertRadio();
+        } else {
+            LogManager.getLogger().info("Skipping adding comment on outcome page");
+        }
     }
 
     @When("I fill and remember Comment on Alert Details Page and get next alert TF")
     public void iFillAndRememberCommentOnAlertDetailsPageAndGetNextAlertTf() {
-        utils = new Utils();
-        String comment = utils.getTextWithUniqueTimestamp("Test");
-        var scenarioDataContainer = ScenarioDataContainer.getInstance();
-        scenarioDataContainer.putValue("Comment", comment);
-        OutcomePage.initOutcomePage()
-                .fillCommentTf(comment)
-                .deselectAddToExclusion()
-                .selectGetNextAlertRadio();
+        if (!CommonDataHolder.getInstance().isSkipOutcome()) {
+            utils = new Utils();
+            String comment = utils.getTextWithUniqueTimestamp("Test");
+            var scenarioDataContainer = ScenarioDataContainer.getInstance();
+            scenarioDataContainer.putValue("Comment", comment);
+            OutcomePage.initOutcomePage()
+                    .fillCommentTf(comment)
+                    .deselectAddToExclusion()
+                    .selectGetNextAlertRadio();
+        } else {
+            LogManager.getLogger().info("Skipping adding comment on outcome page");
+        }
     }
 
     @When("I find and select user {string} to assign on All Alerts Page")
