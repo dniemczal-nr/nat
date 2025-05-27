@@ -2560,4 +2560,10 @@ public class GroupWorkStepDefs {
         TransactionWorklistPage transactionWorklistPage = new TransactionWorklistPage();
         transactionWorklistPage.openTransaction();
     }
+
+    @When("^I get first available Transactions Id on Transaction Worklist Page$")
+    public void iGetFirstAvailableTransactionsIdOnTransactionWorklistPage() {
+        TransactionWorklistPage transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.getFirstAvailableTransactionId();
+    }
 }
