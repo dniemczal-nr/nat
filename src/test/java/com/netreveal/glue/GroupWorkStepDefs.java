@@ -232,6 +232,12 @@ public class GroupWorkStepDefs {
         queryTeamAlertsPage.openAlert();
     }
 
+    @When("^I open Alert number \"(.*)\" on Transaction Worklist Page$")
+    public void iOpenAlertNumberOnTransactionWorklistPage(String alertNumber) {
+        transactionWorklist = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklist.openAlert(alertNumber);
+    }
+
     @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
     public void iAmSearchingForAlertWithIdOnAllAlertsPage(String id) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -2555,7 +2561,7 @@ public class GroupWorkStepDefs {
         ).isFalse();
     }
 
-    @When("^I open first Alert on Transaction Worklist Page$")
+    @When("^I open first Active Transaction on Transaction Worklist Page$")
     public void iOpenFirstTransactionOnTransactionWorklistPage() {
         TransactionWorklistPage transactionWorklistPage = new TransactionWorklistPage();
         transactionWorklistPage.openTransaction();
