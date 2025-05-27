@@ -23,8 +23,7 @@ public class ExternalConnectorsPage extends CommonNetRevealPage<ExternalConnecto
         waits.waitForElementVisibility(requestBody);
 
         String expectedRequestBody = getExpectedRequestBody(expectedText);
-        boolean requestBodyContains = requestBody.getText().contains(expectedRequestBody);
-        return expectedRequestBody != null && requestBodyContains;
+        return expectedRequestBody != null && requestBody.getText().contains(expectedRequestBody);
     }
 
     private String getExpectedRequestBody(String expectedText) {
