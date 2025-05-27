@@ -18,6 +18,15 @@ Feature: Project Specific - 410 - External Connectors
     And I assert that request body contains: "<requestBody>" text on External Connectors Page
 
     Examples:
-      | user  | externalConnector           | requestBody    |
-      | admin | BHFS_CDD_RiskOutputEndpoint | CDD_RiskOutput |
-      | admin | BHFS_CDD_RiskOutputEndpoint | CDD_RiskOutput |
+      | user  | externalConnector                    | requestBody             |
+      | admin | BHFS_CDD_RiskOutputEndpoint          | CDD_RiskOutput          |
+      | admin | BHFS_AdjudicationEndpoint            | Adjudication            |
+      | admin | BHFS_BlockUnblockEndpoint            | BlockUnblock            |
+      | admin | BHFS_AlertGenerationOutboundEndpoint | AlertGenerationOutbound |
+      | admin | BHFS_KYB_OutboundEndpoint            | KYB_Outbound            |
+      | admin | BHFS_CDD_OutboundEndpoint            | CDD_Outbound            |
+      | admin | BHFS_AlertHandlingOutboundEndpoint   | AlertHandlingOutbound   |
+      | admin | BHFS_CAAPI_OutboundEndpoint          | CAAPI_Outbound          |
+      | admin | BHFS_AlertAssignOutboundEndpoint     | AlertAssignOutbound     |
+      | admin | BHFS_EDD_OutboundEndpoint            | EDD_Outbound            |
+      | admin | BHFS_SFW_OutboundEndpoint            | SFW_Outbound            |
