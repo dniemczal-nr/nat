@@ -13,10 +13,6 @@ import java.util.Map;
 
 public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWorklistPage> {
 
-    public static TransactionWorklistPage initTransactionWorklistPage() {
-        return new TransactionWorklistPage().get();
-    }
-
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
@@ -53,11 +49,15 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(xpath = "//*[@id='outerSectionWLM_TransactionWorklist_Parameters']")
     private WebElement sectionName;
 
-
-
+    @FindBy(xpath = "(//td[contains(@class,'cell_WLM_SelectedTransaction_TransactionId')]/span)[1]")
+    private WebElement firstAvailableTransactionId;
 
     public WebElement getDateFrom() {
         return dateFrom;
+    }
+
+    public static TransactionWorklistPage initTransactionWorklistPage() {
+        return new TransactionWorklistPage().get();
     }
 
     public void clickSearch() {
@@ -229,12 +229,18 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         boolean found = false;
         while (!found) {
             try {
-                String path = "(//td[@class='NO_OF_ALERTS sorting_1']/following-sibling::td/a)[1]";
+                String path = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[1]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 found = true;
             } catch (StaleElementReferenceException e) {
                 // catch
             }
         }
+    }
+
+    public void getFirstAvailableTransactionId() {
+        String transactionId = firstAvailableTransactionId.getText();
+        scenarioDataContainer.putValue("transactionId", transactionId);
+        System.out.println("First available transactionId: " + transactionId);
     }
 }
