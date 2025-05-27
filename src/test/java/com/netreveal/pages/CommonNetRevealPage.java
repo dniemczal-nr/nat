@@ -26,7 +26,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//div[@class=\"warning\"]")
     private WebElement warning;
 
-    @FindBy(xpath = "//h1[contains(@id, \"content\")]")
+    @FindBy(xpath = "//div[contains(@class, \"cs-heading-navigation\")]/h1")
     private WebElement header;
 
     @FindBy(id = "screenId")
@@ -43,6 +43,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     @FindBy(xpath = "//div[contains(@class,\"success\")]")
     private WebElement success;
+
+    @FindBy(xpath = "//div[contains(@class,\"alert\")]")
+    private WebElement alert;
 
     @FindBy(xpath = "//div[contains(@class,\"processing\")]")
     private WebElement processing;
@@ -103,6 +106,11 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public String getSuccessText() {
         waits.waitForElementVisibility(success);
         return success.getText();
+    }
+
+    public String getAlertText() {
+        waits.waitForElementVisibility(alert);
+        return alert.getText();
     }
 
     public WebElement getProcessing() {

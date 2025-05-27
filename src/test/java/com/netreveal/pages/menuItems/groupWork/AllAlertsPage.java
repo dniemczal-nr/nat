@@ -300,15 +300,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private void openLinkedToSection() {
-        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'Linked')]//img"));
-        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]"))) {
+        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'Linked')]"));
+        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Linked')][@title='Expand']"))) {
             linkedToLabel.click();
         }
     }
 
     private void openSupplementaryAttributesSection() {
-        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'Supplementary')]//img"));
-        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Supplementary')]//img[contains(@src, 'plus')]"))) {
+        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'Supplementary')]"));
+        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Supplementary')][@title='Expand']"))) {
             supplementaryAttributesLabel.click();
         }
     }

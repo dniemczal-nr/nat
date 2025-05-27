@@ -14,7 +14,7 @@ public class ChangePasswordPage extends CommonNetRevealPage<ChangePasswordPage> 
     @FindBy(xpath = "//input[@name='confirmNewPassword']")
     private WebElement confirmPassword;
 
-    @FindBy(xpath = "//span[text()='Save']")
+    @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement saveButton;
 
     public static ChangePasswordPage initChangePasswordPage() {

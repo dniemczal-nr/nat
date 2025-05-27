@@ -128,10 +128,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @And("^I hover over element with title: \"(.*)\"$")
-    public void iHoverOverElementById(String title) throws Throwable {
+    public void iHoverOverElementWithTitle(String title) throws Throwable {
         String css = "a[title='" + title + "']>img[alt='" + utils.getOrConvertValue(title) + "']";
         waits.waitForElementVisibility(By.cssSelector(css));
         WebElement element = driver.findElement(By.cssSelector(css));
+        Actions action = new Actions(driver);
+        action.moveToElement(element).pause(3000).perform();
+    }
+
+    @And("^I hover over element by title: \"(.*)\"$")
+    public void iHoverOverElementByTitle(String title) {
+        String xpath = "//*[@title = '" + title + "']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
         Actions action = new Actions(driver);
         action.moveToElement(element).pause(3000).perform();
     }

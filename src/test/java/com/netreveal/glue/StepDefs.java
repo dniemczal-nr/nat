@@ -1768,6 +1768,12 @@ public class StepDefs {
         assertThat(commonNetRevealPage.getSuccessText()).contains(message);
     }
 
+    @Then("^I assert that I see \"(.*)\" alert message$")
+    public void iAssertThatISeeAlertMessage(String message) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.getAlertText()).contains(message);
+    }
+
     @Then("^I assert that I can see \"(.*)\" in hovered for the data labels or full text in for the data label on "
             + "Aml Sa Scenario Manager screen$")
     public void iCanSeeInHoveredForTheDataLabelsOrFullTextInForTheDataLabelOnAmlSaScenarioManagerScreen(String label) {

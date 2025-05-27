@@ -10,12 +10,13 @@ Feature: 1 Search for alerts of all possible types
     And I am on Main Menu
 
   @1-1
-  @Sanity1-1
-  @AML
-  @CSS
-  @WLM
-  @Alerts
-  @Positive
+    @Sanity1-1
+    @AML
+    @CSS
+    @WLM
+    @Alerts
+    @Positive
+    @Sanity94
   Scenario Outline: 1-1 Search for alert of type: <Type/Sub-Type>, <Alert Source> on All Alerts screen
     When I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"
@@ -23,23 +24,18 @@ Feature: 1 Search for alerts of all possible types
       | field                  | value           |
       | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Alert Source>  |
-      | Created Between (From) | 01/01/2018      |
+      | Created Between (From) | 1/1/2018        |
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | Type/Sub-Type             | Alert Source  |
-      | AML                       | MANUAL        |
-      | AML                       | SM            |
-      | AML - Suspicious Activity | MANUAL        |
-      | AML - Suspicious Activity | SM            |
-      | Filtering Transactions    | Batch         |
-      | Filtering Transactions    | Real Time     |
-      | Filtering Transactions    | Single Lookup |
-      | WLM                       | Batch         |
-      | WLM                       | Real Time     |
-      | WLM                       | Single Lookup |
-      | Sanctions & PEP           | Batch         |
-      | Sanctions & PEP           | Real Time     |
-      | Sanctions & PEP           | Single Lookup |
+      | Type/Sub-Type             | Alert Source |
+      | AML - Suspicious Activity | MANUAL       |
+      | AML - Suspicious Activity | SM           |
+      | AML                       | MANUAL       |
+      | AML                       | SM           |
+      #      | AML-Trade Finance         | EXTERNAL     |
+      #      | AML-Trade Finance         | MANUAL       |
+      #      | AML-Capital Markets       | EXTERNAL     |
+      #      | AML-Capital Markets       | MANUAL       |

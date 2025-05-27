@@ -8,13 +8,14 @@ Feature: 7 Open each item from menu
     Given I open NetReveal Environment
 
   @7-1
-  @Sanity
-  @Sanity7-1
-  @Permissions
-  @MainMenu
-  @BasePlat
-  @Positive
-  @Visibility
+    @Sanity
+    @Sanity7-1
+    @Permissions
+    @MainMenu
+    @BasePlat
+    @Positive
+    @Visibility
+    @Sanity94
   Scenario Outline: 7-1 Open <Page> item from menu and verify that its title is displayed correctly
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -24,213 +25,163 @@ Feature: 7 Open each item from menu
     And I log out
 
     Examples:
-      | Page                                                                      | Title                                             |
-      | My Work->My Alerts->My Active Alerts                                      | EIM: My Alerts                                    |
-      | My Work->My Alerts->Create Alert                                          | EIM: Create Alert                                 |
-      | My Work->Get Next TF Alert                                                |                                                   |
-      | My Work->My Cases->My Active Cases                                        | EIM: My Cases                                     |
-      | My Work->My Cases->Create Case                                            | EIM: Create Case                                  |
-      | My Work->My Minor Groups->My Minor Groups                                 | EIM: My Minor Groups                              |
-      | My Work->My Minor Groups->Create Minor Group                              | EIM: Create Minor Group                           |
-      | My Work->My Tasks->Daily View                                             | EIM: My Tasks                                     |
-      | My Work->My Tasks->Weekly View                                            | EIM: My Tasks                                     |
-      | My Work->My Tasks->Overdue                                                | EIM: My Tasks                                     |
-      | My Work->My Delegated Tasks->Daily View                                   | EIM: My Delegated Tasks                           |
-      | My Work->My Delegated Tasks->Weekly View                                  | EIM: My Delegated Tasks                           |
-      | My Work->My Delegated Tasks->Overdue                                      | EIM: My Delegated Tasks                           |
-      | My Work->My Notifications->Inbox                                          | EIM: Notifications                                |
-      | My Work->My Notifications->Sent Items                                     | EIM: Notifications                                |
-      | My Work->My Notifications->Deleted Items                                  | EIM: Notifications                                |
-      | My Work->My Disclosures->Pending                                          | EIM: My Disclosures                               |
-      | My Work->My Disclosures->Previous                                         | EIM: My Disclosures                               |
+      | Page                                                               | Title                                    |
+      | My Work->My Alerts->My Active Alerts                               | My Alerts - Generic View                 |
+      | My Work->My Alerts->Create Alert                                   | Create Alert                             |
+      | My Work->Get Next Alert                                            | Screen View                              |
+      | My Work->My Cases->My Active Cases                                 | My Cases                                 |
+      | My Work->My Cases->Create Case                                     | Create Case                              |
+      | My Work->My Minor Groups->My Minor Groups                          | My Minor Groups                          |
+      | My Work->My Minor Groups->Create Minor Group                       | Create Minor Group                       |
+      | My Work->My Tasks->Daily View                                      | My Tasks - Daily View                    |
+      | My Work->My Tasks->Weekly View                                     | My Tasks - Weekly View                   |
+      | My Work->My Tasks->Overdue                                         | My Tasks - Overdue View                  |
+      | My Work->My Delegated Tasks->Daily View                            | My Delegated Tasks - Daily View          |
+      | My Work->My Delegated Tasks->Weekly View                           | My Delegated Tasks - Weekly View         |
+      | My Work->My Delegated Tasks->Overdue                               | My Delegated Tasks - Overdue View        |
+      | My Work->My Notifications->Inbox                                   | Notifications - Inbox                    |
+      | My Work->My Notifications->Sent Items                              | Notifications - Sent Items               |
+      | My Work->My Notifications->Deleted Items                           | Notifications - Deleted Items            |
+      | My Work->My Disclosures->Pending Review                            | Disclosures Home                         |
+      | My Work->My Disclosures->Pending Approval                          | Disclosures Home                         |
 
-      | Group Work->All Alerts                                                    | EIM: Search Alerts                                |
-      | Group Work->Alerting Subjects                                             | EIM: Alerting Subjects                            |
-      | Group Work->All Cases                                                     | EIM: Search All Cases                             |
-      | Group Work->All Minor Groups                                              | EIM: Search Minor Groups                          |
-      | Group Work->All Disclosures                                               | EIM: Search Disclosures                           |
-      | Group Work->Transaction Worklist                                          | EIM: Transaction Worklist                         |
-      | Group Work->All Screening Batches                                         | EIM: All Screening Batches                        |
+      | Group Work->All Alerts                                             | Search Alerts - Generic View             |
+      | Group Work->Hibernated Alerts                                      | Hibernated Alerts                        |
+      | Group Work->Alerting Subjects                                      | Alerting Subjects                        |
+      | Group Work->All Cases                                              | Search All Cases                         |
+      | Group Work->All Minor Groups                                       | Search Minor Groups                      |
+      | Group Work->Disclosures: Home                                      | Disclosures Home                         |
+      | Group Work->All Disclosures                                        | Search Disclosures                       |
+      | Group Work->All E-Files->FinCEN SAR                                | Search E-Files                           |
 
-      | Back Office->Subjects->Customers                                          | EIM: Search Subjects                              |
-      | Back Office->Subjects->Associated Parties                                 | EIM: Search Subjects                              |
-      | Back Office->Subjects->Counterparties                                     | EIM: Search Subjects                              |
-      | Back Office->Accounts                                                     | EIM: Search Accounts                              |
-      | Back Office->Transactions                                                 | EIM: Search Transactions                          |
-      | Back Office->Cards                                                        | EIM: Search Cards                                 |
-      | Back Office->Events                                                       | EIM: Search Events                                |
-      | Back Office->Web Events                                                   | EIM: Search Web Events                            |
-      | Back Office->Applications                                                 | EIM: Search for Applications                      |
+      | Back Office->Subjects->Customers                                   | Search Subjects                          |
+      | Back Office->Subjects->Associated Parties                          | Search Subjects                          |
+      | Back Office->Subjects->Counterparties                              | Search Subjects                          |
+      | Back Office->Accounts                                              | Search Accounts                          |
+      | Back Office->Transactions                                          | Search Transactions                      |
+      | Back Office->Cards                                                 | Search Cards                             |
+      | Back Office->Events                                                | Search Events                            |
 
-      | Dashboards->Customer Risk Dashboard                                       | EIM: Customer Risk Dashboard                      |
-      | Dashboards->Alerts Dashboard                                              | EIM: Alerts Dashboard                             |
-      | Dashboards->Transaction Filtering MIS                                     | EIM: MIS Report: Transaction Filtering            |
-      | Dashboards->Transaction Filtering MIS Alerts                              | EIM: MIS Alerts Report: Transaction Filtering     |
-      | Dashboards->Sanction & PEP MIS Alerts                                     | EIM: Sanction & PEP MIS                           |
+      | Dashboards->Customer Risk Dashboard                                | Customer Risk Dashboard                  |
+      | Dashboards->Alerts Dashboard                                       | Alerts Dashboard                         |
+      | Dashboards->Cases Dashboard                                        | Cases Dashboard                          |
+      | Dashboards->ML Dashboard                                           | Model Results Comparison - Mode: PASSIVE |
+      | Dashboards->Detection Dashboard                                    | Detection Dashboard                      |
 
-      | Administration->Authentication->Users                                     | Users                                             |
-      | Administration->Authentication->Create User                               | Create User                                       |
-      | Administration->Authentication->Groups                                    | Groups                                            |
-      | Administration->Authentication->Create Group                              | Create Group                                      |
-      | Administration->Authentication->Home Page Editor                          | Home Page Editor                                  |
-      | Administration->Authentication->LDAP Servers                              | LDAP Server List                                  |
-      | Administration->User Monitoring->User Trace Results                       | User Trace Results                                |
-      | Administration->Authorisation->Roles                                      | Roles                                             |
-      | Administration->Authorisation->Permission Editor                          | Permission Editor                                 |
-      | Administration->Authorisation->Domains                                    | Domains                                           |
-      | Administration->Authorisation->Organizational Units                       | Organizational Units                              |
-      | Administration->Auditing->Audit Log Search                                | Audit Log Search                                  |
-      | Administration->Auditing->Audit Configuration                             | Audit Configuration                               |
-      | Administration->Auditing->User Summary                                    | User Summary                                      |
-      | Administration->Auditing->Permission Analysis                             | Permission Analysis                               |
-      | Administration->Auditing->Role Analysis                                   | Role Analysis                                     |
-      | Administration->Security->Security Classifications                        | Security Classifications                          |
-      | Administration->Security->Authentication Control                          | Authentication Control                            |
-      | Administration->Session Management->Active Sessions                       | Active Sessions                                   |
-      | Administration->Session Management->Session Parameters                    | Session Parameters                                |
-      | Administration->Scheduler->Job Schedules                                  | Job Schedules                                     |
-      | Administration->Connectivity->Dynamic DataSources                         | Dynamic DataSources                               |
-      | Administration->Connectivity->DataSource Parameters                       | DataSource Parameters                             |
-      | Administration->Connectivity->External Connectors                         | External Connector List                           |
-      | Administration->Maintenance->Account Statuses                             | Account Statuses                                  |
-      | Administration->Maintenance->Product Source Types                         | Product Source Types                              |
-      | Administration->Maintenance->Branches                                     | Branches                                          |
-      | Administration->Maintenance->Countries                                    | Countries                                         |
-      | Administration->Maintenance->Currencies                                   | Currencies                                        |
-      | Administration->Maintenance->Customer Statuses                            | Customer Statuses                                 |
-      | Administration->Maintenance->Customer Types                               | Customer Types                                    |
-      | Administration->Maintenance->Lookup List                                  | Lookup Types                                      |
-      | Administration->Maintenance->Lookup Range List                            | Lookup Range Types                                |
-      | Administration->Maintenance->Transaction Types                            | Transaction Types                                 |
-      | Administration->System->Installed Modules                                 | Installed Modules                                 |
-      | Administration->System->System Parameters                                 | System Parameters                                 |
-      | Administration->System->Licencing                                         | Licencing                                         |
-      | Administration->Config Management->Menu Editor                            | Menu Editor                                       |
-      | Administration->Config Management->Import Configuration                   | Configuration                                     |
-      | Administration->Config Management->Export Configuration                   | Base Platform Configuration Export                |
-      | Administration->Operations->Lock Manager                                  | Lock Manager                                      |
-      | Administration->Operations->System Metrics                                | System Metrics                                    |
-      | Administration->Operations->Server States                                 | Server States                                     |
-      | Administration->Operations->User Activity Traces                          | User Activity Traces                              |
-      | Administration->Operations->Tracing Parameters                            | Tracing Parameters                                |
-      | Administration->Operations->Database Release History                      | Database Release History                          |
-      | Administration->Operations->Login Notices                                 | Login Notices                                     |
-      | Administration->Batch Process Monitor                                     | Batch Process Monitor                             |
-      | Administration->Queuing and Routing->Manage Queues                        | Manage Queues                                     |
-      | Administration->Queuing and Routing->Manage Subscribers                   | Manage Subscribers                                |
-      | Administration->Queuing and Routing->Manage Workflow Rules                | Manage Rules                                      |
-      | Administration->Queuing and Routing->Manage Expressions                   | Manage Expressions                                |
-      | Administration->Queuing and Routing->Import Configuration                 | Import Workflow Rules Configuration               |
-      | Administration->Queuing and Routing->Export Configuration                 | Export Configuration                              |
+      | Administration->Authentication->Users                              | Users                                    |
+      | Administration->Authentication->Create User                        | Create User                              |
+      | Administration->Authentication->Groups                             | Groups                                   |
+      | Administration->Authentication->Create Group                       | Create Group                             |
+      | Administration->Authentication->Home Page Editor                   | Home Page Editor                         |
+      | Administration->Authentication->LDAP Servers                       | LDAP Server List                         |
+      | Administration->User Monitoring->User Trace Results                | User Trace Results                       |
+      | Administration->Authorisation->Roles                               | Roles                                    |
+      | Administration->Authorisation->Permission Editor                   | Permission Editor                        |
+      | Administration->Authorisation->Domains                             | Domains                                  |
+      | Administration->Authorisation->Organizational Units                | Organizational Units                     |
+      | Administration->Auditing->Audit Log Search                         | Audit Log Search                         |
+      | Administration->Auditing->Audit Configuration                      | Audit Configuration                      |
+      | Administration->Auditing->User Summary                             | User Summary                             |
+      | Administration->Auditing->Permission Analysis                      | Permission Analysis                      |
+      | Administration->Auditing->Role Analysis                            | Role Analysis                            |
+      | Administration->Security->Security Classifications                 | Security Classifications                 |
+      | Administration->Security->Authentication Control                   | Authentication Control                   |
+      | Administration->Session Management->Active Sessions                | Active Sessions                          |
+      | Administration->Session Management->Session Parameters             | Session Parameters                       |
+      | Administration->Scheduler->Job Schedules                           | Job Schedules                            |
+      | Administration->Connectivity->Dynamic DataSources                  | Dynamic DataSources                      |
+      | Administration->Connectivity->DataSource Parameters                | DataSource Parameters                    |
+      | Administration->Connectivity->External Connectors                  | External Connector List                  |
+      | Administration->Maintenance->Account Statuses                      | Account Statuses                         |
+      | Administration->Maintenance->Product Source Types                  | Product Source Types                     |
+      | Administration->Maintenance->Branches                              | Branches                                 |
+      | Administration->Maintenance->Countries                             | Countries                                |
+      | Administration->Maintenance->Currencies                            | Currencies                               |
+      | Administration->Maintenance->Customer Statuses                     | Customer Statuses                        |
+      | Administration->Maintenance->Customer Types                        | Customer Types                           |
+      | Administration->Maintenance->Lookup List                           | Lookup Types                             |
+      | Administration->Maintenance->Lookup Range List                     | Lookup Range Types                       |
+      | Administration->Maintenance->Transaction Types                     | Transaction Types                        |
+      | Administration->System->Installed Modules                          | Installed Modules                        |
+      | Administration->System->System Parameters                          | System Parameters                        |
+      | Administration->System->Licencing                                  | Licencing                                |
+      | Administration->Config Management->Menu Editor                     | Menu Editor                              |
+      | Administration->Config Management->Import Configuration            | Configuration                            |
+      | Administration->Config Management->Export Configuration            | Base Platform Configuration Export       |
+      | Administration->Operations->Lock Manager                           | Lock Manager                             |
+      | Administration->Operations->System Metrics                         | System Metrics                           |
+      | Administration->Operations->Server States                          | Server States                            |
+      | Administration->Operations->User Activity Traces                   | User Activity Traces                     |
+      | Administration->Operations->Tracing Parameters                     | Tracing Parameters                       |
+      | Administration->Operations->Database Release History               | Database Release History                 |
+      | Administration->Operations->Login Notices                          | Login Notices                            |
+      | Administration->Batch Process Monitor                              | Batch Processes                          |
+      | Administration->Queuing and Routing->Manage Queues                 | Manage Queues                            |
+      | Administration->Queuing and Routing->Manage Subscribers            | Manage Subscribers                       |
+      | Administration->Queuing and Routing->Manage Workflow Rules         | Manage Rules                             |
+      | Administration->Queuing and Routing->Manage Expressions            | Manage Expressions                       |
+      | Administration->Queuing and Routing->Import Configuration          | Import Workflow Rules Configuration      |
+      | Administration->Queuing and Routing->Export Configuration          | Export Configuration                     |
 
-      | Application Builder->View All Applications                                | Application List                                  |
-      | Application Builder->New Application                                      | Application : Create                              |
-      | Application Builder->Wizards->Section Generator                           | Generate Section                                  |
-      | Application Builder->Wizards->Field Generator                             | Generate Fields                                   |
-      | Application Builder->Import Application                                   | Upload                                            |
-      | Application Builder->Application Parameters                               | Application Parameters                            |
-      | Application Builder->Search->Recently Changed                             | Recently Changed                                  |
-      | Application Builder->Search->General Search                               | Screen Search                                     |
-      | Application Builder->Set up->Config Objects                               | Config Objects                                    |
-      | Application Builder->Set up->Config Params                                | Config Params                                     |
-      | Application Builder->Set up->App Config                                   | App Config                                        |
-      | Application Builder->Dashboard Manager                                    | Dashboard Manager                                 |
-      | Application Builder->SQL Test Results                                     | SQL Test Results                                  |
-      | Application Builder->FTS Entity Configuration                             | FTS Entity Configuration                          |
-      | Application Builder->Procedures                                           | Procedures List                                   |
-      | Application Builder->Application Triggers                                 | Application Triggers                              |
+      | Application Builder->View All Applications                         | Application List                         |
+      | Application Builder->New Application                               | Application : Create                     |
+      | Application Builder->Wizards->Section Generator                    | Generate Section                         |
+      | Application Builder->Wizards->Field Generator                      | Generate Fields                          |
+      | Application Builder->Import Application                            | Upload                                   |
+      | Application Builder->Application Parameters                        | Application Parameters                   |
+      | Application Builder->Search->Recently Changed                      | Recently Changed                         |
+      | Application Builder->Search->General Search                        | Screen Search                            |
+      | Application Builder->Set up->Config Objects                        | Config Objects                           |
+      | Application Builder->Set up->Config Params                         | Config Params                            |
+      | Application Builder->Set up->App Config                            | App Config                               |
+      | Application Builder->Dashboard Manager                             | Dashboard Manager                        |
+      | Application Builder->SQL Test Results                              | SQL Test Results                         |
+      | Application Builder->FTS Entity Configuration                      | FTS Entity Configuration                 |
+      | Application Builder->Procedures                                    | Procedures List                          |
+      | Application Builder->Application Triggers                          | Application Triggers                     |
 
-      | Workflow Configurator->Workflows                                          | Workflow Configurator                             |
-      | Workflow Configurator->Import Workflows                                   | Workflow Import/Export                            |
-      | Workflow Configurator->Export Workflows                                   | Workflow Configurator                             |
-      | Workflow Configurator->Merge Workflows                                    | Workflow Configurator                             |
-      | Workflow Configurator->Consistency Checking Tools                         | Consistency Checking Tools                        |
+      | Workflow Configurator->Workflows                                   | Workflow List                            |
+      | Workflow Configurator->Import Workflows                            | Workflow Import/Export                   |
+      | Workflow Configurator->Export Workflows                            | Workflow Export                          |
+      | Workflow Configurator->Merge Workflows                             | Workflow Merge                           |
+      | Workflow Configurator->Consistency Checking Tools                  | Consistency Checking Tools               |
 
-      | Watchlist Manager->Lists->Standard Lists                                  | Standard List Manager                             |
-      | Watchlist Manager->Lists->Worldcheck                                      | Worldcheck List Manager                           |
-      | Watchlist Manager->Lists->DowJones PFA                                    | Dow Jones List Manager                            |
-      | Watchlist Manager->Lists->Accuity                                         | Accuity List Manager                              |
-      | Watchlist Manager->Administration->Data Source Manager                    | DataSource Manager                                |
-      | Watchlist Manager->Administration->Data Source Checks                     | Detection Check Manager                           |
-      | Watchlist Manager->Administration->Data Labels                            | Detection Manager                                 |
-      | Watchlist Manager->Administration->Export WLM config                      | Export WLM Configuration                          |
-      | Watchlist Manager->Administration->Import WLM config                      | Import WLM Configuration                          |
-      | Watchlist Manager->Administration->Check Reason Manager                   | Check Reason Manager                              |
-      | Watchlist Manager->Administration->Text Normalization Rule Sets           | Normalization Rule Sets                           |
-      | Watchlist Manager->Administration->Text Normalization Data Source Rules   | Text Normalization Data Source Rules              |
-      | Watchlist Manager->Administration->Text Normalization Watch List Rules    | Text Normalization Watch List Rules               |
-      | Watchlist Manager->Administration->Text Normalization Test                | Text Normalization Test                           |
-      | Watchlist Manager->Administration->WLM Metrics                            | WLM Metrics                                       |
-      | Watchlist Manager->Administration->WLM Indexes Metrics                    | WLM Metrics                                       |
-      | Watchlist Manager->Administration->View Coverage Report                   | WLM Coverage Report                               |
-      | Watchlist Manager->Administration->ReCalculate BO Screening Flag          | Calculate WLM BO Screening Flag                   |
-      | Watchlist Manager->Business Areas->Business Area Listing                  | Business Area Listing                             |
-      | Watchlist Manager->Business Areas->Create Business Area                   | Create Business Area                              |
-      | Watchlist Manager->Single Lookup                                          | Single Lookup                                     |
-      | Watchlist Manager->Processing->Batch Processing                           | Batch Processing                                  |
-      | Watchlist Manager->Processing->Business Area processing                   | Business Area Processing                          |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Rules                 | Match Exclusion Rules                             |
-      | Watchlist Manager->Match Exclusion->Recorded Match Exclusions             | Recorded Match Exclusions                         |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Groups                | Match Exclusion Groups                            |
-      | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration  | Export Match Exclusion Configuration              |
-      | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration  | Import Match Exclusion Configuration              |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker          | Match Exclusion Rule Checker                      |
-      | Watchlist Manager->Email Admin Table                                      | Email Request Admin Table                         |
+      | Scenario Manager->Scenario Manager                                 | Configurations                           |
+      | Scenario Manager->Scenario Manager Lists                           | Top Level Configurations                 |
+      | Scenario Manager->System Log                                       | System Log                               |
+      | Scenario Manager->Bulk Operations                                  | SM Bulk Operations - List Operations     |
 
-      | Scenario Manager->Scenario Manager                                        | Configurations                                    |
-      | Scenario Manager->Scenario Manager Lists                                  | Top Level Configurations                          |
-      | Scenario Manager->System Log                                              | System Log                                        |
-      | Scenario Manager->Bulk Operations                                         | Scenario Manager - Bulk Operations                |
+      | Scenario Manager - AML Suspicious Activity->Scenario Manager       | Configurations                           |
+      | Scenario Manager - AML Suspicious Activity->Shared List Management | AML - Suspicious Activity Configurations |
+      | Scenario Manager - AML Suspicious Activity->Refresh                | Refresh AML Configuration                |
 
-      | Scenario Manager - AML Suspicious Activity->Scenario Manager              | Configurations                                    |
-      | Scenario Manager - AML Suspicious Activity->Shared List Management        | AML - Suspicious Activity Configurations          |
-      | Scenario Manager - AML Suspicious Activity->Refresh                       | Refresh AML Configuration                         |
+      | Services Manager->Services Configuration                           | Services Manager - Sequence List         |
+      | Services Manager->Import Configuration                             | Import Configuration                     |
+      | Services Manager->Export Configuration                             | Services Manager - Export                |
+      | Services Manager->Send Test Message                                | Send Real-Time Message                   |
+      | Services Manager->Error Log                                        | Services Manager Error Log - List        |
+      | Services Manager->Operations->Monitoring Configuration             | Monitoring Details                       |
+      | Services Manager->Operations->Monitoring                           | Operations Monitoring Details            |
+      | Services Manager->Acquisition Progress                             | Acquisition Progress                     |
+      | Services Manager->AMLORCH Job Run                                  | AMLORCH Job Run                          |
 
-      | Scenario Manager - CDD->Risk Model Administration->Risk Models            | Risk Model Manager                                |
-      | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager                                |
-      | Scenario Manager - CDD->Risk Model Administration->Import Risk Model      | Import Risk Model                                 |
-      | Scenario Manager - CDD->Risk Model Administration->Export Risk Model      | Export Risk Model                                 |
-      | Scenario Manager - CDD->Scenario Manager                                  | Configurations                                    |
-      | Scenario Manager - CDD->Shared List Management                            | CDD - Customer Acceptance Configurations          |
-      | Scenario Manager - CDD->Refresh                                           | Refresh CDD - Customer Acceptance Configuration   |
-      | Scenario Manager - CDD->Rescore All                                       | CDD - Rescore All                                 |
-
-      | Scenario Manager - Correspondent Banking->Scenario Manager                | Configurations                                    |
-      | Scenario Manager - Correspondent Banking->Shared List Management          | AML - Correspondent Banking Configurations        |
-      | Scenario Manager - Correspondent Banking->Refresh                         | Refresh AML - Correspondent Banking Configuration |
-
-      | Services Manager->Services Configuration                                  | Services Manager                                  |
-      | Services Manager->Import Configuration                                    | Import Configuration                              |
-      | Services Manager->Export Configuration                                    | Services Manager                                  |
-      | Services Manager->Send Test Message                                       | Send Real-Time Message                            |
-      | Services Manager->Error Log                                               | Services Manager Error Log                        |
-      | Services Manager->Operations->Monitoring Configuration                    | Operations Monitoring Details                     |
-      | Services Manager->Operations->Monitoring                                  |                                                   |
-      | Services Manager->Acquisition Progress                                    | Acquisition Progress                              |
-
-      | Command And Control->Configuration                                        | Command And Control                               |
-      | Command And Control->Export Configuration                                 | Command And Control                               |
-      | Command And Control->Import Configuration                                 | Import Configuration                              |
-      | Command And Control->Report Builder                                       | Report Builder                                    |
-      | Command And Control->Metric Jobs                                          | Metric Populator Jobs                             |
-
-      | Optimization->AML Optimization->Detection Analysis                        | AML Optimization : Detection Analysis             |
-      | Optimization->AML Optimization->Scenario Analysis                         | AML Optimization: Scenario Analysis               |
-      | Optimization->AML Optimization->Parameter Optimization                    | Parameter Optimization                            |
-      | Optimization->AML Optimization->Simulation                                | AML Optimization: Simulation                      |
-      | Optimization->AML Optimization->Profile Store Manager                     | Profile Store Manager                             |
-      | Optimization->AML Optimization->Scenario Manager                          | Configurations                                    |
+      | Command And Control->Configuration                                 | Command And Control - Channel List       |
+      | Command And Control->Export Configuration                          | Command And Control - Export             |
+      | Command And Control->Import Configuration                          | Import Configuration                     |
+      | Command And Control->Report Builder                                | Report Builder                           |
+      | Command And Control->Metric Jobs                                   | Metric Populator Jobs                    |
+      | Command And Control->Metric Jobs                                   | Metric Populator Jobs                    |
 
   @7-2
-  @Permissions
-  @MainMenu
-  @AML
-  @WLM
-  @SEPA
-  @SWIFT
-  @BasePlat
-  @Positive
-  @Visibility
+    @Permissions
+    @MainMenu
+    @AML
+    @WLM
+    @SEPA
+    @SWIFT
+    @BasePlat
+    @Positive
+    @Visibility
   Scenario Outline: 7-2 Verify that user with <User> can open <Page> item from menu and verify that it is displayed correctly
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -239,9 +190,9 @@ Feature: 7 Open each item from menu
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
-  @Roles
-  @SystemAdministrationRole
+    @EBE000320-1036
+    @Roles
+    @SystemAdministrationRole
     Examples:
       | User                       | Page                                                    | Title                              |
       | System Administration Role | Change Password                                         | Change Password                    |
@@ -261,9 +212,9 @@ Feature: 7 Open each item from menu
       | User                       | Page                                           | Title       |
       | System Administration Role | Administration->Config Management->Menu Editor | Menu Editor |
 
-  @EBE000320-1036
-  @Roles
-  @UserAdministrationRole
+    @EBE000320-1036
+    @Roles
+    @UserAdministrationRole
     Examples:
       | User                     | Page                                                   | Title                   |
       | User Administration Role | Change Password                                        | Change Password         |
@@ -312,9 +263,9 @@ Feature: 7 Open each item from menu
       | User                     | Page                                   | Title  |
       | User Administration Role | Administration->Authentication->Groups | Groups |
 
-  @EBE000320-1036
-  @Roles
-  @EnterpriseInvestigationAdministratorRole
+    @EBE000320-1036
+    @Roles
+    @EnterpriseInvestigationAdministratorRole
     Examples:
       | User                                        | Page                                                   | Title              |
       | Enterprise Investigation Administrator Role | Change Password                                        | Change Password    |
@@ -322,17 +273,17 @@ Feature: 7 Open each item from menu
       | Enterprise Investigation Administrator Role | Administration->Session Management->Session Parameters | Session Parameters |
       | Enterprise Investigation Administrator Role | Administration->Operations->Lock Manager               | Lock Manager       |
 
-  @EBE000320-1036
-  @Roles
-  @CommandAndControlReportBuilderRole
+    @EBE000320-1036
+    @Roles
+    @CommandAndControlReportBuilderRole
     Examples:
       | User                                    | Page                                | Title           |
       | Command and Control Report Builder Role | Change Password                     | Change Password |
       | Command and Control Report Builder Role | Command And Control->Report Builder | Report Builder  |
 
-  @EBE000320-1036
-  @Roles
-  @CommandAndControlReportBuilderRole
+    @EBE000320-1036
+    @Roles
+    @CommandAndControlReportBuilderRole
     Examples:
       | User                                   | Page                                      | Title                 |
       | Command and Control Administrator Role | Change Password                           | Change Password       |
@@ -343,9 +294,9 @@ Feature: 7 Open each item from menu
       | Command and Control Administrator Role | Command And Control->Report Builder       | Report Builder        |
       | Command and Control Administrator Role | Command And Control->Metric Jobs          | Metric Populator Jobs |
 
-  @EBE000320-1036
-  @Roles
-  @AmlScenarioManagerRole
+    @EBE000320-1036
+    @Roles
+    @AmlScenarioManagerRole
     Examples:
       | User                      | Page                                                               | Title                                    |
       | AML Scenario Manager Role | Change Password                                                    | Change Password                          |
@@ -356,9 +307,9 @@ Feature: 7 Open each item from menu
       | AML Scenario Manager Role | Scenario Manager - AML Suspicious Activity->Shared List Management | AML - Suspicious Activity Configurations |
       | AML Scenario Manager Role | Scenario Manager - AML Suspicious Activity->Refresh                | Refresh AML Configuration                |
 
-  @EBE000320-1036
-  @Roles
-  @ScenarioManagerListsDenmarkRole
+    @EBE000320-1036
+    @Roles
+    @ScenarioManagerListsDenmarkRole
     Examples:
       | User                                  | Page                                     | Title                    |
       | Scenario Manager Lists - Denmark Role | Change Password                          | Change Password          |
@@ -366,9 +317,9 @@ Feature: 7 Open each item from menu
       | Scenario Manager Lists - Denmark Role | Scenario Manager->Scenario Manager Lists | Top Level Configurations |
       | Scenario Manager Lists - Denmark Role | Scenario Manager->System Log             | System Log               |
 
-  @EBE000320-1036
-  @Roles
-  @NordeaLocalAdministratorRole
+    @EBE000320-1036
+    @Roles
+    @NordeaLocalAdministratorRole
     Examples:
       | User                            | Page                                                    | Title                    |
       | Nordea Local Administrator Role | Change Password                                         | Change Password          |
@@ -377,9 +328,9 @@ Feature: 7 Open each item from menu
       | Nordea Local Administrator Role | Watchlist Manager->Processing->Business Area processing | Business Area Processing |
       | Nordea Local Administrator Role | Watchlist Manager->Single Lookup                        | Single Lookup            |
 
-  @EBE000320-1036
-  @Roles
-  @AmlInvestigatorRole
+    @EBE000320-1036
+    @Roles
+    @AmlInvestigatorRole
     Examples:
       | User                  | Page                                         | Title                            |
       | AML Investigator Role | Change Password                              | Change Password                  |
@@ -412,9 +363,9 @@ Feature: 7 Open each item from menu
       | AML Investigator Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
       | AML Investigator Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
-  @EBE000320-1036
-  @Roles
-  @AmlSupervisorRole
+    @EBE000320-1036
+    @Roles
+    @AmlSupervisorRole
     Examples:
       | User                | Page                                                | Title                            |
       | AML Supervisor Role | Change Password                                     | Change Password                  |
@@ -449,9 +400,9 @@ Feature: 7 Open each item from menu
       | AML Supervisor Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
       | AML Supervisor Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
-  @EBE000320-1036
-  @Roles
-  @AmlReadOnlyRole
+    @EBE000320-1036
+    @Roles
+    @AmlReadOnlyRole
     Examples:
       | User               | Page                                      | Title                            |
       | AML Read-Only Role | Change Password                           | Change Password                  |
@@ -475,9 +426,9 @@ Feature: 7 Open each item from menu
       | AML Read-Only Role | Back Office->Accounts                     | EIM: Search Accounts             |
       | AML Read-Only Role | Back Office->Transactions                 | EIM: Search Transactions         |
 
-  @EBE000320-1907
-  @Roles
-  @AmlReadOnlyRole
+    @EBE000320-1907
+    @Roles
+    @AmlReadOnlyRole
     Examples:
       | User               | Page                      | Title                    |
       | AML Read-Only Role | Back Office->Transactions | EIM: Search Transactions |
@@ -491,9 +442,9 @@ Feature: 7 Open each item from menu
       | AML Read-Only Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
       | AML Read-Only Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
-  @EBE000320-1630
-  @Roles
-  @L1InvestigatorRole
+    @EBE000320-1630
+    @Roles
+    @L1InvestigatorRole
     Examples:
       | User                 | Page                                 | Title                      |
       | L1 Investigator Role | Change Password                      | Change Password            |
@@ -503,9 +454,9 @@ Feature: 7 Open each item from menu
       | L1 Investigator Role | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
       | L1 Investigator Role | Group Work->All Screening Batches    | EIM: All Screening Batches |
 
-  @EBE000320-1652
-  @Groups
-  @L1TssInvestigatorDkGroup
+    @EBE000320-1652
+    @Groups
+    @L1TssInvestigatorDkGroup
     Examples:
       | User                         | Page                                 | Title                      |
       | L1 TSS Investigator DK group | Change Password                      | Change Password            |
@@ -515,9 +466,9 @@ Feature: 7 Open each item from menu
       | L1 TSS Investigator DK group | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
       | L1 TSS Investigator DK group | Group Work->All Screening Batches    | EIM: All Screening Batches |
 
-  @EBE000320-1630
-  @Roles
-  @L1TraineeRole
+    @EBE000320-1630
+    @Roles
+    @L1TraineeRole
     Examples:
       | User            | Page                                 | Title                      |
       | L1 Trainee Role | Change Password                      | Change Password            |
@@ -527,9 +478,9 @@ Feature: 7 Open each item from menu
       | L1 Trainee Role | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
       | L1 Trainee Role | Group Work->All Screening Batches    | EIM: All Screening Batches |
 
-  @EBE000320-1652
-  @Groups
-  @L1TssTraineeDkGroup
+    @EBE000320-1652
+    @Groups
+    @L1TssTraineeDkGroup
     Examples:
       | User                    | Page                                 | Title                      |
       | L1 TSS Trainee DK group | Change Password                      | Change Password            |
@@ -539,9 +490,9 @@ Feature: 7 Open each item from menu
       | L1 TSS Trainee DK group | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
       | L1 TSS Trainee DK group | Group Work->All Screening Batches    | EIM: All Screening Batches |
 
-  @EBE000320-1630
-  @Roles
-  @L1SupervisorRole
+    @EBE000320-1630
+    @Roles
+    @L1SupervisorRole
     Examples:
       | User               | Page                                                      | Title                                         |
       | L1 Supervisor Role | Change Password                                           | Change Password                               |
@@ -562,9 +513,9 @@ Feature: 7 Open each item from menu
       | L1 Supervisor Role | Administration->Auditing->Audit Log Search                | Audit Log Search                              |
       | L1 Supervisor Role | Administration->Operations->Lock Manager                  | Lock Manager                                  |
 
-  @EBE000320-1652
-  @Groups
-  @L1TssSupervisorDkGroup
+    @EBE000320-1652
+    @Groups
+    @L1TssSupervisorDkGroup
     Examples:
       | User                       | Page                                                      | Title                                         |
       | L1 TSS Supervisor DK group | Change Password                                           | Change Password                               |
@@ -585,9 +536,9 @@ Feature: 7 Open each item from menu
       | L1 TSS Supervisor DK group | Administration->Auditing->Audit Log Search                | Audit Log Search                              |
       | L1 TSS Supervisor DK group | Administration->Operations->Lock Manager                  | Lock Manager                                  |
 
-  @EBE000320-1630
-  @Roles
-  @L2InvestigatorRole
+    @EBE000320-1630
+    @Roles
+    @L2InvestigatorRole
     Examples:
       | User                 | Page                                      | Title                      |
       | L2 Investigator Role | Change Password                           | Change Password            |
@@ -605,9 +556,9 @@ Feature: 7 Open each item from menu
       | L2 Investigator Role | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L2 Investigator Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1652
-  @Groups
-  @L2TssInvestigatorDkGroup
+    @EBE000320-1652
+    @Groups
+    @L2TssInvestigatorDkGroup
     Examples:
       | User                         | Page                                      | Title                      |
       | L2 TSS Investigator DK group | Change Password                           | Change Password            |
@@ -625,9 +576,9 @@ Feature: 7 Open each item from menu
       | L2 TSS Investigator DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L2 TSS Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1630
-  @Roles
-  @L2TraineeRole
+    @EBE000320-1630
+    @Roles
+    @L2TraineeRole
     Examples:
       | User            | Page                                      | Title                      |
       | L2 Trainee Role | Change Password                           | Change Password            |
@@ -645,9 +596,9 @@ Feature: 7 Open each item from menu
       | L2 Trainee Role | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L2 Trainee Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1652
-  @Groups
-  @L2TssTraineeDkGroup
+    @EBE000320-1652
+    @Groups
+    @L2TssTraineeDkGroup
     Examples:
       | User                    | Page                                      | Title                      |
       | L2 TSS Trainee DK group | Change Password                           | Change Password            |
@@ -665,9 +616,9 @@ Feature: 7 Open each item from menu
       | L2 TSS Trainee DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L2 TSS Trainee DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1630
-  @Roles
-  @L2SupervisorRole
+    @EBE000320-1630
+    @Roles
+    @L2SupervisorRole
     Examples:
       | User               | Page                                                      | Title                                         |
       | L2 Supervisor Role | Change Password                                           | Change Password                               |
@@ -697,9 +648,9 @@ Feature: 7 Open each item from menu
       | L2 Supervisor Role | My Work->My Delegated Tasks->Weekly View                  | EIM: My Delegated Tasks                       |
       | L2 Supervisor Role | My Work->My Delegated Tasks->Overdue                      | EIM: My Delegated Tasks                       |
 
-  @EBE000320-1652
-  @Groups
-  @L2TssSupervisorDkGroup
+    @EBE000320-1652
+    @Groups
+    @L2TssSupervisorDkGroup
     Examples:
       | User                       | Page                                                      | Title                                         |
       | L2 TSS Supervisor DK group | Change Password                                           | Change Password                               |
@@ -729,9 +680,9 @@ Feature: 7 Open each item from menu
       | L2 TSS Supervisor DK group | My Work->My Delegated Tasks->Weekly View                  | EIM: My Delegated Tasks                       |
       | L2 TSS Supervisor DK group | My Work->My Delegated Tasks->Overdue                      | EIM: My Delegated Tasks                       |
 
-  @EBE000320-1630
-  @Roles
-  @L3SanctionInvestigatorRole
+    @EBE000320-1630
+    @Roles
+    @L3SanctionInvestigatorRole
     Examples:
       | User                          | Page                                      | Title                      |
       | L3 Sanction Investigator Role | Change Password                           | Change Password            |
@@ -749,9 +700,9 @@ Feature: 7 Open each item from menu
       | L3 Sanction Investigator Role | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 Sanction Investigator Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1652
-  @Groups
-  @L3TssSanctionInvestigatorDkGroup
+    @EBE000320-1652
+    @Groups
+    @L3TssSanctionInvestigatorDkGroup
     Examples:
       | User                                  | Page                                      | Title                      |
       | L3 TSS Sanction Investigator DK group | Change Password                           | Change Password            |
@@ -771,9 +722,9 @@ Feature: 7 Open each item from menu
       | L3 TSS Sanction Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
 
-  @EBE000320-1652
-  @Groups
-  @L3TssFraudInvestigatorDkGroup
+    @EBE000320-1652
+    @Groups
+    @L3TssFraudInvestigatorDkGroup
     Examples:
       | User                               | Page                                      | Title                      |
       | L3 TSS Fraud Investigator DK group | Change Password                           | Change Password            |
@@ -790,9 +741,9 @@ Feature: 7 Open each item from menu
       | L3 TSS Fraud Investigator DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 TSS Fraud Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1630
-  @Roles
-  @L3FraudInvestigatorRole
+    @EBE000320-1630
+    @Roles
+    @L3FraudInvestigatorRole
     Examples:
       | User                       | Page                                      | Title                      |
       | L3 Fraud Investigator Role | Change Password                           | Change Password            |
@@ -810,9 +761,9 @@ Feature: 7 Open each item from menu
       | L3 Fraud Investigator Role | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 Fraud Investigator Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1630
-  @Roles
-  @L3SanctionTraineeRole
+    @EBE000320-1630
+    @Roles
+    @L3SanctionTraineeRole
     Examples:
       | User                     | Page                                      | Title                      |
       | L3 Sanction Trainee Role | Change Password                           | Change Password            |
@@ -830,9 +781,9 @@ Feature: 7 Open each item from menu
       | L3 Sanction Trainee Role | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 Sanction Trainee Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1652
-  @Groups
-  @L3TssSanctionTraineeDkGroup
+    @EBE000320-1652
+    @Groups
+    @L3TssSanctionTraineeDkGroup
     Examples:
       | User                             | Page                                      | Title                      |
       | L3 TSS Sanction Trainee DK group | Change Password                           | Change Password            |
@@ -849,9 +800,9 @@ Feature: 7 Open each item from menu
       | L3 TSS Sanction Trainee DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 TSS Sanction Trainee DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1630
-  @Roles
-  @L3FraudTraineeRole
+    @EBE000320-1630
+    @Roles
+    @L3FraudTraineeRole
     Examples:
       | User                  | Page                                      | Title                      |
       | L3 Fraud Trainee Role | Change Password                           | Change Password            |
@@ -869,9 +820,9 @@ Feature: 7 Open each item from menu
       | L3 Fraud Trainee Role | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 Fraud Trainee Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1652
-  @Groups
-  @L3TssFraudTraineeDkGroup
+    @EBE000320-1652
+    @Groups
+    @L3TssFraudTraineeDkGroup
     Examples:
       | User                          | Page                                      | Title                      |
       | L3 TSS Fraud Trainee DK group | Change Password                           | Change Password            |
@@ -888,9 +839,9 @@ Feature: 7 Open each item from menu
       | L3 TSS Fraud Trainee DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 TSS Fraud Trainee DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1630
-  @Roles
-  @L3SupervisorRole
+    @EBE000320-1630
+    @Roles
+    @L3SupervisorRole
     Examples:
       | User               | Page                                         | Title                                         |
       | L3 Supervisor Role | Change Password                              | Change Password                               |
@@ -917,9 +868,9 @@ Feature: 7 Open each item from menu
       | L3 Supervisor Role | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
       | L3 Supervisor Role | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
-  @EBE000320-1652
-  @Groups
-  @L3TssSupervisorDkGroup
+    @EBE000320-1652
+    @Groups
+    @L3TssSupervisorDkGroup
     Examples:
       | User                       | Page                                         | Title                                         |
       | L3 TSS Supervisor DK group | Change Password                              | Change Password                               |
@@ -946,17 +897,17 @@ Feature: 7 Open each item from menu
       | L3 TSS Supervisor DK group | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
       | L3 TSS Supervisor DK group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
-  @EBE000320-1630
-  @Roles
-  @WLMManualScreeningRole
+    @EBE000320-1630
+    @Roles
+    @WLMManualScreeningRole
     Examples:
       | User                      | Page                             | Title           |
       | WLM Manual Screening Role | Change Password                  | Change Password |
       | WLM Manual Screening Role | Watchlist Manager->Single Lookup | Single Lookup   |
 
-  @EBE000320-1630
-  @Roles
-  @WatchlistAdministratorRole
+    @EBE000320-1630
+    @Roles
+    @WatchlistAdministratorRole
     Examples:
       | User                         | Page                                                    | Title                  |
       | Watchlist Administrator Role | Change Password                                         | Change Password        |
@@ -965,9 +916,9 @@ Feature: 7 Open each item from menu
       | Watchlist Administrator Role | Watchlist Manager->Administration->View Coverage Report | WLM Coverage Report    |
       | Watchlist Administrator Role | Watchlist Manager->Single Lookup                        | Single Lookup          |
 
-  @EBE000320-1630
-  @Roles
-  @MatchExclusionAdministratorRole
+    @EBE000320-1630
+    @Roles
+    @MatchExclusionAdministratorRole
     Examples:
       | User                               | Page                                                                     | Title                                |
       | Match Exclusion Administrator Role | Change Password                                                          | Change Password                      |
@@ -985,9 +936,9 @@ Feature: 7 Open each item from menu
       | Match Exclusion Administrator Role | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | Import Match Exclusion Configuration |
       | Match Exclusion Administrator Role | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | Match Exclusion Rule Checker         |
 
-  @EBE000320-1630
-  @Roles
-  @WLMScreeningAdministratorRole
+    @EBE000320-1630
+    @Roles
+    @WLMScreeningAdministratorRole
     Examples:
       | User                             | Page                                                     | Title                    |
       | WLM Screening Administrator Role | Change Password                                          | Change Password          |
@@ -1006,9 +957,9 @@ Feature: 7 Open each item from menu
       | WLM Screening Administrator Role | Watchlist Manager->Processing->Batch Processing          | Batch Processing         |
       | WLM Screening Administrator Role | Watchlist Manager->Processing->Business Area processing  | Business Area Processing |
 
-  @EBE000320-1630
-  @Roles
-  @WLMAlertInvestigationAdministratorRole
+    @EBE000320-1630
+    @Roles
+    @WLMAlertInvestigationAdministratorRole
     Examples:
       | User                                       | Page                                                      | Title                     |
       | WLM Alert Investigation Administrator Role | Change Password                                           | Change Password           |
@@ -1019,9 +970,9 @@ Feature: 7 Open each item from menu
       | WLM Alert Investigation Administrator Role | Administration->Queuing and Routing->Manage Expressions   | Manage Expressions        |
       | WLM Alert Investigation Administrator Role | Application Builder->Application Parameters               | Application Parameters    |
 
-  @EBE000320-1652
-  @Groups
-  @L3TssInternationalUnitsInvestigatorCnGroup
+    @EBE000320-1652
+    @Groups
+    @L3TssInternationalUnitsInvestigatorCnGroup
     Examples:
       | User                                             | Page                                         | Title                                         |
       | L3 TSS International Units Investigator CN group | Change Password                              | Change Password                               |
@@ -1053,41 +1004,41 @@ Feature: 7 Open each item from menu
       | L3 TSS International Units Investigator CN group | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
       | L3 TSS International Units Investigator CN group | Administration->Operations->Lock Manager     | Lock Manager                                  |
 
-  @EBE000320-2288
-  @Roles
-  @CpLRequestorRole
+    @EBE000320-2288
+    @Roles
+    @CpLRequestorRole
     Examples:
       | User               | Page                                  | Title                 |
       | CPL Requestor Role | Watchlist Manager->CPL Requests       | CPL Requests          |
       | CPL Requestor Role | Watchlist Manager->Add Payment to CPL | Request Adding to CPL |
       | CPL Requestor Role | Group Work->All Alerts                | EIM: Search Alerts    |
 
-  @EBE000320-2288
-  @Roles
-  @CplAdministratorRole
+    @EBE000320-2288
+    @Roles
+    @CplAdministratorRole
     Examples:
       | User                   | Page                            | Title        |
       | CPL Administrator Role | Watchlist Manager->CPL Requests | CPL Requests |
 
-  @EBE000320-3488
-  @Groups
-  @AmlInvestigatorNordeaBankGroup
+    @EBE000320-3488
+    @Groups
+    @AmlInvestigatorNordeaBankGroup
     Examples:
       | User                               | Page                                      | Title                |
       | AML Investigator Nordea Bank Group | Back Office->Subjects->Customers          | EIM: Search Subjects |
       | AML Investigator Nordea Bank Group | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
-  @EBE000320-3478
-  @Groups
-  @MlroGroup
+    @EBE000320-3478
+    @Groups
+    @MlroGroup
     Examples:
       | User       | Page                                      | Title                |
       | MLRO Group | Back Office->Subjects->Customers          | EIM: Search Subjects |
       | MLRO Group | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
-  @EBE000320-3411
-  @Groups
-  @AmlSupervisorNordeaBankGroup
+    @EBE000320-3411
+    @Groups
+    @AmlSupervisorNordeaBankGroup
     Examples:
       | User                             | Page                                      | Title                |
       | AML Supervisor Nordea Bank Group | Back Office->Subjects->Customers          | EIM: Search Subjects |

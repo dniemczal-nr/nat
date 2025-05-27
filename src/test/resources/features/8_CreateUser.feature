@@ -50,6 +50,7 @@ Feature: 8 Create user
   @Functional
   @Sanity
   @Sanity8-2
+  @Sanity94
   Scenario: BasePlatform: create a user and change its password
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -57,8 +58,8 @@ Feature: 8 Create user
     And I provide following values using unique login on Create User screen:
       | field            | value         |
       | Login            | test_user_8-2 |
-      | Password         | Password1     |
-      | Confirm Password | Password1     |
+      | Password         | Password123!     |
+      | Confirm Password | Password123!     |
       | First Name       | FirstName     |
       | Last Name        | LastName      |
     And I save user details
@@ -68,10 +69,10 @@ Feature: 8 Create user
     And I am on Main Menu
     And I log out
     And I log into application by saved credentials
-    And I am on Main Menu
+    And I hover over element by title: "User - ALT+U"
     And I click on link with text: "Change Password"
     And I change password to "Testtest123" and save it
-    Then I assert that I see "CBP-11101 - Please login again as you have changed your password." success message
+    Then I assert that I see "CBP-11101 - Please login again as you have changed your password." alert message
     When I log into application by saved credentials
     Then I am on Main Menu
     And I log out

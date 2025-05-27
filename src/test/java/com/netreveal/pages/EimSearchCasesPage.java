@@ -34,10 +34,10 @@ public class EimSearchCasesPage extends CommonNetRevealPage<EimSearchCasesPage> 
     @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\"]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(xpath = "//a[contains(@id,\"SearchCases_LinkedTo\")]")
+    @FindBy(xpath = "//a[contains(@id, 'Linked')]")
     private WebElement linkedToLabel;
 
-    @FindBy(xpath = "//a[contains(@id,\"SearchCases_CaseDetails\")]")
+    @FindBy(xpath = "//a[contains(@id, 'SearchCases_CaseDetails')]")
     private WebElement caseDetailsLabel;
 
     public static EimSearchCasesPage initEimSearchCasesPage() {
@@ -58,15 +58,15 @@ public class EimSearchCasesPage extends CommonNetRevealPage<EimSearchCasesPage> 
     }
 
     private void openLinkedToSection() {
-        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]"))) {
+        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Linked')][@title='Expand']"))) {
             linkedToLabel.click();
         }
     }
 
     private void openCaseDetailsSection() {
-        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'SearchCases_CaseDetails')]//img"));
-        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'SearchCases_CaseDetails')]"
-                + "//img[contains(@src, 'plus')]"))) {
+        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'SearchCases_CaseDetails')]"));
+        if (utils.isElementPresent(By.xpath(
+                "//a[contains(@id, 'SearchCases_CaseDetails')][@title='Expanded']"))) {
             caseDetailsLabel.click();
         }
     }

@@ -7,34 +7,31 @@ import org.openqa.selenium.support.FindBy;
 
 public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
 
-    @FindBy(id = "NORDEIM_ChangeAlertType__EIM_DescriptionCreateAlert")
+    @FindBy(id = "EIM_ChangeAlertType__EIM_DescriptionCreateAlert")
     private WebElement description;
 
-    @FindBy(id = "NORDEIM_ChangeAlertType__DOMAIN_ID")
+    @FindBy(xpath = "//select[contains(@id,'EIM_ChangeAlertType__DOMAIN_ID')]")
     private WebElement domainType;
 
-    @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
+    @FindBy(xpath = "//select[contains(@id,'EIM_ChangeAlertType__ORGUNIT_ID')]")
     private WebElement orgUnit;
 
     @FindBy(id = "Continue_spanicon")
     private WebElement continueButton;
 
-    @FindBy(xpath = "//select[contains(@id, \"AML__CreateAlertStep2\")][contains"
-            + "(@id, \"AL_DOM_REP_REASON_CODE_PARENT\")]")
+    @FindBy(xpath = "//select[contains(@id,'AML__CreateAlertStep2_v32__AL_DOM_REP_REASON_CODE_PARENT')]")
     private WebElement alertCategory;
 
     @FindBy(xpath = "//input[contains(@id, \"AML__CreateAlertStep2\")][contains(@id, \"AML__AlertScore_Edit\")]")
     private WebElement score;
 
-    @FindBy(xpath = "//select[contains(@id, \"AML__CreateAlertStep2\")][substring(@id, string-length(@id)"
-            + " - string-length(\"__REASON_CODE\") +1) = \"__REASON_CODE\"]")
+    @FindBy(xpath = "//select[contains(@id,'AML__CreateAlertStep2_v32__REASON_CODE')]")
     private WebElement alertReason;
 
     @FindBy(xpath = "//input[contains(@id, \"AML__CreateAlertStep2\")][contains(@id, \"AML__AlertReportedBy_Edit\")]")
     private WebElement reportedBy;
 
-    @FindBy(xpath = "//select[contains(@id, \"AML__CreateAlertStep2\")][substring(@id, string-length(@id)"
-            + " - string-length(\"L_DOM_REP_REASON_CODE\") +1) = \"L_DOM_REP_REASON_CODE\"]")
+    @FindBy(xpath = "//select[@id='AML__CreateAlertStep2_v32__AL_DOM_REP_REASON_CODE']")
     private WebElement subAlertCategory;
 
     @FindBy(xpath = "//input[contains(@id, \"AML__CreateAlertStep2\")][contains(@id, \"AML__DueDate_Edit\")]")

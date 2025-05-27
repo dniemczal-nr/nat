@@ -17,6 +17,7 @@ Feature: 4 Manually create an alert
   @BasePlat
   @Positive
   @EBE000320-978
+  @Sanity94
   Scenario: 4-2 Verify possibility of manually creating an alert in EIM from My Alerts and linking it to an existing case
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -25,14 +26,14 @@ Feature: 4 Manually create an alert
       | field             | value                     |
       | Description       | [AUTOTEST] Testing        |
       | Type/Sub-Type     | AML - Suspicious Activity |
-      | Organization Unit | Nordea Bank Denmark       |
+      | Organization Unit | DK       |
       | Alert Reason      | Money Laundering          |
       | Score             | 120                       |
     And I note down opened alertID on Alert Details screen
     And I go to EIM: screen by clicking on "Link to Existing Case" button on Alert Details screen
     And I search for cases with following data on Eim Search Cases screen:
       | field         | value |
-      | Type/Sub-Type | AML   |
+      | Type/Sub-Type | AML - Suspicious Activity   |
     And I select first case and save it's identifier on Eim Search Cases screen
     And I get case name by case identifier from Database
     And I add comment in Action Comment Section and click Save button
