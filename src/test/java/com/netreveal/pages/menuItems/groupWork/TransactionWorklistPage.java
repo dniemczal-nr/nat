@@ -243,4 +243,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         scenarioDataContainer.putValue("transactionId", transactionId);
         System.out.println("First available transactionId: " + transactionId);
     }
+
+    public void openAlert(String alertNumber) {
+        String xpath = "//td[@class='ALERT_IDENTIFIER sorting_1']/a[contains(text(),'" + alertNumber + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
+    }
 }
