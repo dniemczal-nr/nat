@@ -54,7 +54,7 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     public String getLoginFormTitle() {
-        return loginFormTitle.getText();
+        return loginButton.getText();
     }
 
     private List<Thread> getLoginWaitThreads() {
