@@ -32,11 +32,11 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
     | Worldcheck SARIE Exclusion List                |  Generic List           |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
-    And I filter results by "List Name" column with "WC_" value
+    And I filter results by "List Name" column with "WC_SANCTIONS" value
     Then I see the following values in field-value pairs in Lists section
       | Expected Key                        | Expected Value          |
-      | WC_SACTIONS_SARIE                   | Group List              |
-      | WC_SACTIONS_SWIFT                   | Group List              |
+      | WC_SANCTIONS_SARIE                   | Group List              |
+      | WC_SANCTIONS_SWIFT                   | Group List              |
     Examples:
 
       | user          |
