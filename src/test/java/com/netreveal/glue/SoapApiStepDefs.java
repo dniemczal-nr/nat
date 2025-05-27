@@ -82,7 +82,7 @@ public class SoapApiStepDefs {
             String message = new String(stream.toByteArray(), "utf-8");
             System.out.println(message);
             // Check if the message contains the target string
-            return message.contains("TRADE_FINANCE");
+            return message.contains(";HIT&");
         } catch (Exception e) {
             e.printStackTrace();
             return false;
