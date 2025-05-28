@@ -30,12 +30,12 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
     And I enter value: "CR89370400440532013000" to text field: "SNB_RECEIVER_ACCOUNT"
     And I enter value: "Debtor Name" to text field: "SNB_REQUESTER_NAME"
     And I enter value: "Creditor Name" to text field: "SNB_RECEIVER_NAME"
-    And I enter value: "SENDERGT" to text field: "AT_TXN_SENDER_BIC"
-    And I enter value: "RECEIVER" to text field: "AT_TXN_RECEIVER_BIC"
+    And I enter value: "DEBTORBI" to text field: "AT_TXN_SENDER_BIC"
+    And I enter value: "CREDITOR" to text field: "AT_TXN_RECEIVER_BIC"
     And I enter value: "EFGHUS44XXX" to text field: "SNB_THIRD_PARTY_BIC"
     And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
-    And I filter results by "Realtime Message ID" column with "PACS008_MAP_00109" value
+    And I filter results by "Realtime Message ID" column with "PACS008_MAPv2_00109" value
     And I filter results by "Status" column with "New" value
     #SNB Attributes CHECK
     And I assert that I can see any element with text "SNB Attributes"
@@ -48,7 +48,7 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
       | Receiver Account Number - IBAN    |
       | Requester Name                    |
       | Receiver Name                     |
-      | Sender BIC                        |
+      | Requester BIC                        |
       | Receiver BIC                      |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -79,12 +79,12 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
     And I enter value: "CR89370400440532013000" to text field: "SNB_RECEIVER_ACCOUNT"
     And I enter value: "Debtor Name" to text field: "SNB_REQUESTER_NAME"
     And I enter value: "Creditor Name" to text field: "SNB_RECEIVER_NAME"
-    And I enter value: "SENDERGT" to text field: "AT_TXN_SENDER_BIC"
-    And I enter value: "RECEIVER" to text field: "AT_TXN_RECEIVER_BIC"
+    And I enter value: "DEBTORBI" to text field: "AT_TXN_SENDER_BIC"
+    And I enter value: "CREDITOR" to text field: "AT_TXN_RECEIVER_BIC"
     And I enter value: "EFGHUS44XXX" to text field: "SNB_THIRD_PARTY_BIC"
     And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
-    And I filter results by "Realtime Message ID" column with "PACS008_MAP_00109" value
+    And I filter results by "Realtime Message ID" column with "PACS008_MAPv2_00109" value
     And I assert that I can see any element with text "SNB Attributes"
     And I assert that I can see any element with the following texts
       | Transaction Reference 20          |
@@ -95,7 +95,7 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
       | Receiver Account Number - IBAN    |
       | Requester Name                    |
       | Receiver Name                     |
-      | Sender BIC                        |
+      | Requester BIC                        |
       | Receiver BIC                      |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "2" seconds
