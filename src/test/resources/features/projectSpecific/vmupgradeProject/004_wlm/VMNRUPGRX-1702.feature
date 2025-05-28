@@ -5,7 +5,7 @@
 @full_regression
 
 
-Feature: [VMNRUPGRX-1702] - No Pop up screen is available for the field 'IET Entity score' in the Alert management section in WLM alert detail screen
+Feature: [VMNRUPGRX-1702] - Pop up screen is available for the field 'IET Entity score' in the Alert management section in WLM alert detail screen
 
   Background:
     Given I open NetReveal Environment
