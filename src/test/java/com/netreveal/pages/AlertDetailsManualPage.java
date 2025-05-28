@@ -67,7 +67,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement searchCardName;
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
-    @FindBy(xpath = "//div[contains(@id, 'AllMatches')]//a[contains(@title,'Outcome')]")
+    @FindBy(xpath = "//a[contains(@id, 'WLM_OutcomeActionFromAllMatches')]")
     private WebElement outcomeButtonInAllMatchesTab;
     @FindBy(xpath = "//div[contains(@id, 'ScoreDetail')]//a[contains(@title,'Outcome')]")
     private WebElement outcomeButtonInIndividualScoreDetailsSection;
@@ -790,10 +790,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         try {
             waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTab);
             CommonDataHolder.getInstance().setSkipOutcome(false);
-        } catch (NoSuchElementException | TimeoutException exception) {
-            logger.error("Element not found");
+        } catch (NoSuchElementException exception) {
+            logger.error("Outcome button not found on page: {}", exception.getMessage());
             CommonDataHolder.getInstance().setSkipOutcome(true);
+        } catch (TimeoutException | ElementClickInterceptedException exception) {
+            // Element istnieje ale nie jest klikalny lub jest przysłonięty - próbujemy JavaScript click
+            logger.warn("Standard click failed ({}), attempting JavaScript click", exception.getMessage());
+            try {
+                utils.clickUsingJavascript(outcomeButtonInAllMatchesTab);
+                CommonDataHolder.getInstance().setSkipOutcome(false);
+            } catch (Exception e) {
+                logger.error("JavaScript click also failed: {}", e.getMessage());
+                CommonDataHolder.getInstance().setSkipOutcome(true);
+            }
         } catch (Exception e) {
+            logger.warn("Standard click failed, attempting JavaScript click: {}", e.getMessage());
             utils.clickUsingJavascript(outcomeButtonInAllMatchesTab);
             CommonDataHolder.getInstance().setSkipOutcome(false);
         }

@@ -613,6 +613,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void openFirstNotLockedAlertFaster() {
+        CommonDataHolder.getInstance().setSkipOutcome(false); // Reset skipOutcome flag
         try {
             firstNotLockedAlert.click();
         } catch (Exception e) {

@@ -40,12 +40,11 @@ Feature: 05 SP Alert OOSH Workflows - 27 - Info Received on Pending RFI S&P aler
     # Expected user, expected status
       | user                             | status                    | filename                  |
       | 0108684_nm_l1_local_a_checker_1  | New                       | New1.txt                  |
+      | 0108684_nm_l1_local_a_checker_1  | New                       | New2.txt                  |
       | 0108684_nm_l1_local_supervisor_1 | Assigned                  | Assigned1.txt             |
       | 0108684_nm_l2_aml_officer_1      | Possible True Hit         | PossibleTrueHit1.txt      |
-      | nm_governance_2                  | False Positive            | FalsePositive1.txt        |
-      | 0108684_aml_com_audit_group_1    | Pending                   | Pending1.txt              |
-      | nm_aml_compliance_audit_group    | Pending                   | Pending2.txt              |
-      | 0108684_nm_qa_team_1             | Under Investigation L1    | UnderInvestigationL11.txt |
+      | 0108684_nm_l1_local_a_maker_1    | False Positive            | FalsePositive1.txt        |
+      | 0108684_nm_l1_local_a_maker_1    | Pending                   | Pending1.txt              |
       | 0108684_nm_l1_local_a_maker_1    | Linked                    | Linked1.txt               |
       | 0108684_nm_l1_local_a_maker_1    | QA Review (WLM SP)        | QAReviewWLMSP1.txt        |
       | 0108684_nm_l1_local_a_maker_1    | QA Review (WLM SP) (L2)   | QAReviewWLMSPL21.txt      |
@@ -61,5 +60,8 @@ Feature: 05 SP Alert OOSH Workflows - 27 - Info Received on Pending RFI S&P aler
     And I assert that "Info Received" action is absent or not clickable
 
     Examples:
-      | user                            |
-      # | 0108684_nm_l2_fiuac_ho_1        | 
+      | user                          |
+      | nm_governance_2               |
+      | 0108684_aml_com_audit_group_1 |
+      | nm_aml_compliance_audit_group |
+      | 0108684_nm_qa_team_1          |
