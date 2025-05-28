@@ -245,7 +245,12 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void openAlert(String alertNumber) {
-        String xpath = "//td[@class='ALERT_IDENTIFIER sorting_1']/a[contains(text(),'" + alertNumber + "')]";
-        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
+        try {
+            int rowNum = Integer.parseInt(alertNumber);
+            String xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')]/a)[" + rowNum + "]";
+            waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
+        } catch (NumberFormatException e) {
+            logger.error("Invalid alert number: " + alertNumber, e);
+        }
     }
 }

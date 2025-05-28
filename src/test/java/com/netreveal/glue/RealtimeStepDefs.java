@@ -273,7 +273,7 @@ public class RealtimeStepDefs {
     }
 
     @When("^I read the checks from the response file and confirm APPROVED for first <value> tags \"(.*)\"$")
-    public void iReadTheChecksFromTheResponseFileAndConfirmHIT(String responseFile) {
+    public void iReadTheChecksFromTheResponseFileAndConfirmApp(String responseFile) {
         String xmlContent = FileReaderSupport.read(responseFile);
         Pattern resultItemPattern = Pattern.compile("<resultItem.*?>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>", Pattern.DOTALL);
         Matcher matcher = resultItemPattern.matcher(xmlContent);
@@ -282,6 +282,28 @@ public class RealtimeStepDefs {
         while (matcher.find()) {
             String valueContent = matcher.group(1).trim();
             if (!"APPROVED".equals(valueContent)) {
+                allCorrect = false;
+                System.out.println("Validation failed: <value> tag does not contain [HIT]. Found: " + valueContent);
+            } else {
+                System.out.println("Validation passed: <value> tag contains [HIT].");
+            }
+        }
+
+        if (!allCorrect) {
+            throw new AssertionError("One or more <resultItem> blocks failed validation.");
+        }
+    }
+
+    @When("^I read the checks from the response file and confirm HIT for first <value> tags \"(.*)\"$")
+    public void iReadTheChecksFromTheResponseFileAndConfirmHIT(String responseFile) {
+        String xmlContent = FileReaderSupport.read(responseFile);
+        Pattern resultItemPattern = Pattern.compile("<resultItem.*?>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>", Pattern.DOTALL);
+        Matcher matcher = resultItemPattern.matcher(xmlContent);
+        boolean allCorrect = true;
+
+        while (matcher.find()) {
+            String valueContent = matcher.group(1).trim();
+            if (!"HIT".equals(valueContent)) {
                 allCorrect = false;
                 System.out.println("Validation failed: <value> tag does not contain [HIT]. Found: " + valueContent);
             } else {
