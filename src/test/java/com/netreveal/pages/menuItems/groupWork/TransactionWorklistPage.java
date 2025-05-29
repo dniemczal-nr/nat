@@ -253,4 +253,18 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             logger.error("Invalid alert number: " + alertNumber, e);
         }
     }
+
+    public void openFirstAlert() {
+        boolean found = false;
+        int row = 1;
+        while (!found) {
+            try {
+                String path = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[" + row + "]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                found = true;
+            } catch (StaleElementReferenceException e) {
+                // catch exception and retry without message
+            }
+        }
+    }
 }
