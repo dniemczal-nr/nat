@@ -17,8 +17,6 @@
      And I save the response to file "testFiles/MxMessages/sanity/messages/mxMessage.xml.out"
      And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/mxMessage.xml.out"
 
-
-
    Scenario Outline: Test Alert from Hit New to Rejected
      When I log into NetReveal as "<users>"
      And I am on Main Menu
