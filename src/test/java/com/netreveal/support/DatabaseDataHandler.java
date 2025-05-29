@@ -86,6 +86,64 @@ public class DatabaseDataHandler {
     }
 
     //AML
+    public int getNumberOfAmlOrchProcessesAfterStartingAmlOperation(String processName, String date, String notes) {
+        String currentDate = "%" + executeSelectStatementAndGetSpecificColumnFirstValue("SELECT CURRENT_DATE",
+                "current_date") + "%";
+        int amlorchJobId = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
+                String.format("select amlorch_job_id from metro_amloperations where operation_type = '%s' "
+                                + "and to_char(begin_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' "
+                                + "and operation_notes = '%s' and processing_date = '%s'", processName, currentDate,
+                        notes, date), "amlorch_job_id"));
+        String condition = String.format("id = %d", amlorchJobId);
+        return getNumberOfRowsInTable("amlorch_job_run", condition);
+    }
+
+    //AML
+    public int getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(String processName, String date) {
+        String currentDate = "%" + executeSelectStatementAndGetSpecificColumnFirstValue("SELECT CURRENT_DATE",
+                "current_date") + "%";
+        date = "%" + date + "%";
+        String condition = String.format("process_name = '%s' and to_char(CREATED_TIMESTAMP, "
+                + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' and TO_CHAR(start_date, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'",
+                processName, currentDate, date);
+        return getNumberOfRowsInTable("amlorch_job_run", condition);
+    }
+
+    //AML
+    public String getStatusOfProceededAmlOperationWithProcessNameDateAndNotes(String processName, String date,
+                                                                              String notes) {
+        String currentDate = "%" + executeSelectStatementAndGetSpecificColumnFirstValue("SELECT CURRENT_DATE",
+                "current_date") + "%";
+        int amlorchJobId = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
+                String.format("select amlorch_job_id from metro_amloperations where operation_type = '%s'\n"
+                                + "and to_char(begin_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                                + "and operation_notes = '%s' and processing_date = '%s'",
+                        processName, currentDate, notes, date), "amlorch_job_id"));
+        String query = String.format("select status from amlorch_job_run where id = %d", amlorchJobId);
+        return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
+    }
+
+    public String getStatusOfAmlOrchWithProcessNameDate(String processName, String date) {
+        String currentDate = "%" + executeSelectStatementAndGetSpecificColumnFirstValue("SELECT CURRENT_DATE",
+                "current_date") + "%";
+        date = "%" + date + "%";
+        String query = String.format("select status from amlorch_job_run where process_name = '%s'\n"
+                + "and to_char(created_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') like '%s'\n"
+                + "and to_char(start_date, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", processName, currentDate, date);
+        return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
+    }
+
+    public String getParamValueFromAcqGroupRunParamForGroupName(String groupName) {
+        return executeSelectStatementAndGetSpecificColumnFirstValue(String.format("select param_value from "
+                        + "acq_batch_group_run_param where batch_group_name = '%s'", groupName), "param_value");
+    }
+
+    public String getEndofdayFromCalendarSignal() {
+        return executeSelectStatementAndGetSpecificColumnFirstValue("select endofday from calendar_state",
+                "endofday");
+    }
+
+    //AML
     public int getNumberOfSmbdDetections() {
         // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
         //build, using timestamp is not so relevant
@@ -1201,41 +1259,41 @@ public class DatabaseDataHandler {
 
             // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
             //build, using timestamp is not so relevant
-            int numOfAlerts;
+            int numOfAmlAlertsInGeneral;
+            String condition;
+            // Check if any AML alert was generated
             if (Config.getAppHostName().contains("dev")) {
-                numOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
-                                + "LIKE '%s' AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
-                        customerSourceRefId, alertIdentifier));
+                condition = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND SOURCE_SYSTEM = 'SM' "
+                        + "AND ALERT_IDENTIFIER LIKE '%s' ", customerSourceRefId, alertIdentifier);
+                numOfAmlAlertsInGeneral = getNumberOfRowsInTable("ALERT_HEADER", condition);
             } else {
                 //Standard situation: Alert is generated for the desired scenario
-                numOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
-                                + "LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
-                                + "                AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
-                        customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier));
+                condition = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
+                                + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s' ",
+                        customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier);
+                numOfAmlAlertsInGeneral = getNumberOfRowsInTable("ALERT_HEADER", condition);
             }
 
-            String[] errorMessage = new String[] {
-                    scenarioName,
-                    scenarioVariant,
-            };
-            //Alert is generated for negative scenario
-            if (numOfAlerts >= 1 && scenarioVariant.contains("N")) {
-                
-                // if alert is generated for the same scenario i.e. SSOO1 cust with SS001 scenario,
-                // we add it to error table
-                if (getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' "
-                                + "AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
-                                + "                AND SOURCE_SYSTEM = 'SM' AND FIRST_REASON NOT LIKE '%s'",
-                        customerSourceRefId, getDateOfLastSmbdRun(), firstReason)) < 1) {
-                    errorMessages.add(errorMessage);
+            String errorReason = "";
+            // If so, check if reason is hitted under this alert
+            if (numOfAmlAlertsInGeneral > 0) {
+                String query = String.format("select distinct alert_key from alert_reasons where reason_entity_ref_id "
+                        + "LIKE '%s' AND reason_source_system = 'SMBD'", customerSourceRefId);
+                int alertKey = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
+                        "alert_key"));
+                int numOfDesiredReasons = getNumberOfRowsInTable("ALERT_REASONS",
+                        String.format("ALERT_KEY = %d AND REASON_NAME LIKE '%s'", alertKey, firstReason));
+                // if reason is hitted under alert -> error
+                if (numOfDesiredReasons > 0) {
+                    errorReason = "AML Alert is generated for desired check and it shouldn't be";
+                    errorMessages.add(new String[]{scenarioName, scenarioVariant, errorReason});
                 }
-                //Alert is not generated for positive scenario, we add it to error table
-            } else if (numOfAlerts < 1 && scenarioVariant.contains("P")) {
-                errorMessages.add(errorMessage);
+                // If alert is generated, but for different check, not consider it as fail
             }
+
         }
         if (!errorMessages.isEmpty()) {
-            String[] headerColumns = {"scenarioName", "scenarioVariant"};
+            String[] headerColumns = {"scenarioName", "scenarioVariant", "errorReason"};
             simpleSupport = new SimpleSupport();
             Assert.fail("Alert found for negative cases (ALERT_HEADER table): \n"
                     +  simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
@@ -1243,11 +1301,11 @@ public class DatabaseDataHandler {
     }
 
     //AML
-    public void checkNumberOfGeneratedAlertsForSmbdForPositiveScenarios() throws IOException {
+    public void checkNumberOfGeneratedAlertsForSmbdForPositiveScenarios(String fileName) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + "AmlDetection_positive.csv");
+                + File.separator + fileName);
 
         for (String[] dataRow : data) {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
@@ -1258,45 +1316,41 @@ public class DatabaseDataHandler {
 
             // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
             //build, using timestamp is not so relevant
-            int numOfAlertsWithDesiredCheck;
+            int numOfAmlAlertsInGeneral;
+            String condition;
+            // Check if any AML alert was generated
             if (Config.getAppHostName().contains("dev")) {
-                numOfAlertsWithDesiredCheck = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
-                                + "LIKE '%s' AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s' "
-                                + "AND FIRST_REASON LIKE '%s'",
-                        customerSourceRefId, alertIdentifier, firstReason));
+                condition = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND SOURCE_SYSTEM = 'SM' "
+                                + "AND ALERT_IDENTIFIER LIKE '%s' ", customerSourceRefId, alertIdentifier);
+                numOfAmlAlertsInGeneral = getNumberOfRowsInTable("ALERT_HEADER", condition);
             } else {
                 //Standard situation: Alert is generated for the desired scenario
-                numOfAlertsWithDesiredCheck = getNumberOfRowsInTable("ALERT_HEADER",
-                        String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
-                                        + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s' "
-                                        + "AND FIRST_REASON LIKE '%s'", customerSourceRefId, getDateOfLastSmbdRun(),
-                                alertIdentifier, firstReason));
+                condition = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
+                                + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s' ",
+                        customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier);
+                numOfAmlAlertsInGeneral = getNumberOfRowsInTable("ALERT_HEADER", condition);
             }
 
             String errorReason = "";
-            // Scenario: Alert is not generated for a given check
-            if (numOfAlertsWithDesiredCheck < 1) {
-                // Checking if alert is generated for a different check
-                String conditionForAlert = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
-                                + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
-                        customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier);
-                int numOfAlertsWithDifferentChecks = getNumberOfRowsInTable("ALERT_HEADER", conditionForAlert);
-                // if no, we add it to error table
-                if (numOfAlertsWithDifferentChecks == 0) {
-                    errorReason = "AML Alert have not been generated at all for this customer";
+            // If so, check if reason is hitted under this alert
+            if (numOfAmlAlertsInGeneral > 0) {
+                String query = String.format("select distinct alert_key from alert_reasons where reason_entity_ref_id "
+                        + "LIKE '%s' AND reason_source_system = 'SMBD'", customerSourceRefId);
+                int alertKey = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(query,
+                        "alert_key"));
+                int numOfDesiredReasons = getNumberOfRowsInTable("ALERT_REASONS",
+                        String.format("ALERT_KEY = %d AND REASON_NAME LIKE '%s'", alertKey, firstReason));
+                // if reason is not hitted under alert -> error
+                if (numOfDesiredReasons == 0) {
+                    errorReason = "AML Alert is generated, but desired check is not hitted";
                     errorMessages.add(new String[]{scenarioName, scenarioVariant, errorReason});
-                } else {
-                    // if yes, we check if our check is included in alert_reasons table
-                    int numOfReasonsWithDesiredCheckInAlertReasonsTable = getNumberOfRowsInTable("ALERT_REASONS",
-                            String.format("ALERT_KEY = (SELECT ALERT_KEY FROM ALERT_HEADER WHERE %s) "
-                                    + "AND REASON_NAME LIKE '%s'", conditionForAlert, firstReason));
-                    // if no, we add it to error table
-                    if (numOfReasonsWithDesiredCheckInAlertReasonsTable < 1) {
-                        errorReason = "Generated alert doesn't return a hit for this check";
-                        errorMessages.add(new String[]{scenarioName, scenarioVariant, errorReason});
-                    }
                 }
+                // if alert is not generated at all -> error
+            } else {
+                errorReason = "AML Alert is not generated at all";
+                errorMessages.add(new String[]{scenarioName, scenarioVariant, errorReason});
             }
+
         }
         if (!errorMessages.isEmpty()) {
             String[] headerColumns = {"scenarioName", "scenarioVariant", "errorReason"};

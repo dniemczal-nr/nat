@@ -192,9 +192,9 @@ public class DatabaseStepDefs {
         }
     }
 
-    @Then("I assert that alert is generated based on file AmlDetection_positive.csv")
-    public void iAssertThatAlertIsGeneratedBasedOnFileAmlDetectionPositiveCsv() throws IOException {
-        databaseDataHandler.checkNumberOfGeneratedAlertsForSmbdForPositiveScenarios();
+    @Then("I assert that alert is generated based on file {string} with positive cases")
+    public void iAssertThatAlertIsGeneratedBasedOnFileWithPositiveCases(String fileName) throws IOException {
+        databaseDataHandler.checkNumberOfGeneratedAlertsForSmbdForPositiveScenarios(fileName);
     }
 
     @Then("I assert that alert is not generated based on file AmlDetection_negative.csv")
@@ -268,6 +268,42 @@ public class DatabaseStepDefs {
         List<Map<String, String>> listOfValuesMaps = dataTable.asMaps(String.class, String.class);
         boolean result = testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps);
         assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
+    }
+
+    @Then("I assert that AML Operations process with name {string} for date {string} in format YYYY-MM-DD and notes {string} has "
+            + "started")
+    public void iAssertThatAmlOperationsProcessWithNameForDateInFormatYyyyMmDdAndNotesHasStarted(String processName, String date,
+                                                                               String notes) {
+        assertThat(databaseDataHandler.getNumberOfAmlOrchProcessesAfterStartingAmlOperation(processName, date, notes))
+                .isAtLeast(1);
+    }
+
+    @Then("I assert that AML Orch process with name {string} for date {string} in format YYYY-MM-DD has started")
+    public void iAssertThatAmlOrchProcessWithNameForDateInFormatYyyyMmDdHasStarted(String processName, String date) {
+        assertThat(databaseDataHandler.getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(processName, date))
+                .isAtLeast(1);
+    }
+
+    @Then("I assert that param value from batch process with name {string} is equal to endofday")
+    public void iAssertThatParamValueFromBatchProcessWithNameIsEqualToEndofday(String processName) {
+        assertThat(databaseDataHandler.getParamValueFromAcqGroupRunParamForGroupName(processName))
+                .isEqualTo(databaseDataHandler.getEndofdayFromCalendarSignal());
+    }
+
+    @Then("I assert that AML Operations process with name {string} for date {string} in format YYYY-MM-DD and notes {string} has "
+            + "finished successfully")
+    public void iAssertThatAmlOperationProcessWithNameForDateInFormatYyyyMmDdHasFinishedSuccessfully(String processName,
+                                                                                            String date, String notes) {
+        assertThat(databaseDataHandler.getStatusOfProceededAmlOperationWithProcessNameDateAndNotes(processName, date,
+                notes)).isEqualTo("SUCCEEDED");
+    }
+
+    @Then("I assert that AML Orch process with name {string} for date {string} in format YYYY-MM-DD has finished "
+            + "successfully")
+    public void iAssertThatAmlProcessWithNameForDateInFormatYyyyMmDdHasFinishedSuccessfully(String processName,
+                                                                                            String date) {
+        assertThat(databaseDataHandler.getStatusOfAmlOrchWithProcessNameDate(processName, date))
+                .isEqualTo("SUCCEEDED");
     }
 
     @Then("I assert that there is at least one SMBD detection")
