@@ -51,6 +51,7 @@ Feature: 05 SP Alert OOSH Workflows - 26 - Request information on any active S&P
     # Expected user, expected status
       | user                             | status                    | filename                  |
       | 0108684_nm_l1_local_a_checker_1  | New                       | New1.txt                  |
+      | 0108684_nm_l1_local_a_checker_1  | New                       | New2.txt                  |
       | 0108684_nm_l1_local_supervisor_1 | Assigned                  | Assigned1.txt             |
       | 0108684_nm_l2_aml_officer_1      | Possible True Hit         | PossibleTrueHit1.txt      |
       | 0108684_nm_l1_local_a_maker_1    | False Positive            | FalsePositive1.txt        |
