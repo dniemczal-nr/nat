@@ -35,13 +35,6 @@
         <CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
     </AppHdr>
     <Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.057.001.08">
-        <GrpHdr>
-            <MsgSndr>
-                <Pty>
-                    <Nm>msg_sender_name_msg1P</Nm>
-                </Pty>
-            </MsgSndr>
-        </GrpHdr>
         <NtfctnToRcv>
             <GrpHdr>
                 <MsgId>Id grphdr</MsgId>
