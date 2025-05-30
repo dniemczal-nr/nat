@@ -8,7 +8,7 @@ Feature: Generating alerts with status Closed
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Prepare alert with status: Closed Requested
+  Scenario Outline: Prepare alert with status: Closed Requested for "<type>"
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -16,7 +16,7 @@ Feature: Generating alerts with status Closed
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value          |
       | Type/Sub-Type     | <type>         |
-      | Date From         | 01/01/2000     |
+      | Date From         | 01/05/2025     |
       | Active/Inactive   | Active         |
       | Status            | New            |
       | Assignment Status | Unassigned     |
@@ -41,12 +41,71 @@ Feature: Generating alerts with status Closed
     And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5"
     And I wait here for: "3" seconds
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    #And I click on Save button in Outcome popup on Alert Details Page
-    #And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
     Examples:
       | user1            | user2           | username1                  | group1                       | type           |
-      #| opsinvestigator  | opssupervisor   | SNB Operations Supervisor* | Operations Supervisory Group | Operations WLM |
       | ssuinvestigator  | ssusupervisor   | SSU Supervisor*            | SSU Supervisory Group        | SSU WLM        |
       | samainvestigator | samasupervisor  | SNB SAMA Supervisor*       | SAMA Supervisory Group       | SAMA WLM       |
+
+
+    Scenario Outline: Prepare alert with status: Closed Requested for "<type>"
+    When I log into NetReveal as "<user1>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field             | value          |
+      | Type/Sub-Type     | <type>         |
+      | Date From         | 01/05/2025     |
+      | Active/Inactive   | Active         |
+      | Status            | New            |
+      | Assignment Status | Unassigned     |
+    And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
+    And I navigate to Alert Management on Alert Details Page
+    And I am getting Alert ID from main content on Alert Details Page
+    And I select key action "Request to Close" on Alert Details Page
+    And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page Supervisor Only
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Alert status is exactly "Close Requested" on Alert Details Page
+    And I logout
+    
+    And I log into NetReveal as "<user2>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I select the first available alert on All Alerts Page
+    And I select key action "Escalate To Sanctions" on Alert Details Page
+    And I search and select for "<assignedToUser2>" user in "<group2>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I logout
+    
+    When I log into NetReveal as "<user3>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I search remembered Alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I select key action "Request to Close" on Alert Details Page
+    And I search and select for "<assignedToUser3>" user in "<group3>" group on the Search EIM User Page Supervisor Only
+    And I add and save comment on the Reason and Comment page
+    And I logout
+    
+    When I log into NetReveal as "<user4>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I search remembered Alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    When I select all checkboxes in All Matches tab on Alert Details Page
+    And I click button with label: "Close"
+    And I click radio button with label: "Stay on this alert"
+    And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5"
+    Then I assert that Alert status is exactly "Closed" on Alert Details Page
+
+
+    Examples:
+      | user1            | user2           | user3             | user4           | username1                  | group1                       | assignedToUser2             | username2          | group2                        | username3                 | assignedToUser3           | group3                     | type           |
+      | opsinvestigator  | opssupervisor   | sanctinvestigator | sanctsupervisor | SNB Operations Supervisor* | Operations Supervisory Group | SNB Sanctions Investigator* | SNB Sanctions Inv* | Sanctions Investigation Group | SNB Sanctions Supervisor* | SNB Sanctions Supervisor* | Sanctions Supervisory Group | Operations WLM |

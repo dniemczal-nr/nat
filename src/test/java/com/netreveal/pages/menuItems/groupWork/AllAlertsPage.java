@@ -145,7 +145,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'CreatedBetween') and contains(@id,'FROM')]")
     private WebElement dateFrom;
 
-    @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
+    @FindBy(xpath = "//input[contains(@id,'WLM_AlertsSearch_AssignedTo')]")
     private WebElement assignedToField;
 
     @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
@@ -429,9 +429,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         if (value.equalsIgnoreCase("unassigned")) {
                             unassignedRadioButton.click();
                         } else if (value.equalsIgnoreCase("assigned")) {
-                            unassignedRadioButton.click();
+                            assignedRadioButton.click();
                         } else if (value.equalsIgnoreCase("all")) {
-                            unassignedRadioButton.click();
+                            allRadioButton.click();
                         } else {
                             logger.error("No such radio button for Assignment Status");
                         }

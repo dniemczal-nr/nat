@@ -16,7 +16,7 @@ Feature: SNBV8-1744 - Remove Assign action after Escalate to Sanction is perform
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value          |
       | Type/Sub-Type     | Operations WLM |
-      | Date From         | 01/01/2000     |
+      | Date From         | 01/05/2025     |
       | Assignment Status | Unassigned     |
       | Active/Inactive   | Active         |
       | Status            | New            |

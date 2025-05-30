@@ -22,26 +22,26 @@ Feature: Check if Ad Hoc Lookup works properly
     Examples:
       | data source | fields:values                                            |
       # Operations WLM
-      | Subject     | delta_record_flag:Y,subject_name:Pat Short               |
-      | Subject     | delta_record_flag:Y,subject_name:George Adamson        Y |
-      | Subject     | delta_record_flag:Y,subject_name:Steven Adamson          |
-      | Subject     | delta_record_flag:Y,company_registration:AML-30092022    |
+      | Subject     | delta_record_flag:Y,subject_name:Silvana Mühle MBA.      |
+      | Subject     | delta_record_flag:Y,subject_name:Lynda Pickering       Y |
+      | Subject     | delta_record_flag:Y,subject_name:Nikola GRUEVSKI         |
+      | Subject     | delta_record_flag:Y,company_registration:02921353655920  |
       # SAMA
+      | Subject     | delta_record_flag:Y,subject_name:Iwo Pituła              |
+      | Subject     | delta_record_flag:Y,company_registration:37543976973166  |
       | Subject     | delta_record_flag:Y,subject_name:John White              |
-      | Subject     | delta_record_flag:Y,company_registration:SAMA-30092022   |
-      | Subject     | delta_record_flag:Y,subject_name:Arthur Stewardson       |
-      | Subject     | delta_record_flag:Y,subject_name:Tom Alexson           Y |
-      | Subject     | delta_record_flag:Y,subject_name:Jon Snow                |
+      | Subject     | delta_record_flag:Y,subject_name:Grace MUGABE            |
+      | Subject     | delta_record_flag:Y,subject_name:السيدة جيلان آل رفيع     |
       # SSU
-      | Subject     | delta_record_flag:Y,subject_name:Mary White              |
-      | Subject     | delta_record_flag:Y,company_registration:SSU-30092022    |
-      | Subject     | delta_record_flag:Y,company_registration:23535745        |
-      | Subject     | delta_record_flag:Y,subject_name:David Alexson           |
-      | Subject     | delta_record_flag:Y,subject_name:Henry Adamson         Y |
+      | Subject     | delta_record_flag:Y,subject_name:Dr. Derek West          |
+      | Subject     | delta_record_flag:Y,company_registration:43115083304749  |
+      | Subject     | delta_record_flag:Y,company_registration:58830815660320  |
+      | Subject     | delta_record_flag:Y,subject_name:Brooke Holland          |
+      | Subject     | delta_record_flag:Y,subject_name:David Alexson         Y |
       # Sanctions - first Operations WLM, but replaced as Escalated to Sanctions
-      | Subject     | delta_record_flag:Y,subject_name:Archie Manson           |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA   |
-      | Subject     | delta_record_flag:Y,company_registration:1234567         |
-      | Subject     | delta_record_flag:Y,subject_name:David Copperfield       |
-      | Subject     | delta_record_flag:Y,subject_name:Alfred Mayers           |
-      | Subject     | delta_record_flag:Y,subject_name:George Adamson        Y |
+      | Subject     | delta_record_flag:Y,subject_name:Aurelia Karpiak          |
+      | Subject     | delta_record_flag:Y,subject_name:Clémence Gomes           |
+      | Subject     | delta_record_flag:Y,company_registration:79365917093126   |
+      | Subject     | delta_record_flag:Y,subject_name:Custcpqa Invalidlinktype |
+      | Subject     | delta_record_flag:Y,subject_name:Jack Davidson            |
+      | Subject     | delta_record_flag:Y,subject_name:Ioan MURESAN        Y    |
