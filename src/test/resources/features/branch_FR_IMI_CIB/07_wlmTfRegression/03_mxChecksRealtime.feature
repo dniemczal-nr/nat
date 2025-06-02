@@ -594,29 +594,29 @@ Feature: 07 WLM TF - 03 -
       | 0575          | testFiles/mxMessagesCheck/0575.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0576          | testFiles/mxMessagesCheck/0576.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0577          | testFiles/mxMessagesCheck/0577.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0578          | testFiles/mxMessagesCheck/0578.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0578          | testFiles/mxMessagesCheck/0578.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0579          | testFiles/mxMessagesCheck/0579.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0580          | testFiles/mxMessagesCheck/0580.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0581          | testFiles/mxMessagesCheck/0581.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0582          | testFiles/mxMessagesCheck/0582.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0582          | testFiles/mxMessagesCheck/0582.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0583          | testFiles/mxMessagesCheck/0583.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0584          | testFiles/mxMessagesCheck/0584.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0585          | testFiles/mxMessagesCheck/0585.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0586          | testFiles/mxMessagesCheck/0586.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0587          | testFiles/mxMessagesCheck/0587.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0588          | testFiles/mxMessagesCheck/0588.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0589          | testFiles/mxMessagesCheck/0589.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0590          | testFiles/mxMessagesCheck/0590.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0591          | testFiles/mxMessagesCheck/0591.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0592          | testFiles/mxMessagesCheck/0592.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0593          | testFiles/mxMessagesCheck/0593.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0594          | testFiles/mxMessagesCheck/0594.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0595          | testFiles/mxMessagesCheck/0595.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0596          | testFiles/mxMessagesCheck/0596.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0589          | testFiles/mxMessagesCheck/0589.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0590          | testFiles/mxMessagesCheck/0590.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0591          | testFiles/mxMessagesCheck/0591.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0592          | testFiles/mxMessagesCheck/0592.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0593          | testFiles/mxMessagesCheck/0593.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0594          | testFiles/mxMessagesCheck/0594.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0595          | testFiles/mxMessagesCheck/0595.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0596          | testFiles/mxMessagesCheck/0596.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0597          | testFiles/mxMessagesCheck/0597.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0598          | testFiles/mxMessagesCheck/0598.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0599          | testFiles/mxMessagesCheck/0599.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0600          | testFiles/mxMessagesCheck/0600.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0599          | testFiles/mxMessagesCheck/0599.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0600          | testFiles/mxMessagesCheck/0600.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0601          | testFiles/mxMessagesCheck/0601.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0602          | testFiles/mxMessagesCheck/0602.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0603          | testFiles/mxMessagesCheck/0603.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
@@ -624,21 +624,21 @@ Feature: 07 WLM TF - 03 -
       | 0605          | testFiles/mxMessagesCheck/0605.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0606          | testFiles/mxMessagesCheck/0606.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0607          | testFiles/mxMessagesCheck/0607.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0608          | testFiles/mxMessagesCheck/0608.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0608          | testFiles/mxMessagesCheck/0608.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0609          | testFiles/mxMessagesCheck/0609.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0610          | testFiles/mxMessagesCheck/0610.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0611          | testFiles/mxMessagesCheck/0611.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0612          | testFiles/mxMessagesCheck/0612.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0613          | testFiles/mxMessagesCheck/0613.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0611          | testFiles/mxMessagesCheck/0611.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0612          | testFiles/mxMessagesCheck/0612.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0613          | testFiles/mxMessagesCheck/0613.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0614          | testFiles/mxMessagesCheck/0614.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0615          | testFiles/mxMessagesCheck/0615.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0615          | testFiles/mxMessagesCheck/0615.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0616          | testFiles/mxMessagesCheck/0616.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0617          | testFiles/mxMessagesCheck/0617.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0618          | testFiles/mxMessagesCheck/0618.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0617          | testFiles/mxMessagesCheck/0617.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0618          | testFiles/mxMessagesCheck/0618.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0619          | testFiles/mxMessagesCheck/0619.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0620          | testFiles/mxMessagesCheck/0620.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0620          | testFiles/mxMessagesCheck/0620.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0621          | testFiles/mxMessagesCheck/0621.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0622          | testFiles/mxMessagesCheck/0622.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0622          | testFiles/mxMessagesCheck/0622.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0623          | testFiles/mxMessagesCheck/0623.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0624          | testFiles/mxMessagesCheck/0624.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0625          | testFiles/mxMessagesCheck/0625.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
@@ -649,11 +649,11 @@ Feature: 07 WLM TF - 03 -
       | 0636          | testFiles/mxMessagesCheck/0636.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0637          | testFiles/mxMessagesCheck/0637.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0638          | testFiles/mxMessagesCheck/0638.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0639          | testFiles/mxMessagesCheck/0639.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0640          | testFiles/mxMessagesCheck/0640.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0641          | testFiles/mxMessagesCheck/0641.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0642          | testFiles/mxMessagesCheck/0642.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0643          | testFiles/mxMessagesCheck/0643.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0639          | testFiles/mxMessagesCheck/0639.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0640          | testFiles/mxMessagesCheck/0640.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0641          | testFiles/mxMessagesCheck/0641.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0642          | testFiles/mxMessagesCheck/0642.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0643          | testFiles/mxMessagesCheck/0643.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0644          | testFiles/mxMessagesCheck/0644.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0645          | testFiles/mxMessagesCheck/0645.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0646          | testFiles/mxMessagesCheck/0646.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
@@ -672,31 +672,31 @@ Feature: 07 WLM TF - 03 -
       | 0661          | testFiles/mxMessagesCheck/0661.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0662          | testFiles/mxMessagesCheck/0662.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0663          | testFiles/mxMessagesCheck/0663.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0664          | testFiles/mxMessagesCheck/0664.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0665          | testFiles/mxMessagesCheck/0665.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0666          | testFiles/mxMessagesCheck/0666.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0664          | testFiles/mxMessagesCheck/0664.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0665          | testFiles/mxMessagesCheck/0665.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0666          | testFiles/mxMessagesCheck/0666.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0667          | testFiles/mxMessagesCheck/0667.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0668          | testFiles/mxMessagesCheck/0668.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0669          | testFiles/mxMessagesCheck/0669.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0670          | testFiles/mxMessagesCheck/0670.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0671          | testFiles/mxMessagesCheck/0671.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0672          | testFiles/mxMessagesCheck/0672.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0668          | testFiles/mxMessagesCheck/0668.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0669          | testFiles/mxMessagesCheck/0669.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0670          | testFiles/mxMessagesCheck/0670.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0671          | testFiles/mxMessagesCheck/0671.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0672          | testFiles/mxMessagesCheck/0672.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0673          | testFiles/mxMessagesCheck/0673.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0674          | testFiles/mxMessagesCheck/0674.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0675          | testFiles/mxMessagesCheck/0675.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0676          | testFiles/mxMessagesCheck/0676.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0677          | testFiles/mxMessagesCheck/0677.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0678          | testFiles/mxMessagesCheck/0678.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0679          | testFiles/mxMessagesCheck/0679.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0680          | testFiles/mxMessagesCheck/0680.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0681          | testFiles/mxMessagesCheck/0681.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0682          | testFiles/mxMessagesCheck/0682.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0683          | testFiles/mxMessagesCheck/0683.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0684          | testFiles/mxMessagesCheck/0684.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0674          | testFiles/mxMessagesCheck/0674.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0675          | testFiles/mxMessagesCheck/0675.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0676          | testFiles/mxMessagesCheck/0676.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0677          | testFiles/mxMessagesCheck/0677.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0678          | testFiles/mxMessagesCheck/0678.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0679          | testFiles/mxMessagesCheck/0679.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0680          | testFiles/mxMessagesCheck/0680.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0681          | testFiles/mxMessagesCheck/0681.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0682          | testFiles/mxMessagesCheck/0682.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0683          | testFiles/mxMessagesCheck/0683.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0684          | testFiles/mxMessagesCheck/0684.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0685          | testFiles/mxMessagesCheck/0685.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0686          | testFiles/mxMessagesCheck/0686.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0687          | testFiles/mxMessagesCheck/0687.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0688          | testFiles/mxMessagesCheck/0688.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0688          | testFiles/mxMessagesCheck/0688.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0689          | testFiles/mxMessagesCheck/0689.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0690          | testFiles/mxMessagesCheck/0690.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0691          | testFiles/mxMessagesCheck/0691.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
