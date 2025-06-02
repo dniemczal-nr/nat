@@ -7,7 +7,7 @@ Feature: Generating alerts with status Reopened
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can perform Reopen action from Confirmed status
+  Scenario Outline: Check if <user> can perform Reopen action from Confirmed status
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -15,7 +15,7 @@ Feature: Generating alerts with status Reopened
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
       | Type/Sub-Type   | <type>     |
-      | Date From       | 01/01/2000 |
+      | Date From       | 01/05/2025 |
       | Active/Inactive | Inactive   |
       | Status          | Closed     |
     And I wait here for: "1" seconds

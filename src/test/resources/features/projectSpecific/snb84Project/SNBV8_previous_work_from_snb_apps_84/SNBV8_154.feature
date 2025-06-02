@@ -14,7 +14,8 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I click element by id: "EIM_OtherCustAttributesPartition"
-    And I enter value: "<Customer_CIF>" to text field: "CUSTOMER_SOURCE_REF_ID"
+    #And I enter value: "<Customer_CIF>" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I enter value: "<Customer_Name>" to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I navigate to "Alerts" tab on Customer Details Page
@@ -27,14 +28,15 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
       | Watchlist | <Watchlist2> |
 
     Examples:
-      | user  | Customer_CIF        | Watchlist1                        | Watchlist2              |
-      | admin | AUTO-WSFLYVF-439210 | SSU Internal List                 | SSU Internal List       |
-      | admin | AUTO-YHKYDUC-647082 | SSU Internal List                 | SSU Internal List       |
-      | admin | AUTO-NUMNVFN-688294 | SAMA Internal List                | SAMA Internal List      |
-      | admin | AUTO-DIFVPOM-885896 | AML Internal List                 | AML Internal List       |
-      | admin | AUTO-ZTPZTJA-15343499 | Sanctions Internal List           | Sanctions Internal List |
-      | admin | AUTO-CQZQNPC-452367 | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
-      | admin | AUTO-KCUUDNT-703648 | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List |
+      | user  | Customer_Name   | Watchlist1                        | Watchlist2              |
+      | admin | Ricardo Rangel  | SSU Internal List                 | SSU Internal List       |
+      | admin | Sergei SHOIGU   | SSU Internal List                 | SSU Internal List       |
+      | admin | Fatimah Al-Badr | SSU Internal List                 | SSU Internal List       |
+      | admin | Samir Zayn      | SAMA Internal List                | SAMA Internal List      |
+      | admin | Chantal Laporte | AML Internal List                 | AML Internal List       |
+      | admin | Kaitlyn Heaphy  | Sanctions Internal List           | Sanctions Internal List |
+      | admin | Alexey Vasilyevich GORDEYEV  | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
+      | admin | Vladimir Vladimirovich PUTIN | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List |
 
   @SNBV8_154b
   Scenario Outline: Alert distribution - Alert Rollup - One Alert Three Matches - WC Applicable, AML and Sanctions - WC Non Applicable, AML and Sanctions

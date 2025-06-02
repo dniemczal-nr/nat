@@ -7,22 +7,26 @@
 Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
 
   @QAWFA_1
-  Scenario Outline: Switching Alerts from Status New to Match Requested of domains OPS_WLM and WLMView
+  Scenario Outline: Switching Alerts from Status New to Match Requested of domains OPS_WLM and Source "<source>"
     Given I open NetReveal Environment
-    When I log into NetReveal as "opsinvestigator"
+    When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field             | value      |
+      | Date From         | 01/05/2025 |
+      | Assignment Status | Unassigned |
+      | Active/Inactive   | Active     |
+      | Status            | New        |
+      | Type/Sub-Type     | <type>     |
     And I select value: "Operations WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    Then I select the first not locked alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     When I hove over Key Actions button
     And I click button with label: "Assign"
     And I enter value: "SNB*" to text field: "USER_NAME"
@@ -33,38 +37,36 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Then I assert that Alert status is "New" on Alert Details Page
     When I hove over Key Actions button
     And I click button with label: "Request to Match"
+    And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page Supervisor Only
+    And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Match Requested" on Alert Details Page
 
     Examples:
-      | source        |
-      | Real Time     |
-      | Single Lookup |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
+      | source        | user1           | user2         | username1                      | assignedToUser1                | username2                  | assignedToUser2                     | group1                         | group2                       | type           |
+      | Real Time     | opsinvestigator | opssupervisor | SNB Ops Investigator Test User | SNB Ops Investigator Test User | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group | Operations WLM |
+      | Single Lookup | opsinvestigator | opssupervisor | SNB Ops Investigator Test User | SNB Ops Investigator Test User | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group | Operations WLM |
+      #| Batch         | opsinvestigator | opssupervisor | SNB Ops Investigator Test User | SNB Ops Investigator Test User | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group | Operations WLM |
 
   @QAWFA_1a
-  Scenario Outline: Switching Alerts from Status New to Match Requested of domains SANC_WLM and WLMView
+  Scenario Outline: Switching Alerts from Status New to Match Requested of domains SANC_WLM and Source "<source>"
     Given I open NetReveal Environment
-    When I log into NetReveal as "sanctinvestigator"
+    When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field             | value      |
+      | Date From         | 01/05/2025 |
+      | Active/Inactive   | Active     |
+      | Status            | New        |
     And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
-    Then I select the first not locked alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     When I hove over Key Actions button
     And I click button with label: "Assign"
     And I enter value: "SNB*" to text field: "USER_NAME"
@@ -75,71 +77,72 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Then I assert that Alert status is "New" on Alert Details Page
     When I hove over Key Actions button
     And I click button with label: "Request to Match"
+    And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page Supervisor Only
+    And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Match Requested" on Alert Details Page
 
     Examples:
-      | source        |
-      | Real Time     |
-      | Single Lookup |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
+      | source        | user1           | user2         | username1                      | assignedToUser1                | username2                  | assignedToUser2                     | group1                         | group2                       | type           |
+      | Real Time     | sanctinvestigator | sanctsupervisor | SNB Sanctions Investigator Test User | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor* | SNB Sanctions Supervisor Test User | Sanctions Investigation Group | Sanctions Supervisory Group | Sanctions WLM | 
+      | Single Lookup | sanctinvestigator | sanctsupervisor | SNB Sanctions Investigator Test User | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor* | SNB Sanctions Supervisor Test User | Sanctions Investigation Group | Sanctions Supervisory Group | Sanctions WLM |
+      #| Batch         | sanctinvestigator | sanctsupervisor | SNB Sanctions Investigator Test User | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor* | SNB Sanctions Supervisor Test User | Sanctions Investigation Group | Sanctions Supervisory Group | Sanctions WLM |
+
 
   @QAWFA_2
-  Scenario Outline: Switching Alerts from Status New to Close Requested of domains OPS_WLM and WLMView
+  Scenario Outline: Switching Alerts from Status New to Close Requested of domains OPS_WLM and Source "<source>"
     Given I open NetReveal Environment
-    And I log into NetReveal as "opsinvestigator"
+    When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    When I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field             | value      |
+      | Date From         | 01/05/2025 |
+      | Assignment Status | Unassigned |
+      | Active/Inactive   | Active     |
+      | Status            | New        |
+      | Type/Sub-Type     | <type>     |
     And I select value: "Operations WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
-    And I hove over Key Actions button
+    When I hove over Key Actions button
     And I click button with label: "Assign"
+    And I enter value: "SNB*" to text field: "USER_NAME"
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I click element with label: "Select User: SNB Ops Investigator Test User"
+    And I click element by id: "Search"
+    And I click on link with text: "SNB Ops Investigator Test User"
     And I add and save comment on the Reason and Comment page
+    Then I assert that Alert status is "New" on Alert Details Page
     When I hove over Key Actions button
     And I click button with label: "Request to Close"
-    And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I click element with label: "Select User: SNB Ops Investigator Test User"
+    And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page Supervisor Only
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Close Requested" on Alert Details Page
 
     Examples:
-      | source        |
-      | Real Time     |
-      | Single Lookup |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
+      | source        | user1           | user2         | username1                      | assignedToUser1                | username2                  | assignedToUser2                     | group1                         | group2                       | type           |
+      | Real Time     | opsinvestigator | opssupervisor | SNB Ops Investigator Test User | SNB Ops Investigator Test User | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group | Operations WLM |
+      | Single Lookup | opsinvestigator | opssupervisor | SNB Ops Investigator Test User | SNB Ops Investigator Test User | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group | Operations WLM |
+      #| Batch         | opsinvestigator | opssupervisor | SNB Ops Investigator Test User | SNB Ops Investigator Test User | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group | Operations WLM |
+
 
   @QAWFA_2a
-  Scenario Outline: Switching Alerts from Status New to Close Requested of domains SANC_WLM and WLMView
+  Scenario Outline: Switching Alerts from Status New to Close Requested of domains SANC_WLM and Source "<source>"
     Given I open NetReveal Environment
-    And I log into NetReveal as "sanctinvestigator"
+    When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    When I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts: 
+      | field             | value      |
+      | Date From         | 01/05/2025 |
+      | Active/Inactive   | Active     |
+      | Status            | New        |
     And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
@@ -147,30 +150,28 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
-    And I hove over Key Actions button
+    When I hove over Key Actions button 
     And I click button with label: "Assign"
+    And I enter value: "SNB*" to text field: "USER_NAME"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I click element with label: "Select User: SNB Sanctions Investigator Test User"
+    And I click element by id: "Search" 
+    And I click on link with text: "SNB Sanctions Investigator Test User"
     And I add and save comment on the Reason and Comment page
+    Then I assert that Alert status is "New" on Alert Details Page
     When I hove over Key Actions button
     And I click button with label: "Request to Close"
-    And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I click element with label: "Select User: SNB Sanctions Investigator Test User"
-    And I add and save comment on the Reason and Comment page
-
+    And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page Supervisor Only
+    And I add and save comment on the Reason and Comment page 
+    Then I assert that Alert status is "Close Requested" on Alert Details Page
+    
     Examples:
-      | source        |
-      | Real Time     |
-      | Single Lookup |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
-      #| Batch         |
+      | source        | user1           | user2         | username1                      | assignedToUser1                | username2                  | assignedToUser2                     | group1                         | group2                       | type           |
+      | Real Time     | sanctinvestigator | sanctsupervisor | SNB Sanctions Investigator Test User | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor* | SNB Sanctions Supervisor Test User | Sanctions Investigation Group | Sanctions Supervisory Group | Sanctions WLM | 
+      | Single Lookup | sanctinvestigator | sanctsupervisor | SNB Sanctions Investigator Test User | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor* | SNB Sanctions Supervisor Test User | Sanctions Investigation Group | Sanctions Supervisory Group | Sanctions WLM |
+      #| Batch         | sanctinvestigator | sanctsupervisor | SNB Sanctions Investigator Test User | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor* | SNB Sanctions Supervisor Test User | Sanctions Investigation Group | Sanctions Supervisory Group | Sanctions WLM |
 
   @QAWFA_2b
-  Scenario Outline: Switching Alerts from Status New to Close Requested of domains SSU_WLM and WLMView
+  Scenario Outline: Switching Alerts from Status New to Close Requested of domains SSU_WLM and Source "<source>"
     Given I open NetReveal Environment
     And I log into NetReveal as "ssuinvestigator"
     And I am on Main Menu
@@ -194,7 +195,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I add and save comment on the Reason and Comment page
     When I hove over Key Actions button
     And I click button with label: "Request to Close"
-    And I select value: "SSU Investigation Group" from dropdown list with name: "GROUP_ID"
+    And I select value: "SSU Investigation Group*" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB SSU Investigator Test User"
     And I add and save comment on the Reason and Comment page

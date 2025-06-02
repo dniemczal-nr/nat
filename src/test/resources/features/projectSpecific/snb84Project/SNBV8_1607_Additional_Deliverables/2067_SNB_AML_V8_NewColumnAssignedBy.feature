@@ -3,12 +3,12 @@
 @SNBv8_1607_AdditionalDeliverables
 @SNBv8_AddAssignedByColumn
 
-Feature: SNBV8-2067 - Add Assigned By to Matching Alert results screen
+Feature: SNBV8-2067 - Add Assigned By to Matching Alert results screen for all business users
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Column Assigned By visibility verification on All Alerts screen
+  Scenario Outline: Column Assigned By visibility verification on All Alerts screen for user "<user>"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -21,10 +21,18 @@ Feature: SNBV8-2067 - Add Assigned By to Matching Alert results screen
     Then I see column: "Assigned By" in section: "Matching Alerts"
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | admin             |
+      | opsinvestigator   |
+      | opssupervisor     |
+      | ssuinvestigator   |
+      | ssusupervisor     |
+      | samainvestigator  |
+      | samasupervisor    |
+      | sanctinvestigator |
+      | sanctsupervisor   |
 
-  Scenario Outline: Column Assigned By visibility verification on My Alerts screen
+  Scenario Outline: Column Assigned By visibility verification on My Alerts screen for user "<user>
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
@@ -36,5 +44,13 @@ Feature: SNBV8-2067 - Add Assigned By to Matching Alert results screen
     Then I see column: "Assigned By" in section: "My Alerts"
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | admin             |
+      | opsinvestigator   |
+      | opssupervisor     |
+      | ssuinvestigator   |
+      | ssusupervisor     |
+      | samainvestigator  |
+      | samasupervisor    |
+      | sanctinvestigator |
+      | sanctsupervisor   |

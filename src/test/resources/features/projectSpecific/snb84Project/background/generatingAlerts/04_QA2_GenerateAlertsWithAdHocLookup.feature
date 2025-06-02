@@ -22,25 +22,26 @@ Feature: Check if Ad Hoc Lookup works properly
     Examples:
       | data source | fields:values                                            |
       # Operations WLM
-      | Subject     | delta_record_flag:Y,subject_name:Viktor MEDVEDCHUK       |
+      | Subject     | delta_record_flag:Y,subject_name:Silvana Mühle MBA.      |
+      | Subject     | delta_record_flag:Y,subject_name:Lynda Pickering       Y |
       | Subject     | delta_record_flag:Y,subject_name:Nikola GRUEVSKI         |
-      | Subject     | delta_record_flag:Y,subject_national_id:11175183236729   |
-      | Subject     | delta_record_flag:Y,subject_national_id:79417611273540   |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
+      | Subject     | delta_record_flag:Y,company_registration:02921353655920  |
       # SAMA
-      | Subject     | delta_record_flag:Y,subject_name:Sig.ra Sandra Pausini   |
-      | Subject     | delta_record_flag:Y,subject_name:Samaqa Trail            |
-      | Subject     | delta_record_flag:Y,subject_name:Miłosz Elias          Y |
-      | Subject     | delta_record_flag:Y,subject_national_id:42856419192963   |
-      | Subject     | delta_record_flag:Y,subject_national_id:33762836274750   |
+      | Subject     | delta_record_flag:Y,subject_name:Iwo Pituła              |
+      | Subject     | delta_record_flag:Y,company_registration:37543976973166  |
+      | Subject     | delta_record_flag:Y,subject_name:John White              |
+      | Subject     | delta_record_flag:Y,subject_name:Grace MUGABE            |
+      | Subject     | delta_record_flag:Y,subject_name:السيدة جيلان آل رفيع     |
       # SSU
-      | Subject     | delta_record_flag:Y,subject_name:Sergei SHOIGU           |
-      | Subject     | delta_record_flag:Y,subject_name:pani Nela Pachla        |
-      | Subject     | delta_record_flag:Y,subject_name:Eric Kambs-Tröst      Y |
-      | Subject     | delta_record_flag:Y,subject_national_id:57243559678517   |
-      | Subject     | delta_record_flag:Y,subject_national_id:CUSTQA-SNBV8-782007 |
+      | Subject     | delta_record_flag:Y,subject_name:Dr. Derek West          |
+      | Subject     | delta_record_flag:Y,company_registration:43115083304749  |
+      | Subject     | delta_record_flag:Y,company_registration:58830815660320  |
+      | Subject     | delta_record_flag:Y,subject_name:Brooke Holland          |
+      | Subject     | delta_record_flag:Y,subject_name:David Alexson         Y |
       # Sanctions - first Operations WLM, but replaced as Escalated to Sanctions
-      | Subject     | delta_record_flag:Y,subject_name:Sean Williams           |
-      | Subject     | delta_record_flag:Y,subject_name:Viktor MEDVEDCHUK     Y |
-      | Subject     | delta_record_flag:Y,subject_name:Ioan MURESAN            |
-      | Subject     | delta_record_flag:Y,subject_national_id:16278001588865   |
+      | Subject     | delta_record_flag:Y,subject_name:Aurelia Karpiak          |
+      | Subject     | delta_record_flag:Y,subject_name:Clémence Gomes           |
+      | Subject     | delta_record_flag:Y,company_registration:79365917093126   |
+      | Subject     | delta_record_flag:Y,subject_name:Custcpqa Invalidlinktype |
+      | Subject     | delta_record_flag:Y,subject_name:Jack Davidson            |
+      | Subject     | delta_record_flag:Y,subject_name:Ioan MURESAN        Y    |

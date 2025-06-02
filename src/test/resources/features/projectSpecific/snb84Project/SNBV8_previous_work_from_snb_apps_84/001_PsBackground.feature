@@ -24,7 +24,8 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
 
     Examples:
       | users | values          |
-      | admin | Shantilal SURANA |
+      | admin | Alexey Vasilyevich GORDEYEV |
+      | admin | Vladimir Vladimirovich PUTIN |
       | admin | Sanctqa Persalert |
       | admin | Custcpqa Validlinktype |
       | admin | Grace MUGABE |
@@ -33,4 +34,3 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
       | admin | Eric Kambs-Tröst |
       | admin | pani Nela Pachla |
       | admin | Ioan MURESAN |
-      | admin | Steward Ernestson |

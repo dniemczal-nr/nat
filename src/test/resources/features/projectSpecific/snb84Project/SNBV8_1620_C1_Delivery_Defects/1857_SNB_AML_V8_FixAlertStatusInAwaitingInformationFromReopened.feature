@@ -8,14 +8,14 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Fix alert status in Awaiting Information test for user SSU
+  Scenario Outline: Fix alert status in Awaiting Information test for "<type>"
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
-      | Date From       | 01/01/2000 |
+      | Date From       | 01/05/2025 |
       | Active/Inactive | Active     |
       | Status          | New        |
     And I select the first not locked alert on All Alerts Page
@@ -101,17 +101,17 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     Then I logout
 
     Examples:
-      | user1           | user2         | username1                      | assignedToUser1                | username2                | assignedToUser2          | group1                  | group2                |
-      | ssuinvestigator | ssusupervisor | SNB SSU Investigator Test User | SNB SSU Investigator Test User | SSU Supervisor Test User | SSU Supervisor Test User | SSU Investigation Group | SSU Supervisory Group |
+      | user1           | user2         | username1                      | assignedToUser1                | username2                | assignedToUser2          | group1                  | group2                | type    |
+      | ssuinvestigator | ssusupervisor | SNB SSU Investigator Test User | SNB SSU Investigator Test User | SSU Supervisor Test User | SSU Supervisor Test User | SSU Investigation Group | SSU Supervisory Group | SSU WLM |
 
-  Scenario Outline: Fix alert status in Awaiting Information test for user SAMA
+  Scenario Outline: Fix alert status in Awaiting Information test for "<type>"
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
-      | Date From       | 01/01/2000 |
+      | Date From       | 01/05/2025 |
       | Active/Inactive | Active     |
       | Status          | New        |
     And I select the first not locked alert on All Alerts Page
@@ -197,17 +197,17 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     Then I logout
 
     Examples:
-      | user1            | user2          | username1                       | assignedToUser1                 | username2                     | assignedToUser2               | group1                   | group2                 |
-      | samainvestigator | samasupervisor | SNB SAMA Investigator Test User | SNB SAMA Investigator Test User | SNB SAMA Supervisor Test User | SNB SAMA Supervisor Test User | SAMA Investigation Group | SAMA Supervisory Group |
+      | user1            | user2          | username1                       | assignedToUser1                 | username2                     | assignedToUser2               | group1                   | group2                 | type     |
+      | samainvestigator | samasupervisor | SNB SAMA Investigator Test User | SNB SAMA Investigator Test User | SNB SAMA Supervisor Test User | SNB SAMA Supervisor Test User | SAMA Investigation Group | SAMA Supervisory Group | SAMA WLM |
 
-  Scenario Outline: Fix alert status in Awaiting Information test for user SANCTIONS
+  Scenario Outline: Fix alert status in Awaiting Information test for "<type>"
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value          |
-      | Date From       | 01/01/2000     |
+      | Date From       | 01/05/2025     |
       | Type/Sub Type   | Operations WLM |
       | Active/Inactive | Active         |
       | Status          | Reopened       |

@@ -8,14 +8,14 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
   Background:
     Given I open NetReveal Environment
 
-   Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive
+   Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive for "<type>"
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value          |
-      | Date From       | 01/01/2000     |
+      | Date From       | 01/05/2025     |
       | Type/Sub Type   | Operations WLM |
       | Active/Inactive | Active         |
       | Status          | New            |
@@ -50,18 +50,18 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I logout
 
     Examples:
-      | user1           | user2         | username1             | username2                  | assignedToUser2                     | group1                         | group2                       |
-      | opsinvestigator | opssupervisor | SNB Ops Investigator* | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |
+      | user1           | user2         | username1             | username2                  | assignedToUser2                     | group1                         | group2                       | type    |
+      | opsinvestigator | opssupervisor | SNB Ops Investigator* | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group | OPS WLM |
 
   @SNBv8_1900_MakeReportedMatchedAndClosedStatusOfWLMAlertInactiveMatched
-  Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive
+  Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive for "<type>"
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
-      | Date From       | 01/01/2000 |
+      | Date From       | 01/05/2025 |
       | Type/Sub Type   | SSU WLM    |
       | Active/Inactive | Active     |
       | Status          | New        |
@@ -97,18 +97,18 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I logout
 
     Examples:
-      | user1           | user2         | username1             | username2       | assignedToUser2          | group1                  | group2                |
-      | ssuinvestigator | ssusupervisor | SNB SSU Investigator* | SSU Supervisor* | SSU Supervisor Test User | SSU Investigation Group | SSU Supervisory Group |
+      | user1           | user2         | username1             | username2       | assignedToUser2          | group1                  | group2                | type    |
+      | ssuinvestigator | ssusupervisor | SNB SSU Investigator* | SSU Supervisor* | SSU Supervisor Test User | SSU Investigation Group | SSU Supervisory Group | SSU WLM |
 
   @SNBv8_1900_MakeReportedMatchedAndClosedStatusOfWLMAlertInactiveReported
-    Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive
+    Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive for "<type>"
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
-      | Date From       | 01/01/2000 |
+      | Date From       | 01/05/2025 |
       | Type/Sub Type   | SSU WLM    |
       | Active/Inactive | Active     |
       | Status          | New        |
@@ -144,5 +144,5 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I logout
 
     Examples:
-      | user1           | user2         | username1             | username2       | assignedToUser2          | group1                  | group2                |
-      | ssuinvestigator | ssusupervisor | SNB SSU Investigator* | SSU Supervisor* | SSU Supervisor Test User | SSU Investigation Group | SSU Supervisory Group |
+      | user1            | user2          | username1              | username2            | assignedToUser2               | group1                   | group2                 | type     |
+      | samainvestigator | samasupervisor | SNB SAMA Investigator* | SNB SAMA Supervisor* | SNB SAMA Supervisor Test User | SAMA Investigation Group | SAMA Supervisory Group | SAMA WLM |

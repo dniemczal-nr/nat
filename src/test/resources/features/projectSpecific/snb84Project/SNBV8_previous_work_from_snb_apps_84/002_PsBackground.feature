@@ -10,63 +10,40 @@ Feature: SNB Workflow Actions - Sanctions WLM
     Given I open NetReveal Environment
 
   Scenario Outline: Escalate To Sanctions - WLMView
-    When I log into NetReveal as "opsinvestigator"
+  When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
-    And I click button with label: "Search"
-    And I select the first not locked alert on All Alerts Page
-    And I hove over Key Actions button
-    And I click button with label: "Assign"
-    And I enter value: "SNB*" to text field: "USER_NAME"
-    And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click element by id: "Search"
-    And I click on link with text: "SNB Ops Investigator Test User"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field             | value           |
+      | Type/Sub-Type     | Operations WLM  |
+      | Date From         | 01/05/2025      |
+      | Assignment Status | Unassigned      |
+      | Source            | <source>        |
+      | Active/Inactive   | Active          |
+      | Status            | New             |
+    And I will remember First Available Alert Id on All Alerts Page
+    And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
+    And I select key action "Request to Match" on Alert Details Page
+    And I search and select for "<assignToUser1>" user in "<group1>" group on the Search EIM User Page Supervisor Only
     And I add and save comment on the Reason and Comment page
-    And I hove over Key Actions button
-    And I click button with label: "Request to Match"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     And I logout
-    And I log into NetReveal as "opssupervisor"
+    When I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
-    And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
-    And I click button with label: "Search"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
-    And I hove over Key Actions button
-    And I click button with label: "Assign"
-    And I enter value: "SNB*" to text field: "USER_NAME"
-    And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
-    And I click element by id: "Search"
-    And I click on link with text: "SNB Operations Supervisor Test User"
+    And I select key action type: "Escalate To Sanctions"
+    And I search and select for "<assignToUser2>" user in "<group2>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    When I click button with label: "Escalate To Sanctions"
-    And I enter value: "snb *" to text field: "USER_NAME"
-    And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I click element with label: "Select User: SNB Sanctions Investigator Test User"
-    When I enter value: "Test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_EIM_Comment"
-    And I click button with label: "Save"
+    Then I logout
 
-    Examples:
-      | domain         | source        |
-      | Operations WLM | Single Lookup |
-      | Operations WLM | Real Time     |
-      | Operations WLM | Single Lookup |
-      | Operations WLM | Real Time     |
-      | Operations WLM | Single Lookup |
-      | Operations WLM | Real Time     |
-      #| Operations WLM | Batch         |
-      #| Operations WLM | Batch         |
+Examples:
+      | user1           | user2         | user3             | user4           | assignToUser1          | group1                       | assignToUser2         | group2                        | assignToUser3         | group3                      | source        |
+      | opsinvestigator | opssupervisor | sanctinvestigator | sanctsupervisor | SNB Operations Superv* | Operations Supervisory Group | SNB Sanctions Invest* | Sanctions Investigation Group | SNB Sanctions Superv* | Sanctions Supervisory Group | Single Lookup |
+      | opsinvestigator | opssupervisor | sanctinvestigator | sanctsupervisor | SNB Operations Superv* | Operations Supervisory Group | SNB Sanctions Invest* | Sanctions Investigation Group | SNB Sanctions Superv* | Sanctions Supervisory Group | Real Time     |
+      | opsinvestigator | opssupervisor | sanctinvestigator | sanctsupervisor | SNB Operations Superv* | Operations Supervisory Group | SNB Sanctions Invest* | Sanctions Investigation Group | SNB Sanctions Superv* | Sanctions Supervisory Group | Single Lookup |
+      | opsinvestigator | opssupervisor | sanctinvestigator | sanctsupervisor | SNB Operations Superv* | Operations Supervisory Group | SNB Sanctions Invest* | Sanctions Investigation Group | SNB Sanctions Superv* | Sanctions Supervisory Group | Real Time     |
+      #| opsinvestigator | opssupervisor | sanctinvestigator | sanctsupervisor | SNB Operations Superv* | Operations Supervisory Group | SNB Sanctions Invest* | Sanctions Investigation Group | SNB Sanctions Superv* | Sanctions Supervisory Group | Batch         |
