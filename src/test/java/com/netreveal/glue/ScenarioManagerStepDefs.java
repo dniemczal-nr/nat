@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.pages.menuItems.cdd.riskModelAdministration.RiskModelManagerCddPage;
 import com.netreveal.pages.menuItems.cdd.scenarioManager.CddScenarioManagerPage;
 import com.netreveal.pages.menuItems.cdd.scenarioManager.CddConfigurationPage;
+import com.netreveal.pages.menuItems.scenarioManager.AmlOperationsPage;
 import com.netreveal.pages.menuItems.scenarioManager.ScenarioManagerAmlSuspiciousActivityPage;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
@@ -19,6 +20,7 @@ public class ScenarioManagerStepDefs {
     private CddConfigurationPage cddConfigurationPage;
     private RiskModelManagerCddPage riskModelManagerCddPage;
     private ScenarioManagerAmlSuspiciousActivityPage scenarioManagerAmlSuspiciousActivityPage;
+    private AmlOperationsPage amlOperationsPage;
 
     @When("^I click on the Configuration in Production on CDD Scenario Manager Page$")
     public void iClickOnTheConfigurationInProductionOnCddScenarioManagerPage() {
@@ -38,6 +40,12 @@ public class ScenarioManagerStepDefs {
         scenarioManagerAmlSuspiciousActivityPage = ScenarioManagerAmlSuspiciousActivityPage
                 .initScenarioManagerAmlSuspiciousActivityPage();
         assertThat(scenarioManagerAmlSuspiciousActivityPage.isErrorMessageDisplayed()).isFalse();
+    }
+
+    @When("^I enter value from last processing date into processing input field on AML Operations Page$")
+    public void iEnterValueFromLastProcessingDateIntoProcessingInputFieldOnAmlOperationsPage() {
+        amlOperationsPage = AmlOperationsPage.initAmlOperationsPage();
+        amlOperationsPage.enterValueInProcessingDate();
     }
 
     @When("I click on the {string} tab on CDD Configuration Page")

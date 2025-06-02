@@ -79,6 +79,12 @@ public class RemoteServerOperations {
                 3);
     }
 
+    public boolean isFileWithNameEndofdayAndFormatPresentOnFeedbackBatchDirectory(String fileName, String format) {
+        return waitForFileInRemoteDirectory(Config.getAcquisitionFeedbackFolderOnBatchServerPath(),
+                fileName + "_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + format,
+                3);
+    }
+
     public String getLatestEndofdayFromEnvelopeLogFiles() throws SftpException {
         sftpChannel.cd(Config.getAcquisitionWaitingFolderOnBatchServerPath());
         Vector<ChannelSftp.LsEntry> files = sftpChannel.ls(Config.getAcquisitionWaitingFolderOnBatchServerPath());

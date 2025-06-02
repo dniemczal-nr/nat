@@ -116,6 +116,18 @@ public class RemoteServerStepDefs {
         assertThat(remoteServerOperations.isEnvelopeZipFlagLogFilePresentOnBatchServer()).isTrue();
     }
 
+    @Then("I assert that file with name {string} and format {string} is present on Feedback Batch Directory")
+    public void iAssertThatFileWithNameAndFormatIsPresentOnFeedbackBatchDirectory(String fileName, String format) {
+        assertThat(remoteServerOperations.isFileWithNameEndofdayAndFormatPresentOnFeedbackBatchDirectory(fileName,
+                format)).isTrue();
+    }
+
+    @Then("I assert that file with name {string} and format {string} is not present on Feedback Batch Directory")
+    public void iAssertThatFileWithNameAndFormatIsNotPresentOnFeedbackBatchDirectory(String fileName, String format) {
+        assertThat(remoteServerOperations.isFileWithNameEndofdayAndFormatPresentOnFeedbackBatchDirectory(fileName,
+                format)).isFalse();
+    }
+
     @When("I put new created EntityType {} test file into a waiting folder")
     public void iPutNewCreatedTestFileIntoWaitingFolder(EntityType entityType) throws SftpException {
         String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,

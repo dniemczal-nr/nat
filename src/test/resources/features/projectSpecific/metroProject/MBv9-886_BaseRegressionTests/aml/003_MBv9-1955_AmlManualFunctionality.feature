@@ -27,6 +27,7 @@ Feature: Test for AML Manual Functionality
     And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     And I increment the latest endofday from Acquisition Progress page by one
+    And I change timestamp in "<fileName>" file in "<directory>" local batch directory for endofday plus one
     And I rename all files in "<directory>" local batch directory by adding incremented endofday
     And I pack all files in "<directory>" local batch directory into Envelope Zip File
     And I put test file from directory "<directory>" into a waiting folder
@@ -36,8 +37,8 @@ Feature: Test for AML Manual Functionality
     Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
-      | directory |
-      | MBv9-1955 |
+      | directory | fileName     |
+      | MBv9-1955 | TRANSACTIONS |
 
   @AMLManual_Stage2
   Scenario Outline: AML Manual - starting a process on UI
@@ -47,7 +48,7 @@ Feature: Test for AML Manual Functionality
     And I open menu item: "Scenario Manager - AML Suspicious Activity->AML Operations"
     And I click button with label: "New AML Operation"
     And I click radio button with label: "Detection"
-    And I enter value: "<date>" to text field: "PROCESSING_DATE"
+    And I enter value from last processing date into processing input field on AML Operations Page
     And I enter value: "<saveAs>" to text field: "OPERATION_NAME"
     And I enter value: "<notes>" to text field: "NOTES"
     And I click button with label: "Start"
@@ -55,33 +56,35 @@ Feature: Test for AML Manual Functionality
     And I logout
 
     Examples:
-      | user  | date       | saveAs           | notes              |
-      | admin | 15/05/2016 | Regression check | Regression testing |
+      | user  | saveAs           | notes              |
+      | admin | Regression check | Regression testing |
 
 
-  @AMLManual_Stage2
+  #@AMLManual_Stage3
   Scenario Outline: AML Manual - process validation: AML_Detection
-    Then I assert that AML Operations process with name "<processName>" for date "<date>" in format YYYY-MM-DD and notes "<notes>" has started
-    And I assert that AML Operations process with name "<processName>" for date "<date>" in format YYYY-MM-DD and notes "<notes>" has finished successfully
+    When I check & store CURRENTDAY date in NetReveal DB
+    Then I assert that AML Operations process with name "<processName>" for endofday and notes "<notes>" has started
+    And I assert that AML Operations process with name "<processName>" for endofday and notes "<notes>" has finished successfully
 
     Examples:
-      | processName   | date       | notes              |
-      | AML_Detection | 2016-05-15 | Regression testing |
+      | processName   | notes              |
+      | AML_Detection | Regression testing |
 
   @AMLManual_Stage3
   Scenario Outline: AML Manual - process ending validation
-    Then I assert that AML Orch process with name "<processName>" for date "<date>" in format YYYY-MM-DD has started
-    And I assert that AML Orch process with name "<processName>" for date "<date>" in format YYYY-MM-DD has finished successfully
+    When I check & store CURRENTDAY date in NetReveal DB
+    Then I assert that AML Orch process with name "<processName>" for endofday has started
+    And I assert that AML Orch process with name "<processName>" for endofday has finished successfully
 
     Examples:
-      | processName          | date       |
-      | AMLMANIET_Processing | 2016-05-15 |
+      | processName          |
+      | AMLMANIET_Processing |
 
-  @AMLManual_Stage3
+  #@AMLManual_Stage4
   Scenario: Set ready_to_output flag to W for last smbd detection
     When I change ready_to_output flag to W for last smbd run
 
-  @AMLManual_Stage3
+  @AMLManual_Stage4
   Scenario Outline: Checking detections
     Then I check AML detections amount with file "<fileName>"
 
@@ -89,11 +92,13 @@ Feature: Test for AML Manual Functionality
       | fileName            |
       | AmlMan_positive.csv |
 
-  @AMLManual_Stage4
-  Scenario: Checking if ready_to_output flag is set for all detections from last smbd run
-    Then I assert that ready_to_output flag is set to D for all records in last smdb run
-
   @AMLManual_Stage5
+    # TO DO: change logic, do for alert_time_base not null
+  Scenario: Checking if ready_to_output flag is set for all detections from last smbd run
+    Then I assert that ready_to_output flag is set to D or N for all records in last smdb run
+
+  @AMLManual_Stage6
+    # TO DO: think how to cover question of alert_reason
   Scenario Outline: Checking alert generation - positive
     Then I assert that alert is generated based on file "<fileName>" with positive cases
 

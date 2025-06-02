@@ -289,15 +289,21 @@ public class TestDataHandler {
         }
     }
 
-    public void changeTimestampInCustomerFile(String directoryName) {
+    public void changeTimestampInTransactionsFile(String fileName, String directoryName) {
         String filePath = Config.getBatchTestFilesPath() + File.separator + directoryName + File.separator
-                + "CUSTOMERS_.txt";
+                + fileName + "_.txt";
+        String newTimestamp = scenarioDataContainer.getValue("envelopEndofdayPlusOne") + "000000";
         try {
-            String content = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
-            String oldTimestamp = content.substring(0, 14); // Extract the first 14 characters
-            String updatedContent = content.replaceFirst(oldTimestamp, scenarioDataContainer
-                    .getValue("envelopEndofdayPlusOne") + "000000");
-            Files.write(Paths.get(filePath), updatedContent.getBytes(StandardCharsets.UTF_8));
+            List<String> lines = Files.readAllLines(Paths.get(filePath), StandardCharsets.UTF_8);
+            for (int i = 0; i < lines.size(); i++) {
+                String line = lines.get(i);
+                if (line.length() > 14) {
+                    String oldTimestamp = line.substring(0, 14);
+                    line = line.replaceFirst(oldTimestamp, newTimestamp);
+                    lines.set(i, line);
+                }
+            }
+            Files.write(Paths.get(filePath), lines, StandardCharsets.UTF_8);
         } catch (IOException e) {
             e.printStackTrace();
         }

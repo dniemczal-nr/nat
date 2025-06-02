@@ -102,6 +102,10 @@ public class Config {
         return sAcquisitionWaitingFolderOnBatchServerPath;
     }
 
+    public static String getAcquisitionFeedbackFolderOnBatchServerPath() {
+        return sAquisitionFeedbackFolderOnBatchServerPath;
+    }
+
     public static String getDetectionTestFilesPath() {
         return sDetectionTestFilesFolderPath;
     }
