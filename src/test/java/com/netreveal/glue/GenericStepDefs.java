@@ -2587,14 +2587,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By tableXpath = By.xpath("//table[@id='" + tableName + "']");
         WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
 
-        List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
-
         StringBuilder tableData = new StringBuilder();
 
+        List<WebElement> headerCells = tableElement.findElements(By.xpath(".//thead/tr/th"));
+        String headerRowText = headerCells.stream().map(WebElement::getText).collect(Collectors.joining("\t"));
+        tableData.append(headerRowText).append("\n");
+
+        List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
         for (WebElement row : rows) {
-            // Extract all cells (columns) from each row
             List<WebElement> cells = row.findElements(By.tagName("td"));
-            // Collect text from each cell, separating by tab character
             String rowText = cells.stream().map(WebElement::getText).collect(Collectors.joining("\t"));
             tableData.append(rowText).append("\n");
         }
@@ -2606,7 +2607,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("I extract and compare value for row {string} with element {string}")
     public void iExtractAndCompareValueForRowWithElement(String rowName, String elementXpath) {
-        // Find the value associated with the given row name
         String extractedValue = null;
         for (String line : tableContent.split("\n")) {
             if (line.startsWith(rowName)) {
@@ -2624,8 +2624,47 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(elementXpath)));
         String websiteValue = element.getText().trim();
 
-        // Assert that the extracted table value matches the value from the webpage
         assertThat(websiteValue).isEqualTo(extractedValue);
         System.out.println("Comparison successful: " + extractedValue + " equals " + websiteValue);
+    }
+
+    @Then("I extract and verify the presence of values in the table")
+    public void iExtractAndVerifyPresenceOfValuesInTheTable(DataTable dataTable) {
+        List<Map<String, String>> fieldValues = dataTable.asMaps(String.class, String.class);
+
+        String[] lines = tableContent.split("\n");
+
+        boolean successfullyParsed = false;
+
+        for (Map<String, String> fieldValue : fieldValues) {
+            String field = fieldValue.get("field");
+            String value = fieldValue.get("value");
+
+            boolean pairFound = false;
+
+            for (String line : lines) {
+                String[] parts = line.split("\t");
+
+                if (parts.length > 1) {
+                    successfullyParsed = true;
+                    for (String part : parts) {
+                        if (part.trim().equals(value)) {
+                            pairFound = true;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (!pairFound) {
+                throw new AssertionError("Field-value pair not found: " + field + " = " + value);
+            }
+        }
+
+        if (!successfullyParsed) {
+            throw new AssertionError("Failed to parse table content correctly.");
+        }
+
+        System.out.println("All field-value pairs were successfully found in the table.");
     }
 }
