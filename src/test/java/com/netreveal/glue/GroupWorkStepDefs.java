@@ -2465,4 +2465,16 @@ public class GroupWorkStepDefs {
                 alertDetailsManualPage.isKeyActionAbsentOrNotClickable(keyAction)
         ).isTrue();
     }
+
+    @When("^I am providing a search criteria in WLM view on All Alerts:$")
+    public void iAmProvidingASearchCriteriaInWlmViewOnAllAlerts(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeSearchView("Watch List Manager");
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+    }
+
 }
