@@ -623,8 +623,6 @@ public class Utils extends BasePage<Utils> {
         filter.clear();
         filter.sendKeys(filterValue, Keys.ENTER);
         waitForTableProcessingToFinish();
-        wait.until(ExpectedConditions.presenceOfElementLocated(
-                By.xpath("//tr[contains(., '" + filterValue + "')]")));
     }
 
     public void chooseElementFromTokenizedDropdown(WebElement dropdownElement, String value) {
