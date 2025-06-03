@@ -2422,6 +2422,43 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tablepath);
     }
 
+    @When("^I click on select checkbox in table id: \"([^\"]*)\" where DOMAIN_CODE is \"([^\"]*)\"$")
+    public void iClickOnSelectCheckboxWhereDomainCodeIs(String tableId, String domainCodeValue) throws Throwable {
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        String headerXpath = ".//table[@id='" + tableId + "']//thead//th";
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(headerXpath)));
+
+        List<WebElement> headers = driver.findElements(By.xpath(headerXpath));
+        int typeSubTypeColIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            String headerText = headers.get(i).getText().trim();
+            if (headerText.equalsIgnoreCase("Type/Sub-Type")) {
+                typeSubTypeColIndex = i + 1;
+                break;
+            }
+        }
+        if (typeSubTypeColIndex == -1) {
+            throw new Exception("Type/Sub-Type column not found in table " + tableId);
+        }
+
+        String tableXpath = ".//table[@id='" + tableId + "']/tbody/tr";
+        List<WebElement> rows = driver.findElements(By.xpath(tableXpath));
+        for (WebElement row : rows) {
+            WebElement cell = row.findElement(By.xpath("./td[" + typeSubTypeColIndex + "]"));
+            String cellText = cell.getText().trim();
+            if (cellText.equals(domainCodeValue)) {
+                try {
+                    WebElement checkboxTd = row.findElement(By.xpath(".//td[contains(@class, 'check')]"));
+                    checkboxTd.click();
+                    return;
+                } catch (NoSuchElementException e) {
+                    throw e;
+                }
+            }
+        }
+        throw new Exception("No row found with Type/Sub-Type = " + domainCodeValue);
+    }
+
     @When("^I see notification text: \"(.*)\" in : \"(.*)\"$")
     public void iSeeNotificationTextIn(String text, String sectionName) throws Throwable {
         String xpath = ".//div[contains(@class,'" + sectionName + "')][contains(text(),'" + text + "')]";
