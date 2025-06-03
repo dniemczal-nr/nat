@@ -78,7 +78,6 @@ Feature: Test for CDD detection
     @MetroBatchLoading_CDD_Detection
     @DataLoading_CDD_Detection_Batch
     @Metro_CDD_Detection_Action_Batch
-    @test2
   Scenario Outline: Loading data for detection CDD - Batch
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday

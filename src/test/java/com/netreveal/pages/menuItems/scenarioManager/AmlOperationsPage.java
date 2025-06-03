@@ -24,6 +24,4 @@ public class AmlOperationsPage extends CommonNetRevealPage<AmlOperationsPage> {
         inputProcessingDate.clear();
         inputProcessingDate.sendKeys(getLastProcessingDateFromScreen());
     }
-
-
 }
