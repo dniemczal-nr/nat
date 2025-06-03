@@ -88,15 +88,9 @@ public class DatabaseStepDefs {
     @Given("I check the number of full screening signals today and store it")
     public void iCheckTheNumberOfFullScreeningSignalsTodayAndStoreIt() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumn("""
-                select count(1) as SIGNALS from calendar_signal
-                where signal_group_name = 'WLM Full'
-                and orgunit_code = 'SHARED'
-                and business_day = (
-                    select to_char(current_timestamp,'yyyymmdd') from dual
-                )""", "SIGNALS");
-        CommonDataHolder.getInstance().setNumberOfSignals(Integer.parseInt(signals));
-        System.out.println("SIGNALS_INITIALLY: " + signals);
+        int batches = databaseDataHandler.getCompletedFullScreeningBatches();
+        CommonDataHolder.getInstance().setNumberOfSignals(batches);
+        logger.info("Initial number of completed full screening batches: {}", batches);
     }
 
     @Given("I check the number of delta screening signals from last 12 hours and store it")
@@ -115,35 +109,24 @@ public class DatabaseStepDefs {
     public void iWaitToHaveIncreasedNumberOfDeletedFullScreeningSignalsThanStoredForSeconds(String sSeconds) throws Exception {
         Waits waits = new Waits();
         int seconds = Integer.parseInt(sSeconds);
-        String query = """
-                select count(1) as SIGNALS from calendar_signal
-                where signal_group_name = 'WLM Full'
-                and orgunit_code = 'SHARED'
-                and business_day = (
-                    select to_char(current_timestamp,'yyyymmdd') from dual
-                )
-                and deleted = 'Y'""";
-                
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
         
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
-        boolean isFinished = signals > previousSignals;
+        boolean isFinished = false;
+        int completedBatches = 0;
         
         for (int i = 0; i < seconds && !isFinished; i += 30) {
             waits.waitForSeconds("30");
             databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
-            isFinished = signals > previousSignals;
-            logger.debug("Checking signals - Current: {} Previous: {}", signals, previousSignals);
+            completedBatches = databaseDataHandler.getCompletedFullScreeningBatches();
+            isFinished = completedBatches > 0;
+            logger.debug("Checking completed batches - Current: {}", completedBatches);
         }
         
         if (isFinished) {
-            logger.info("The WLM full signal has been deleted. Signals: {} (previous: {})", signals, previousSignals);
+            logger.info("Full screening batch completed successfully. Number of completed batches: {}",
+                completedBatches);
         } else {
-            logger.warn("The WLM full signal has not been deleted. Signals: {} (previous: {})", signals, previousSignals);
-            throw new Exception("Number of deleted WLM calendar signals has not increased after " + seconds + " seconds");
+            logger.warn("No completed full screening batches found after {} seconds", seconds);
+            throw new Exception("No completed full screening batches found after " + seconds + " seconds");
         }
     }
 

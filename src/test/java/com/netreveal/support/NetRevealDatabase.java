@@ -107,4 +107,17 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
     public ResultSet getQueryResultSet() {
         return resultSet;
     }
+
+    /**
+     * Returns an active database connection.
+     * If the connection doesn't exist or is closed, creates a new one.
+     * @return active database connection
+     * @throws SQLException if connection cannot be established
+     */
+    public Connection getConnection() throws SQLException {
+        if (connection == null || connection.isClosed()) {
+            setConnection();
+        }
+        return connection;
+    }
 }

@@ -8,6 +8,7 @@ import com.netreveal.support.pages.User;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -186,11 +187,65 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public String executeSelectStatementAndGetSpecificColumn(String query, String col) {
-        netRevealDatabase.loadQueryResultSet(query);
-        ArrayList<String> results = netRevealDatabase.getSingleColumnValuesFromResultSet(col);
-        String toReturn = results != null && !results.isEmpty() ? results.get(0) : "0";
-        netRevealDatabase.closeConnection();
-        return toReturn;
+        String result = "0";
+        ResultSet rs = null;
+        Statement stmt = null;
+        
+        try {
+            netRevealDatabase.setConnection();
+            stmt = netRevealDatabase.getConnection().createStatement();
+            rs = stmt.executeQuery(query);
+            
+            if (rs.next()) {
+                result = rs.getString(col);
+                if (result == null) {
+                    result = "0";
+                }
+            }
+        } catch (SQLException e) {
+            logger.error("Error executing query: {}", e.getMessage());
+        } finally {
+            try {
+                if (rs != null) {
+                    rs.close();
+                }
+                if (stmt != null) {
+                    stmt.close();
+                }
+                netRevealDatabase.closeConnection();
+            } catch (SQLException e) {
+                logger.error("Error closing database resources: {}", e.getMessage());
+            }
+        }
+        
+        return result;
+    }
+
+    /**
+     * Checks the number of completed batches for Subjects Full Screening after the last WorldCheck import.
+     * Only counts batches that:
+     * - Were started today
+     * - Started after the last successful WorldCheck import
+     * - Have completed successfully (END_TIME is not null and BATCH_STATE = -5)
+     *
+     * @return number of completed batches
+     */
+    public int getCompletedFullScreeningBatches() {
+        String query = """
+            SELECT COUNT(1) as batch_count
+            FROM BATCH_INFO
+            WHERE BUSINESS_AREA_NAME = 'Subjects Full Screening'
+            AND TO_CHAR(START_TIME, 'YYYYMMDD') = TO_CHAR(CURRENT_DATE, 'YYYYMMDD')
+            AND START_TIME > (
+                SELECT max(IMPORT_COMPLETED_TIMESTAMP)
+                FROM LIST_DEFINITION
+                WHERE LIST_DEFINITION_NAME = 'WORLDCHECK'
+                AND IMPORT_STATE = -5
+                AND IS_DELETED = 0)
+            AND END_TIME IS NOT NULL
+            AND BATCH_STATE = -5""";
+            
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, "batch_count"));
     }
 
     public void executeUpdateStatementAndCommit(String query) {
