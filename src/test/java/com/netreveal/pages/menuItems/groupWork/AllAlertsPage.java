@@ -317,7 +317,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@title, 'Select Generic View')]")
     private WebElement switchToGenericView;
 
-    @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
+    @FindBy(xpath = "//input[contains(@title, 'Created Between From')]")
     private WebElement createdBetweenFromInput;
 
     @FindBy(xpath = "//a[contains(text(), 'Assign to me')][1]")
@@ -430,6 +430,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
+                        break;
+                    case "Created Between/From":
+                        waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
+                        createdBetweenFromInput.clear();
+                        createdBetweenFromInput.sendKeys(value);
+                        createdBetweenFromInput.sendKeys(Keys.TAB);
                         break;
                     case "Active/Inactive":
                         waits.waitForElementVisibility(activeFlag);
