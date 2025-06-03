@@ -32,7 +32,7 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
     And I enter value: "Creditor Name" to text field: "SNB_RECEIVER_NAME"
     And I enter value: "DEBTORBI" to text field: "AT_TXN_SENDER_BIC"
     And I enter value: "CREDITOR" to text field: "AT_TXN_RECEIVER_BIC"
-    And I enter value: "EFGHUS44XXX" to text field: "SNB_THIRD_PARTY_BIC"
+    And I enter value: "EFGHUS44" to text field: "SNB_THIRD_PARTY_BIC"
     And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PACS008_MAPv2_00109" value
@@ -81,7 +81,7 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
     And I enter value: "Creditor Name" to text field: "SNB_RECEIVER_NAME"
     And I enter value: "DEBTORBI" to text field: "AT_TXN_SENDER_BIC"
     And I enter value: "CREDITOR" to text field: "AT_TXN_RECEIVER_BIC"
-    And I enter value: "EFGHUS44XXX" to text field: "SNB_THIRD_PARTY_BIC"
+    And I enter value: "EFGHUS44" to text field: "SNB_THIRD_PARTY_BIC"
     And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PACS008_MAPv2_00109" value
