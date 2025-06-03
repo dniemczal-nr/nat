@@ -1,0 +1,517 @@
+<Message>
+<Id>SSSMP1VUIO-945-MSG001</Id>
+<Type>SWIFT-MX</Type>
+<Sequence>SARIE-MX-SNB</Sequence>
+<Data><![CDATA[
+<Body>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.06">
+    <FIToFICstmrCdtTrf>
+        <GrpHdr>
+            <MsgId>SSSMP1VUIO-945-MSG001</MsgId>
+            <CreDtTm>2025-05-12T15:46:00Z</CreDtTm>
+            <NbOfTxs>1</NbOfTxs>
+            <SttlmInf>
+                <SttlmMtd>CLRG</SttlmMtd>
+                <SttlmAcct>
+                    <Id>
+                        <IBAN>SA0380000000608010945001</IBAN>
+                        <Othr>
+                            <Id>SSSMP1VUIO-945-STTL-ACCT</Id>
+                        </Othr>
+                    </Id>
+                    <Ccy>SAR</Ccy>
+                    <Nm>SSSMP1VUIO-945 Settlement Account</Nm>
+                    <Prxy>
+                        <Id>SSSMP1VUIO-945-STTL-PRXY</Id>
+                    </Prxy>
+                </SttlmAcct>
+                <InstgRmbrsmntAgt>
+                    <FinInstnId>
+                        <BICFI>RJHISARI</BICFI>
+                        <Nm>SSSMP1VUIO-945 Instructing Reimb Agent FI</Nm>
+                        <PstlAdr>
+                            <Ctry>SA</Ctry>
+                        </PstlAdr>
+                    </FinInstnId>
+                    <BrnchId>
+                        <Nm>SSSMP1VUIO-945 Instructing Reimb Agent BR</Nm>
+                        <PstlAdr>
+                            <Ctry>SA</Ctry>
+                        </PstlAdr>
+                    </BrnchId>
+                </InstgRmbrsmntAgt>
+                <InstgRmbrsmntAgtAcct>
+                    <Id>
+                        <IBAN>SA0380000000608010945002</IBAN>
+                        <Othr>
+                            <Id>SSSMP1VUIO-945-INSRM-ACCT</Id>
+                        </Othr>
+                    </Id>
+                    <Ccy>SAR</Ccy>
+                    <Nm>SSSMP1VUIO-945 Instructing Reimb Account</Nm>
+                    <Prxy>
+                        <Id>SSSMP1VUIO-945-INSRM-PRXY</Id>
+                    </Prxy>
+                </InstgRmbrsmntAgtAcct>
+                <InstdRmbrsmntAgt>
+                    <FinInstnId>
+                        <BICFI>NCBKSAJE</BICFI>
+                        <Nm>SSSMP1VUIO-945 Instructed Reimb Agent FI</Nm>
+                        <PstlAdr>
+                            <Ctry>SA</Ctry>
+                        </PstlAdr>
+                    </FinInstnId>
+                    <BrnchId>
+                        <Nm>SSSMP1VUIO-945 Instructed Reimb Agent BR</Nm>
+                        <PstlAdr>
+                            <Ctry>SA</Ctry>
+                        </PstlAdr>
+                    </BrnchId>
+                </InstdRmbrsmntAgt>
+                <InstdRmbrsmntAgtAcct>
+                    <Id>
+                        <IBAN>SA0380000000608010945003</IBAN>
+                        <Othr>
+                            <Id>SSSMP1VUIO-945-INSDM-ACCT</Id>
+                        </Othr>
+                    </Id>
+                    <Ccy>SAR</Ccy>
+                    <Nm>SSSMP1VUIO-945 Instructed Reimb Account</Nm>
+                    <Prxy>
+                        <Id>SSSMP1VUIO-945-INSDM-PRXY</Id>
+                    </Prxy>
+                </InstdRmbrsmntAgtAcct>
+                <ThrdRmbrsmntAgt>
+                    <FinInstnId>
+                        <BICFI>SABBSARI</BICFI>
+                        <Nm>SSSMP1VUIO-945 Third Reimb Agent FI</Nm>
+                        <PstlAdr>
+                            <Ctry>SA</Ctry>
+                        </PstlAdr>
+                    </FinInstnId>
+                    <BrnchId>
+                        <Nm>SSSMP1VUIO-945 Third Reimb Agent BR</Nm>
+                        <PstlAdr>
+                            <Ctry>SA</Ctry>
+                        </PstlAdr>
+                    </BrnchId>
+                </ThrdRmbrsmntAgt>
+                <ThrdRmbrsmntAgtAcct>
+                    <Id>
+                        <IBAN>SA0380000000608010945004</IBAN>
+                        <Othr>
+                            <Id>AmlSrAcc55555555555555555555555555</Id>
+                        </Othr>
+                    </Id>
+                    <Ccy>SAR</Ccy>
+                    <Nm>SSSMP1VUIO-945 Third Reimb Account</Nm>
+                    <Prxy>
+                        <Id>SSSMP1VUIO-945-3RDAGT-PRXY</Id>
+                    </Prxy>
+                </ThrdRmbrsmntAgtAcct>
+            </SttlmInf>
+            <InstgAgt>
+                <FinInstnId>
+                    <BICFI>RJHISARI</BICFI>
+                    <Nm>SSSMP1VUIO-945 Instructing Agent FI</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </FinInstnId>
+                <BrnchId>
+                    <Nm>SSSMP1VUIO-945 Instructing Agent BR</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </BrnchId>
+            </InstgAgt>
+            <InstdAgt>
+                <FinInstnId>
+                    <BICFI>NCBKSAJE</BICFI>
+                    <Nm>SSSMP1VUIO-945 Instructed Agent FI</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </FinInstnId>
+                <BrnchId>
+                    <Nm>SSSMP1VUIO-945 Instructed Agent BR</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </BrnchId>
+            </InstdAgt>
+        </GrpHdr>
+        <CdtTrfTxInf>
+            <PmtId>
+                <InstrId>SSSMP1VUIO-945-INSTR001</InstrId>
+                <EndToEndId>SSSMP1VUIO-945-E2E001</EndToEndId>
+                <TxId>SSSMP1VUIO-945-TXN001</TxId>
+            </PmtId>
+            <PmtTpInf>
+                <ClrChanl>RTGS</ClrChanl>
+            </PmtTpInf>
+            <IntrBkSttlmAmt Ccy="SAR">945000.00</IntrBkSttlmAmt>
+            <IntrBkSttlmDt>2025-05-12</IntrBkSttlmDt>
+            <InstdAmt Ccy="SAR">945000.00</InstdAmt>
+            <ChrgBr>SHAR</ChrgBr>
+            <InstgAgt>
+                <FinInstnId>
+                    <BICFI>RJHISARI</BICFI>
+                    <Nm>SSSMP1VUIO-945 Instructing Agent FI</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </FinInstnId>
+                <BrnchId>
+                    <Nm>SSSMP1VUIO-945 Instructing Agent BR</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </BrnchId>
+            </InstgAgt>
+            <InstdAgt>
+                <FinInstnId>
+                    <BICFI>NCBKSAJE</BICFI>
+                    <Nm>SSSMP1VUIO-945 Instructed Agent FI</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </FinInstnId>
+                <BrnchId>
+                    <Nm>SSSMP1VUIO-945 Instructed Agent BR</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </BrnchId>
+            </InstdAgt>
+            <PrvsInstgAgt1>
+                <FinInstnId>
+                    <BICFI>PRV1945X</BICFI>
+                    <Nm>SSSMP1VUIO-945 Previous Instructing Agent 1 FI</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </FinInstnId>
+                <BrnchId>
+                    <Nm>SSSMP1VUIO-945 Previous Instructing Agent 1 BR</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </BrnchId>
+            </PrvsInstgAgt1>
+            <PrvsInstgAgt1Acct>
+                <Id>
+                    <IBAN>SA0380000000608010945012</IBAN>
+                    <Othr>
+                        <Id>SSSMP1VUIO-945-PRV1-ACCT</Id>
+                    </Othr>
+                </Id>
+                <Ccy>SAR</Ccy>
+                <Nm>SSSMP1VUIO-945 Previous Instructing Agent 1 Account</Nm>
+                <Prxy>
+                    <Id>SSSMP1VUIO-945-PRV1-PRXY</Id>
+                </Prxy>
+            </PrvsInstgAgt1Acct>
+            <PrvsInstgAgt2>
+                <FinInstnId>
+                    <BICFI>PRV2945X</BICFI>
+                    <Nm>SSSMP1VUIO-945 Previous Instructing Agent 2 FI</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </FinInstnId>
+                <BrnchId>
+                    <Nm>SSSMP1VUIO-945 Previous Instructing Agent 2 BR</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </BrnchId>
+            </PrvsInstgAgt2>
+            <PrvsInstgAgt2Acct>
+                <Id>
+                    <IBAN>SA0380000000608010945013</IBAN>
+                    <Othr>
+                        <Id>SSSMP1VUIO-945-PRV2-ACCT</Id>
+                    </Othr>
+                </Id>
+                <Ccy>SAR</Ccy>
+                <Nm>SSSMP1VUIO-945 Previous Instructing Agent 2 Account</Nm>
+                <Prxy>
+                    <Id>SSSMP1VUIO-945-PRV2-PRXY</Id>
+                </Prxy>
+            </PrvsInstgAgt2Acct>
+            <PrvsInstgAgt3>
+                <FinInstnId>
+                    <BICFI>PRV3945X</BICFI>
+                    <Nm>SSSMP1VUIO-945 Previous Instructing Agent 3 FI</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </FinInstnId>
+                <BrnchId>
+                    <Nm>SSSMP1VUIO-945 Previous Instructing Agent 3 BR</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </BrnchId>
+            </PrvsInstgAgt3>
+            <PrvsInstgAgt3Acct>
+                <Id>
+                    <IBAN>SA0380000000608010945014</IBAN>
+                    <Othr>
+                        <Id>SSSMP1VUIO-945-PRV3-ACCT</Id>
+                    </Othr>
+                </Id>
+                <Ccy>SAR</Ccy>
+                <Nm>SSSMP1VUIO-945 Previous Instructing Agent 3 Account</Nm>
+                <Prxy>
+                    <Id>SSSMP1VUIO-945-PRV3-PRXY</Id>
+                </Prxy>
+            </PrvsInstgAgt3Acct>
+            <IntrmyAgt1>
+                <FinInstnId>
+                    <BICFI>INTM945X</BICFI>
+                    <Nm>SSSMP1VUIO-945 Intermediary Agent 1 FI</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </FinInstnId>
+                <BrnchId>
+                    <Nm>SSSMP1VUIO-945 Intermediary Agent 1 BR</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </BrnchId>
+            </IntrmyAgt1>
+            <IntrmyAgt1Acct>
+                <Id>
+                    <IBAN>SA0380000000608010945009</IBAN>
+                    <Othr>
+                        <Id>SSSMP1VUIO-945-INT1-ACCT</Id>
+                    </Othr>
+                </Id>
+                <Ccy>SAR</Ccy>
+                <Nm>SSSMP1VUIO-945 Intermediary Agent 1 Account</Nm>
+                <Prxy>
+                    <Id>SSSMP1VUIO-945-INT1-PRXY</Id>
+                </Prxy>
+            </IntrmyAgt1Acct>
+            <IntrmyAgt2>
+                <FinInstnId>
+                    <BICFI>INT2945X</BICFI>
+                    <Nm>SSSMP1VUIO-945 Intermediary Agent 2 FI</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </FinInstnId>
+                <BrnchId>
+                    <Nm>SSSMP1VUIO-945 Intermediary Agent 2 BR</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </BrnchId>
+            </IntrmyAgt2>
+            <IntrmyAgt2Acct>
+                <Id>
+                    <IBAN>SA0380000000608010945010</IBAN>
+                    <Othr>
+                        <Id>SSSMP1VUIO-945-INT2-ACCT</Id>
+                    </Othr>
+                </Id>
+                <Ccy>SAR</Ccy>
+                <Nm>SSSMP1VUIO-945 Intermediary Agent 2 Account</Nm>
+                <Prxy>
+                    <Id>SSSMP1VUIO-945-INT2-PRXY</Id>
+                </Prxy>
+            </IntrmyAgt2Acct>
+            <IntrmyAgt3>
+                <FinInstnId>
+                    <BICFI>INT3945X</BICFI>
+                    <Nm>SSSMP1VUIO-945 Intermediary Agent 3 FI</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </FinInstnId>
+                <BrnchId>
+                    <Nm>SSSMP1VUIO-945 Intermediary Agent 3 BR</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </BrnchId>
+            </IntrmyAgt3>
+            <IntrmyAgt3Acct>
+                <Id>
+                    <IBAN>SA0380000000608010945011</IBAN>
+                    <Othr>
+                        <Id>SSSMP1VUIO-945-INT3-ACCT</Id>
+                    </Othr>
+                </Id>
+                <Ccy>SAR</Ccy>
+                <Nm>SSSMP1VUIO-945 Intermediary Agent 3 Account</Nm>
+                <Prxy>
+                    <Id>SSSMP1VUIO-945-INT3-PRXY</Id>
+                </Prxy>
+            </IntrmyAgt3Acct>
+            <InitgPty>
+                <Nm>SSSMP1VUIO-945 Initiating Party</Nm>
+                <PstlAdr>
+                    <Ctry>SA</Ctry>
+                </PstlAdr>
+                <Id>
+                    <OrgId>
+                        <AnyBIC>INIT945X</AnyBIC>
+                    </OrgId>
+                </Id>
+                <CtryOfRes>SA</CtryOfRes>
+                <CtctDtls>
+                    <Nm>SSSMP1VUIO-945 Initiating Party Contact</Nm>
+                </CtctDtls>
+            </InitgPty>
+            <Dbtr>
+                <Nm>SSSMP1VUIO-945 Debtor</Nm>
+                <PstlAdr>
+                    <Ctry>SA</Ctry>
+                </PstlAdr>
+                <Id>
+                    <OrgId>
+                        <AnyBIC>DBTR945X</AnyBIC>
+                    </OrgId>
+                </Id>
+                <CtryOfRes>SA</CtryOfRes>
+                <CtctDtls>
+                    <Nm>SSSMP1VUIO-945 Debtor Contact</Nm>
+                </CtctDtls>
+            </Dbtr>
+            <DbtrAcct>
+                <Id>
+                    <IBAN>SA0380000000608010945005</IBAN>
+                    <Othr>
+                        <Id>SSSMP1VUIO-945-DBTR-ACCT</Id>
+                    </Othr>
+                </Id>
+                <Ccy>SAR</Ccy>
+                <Nm>SSSMP1VUIO-945 Debtor Account</Nm>
+                <Prxy>
+                    <Id>SSSMP1VUIO-945-DBTR-PRXY</Id>
+                </Prxy>
+            </DbtrAcct>
+            <DbtrAgt>
+                <FinInstnId>
+                    <BICFI>RJHISARI</BICFI>
+                    <Nm>SSSMP1VUIO-945 Debtor Agent FI</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </FinInstnId>
+                <BrnchId>
+                    <Nm>SSSMP1VUIO-945 Debtor Agent BR</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </BrnchId>
+            </DbtrAgt>
+            <DbtrAgtAcct>
+                <Id>
+                    <IBAN>SA0380000000608010945006</IBAN>
+                    <Othr>
+                        <Id>SSSMP1VUIO-945-DBAGT-ACCT</Id>
+                    </Othr>
+                </Id>
+                <Ccy>SAR</Ccy>
+                <Nm>SSSMP1VUIO-945 Debtor Agent Account</Nm>
+                <Prxy>
+                    <Id>SSSMP1VUIO-945-DBAGT-PRXY</Id>
+                </Prxy>
+            </DbtrAgtAcct>
+            <CdtrAgt>
+                <FinInstnId>
+                    <BICFI>NCBKSAJE</BICFI>
+                    <Nm>SSSMP1VUIO-945 Creditor Agent FI</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </FinInstnId>
+                <BrnchId>
+                    <Nm>SSSMP1VUIO-945 Creditor Agent BR</Nm>
+                    <PstlAdr>
+                        <Ctry>SA</Ctry>
+                    </PstlAdr>
+                </BrnchId>
+            </CdtrAgt>
+            <CdtrAgtAcct>
+                <Id>
+                    <IBAN>SA0380000000608010945007</IBAN>
+                    <Othr>
+                        <Id>SSSMP1VUIO-945-CDAGT-ACCT</Id>
+                    </Othr>
+                </Id>
+                <Ccy>SAR</Ccy>
+                <Nm>SSSMP1VUIO-945 Creditor Agent Account</Nm>
+                <Prxy>
+                    <Id>SSSMP1VUIO-945-CDAGT-PRXY</Id>
+                </Prxy>
+            </CdtrAgtAcct>
+            <Cdtr>
+                <Nm>SSSMP1VUIO-945 Creditor</Nm>
+                <PstlAdr>
+                    <Ctry>SA</Ctry>
+                </PstlAdr>
+                <Id>
+                    <OrgId>
+                        <AnyBIC>CDTR945X</AnyBIC>
+                    </OrgId>
+                </Id>
+                <CtryOfRes>SA</CtryOfRes>
+                <CtctDtls>
+                    <Nm>SSSMP1VUIO-945 Creditor Contact</Nm>
+                </CtctDtls>
+            </Cdtr>
+            <CdtrAcct>
+                <Id>
+                    <IBAN>SA0380000000608010945008</IBAN>
+                    <Othr>
+                        <Id>SSSMP1VUIO-945-CDTR-ACCT</Id>
+                    </Othr>
+                </Id>
+                <Ccy>SAR</Ccy>
+                <Nm>SSSMP1VUIO-945 Creditor Account</Nm>
+                <Prxy>
+                    <Id>SSSMP1VUIO-945-CDTR-PRXY</Id>
+                </Prxy>
+            </CdtrAcct>
+            <UltmtCdtr>
+                <Nm>SSSMP1VUIO-945 Ultimate Creditor</Nm>
+                <PstlAdr>
+                    <Ctry>SA</Ctry>
+                </PstlAdr>
+                <Id>
+                    <OrgId>
+                        <AnyBIC>ULTC945X</AnyBIC>
+                    </OrgId>
+                </Id>
+                <CtryOfRes>SA</CtryOfRes>
+                <CtctDtls>
+                    <Nm>SSSMP1VUIO-945 Ultimate Creditor Contact</Nm>
+                </CtctDtls>
+            </UltmtCdtr>
+            <InstrForCdtrAgt>
+                <InstrInf>SSSMP1VUIO-945 Test Case Payment</InstrInf>
+            </InstrForCdtrAgt>
+            <InstrForNxtAgt>
+                <InstrInf>SSSMP1VUIO-945 Process with normal priority</InstrInf>
+            </InstrForNxtAgt>
+            <RgltryRptg>
+                <Dtls>
+                    <Inf>SSSMP1VUIO-945 Regulatory reporting info</Inf>
+                </Dtls>
+            </RgltryRptg>
+            <RmtInf>
+                <Ustrd>SSSMP1VUIO-945 Test payment reference</Ustrd>
+            </RmtInf>
+        </CdtTrfTxInf>
+    </FIToFICstmrCdtTrf>
+</Document>
+</Body>
+]]>
+</Data>
+</Message>
