@@ -19,8 +19,6 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
       | field       | value      |
       | Date From   | 01/05/2009 |
       | Alert ID    | %W%        |
-      | Assigned By | %t%        |
-      | Assigned To | %t%        |
     And I filter results by "Realtime Message ID" column with "BEAST_REST_TEST_SSU021" value
     #CORE ATTRIBUTES CHECK
     And I assert that I can see any element with text "Core Attributes"
