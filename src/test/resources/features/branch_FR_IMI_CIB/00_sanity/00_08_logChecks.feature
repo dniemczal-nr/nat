@@ -10,13 +10,7 @@ Feature: 00 Sanity - 08 - Application logs check for errors
       | applicationHost | command                                                                                                                                                                                |
       | UI              | grep ERROR $UI_HOME/logs/importexport.log                                                                                                                                              |
       | UI2             | grep ERROR $UI_HOME/logs/importexport.log                                                                                                                                              |
-      | RT              | grep ERROR $PROC_HOME/logs/acquisition/applicationACQ.log \| grep -v -E 'correlated response timeout'                                                                                  |
-      | RT              | grep ERROR $RT_HOME/logs/acquisition/applicationACQ.log \| grep -v -E 'correlated response timeout'                                                                                    |
-      | RT              | grep ERROR $RT_HOME/logs/application.log \| grep -v -E 'correlated response timeout'                                                                                                   |
       | RT              | grep ERROR $RT_HOME/logs/importexport.log                                                                                                                                              |
-      | RT2             | grep ERROR $PROC_HOME/logs/acquisition/applicationACQ.log \| grep -v -E 'correlated response timeout'                                                                                  |
-      | RT2             | grep ERROR $RT_HOME/logs/acquisition/applicationACQ.log \| grep -v -E 'correlated response timeout'                                                                                    |
-      | RT2             | grep ERROR $RT_HOME/logs/application.log \| grep -v -E 'correlated response timeout'                                                                                                   |
       | RT2             | grep ERROR $RT_HOME/logs/importexport.log                                                                                                                                              |
       | BATCH           | grep ERROR $AGS_HOME/logs/application.log \| grep -v -E 'CSVListImport:402\|ListLogicFacadeImpl:4055\|WLMImportListHelper:101\|ListLogicFacadeWrapper:1247\|ImportCustomListJob:256'   |
       | BATCH           | grep ERROR $AGS_HOME/logs/importexport.log                                                                                                                                             |
@@ -41,4 +35,6 @@ Feature: 00 Sanity - 08 - Application logs check for errors
       | UI2             | ./testFiles/ispt3/sanity/application_checks/ui_applicationlog |
       | UI2             | ./testFiles/ispt3/sanity/application_checks/ui_applicationacq |
       | RT              | ./testFiles/ispt3/sanity/application_checks/jboss_serverlog   |
+      | RT              | ./testFiles/ispt3/sanity/application_checks/rt_applicationacq_check |
       | RT2             | ./testFiles/ispt3/sanity/application_checks/jboss_serverlog   |
+      | RT2             | ./testFiles/ispt3/sanity/application_checks/rt_applicationacq_check |
