@@ -87,7 +87,8 @@ public class Constants {
     public static final String sIgsServerPort = "igsServerPort";
 
     public static final String sAcquisitionFolderOnBatchServerPath = "/public-bucket/landing/acquisition/";
-    public static final String sFileSpecsOnBatchServerPath1 = "/opt/netreveal/ZURICH_BATCH/conf/acquisition/"
+
+    static final String sFileSpecsOnBatchServerPath1 = "/opt/netreveal/ZURICH_BATCH/conf/acquisition/"
             + "BatchBridge-CAT";
 
     public static final String sFileSpecsOnBatchServerPath2 = "/opt/netreveal/ZURICH_BATCH/conf/acquisition/"
@@ -106,6 +107,9 @@ public class Constants {
             + "/waiting";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
+
+    public static final String sAquisitionFeedbackFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
+            + "/feedback";
     public static final String sTestDataFolderPath = "./testFiles";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
     public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";

@@ -90,7 +90,7 @@ Feature: Test for CDD detection
     And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     And I increment the latest endofday from Acquisition Progress page by one
-    And I change timestamp in CUSTOMER file in "<directory>" local batch directory for endofday plus one
+    And I change timestamp in "<fileName>" file in "<directory>" local batch directory for endofday plus one
     And I rename all files in "<directory>" local batch directory by adding incremented endofday
     And I pack all files in "<directory>" local batch directory into Envelope Zip File
     And I put test file from directory "<directory>" into a waiting folder
@@ -100,8 +100,8 @@ Feature: Test for CDD detection
     Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
-      | directory     |
-      | detection/cdd |
+      | directory     | fileName  |
+      | detection/cdd | CUSTOMERS |
 
   @Metro_Detection_CDD_Validation_Batch
   Scenario Outline: Check customer check
@@ -118,7 +118,7 @@ Feature: Test for CDD detection
     Then I check if risk was scored in accordance with Risk Model for customers from "batch" CddDetection.csv file
 
   @Metro_Detection_CDD_Validation_Batch
-  @Metro_CDD_Detection_Batch
+    @Metro_CDD_Detection_Batch
     @AlertGenerationValidation
   Scenario Outline: Check if alerts where generated
     Then I check if generation of CDD alerts is in accordance with Risk Model for customers from "<inputType>" CddDetection.csv file

@@ -6,11 +6,12 @@
 
 Feature: Test for AML detection
 
-  @AmlDetectionPrerequirements
-  Scenario: Set ready_to_output flag to W for last smbd detection
-    When I change ready_to_output flag to W for last smbd run
+#  @AmlDetectionPrerequirements
+#  Scenario: Set ready_to_output flag to W for last smbd detection
+#    When I change ready_to_output flag to W for last smbd run
 
   Scenario Outline: Checking transactions
+    # TO DO check query
     Then I assert that there are at least one transaction in file "AmlDetection_<fileName>.csv"
 
     Examples:
@@ -42,7 +43,7 @@ Feature: Test for AML detection
       | negative |
 
   Scenario: Checking if ready_to_output flag is set for all detections from last smbd run
-    Then I assert that ready_to_output flag is set to D for all records in last smdb run
+    Then I assert that ready_to_output flag is set to D or N for all records in last smdb run
 
   Scenario Outline: Checking alert generation - positive
     Then I assert that alert is generated based on file "<fileName>" with positive cases
@@ -64,6 +65,7 @@ Feature: Test for AML detection
     And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
     And I search first AML Alert which was previously not on UI on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I logout

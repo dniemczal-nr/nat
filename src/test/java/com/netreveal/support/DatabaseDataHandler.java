@@ -86,50 +86,44 @@ public class DatabaseDataHandler {
     }
 
     //AML
-    public int getNumberOfAmlOrchProcessesAfterStartingAmlOperation(String processName, String date, String notes) {
-        String currentDate = "%" + executeSelectStatementAndGetSpecificColumnFirstValue("SELECT CURRENT_DATE",
-                "current_date") + "%";
+    public int getNumberOfAmlOrchProcessesAfterStartingAmlOperation(String processName, String notes) {
         int amlorchJobId = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
                 String.format("select amlorch_job_id from metro_amloperations where operation_type = '%s' "
                                 + "and to_char(begin_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' "
-                                + "and operation_notes = '%s' and processing_date = '%s'", processName, currentDate,
-                        notes, date), "amlorch_job_id"));
+                                + "and operation_notes = '%s' and to_char(processing_date, 'yyyyMMdd') = '%s'",
+                        processName, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(),
+                        notes, scenarioDataContainer.getValue("CURRENTDAY")), "amlorch_job_id"));
         String condition = String.format("id = %d", amlorchJobId);
         return getNumberOfRowsInTable("amlorch_job_run", condition);
     }
 
     //AML
-    public int getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(String processName, String date) {
-        String currentDate = "%" + executeSelectStatementAndGetSpecificColumnFirstValue("SELECT CURRENT_DATE",
-                "current_date") + "%";
-        date = "%" + date + "%";
+    public int getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(String processName) {
+        String date = "%" + scenarioDataContainer.getValue("CURRENTDAY") + "%";
         String condition = String.format("process_name = '%s' and to_char(CREATED_TIMESTAMP, "
-                + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' and TO_CHAR(start_date, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'",
-                processName, currentDate, date);
+                + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' and TO_CHAR(start_date, 'yyyyMMdd') LIKE '%s'",
+                processName, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), date);
         return getNumberOfRowsInTable("amlorch_job_run", condition);
     }
 
     //AML
-    public String getStatusOfProceededAmlOperationWithProcessNameDateAndNotes(String processName, String date,
-                                                                              String notes) {
-        String currentDate = "%" + executeSelectStatementAndGetSpecificColumnFirstValue("SELECT CURRENT_DATE",
-                "current_date") + "%";
+    public String getStatusOfProceededAmlOperationWithProcessNameDateAndNotes(String processName, String notes) {
         int amlorchJobId = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
                 String.format("select amlorch_job_id from metro_amloperations where operation_type = '%s'\n"
                                 + "and to_char(begin_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
-                                + "and operation_notes = '%s' and processing_date = '%s'",
-                        processName, currentDate, notes, date), "amlorch_job_id"));
+                                + "and operation_notes = '%s' and to_char(processing_date, 'yyyyMMdd') = '%s'",
+                        processName, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), notes,
+                        scenarioDataContainer.getValue("CURRENTDAY")), "amlorch_job_id"));
         String query = String.format("select status from amlorch_job_run where id = %d", amlorchJobId);
         return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
     }
 
-    public String getStatusOfAmlOrchWithProcessNameDate(String processName, String date) {
-        String currentDate = "%" + executeSelectStatementAndGetSpecificColumnFirstValue("SELECT CURRENT_DATE",
-                "current_date") + "%";
-        date = "%" + date + "%";
+    public String getStatusOfAmlOrchWithProcessNameDate(String processName) {
+        String date = "%" + scenarioDataContainer.getValue("CURRENTDAY") + "%";
         String query = String.format("select status from amlorch_job_run where process_name = '%s'\n"
                 + "and to_char(created_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') like '%s'\n"
-                + "and to_char(start_date, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", processName, currentDate, date);
+                + "and to_char(start_date, 'yyyyMMdd') LIKE '%s'", processName,
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), date);
         return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
     }
 
@@ -143,21 +137,16 @@ public class DatabaseDataHandler {
                 "endofday");
     }
 
+    public String getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries() {
+        String currentDateQuery = "SELECT CURRENT_DATE";
+        return "%" + executeSelectStatementAndGetSpecificColumnFirstValue(currentDateQuery,
+                "current_date") + "%";
+    }
+
     //AML
     public int getNumberOfSmbdDetections() {
-        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
-        //build, using timestamp is not so relevant
-        String condition;
-        if (Config.getAppHostName().contains("dev")) {
-            condition = "1=1";
-        } else {
-            condition = "DETECTION_TIMESTAMP BETWEEN (\"\n"
-                    + " SELECT DATE(DETECTION_TIMESTAMP - INTERVAL '1 day') \"\n"
-                    + " FROM SMBD_DETECTION \"\n"
-                    + " ORDER BY DETECTION_TIMESTAMP DESC \"\n"
-                    + " LIMIT 1\"\n"
-                    + ") AND CURRENT_DATE\"";
-        }
+        String condition = String.format("TO_CHAR(DETECTION_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'",
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
         return getNumberOfRowsInTable("SMBD_DETECTION", condition);
     }
 
@@ -384,12 +373,9 @@ public class DatabaseDataHandler {
     }
 
     public void  iAmGettingLogMessageArgsForRunningRuleWithNameForToday(String ruleName) {
-        String queryToCurrentDate = "SELECT CURRENT_DATE FROM CURRENT_DATE";
-        String dateToConcat = "%" + executeSelectStatementAndGetSpecificColumnFirstValue(queryToCurrentDate,
-                "current_date");
         String query = "SELECT LOG_MESSAGE_ARGS FROM WF_QUEUE_RULE_AUDIT_LOG\n"
                 + "WHERE TO_CHAR(LOG_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') "
-                + "LIKE '" + dateToConcat + "'\n"
+                + "LIKE '" + getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries() + "'\n"
                 + "AND OBJECT_ID=(SELECT ID FROM WF_RULE WHERE NAME = '" + ruleName + "')"
                 + "ORDER BY LOG_TIMESTAMP DESC";
         scenarioDataContainer.putValue("logMessageArgs", executeSelectStatementAndGetSpecificColumnFirstValue(query,
@@ -688,15 +674,9 @@ public class DatabaseDataHandler {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String txnId = "%" + scenarioName + "%" + scenarioVariant + "%";
-            // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
-            //build, using timestamp is not so relevant
-            String condition;
-            if (Config.getAppHostName().contains("dev")) {
-                condition = String.format("v.source_txn_unique_id like '%s'", txnId);
-            } else {
-                condition = String.format("v.source_txn_unique_id like '%s' and tt.last_updated_timestamp between "
-                        + "date('%s') and current_date", txnId, getDateOfLastSmbdRun());
-            }
+            String condition = String.format("v.source_txn_unique_id like '%s' and TO_CHAR(tt.last_updated_timestamp, "
+                        + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", txnId,
+                    getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
             int numberOfTransactions = getNumberOfRowsInTable("v_sm_transactions v join transaction_type tt "
                     + "on tt.txn_type_code =v.txn_source_type_code", condition);
             String[] errorMessage = new String[] {
@@ -717,17 +697,11 @@ public class DatabaseDataHandler {
 
     //AML
     public boolean hasTransactionForSs001ScenarioProperAmount(String ootbCustomer) {
-        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
-        //build, using timestamp is not so relevant
-        String condition;
-        if (Config.getAppHostName().contains("dev")) {
-            condition = String.format("v.primary_customer_id='%s' and tt.instrument in ('CASH') "
-                    + "and v.credit_debit_code='Credit'", ootbCustomer);
-        } else {
-            condition = String.format("v.primary_customer_id='%s' and tt.instrument in ('CASH') "
-                    + "and v.credit_debit_code='Credit' and tt.last_updated_timestamp between date('%s') \n"
-                    + "and current_date", ootbCustomer, getDateOfLastSmbdRun());
-        }
+        String condition = String.format("v.primary_customer_id='%s' and tt.instrument in ('CASH') "
+                    + "and v.credit_debit_code='Credit' and TO_CHAR(tt.last_updated_timestamp, "
+                    + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", ootbCustomer,
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+
         int numberOfTransactions = getNumberOfRowsInTable("v_sm_transactions v join transaction_type tt "
                 + "on tt.txn_type_code =v.txn_source_type_code\n"
                 + "join customers c on c.customer_id = v.primary_customer_id", condition);
@@ -1139,17 +1113,10 @@ public class DatabaseDataHandler {
 
     //AML
     public boolean checkDetectionsAmountForSs001ScenariosNegative(String ootbCustomer) {
-        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
-        //build, using timestamp is not so relevant
         String scenarioConcat = "%SS001%";
-        String condition;
-        if (Config.getAppHostName().contains("dev")) {
-            condition = String.format("VIEW_ID LIKE '%s' AND check_name LIKE '%s'", ootbCustomer, scenarioConcat);
-        } else {
-            condition = String.format("VIEW_ID LIKE '%s' AND check_name LIKE '%s' "
-                    + "AND DETECTION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE", ootbCustomer, scenarioConcat,
-                    getDateOfLastSmbdRun());
-        }
+        String condition = String.format("VIEW_ID LIKE '%s' AND check_name LIKE '%s' "
+                    + "AND TO_CHAR(DETECTION_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", ootbCustomer,
+                    scenarioConcat, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
         return getNumberOfRowsInTable("smbd_detection sd", condition) == 0;
     }
 
@@ -1165,20 +1132,11 @@ public class DatabaseDataHandler {
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String checkNameCond = "%" + scenarioName + "%";
             String viewIdCond = checkNameCond + scenarioVariant + "%";
-            // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
-            //build, using timestamp is not so relevant
-            int numberOfDetections;
-            if (Config.getAppHostName().contains("dev")) {
-                numberOfDetections = getNumberOfRowsInTable("SMBD_DETECTION", String.format(""
-                        + "VIEW_ID LIKE '%s'\n"
-                        + "  AND check_name LIKE '%s'\n", viewIdCond, checkNameCond));
-            } else {
-                numberOfDetections = getNumberOfRowsInTable("SMBD_DETECTION", String.format(""
+            int numberOfDetections = getNumberOfRowsInTable("SMBD_DETECTION", String.format(""
                         + "VIEW_ID LIKE '%s'\n"
                         + "  AND check_name LIKE '%s'\n"
-                        + "AND DETECTION_TIMESTAMP BETWEEN DATE('%s')\n"
-                        + "              AND CURRENT_DATE", viewIdCond, checkNameCond, getDateOfLastSmbdRun()));
-            }
+                        + "AND TO_CHAR(DETECTION_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", viewIdCond,
+                    checkNameCond, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries()));
 
             String[] errorMessage = new String[] {
                     scenarioName,
@@ -1207,40 +1165,60 @@ public class DatabaseDataHandler {
             String scenarioName, String scenarioVariant) {
         String firstReason = "%" + scenarioName + "%";
         String customerSourceRefId =  firstReason + scenarioVariant + "%";
-        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
-        //build, using timestamp is not so relevant
-        String condition;
-        if (Config.getAppHostName().contains("dev")) {
-            condition = String.format("FIRST_REASON LIKE '%s' "
-                    + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'", firstReason, customerSourceRefId);
-        } else {
-            condition = String.format("FIRST_REASON LIKE '%s' "
+        String condition = String.format("FIRST_REASON LIKE '%s' "
                     + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s' "
-                    + "AND WW_CREATION_TIMESTAMP BETWEEN (SELECT DATE(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')"
-                    + " FROM AMLORCH_JOB_RUN ORDER BY LAST_UPDATED_TIMESTAMP DESC LIMIT 1) AND CURRENT_DATE",
-                    firstReason, customerSourceRefId);
-        }
+                    + "AND TO_CHAR(WW_CREATION_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'",
+                    firstReason, customerSourceRefId, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
         return getNumberOfRowsInTable("ALERT_HEADER", condition);
     }
 
     //AML
-    public boolean isReadyToOutputFlagSetToDForAllRecordsInLastSmbdRun() {
-        // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
-        //build, using timestamp is not so relevant
-        int numOfAllDetections;
-        int numOfAllDetectionsWithD;
-        if (Config.getAppHostName().contains("dev")) {
-            numOfAllDetections = getNumberOfRowsInTable("SMBD_DETECTION", "1=1");
-            numOfAllDetectionsWithD = getNumberOfRowsInTable("SMBD_DETECTION",
-                    "READY_TO_OUTPUT = 'D'");
+    public boolean isReadyToOutputFlagSetToDForAlertTimeBaseNullRecordsInLastSmbdRun() {
+        // ready_to_output flag should be D, when alert_time_base is null
+        // Flag D -> alert_time_base is null
+        // Expected: count: 1 record with using distinct and equals to D
+        String countQueryD = String.format("select count(distinct ready_to_output) from smbd_detection where \n"
+                + "TO_CHAR(detection_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                + "and alert_time_base = ''", getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+        int countD = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(countQueryD,
+                "count"));
+        String queryD = String.format("select distinct ready_to_output from smbd_detection where \n"
+                + "TO_CHAR(detection_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                + "and alert_time_base = ''", getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+        String flagForNullAlertTimeBase = executeSelectStatementAndGetSpecificColumnFirstValue(queryD,
+                "ready_to_output");
+        if (countD != 1 || !flagForNullAlertTimeBase.equals("D")) {
+            logger.error("There is no record with ready_to_output flag set to D for null alert_time_base");
+            return false;
         } else {
-            numOfAllDetections = getNumberOfRowsInTable("SMBD_DETECTION",
-                    String.format("DETECTION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE", getDateOfLastSmbdRun()));
-            numOfAllDetectionsWithD = getNumberOfRowsInTable("SMBD_DETECTION",
-                    String.format("READY_TO_OUTPUT = 'D' AND DETECTION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE",
-                            getDateOfLastSmbdRun()));
+            return true;
         }
-        return numOfAllDetections == numOfAllDetectionsWithD;
+    }
+
+    //AML
+    public boolean isReadyToOutputFlagSetToDOrNForAlertTimeBaseNotNullRecordsInLastSmbdRun() {
+        // ready_to_output flag should be N or D when alert_time_base is not null
+        //Flag N -> alert_time_base is not null
+        // Expected: count: 1 or 2 record with using distinct and equals to N or D
+        String countQueryDOrN = String.format("select count(distinct ready_to_output) from smbd_detection where \n"
+                + "TO_CHAR(detection_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                + "and alert_time_base != ''", getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+        int countDOrN = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(countQueryDOrN,
+                "count"));
+        String queryDOrN = String.format("select distinct ready_to_output from smbd_detection where \n"
+                + "TO_CHAR(detection_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                + "and alert_time_base != ''", getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+        String flagForNotNullAlertTimeBase = executeSelectStatementAndGetSpecificColumnFirstValue(queryDOrN,
+                "ready_to_output");
+        boolean isCountDOrNValid = countDOrN >= 0 && countDOrN <= 2;
+        boolean isFlagForNotNullAlertTimeBaseValid = (countDOrN == 0) ? flagForNotNullAlertTimeBase.equals("")
+                : (flagForNotNullAlertTimeBase.equals("N") || flagForNotNullAlertTimeBase.equals("D"));
+        if (isCountDOrNValid && isFlagForNotNullAlertTimeBaseValid) {
+            return true;
+        } else {
+            logger.error("There is no record with ready_to_output flag set to D or N for not null alert_time_base");
+            return false;
+        }
     }
 
     //AML
@@ -1256,24 +1234,13 @@ public class DatabaseDataHandler {
             String firstReason = "%" + scenarioName + "%";
             String customerSourceRefId =  firstReason + scenarioVariant + "%";
             String alertIdentifier = "A%";
-
-            // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
-            //build, using timestamp is not so relevant
-            int numOfAmlAlertsInGeneral;
-            String condition;
             // Check if any AML alert was generated
-            if (Config.getAppHostName().contains("dev")) {
-                condition = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND SOURCE_SYSTEM = 'SM' "
-                        + "AND ALERT_IDENTIFIER LIKE '%s' ", customerSourceRefId, alertIdentifier);
-                numOfAmlAlertsInGeneral = getNumberOfRowsInTable("ALERT_HEADER", condition);
-            } else {
-                //Standard situation: Alert is generated for the desired scenario
-                condition = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
-                                + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s' ",
-                        customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier);
-                numOfAmlAlertsInGeneral = getNumberOfRowsInTable("ALERT_HEADER", condition);
-            }
-
+            //Standard situation: Alert is generated for the desired scenario
+            String condition = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND TO_CHAR(WW_CREATION_TIMESTAMP, "
+                            + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER "
+                            + "LIKE '%s' ", customerSourceRefId, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(),
+                    alertIdentifier);
+            int numOfAmlAlertsInGeneral = getNumberOfRowsInTable("ALERT_HEADER", condition);
             String errorReason = "";
             // If so, check if reason is hitted under this alert
             if (numOfAmlAlertsInGeneral > 0) {
@@ -1313,23 +1280,13 @@ public class DatabaseDataHandler {
             String firstReason = "%" + scenarioName + "%";
             String customerSourceRefId = firstReason + scenarioVariant + "%";
             String alertIdentifier = "A%";
-
-            // For dev selecting by timestamp doesn't work correctly, here is workaround. Because dev is used for full
-            //build, using timestamp is not so relevant
-            int numOfAmlAlertsInGeneral;
-            String condition;
             // Check if any AML alert was generated
-            if (Config.getAppHostName().contains("dev")) {
-                condition = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND SOURCE_SYSTEM = 'SM' "
-                                + "AND ALERT_IDENTIFIER LIKE '%s' ", customerSourceRefId, alertIdentifier);
-                numOfAmlAlertsInGeneral = getNumberOfRowsInTable("ALERT_HEADER", condition);
-            } else {
-                //Standard situation: Alert is generated for the desired scenario
-                condition = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
-                                + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s' ",
-                        customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier);
-                numOfAmlAlertsInGeneral = getNumberOfRowsInTable("ALERT_HEADER", condition);
-            }
+            //Standard situation: Alert is generated for the desired scenario
+            String condition = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND TO_CHAR(WW_CREATION_TIMESTAMP, "
+                                + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER "
+                                + "LIKE '%s'", customerSourceRefId,
+                    getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), alertIdentifier);
+            int numOfAmlAlertsInGeneral = getNumberOfRowsInTable("ALERT_HEADER", condition);
 
             String errorReason = "";
             // If so, check if reason is hitted under this alert
@@ -1440,7 +1397,8 @@ public class DatabaseDataHandler {
     //AML
     public void updateReadyToOutputFlagForLastSmbdDetection() {
         String updateQuery = String.format("update smbd_detection set ready_to_output = 'W' where ready_to_output='Y' "
-                + "and to_char(detection_timestamp, 'yyyy-MM-dd') = '%s'", getDateOfLastSmbdRun());
+                + "and to_char(detection_timestamp, 'yyyy-MM-dd') = '%s'",
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
         executeUpdateStatementAndCommit(updateQuery);
     }
 
