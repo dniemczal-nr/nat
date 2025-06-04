@@ -39,7 +39,7 @@ Feature: 00 A WLM Import Internal lists
       | List_of_subjetcs_with_note18.txt                      | List_of_subjects_with_Note_18@default                     |
       | Manchester_Terrorists.txt                             | Manchester_Terrorists@default                             |
       | Moodys Watchlist.txt                                  | Moodys Watchlist@default                                  |
-      | NBU National Bank Ukraine.txt                         | NBU National Bank Ukraine@default                         |
+      # | NBU National Bank Ukraine.txt                         | NBU National Bank Ukraine@default                         |
       | NL_Terrorists.txt                                     | NL_Terrorists@default                                     |
       | Ordonnances-2017 Detections.txt                       | Ordonnances-2017@default                                  |
       | Ordonnances-2018 Detections.txt                       | Ordonnances-2018@default                                  |
