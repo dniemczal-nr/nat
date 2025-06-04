@@ -44,7 +44,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
 
     private String tableContent;
-
+    private String extractedData;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -2628,6 +2628,31 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         System.out.println("Comparison successful: " + extractedValue + " equals " + websiteValue);
     }
 
+    @Then("I extract data from table {string} for row {string} and column class {string} and store it")
+    public void extractDataFromTableForRowAndColumnClassAndStoreIt(String tableName, String rowId, String columnClass) {
+        By tableXpath = By.xpath("//table[@id='" + tableName + "']");
+        WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+        By rowXpath = By.xpath(".//tbody/tr[@id='" + rowId + "']");
+        WebElement rowElement = tableElement.findElement(rowXpath);
+        WebElement cellElement = rowElement.findElement(By.className(columnClass));
+
+        extractedData = cellElement.getText();
+
+        System.out.println("Data extracted from table '" + tableName + "', row '" + rowId + "', column class '" + columnClass + "': " + extractedData);
+    }
+
+    @Then("^I enter extracted data to text field with Id: \"([^\"]*)\"$")
+    public void iEnterExtractedDataToTextFieldWithId(String fieldId) throws Throwable {
+        if (extractedData == null || extractedData.isEmpty()) {
+            throw new IllegalStateException("No data extracted to enter into the text field.");
+        }
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement textField = driver.findElement(By.id(fieldId));
+        textField.clear();
+        textField.sendKeys(extractedData);
+        iWaitForProcessingEnd();
+    }
+
     @Then("I extract and verify the presence of values in the table")
     public void iExtractAndVerifyPresenceOfValuesInTheTable(DataTable dataTable) {
         List<Map<String, String>> fieldValues = dataTable.asMaps(String.class, String.class);
@@ -2664,7 +2689,5 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if (!successfullyParsed) {
             throw new AssertionError("Failed to parse table content correctly.");
         }
-
-        System.out.println("All field-value pairs were successfully found in the table.");
     }
 }
