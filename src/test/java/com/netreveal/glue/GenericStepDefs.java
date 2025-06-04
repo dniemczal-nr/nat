@@ -2689,5 +2689,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if (!successfullyParsed) {
             throw new AssertionError("Failed to parse table content correctly.");
         }
+        System.out.println("All field-value pairs were successfully found in the table.");
     }
 }
