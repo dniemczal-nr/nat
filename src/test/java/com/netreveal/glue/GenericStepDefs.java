@@ -2691,4 +2691,92 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
         System.out.println("All field-value pairs were successfully found in the table.");
     }
+
+    @Then("^I click on element with XPath: \"([^\"]*)\"$")
+    public void iClickOnElementWithXPath(String xpath) throws Throwable {
+        try {
+            WebElement element = driver.findElement(By.xpath(xpath));
+            element.click();
+            iWaitForProcessingEnd();
+        } catch (NoSuchElementException e) {
+            System.out.println("Element not found for XPath: " + xpath);
+        } catch (Exception e) {
+            System.out.println("An error occurred while clicking on the element with XPath: " + xpath);
+        }
+    }
+
+    @Then("^I see only following values in dropdown field \"([^\"]*)\" without duplicates:$")
+    public void iSeeOnlyFollowingValuesInDropdownFieldWithoutDuplicates(String dropdownId, List<Map<String, String>> valueList) throws Throwable {
+        if (valueList.isEmpty()) {
+            throw new IllegalArgumentException("The value list can't be empty.");
+        }
+
+        // Locate the dropdown container using its ID
+        WebElement dropdownField = driver.findElement(By.id(dropdownId));
+
+        // Find all the <li> elements inside the <ul> that represent the dropdown options
+        List<WebElement> allOptions = dropdownField.findElements(By.tagName("li"));
+        List<String> actualValues = new ArrayList<>();
+
+        Set<String> duplicateCheckSet = new HashSet<>();
+        for (WebElement option : allOptions) {
+            String optionText = option.getText().trim();
+            if (!optionText.isEmpty()) {
+                if (!duplicateCheckSet.add(optionText)) {
+                    throw new AssertionError("Duplicate value found in the dropdown: " + optionText);
+                }
+                actualValues.add(optionText);
+            }
+        }
+
+        // Extract expected values from the input list
+        List<String> expectedValues = new ArrayList<>();
+        for (Map<String, String> valueRow : valueList) {
+            expectedValues.add(valueRow.get("VALUE"));
+        }
+
+        // Debugging: Print expected and actual values
+        System.out.println("Expected values: " + expectedValues);
+        System.out.println("Actual values: " + actualValues);
+
+        // Validate that actual and expected values match
+        if (!(actualValues.containsAll(expectedValues) && expectedValues.containsAll(actualValues))) {
+            throw new AssertionError("All and only the expected values are not present in the dropdown.");
+        }
+    }
+
+    @When("^I select value: \"([^\"]*)\" from dropdown list with id: \"([^\"]*)\"$")
+    public void iSelectValueFromDropdownListWithId(String value, String dropdownId) throws Throwable {
+        // Wait for the dropdown element to be visible using its ID
+        waits.waitForElementVisibility(By.id(dropdownId));
+
+        // Locate the dropdown container using its ID
+        WebElement dropdownContainer = driver.findElement(By.id(dropdownId));
+
+        // Find all <a> elements that act as dropdown options
+        List<WebElement> allOptions = dropdownContainer.findElements(By.tagName("a"));
+
+        // Initialize a flag to track whether the value was found
+        boolean valueFound = false;
+
+        // Iterate over each option to find and select the one matching the desired value
+        for (WebElement option : allOptions) {
+            String optionId = option.getAttribute("id");
+            // Check if there's an input with a matching value and corresponding option
+            WebElement correspondingInput = dropdownContainer.findElement(By.xpath("//input[@type='hidden' and @value='" + value + "']"));
+            if (correspondingInput != null && optionId.equals(correspondingInput.getAttribute("id"))) {
+                option.click();
+                valueFound = true;
+                break;
+            }
+        }
+
+        if (!valueFound) {
+            throw new NoSuchElementException("The value '" + value + "' was not found in the dropdown.");
+        }
+
+        // Wait for any processing that occurs after selection to finish
+        iWaitForProcessingEnd();
+    }
+
 }

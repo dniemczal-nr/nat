@@ -26,14 +26,34 @@ Feature: [VMNRUPGRX-1569] - Duplicate value is available for 'Suspected ' in Sta
     Then I will remember First Available Alert Id on All Alerts Page
     Then I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
     Then I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12"
-    Then I get table with name "WLM_AlertsSearchResults_interactiveListTable" and store in TABLE_CONTENT
+    Then I extract data from table "WLM_AlertsSearchResults_interactiveListTable" for row "2006" and column class "BATCH_NAME" and store it
     And I am on Main Menu
     And I open menu item: "Group Work->All Screening Batches"
-    Then I click element by id: "WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_ActiveWLMBatchesFilter_EimInt"
+    Then I enter extracted data to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batchName_EimInt"
     And I select value: "Subjects VM" from multi-choice dropdown list with name: "DATA_SOURCE_ID"
     Then I enter value: "01/01/2015" to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batch_StartDate_EimInt__FROM"
+    Then I click button with label: "Submit"
+    Then I click on element with XPath: "//*[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr[1]/td[2]/a"
+    Then I click on element with XPath: "//*[@id='WLM_CustomerBatch_MatchResult_ListAlert_EimInt_interactiveListTable_WLM_status_EimInt_filterCell']/span/button"
+    Then I see only following values in dropdown field "ui-id-2" without duplicates:
+      |VALUE|
+      |Assigned|
+      |Closed  |
+      |Disproved|
+      |New      |
+      |Referred |
+      |Reopened |
+      |Ringfenced|
+      |Suspected |
+      |True - Inside PEP Policy|
+      |True - OWL              |
+      |True - Outside PEP Policy|
+      |True - Sanction       |
+      |WLM IET Disproved|
+    Then I select value: "S_VMWLM_WL_008" from dropdown list with id: "ui-id-2"
 
-    And I click button with label: "Submit"
+
+
 
 
     Examples:
