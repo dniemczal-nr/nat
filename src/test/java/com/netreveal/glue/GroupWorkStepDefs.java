@@ -2477,4 +2477,5 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
     }
 
+
 }
