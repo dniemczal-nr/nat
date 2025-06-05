@@ -149,9 +149,20 @@ Feature: [VMNRUPGRX-3296] - WLM Case WF Menu Items should be removed and not vis
       | AML - Manual SAR             |
       | AML - Suspicious Activity    |
       | CDD - ODD                    |
-    # Step 12
+    # Step 12/13
     Then I am searching for all customers on Customers Page
     Then I select the first available Customer on Customers Page
+    Then I click element by id: "EIM_EntityDetails_ToolbarEIM_Toolbar_LinkEntityToNewCaseEIM_Toolbar_MainActionButton10"
+    Then I click element by id: "EIM_CreateCase_VM__DOMAIN_ID"
+    Then I see only following values in dropdown field
+      | DROPDOWN FIELD NAME | VALUE                       |
+      | DOMAIN_ID          | AML - DAML                   |
+      | DOMAIN_ID          | AML - Legal Order            |
+      | DOMAIN_ID          | AML - Manual SAR             |
+      | DOMAIN_ID          | AML - Suspicious Activity    |
+      | DOMAIN_ID          | CDD - ODD                    |
+    Then I click button with label: "Cancel"
+    # Step 14
     Then I hover over element using xpath: "/html/body/table/tbody/tr[2]/td[2]/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[2]/td[2]/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
     Then I compare extracted list and it contains
       | AML - DAML                   |
@@ -159,16 +170,253 @@ Feature: [VMNRUPGRX-3296] - WLM Case WF Menu Items should be removed and not vis
       | AML - Manual SAR             |
       | AML - Suspicious Activity    |
       | CDD - ODD                    |
-
-
-
-
-
-
-
-
-
-
+    # Step 15/16
+    Then I click element by id: "EIM_CustTransHeadtab"
+    Then I click element by id: "VMEIM_CustomerTransListPersonaltab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 17
+    Then I click element by id: "EIM_SubjectDetAlertsHeadAlertstab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    Then I click element by id: "VMAML_CustomerAlerts_AMLOpentab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    Then I click element by id: "VMCDD_CustomerAlerts_CDDOpentab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[1]/span/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[1]/span/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    Then I click element by id: "WLM_CustomerAlerts_EinInt_v46tab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 18
+    Then I click element by id: "EIM_CustAssocSubjectsHeadSubjectstab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[4]/td[1]/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[4]/td[1]/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    Then I click element by id: "VMEIM_CustomerOtherAssociatedPartiestab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[4]/td[1]/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[4]/td[1]/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 19
+    And I am on Main Menu
+    Then I open menu item: "Back Office->Subjects->Associated Parties"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 20
+    Then I search any Associated Party on Associated Parties Page
+    Then I select the first available Associated Party on Associated Parties Page
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[2]/td[2]/div/div[2]/div/div/div[1]/div/div[2]/span/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[2]/td[2]/div/div[2]/div/div/div[1]/div/div[2]/span/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 21
+    Then I click element by id: "EIM_AssociatedPartySummary_Alertstab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 22
+    Then I click element by id: "EIM_AssociatedPartySummary_Subjectstab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[2]/td[1]/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[2]/td[1]/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 23
+    And I am on Main Menu
+    Then I open menu item: "Back Office->Accounts"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[4]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[4]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 24
+    Then I search all account on Accounts Page
+    Then I select the first available account on Accounts Page
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[2]/span/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[2]/span/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 25
+    Then I click element by id: "EIM_ReCustAccountHeadTranstab"
+    Then I click element by id: "VMEIM_CustomerAccTransListtab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 26
+    Then I click element by id: "EIM_ReSubjectAccDetAlertsHeadAlertstab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 27
+    And I am on Main Menu
+    Then I open menu item: "Back Office->Transactions"
+    Then I click element by id: "VMAML_CustomerAccAlerts_AMLOpentab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 28
+    Then I enter value: "01/01/2015" to text field with Id: "VMEIM_TransactionsSearch__EIM_TransactionsSearchDateBetween__FROM"
+    Then I search all Transactions on Transactions Page
+    Then I select the first available Transaction on Transactions Page
+    # Step 29
+    Then I click element by id: "EIM_ViewTransactionSummaryAlertstab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[1]/span/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[1]/span/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 30
+    Then I click element by id: "EIM_ViewTransactionSummaryCasestab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[2]/span/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[1]/div/div[2]/span/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 31
+    And I am on Main Menu
+    Then I open menu item: "Dashboards->Detection Dashboard"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[2]/div/div/table/tbody/tr[5]/td/div/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[2]/div/div/table/tbody/tr[5]/td/div/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 32
+    And I am on Main Menu
+    Then I open menu item: "Group Work->All Cases"
+    Then I search any Case on Alert Details Page
+    Then I select the first available case on All Cases Page
+    # Step 33
+    Then I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnEntities3"
+    Then I click element by id: "EIM_EntityCaseTransactionstab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 34
+    Then I click element by id: "EIM_CaseEntitiesRelatedAlertstab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 35
+    Then I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseFraudSubjects2"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td[1]/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td[1]/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    Then I click element by id: "VMEIM_OtherAssociatedPartiestab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td[1]/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td[1]/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    # Step 36
+    Then I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnEntities3"
+    Then I click element by id: "EIM_CaseEntitiesRelatedAlertstab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    Then I click element by id: "EIM_CaseEntitiesAccountstab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
+    Then I click element by id: "EIM_EntityCaseTransactionstab"
+    Then I hover over element using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/span" and extract list using xpath: "/html/body/table/tbody/tr[3]/td/div/div[2]/div/div/div[1]/div/div[1]/span[1]/ul/li/ul"
+    Then I compare extracted list and it contains
+      | AML - DAML                   |
+      | AML - Legal Order            |
+      | AML - Manual SAR             |
+      | AML - Suspicious Activity    |
+      | CDD - ODD                    |
 
 
     Examples:
