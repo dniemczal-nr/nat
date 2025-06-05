@@ -40,6 +40,19 @@ Feature: Test for AML Manual Functionality
       | directory | fileName     |
       | MBv9-1955 | TRANSACTIONS |
 
+  @Metro_AmlManual_PreValidation_Batch
+  Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)
+    When I check & store CURRENTDAY date in NetReveal DB
+    And I set connection with 1 BATCH server
+    And I set SFTP Channel connection with connected REMOTE server
+    Then I assert that file with name "envelope_success" and format "zip.flag" is present on Feedback Batch Directory
+    When I check if there are no undeleted calendar signals to proceed batch processing
+    Then I assert that file with name "acq_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "wlm_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "cdd_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "aml_success" and format "flag" is present on Feedback Batch Directory
+    But I assert that file with name "acq_bad" and format "zip" is not present on Feedback Batch Directory
+
   @AMLManual_Stage2
   Scenario Outline: AML Manual - starting a process on UI
     Then I check if there are no undeleted calendar signals to proceed batch processing
@@ -60,7 +73,7 @@ Feature: Test for AML Manual Functionality
       | admin | Regression check | Regression testing |
 
 
-  #@AMLManual_Stage3
+  @AMLManual_Stage3
   Scenario Outline: AML Manual - process validation: AML_Detection
     When I check & store CURRENTDAY date in NetReveal DB
     Then I assert that AML Operations process with name "<processName>" for endofday and notes "<notes>" has started

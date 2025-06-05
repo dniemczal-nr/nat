@@ -28,7 +28,6 @@ Feature: Regression testing AML
     # txn201602 | '2016-02-01' | '2016-03-01' |
     # txn201603 | '2016-03-01' | '2016-04-01' |
     # txn201604 | '2016-04-01' | '2016-05-01' |
-    # txn201604 | '2016-04-01' | '2016-05-01' |
     # txn201605 | '2016-05-01' | '2016-06-01' |
     # txn202301 | '2023-01-01' | '2023-02-01' |
     # txn202302 | '2023-02-01' | '2023-03-01' |
@@ -86,6 +85,19 @@ Feature: Regression testing AML
   @MetroAML_Stage1
   Scenario: Check METRO_HRKEYWORDS table and insert rows if it's empty
     When I insert values into METRO_HRKEYWORDS table if it is empty
+
+  @MetroBaseRegression_AML_PreValidation_Batch
+  Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)
+    When I check & store CURRENTDAY date in NetReveal DB
+    And I set connection with 1 BATCH server
+    And I set SFTP Channel connection with connected REMOTE server
+    Then I assert that file with name "envelope_success" and format "zip.flag" is present on Feedback Batch Directory
+    When I check if there are no undeleted calendar signals to proceed batch processing
+    Then I assert that file with name "acq_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "wlm_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "cdd_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "aml_success" and format "flag" is present on Feedback Batch Directory
+    But I assert that file with name "acq_bad" and format "zip" is not present on Feedback Batch Directory
 
   # Scenario DS02a
   # Needs to be launched when batch data is loaded, otherwise it throws constraint violation error

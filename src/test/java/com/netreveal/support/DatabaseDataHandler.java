@@ -712,6 +712,12 @@ public class DatabaseDataHandler {
     //AML
     public void insertRowIntoAccountMonitoringListIfItIsEmpty() throws SQLException {
         if (getNumberOfRowsInTable("ACCOUNT_MONITORING_LIST", "ACCOUNT_ID LIKE '%DS02a%'") == 0) {
+            // Getting account_id after incrementation
+            String accountIdBody = "%TA_AML_DS02a_P1_ACC_1%";
+            String accountId = executeSelectStatementAndGetSpecificColumnFirstValue(String.format("select account_id "
+                    + "from accounts where account_id like '%s'\n"
+                    + "and TO_CHAR(last_updated_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", accountIdBody,
+                    getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries()), "account_id");
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             String dateString = sdf.format(java.sql.Date.valueOf("2028-01-01"));
             String insertQuery = "INSERT INTO ACCOUNT_MONITORING_LIST "
@@ -719,7 +725,7 @@ public class DatabaseDataHandler {
                     + "VALUES (?,?,?,?,?,?)";
             Connection connection = netRevealDatabase.getConnection();
             PreparedStatement preparedStatement = connection.prepareStatement(insertQuery);
-            preparedStatement.setString(1, "AML_DS02a_P1_ACC_001");
+            preparedStatement.setString(1, accountId);
             preparedStatement.setInt(2, 1003);
             preparedStatement.setString(3, dateString);
             preparedStatement.setString(4, "2025-01-27 00:00:00");

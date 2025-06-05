@@ -208,6 +208,19 @@ Feature: Regression testing WLM
 #      | SWIFT_na.txt          | HIT |
 #     | SWIFT_Vessel_na.txt   | HIT |
 
+  @MetroBaseRegression_WLM_PreValidation_Batch_QA
+  Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)
+    When I check & store CURRENTDAY date in NetReveal DB
+    And I set connection with 1 BATCH server
+    And I set SFTP Channel connection with connected REMOTE server
+    Then I assert that file with name "envelope_success" and format "zip.flag" is present on Feedback Batch Directory
+    When I check if there are no undeleted calendar signals to proceed batch processing
+    Then I assert that file with name "acq_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "wlm_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "cdd_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "aml_success" and format "flag" is present on Feedback Batch Directory
+    But I assert that file with name "acq_bad" and format "zip" is not present on Feedback Batch Directory
+
   @MetroBaseRegression_WLM_Validation_QA
   Scenario Outline: Unlocking customer when needed
     When I log into NetReveal as "<user>"

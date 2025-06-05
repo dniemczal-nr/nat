@@ -147,8 +147,8 @@ Feature: Regression testing WLM
     Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
-      | directory |
-      | MBv9-938  |
+      | directory     |
+      | MBv9-938/DEV2 |
 
   @MetroBaseRegression_WLM_Action_DEV2
   Scenario Outline: Generating alerts using Ad hoc lookup
@@ -205,19 +205,32 @@ Feature: Regression testing WLM
 #      | SWIFT_na.txt          | HIT |
 #     | SWIFT_Vessel_na.txt   | HIT |
 
+  @MetroBaseRegression_WLM_PreValidation_Batch_DEV2
+  Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)
+    When I check & store CURRENTDAY date in NetReveal DB
+    And I set connection with 1 BATCH server
+    And I set SFTP Channel connection with connected REMOTE server
+    Then I assert that file with name "envelope_success" and format "zip.flag" is present on Feedback Batch Directory
+    When I check if there are no undeleted calendar signals to proceed batch processing
+    Then I assert that file with name "acq_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "wlm_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "cdd_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "aml_success" and format "flag" is present on Feedback Batch Directory
+    But I assert that file with name "acq_bad" and format "zip" is not present on Feedback Batch Directory
+
   @MetroBaseRegression_WLM_Validation_DEV2
   Scenario Outline: Unlocking customer when needed
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Operations->Lock Manager"
-    And I search for locked customerId from row <row> from CUSTOMERS file in the batch directory "MBV9-938" and unlock it if it is needed on Lock Manager Page
+    And I search for locked customerId from row <row> from CUSTOMERS file in the batch directory "MBV9-938/DEV2" and unlock it if it is needed on Lock Manager Page
     And I logout
 
     Examples:
       | user  | row |
        # Delta Subject Name and DOBS and CTRY against WC Special Interest
       | admin | 1   |
-      # Delta Subject Name and DOBS against WC Appl Sanctions
+      # Delta Subject Name and DOBS against WC Appl Sanctions -> List: WC APPLICABLE SANCTIONS GROUP
       | admin | 2   |
       | admin | 3   |
       # Delta Subject Name and DOBS and CTRY against WC PEPs
@@ -230,7 +243,7 @@ Feature: Regression testing WLM
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for customer from CUSTOMERS file in the directory "MBV9-938" in row <row> on Customers Page
+    And I am searching for customer from CUSTOMERS file in the directory "MBV9-938/DEV2" in row <row> on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "Open WLM Alerts" tab in Alerts tab on Customer Details Page
@@ -242,7 +255,7 @@ Feature: Regression testing WLM
       | user  | row |
       # Delta Subject Name and DOBS and CTRY against WC Special Interest
       | admin | 1   |
-      # Delta Subject Name and DOBS against WC Appl Sanctions
+      # Delta Subject Name and DOBS against WC Appl Sanctions -> List: WC APPLICABLE SANCTIONS GROUP
       | admin | 2   |
       | admin | 3   |
       # Delta Subject Name and DOBS and CTRY against WC PEPs

@@ -147,7 +147,7 @@ Feature: Regression testing CDD
     And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     And I increment the latest endofday from Acquisition Progress page by one
-    And I change timestamp in CUSTOMER file in "<directory>" local batch directory for endofday plus one
+    And I change timestamp in "<fileName>" file in "<directory>" local batch directory for endofday plus one
     And I rename all files in "<directory>" local batch directory by adding incremented endofday
     And I pack all files in "<directory>" local batch directory into Envelope Zip File
     And I put test file from directory "<directory>" into a waiting folder
@@ -157,8 +157,21 @@ Feature: Regression testing CDD
     Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
-      | directory |
-      | MBv9-937  |
+      | directory | fileName |
+      | MBv9-937  | CUSTOMER |
+
+  @MetroBaseRegression_CDD_PreValidation_Batch
+  Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)
+    When I check & store CURRENTDAY date in NetReveal DB
+    And I set connection with 1 BATCH server
+    And I set SFTP Channel connection with connected REMOTE server
+    Then I assert that file with name "envelope_success" and format "zip.flag" is present on Feedback Batch Directory
+    When I check if there are no undeleted calendar signals to proceed batch processing
+    Then I assert that file with name "acq_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "wlm_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "cdd_success" and format "flag" is present on Feedback Batch Directory
+    And I assert that file with name "aml_success" and format "flag" is present on Feedback Batch Directory
+    But I assert that file with name "acq_bad" and format "zip" is not present on Feedback Batch Directory
 
   @MetroBaseRegression_CDD_Validation
     @MetroBatchValidation_CDD
