@@ -2836,4 +2836,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("I assert that I can see any button with the following XPath {string}")
+    public void iAssertThatICanSeeAnyButtonWithXPath(String xpathExpression) {
+        // Use the provided XPath expression to locate the button
+        By xpath = By.xpath(xpathExpression);
+        boolean isPresent = utils.isElementPresent(xpath);
+        System.out.println("Checking existence of button with XPath: " + xpathExpression);
+        System.out.println("Element found: " + isPresent);
+        assertThat(isPresent).isTrue();
+    }
 }
