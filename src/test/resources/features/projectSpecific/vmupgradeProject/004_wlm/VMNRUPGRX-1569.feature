@@ -18,10 +18,10 @@ Feature: [VMNRUPGRX-1569] - Duplicate value is available for 'Suspected ' in Sta
     Then I assert that I am on the "Watch List Manager" screen on All Alerts Page
     When I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                | value      |
-      | Alert ID             | W%       |
+      | Alert ID             | W%         |
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
-      | Status              | Suspected   |
+      | Status               | Suspected  |
     Then  I see at least: "1" rows in All Alerts section
     Then I will remember First Available Alert Id on All Alerts Page
     Then I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
@@ -37,27 +37,23 @@ Feature: [VMNRUPGRX-1569] - Duplicate value is available for 'Suspected ' in Sta
     Then I click on element with XPath: "//*[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr[1]/td[2]/a"
     Then I click on element with XPath: "//*[@id='WLM_CustomerBatch_MatchResult_ListAlert_EimInt_interactiveListTable_WLM_status_EimInt_filterCell']/span/button"
     Then I see only following values in dropdown field "ui-id-2" without duplicates:
-      |VALUE|
-      |Assigned|
-      |Closed  |
-      |Disproved|
-      |New      |
-      |Referred |
-      |Reopened |
-      |Ringfenced|
-      |Suspected |
-      |True - Inside PEP Policy|
-      |True - OWL              |
-      |True - Outside PEP Policy|
-      |True - Sanction       |
-      |WLM IET Disproved|
+      | VALUE                     |
+      | Assigned                  |
+      | Closed                    |
+      | Disproved                 |
+      | New                       |
+      | Referred                  |
+      | Reopened                  |
+      | Ringfenced                |
+      | Suspected                 |
+      | True - Inside PEP Policy  |
+      | True - OWL                |
+      | True - Outside PEP Policy |
+      | True - Sanction           |
+      | WLM IET Disproved         |
     Then I select value: "S_VMWLM_WL_008" from dropdown list with id: "ui-id-2"
     Then I check if value from element "//*[@id='2006']/td[3]/a" exists in extracted row
 
-
-
-
-
     Examples:
-      | user  |
-      |test_lpe_inv         |
+      | user         |
+      | test_lpe_inv |
