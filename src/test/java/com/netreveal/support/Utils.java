@@ -623,6 +623,17 @@ public class Utils extends BasePage<Utils> {
         WebElement filter = wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.xpath("//input[@title='" + columnName + "']")));
 
+        // Hide the floating scrollbar if present
+        try {
+            ((JavascriptExecutor) driver).executeScript(
+                    "var el = document.getElementById('floating-scrollbar');"
+                            +
+                            "if (el) { el.style.display = 'none'; }"
+            );
+        } catch (Exception e) {
+            System.out.println("[DEBUG] Could not hide floating scrollbar: " + e.getMessage());
+        }
+
         // Click the filter options button if present
         try {
             WebElement filterButton = filter.findElement(By.xpath("./following-sibling::button[contains(@class,'ui-combobox-button')]"));
@@ -632,6 +643,8 @@ public class Utils extends BasePage<Utils> {
             System.out.println("[DEBUG] Filter options button not found or not clickable.");
         }
 
+        // Scroll filter into view and click
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filter);
         filter.click();
         filter.clear();
 
