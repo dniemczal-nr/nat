@@ -99,6 +99,15 @@ Feature: Regression testing AML
     And I assert that file with name "aml_success" and format "flag" is present on Feedback Batch Directory
     But I assert that file with name "acq_bad" and format "zip" is not present on Feedback Batch Directory
 
+  @MetroBaseRegression_AML_PreValidation_Batch
+  Scenario: Check if proper signals were started in Calendar signal table
+    When I check & store CURRENTDAY date in NetReveal DB
+    And I assert that calendar_signal with name "WLM Full" has started for the currentday
+    And I assert that calendar_signal with name "AMLDET_SmbdProcessing" has started for the currentday
+    And I assert that calendar_signal with name "SUSPICIOUS_ACTIVITY_AGS_READY" has started for the currentday
+    And I assert that calendar_signal with name "AMLIET_SmbdProcessing" has started for the currentday
+    And I assert that calendar_signal with name "AMLIET_AGS" has started for the currentday
+
   # Scenario DS02a
   # Needs to be launched when batch data is loaded, otherwise it throws constraint violation error
   @MetroAML_Stage2

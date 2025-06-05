@@ -132,6 +132,12 @@ public class DatabaseDataHandler {
                         + "acq_batch_group_run_param where batch_group_name = '%s'", groupName), "param_value");
     }
 
+    public int getNumberOfCalendarSignalsWithNameForTheCurrentDay(String calendarSignalName) {
+        return getNumberOfRowsInTable("calendar_signal", String.format("business_day = '%s' "
+                        + "AND signal_group_name = '%s'",
+                scenarioDataContainer.getValue("CURRENTDAY"), calendarSignalName));
+    }
+
     public String getEndofdayFromCalendarSignal() {
         return executeSelectStatementAndGetSpecificColumnFirstValue("select endofday from calendar_state",
                 "endofday");

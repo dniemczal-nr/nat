@@ -116,6 +116,15 @@ Feature: Test for CDD detection
     And I assert that file with name "aml_success" and format "flag" is present on Feedback Batch Directory
     But I assert that file with name "acq_bad" and format "zip" is not present on Feedback Batch Directory
 
+  @Metro_Detection_CDD_PreValidation_Batch
+  Scenario: Check if proper signals were started in Calendar signal table
+    When I check & store CURRENTDAY date in NetReveal DB
+    And I assert that calendar_signal with name "WLM Full" has started for the currentday
+    And I assert that calendar_signal with name "AMLDET_SmbdProcessing" has started for the currentday
+    But I assert that calendar_signal with name "SUSPICIOUS_ACTIVITY_AGS_READY" has not started for the currentday
+    And I assert that calendar_signal with name "AMLIET_SmbdProcessing" has not started for the currentday
+    And I assert that calendar_signal with name "AMLIET_AGS" has not started for the currentday
+
   @Metro_Detection_CDD_Validation_Batch
   Scenario Outline: Check customer check
     Then I check contribution for given check using "<inputType>" CddDetection.csv file
