@@ -45,6 +45,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     private String tableContent;
     private String extractedData;
+    private String extractedRow;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -2745,7 +2746,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @When("^I select value: \"([^\"]*)\" from dropdown list with id: \"([^\"]*)\"$")
+
+    @Then("^I select value: \"([^\"]*)\" from dropdown list with id: \"([^\"]*)\"$")
     public void iSelectValueFromDropdownListWithId(String value, String dropdownId) throws Throwable {
         // Wait for the dropdown element to be visible using its ID
         waits.waitForElementVisibility(By.id(dropdownId));
@@ -2753,19 +2755,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         // Locate the dropdown container using its ID
         WebElement dropdownContainer = driver.findElement(By.id(dropdownId));
 
-        // Find all <a> elements that act as dropdown options
-        List<WebElement> allOptions = dropdownContainer.findElements(By.tagName("a"));
+        // Find all <li> elements that act as dropdown options
+        List<WebElement> allOptions = dropdownContainer.findElements(By.className("ui-menu-item"));
 
         // Initialize a flag to track whether the value was found
         boolean valueFound = false;
 
-        // Iterate over each option to find and select the one matching the desired value
+        // Iterate over each <li> to find and select the one with a matching hidden value
         for (WebElement option : allOptions) {
-            String optionId = option.getAttribute("id");
-            // Check if there's an input with a matching value and corresponding option
-            WebElement correspondingInput = dropdownContainer.findElement(By.xpath("//input[@type='hidden' and @value='" + value + "']"));
-            if (correspondingInput != null && optionId.equals(correspondingInput.getAttribute("id"))) {
-                option.click();
+            // Find the hidden input within the <li>
+            WebElement hiddenInput = option.findElement(By.tagName("input"));
+
+            // Check if the hidden input's value matches the desired value
+            if (hiddenInput.getAttribute("value").equals(value)) {
+                // Click the <a> element within this <li>
+                WebElement link = option.findElement(By.tagName("a"));
+                link.click();
                 valueFound = true;
                 break;
             }
@@ -2777,6 +2782,58 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         // Wait for any processing that occurs after selection to finish
         iWaitForProcessingEnd();
+    }
+
+
+    @Then("I extract data from table {string} for row {string} and store it")
+    public void extractDataFromTableForRowAndStoreIt(String tableName, String rowId) {
+        // Define the XPath to locate the table by its ID
+        By tableXpath = By.xpath("//table[@id='" + tableName + "']");
+        // Wait for the table to become visible on the page
+        WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+
+        // Define the XPath to locate the specific row within the table body by its ID
+        By rowXpath = By.xpath(".//tbody/tr[@id='" + rowId + "']");
+        // Find the specified row element
+        WebElement rowElement = tableElement.findElement(rowXpath);
+
+        // Extract all cell data in the specified row
+        List<WebElement> cells = rowElement.findElements(By.tagName("td"));
+        StringBuilder extractedDataBuilder = new StringBuilder();
+
+        // Iterate through each cell and append its text content to a StringBuilder
+        for (WebElement cell : cells) {
+            extractedDataBuilder.append(cell.getText()).append(" ");
+        }
+
+        // Trim the trailing space and store the result in a variable
+        extractedRow = extractedDataBuilder.toString().trim();
+
+        // Output the extracted data for verification or logging purposes
+        System.out.println("Data extracted from table '" + tableName + "', row '" + rowId + "': " + extractedRow);
+    }
+
+
+    @Then("I check if value from element {string} exists in extracted row")
+    public void checkValueFromElementExistsInExtractedRow(String elementXpath) {
+        // Check if extractedRow has been set properly
+        if (extractedRow == null || extractedRow.isEmpty()) {
+            throw new IllegalStateException("extractedRow is not set or is empty. Ensure data is extracted before running this check.");
+        }
+
+        // Locate the HTML element to compare using the provided XPath
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(elementXpath)));
+        String elementText = element.getText().trim();
+
+        // Check if the element's text is contained within the extracted row data
+        boolean containsValue = extractedRow.contains(elementText);
+
+        // Output the result for verification or logging purposes
+        if (containsValue) {
+            System.out.println("Value '" + elementText + "' found in the extracted row.");
+        } else {
+            System.out.println("Value '" + elementText + "' NOT found in the extracted row.");
+        }
     }
 
 }

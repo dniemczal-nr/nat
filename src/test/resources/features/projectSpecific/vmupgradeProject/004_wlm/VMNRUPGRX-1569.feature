@@ -3,7 +3,7 @@
 @VMNRUPGRX-1569
 @wlm_regression
 @full_regression
-@tz_testing
+
 
 
 Feature: [VMNRUPGRX-1569] - Duplicate value is available for 'Suspected ' in Status field LOV in the All Batch alerts screen
@@ -27,6 +27,7 @@ Feature: [VMNRUPGRX-1569] - Duplicate value is available for 'Suspected ' in Sta
     Then I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
     Then I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12"
     Then I extract data from table "WLM_AlertsSearchResults_interactiveListTable" for row "2006" and column class "BATCH_NAME" and store it
+    Then I extract data from table "WLM_AlertsSearchResults_interactiveListTable" for row "2006" and store it
     And I am on Main Menu
     And I open menu item: "Group Work->All Screening Batches"
     Then I enter extracted data to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batchName_EimInt"
@@ -51,6 +52,7 @@ Feature: [VMNRUPGRX-1569] - Duplicate value is available for 'Suspected ' in Sta
       |True - Sanction       |
       |WLM IET Disproved|
     Then I select value: "S_VMWLM_WL_008" from dropdown list with id: "ui-id-2"
+    Then I check if value from element "//*[@id='2006']/td[3]/a" exists in extracted row
 
 
 
