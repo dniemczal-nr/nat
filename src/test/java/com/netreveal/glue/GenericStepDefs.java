@@ -45,6 +45,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     private String tableContent;
     private String extractedData;
+    private List<String> extractedList;
     private String extractedRow;
 
     public GenericStepDefs(Utils utils) {
@@ -2693,19 +2694,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         System.out.println("All field-value pairs were successfully found in the table.");
     }
 
-    @Then("^I click on element with XPath: \"([^\"]*)\"$")
-    public void iClickOnElementWithXPath(String xpath) throws Throwable {
-        try {
-            WebElement element = driver.findElement(By.xpath(xpath));
-            element.click();
-            iWaitForProcessingEnd();
-        } catch (NoSuchElementException e) {
-            System.out.println("Element not found for XPath: " + xpath);
-        } catch (Exception e) {
-            System.out.println("An error occurred while clicking on the element with XPath: " + xpath);
-        }
-    }
-
     @Then("^I see only following values in dropdown field \"([^\"]*)\" without duplicates:$")
     public void iSeeOnlyFollowingValuesInDropdownFieldWithoutDuplicates(String dropdownId, List<Map<String, String>> valueList) throws Throwable {
         if (valueList.isEmpty()) {
@@ -2834,6 +2822,86 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         } else {
             System.out.println("Value '" + elementText + "' NOT found in the extracted row.");
         }
+    }
+
+
+    @Then("^I click on element with XPath: \"([^\"]*)\"$")
+    public void iClickOnElementWithXPath(String xpath) throws Throwable {
+        try {
+            WebElement element = driver.findElement(By.xpath(xpath));
+            element.click();
+            iWaitForProcessingEnd();
+        } catch (NoSuchElementException e) {
+            System.out.println("Element not found for XPath: " + xpath);
+        } catch (Exception e) {
+            System.out.println("An error occurred while clicking on the element with XPath: " + xpath);
+        }
+    }
+
+    @Then("^I hover over element with title: \"([^\"]*)\" and extract list using xpath: \"([^\"]*)\"$")
+    public void iHoverOverElementAndExtractList(String title, String listElementXpath) {
+        String hoverElementXpath = String.format("//a[@title='%s']", title);
+        waits.waitForElementVisibility(By.xpath(hoverElementXpath));
+        WebElement elementToHover = driver.findElement(By.xpath(hoverElementXpath));
+
+        Actions action = new Actions(driver);
+        action.moveToElement(elementToHover).pause(3000).perform();
+
+        waits.waitForElementVisibility(By.xpath(listElementXpath));
+        List<WebElement> listElements = driver.findElements(By.xpath(listElementXpath + "/li/a/span"));
+        extractedList = listElements.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    @Then("^I hover over element using xpath: \"([^\"]*)\" and extract list using xpath: \"([^\"]*)\"$")
+    public void iHoverOverElementUsingXpathAndExtractList(String hoverElementXpath, String listElementXpath) {
+        waits.waitForElementVisibility(By.xpath(hoverElementXpath));
+        WebElement elementToHover = driver.findElement(By.xpath(hoverElementXpath));
+
+        Actions action = new Actions(driver);
+        action.moveToElement(elementToHover).pause(3000).perform();
+
+        waits.waitForElementVisibility(By.xpath(listElementXpath));
+        List<WebElement> listElements = driver.findElements(By.xpath(listElementXpath + "/li/a/span"));
+        extractedList = listElements.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    @Then("^I hover over element using xpath: \"([^\"]*)\" and click element using xpath: \"([^\"]*)\"$")
+    public void iHoverOverElementUsingXpathAndClickElement(String hoverElementXpath, String clickElementXpath) {
+        waits.waitForElementVisibility(By.xpath(hoverElementXpath));
+        WebElement elementToHover = driver.findElement(By.xpath(hoverElementXpath));
+
+        Actions action = new Actions(driver);
+        action.moveToElement(elementToHover).pause(3000).perform();
+        waits.waitForElementVisibility(By.xpath(clickElementXpath));
+        WebElement elementToClick = driver.findElement(By.xpath(clickElementXpath));
+        elementToClick.click();
+    }
+
+    @Then("I compare extracted list and it contains")
+    public void iCompareExtractedListAndItContains(List<String> expectedDataList) {
+        if (extractedList == null) {
+            throw new IllegalStateException("The extracted list is null. Ensure the hover over method has been called.");
+        }
+        if (extractedList.size() != expectedDataList.size()) {
+            System.out.println("The extracted list and expected list do not have the same number of elements.");
+            throw new AssertionError("The sizes of the extracted and expected lists are different.");
+        }
+
+        List<String> modifiableExtractedList = new ArrayList<>(extractedList);
+        List<String> modifiableExpectedDataList = new ArrayList<>(expectedDataList);
+
+        Collections.sort(modifiableExtractedList);
+        Collections.sort(modifiableExpectedDataList);
+
+        boolean areEqual = modifiableExtractedList.equals(modifiableExpectedDataList);
+
+        if (areEqual) {
+            System.out.println("The extracted list matches the expected list.");
+        } else {
+            System.out.println("The extracted list does not match the expected list.");
+        }
+
+        Assert.assertEquals(modifiableExpectedDataList, modifiableExtractedList, "The extracted list does not match the expected list.");
     }
 
 }
