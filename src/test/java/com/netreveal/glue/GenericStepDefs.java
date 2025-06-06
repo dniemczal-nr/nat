@@ -2865,6 +2865,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         extractedList = listElements.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
+    @Then("^I hover over element using xpath: \"([^\"]*)\" and click element using xpath: \"([^\"]*)\"$")
+    public void iHoverOverElementUsingXpathAndClickElement(String hoverElementXpath, String clickElementXpath) {
+        waits.waitForElementVisibility(By.xpath(hoverElementXpath));
+        WebElement elementToHover = driver.findElement(By.xpath(hoverElementXpath));
+
+        Actions action = new Actions(driver);
+        action.moveToElement(elementToHover).pause(3000).perform();
+        waits.waitForElementVisibility(By.xpath(clickElementXpath));
+        WebElement elementToClick = driver.findElement(By.xpath(clickElementXpath));
+        elementToClick.click();
+    }
+
     @Then("I compare extracted list and it contains")
     public void iCompareExtractedListAndItContains(List<String> expectedDataList) {
         if (extractedList == null) {
