@@ -616,63 +616,71 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
-        // Wait for any ongoing table processing to finish
         waitForTableProcessingToFinish();
-
-        // Locate the filter input element using the given column name
-        WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
-
-        // Ensure the element is visible and interactable
         WebDriverWait wait = new WebDriverWait(driver, 15);
-        wait.until(ExpectedConditions.visibilityOf(filter));
 
-        // Clear the current input and enter the new filter value
-        filter.clear();
-        filter.sendKeys(filterValue);
+        // Find the filter input
+        WebElement filter = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//input[@title='" + columnName + "']")));
 
-        // Use JavaScript executor to ensure the value is set correctly if needed
-        JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
-
+        // Hide the floating scrollbar if present
         try {
-            // Set the value using JavaScript, which may prevent issues with intermediate events
-            jsExecutor.executeScript("arguments[0].value='" + filterValue + "';", filter);
-
-            // Trigger a change event manually using JavaScript to ensure UI reacts correctly
-            jsExecutor.executeScript("arguments[0].dispatchEvent(new Event('input'));", filter);
-
-            // Wait for any processing to complete post-value entry
-            waitForTableProcessingToFinish();
-
-            // Confirm the input value in the DOM
-            String appliedValue = (String) jsExecutor.executeScript("return arguments[0].value;", filter);
-            if (!appliedValue.equals(filterValue)) {
-                throw new AssertionError("Filter value not correctly set via JavaScript. Expected: " + filterValue + ", but was: " + appliedValue);
-            }
-
+            ((JavascriptExecutor) driver).executeScript(
+                    "var el = document.getElementById('floating-scrollbar');"
+                            +
+                            "if (el) { el.style.display = 'none'; }"
+            );
         } catch (Exception e) {
-            System.out.println("Error applying filter: " + e.getMessage());
+            System.out.println("[DEBUG] Could not hide floating scrollbar: " + e.getMessage());
         }
 
-        // Optionally send ENTER key to apply the filter
-        filter.sendKeys(Keys.ENTER);
-
-        // Wait for table processing to complete after applying the filter
-        waitForTableProcessingToFinish();
-
-        // Verify the presence of expected row indicating the filter was applied
+        // Click the filter options button if present
         try {
-            WebElement confirmationRow = wait.until(ExpectedConditions.presenceOfElementLocated(
-                    By.xpath("//tr[contains(., '" + filterValue + "')]")));
-
-            if (confirmationRow == null) {
-                throw new AssertionError("Filtered results not found: " + filterValue);
-            }
-
-        } catch (TimeoutException e) {
-            System.err.println("Timeout while waiting for the filtered results: " + e.getMessage());
+            WebElement filterButton = filter.findElement(By.xpath("./following-sibling::button[contains(@class,'ui-combobox-button')]"));
+            filterButton.click();
+            Thread.sleep(300);
+        } catch (Exception e) {
+            System.out.println("[DEBUG] Filter options button not found or not clickable.");
         }
 
-        System.out.println("Filter applied and confirmed successfully for: " + filterValue);
+        // Scroll filter into view and click
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filter);
+        filter.click();
+        filter.clear();
+
+        String trimmedValue = filterValue.trim();
+        System.out.println("[DEBUG] Pasting value into filter: '" + trimmedValue + "'");
+
+        // Use JavaScript to set the value and trigger events
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript(
+                "arguments[0].value = arguments[1];"
+                        + "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
+                        + "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                filter, trimmedValue
+        );
+
+        // Wait for dropdown options to appear
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        // Optionally, select the matching option from the dropdown
+        List<WebElement> dropdowns = driver.findElements(By.cssSelector("ul.ui-autocomplete"));
+        for (WebElement dropdown : dropdowns) {
+            List<WebElement> options = dropdown.findElements(By.cssSelector("li.ui-menu-item a.ui-menu-item-wrapper"));
+            for (WebElement option : options) {
+                if (option.getText().equals(trimmedValue)) {
+                    option.click();
+                    break;
+                }
+            }
+        }
+
+        filter.sendKeys(Keys.ENTER);
+        waitForTableProcessingToFinish();
     }
 
     public void chooseElementFromTokenizedDropdown(WebElement dropdownElement, String value) {
@@ -738,11 +746,18 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String getTextWithUniqueTimestamp(String text) {
-        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-        if (text.equals("")) {
-            return timestamp.toString();
+        Calendar calendar = Calendar.getInstance();
+        int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK);
+
+        if (dayOfWeek == Calendar.SUNDAY) {
+            return "Monday";
         } else {
-            return text + " " + timestamp.toString();
+            Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+            if (text.equals("")) {
+                return timestamp.toString();
+            } else {
+                return text + " " + timestamp.toString();
+            }
         }
     }
 

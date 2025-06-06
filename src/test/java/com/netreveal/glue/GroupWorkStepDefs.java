@@ -29,7 +29,7 @@ public class GroupWorkStepDefs {
     private SimpleSupport simpleSupport;
     private Utils utils;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-    private TransactionWorklistPage transactionWorklist;
+    private TransactionWorklistPage transactionWorklistPage;
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -103,21 +103,21 @@ public class GroupWorkStepDefs {
 
     @When("^I apply the following search criteria on Transaction Worklist Page:$")
     public void iApplyTheFollowingCriteriaTransactionWorklist(DataTable dataTable) {
-        transactionWorklist = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        transactionWorklist = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllTransactions(list);
-        transactionWorklist = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklist.applyCriteriaToTransactionWorklist(simpleSupport.getAllTransactions(), list);
-        transactionWorklist.clickSearch();
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.applyCriteriaToTransactionWorklist(simpleSupport.getAllTransactions(), list);
+        transactionWorklistPage.clickSearch();
     }
 
     @When("^I apply the following filters on Transaction Worklist Page:$")
     public void iApplyTheFollowingFiltersTransactionWorklist(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        transactionWorklist = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklist.applyFiltersToTransactionWorklist(list);
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.applyFiltersToTransactionWorklist(list);
     }
 
     @When("I apply the following filters in Related Cases view on Case Details Page:")
@@ -170,11 +170,11 @@ public class GroupWorkStepDefs {
 
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from Transaction Worklist page$")
     public void iDoubleCheckIfTheColumnCanBeAddedAndDeletedFromTransactionWorklist(String column) {
-        transactionWorklist = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklist.selectColumnToBeVisible(column);
-        assertThat(transactionWorklist.isColumnVisible(column)).isTrue();
-        transactionWorklist.selectColumnToBeInvisible(column);
-        assertThat(transactionWorklist.isColumnVisible(column)).isFalse();
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.selectColumnToBeVisible(column);
+        assertThat(transactionWorklistPage.isColumnVisible(column)).isTrue();
+        transactionWorklistPage.selectColumnToBeInvisible(column);
+        assertThat(transactionWorklistPage.isColumnVisible(column)).isFalse();
     }
 
     @Then("^I add the \"(.*)\" column to the result section on all alerts$")
@@ -230,6 +230,17 @@ public class GroupWorkStepDefs {
     @When("^I open first Alert on Query Team Alerts Page$")
     public void iOpenFirstAlertOnQueryTeamAlertsPage() {
         queryTeamAlertsPage.openAlert();
+    }
+
+    @When("^I open first Alert on Transaction Worklist Page$")
+    public void iOpenFirstAlertOnTransactionWorklistPage() {
+        transactionWorklistPage.openFirstAlert();
+    }
+
+    @When("^I open Alert number \"(.*)\" on Transaction Worklist Page$")
+    public void iOpenAlertNumberOnTransactionWorklistPage(String alertNumber) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.openAlert(alertNumber);
     }
 
     @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
@@ -2555,9 +2566,15 @@ public class GroupWorkStepDefs {
         ).isFalse();
     }
 
-    @When("^I open first Alert on Transaction Worklist Page$")
+    @When("^I open first Active Transaction on Transaction Worklist Page$")
     public void iOpenFirstTransactionOnTransactionWorklistPage() {
         TransactionWorklistPage transactionWorklistPage = new TransactionWorklistPage();
         transactionWorklistPage.openTransaction();
+    }
+
+    @When("^I get first available Transactions Id on Transaction Worklist Page$")
+    public void iGetFirstAvailableTransactionsIdOnTransactionWorklistPage() {
+        TransactionWorklistPage transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.getFirstAvailableTransactionId();
     }
 }

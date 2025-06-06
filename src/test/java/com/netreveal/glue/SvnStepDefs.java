@@ -18,11 +18,21 @@ public class SvnStepDefs {
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = new Utils();
+    private String message;
 
     @When("I get Test Users xml file from SVN and put it locally")
     public void iGetTestUsersXmlFileFromSvnAndPutItOnLocalMachineToUseItInNextSteps() {
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnTestUsersDirectory(), "test_data-users.xml",
                 Config.getUsersTestFilesFolderPath());
+    }
+
+    @When("^I prepare a raw WLM TF message from SVN file \"(.*)\"$")
+    public void iPrepareRawAWlmTfMessageFromSvn(String fileName) {
+        // Fetch file content directly from SVN using the configured path
+        message = svnClient.getFileContentFromSvnRepository(
+                Config.getSvnRealTimeTestMessagesDirectory(), fileName
+        );
+        System.out.println("Prepared WLM TF Message: " + message);
     }
 
     @When("I get Real Time messages file {string} from SVN and put it locally")
