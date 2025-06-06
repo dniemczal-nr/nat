@@ -2913,12 +2913,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new IllegalArgumentException("XPath expression cannot be null or empty.");
         }
         By xpath = By.xpath(xpathExpression + "[contains(text(),'" + text + "')]");
-
         boolean isElementPresent = utils.isElementPresent(xpath);
         assertWithMessage("An element with text \"%s\" should be present at XPath \"%s\".", text, xpathExpression)
                 .that(isElementPresent)
                 .isTrue();
     }
-
-
 }
