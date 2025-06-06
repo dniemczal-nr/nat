@@ -4,8 +4,6 @@
 @wlm_regression
 @full_regression
 
-@mk_testing
-
 Feature: [VMNRUPGRX-3296] - WLM Case WF Menu Items should be removed and not visible.
 
   Background:
