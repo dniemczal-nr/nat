@@ -1299,22 +1299,48 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iSeeValueInColumnWithHeaderInRowInSectionName(String expectedValue, String columnName,
-                                                              String rowNumber, String sectionName) throws Throwable {
-        int finalRowNumber = utils.getRowNumber(rowNumber) - 1;
-        WebElement section = utils.getSectionByName(sectionName);
-        String value = "";
-        WebElement element;
-        if (section.findElements(By.xpath(".//table/tbody/tr/td[count(//table/thead/tr/th[.='"
-                + columnName + "']/preceding-sibling::th)+1]")).size() > 0) {
-            element = section.findElements(By.xpath(".//table/tbody/tr/td[count(//table/thead/tr/th[.='"
-                    + columnName + "']/preceding-sibling::th)+1]")).get(finalRowNumber);
-        } else {
-            element = section.findElements(By.xpath(".//table/tbody/tr/td[count(//table/tbody/tr/th/a[.='"
-                    + columnName + "']/../preceding-sibling::th)+1]")).get(finalRowNumber);
+    public void iSeeValueInColumnInRowInSectionName(String expectedValue, String columnName, String rowNumber, String sectionName) {
+        int attempts = 0;
+        while (attempts < 3) {
+            try {
+                WebElement section = utils.getSectionByName(sectionName);
+                List<WebElement> headers = section.findElements(By.xpath(".//th"));
+                int columnIndex = -1;
+                for (int i = 0; i < headers.size(); i++) {
+                    if (headers.get(i).getText().trim().equalsIgnoreCase(columnName)) {
+                        columnIndex = i + 1;
+                        break;
+                    }
+                }
+                if (columnIndex == -1) {
+                    throw new NoSuchElementException("Column '" + columnName + "' not found in section '" + sectionName + "'");
+                }
+                List<WebElement> rows = section.findElements(By.xpath(".//tbody/tr[not(contains(@id,'HeaderRow'))]"));
+                int rowIdx = Integer.parseInt(rowNumber) - 1;
+                if (rowIdx < 0 || rowIdx >= rows.size()) {
+                    throw new NoSuchElementException("Row '" + rowNumber + "' not found in section '" + sectionName + "'");
+                }
+                WebElement cell = rows.get(rowIdx).findElement(By.xpath("./td[" + columnIndex + "]"));
+                String actualValue = cell.getText().trim();
+                try {
+                    assertThat(actualValue).isEqualTo(utils.getOrConvertValue(expectedValue));
+                } catch (NoSuchFieldException e) {
+                    throw new RuntimeException("Variable not found for expected value: " + expectedValue, e);
+                }
+                return; // success, exit method
+            } catch (StaleElementReferenceException e) {
+                attempts++;
+                if (attempts == 3) {
+                    throw e;
+                }
+                try {
+                    Thread.sleep(200);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    throw new RuntimeException("Thread interrupted during retry sleep", ie);
+                }
+            }
         }
-        value = element.getText();
-        assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
