@@ -2904,4 +2904,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         Assert.assertEquals(modifiableExpectedDataList, modifiableExtractedList, "The extracted list does not match the expected list.");
     }
 
+    @Then("I assert that I can see any element with text {string} at XPath {string}")
+    public void iAssertThatICanSeeAnyElementWithTextAtXPath(String text, String xpathExpression) {
+        if (text == null || text.isEmpty()) {
+            throw new IllegalArgumentException("Text to be searched for cannot be null or empty.");
+        }
+        if (xpathExpression == null || xpathExpression.isEmpty()) {
+            throw new IllegalArgumentException("XPath expression cannot be null or empty.");
+        }
+        By xpath = By.xpath(xpathExpression + "[contains(text(),'" + text + "')]");
+
+        boolean isElementPresent = utils.isElementPresent(xpath);
+        assertWithMessage("An element with text \"%s\" should be present at XPath \"%s\".", text, xpathExpression)
+                .that(isElementPresent)
+                .isTrue();
+    }
+
+
 }
