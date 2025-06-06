@@ -239,6 +239,11 @@ public class DatabaseStepDefs {
         databaseDataHandler.getFirstAmlAlertNotVisibleOnUiFromAlertHeaderTable();
     }
 
+    @When("^I am getting first aml alert identifier which is visible on UI")
+    public void iAmGettingFirstAmlAlertIdentifierWhichIsVisibleOnUi() {
+        databaseDataHandler.getFirstAmlAlertVisibleOnUiFromAlertHeaderTable();
+    }
+
     @When("^I update first aml alert identifier to be visible on UI")
     public void iUpdateFirstAmlAlertIdentifierToBeVisibleOnUi() {
         databaseDataHandler.makeChosenAlertVisibleOnUi();
@@ -288,6 +293,18 @@ public class DatabaseStepDefs {
     public void iAssertThatParamValueFromBatchProcessWithNameIsEqualToEndofday(String processName) {
         assertThat(databaseDataHandler.getParamValueFromAcqGroupRunParamForGroupName(processName))
                 .isEqualTo(databaseDataHandler.getEndofdayFromCalendarSignal());
+    }
+
+    @Then("I assert that calendar_signal with name {string} has started for the currentday")
+    public void iAssertThatCalendarSignalWithNameHasStartedForTheCurrentDay(String calendarSignalName) {
+        assertThat(databaseDataHandler.getNumberOfCalendarSignalsWithNameForTheCurrentDay(calendarSignalName))
+                .isGreaterThan(0);
+    }
+
+    @Then("I assert that calendar_signal with name {string} has not started for the currentday")
+    public void iAssertThatCalendarSignalWithNameHasNotStartedForTheCurrentDay(String calendarSignalName) {
+        assertThat(databaseDataHandler.getNumberOfCalendarSignalsWithNameForTheCurrentDay(calendarSignalName))
+                .isEqualTo(0);
     }
 
     @Then("I assert that AML Operations process with name {string} for endofday and notes {string} has finished "

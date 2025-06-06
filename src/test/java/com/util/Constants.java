@@ -109,7 +109,7 @@ public class Constants {
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
 
     public static final String sAquisitionFeedbackFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
-            + "/feedback";
+            + "feedback";
     public static final String sTestDataFolderPath = "./testFiles";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
     public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";

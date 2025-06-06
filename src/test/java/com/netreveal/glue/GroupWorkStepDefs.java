@@ -1222,9 +1222,16 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I search first AML Alert which was previously not on UI on All Alerts Page$")
-    public void iSearchFirstAmlAlertWhichWasPrviouslyNotOnUiOnAllAlertsPage() {
+    public void iSearchFirstAmlAlertWhichWasPreviouslyNotOnUiOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.searchFirstAmlAlert();
+        allAlertsPage.searchFirstAmlAlertPreviouslyNotVisibleOnUi();
+        allAlertsPage.clickSearch();
+    }
+
+    @When("^I search first AML Alert which was on UI on All Alerts Page$")
+    public void iSearchFirstAmlAlertWhichWasOnUiOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchFirstAmlAlertVisibleOnUi();
         allAlertsPage.clickSearch();
     }
 

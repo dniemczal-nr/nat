@@ -132,6 +132,12 @@ public class DatabaseDataHandler {
                         + "acq_batch_group_run_param where batch_group_name = '%s'", groupName), "param_value");
     }
 
+    public int getNumberOfCalendarSignalsWithNameForTheCurrentDay(String calendarSignalName) {
+        return getNumberOfRowsInTable("calendar_signal", String.format("business_day = '%s' "
+                        + "AND signal_group_name = '%s'",
+                scenarioDataContainer.getValue("CURRENTDAY"), calendarSignalName));
+    }
+
     public String getEndofdayFromCalendarSignal() {
         return executeSelectStatementAndGetSpecificColumnFirstValue("select endofday from calendar_state",
                 "endofday");
@@ -712,6 +718,12 @@ public class DatabaseDataHandler {
     //AML
     public void insertRowIntoAccountMonitoringListIfItIsEmpty() throws SQLException {
         if (getNumberOfRowsInTable("ACCOUNT_MONITORING_LIST", "ACCOUNT_ID LIKE '%DS02a%'") == 0) {
+            // Getting account_id after incrementation
+            String accountIdBody = "%TA_AML_DS02a_P1_ACC_1%";
+            String accountId = executeSelectStatementAndGetSpecificColumnFirstValue(String.format("select account_id "
+                    + "from accounts where account_id like '%s'\n"
+                    + "and TO_CHAR(last_updated_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", accountIdBody,
+                    getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries()), "account_id");
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             String dateString = sdf.format(java.sql.Date.valueOf("2028-01-01"));
             String insertQuery = "INSERT INTO ACCOUNT_MONITORING_LIST "
@@ -719,7 +731,7 @@ public class DatabaseDataHandler {
                     + "VALUES (?,?,?,?,?,?)";
             Connection connection = netRevealDatabase.getConnection();
             PreparedStatement preparedStatement = connection.prepareStatement(insertQuery);
-            preparedStatement.setString(1, "AML_DS02a_P1_ACC_001");
+            preparedStatement.setString(1, accountId);
             preparedStatement.setInt(2, 1003);
             preparedStatement.setString(3, dateString);
             preparedStatement.setString(4, "2025-01-27 00:00:00");
@@ -1366,6 +1378,17 @@ public class DatabaseDataHandler {
     public void getFirstAmlAlertNotVisibleOnUiFromAlertHeaderTable() {
         String query = "SELECT ALERT_IDENTIFIER FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE 'A%' AND VALID_FLAG='N'";
         scenarioDataContainer.putValue("firstNotInUiAmlAlert", executeSelectStatementAndGetSpecificColumnFirstValue(
+                query, "alert_identifier"));
+    }
+
+    //AML
+    public void getFirstAmlAlertVisibleOnUiFromAlertHeaderTable() {
+        String alertIdentifier = "A%";
+        String query = String.format("SELECT ALERT_IDENTIFIER FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
+                + "AND VALID_FLAG='Y' AND source_system = 'SM' AND\n"
+                + "TO_CHAR(CREATED_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", alertIdentifier,
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+        scenarioDataContainer.putValue("firstInUiAmlAlert", executeSelectStatementAndGetSpecificColumnFirstValue(
                 query, "alert_identifier"));
     }
 
