@@ -620,15 +620,19 @@ public class Utils extends BasePage<Utils> {
         WebDriverWait wait = new WebDriverWait(driver, 15);
 
         // Find the filter input
-        WebElement filter = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("//input[@title='" + columnName + "']")));
+        WebElement filter = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath("//input[@title='"
+                                + columnName
+                                + "']")
+                )
+        );
 
         // Hide the floating scrollbar if present
         try {
             ((JavascriptExecutor) driver).executeScript(
                     "var el = document.getElementById('floating-scrollbar');"
-                            +
-                            "if (el) { el.style.display = 'none'; }"
+                            + "if (el) { el.style.display = 'none'; }"
             );
         } catch (Exception e) {
             System.out.println("[DEBUG] Could not hide floating scrollbar: " + e.getMessage());
@@ -636,7 +640,9 @@ public class Utils extends BasePage<Utils> {
 
         // Click the filter options button if present
         try {
-            WebElement filterButton = filter.findElement(By.xpath("./following-sibling::button[contains(@class,'ui-combobox-button')]"));
+            WebElement filterButton = filter.findElement(
+                    By.xpath("./following-sibling::button[contains(@class,'ui-combobox-button')]")
+            );
             filterButton.click();
             Thread.sleep(300);
         } catch (Exception e) {
@@ -648,7 +654,7 @@ public class Utils extends BasePage<Utils> {
         filter.click();
         filter.clear();
 
-        String trimmedValue = filterValue.trim();
+        String trimmedValue = filterValue == null ? "" : filterValue.trim();
         System.out.println("[DEBUG] Pasting value into filter: '" + trimmedValue + "'");
 
         // Use JavaScript to set the value and trigger events
@@ -670,7 +676,9 @@ public class Utils extends BasePage<Utils> {
         // Optionally, select the matching option from the dropdown
         List<WebElement> dropdowns = driver.findElements(By.cssSelector("ul.ui-autocomplete"));
         for (WebElement dropdown : dropdowns) {
-            List<WebElement> options = dropdown.findElements(By.cssSelector("li.ui-menu-item a.ui-menu-item-wrapper"));
+            List<WebElement> options = dropdown.findElements(
+                    By.cssSelector("li.ui-menu-item a.ui-menu-item-wrapper")
+            );
             for (WebElement option : options) {
                 if (option.getText().equals(trimmedValue)) {
                     option.click();
@@ -770,7 +778,7 @@ public class Utils extends BasePage<Utils> {
     }
 
 
-    // GENERIC //
+
     public WebElement getSectionByName(String sectionName) {
         try {
             String xpath = ".//h3/a[text()='" + sectionName + "']/ancestor::div";
