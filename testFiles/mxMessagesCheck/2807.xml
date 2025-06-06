@@ -266,7 +266,7 @@
                     <Id>
                         <!--                        debtor_identification_number_1-->
                         <OrgId>
-                            <AnyBIC>debtor_bic8</AnyBIC>
+                            <AnyBIC>debbic08</AnyBIC>
                             <LEI>LEI</LEI>
                             <Othr>
                                 <Id>Other ID</Id>

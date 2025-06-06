@@ -327,7 +327,7 @@
                     <Nm>creditor_name_abafgsuya</Nm>
                     <Id>
                         <OrgId>
-                            <AnyBIC>creditor_bic11</AnyBIC>
+                            <AnyBIC>credbicbic11</AnyBIC>
                             <LEI>ABCD1234WXYZ6789QW01</LEI>
                         </OrgId>
                     </Id>

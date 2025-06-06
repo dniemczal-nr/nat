@@ -49,7 +49,7 @@
                     <Nm>payer_name_abafgsuya</Nm>
                     <Id>
                         <OrgId>
-                            <AnyBIC>payer_bic8</AnyBIC>
+                            <AnyBIC>payrbic8</AnyBIC>
                         </OrgId>
                     </Id>
                     <CtctDtls>

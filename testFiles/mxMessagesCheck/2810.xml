@@ -74,7 +74,7 @@
                     <Nm>payee_name_abafgsuya</Nm>
                     <Id>
                         <OrgId>
-                            <AnyBIC>payee_bic11</AnyBIC>
+                            <AnyBIC>payebicbic11</AnyBIC>
                         </OrgId>
                     </Id>
                     <CtctDtls>

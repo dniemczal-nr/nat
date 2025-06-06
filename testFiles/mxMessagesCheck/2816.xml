@@ -17,15 +17,12 @@
                     <Nm>sender_contact_details_name_abafgsuya</Nm>
                 </CtctDtls>
             </OrgId>
-<!--            <FIId>-->
-<!--                <FinInstnId>-->
-<!--                    <BICFI>AB12CD34XYZ</BICFI>-->
-<!--                    <Nm>sender_financial_institution_name_abafgsuya</Nm>-->
-<!--                </FinInstnId>-->
-<!--                <BrnchId>-->
-<!--                    <Nm>sender_branch_name_abafgsuya</Nm>-->
-<!--                </BrnchId>-->
-<!--            </FIId>-->
+            <FIId>
+                <FinInstnId>
+                    <BICFI>sendbicbic11</BICFI>
+                    <Nm>sender_financial_institution_name_abafgsuya</Nm>
+                </FinInstnId>
+            </FIId>
         </Fr>
         <To>
             <OrgId>
@@ -34,15 +31,6 @@
                     <Nm>receiver_contact_details_name_abafgsuya</Nm>
                 </CtctDtls>
             </OrgId>
-<!--            <FIId>-->
-<!--                <BrnchId>-->
-<!--                    <Nm>receiver_branch_name_abafgsuya</Nm>-->
-<!--                </BrnchId>-->
-<!--                <FinInstnId>-->
-<!--                    <BICFI>AB12CD34XYZ</BICFI>-->
-<!--                    <Nm>receiver_financial_institution_name_abafgsuya</Nm>-->
-<!--                </FinInstnId>-->
-<!--            </FIId>-->
         </To>
         <BizMsgIdr>A</BizMsgIdr>
         <MsgDefIdr>A</MsgDefIdr>

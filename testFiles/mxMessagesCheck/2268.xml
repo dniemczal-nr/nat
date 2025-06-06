@@ -12,11 +12,11 @@
         <CharSet>UTF-8</CharSet>
         <Rltd>
             <To>
-                <OrgId>
-                    <CtctDtls>
-                        <Nm>related_receiver_contact_details_name</Nm>
-                    </CtctDtls>
-                </OrgId>
+                <FIId>
+                    <FinInstnId>
+                        <Nm>related_receiver_financial_institution_name</Nm>
+                    </FinInstnId>
+                </FIId>
             </To>
         </Rltd>
         <Fr>

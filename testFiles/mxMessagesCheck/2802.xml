@@ -310,7 +310,7 @@
                 </DbtrAgtAcct>
                 <CdtrAgt>
                     <FinInstnId>
-                        <BICFI>creditor_agent_bic11</BICFI>
+                        <BICFI>credagtbic11</BICFI>
                         <Nm>creditor_agent_name_abafgsuya</Nm>
                     </FinInstnId>
                     <BrnchId>

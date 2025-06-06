@@ -194,7 +194,7 @@
             </OrgId>
             <FIId>
                 <FinInstnId>
-                    <BICFI>receiver_bic11</BICFI>
+                    <BICFI>recvbicbic11</BICFI>
                     <ClrSysMmbId>
                         <ClrSysId>
                             <Cd>123</Cd>
