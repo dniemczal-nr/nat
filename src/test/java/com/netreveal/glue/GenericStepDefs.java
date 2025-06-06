@@ -2422,41 +2422,39 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tablepath);
     }
 
-    @When("^I click on select checkbox in table id: \"([^\"]*)\" where DOMAIN_CODE is \"([^\"]*)\"$")
-    public void iClickOnSelectCheckboxWhereDomainCodeIs(String tableId, String domainCodeValue) throws Throwable {
+    @When("^I click on select checkbox in table id: \"([^\"]*)\" where ([^\"]*) is \"([^\"]*)\"$")
+    public void iClickOnSelectCheckboxWhereColumnIs(String tableId, String columnClass, String cellValue) throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, 10);
-        String headerXpath = ".//table[@id='" + tableId + "']//thead//th";
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(headerXpath)));
+        WebElement table = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(tableId)));
 
-        List<WebElement> headers = driver.findElements(By.xpath(headerXpath));
-        int typeSubTypeColIndex = -1;
+        // Find header elements inside the table
+        List<WebElement> headers = table.findElements(By.xpath(".//thead//th"));
+        int targetColIndex = -1;
         for (int i = 0; i < headers.size(); i++) {
-            String headerText = headers.get(i).getText().trim();
-            if (headerText.equalsIgnoreCase("Type/Sub-Type")) {
-                typeSubTypeColIndex = i + 1;
+            String thClass = headers.get(i).getAttribute("class");
+            if (thClass != null && thClass.contains(columnClass)) {
+                targetColIndex = i + 1; // XPath is 1-based
                 break;
             }
         }
-        if (typeSubTypeColIndex == -1) {
-            throw new Exception("Type/Sub-Type column not found in table " + tableId);
+
+        if (targetColIndex == -1) {
+            throw new Exception("Column with class '" + columnClass + "' not found in table " + tableId);
         }
 
-        String tableXpath = ".//table[@id='" + tableId + "']/tbody/tr";
-        List<WebElement> rows = driver.findElements(By.xpath(tableXpath));
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
         for (WebElement row : rows) {
-            WebElement cell = row.findElement(By.xpath("./td[" + typeSubTypeColIndex + "]"));
+            WebElement cell = row.findElement(By.xpath("./td[" + targetColIndex + "]"));
             String cellText = cell.getText().trim();
-            if (cellText.equals(domainCodeValue)) {
-                try {
-                    WebElement checkboxTd = row.findElement(By.xpath(".//td[contains(@class, 'check')]"));
-                    checkboxTd.click();
-                    return;
-                } catch (NoSuchElementException e) {
-                    throw e;
-                }
+            if (cellText.equalsIgnoreCase(cellValue)) {
+                // Find the checkbox in the row (assuming it's the first checkbox in the row)
+                WebElement checkbox = row.findElement(By.xpath(".//input[@type='checkbox']"));
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+                return;
             }
         }
-        throw new Exception("No row found with Type/Sub-Type = " + domainCodeValue);
+
+        throw new Exception("No row found with " + columnClass + " = " + cellValue);
     }
 
     @When("^I see notification text: \"(.*)\" in : \"(.*)\"$")
