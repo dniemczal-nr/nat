@@ -2,7 +2,6 @@
 
 @VMUv8_NetRevealLoginWithSanity
 
-
 Feature: Test of accessibility of NetReveal menu items for users
 
   Background:

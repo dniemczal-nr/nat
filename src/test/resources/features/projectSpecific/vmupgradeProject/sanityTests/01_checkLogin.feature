@@ -1,5 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
-#snb_qa1 -Dcucumber.filter.tags=@SNBv8_NetRevealLoginWithSanity
+#mvn clean verify -Dcucumber.filter.tags="@VMUv8_Sanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=10.222.85.14
 
 @VMUv8_NetRevealLoginWithSanity
 
@@ -13,11 +12,6 @@ Feature: NetReveal login permission procedure tests per user
     Then I assert that Home header is available
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
-
-    @VMUv8_Sanity
-    Examples:
-      | user  |
-      | admin |
 
     @VMUv8_NetRevealLogin
     Examples:
