@@ -13,7 +13,7 @@ Feature: Test: Migrate v8 CDD scenarios Personal Customer Low Risk + High Risk C
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if score is performed properly
-    #When I am changing customer id in xml message for incrementing one in file "<messageName>"
+    When I am changing customer id in xml message for incrementing one in file "<messageName>"
     And I send xml RT messages via REST API from file "<messageName>" and store Response Info
     And I am getting high score for risk "Low" and orgunit "Metro" for risk model currently in production
     And I log into NetReveal as "<user>"
