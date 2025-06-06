@@ -1381,6 +1381,17 @@ public class DatabaseDataHandler {
                 query, "alert_identifier"));
     }
 
+    //AML
+    public void getFirstAmlAlertVisibleOnUiFromAlertHeaderTable() {
+        String alertIdentifier = "A%";
+        String query = String.format("SELECT ALERT_IDENTIFIER FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
+                + "AND VALID_FLAG='Y' AND source_system = 'SM' AND\n"
+                + "TO_CHAR(CREATED_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", alertIdentifier,
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+        scenarioDataContainer.putValue("firstInUiAmlAlert", executeSelectStatementAndGetSpecificColumnFirstValue(
+                query, "alert_identifier"));
+    }
+
     public void makeChosenAlertVisibleOnUi() {
         String query = String.format("UPDATE ALERT_HEADER SET VALID_FLAG='Y' WHERE ALERT_IDENTIFIER='%s'",
                 scenarioDataContainer.getValue("firstNotInUiAmlAlert"));

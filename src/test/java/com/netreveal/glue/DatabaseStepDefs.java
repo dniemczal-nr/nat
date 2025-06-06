@@ -239,6 +239,11 @@ public class DatabaseStepDefs {
         databaseDataHandler.getFirstAmlAlertNotVisibleOnUiFromAlertHeaderTable();
     }
 
+    @When("^I am getting first aml alert identifier which is visible on UI")
+    public void iAmGettingFirstAmlAlertIdentifierWhichIsVisibleOnUi() {
+        databaseDataHandler.getFirstAmlAlertVisibleOnUiFromAlertHeaderTable();
+    }
+
     @When("^I update first aml alert identifier to be visible on UI")
     public void iUpdateFirstAmlAlertIdentifierToBeVisibleOnUi() {
         databaseDataHandler.makeChosenAlertVisibleOnUi();

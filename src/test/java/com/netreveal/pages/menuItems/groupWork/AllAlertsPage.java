@@ -931,12 +931,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
     }
 
-    public void searchFirstAmlAlert() {
+    public void searchFirstAmlAlertPreviouslyNotVisibleOnUi() {
         resetResultView();
         clearButton.click();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
         searchAlertId.sendKeys(scenarioDataContainer.getValue("firstNotInUiAmlAlert"));
+    }
+
+    public void searchFirstAmlAlertVisibleOnUi() {
+        resetResultView();
+        clearButton.click();
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("firstInUiAmlAlert"));
     }
 
     public void searchFirstRememberedAlert() {

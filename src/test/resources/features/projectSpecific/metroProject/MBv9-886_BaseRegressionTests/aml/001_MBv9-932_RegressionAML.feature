@@ -137,6 +137,7 @@ Feature: Regression testing AML
 
     Examples:
       | date       | processName   |
+      | 2016-02-10 | AML_Profiling |
       | 2023-06-30 | AML_Profiling |
       | 2023-07-31 | AML_Profiling |
       | 2023-09-30 | AML_Profiling |
