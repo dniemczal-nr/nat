@@ -1,17 +1,12 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_089 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
-@T3Workflows
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_089
-Feature: 05 TF Alert IC Workflows - 089 - Block and Freeze L3 on Under Investigation AMLO From L1 TF alert
+@T3Workflows @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_089
+Feature: 05 TF Alert IC Workflows - 089 - Stop and Freeze L3 on Under Investigation AMLO From L1 TF alert
 
   Background:
     Given I open NetReveal Environment
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
-  Scenario: Testing Block and Freeze L3 on Under Investigation AMLO From L1 alert as admin (permissionless)
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
+  Scenario: Testing Stop and Freeze L3 on Under Investigation AMLO From L1 alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -28,25 +23,24 @@ Feature: 05 TF Alert IC Workflows - 089 - Block and Freeze L3 on Under Investiga
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Block and Freeze L3" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Stop and Freeze L3" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Confirmed as relevant |
     And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
-    Then I assert that Alert status is "Blocked and Freezed L3"
+    Then I assert that Alert status is "Stopped and Freezed L3"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment                     |
-      | Block and Freeze L3              |
+      | Stop and Freeze L3               |
       | System User                      |
       | Under Investigation AMLO From L1 |
-      | Blocked and Freezed L3           |
+      | Stopped and Freezed L3           |
       | Confirmed as relevant            |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
-  Scenario Outline: Testing Block and Freeze L3 on Under Investigation AMLO From L1 alert action with a user with sufficient permissions (permission test)
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
+  Scenario Outline: Testing Stop and Freeze L3 on Under Investigation AMLO From L1 alert action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -63,18 +57,17 @@ Feature: 05 TF Alert IC Workflows - 089 - Block and Freeze L3 on Under Investiga
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Block and Freeze L3" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Stop and Freeze L3" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
-    Then I assert that Alert status is "Blocked and Freezed L3"
+    Then I assert that Alert status is "Stopped and Freezed L3"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user                         |
+      | user                       |
       | 0100871_tf_l3_aml_function |
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
-  Scenario Outline: Checking if user without enough permissions cannot perform Block and Freeze L3 on an Under Investigation AMLO From L1 Alert (permission test, negative)
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
+  Scenario Outline: Checking if user without enough permissions cannot perform Stop and Freeze L3 on an Under Investigation AMLO From L1 Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -89,23 +82,23 @@ Feature: 05 TF Alert IC Workflows - 089 - Block and Freeze L3 on Under Investiga
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
+    And I assert that "Stop and Freeze L3" action is absent or not clickable
     And I assert that "Block and Freeze L3" action is absent or not clickable
 
     Examples:
-      | user                                      |
-      | 0100871_tf_l1_analyst_maker             |
-      | 0100871_tf_l1_analyst_checker           |
-      | 0100871_tf_l1_supervisor                |
-      | 0100871_tf_l2_fiuac_ho_maker            |
-      | 0100871_tf_l2_fiuac_ho_checker          |
-      | 0100871_tf_l1_local_aml_officer_maker   |
+      | user                                    |
+      |             0100871_tf_l1_analyst_maker |
+      |           0100871_tf_l1_analyst_checker |
+      |                0100871_tf_l1_supervisor |
+      |            0100871_tf_l2_fiuac_ho_maker |
+      |          0100871_tf_l2_fiuac_ho_checker |
+      |   0100871_tf_l1_local_aml_officer_maker |
       | 0100871_tf_l1_local_aml_officer_checker |
       | tf_first_level_control                  |
       | tf_second_level_control                 |
       | tf_third_level_control                  |
       | tf_governance_2                         |
       | tf_compliance_audit                     |
-      | 0100871_tf_compliance_audit             |
-      | 0100871_tf_qa_team                      |
-      | 0100871_tf_competence_center_manager    |
-
+      |             0100871_tf_compliance_audit |
+      |                      0100871_tf_qa_team |
+      |    0100871_tf_competence_center_manager |

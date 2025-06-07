@@ -253,6 +253,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.openFirstNotLockedAlertFaster();
     }
 
+    @When("^I select the second not locked alert on All Alerts Page$")
+    public void iSelectTheSecondNotLockedAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openSecondNotLockedAlertFaster();
+    }
+
     @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
     public void iFilterResultsByColumnWithValueOnCplRequestsScreen(String columnName, String filterValue) {
         Utils utils = new Utils();

@@ -159,6 +159,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td/child::img)]//td[contains" +
                     "(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstNotLockedAlert;
+    @FindBy(xpath = "(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td/child::img)]//td[contains" +
+                    "(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[2]")
+    private WebElement secondNotLockedAlert;
     @FindBy(xpath = "(//td[contains(@class,'ASSIGNED_TO')])[1]")
     private WebElement assignment;
     @FindBy(xpath = "//input[contains(@id,'AssignedTo')]")
@@ -618,6 +621,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             firstNotLockedAlert.click();
         } catch (Exception e) {
             utils.clickUsingJavascript(firstNotLockedAlert);
+        }
+    }
+
+    public void openSecondNotLockedAlertFaster() {
+        CommonDataHolder.getInstance().setSkipOutcome(false); // Reset skipOutcome flag
+        try {
+            secondNotLockedAlert.click();
+        } catch (Exception e) {
+            utils.clickUsingJavascript(secondNotLockedAlert);
         }
     }
 

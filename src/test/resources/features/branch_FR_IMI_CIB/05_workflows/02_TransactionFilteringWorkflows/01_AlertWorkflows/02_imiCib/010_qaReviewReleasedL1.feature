@@ -1,16 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_010 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
-@T3Workflows
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_010
+@T3Workflows @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_010
 Feature: 05 TF Alert IC Workflows - 010 - QA Review on released L1 TF alert
 
   Background:
     Given I open NetReveal Environment
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario: Testing QA Review on assigned alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -39,9 +34,7 @@ Feature: 05 TF Alert IC Workflows - 010 - QA Review on released L1 TF alert
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario Outline: Testing QA Review action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -63,8 +56,7 @@ Feature: 05 TF Alert IC Workflows - 010 - QA Review on released L1 TF alert
       | user               |
       | 0100871_tf_qa_team |
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario Outline: Checking if user without enough permissions cannot perform alert False positive on an Assigned Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
@@ -79,18 +71,18 @@ Feature: 05 TF Alert IC Workflows - 010 - QA Review on released L1 TF alert
 
     Examples:
       | user                                    |
-      | 0100871_tf_l1_analyst_maker             |
-      | 0100871_tf_l1_analyst_checker           |
-      | 0100871_tf_l1_supervisor                |
-      | 0100871_tf_l2_fiuac_ho_maker            |
-      | 0100871_tf_l2_fiuac_ho_checker          |
-      | 0100871_tf_l1_local_aml_officer_maker   |
+      |             0100871_tf_l1_analyst_maker |
+      |           0100871_tf_l1_analyst_checker |
+      |                0100871_tf_l1_supervisor |
+      |            0100871_tf_l2_fiuac_ho_maker |
+      |          0100871_tf_l2_fiuac_ho_checker |
+      |   0100871_tf_l1_local_aml_officer_maker |
       | 0100871_tf_l1_local_aml_officer_checker |
-      | 0100871_tf_l3_aml_function              |
+      |              0100871_tf_l3_aml_function |
       | tf_first_level_control                  |
       | tf_second_level_control                 |
       | tf_third_level_control                  |
       | tf_governance_2                         |
       | tf_compliance_audit                     |
-      | 0100871_tf_compliance_audit             |
-      | 0100871_tf_competence_center_manager    |
+      |             0100871_tf_compliance_audit |
+      |    0100871_tf_competence_center_manager |

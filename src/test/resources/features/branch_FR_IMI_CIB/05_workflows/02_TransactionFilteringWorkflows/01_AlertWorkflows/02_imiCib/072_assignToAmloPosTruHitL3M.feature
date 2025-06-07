@@ -29,7 +29,7 @@ Feature: 05 TF Alert IC Workflows - 072 - Assign to AMLO on a Possible True Hit 
     And I verify the reasons available
       | Further investigation required |
     And I fill the comment, reason and hit save on "Further investigation required" and Comment screen
-    Then I assert that Alert status is "Block Investigation AMLO"
+    Then I assert that Alert status is "Stop Investigation AMLO"
     And I assert TF alert is assigned by "System User"
     And I assert TF alert is assigned to "0100871TF L3 AML Function 1"
     And I assert TF alert is last updated by "System User"
@@ -38,7 +38,7 @@ Feature: 05 TF Alert IC Workflows - 072 - Assign to AMLO on a Possible True Hit 
       | Assign to AMLO                 |
       | System User                    |
       | Possible True Hit L3 (M)       |
-      | Block Investigation AMLO       |
+      | Stop Investigation AMLO       |
       | Further investigation required |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
@@ -64,7 +64,7 @@ Feature: 05 TF Alert IC Workflows - 072 - Assign to AMLO on a Possible True Hit 
     And I select key action "Assign to AMLO" on Alert Details Page TF without remembering the alert ID
     And I search for "0100871TF L3 AML Function 1" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
-    Then I assert that Alert status is "Block Investigation AMLO"
+    Then I assert that Alert status is "Stop Investigation AMLO"
 
     Examples:
       | user                       |

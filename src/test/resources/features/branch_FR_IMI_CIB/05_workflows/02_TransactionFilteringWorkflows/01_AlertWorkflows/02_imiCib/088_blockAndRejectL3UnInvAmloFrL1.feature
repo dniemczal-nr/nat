@@ -1,12 +1,12 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_088 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 @T3Workflows @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_088
-Feature: 05 TF Alert IC Workflows - 088 - Block and Reject L3 on Under Investigation AMLO From L1 TF alert
+Feature: 05 TF Alert IC Workflows - 088 - Stop and Reject L3 on Under Investigation AMLO From L1 TF alert
 
   Background:
     Given I open NetReveal Environment
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_04
-  Scenario: Testing Block and Reject L3 on Under Investigation AMLO From L1 alert as admin (permissionless)
+  Scenario: Testing Stop and Reject L3 on Under Investigation AMLO From L1 alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -23,24 +23,24 @@ Feature: 05 TF Alert IC Workflows - 088 - Block and Reject L3 on Under Investiga
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Block and Reject L3" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Stop and Reject L3" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Confirmed as relevant |
     And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
-    Then I assert that Alert status is "Blocked and Rejected L3"
+    Then I assert that Alert status is "Stopped and Rejected L3"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment                     |
-      | Block and Reject L3              |
+      | Stop and Reject L3              |
       | System User                      |
       | Under Investigation AMLO From L1 |
-      | Blocked and Rejected L3          |
+      | Stopped and Rejected L3          |
       | Confirmed as relevant            |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_04
-  Scenario Outline: Testing Block and Reject L3 on Under Investigation AMLO From L1 alert action with a user with sufficient permissions (permission test)
+  Scenario Outline: Testing Stop and Reject L3 on Under Investigation AMLO From L1 alert action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -57,9 +57,9 @@ Feature: 05 TF Alert IC Workflows - 088 - Block and Reject L3 on Under Investiga
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Block and Reject L3" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Stop and Reject L3" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
-    Then I assert that Alert status is "Blocked and Rejected L3"
+    Then I assert that Alert status is "Stopped and Rejected L3"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
@@ -67,7 +67,7 @@ Feature: 05 TF Alert IC Workflows - 088 - Block and Reject L3 on Under Investiga
       | 0100871_tf_l3_aml_function |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_04
-  Scenario Outline: Checking if user without enough permissions cannot perform Block and Reject L3 on an Under Investigation AMLO From L1 Alert (permission test, negative)
+  Scenario Outline: Checking if user without enough permissions cannot perform Stop and Reject L3 on an Under Investigation AMLO From L1 Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -82,6 +82,7 @@ Feature: 05 TF Alert IC Workflows - 088 - Block and Reject L3 on Under Investiga
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
+    And I assert that "Stop and Reject L3" action is absent or not clickable
     And I assert that "Block and Reject L3" action is absent or not clickable
 
     Examples:

@@ -30,7 +30,7 @@ Feature: 05 TF Alert IC Workflows - 002 - Assign a new TF alert
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Assigned"
     And I assert TF alert is assigned to "0100871TF L1 Analyst Maker"
-    And I assert TF alert is assigned to "System User"
+    And I assert TF alert is last updated by "System User"
     And I assert TF alert is assigned by "System User"
     And I assert audit log contains the following entries
       | Test comment         |

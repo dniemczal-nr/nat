@@ -3,7 +3,7 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_017
-Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF alert
+Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 third user a Pending TF alert
 
   Background:
     Given I open NetReveal Environment
@@ -11,7 +11,7 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
-  Scenario: Testing Assign to L1 supervisor action with an admin user (more detailed workflow test)
+  Scenario: Testing Assign to L1 third user action with an admin user (more detailed workflow test)
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -28,28 +28,28 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Assign to L1 supervisor" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Assign to L1 third user" on Alert Details Page TF without remembering the alert ID
     And I search for "0100871TF L1 Supervisor 1" user and select it in group on the Search EIM User Page
     And I verify the reasons available
-      | To be reviewed by supervisor |
-    And I fill the comment, reason and hit save on "To be reviewed by supervisor" and Comment screen
+      | To be reviewed by third user |
+    And I fill the comment, reason and hit save on "To be reviewed by third user" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert TF alert is assigned by "System User"
     And I assert TF alert is assigned to "0100871TF L1 Supervisor 1"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment                 |
-      | Assign to L1 supervisor      |
+      | Assign to L1 third user      |
       | System User                  |
       | Pending                      |
       | Under Investigation L1       |
-      | To be reviewed by supervisor |
+      | To be reviewed by third user |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
-  Scenario Outline: Testing Assign to L1 supervisor action with a user with sufficient permissions (permission test)
+  Scenario Outline: Testing Assign to L1 third user action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -66,7 +66,7 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Assign to L1 supervisor" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Assign to L1 third user" on Alert Details Page TF without remembering the alert ID
     And I search for "0100871TF L1 Supervisor 1" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation L1"
@@ -78,7 +78,7 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
-  Scenario Outline: Checking if user without enough permissions cannot perform Assign to L1 Supervisor on Pending alert
+  Scenario Outline: Checking if user without enough permissions cannot perform Assign to L1 third user on Pending alert
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -95,6 +95,7 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
     And I assert that "Assign to L1 supervisor" action is absent or not clickable
+    And I assert that "Assign to L1 third user" action is absent or not clickable
 
     Examples:
       | user                                    |

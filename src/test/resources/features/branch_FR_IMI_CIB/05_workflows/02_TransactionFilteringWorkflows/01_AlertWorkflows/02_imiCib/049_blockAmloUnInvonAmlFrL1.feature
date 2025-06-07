@@ -3,7 +3,7 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_049
-Feature: 05 TF Alert IC Workflows - 049 - Block AMLO on a Under Investigation AMLO From L1 TF alert
+Feature: 05 TF Alert IC Workflows - 049 - Stop AMLO on a Under Investigation AMLO From L1 TF alert
 
   Background:
     Given I open NetReveal Environment
@@ -11,7 +11,7 @@ Feature: 05 TF Alert IC Workflows - 049 - Block AMLO on a Under Investigation AM
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
-  Scenario: Testing Block AMLO on an Under Investigation AMLO From L1 TF alert as admin (permissionless)
+  Scenario: Testing Stop AMLO on an Under Investigation AMLO From L1 TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -28,25 +28,25 @@ Feature: 05 TF Alert IC Workflows - 049 - Block AMLO on a Under Investigation AM
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Block AMLO" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Stop AMLO" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Confirmed as relevant |
     And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
-    Then I assert that Alert status is "Blocked AMLO"
+    Then I assert that Alert status is "Stopped AMLO"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment                     |
-      | Block AMLO                       |
+      | Stop AMLO                       |
       | System User                      |
       | Under Investigation AMLO From L1 |
-      | Blocked AMLO                     |
+      | Stopped AMLO                     |
       | Confirmed as relevant            |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
-  Scenario Outline: Testing Block AMLO on an Under Investigation AMLO From L1 alert with a user with sufficient permissions (permission test)
+  Scenario Outline: Testing Stop AMLO on an Under Investigation AMLO From L1 alert with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -63,9 +63,9 @@ Feature: 05 TF Alert IC Workflows - 049 - Block AMLO on a Under Investigation AM
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Block AMLO" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Stop AMLO" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
-    Then I assert that Alert status is "Blocked AMLO"
+    Then I assert that Alert status is "Stopped AMLO"
 
     Examples:
       | user                         |
@@ -73,7 +73,7 @@ Feature: 05 TF Alert IC Workflows - 049 - Block AMLO on a Under Investigation AM
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
-  Scenario Outline: Checking if user without enough permissions cannot perform Block AMLO on a Under Investigation AMLO From L1 TF Alert (permission test, negative)
+  Scenario Outline: Checking if user without enough permissions cannot perform Stop AMLO on a Under Investigation AMLO From L1 TF Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -88,6 +88,7 @@ Feature: 05 TF Alert IC Workflows - 049 - Block AMLO on a Under Investigation AM
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
+    And I assert that "Stop AMLO" action is absent or not clickable
     And I assert that "Block AMLO" action is absent or not clickable
 
     Examples:

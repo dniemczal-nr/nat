@@ -1,16 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_035 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
-@T3Workflows
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_035
+@T3Workflows @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_035
 Feature: 05 TF Alert IC Workflows - 035 - Assign To AMLO on a Possible True Hit L3 From L1 TF alert
 
   Background:
     Given I open NetReveal Environment
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario: Testing Assign to AMLO on Possible True Hit L3 From L1 TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -34,22 +29,21 @@ Feature: 05 TF Alert IC Workflows - 035 - Assign To AMLO on a Possible True Hit 
     And I verify the reasons available
       | To be investigated |
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
-    Then I assert that Alert status is "Block Investigation AMLO From L1"
+    Then I assert that Alert status is "Stop Investigation AMLO From L1"
     And I assert TF alert is assigned by "System User" if was unassigned
     And I assert TF alert is assigned to "0100871TF L1 Local AML Officer Checker 1"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
-      | Test comment                     |
-      | Assign to AMLO                   |
-      | System User                      |
-      | Possible True Hit L3 From L1     |
-      | Block Investigation AMLO From L1 |
-      | To be investigated               |
+      | Test comment                    |
+      | Assign to AMLO                  |
+      | System User                     |
+      | Possible True Hit L3 From L1    |
+      | Stop Investigation AMLO From L1 |
+      | To be investigated              |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Testing Assign to AMLO on a Possible True Hit L3 From L1 alert with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -70,14 +64,13 @@ Feature: 05 TF Alert IC Workflows - 035 - Assign To AMLO on a Possible True Hit 
     And I select key action "Assign to AMLO" on Alert Details Page TF without remembering the alert ID
     And I search for "0100871%l AML Officer Checker 1" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
-    Then I assert that Alert status is "Block Investigation AMLO From L1"
+    Then I assert that Alert status is "Stop Investigation AMLO From L1"
 
     Examples:
       | user                                    |
       | 0100871_tf_l1_local_aml_officer_checker |
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Checking if user without enough permissions cannot Assign to AMLO a Possible True Hit L3 From L1 TF Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
@@ -97,19 +90,18 @@ Feature: 05 TF Alert IC Workflows - 035 - Assign To AMLO on a Possible True Hit 
 
     Examples:
       | user                                  |
-      | 0100871_tf_l1_analyst_maker           |
-      | 0100871_tf_l1_analyst_checker         |
-      | 0100871_tf_l1_supervisor              |
-      | 0100871_tf_l2_fiuac_ho_maker          |
-      | 0100871_tf_l2_fiuac_ho_checker        |
+      |           0100871_tf_l1_analyst_maker |
+      |         0100871_tf_l1_analyst_checker |
+      |              0100871_tf_l1_supervisor |
+      |          0100871_tf_l2_fiuac_ho_maker |
+      |        0100871_tf_l2_fiuac_ho_checker |
       | 0100871_tf_l1_local_aml_officer_maker |
-      | 0100871_tf_l3_aml_function            |
+      |            0100871_tf_l3_aml_function |
       | tf_first_level_control                |
       | tf_second_level_control               |
       | tf_third_level_control                |
       | tf_governance_2                       |
       | tf_compliance_audit                   |
-      | 0100871_tf_compliance_audit           |
-      | 0100871_tf_qa_team                    |
-      | 0100871_tf_competence_center_manager  |
-
+      |           0100871_tf_compliance_audit |
+      |                    0100871_tf_qa_team |
+      |  0100871_tf_competence_center_manager |

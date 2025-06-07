@@ -61,8 +61,8 @@ Feature: 05 TF Alert IC Workflows - 090 - Assign on any active TF alert
       |             0100871_tf_l1_analyst_maker | Assigned                          |
       |           0100871_tf_l1_analyst_checker | Pending                           |
       |                0100871_tf_l1_supervisor | Pending Review L3 (C) (FL 2)      |
-      |            0100871_tf_l2_fiuac_ho_maker | Block Investigation AMLO From L1  |
-      |          0100871_tf_l2_fiuac_ho_checker | Block Investigation L3            |
+      |            0100871_tf_l2_fiuac_ho_maker | Stop Investigation AMLO From L1  |
+      |          0100871_tf_l2_fiuac_ho_checker | Stop Investigation L3            |
       |   0100871_tf_l1_local_aml_officer_maker | Pending L3 From L1                |
       | 0100871_tf_l1_local_aml_officer_checker | Release Proposed L2 (M)           |
       |              0100871_tf_l3_aml_function | Under Investigation L1            |
@@ -87,8 +87,8 @@ Feature: 05 TF Alert IC Workflows - 090 - Assign on any active TF alert
       | 0100871_tf_l1_local_aml_officer_checker | Possible True Hit                 |
       |              0100871_tf_l3_aml_function | Possible True Hit L3 From L1      |
       |              0100871_tf_l3_aml_function | Possible True Hit L3 (M)          |
-      |              0100871_tf_l3_aml_function | Block Proposed L2 (M)             |
-      |                      0100871_tf_qa_team | Block Proposed L2 (C)             |
+      |              0100871_tf_l3_aml_function | Stop Proposed L2 (M)             |
+      |                      0100871_tf_qa_team | Stop Proposed L2 (C)             |
       |                      0100871_tf_qa_team | To Be Escalated To L3             |
       |                      0100871_tf_qa_team | Pending RFI                       |
 
@@ -111,15 +111,15 @@ Feature: 05 TF Alert IC Workflows - 090 - Assign on any active TF alert
       | Released L1 (M)             |
       | Released L2                 |
       | Released L3 (C)             |
-      | Blocked L1 (M)              |
-      | Blocked L3                  |
-      | Blocked AMLO                |
+      | Stopped L1 (M)              |
+      | Stopped L3                  |
+      | Stopped AMLO                |
       | Released AMLO               |
       | Released L3 From L1 (C)     |
       | Released L1 (S)             |
-      | Blocked and Rejected L1 (M) |
-      | Blocked and Rejected L3     |
-      | Blocked and Freezed L3      |
+      | Stopped and Rejected L1 (M) |
+      | Stopped and Rejected L3     |
+      | Stopped and Freezed L3      |
       # | Closed - Massive closure    |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05

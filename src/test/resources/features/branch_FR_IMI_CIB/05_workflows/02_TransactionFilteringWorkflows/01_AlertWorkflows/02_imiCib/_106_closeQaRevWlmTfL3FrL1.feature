@@ -1,16 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_106 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
-@T3Workflows
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_106
+@T3Workflows @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_106
 Feature: 05 TF Alert IC Workflows - 106 - Close on QA Review (WLM TF) (L3 From L1) TF alert
 
   Background:
     Given I open NetReveal Environment
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
   Scenario: Testing Close on QA Review (WLM TF) (L3 From L1) alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -44,8 +39,7 @@ Feature: 05 TF Alert IC Workflows - 106 - Close on QA Review (WLM TF) (L3 From L
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
   Scenario Outline: Testing Close on QA Review (WLM TF) (L3 From L1) alert action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -69,11 +63,10 @@ Feature: 05 TF Alert IC Workflows - 106 - Close on QA Review (WLM TF) (L3 From L
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user                 |
+      | user               |
       | 0100871_tf_qa_team |
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
   Scenario Outline: Checking if user without enough permissions cannot perform Close on an QA Review (WLM TF) (L3 From L1) Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
@@ -92,20 +85,19 @@ Feature: 05 TF Alert IC Workflows - 106 - Close on QA Review (WLM TF) (L3 From L
     And I assert that "Close" action is absent or not clickable
 
     Examples:
-      | user                                      |
-      | 0100871_tf_l1_analyst_maker             |
-      | 0100871_tf_l1_analyst_checker           |
-      | 0100871_tf_l1_supervisor                |
-      | 0100871_tf_l2_fiuac_ho_maker            |
-      | 0100871_tf_l2_fiuac_ho_checker          |
-      | 0100871_tf_l1_local_aml_officer_maker   |
+      | user                                    |
+      |             0100871_tf_l1_analyst_maker |
+      |           0100871_tf_l1_analyst_checker |
+      |                0100871_tf_l1_supervisor |
+      |            0100871_tf_l2_fiuac_ho_maker |
+      |          0100871_tf_l2_fiuac_ho_checker |
+      |   0100871_tf_l1_local_aml_officer_maker |
       | 0100871_tf_l1_local_aml_officer_checker |
-      | 0100871_tf_l3_aml_function              |
+      |              0100871_tf_l3_aml_function |
       | tf_first_level_control                  |
       | tf_second_level_control                 |
       | tf_third_level_control                  |
       | tf_governance_2                         |
       | tf_compliance_audit                     |
-      | 0100871_tf_compliance_audit             |
-      | 0100871_tf_competence_center_manager    |
-
+      |             0100871_tf_compliance_audit |
+      |    0100871_tf_competence_center_manager |

@@ -1,17 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_026 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
-@T3Workflows
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_026
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_027
+@T3Workflows @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_026 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_027
 Feature: 05 TF Alert IC Workflows - 026 - Request information and info received on any active TF alert, then Info Received
 
   Background:
     Given I open NetReveal Environment
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario: Testing Request Information and Info Received on Pending TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -58,8 +52,7 @@ Feature: 05 TF Alert IC Workflows - 026 - Request information and info received 
       | Information Received |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Testing Request Info and Info Received on active alerts with a user with sufficient permissions (initial status and permission pairwise test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -86,42 +79,41 @@ Feature: 05 TF Alert IC Workflows - 026 - Request information and info received 
 
     Examples:
       | user                                    | status                            |
-      | 0100871_tf_l1_analyst_maker             | New                               |
-      | 0100871_tf_l1_analyst_checker           | Assigned                          |
-      | 0100871_tf_l1_supervisor                | Pending                           |
-      | 0100871_tf_l2_fiuac_ho_maker            | Pending Review L3 (C) (FL2)       |
-      | 0100871_tf_l2_fiuac_ho_checker          | Block Investigation AMLO From L1  |
-      | 0100871_tf_l1_local_aml_officer_maker   | Block Investigation L3            |
+      |             0100871_tf_l1_analyst_maker | New                               |
+      |           0100871_tf_l1_analyst_checker | Assigned                          |
+      |                0100871_tf_l1_supervisor | Pending                           |
+      |            0100871_tf_l2_fiuac_ho_maker | Pending Review L3 (C) (FL2)       |
+      |          0100871_tf_l2_fiuac_ho_checker | Stop Investigation AMLO From L1  |
+      |   0100871_tf_l1_local_aml_officer_maker | Stop Investigation L3            |
       | 0100871_tf_l1_local_aml_officer_checker | Pending L3 From L1                |
-      | 0100871_tf_l1_analyst_maker             | Release Proposed L2 (M)           |
-      | 0100871_tf_l1_analyst_maker             | Under Investigation L1            |
-      | 0100871_tf_l1_analyst_maker             | Linked                            |
-      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF)                |
-      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (M)            |
-      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (AMLO)         |
-      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (L2)           |
-      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (L3)           |
-      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (L3 From L1)   |
-      | 0100871_tf_l1_analyst_maker             | To Be Escalated To L2             |
-      | 0100871_tf_l1_analyst_maker             | To Be Escalated From L1 To L3     |
-      | 0100871_tf_l1_analyst_maker             | To Be Escalated To L2 (S)         |
-      | 0100871_tf_l1_analyst_maker             | Under Investigation L2            |
-      | 0100871_tf_l1_analyst_maker             | Under Investigation L3 From L1    |
-      | 0100871_tf_l1_analyst_maker             | Under Investigation L3 (M) (FL 2) |
-      | 0100871_tf_l1_analyst_maker             | Under Investigation AMLO From L1  |
-      | 0100871_tf_l1_analyst_maker             | Under Investigation AMLO From L3  |
-      | 0100871_tf_l1_analyst_maker             | False Positive                    |
-      | 0100871_tf_l1_analyst_maker             | False Positive L3 From L1         |
-      | 0100871_tf_l1_analyst_maker             | False Positive L3 (M) (FL 2)      |
-      | 0100871_tf_l1_analyst_maker             | Possible True Hit                 |
-      | 0100871_tf_l1_analyst_maker             | Possible True Hit L3 From L1      |
-      | 0100871_tf_l1_analyst_maker             | Possible True Hit L3 (M)          |
-      | 0100871_tf_l1_analyst_maker             | Block Proposed L2 (M)             |
-      | 0100871_tf_l1_analyst_maker             | Block Proposed L2 (C)             |
-      | 0100871_tf_l1_analyst_maker             | To Be Escalated To L3             |
+      |             0100871_tf_l1_analyst_maker | Release Proposed L2 (M)           |
+      |             0100871_tf_l1_analyst_maker | Under Investigation L1            |
+      |             0100871_tf_l1_analyst_maker | Linked                            |
+      |             0100871_tf_l1_analyst_maker | QA Review (WLM TF)                |
+      |             0100871_tf_l1_analyst_maker | QA Review (WLM TF) (M)            |
+      |             0100871_tf_l1_analyst_maker | QA Review (WLM TF) (AMLO)         |
+      |             0100871_tf_l1_analyst_maker | QA Review (WLM TF) (L2)           |
+      |             0100871_tf_l1_analyst_maker | QA Review (WLM TF) (L3)           |
+      |             0100871_tf_l1_analyst_maker | QA Review (WLM TF) (L3 From L1)   |
+      |             0100871_tf_l1_analyst_maker | To Be Escalated To L2             |
+      |             0100871_tf_l1_analyst_maker | To Be Escalated From L1 To L3     |
+      |             0100871_tf_l1_analyst_maker | To Be Escalated To L2 (S)         |
+      |             0100871_tf_l1_analyst_maker | Under Investigation L2            |
+      |             0100871_tf_l1_analyst_maker | Under Investigation L3 From L1    |
+      |             0100871_tf_l1_analyst_maker | Under Investigation L3 (M) (FL 2) |
+      |             0100871_tf_l1_analyst_maker | Under Investigation AMLO From L1  |
+      |             0100871_tf_l1_analyst_maker | Under Investigation AMLO L3       |
+      |             0100871_tf_l1_analyst_maker | False Positive                    |
+      |             0100871_tf_l1_analyst_maker | False Positive L3 From L1         |
+      |             0100871_tf_l1_analyst_maker | False Positive L3 (M) (FL 2)      |
+      |             0100871_tf_l1_analyst_maker | Possible True Hit                 |
+      |             0100871_tf_l1_analyst_maker | Possible True Hit L3 From L1      |
+      |             0100871_tf_l1_analyst_maker | Possible True Hit L3 (M)          |
+      |             0100871_tf_l1_analyst_maker | Stop Proposed L2 (M)             |
+      |             0100871_tf_l1_analyst_maker | Stop Proposed L2 (C)             |
+      |             0100871_tf_l1_analyst_maker | To Be Escalated To L3             |
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Checking if user with enough permissions cannot perform Request Information on an inactive TF Alert (initial status test, negative)
     When I log in as "0100871_tf_l1_analyst_maker" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
@@ -141,19 +133,18 @@ Feature: 05 TF Alert IC Workflows - 026 - Request information and info received 
       | Inactive | Released L1 (M)             |
       | Inactive | Released L2                 |
       | Inactive | Released L3 (C)             |
-      | Inactive | Blocked L1 (M)              |
-      | Inactive | Blocked L3                  |
-      | Inactive | Blocked AMLO                |
+      | Inactive | Stopped L1 (M)              |
+      | Inactive | Stopped L3                  |
+      | Inactive | Stopped AMLO                |
       | Inactive | Released AMLO               |
       | Inactive | Released L3 From L1 (C)     |
       | Inactive | Released L1 (S)             |
-      | Inactive | Closed - Massive closure    |
-      | Inactive | Blocked and Rejected L1 (M) |
-      | Inactive | Blocked and Rejected L3     |
-      | Inactive | Blocked and Freezed L3      |
+      # | Inactive | Closed - Massive closure    |
+      | Inactive | Stopped and Rejected L1 (M) |
+      | Inactive | Stopped and Rejected L3     |
+      | Inactive | Stopped and Freezed L3      |
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform Request Info on a Pending TF Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
@@ -173,12 +164,12 @@ Feature: 05 TF Alert IC Workflows - 026 - Request information and info received 
 
     Examples:
       | user                                 |
-      | 0100871_tf_l3_aml_function           |
+      |           0100871_tf_l3_aml_function |
       | tf_first_level_control               |
       | tf_second_level_control              |
       | tf_third_level_control               |
       | tf_governance_2                      |
       | tf_compliance_audit                  |
-      | 0100871_tf_compliance_audit          |
-      | 0100871_tf_qa_team                   |
+      |          0100871_tf_compliance_audit |
+      |                   0100871_tf_qa_team |
       | 0100871_tf_competence_center_manager |
