@@ -5,12 +5,12 @@
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_16
   #  DEL-07 Chapter: 2.5.3.17
   # Can be done by NM L1 Supervisor
-Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 Supervisor on a Pending S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 third user on a Pending S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can Assign to L1 Supervisor a pending Alert (key action)
+  Scenario Outline: Checking if user with permissions can Assign to L1 third user a pending Alert (key action)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -21,23 +21,23 @@ Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 Supervisor on a Pending S&
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "Assign to L1 supervisor"
-    And I fill the comment, reason and hit save on "To be reviewed by supervisor" and Comment screen
+    And I select key action type: "Assign to L1 third user"
+    And I fill the comment, reason and hit save on "To be reviewed by third user" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<user>"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "To be reviewed by supervisor" is present on Alert Audit Log page
-    And I assert that following action: "Assign to L1 supervisor" is present on Alert Audit Log page
+    And I assert that following reason: "To be reviewed by third user" is present on Alert Audit Log page
+    And I assert that following action: "Assign to L1 third user" is present on Alert Audit Log page
 
     Examples:
       | user                            |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l1_analyst_checker_1 |
 
-  Scenario Outline: Checking if user without enough permissions cannot assign to L1 supervisor
+  Scenario Outline: Checking if user without enough permissions cannot assign to L1 third user
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -48,6 +48,7 @@ Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 Supervisor on a Pending S&
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Assign to L1 supervisor" action is absent or not clickable
+    And I assert that "Assign to L1 third user" action is absent or not clickable
 
     Examples:
       | user                            |

@@ -5,12 +5,12 @@
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_34
   #  DEL-07 Chapter: 2.5.3.35
   # Can be done by NM L3 AML Officer
-Feature: 05 SP Alert IC Workflows - 34 - Block L3 an Under Investigation L3 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 34 - Stop L3 an Under Investigation L3 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can Block L3 an Alert (key action)
+  Scenario Outline: Checking if user with permissions can Stop L3 an Alert (key action)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -21,16 +21,16 @@ Feature: 05 SP Alert IC Workflows - 34 - Block L3 an Under Investigation L3 S&P 
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "Block L3"
+    And I select key action type: "Stop L3"
     And I fill the comment, reason, flag "<flag>" and hit save on "<reason>" and Comment screen
-    Then I assert that Alert status is "Blocked L3"
+    Then I assert that Alert status is "Stopped L3"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
-    And I assert that following action: "Block L3" is present on Alert Audit Log page
+    And I assert that following action: "Stop L3" is present on Alert Audit Log page
 
     Examples:
       | user                        | lastBy                      | reason                | flag               |
@@ -49,6 +49,7 @@ Feature: 05 SP Alert IC Workflows - 34 - Block L3 an Under Investigation L3 S&P 
       | Status          | Under Investigation L3 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
+    And I assert that "Stop L3" action is absent or not clickable
     And I assert that "Block L3" action is absent or not clickable
 
     Examples:

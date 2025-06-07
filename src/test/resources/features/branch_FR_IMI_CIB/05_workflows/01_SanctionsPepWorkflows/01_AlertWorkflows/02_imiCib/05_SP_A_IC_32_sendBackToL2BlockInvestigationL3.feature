@@ -5,7 +5,7 @@
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_32
   #  DEL-07 Chapter: 2.5.3.33
   # Can be done by NM L3 AML Officer
-Feature: 05 SP Alert IC Workflows - 32 - Send back to L2 a Blocked Investigation L3 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 32 - Send back to L2 a Stopped Investigation L3 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
@@ -17,7 +17,7 @@ Feature: 05 SP Alert IC Workflows - 32 - Send back to L2 a Blocked Investigation
       | field           | value                  |
       | Alert ID        | WS%                    |
       | Active/Inactive | Active                 |
-      | Status          | Block Investigation L3 |
+      | Status          | Stop Investigation L3 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
@@ -48,7 +48,7 @@ Feature: 05 SP Alert IC Workflows - 32 - Send back to L2 a Blocked Investigation
       | field           | value                  |
       | Alert ID        | WS%                    |
       | Active/Inactive | Active                 |
-      | Status          | Block Investigation L3 |
+      | Status          | Stop Investigation L3 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Send back to L2" action is absent or not clickable

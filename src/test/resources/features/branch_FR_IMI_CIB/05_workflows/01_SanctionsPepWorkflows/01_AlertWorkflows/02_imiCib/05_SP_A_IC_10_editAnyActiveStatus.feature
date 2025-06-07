@@ -47,8 +47,8 @@ Feature: 05 SP Alert IC Workflows - 10 - Edit any active S&P alert functionality
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | To Be Escalated To L2             |
       | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | To Be Escalated To L2 (S)         |
       | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | Under Investigation L2            |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | Block Proposed L2                 |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | Block Investigation L3            |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | Stop Proposed L2                 |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | Stop Investigation L3            |
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | To Be Escalated To L3             |
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | Under Investigation L3            |
       | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | To Be Escalated From L1 To L3     |

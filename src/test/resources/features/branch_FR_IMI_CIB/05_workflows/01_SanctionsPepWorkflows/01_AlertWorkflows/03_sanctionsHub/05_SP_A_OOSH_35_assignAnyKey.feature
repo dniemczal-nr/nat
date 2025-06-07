@@ -87,6 +87,6 @@ Feature: 05 SP Alert OOSH Workflows - 35 - Assign any active S&P alert (key acti
       | 0108684_nm_l2_aml_officer_1     | Released L1            | Inactive |
       | 0108684_nm_l2_aml_officer_1     | Released L1 (S)        | Inactive |
       # | 0108684_nm_l2_aml_officer_1     | Linked - Released L2   | Inactive |
-      # | 0108684_nm_l2_aml_officer_1     | Linked - Blocked L2    | Inactive |
+      # | 0108684_nm_l2_aml_officer_1     | Linked - Stopped L2    | Inactive |
       | 0108684_nm_l2_aml_officer_1     | Released L2            | Inactive |
-      # | 0108684_nm_l2_aml_officer_1     | Blocked L2             | Inactive |
+      # | 0108684_nm_l2_aml_officer_1     | Stopped L2             | Inactive |

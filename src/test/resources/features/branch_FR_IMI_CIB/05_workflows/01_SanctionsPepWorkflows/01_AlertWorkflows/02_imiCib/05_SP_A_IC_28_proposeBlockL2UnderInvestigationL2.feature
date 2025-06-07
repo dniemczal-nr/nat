@@ -22,16 +22,16 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I hove over Key Actions button
-    And I select key action type: "Propose Block L2"
+    And I select key action type: "Propose Stop L2"
     And I fill the comment, reason, flag "<flag>" and hit save on "<reason>" and Comment screen
-    Then I assert that Alert status is "Block Proposed L2"
+    Then I assert that Alert status is "Stop Proposed L2"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
-    And I assert that following action: "Propose Block L2" is present on Alert Audit Log page
+    And I assert that following action: "Propose Stop L2" is present on Alert Audit Log page
 
     Examples:
       | user                     | lastBy                   | reason                | flag               |
@@ -50,6 +50,7 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
+    And I assert that "Propose Stop L2" action is absent or not clickable
     And I assert that "Propose Block L2" action is absent or not clickable
 
     Examples:

@@ -49,8 +49,8 @@ Feature: 05 SP Alert IC Workflows - 11 - Assign on Any active status S&P alert f
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_2     | 0100871_nm_l3_aml_officer_1     | To Be Escalated To L2             | 0100871_nm_l3_aml_officer_2     |
       | 0100871_nm_qa_team_1            | 0100871_nm_qa_team_2            | 0100871_nm_qa_team_1            | To Be Escalated To L2 (S)         | 0100871_nm_qa_team_2            |
       | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_2   | 0100871_nm_l1_analyst_maker_1   | Under Investigation L2            | 0100871_nm_l1_analyst_maker_2   |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_2 | 0100871_nm_l1_analyst_checker_1 | Block Proposed L2                 | 0100871_nm_l1_analyst_checker_2 |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_2      | 0100871_nm_l1_supervisor_1      | Block Investigation L3            | 0100871_nm_l1_supervisor_2      |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_2 | 0100871_nm_l1_analyst_checker_1 | Stop Proposed L2                 | 0100871_nm_l1_analyst_checker_2 |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_2      | 0100871_nm_l1_supervisor_1      | Stop Investigation L3            | 0100871_nm_l1_supervisor_2      |
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_2        | 0100871_nm_l2_fiuac_ho_1        | To Be Escalated To L3             | 0100871_nm_l2_fiuac_ho_2        |
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_2     | 0100871_nm_l3_aml_officer_1     | Under Investigation L3            | 0100871_nm_l3_aml_officer_2     |
       | 0100871_nm_qa_team_1            | 0100871_nm_qa_team_2            | 0100871_nm_qa_team_1            | To Be Escalated From L1 To L3     | 0100871_nm_qa_team_2            |

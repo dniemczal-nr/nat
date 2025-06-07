@@ -44,8 +44,8 @@ Feature: 05 SP Alert IC Workflows - 26 - Info received on Pending RFI S&P alert 
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | fiuactoBeEscL2       | To Be Escalated To L2             |
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | amltoBeEscL2S        | To Be Escalated To L2 (S)         |
       | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | superUInvL2          | Under Investigation L2            |
-      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | fiuacBlPropL2        | Block Proposed L2                 |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | amltoBlInvL3         | Block Investigation L3            |
+      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | fiuacBlPropL2        | Stop Proposed L2                 |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | amltoBlInvL3         | Stop Investigation L3            |
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | amltoBeEscL3         | To Be Escalated To L3             |
       | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | superUInvL3          | Under Investigation L3            |
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | fiuacescFrL1L3       | To Be Escalated From L1 To L3     |

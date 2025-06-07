@@ -5,7 +5,7 @@
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_30
   #  DEL-07 Chapter: 2.5.3.31
   # Can be done by NM L2 FIUAC HO
-Feature: 05 SP Alert IC Workflows - 30 - Assign to L3 investigator a Block Proposed L2 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 30 - Assign to L3 investigator a Stop Proposed L2 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
@@ -17,13 +17,13 @@ Feature: 05 SP Alert IC Workflows - 30 - Assign to L3 investigator a Block Propo
       | field           | value             |
       | Alert ID        | WS%               |
       | Active/Inactive | Active            |
-      | Status          | Block Proposed L2 |
+      | Status          | Stop Proposed L2 |
       | Type/Sub-Type   | Sanctions & PEP   |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign to L3 investigator"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
-    Then I assert that Alert status is "Block Investigation L3"
+    Then I assert that Alert status is "Stop Investigation L3"
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<assignedBy>"
@@ -44,7 +44,7 @@ Feature: 05 SP Alert IC Workflows - 30 - Assign to L3 investigator a Block Propo
       | field           | value             |
       | Alert ID        | WS%               |
       | Active/Inactive | Active            |
-      | Status          | Block Proposed L2 |
+      | Status          | Stop Proposed L2 |
       | Type/Sub-Type   | Sanctions & PEP   |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Assign to L3 investigator" action is absent or not clickable

@@ -3,12 +3,12 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh_17
-Feature: 05 SP Alert OOSH Workflows - 17 - Assign to L1 supervisor on a Pending S&P alert (key action)
+Feature: 05 SP Alert OOSH Workflows - 17 - Assign to L1 third user on a Pending S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Testing the Assign to L1 supervisor on a Pending alert (key action) workflow as a user that has the access to it
+  Scenario: Testing the Assign to L1 third user on a Pending alert (key action) workflow as a user that has the access to it
     When I log in as "0108684_nm_l1_local_supervisor_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -18,21 +18,21 @@ Feature: 05 SP Alert OOSH Workflows - 17 - Assign to L1 supervisor on a Pending 
       | Status          | Pending         |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
-    And I select key action type: "Assign to L1 supervisor"
+    And I select key action type: "Assign to L1 third user"
     And I search for "0108684_nm_l1_loc%sor_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
-      | To be reviewed by supervisor |
-    And I fill the comment, reason and hit save on "To be reviewed by supervisor" and Comment screen
+      | To be reviewed by third user |
+    And I fill the comment, reason and hit save on "To be reviewed by third user" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert that Alert is assigned to "0108684_nm_l1_local_supervisor_2"
     And I assert that Alert is assigned by the "0108684_nm_l1_local_supervisor_1"
     And I assert that the last updated by field is filled with "0108684_nm_l1_local_supervisor_1"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "To be reviewed by supervisor" is present on Alert Audit Log page
-    And I assert that following action: "Assign to L1 supervisor" is present on Alert Audit Log page
+    And I assert that following reason: "To be reviewed by third user" is present on Alert Audit Log page
+    And I assert that following action: "Assign to L1 third user" is present on Alert Audit Log page
 
-  Scenario Outline: Checking if user with relevant permissions can perform Assign to L1 supervisor on a Pending Alert (key action)
+  Scenario Outline: Checking if user with relevant permissions can perform Assign to L1 third user on a Pending Alert (key action)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -42,7 +42,7 @@ Feature: 05 SP Alert OOSH Workflows - 17 - Assign to L1 supervisor on a Pending 
       | Status          | Pending         |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
-    And I select key action type: "Assign to L1 supervisor"
+    And I select key action type: "Assign to L1 third user"
     And I search for "<assignToSearch>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L1"
@@ -51,7 +51,7 @@ Feature: 05 SP Alert OOSH Workflows - 17 - Assign to L1 supervisor on a Pending 
       | user                             | assignToSearch          |
       | 0108684_nm_l1_local_supervisor_1 | 0108684_nm_l1_loc%sor_2 |
 
-  Scenario Outline: Checking if user without relevant permissions cannot perform Assign to L1 supervisor on a Pending Alert (key action)
+  Scenario Outline: Checking if user without relevant permissions cannot perform Assign to L1 third user on a Pending Alert (key action)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -62,6 +62,7 @@ Feature: 05 SP Alert OOSH Workflows - 17 - Assign to L1 supervisor on a Pending 
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Assign to L1 supervisor" action is absent or not clickable
+    And I assert that "Assign to L1 third user" action is absent or not clickable
 
     Examples:
       | user                            |
