@@ -1,9 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_00_sanity_00_A -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
-@ISPT3_branch_FR_IMI_CIB_00_sanity
-@ISPT3_branch_FR_IMI_CIB_00_sanity_00_A
-
-
+@ISPT3_branch_FR_IMI_CIB_00_sanity @ISPT3_branch_FR_IMI_CIB_00_sanity_00_A
 Feature: 00 A WLM Import Internal lists
 
   Scenario Outline: Internal lists upload - necessary to build indexes
@@ -31,7 +27,7 @@ Feature: 00 A WLM Import Internal lists
       | ISF_BL_Intesa_Sanpaolo_Paris.txt                      | ISF_BL_Intesa_Sanpaolo_Paris@default                      |
       | ISO EUEMBARGO Countries.txt                           | ISO EUEMBARGO COUNTRIES@default                           |
       | ISO USEMBARGO Countries.txt                           | ISO USEMBARGO COUNTRIES@default                           |
-      | ISP NY MSD.txt                                        | ISP NY MSD@default                          |
+      | ISP NY MSD.txt                                        | ISP NY MSD@default                                        |
       | ISP WC sanctions keywords list-W1W2NY.txt             | ISP WC sanctions keywords list@default                    |
       | ISP org unit codes.txt                                | ISP org unit codes@default                                |
       | Internal List CFT.txt                                 | Internal List CFT@default                                 |
@@ -39,7 +35,6 @@ Feature: 00 A WLM Import Internal lists
       | List_of_subjetcs_with_note18.txt                      | List_of_subjects_with_Note_18@default                     |
       | Manchester_Terrorists.txt                             | Manchester_Terrorists@default                             |
       | Moodys Watchlist.txt                                  | Moodys Watchlist@default                                  |
-      # | NBU National Bank Ukraine.txt                         | NBU National Bank Ukraine@default                         |
       | NL_Terrorists.txt                                     | NL_Terrorists@default                                     |
       | Ordonnances-2017 Detections.txt                       | Ordonnances-2017@default                                  |
       | Ordonnances-2018 Detections.txt                       | Ordonnances-2018@default                                  |
@@ -56,13 +51,15 @@ Feature: 00 A WLM Import Internal lists
       | Sanction Management Rules Luxembourg Pays A and B.txt | Sanction Management Rules Luxembourg Pays A and B@default |
       | Stop Descriptor Crimea.txt                            | Stop Descriptor Crimea@default                            |
       | Stop Descriptor Donbass Republic.txt                  | Stop Descriptor Donbass Republic@default                  |
-      # | Stop descriptor Transnistria IntesaSanpolo.txt        | Stop descriptor Transnistria IntesaSanpaolo@default       |
       | Stop descriptor USD IntesaSanpa.txt                   | Stop descriptor USD IntesaSanpaolo@default                |
       | Stop descriptor all IntesaSanpa.txt                   | Stop descriptor all IntesaSanpaolo@default                |
       | Town Cuba IntesaSanpaolo.txt                          | Town Cuba IntesaSanpaolo@default                          |
       | Town EU IntesaSanpaolo.txt                            | Town EU Intesasanpaolo@default                            |
       | Town Ofac Intesasanpaolo.txt                          | Town OFAC Intesasanpaolo@default                          |
       | White List.txt                                        | White List@default                                        |
+      | White List.txt                                        | White List Madrid@default                                 |
+      # | NBU National Bank Ukraine.txt                         | NBU National Bank Ukraine@default                         |
+      # | Stop descriptor Transnistria IntesaSanpolo.txt        | Stop descriptor Transnistria IntesaSanpaolo@default       |
 #      | DowJones TF MT.txt                                    |   White List@default                                                       |
   #OLD
 #      | orgunits.txt                              | ISP org unit codes@default             |
@@ -101,7 +98,6 @@ Feature: 00 A WLM Import Internal lists
 #      | ./testFiles/ispt3/sanity/watchlists_IMICIB/Parquet Personne physique.txt                         | /opt/netreveal_batch/conf/wlm/listImport/Parquet Personne physique@default                         | ./testFiles/ispt3/sanity/watchlists_IMICIB/Parquet Personne physique.txt.flag                         |
 #      | ./testFiles/ispt3/sanity/watchlists_IMICIB/Parquet Russian List.txt                              | /opt/netreveal_batch/conf/wlm/listImport/Parquet Russian List@default                              | ./testFiles/ispt3/sanity/watchlists_IMICIB/Parquet Russian List.txt.flag                              |
 #      | ./testFiles/ispt3/sanity/watchlists_IMICIB/Sanction Management Rules Luxembourg Pays A and B.txt | /opt/netreveal_batch/conf/wlm/listImport/Sanction Management Rules Luxembourg Pays A and B@default | ./testFiles/ispt3/sanity/watchlists_IMICIB/Sanction Management Rules Luxembourg Pays A and B.txt.flag |
-
 
   @ignore
   Scenario Outline: I wait for the import state to change and assert there were no errors
