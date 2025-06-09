@@ -35,6 +35,9 @@ import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
     private Generic generic;
@@ -2864,6 +2867,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         List<WebElement> listElements = driver.findElements(By.xpath(listElementXpath + "/li/a/span"));
         extractedList = listElements.stream().map(WebElement::getText).collect(Collectors.toList());
     }
+
     @Then("I assert that I can see any button with the following XPath {string}")
     public void iAssertThatICanSeeAnyButtonWithXPath(String xpathExpression) {
         // Use the provided XPath expression to locate the button
@@ -2928,4 +2932,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 .that(isElementPresent)
                 .isTrue();
     }
+
+    @Then("I extract data from table {string} for row XPath {string} and column class {string} and store it")
+    public void extractDataFromTableForRowXPathAndColumnClassAndStoreIt(String tableName, String rowFullXPath, String columnClass) {
+        // Locate the table using its name
+        By tableXpath = By.xpath("//table[@id='" + tableName + "']");
+        WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+
+        // Locate the row using the provided full XPath expression
+        By rowXpath = By.xpath(rowFullXPath);
+        WebElement rowElement = tableElement.findElement(rowXpath);
+
+        // Locate the cell using the provided column class
+        WebElement cellElement = rowElement.findElement(By.className(columnClass));
+
+        // Extract text from the cell element
+        extractedData = cellElement.getText();
+
+        // Print the extracted data for debugging purposes
+        System.out.println("Data extracted from table '" + tableName + "', row XPath '" + rowFullXPath + "', column class '" + columnClass + "': " + extractedData);
+    }
+
 }
