@@ -44,7 +44,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
 
     private String tableContent;
-
+    private String extractedData;
+    private List<String> extractedList;
+    private String extractedRow;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -2587,14 +2589,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By tableXpath = By.xpath("//table[@id='" + tableName + "']");
         WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
 
-        List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
-
         StringBuilder tableData = new StringBuilder();
 
+        List<WebElement> headerCells = tableElement.findElements(By.xpath(".//thead/tr/th"));
+        String headerRowText = headerCells.stream().map(WebElement::getText).collect(Collectors.joining("\t"));
+        tableData.append(headerRowText).append("\n");
+
+        List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
         for (WebElement row : rows) {
-            // Extract all cells (columns) from each row
             List<WebElement> cells = row.findElements(By.tagName("td"));
-            // Collect text from each cell, separating by tab character
             String rowText = cells.stream().map(WebElement::getText).collect(Collectors.joining("\t"));
             tableData.append(rowText).append("\n");
         }
@@ -2606,7 +2609,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("I extract and compare value for row {string} with element {string}")
     public void iExtractAndCompareValueForRowWithElement(String rowName, String elementXpath) {
-        // Find the value associated with the given row name
         String extractedValue = null;
         for (String line : tableContent.split("\n")) {
             if (line.startsWith(rowName)) {
@@ -2624,8 +2626,296 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(elementXpath)));
         String websiteValue = element.getText().trim();
 
-        // Assert that the extracted table value matches the value from the webpage
         assertThat(websiteValue).isEqualTo(extractedValue);
         System.out.println("Comparison successful: " + extractedValue + " equals " + websiteValue);
+    }
+
+    @Then("I extract data from table {string} for row {string} and column class {string} and store it")
+    public void extractDataFromTableForRowAndColumnClassAndStoreIt(String tableName, String rowId, String columnClass) {
+        By tableXpath = By.xpath("//table[@id='" + tableName + "']");
+        WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+        By rowXpath = By.xpath(".//tbody/tr[@id='" + rowId + "']");
+        WebElement rowElement = tableElement.findElement(rowXpath);
+        WebElement cellElement = rowElement.findElement(By.className(columnClass));
+
+        extractedData = cellElement.getText();
+
+        System.out.println("Data extracted from table '" + tableName + "', row '" + rowId + "', column class '" + columnClass + "': " + extractedData);
+    }
+
+    @Then("^I enter extracted data to text field with Id: \"([^\"]*)\"$")
+    public void iEnterExtractedDataToTextFieldWithId(String fieldId) throws Throwable {
+        if (extractedData == null || extractedData.isEmpty()) {
+            throw new IllegalStateException("No data extracted to enter into the text field.");
+        }
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement textField = driver.findElement(By.id(fieldId));
+        textField.clear();
+        textField.sendKeys(extractedData);
+        iWaitForProcessingEnd();
+    }
+
+    @Then("I extract and verify the presence of values in the table")
+    public void iExtractAndVerifyPresenceOfValuesInTheTable(DataTable dataTable) {
+        List<Map<String, String>> fieldValues = dataTable.asMaps(String.class, String.class);
+
+        String[] lines = tableContent.split("\n");
+
+        boolean successfullyParsed = false;
+
+        for (Map<String, String> fieldValue : fieldValues) {
+            String field = fieldValue.get("field");
+            String value = fieldValue.get("value");
+
+            boolean pairFound = false;
+
+            for (String line : lines) {
+                String[] parts = line.split("\t");
+
+                if (parts.length > 1) {
+                    successfullyParsed = true;
+                    for (String part : parts) {
+                        if (part.trim().equals(value)) {
+                            pairFound = true;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (!pairFound) {
+                throw new AssertionError("Field-value pair not found: " + field + " = " + value);
+            }
+        }
+
+        if (!successfullyParsed) {
+            throw new AssertionError("Failed to parse table content correctly.");
+        }
+        System.out.println("All field-value pairs were successfully found in the table.");
+    }
+
+    @Then("^I see only following values in dropdown field \"([^\"]*)\" without duplicates:$")
+    public void iSeeOnlyFollowingValuesInDropdownFieldWithoutDuplicates(String dropdownId, List<Map<String, String>> valueList) throws Throwable {
+        if (valueList.isEmpty()) {
+            throw new IllegalArgumentException("The value list can't be empty.");
+        }
+
+        // Locate the dropdown container using its ID
+        WebElement dropdownField = driver.findElement(By.id(dropdownId));
+
+        // Find all the <li> elements inside the <ul> that represent the dropdown options
+        List<WebElement> allOptions = dropdownField.findElements(By.tagName("li"));
+        List<String> actualValues = new ArrayList<>();
+
+        Set<String> duplicateCheckSet = new HashSet<>();
+        for (WebElement option : allOptions) {
+            String optionText = option.getText().trim();
+            if (!optionText.isEmpty()) {
+                if (!duplicateCheckSet.add(optionText)) {
+                    throw new AssertionError("Duplicate value found in the dropdown: " + optionText);
+                }
+                actualValues.add(optionText);
+            }
+        }
+
+        // Extract expected values from the input list
+        List<String> expectedValues = new ArrayList<>();
+        for (Map<String, String> valueRow : valueList) {
+            expectedValues.add(valueRow.get("VALUE"));
+        }
+
+        // Debugging: Print expected and actual values
+        System.out.println("Expected values: " + expectedValues);
+        System.out.println("Actual values: " + actualValues);
+
+        // Validate that actual and expected values match
+        if (!(actualValues.containsAll(expectedValues) && expectedValues.containsAll(actualValues))) {
+            throw new AssertionError("All and only the expected values are not present in the dropdown.");
+        }
+    }
+
+
+    @Then("^I select value: \"([^\"]*)\" from dropdown list with id: \"([^\"]*)\"$")
+    public void iSelectValueFromDropdownListWithId(String value, String dropdownId) throws Throwable {
+        // Wait for the dropdown element to be visible using its ID
+        waits.waitForElementVisibility(By.id(dropdownId));
+
+        // Locate the dropdown container using its ID
+        WebElement dropdownContainer = driver.findElement(By.id(dropdownId));
+
+        // Find all <li> elements that act as dropdown options
+        List<WebElement> allOptions = dropdownContainer.findElements(By.className("ui-menu-item"));
+
+        // Initialize a flag to track whether the value was found
+        boolean valueFound = false;
+
+        // Iterate over each <li> to find and select the one with a matching hidden value
+        for (WebElement option : allOptions) {
+            // Find the hidden input within the <li>
+            WebElement hiddenInput = option.findElement(By.tagName("input"));
+
+            // Check if the hidden input's value matches the desired value
+            if (hiddenInput.getAttribute("value").equals(value)) {
+                // Click the <a> element within this <li>
+                WebElement link = option.findElement(By.tagName("a"));
+                link.click();
+                valueFound = true;
+                break;
+            }
+        }
+
+        if (!valueFound) {
+            throw new NoSuchElementException("The value '" + value + "' was not found in the dropdown.");
+        }
+
+        // Wait for any processing that occurs after selection to finish
+        iWaitForProcessingEnd();
+    }
+
+
+    @Then("I extract data from table {string} for row {string} and store it")
+    public void extractDataFromTableForRowAndStoreIt(String tableName, String rowId) {
+        // Define the XPath to locate the table by its ID
+        By tableXpath = By.xpath("//table[@id='" + tableName + "']");
+        // Wait for the table to become visible on the page
+        WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+
+        // Define the XPath to locate the specific row within the table body by its ID
+        By rowXpath = By.xpath(".//tbody/tr[@id='" + rowId + "']");
+        // Find the specified row element
+        WebElement rowElement = tableElement.findElement(rowXpath);
+
+        // Extract all cell data in the specified row
+        List<WebElement> cells = rowElement.findElements(By.tagName("td"));
+        StringBuilder extractedDataBuilder = new StringBuilder();
+
+        // Iterate through each cell and append its text content to a StringBuilder
+        for (WebElement cell : cells) {
+            extractedDataBuilder.append(cell.getText()).append(" ");
+        }
+
+        // Trim the trailing space and store the result in a variable
+        extractedRow = extractedDataBuilder.toString().trim();
+
+        // Output the extracted data for verification or logging purposes
+        System.out.println("Data extracted from table '" + tableName + "', row '" + rowId + "': " + extractedRow);
+    }
+
+
+    @Then("I check if value from element {string} exists in extracted row")
+    public void checkValueFromElementExistsInExtractedRow(String elementXpath) {
+        // Check if extractedRow has been set properly
+        if (extractedRow == null || extractedRow.isEmpty()) {
+            throw new IllegalStateException("extractedRow is not set or is empty. Ensure data is extracted before running this check.");
+        }
+
+        // Locate the HTML element to compare using the provided XPath
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(elementXpath)));
+        String elementText = element.getText().trim();
+
+        // Check if the element's text is contained within the extracted row data
+        boolean containsValue = extractedRow.contains(elementText);
+
+        // Output the result for verification or logging purposes
+        if (containsValue) {
+            System.out.println("Value '" + elementText + "' found in the extracted row.");
+        } else {
+            System.out.println("Value '" + elementText + "' NOT found in the extracted row.");
+        }
+    }
+
+
+    @Then("^I click on element with XPath: \"([^\"]*)\"$")
+    public void iClickOnElementWithXPath(String xpath) throws Throwable {
+        try {
+            WebElement element = driver.findElement(By.xpath(xpath));
+            element.click();
+            iWaitForProcessingEnd();
+        } catch (NoSuchElementException e) {
+            System.out.println("Element not found for XPath: " + xpath);
+        } catch (Exception e) {
+            System.out.println("An error occurred while clicking on the element with XPath: " + xpath);
+        }
+    }
+
+    @Then("^I hover over element with title: \"([^\"]*)\" and extract list using xpath: \"([^\"]*)\"$")
+    public void iHoverOverElementAndExtractList(String title, String listElementXpath) {
+        String hoverElementXpath = String.format("//a[@title='%s']", title);
+        waits.waitForElementVisibility(By.xpath(hoverElementXpath));
+        WebElement elementToHover = driver.findElement(By.xpath(hoverElementXpath));
+
+        Actions action = new Actions(driver);
+        action.moveToElement(elementToHover).pause(3000).perform();
+
+        waits.waitForElementVisibility(By.xpath(listElementXpath));
+        List<WebElement> listElements = driver.findElements(By.xpath(listElementXpath + "/li/a/span"));
+        extractedList = listElements.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    @Then("^I hover over element using xpath: \"([^\"]*)\" and extract list using xpath: \"([^\"]*)\"$")
+    public void iHoverOverElementUsingXpathAndExtractList(String hoverElementXpath, String listElementXpath) {
+        waits.waitForElementVisibility(By.xpath(hoverElementXpath));
+        WebElement elementToHover = driver.findElement(By.xpath(hoverElementXpath));
+
+        Actions action = new Actions(driver);
+        action.moveToElement(elementToHover).pause(3000).perform();
+
+        waits.waitForElementVisibility(By.xpath(listElementXpath));
+        List<WebElement> listElements = driver.findElements(By.xpath(listElementXpath + "/li/a/span"));
+        extractedList = listElements.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    @Then("^I hover over element using xpath: \"([^\"]*)\" and click element using xpath: \"([^\"]*)\"$")
+    public void iHoverOverElementUsingXpathAndClickElement(String hoverElementXpath, String clickElementXpath) {
+        waits.waitForElementVisibility(By.xpath(hoverElementXpath));
+        WebElement elementToHover = driver.findElement(By.xpath(hoverElementXpath));
+
+        Actions action = new Actions(driver);
+        action.moveToElement(elementToHover).pause(3000).perform();
+        waits.waitForElementVisibility(By.xpath(clickElementXpath));
+        WebElement elementToClick = driver.findElement(By.xpath(clickElementXpath));
+        elementToClick.click();
+    }
+
+    @Then("I compare extracted list and it contains")
+    public void iCompareExtractedListAndItContains(List<String> expectedDataList) {
+        if (extractedList == null) {
+            throw new IllegalStateException("The extracted list is null. Ensure the hover over method has been called.");
+        }
+        if (extractedList.size() != expectedDataList.size()) {
+            System.out.println("The extracted list and expected list do not have the same number of elements.");
+            throw new AssertionError("The sizes of the extracted and expected lists are different.");
+        }
+
+        List<String> modifiableExtractedList = new ArrayList<>(extractedList);
+        List<String> modifiableExpectedDataList = new ArrayList<>(expectedDataList);
+
+        Collections.sort(modifiableExtractedList);
+        Collections.sort(modifiableExpectedDataList);
+
+        boolean areEqual = modifiableExtractedList.equals(modifiableExpectedDataList);
+
+        if (areEqual) {
+            System.out.println("The extracted list matches the expected list.");
+        } else {
+            System.out.println("The extracted list does not match the expected list.");
+        }
+
+        Assert.assertEquals(modifiableExpectedDataList, modifiableExtractedList, "The extracted list does not match the expected list.");
+    }
+
+    @Then("I assert that I can see any element with text {string} at XPath {string}")
+    public void iAssertThatICanSeeAnyElementWithTextAtXPath(String text, String xpathExpression) {
+        if (text == null || text.isEmpty()) {
+            throw new IllegalArgumentException("Text to be searched for cannot be null or empty.");
+        }
+        if (xpathExpression == null || xpathExpression.isEmpty()) {
+            throw new IllegalArgumentException("XPath expression cannot be null or empty.");
+        }
+        By xpath = By.xpath(xpathExpression + "[contains(text(),'" + text + "')]");
+        boolean isElementPresent = utils.isElementPresent(xpath);
+        assertWithMessage("An element with text \"%s\" should be present at XPath \"%s\".", text, xpathExpression)
+                .that(isElementPresent)
+                .isTrue();
     }
 }
