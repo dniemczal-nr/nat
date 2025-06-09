@@ -16,7 +16,6 @@ Feature: [VMNRUPGRX-3267] Create/Edit/Remove World check List Filters
     Then I open menu item: "Watchlist Manager->Lists->Worldcheck"
     #And I click element by text: "List Name"
     Then I enter value: "worldcheck" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
-  And I click on
     Examples:
       | user  |
       |test_lpe_risksysmgr |
