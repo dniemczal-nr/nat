@@ -31,7 +31,7 @@ Feature: 00 A WLM Import Internal lists
       | ISF_BL_Intesa_Sanpaolo_Paris.txt                      | ISF_BL_Intesa_Sanpaolo_Paris@default                      |
       | ISO EUEMBARGO Countries.txt                           | ISO EUEMBARGO COUNTRIES@default                           |
       | ISO USEMBARGO Countries.txt                           | ISO USEMBARGO COUNTRIES@default                           |
-      | ISP NY MSD.txt                                        | ISP NY MSD internal list@default                          |
+      | ISP NY MSD.txt                                        | ISP NY MSD@default                          |
       | ISP WC sanctions keywords list-W1W2NY.txt             | ISP WC sanctions keywords list@default                    |
       | ISP org unit codes.txt                                | ISP org unit codes@default                                |
       | Internal List CFT.txt                                 | Internal List CFT@default                                 |
