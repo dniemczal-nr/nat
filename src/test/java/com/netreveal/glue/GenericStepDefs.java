@@ -2587,23 +2587,32 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("I get table with name {string} and store in TABLE_CONTENT")
     public void iGetTableWithNameAndStoreInTableContent(String tableName) {
         By tableXpath = By.xpath("//table[@id='" + tableName + "']");
-        WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
-
+        By nextButtonCriteria = By.xpath("//a[contains(@class, 'btn-toolNext') and @aria-label='Go To Next Page']");
         StringBuilder tableData = new StringBuilder();
 
-        List<WebElement> headerCells = tableElement.findElements(By.xpath(".//thead/tr/th"));
-        String headerRowText = headerCells.stream().map(WebElement::getText).collect(Collectors.joining("\t"));
-        tableData.append(headerRowText).append("\n");
+        while (true) {
+            WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
 
-        List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
-        for (WebElement row : rows) {
-            List<WebElement> cells = row.findElements(By.tagName("td"));
-            String rowText = cells.stream().map(WebElement::getText).collect(Collectors.joining("\t"));
-            tableData.append(rowText).append("\n");
+            if (tableData.length() == 0) {
+                List<WebElement> headerCells = tableElement.findElements(By.xpath(".//thead/tr/th"));
+                String headerRowText = headerCells.stream().map(WebElement::getText).collect(Collectors.joining("\t"));
+                tableData.append(headerRowText).append("\n");
+            }
+
+            List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
+            for (WebElement row : rows) {
+                List<WebElement> cells = row.findElements(By.tagName("td"));
+                String rowText = cells.stream().map(WebElement::getText).collect(Collectors.joining("\t"));
+                tableData.append(rowText).append("\n");
+            }
+            List<WebElement> nextButtons = driver.findElements(nextButtonCriteria);
+            if (nextButtons.isEmpty() || !nextButtons.get(0).isDisplayed()) {
+                break;
+            }
+            nextButtons.get(0).click();
+            wait.until(ExpectedConditions.stalenessOf(tableElement));
         }
-
         tableContent = tableData.toString();
-
         System.out.println("Extracted TABLE_CONTENT:\n" + tableContent);
     }
 
@@ -2692,6 +2701,44 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Failed to parse table content correctly.");
         }
         System.out.println("All field-value pairs were successfully found in the table.");
+    }
+
+    @Then("I extract and verify the absence of values in the table")
+    public void iExtractAndVerifyAbsenceOfValuesInTheTable(DataTable dataTable) {
+        List<Map<String, String>> fieldValues = dataTable.asMaps(String.class, String.class);
+
+        String[] lines = tableContent.split("\n");
+
+        boolean successfullyParsed = false;
+
+        for (Map<String, String> fieldValue : fieldValues) {
+            String field = fieldValue.get("field");
+            String value = fieldValue.get("value");
+
+            boolean pairFound = false;
+
+            for (String line : lines) {
+                String[] parts = line.split("\t");
+
+                if (parts.length > 1) {
+                    successfullyParsed = true;
+                    for (String part : parts) {
+                        if (part.trim().equals(value)) {
+                            pairFound = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (pairFound) {
+                throw new AssertionError("Unexpected field-value pair found: " + field + " = " + value);
+            }
+        }
+
+        if (!successfullyParsed) {
+            throw new AssertionError("Failed to parse table content correctly.");
+        }
+        System.out.println("All specified field-value pairs were successfully verified as absent in the table.");
     }
 
     @Then("^I see only following values in dropdown field \"([^\"]*)\" without duplicates:$")
@@ -2917,5 +2964,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertWithMessage("An element with text \"%s\" should be present at XPath \"%s\".", text, xpathExpression)
                 .that(isElementPresent)
                 .isTrue();
+    }
+
+    @Then("I get table with name {string} and check if provided columns exists")
+    public void iGetTableWithNameAndCheckIfProvidedColumnsExists(String tableName, DataTable columnsTable) {
+        By tableXpath = By.xpath("//table[@id='" + tableName + "']");
+        WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+
+        List<WebElement> headerCells = tableElement.findElements(By.xpath(".//thead/tr/th"));
+        List<String> actualHeaders = headerCells.stream().map(WebElement::getText).collect(Collectors.toList());
+
+        List<String> expectedColumns = columnsTable.asList(String.class);
+        for (String expectedColumn : expectedColumns) {
+            if (!actualHeaders.contains(expectedColumn)) {
+                throw new AssertionError("Expected column not found in table headers: " + expectedColumn);
+            }
+        }
+        System.out.println("All provided columns were found in the table headers.");
     }
 }
