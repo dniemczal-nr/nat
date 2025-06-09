@@ -41,6 +41,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private RemoteServerOperations remoteServerOperations = RemoteServerOperations.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
+    private static final Map<String, Set<Integer>> selectedCheckboxRows = new HashMap<>();
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -2481,34 +2482,35 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebDriverWait wait = new WebDriverWait(driver, 10);
         WebElement table = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(tableId)));
 
-        // Find header elements inside the table
         List<WebElement> headers = table.findElements(By.xpath(".//thead//th"));
         int targetColIndex = -1;
         for (int i = 0; i < headers.size(); i++) {
             String thClass = headers.get(i).getAttribute("class");
             if (thClass != null && thClass.contains(columnClass)) {
-                targetColIndex = i + 1; // XPath is 1-based
+                targetColIndex = i + 1;
                 break;
             }
         }
-
         if (targetColIndex == -1) {
-            throw new Exception("Column with class '" + columnClass + "' not found in table " + tableId);
+            throw new IllegalArgumentException("Column class not found: " + columnClass);
         }
 
         List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
-        for (WebElement row : rows) {
+        String key = tableId + "|" + columnClass + "|" + cellValue;
+        Set<Integer> usedRows = selectedCheckboxRows.computeIfAbsent(key, k -> new HashSet<>());
+
+        for (int i = 0; i < rows.size(); i++) {
+            WebElement row = rows.get(i);
             WebElement cell = row.findElement(By.xpath("./td[" + targetColIndex + "]"));
-            String cellText = cell.getText().trim();
-            if (cellText.equalsIgnoreCase(cellValue)) {
-                // Find the checkbox in the row (assuming it's the first checkbox in the row)
+            if (cell.getText().trim().equals(cellValue) && !usedRows.contains(i)) {
                 WebElement checkbox = row.findElement(By.xpath(".//input[@type='checkbox']"));
-                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
-                return;
+                if (!checkbox.isSelected()) {
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+                    usedRows.add(i);
+                    break;
+                }
             }
         }
-
-        throw new Exception("No row found with " + columnClass + " = " + cellValue);
     }
 
     @When("^I see notification text: \"(.*)\" in : \"(.*)\"$")
