@@ -4,7 +4,6 @@
 @wlm_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-1378] - WLM View is defaulting results to Sanctions & PEP
 
   Background:
