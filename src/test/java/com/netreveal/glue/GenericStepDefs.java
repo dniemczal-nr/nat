@@ -1822,6 +1822,34 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I see the following values in field-value pairs in table with id \"([^\"]*)\"$")
+    public void iSeeTheFollowingValuesInFieldValuePairsInTableWithId(String tableId, DataTable dataTable) {
+        WebElement table = driver.findElement(By.id(tableId));
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
+
+        List<Map.Entry<String, String>> actualPairs = new ArrayList<>();
+        for (WebElement row : rows) {
+            String key = row.findElement(By.xpath("./td[1]")).getText().trim();
+            String value = row.findElement(By.xpath("./td[2]")).getText().trim();
+            actualPairs.add(new AbstractMap.SimpleEntry<>(key, value));
+        }
+
+        List<Map.Entry<String, String>> expectedPairs = new ArrayList<>();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> pair : expected) {
+            expectedPairs.add(new AbstractMap.SimpleEntry<>(pair.get("Expected Key"), pair.get("Expected Value")));
+        }
+
+        Comparator<Map.Entry<String, String>> comparator = Comparator
+                .comparing(Map.Entry<String, String>::getKey)
+                .thenComparing(Map.Entry<String, String>::getValue);
+
+        actualPairs.sort(comparator);
+        expectedPairs.sort(comparator);
+
+        assertEquals("Table content does not exactly match expected pairs.", expectedPairs, actualPairs);
+    }
+
     @Then("^I see the following values in field-value pairs in Lists section$")
     public void iSeeFollowingValuesInPairsForListsSection(List<Map<String, String>> expectedPairs) {
         String cssSelector = "td.mainScreenTableCell[data-section-index='0']";
