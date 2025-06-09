@@ -2922,8 +2922,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickOnSortingButton() {
-        waits.waitForElementToBeClickable(sortingButton);
-        sortingButton.click();
+        waits.waitForElementToBeClickableAndClick(sortingButton);
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     public void selectOutcomeInOutcomeWindow(String outcome) {
