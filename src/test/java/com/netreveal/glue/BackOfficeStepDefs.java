@@ -792,6 +792,12 @@ public class BackOfficeStepDefs {
         assertThat(customerDetailsPage.isAlertTypePresentInAlertsTab(alertType)).isFalse();
     }
 
+    @Then("^I assert that there is alert type \"(.*)\" in Alerts tab on Customer Details Page$")
+    public void iAssertThatThereIsAlertTypeInAlertsTabOnCustomerDetailsPage(String alertType) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isAlertTypePresentInAlertsTab(alertType)).isTrue();
+    }
+
     @Then("^I assert that remembered alert description is present on Customer Details Page$")
     public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();

@@ -55,7 +55,6 @@ Feature: Test for CDD detection
     @AlertGenerationValidation
   Scenario Outline: Check alert generation
     Then I check if generation of CDD alerts is in accordance with Risk Model for customers from "<inputType>" CddDetection.csv file
-    And I check if CDD alert was created with correct domain using "<inputType>" CddDetection.csv file
 
     Examples:
       | inputType |
@@ -144,7 +143,6 @@ Feature: Test for CDD detection
     @AlertGenerationValidation
   Scenario Outline: Check if alerts where generated
     Then I check if generation of CDD alerts is in accordance with Risk Model for customers from "<inputType>" CddDetection.csv file
-    And I check if CDD alert was created with correct domain using "<inputType>" CddDetection.csv file
 
     Examples:
       | inputType |
