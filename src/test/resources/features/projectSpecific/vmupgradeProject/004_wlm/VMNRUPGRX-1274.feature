@@ -37,9 +37,13 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     Then I assert that I can see any button with the following XPath "/html/body/table/tbody/tr/td/div/div[2]/div/div/div[3]/div/div[3]/a[1]"
     Then I assert that I can see any button with the following XPath "/html/body/table/tbody/tr/td/div/div[2]/div/div/div[3]/div/div[2]/a"
     Then I click button with label: "Cancel"
-    Then I am on WLM Alert Details Page
+    Then I assert that I can see any element with the following texts
+      | WLM Sanctions and PEP Alert |
     Then I assert that Alert status is "WLM IET Disproved"
-
+    And I click element by id: "VMWLM_BatchAlertDetails_Section_EimInt_v47tab"
+    Then I see text: "" in : "VMWLM_BatchAlertDetails_Section_EimInt_v47__WLM_assignedToName_v47"
+    Then I see text: "" in : "VMWLM_BatchAlertDetails_Section_EimInt_v47__WLM_assignedBy_Name_v47"
+    Then I see text: "<user>" in : "VMWLM_BatchAlertDetails_Section_EimInt_v47__WLM_Alert_LastUpdatedBy_v47"
 
 
 
