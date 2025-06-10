@@ -42,7 +42,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private RemoteServerOperations remoteServerOperations = RemoteServerOperations.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
-
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private String tableContent;
     private String extractedData;
     private List<String> extractedList;
@@ -2981,5 +2981,31 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
         System.out.println("All provided columns were found in the table headers.");
+    }
+
+    @Then("I get the Alert ID from the first Alert on the All Alerts Page")
+    public void getAlertIdFromFirstAlert() {
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        By processingTableLocator = By.xpath(".//div[contains(@class, 'dataTables_processing')]");
+        By firstNotLockedAlertLocator = By.xpath("(//td[contains(@class,'ALERT_IDENTIFIER')]"
+                + "[not(preceding-sibling::td[@class=' ROW_LOCK']/img)]//a)[1]");
+
+        WebDriverWait wait = new WebDriverWait(driver, 5);  // Adjust the timeout as needed
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(processingTableLocator));
+
+        WebElement firstNotLockedAlert = wait.until(ExpectedConditions.visibilityOfElementLocated(firstNotLockedAlertLocator));
+        String alertId = firstNotLockedAlert.getText();
+
+        scenarioDataContainer.putValue("alertId", alertId);
+    }
+
+    @Then("^I enter remembered value into field with id \"([^\"]*)\"$")
+    public void enterRememberedValueIntoFieldWithId(String fieldId) {
+        String alertId = scenarioDataContainer.getValue("alertId");
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
+        inputField.clear();
+
+        inputField.sendKeys(alertId);
     }
 }
