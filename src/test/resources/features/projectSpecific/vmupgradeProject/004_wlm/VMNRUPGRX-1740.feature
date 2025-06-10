@@ -25,4 +25,4 @@ Feature: [VMNRUPGRX-1740] - All Screening Batches >> Batch Report hyperlink - No
     Examples:
       | user            |
       | test_lpe_inv    |
-      #| test_lpe_snrinv |
+      | test_lpe_snrinv |
