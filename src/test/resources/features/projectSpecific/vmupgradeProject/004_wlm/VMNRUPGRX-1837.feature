@@ -34,7 +34,7 @@ Feature: [VMNRUPGRX-1837] - Fields should be in uppercase under Subject Details 
     When I select the first not locked Wlm Alert on the All Alerts Page
     And I click on element with XPath: "//*[@id='sort3623_HeaderRow']/th[5]"
     And I click button with label: "Sort"
-    Then I click on element with XPath: "//*[@id='correlation.WLM_MatchSummary_Link_Limited_v47.WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47row0']"
+    And I click on element with XPath: "//*[@id='correlation.WLM_MatchSummary_Link_Limited_v47.WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47row0']"
     Then I see value: "Date of Birth" in element with xpath: "//*[@id='sectionContent-section3724']/table/tbody/tr[4]/td/span[1]/label"
     Then I see value: "Registered Number" in element with xpath: "//*[@id='sectionContent-section3724']/table/tbody/tr[7]/td/span[1]/label"
     And I logout
