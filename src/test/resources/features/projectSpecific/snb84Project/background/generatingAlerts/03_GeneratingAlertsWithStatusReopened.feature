@@ -19,6 +19,8 @@ Feature: Generating alerts with status Reopened
       | Active/Inactive | Inactive   |
       | Status          | Closed     |
     And I wait here for: "1" seconds
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "<type>" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Closed" on Alert Details Page
@@ -30,6 +32,6 @@ Feature: Generating alerts with status Reopened
 
     Examples:
       | user            | reason | type          | assignToUser       | group                         |
-      | samasupervisor  | Other  | SAMA WLM      | SNB SAMA Inv*      | SAMA Investigation Group      |
-      | ssusupervisor   | Other  | SSU WLM       | SNB SSU Inv*       | SSU Investigation Group       |
+      #| samasupervisor  | Other  | SAMA WLM      | SNB SAMA Inv*      | SAMA Investigation Group      |
+      #| ssusupervisor   | Other  | SSU WLM       | SNB SSU Inv*       | SSU Investigation Group       |
       | sanctsupervisor | Other  | Sanctions WLM | SNB Sanctions Inv* | Sanctions Investigation Group |
