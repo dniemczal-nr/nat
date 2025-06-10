@@ -32,8 +32,7 @@ import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -3041,6 +3040,41 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         // Print the extracted data for debugging purposes
         System.out.println("Data extracted from table '" + tableName + "', row XPath '" + rowFullXPath + "', column class '" + columnClass + "': " + extractedData);
+    }
+
+    @Then("I assert table with name {string} has at least one row")
+    public void iAssertTableWithNameHasAtLeastOneRow(String tableName) {
+        By tableXpath = By.xpath("//table[@id='" + tableName + "']");
+        By nextButtonCriteria = By.xpath("//a[contains(@class, 'btn-toolNext') and @aria-label='Go To Next Page']");
+
+        // Wait for the table to be visible
+        WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+
+        long endTime = System.currentTimeMillis() + 10000; // 10 seconds timeout
+        List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
+
+        while (rows.isEmpty() && System.currentTimeMillis() < endTime) {
+            // Try to paginate if next button is present & displayed
+            List<WebElement> nextButtons = driver.findElements(nextButtonCriteria);
+            if (!nextButtons.isEmpty() && nextButtons.get(0).isDisplayed()) {
+                nextButtons.get(0).click();
+                wait.until(ExpectedConditions.stalenessOf(tableElement)); // Wait for table to refresh
+                tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+                rows = tableElement.findElements(By.xpath(".//tbody/tr"));
+            } else {
+                // No more pages -- wait a bit and retry (maybe data is loading)
+                try {
+                    Thread.sleep(1000); // Sleep 1s before retrying
+                } catch (InterruptedException e) {
+                    // Restore interrupted status
+                    Thread.currentThread().interrupt();
+                }
+                // Re-fetch rows in the (possibly same) table
+                rows = tableElement.findElements(By.xpath(".//tbody/tr"));
+            }
+        }
+
+        assertFalse("Expected at least one data row in the table, but found none after waiting 10 seconds.", rows.isEmpty());
     }
 
 }
