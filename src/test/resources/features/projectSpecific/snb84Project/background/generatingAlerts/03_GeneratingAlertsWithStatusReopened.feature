@@ -19,7 +19,8 @@ Feature: Generating alerts with status Reopened
       | Active/Inactive | Inactive   |
       | Status          | Closed     |
     And I wait here for: "1" seconds
-    And I enter value: "<type>" to filter field: "Type/Sub-Type"
+    And I select value: "<type>" from dropdown list with name: "DOMAIN_ID"
+    #And I enter value: "<type>" to filter field: "Type/Sub-Type"
     #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     #And I enter value: "<type>" to filter field: "Type/Sub-Type"
