@@ -295,6 +295,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.openFirstNotLockedAlertedTransactionAlert();
     }
 
+    @When("^I select Transaction on Alerted RT Transactions with RBI OrgUnt$")
+    public void iSelectTransactionNnAlertedRtTransactionsWithRbiOrgUnt() throws InterruptedException {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstRBIAlertedTransactionAlert();
+    }
+
     @When("^I select the first Main Customer link of alert on All Alerts Page$")
     public void iSelectTheFirstMainCustomerLinkOfAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();

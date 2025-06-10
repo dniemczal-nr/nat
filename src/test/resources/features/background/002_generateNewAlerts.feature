@@ -38,6 +38,7 @@ Feature: QA Data - Generate Alerts
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
+      | rbi-admin | Hans Bring Meflammenwerfer     |
 
 
   @GenerateTfAlerts

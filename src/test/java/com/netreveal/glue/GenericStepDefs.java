@@ -12,15 +12,16 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.io.IOException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
@@ -46,6 +47,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
+    public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+
+    @FindBy(xpath = "//a[contains(@id,'Next')] | //a[@type='button']/span[contains(text(),'Save')]")
+    private WebElement nextButton;
+
+    @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
+    protected WebElement processingTable;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -1174,6 +1182,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click on checkbox with id: \"([^\"]*)\"$")
+    public void iClickOnCheckBoxWithId(String id) throws Throwable {
+        String xpath = "//input[contains(@id,'" + id + "')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", element);
+        iWaitForProcessingEnd();
+    }
+
     @When("^I click on Worldcheck box")
     public void iClickOnWorldcheckBox() throws Throwable {
         String xpath = "//span[contains(@class,'pairRight fieldspan_WLMRB_Worldcheck_E')]/label";
@@ -1186,6 +1204,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = "//span[contains(@class,'pairRight fieldspan_sys_wlm_field_import_config_importNow ')]/input[contains(@id,'checkbox_sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_import_config_importNow')]";
         new Actions(driver).moveToElement(driver.findElement(By.xpath(xpath)), 1, 1).click().perform();
         iWaitForProcessingEnd();
+    }
+
+    @When("^I attach batch file \"([^\"]*)\" on Batch Processing Page$")
+    public void iAttachBatchOnBatchProcessingPage(String fileName) throws IOException {
+        fillRequiredToAttachFileFields(fileName);
     }
 
     @When("^I click on Rebuild all indexes in model box")
@@ -2739,5 +2762,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iAssertThatICanSeeAnyElementWithText(String text) {
         By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
         assertThat(utils.isElementPresent(xpath)).isTrue();
+    }
+
+    public void clickNext() {
+        waits.waitForElementToBeClickableAndClick(nextButton);
+    }
+
+    public void fillRequiredToAttachFileFields(String fileName) throws IOException {
+        waits.waitForProcessingToFinish(processingTable);
+        File file = new File("./testFiles/Batch" + File.separator + fileName);
+        String absolutePath = file.getAbsolutePath();
+        WebElement fileInput  = driver.findElement(By.xpath("//input[@id='sectionBatchProcessing_input__sys_wlm_field_entirefilepath']"));
+        fileInput.sendKeys(absolutePath);
     }
 }
