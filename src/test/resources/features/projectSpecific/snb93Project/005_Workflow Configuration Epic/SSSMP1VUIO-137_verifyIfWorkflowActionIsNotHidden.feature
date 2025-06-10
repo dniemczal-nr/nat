@@ -4,40 +4,218 @@
 
 
 @Background
-# Yaro and Radek turning off as config not yet implemented
 #@snb_apps_93
 @SSSMP1VUIO-137
-#@snb_apps_93_1.1.0
+#@snb_apps_93_1.6.0
 
-Feature: SSSMP1VUIO-137-Confirm if the workflow action is not hidden
+Feature: SSSMP1VUIO-137-Confirm if the workflow actions are in proper state hidden/not hidden
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify if WorkflowAction is Not Hidden
+#OOTB actions that needs to be hidden, because they are not mentioned in the specification
+  Scenario Outline: Verify if WorkflowAction is Hidden
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Workflow Configurator->Workflows"
-    And I enter value: "<Code>" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I enter value: "A_WLM_WL_549E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
     And I click button with label: "Filter"
     And I wait for end of the processing
-    And I check if Workflow Action Name Hidden Attribute is marked as: "<Hidden>"
-
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_551E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_543E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_489E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_503E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_529E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_492E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_552E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_550E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_522E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_521E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_527E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_505E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_502E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_493E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
     Examples:
-      | users | Code          | Hidden |
-      | admin | A_WLM_WL_533E | N      |
-      | admin | A_WLM_WL_533E | N      |
-      | admin | A_WLM_WL_486E | N      |
-      | admin | A_WLM_WL_604E | N      |
-      | admin | A_WLM_WL_603E | N      |
-      | admin | A_WLM_WL_525E | N      |
-      | admin | A_WLM_WL_602E | N      |
-      | admin | A_WLM_WL_530E | N      |
-      | admin | A_WLM_WL_544E | N      |
-      | admin | A_WLM_WL_548E | N      |
-      | admin | A_WLM_WL_553E | N      |
-      | admin | A_WLM_WL_491E | N      |
-      | admin | A_WLM_WL_605E | N      |
-      | admin | A_WLM_WL_601E | N      |
-      | admin | A_WLM_WL_531E | N      |
+      | users |
+      | admin |
+#OOTB actions that are related with cases (which we not support right now)
+  Scenario Outline: Verify if WorkflowAction is Hidden
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Workflow Configurator->Workflows"
+    And I enter value: "A_WLM_WL_510E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_513E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_518E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_508E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_519E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_516E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_515E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_517E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_511E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_512E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Examples:
+      | users |
+      | admin |
 
+#OOTB Mass Actions - which we do not support right now
+  Scenario Outline: Verify if WorkflowAction is Hidden
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Workflow Configurator->Workflows"
+    And I enter value: "A_WLM_WL_534E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_545E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_509E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_526E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_717" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_506E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_514E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_532E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_523E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I enter value: "A_WLM_WL_520E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Examples:
+      | users |
+      | admin |
+
+#Actions used by SNB - that should be left unhidden
+  Scenario Outline: Verify if WorkflowAction is NOT Hidden
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Workflow Configurator->Workflows"
+    And I enter value: "A_WLM_WL_533E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "N"
+    Then I enter value: "A_WLM_WL_486E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "N"
+    Then I enter value: "A_SNB_WLM_AL_04U" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "N"
+    Then I enter value: "A_WLM_WL_525E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "N"
+    Then I enter value: "A_SNB_WLM_AL_02U" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "N"
+    Then I enter value: "A_WLM_WL_544E" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "N"
+    Then I enter value: "A_SNB_WLM_AL_08U" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "N"
+    Then I enter value: "A_SNB_WLM_AL_01U" to text field with Id: "sys_workflow_element_filter__sys_workflow_element_code_field"
+    And I click button with label: "Filter"
+    And I wait for end of the processing
+    And I check if Workflow Action Name Hidden Attribute is marked as: "N"
+    Examples:
+      | users |
+      | admin |
