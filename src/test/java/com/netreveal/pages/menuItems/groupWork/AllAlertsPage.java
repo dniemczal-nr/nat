@@ -1069,11 +1069,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue("alertId", alertId);
     }
 
-    public void getFirstAvailableAlertId() {
+    public String getFirstAvailableAlertId() {
         resetResultView();
         waits.waitForProcessingToFinish(processingTable);
-        String alertId = firstAvailableAlert.getText();
-        scenarioDataContainer.putValue("alertId", alertId);
+        String firstAlertId = firstAvailableAlert.getText();
+        scenarioDataContainer.putValue("FIRST_ALERT_ID", firstAlertId);
+        return firstAlertId;
+    }
+
+    public String getSecondAvailableAlertId() {
+        resetResultView();
+        waits.waitForProcessingToFinish(processingTable);
+        String secondAlertId = secondAvailableAlert.getText();
+        scenarioDataContainer.putValue("SECOND_ALERT_ID", secondAlertId);
+        return secondAlertId;
     }
 
     public String getAssignment() {
@@ -1141,14 +1150,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         resetResultView();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
-        searchAlertId.sendKeys(scenarioDataContainer.getValue("firstAvailableNotLockedAlertId"));
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("FIRST_ALERT_ID"));
     }
 
     public void searchSecondRememberedAlert() {
         resetResultView();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
-        searchAlertId.sendKeys(scenarioDataContainer.getValue("secondAvailableNotLockedAlertId"));
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("SECOND_ALERT_ID"));
     }
 
     public void clickSendEmailIcon() {
