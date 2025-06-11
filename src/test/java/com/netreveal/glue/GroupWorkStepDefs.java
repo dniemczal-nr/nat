@@ -334,9 +334,17 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I will remember First Available Alert Id on All Alerts Page$")
-    public void iwillRememberFirstAvailableAlertIdOnAllAlertsPage() {
+    public void iWillRememberFirstAvailableAlertIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.getFirstAvailableAlertId();
+        String firstAlertId = allAlertsPage.getFirstAvailableAlertId();
+        ScenarioDataContainer.getInstance().putValue("FIRST_ALERT_ID", firstAlertId);
+    }
+
+    @When("^I will remember Second Available Alert Id on All Alerts Page$")
+    public void iWillRememberSecondAvailableAlertIdOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String secondAlertId = allAlertsPage.getSecondAvailableAlertId();
+        ScenarioDataContainer.getInstance().putValue("SECOND_ALERT_ID", secondAlertId);
     }
 
     @When("^I select the first not locked alert on All Alerts Page$")
