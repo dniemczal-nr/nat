@@ -235,6 +235,11 @@ public class RealtimeStepDefs {
         FileWriterSupport.write(arg0, response);
     }
 
+    @When("^I save the response which can be empty to file \"(.*)\"$")
+    public void iSaveTheEmptyResponseToFile(String filePath) {
+        FileWriterSupport.write(filePath, response == null ? "" : response);
+    }
+
     @When("^I clear the message queue \"(.*)\"$")
     public void iClearTheMessageQueue(String queue) {
         try {
@@ -325,8 +330,8 @@ public class RealtimeStepDefs {
         }
     }
 
-    @When("^I check the Id tag in the response file \"(.*)\" for unexpected second response$")
-    public void iCheckTheIdTagForUnexpectedSecondResponse(String responseFile) {
+    @When("^I check the Id tag in the response file \"([^\"]*)\" should not be \"([^\"]*)\" for unexpected second response$")
+    public void iCheckTheIdTagForUnexpectedSecondResponseNew(String responseFile, String forbiddenId) {
         String xmlContent = FileReaderSupport.read(responseFile);
 
         Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>", Pattern.DOTALL);
@@ -340,12 +345,11 @@ public class RealtimeStepDefs {
             return;
         }
 
-        if ("SSSMP1VUIO-1253_tstmsg003".equals(id)) {
+        if (forbiddenId.equals(id)) {
             System.out.println("Validation failed: <Id> indicates unexpected second response was sent.");
             throw new AssertionError("Second response was sent when it should NOT have been. <Id>: " + id);
         } else {
             System.out.println("Validation passed: <Id> is not for a second response. Treating as no second response sent.");
-
         }
     }
 

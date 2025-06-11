@@ -304,6 +304,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         waits.waitForElementVisibility(messageIdField);
         messageIdField.clear();
         messageIdField.sendKeys(txnId);
+        System.out.println("Remembered Message ID: " + txnId);
     }
 
     public void openTransactionNew() {
@@ -320,7 +321,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             try {
                 WebElement link = driver.findElement(linkBy);
 
-                // Scroll into view (like your alert code)
+                // Scroll into view
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", link);
 
                 // Wait for overlays again (in case they reappear after scroll or sort)
