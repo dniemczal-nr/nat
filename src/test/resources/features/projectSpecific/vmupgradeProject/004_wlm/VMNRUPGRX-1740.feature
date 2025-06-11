@@ -21,6 +21,7 @@ Feature: [VMNRUPGRX-1740] - All Screening Batches >> Batch Report hyperlink - No
     And I click button with label: "Submit"
     And I click on element with XPath: "//*[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr[1]/td[12]/a"
     Then I assert that I can see any element with text "Reports on WLM batches Sanctions & PEP"
+    And I logout
 
     Examples:
       | user            |
