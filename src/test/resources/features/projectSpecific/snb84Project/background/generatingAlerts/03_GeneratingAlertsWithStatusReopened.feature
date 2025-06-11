@@ -19,9 +19,10 @@ Feature: Generating alerts with status Reopened
       | Active/Inactive | Inactive   |
       | Status          | Closed     |
     And I wait here for: "1" seconds
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    #And I click button with label: "Search"
+    And I scroll to element with id: "SNB_WLM_AlertsSearchResults_interactiveListTable"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     #And I select the first not locked alert on All Alerts Page
     #And I select value: "<type>" from dropdown list with name: "DOMAIN_ID"
@@ -29,7 +30,8 @@ Feature: Generating alerts with status Reopened
     #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     #And I enter value: "<type>" to filter field: "Type/Sub-Type"
-    And I select the first not locked alert on All Alerts Page
+    #And I select the first not locked alert on All Alerts Page
+    And I select the first available alert on All Alerts Page
     Then I assert that Alert status is "Closed" on Alert Details Page
     When I hove over Key Actions button
     And I select key action "Reopen" on Alert Details Page
