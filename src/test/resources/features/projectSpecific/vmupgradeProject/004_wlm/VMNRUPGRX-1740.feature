@@ -19,7 +19,7 @@ Feature: [VMNRUPGRX-1740] - All Screening Batches >> Batch Report hyperlink - No
     And I select value: "Subjects VM FF" from multi-choice dropdown list with name: "DATA_SOURCE_ID"
     And I enter value: "01/01/2015" to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batch_StartDate_EimInt__FROM"
     And I click button with label: "Submit"
-    And I click on element with XPath: "//*[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr[1]/td[12]/a"
+    And I click on element with XPath: "//a[@title='Report: Batch Report']"
     Then I assert that I can see any element with text "Reports on WLM batches Sanctions & PEP"
     And I logout
 

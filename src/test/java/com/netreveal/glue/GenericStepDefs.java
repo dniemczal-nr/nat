@@ -2919,11 +2919,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         // Use the provided XPath expression to locate the button
         By xpath = By.xpath(xpathExpression);
         boolean isPresent = utils.isElementPresent(xpath);
-        System.out.println("Checking existence of button with XPath: " + xpathExpression);
-        System.out.println("Element found: " + isPresent);
         assertThat(isPresent).isTrue();
     }
-
 
     @Then("^I hover over element using xpath: \"([^\"]*)\" and click element using xpath: \"([^\"]*)\"$")
     public void iHoverOverElementUsingXpathAndClickElement(String hoverElementXpath, String clickElementXpath) {
@@ -3089,6 +3086,31 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
 
         assertFalse("Expected at least one data row in the table, but found none after waiting 10 seconds.", rows.isEmpty());
+    }
+
+    @Then("I extract batch name from first row of table {string} and store it")
+    public void extractBatchNameFromFirstRow(String tableId) {
+        WebElement table = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(tableId)));
+
+        // Find header cells
+        List<WebElement> headers = table.findElements(By.xpath(".//th"));
+        int batchNameColIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            if (headers.get(i).getText().trim().equalsIgnoreCase("Batch Name")) {
+                batchNameColIndex = i + 1; // XPath is 1-based
+                break;
+            }
+        }
+        if (batchNameColIndex == -1) {
+            throw new RuntimeException("'Batch Name' column not found!");
+        }
+
+        // Get the first data row
+        WebElement firstRow = table.findElement(By.xpath(".//tbody/tr[1]"));
+        WebElement batchNameCell = firstRow.findElement(By.xpath("./td[" + batchNameColIndex + "]"));
+
+        extractedData = batchNameCell.getText();
+        System.out.println("Batch Name extracted from first row: " + extractedData);
     }
 
 }

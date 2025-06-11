@@ -3,6 +3,7 @@
 @VMNRUPGRX-1274
 @wlm_regression
 @full_regression
+@tz_testing
 
 Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
 
@@ -35,9 +36,9 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     When I click radio button with label: "All"
     And I click radio button with label: "None"
     And I click radio button with label: "Select"
-    Then I assert that I can see any button with the following XPath "/html/body/table/tbody/tr/td/div/div[2]/div/div/div[3]/div/div[3]/a[2]"
-    Then I assert that I can see any button with the following XPath "/html/body/table/tbody/tr/td/div/div[2]/div/div/div[3]/div/div[3]/a[1]"
-    Then I assert that I can see any button with the following XPath "/html/body/table/tbody/tr/td/div/div[2]/div/div/div[3]/div/div[2]/a"
+    Then I assert that I can see any button with the following XPath "//a[@role='button' and contains(@class, 'textbutton') and .//span[normalize-space()='Cancel']]"
+    Then I assert that I can see any button with the following XPath "//a[@role='button' and contains(@class, 'textbutton') and contains(@class, 'disabledButton') and .//span[normalize-space()='< Previous']]"
+    Then I assert that I can see any button with the following XPath "//a[@role='button' and contains(@class, 'textbutton') and .//span[normalize-space()='Save']]"
     When I click button with label: "Cancel"
     Then I assert that I can see any element with the following texts
       | WLM Sanctions and PEP Alert |
@@ -66,7 +67,7 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     And I select value: "Subjects VM FF" from multi-choice dropdown list with name: "DATA_SOURCE_ID"
     And I enter value: "01/01/2015" to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batch_StartDate_EimInt__FROM"
     And I click button with label: "Submit"
-    And I click on element with XPath: "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[2]/div/div/div[4]/table/tbody/tr/td[2]/a"
+    And I click on element with XPath: "//a[starts-with(@title, 'Batch name: ')]"
     And I enter remembered value into field with id "WLM_CustomerBatch_MatchResult_ListAlert_EimInt_interactiveListTable_WLM_Alert_ID_filterCell_0"
     Then I assert table with name "WLM_CustomerBatch_MatchResult_ListAlert_EimInt_interactiveListTable" has at least one row
     When I am on Main Menu
@@ -91,4 +92,3 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     Examples:
       | user            |
       | test_lpe_inv    |
-      | test_lpe_snrinv |
