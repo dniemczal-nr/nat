@@ -3022,6 +3022,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         inputField.sendKeys(alertId);
     }
 
+    @Then("^I see value: \"([^\"]*)\" in element with xpath: \"([^\"]*)\"$")
+    public void iSeeValueInElementWithXpath(String value, String xpath) throws Throwable {
+        waits.waitForElementVisibility(By.xpath(xpath));
+        String convertedValue = utils.getOrConvertValue(value);
+        String elementText = driver.findElement(By.xpath(xpath)).getText();
+        String elementValue = driver.findElement(By.xpath(xpath)).getAttribute("value");
+
+        assertTrue("Element text nor value does not contain expected value",
+                (elementText != null && elementText.contains(convertedValue))
+                        || (elementValue != null && elementValue.contains(convertedValue))
+        );
+        iWaitForProcessingEnd();
+    }
+
     @Then("I extract data from table {string} for row XPath {string} and column class {string} and store it")
     public void extractDataFromTableForRowXPathAndColumnClassAndStoreIt(String tableName, String rowFullXPath, String columnClass) {
         // Locate the table using its name
