@@ -2569,7 +2569,7 @@ public class GroupWorkStepDefs {
     @When("^I open first Active Transaction on Transaction Worklist Page$")
     public void iOpenFirstTransactionOnTransactionWorklistPage() {
         TransactionWorklistPage transactionWorklistPage = new TransactionWorklistPage();
-        transactionWorklistPage.openTransaction();
+        transactionWorklistPage.openTransactionNew();
     }
 
     @When("^I get first available Transactions Id on Transaction Worklist Page$")
