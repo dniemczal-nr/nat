@@ -3112,5 +3112,4 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         extractedData = batchNameCell.getText();
         System.out.println("Batch Name extracted from first row: " + extractedData);
     }
-
 }
