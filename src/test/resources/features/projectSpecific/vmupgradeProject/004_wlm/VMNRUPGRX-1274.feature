@@ -21,7 +21,7 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
       | Active/Inactive      | Inactive          |
       | Status               | WLM IET Disproved |
     Then  I see at least: "1" rows in All Alerts section
-    When I get the Alert ID from the first Alert on the All Alerts Page
+    When I will remember First Available Alert Id on All Alerts Page
     And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
     And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12"
     And I extract data from table "WLM_AlertsSearchResults_interactiveListTable" for row XPath "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[2]/div/form/div/div[4]/table/tbody/tr[1]" and column class "BATCH_NAME" and store it
@@ -35,17 +35,17 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     When I click radio button with label: "All"
     And I click radio button with label: "None"
     And I click radio button with label: "Select"
-    Then I assert that I can see any button with the following XPath "//a[@role='button' and contains(@class, 'textbutton') and .//span[normalize-space()='Cancel']]"
-    Then I assert that I can see any button with the following XPath "//a[@role='button' and contains(@class, 'textbutton') and contains(@class, 'disabledButton') and .//span[normalize-space()='< Previous']]"
+    And I assert that I can see any button with the following XPath "//a[@role='button' and contains(@class, 'textbutton') and .//span[normalize-space()='Cancel']]"
+    And I assert that I can see any button with the following XPath "//a[@role='button' and contains(@class, 'textbutton') and contains(@class, 'disabledButton') and .//span[normalize-space()='< Previous']]"
     Then I assert that I can see any button with the following XPath "//a[@role='button' and contains(@class, 'textbutton') and .//span[normalize-space()='Save']]"
     When I click button with label: "Cancel"
     Then I assert that I can see any element with the following texts
       | WLM Sanctions and PEP Alert |
-    Then I assert that Alert status is "WLM IET Disproved"
-    And I click element by id: "VMWLM_BatchAlertDetails_Section_EimInt_v47tab"
+    And I assert that Alert status is "WLM IET Disproved"
+    When I click element by id: "VMWLM_BatchAlertDetails_Section_EimInt_v47tab"
     Then I see text: "" in : "VMWLM_BatchAlertDetails_Section_EimInt_v47__WLM_assignedToName_v47"
-    Then I see text: "" in : "VMWLM_BatchAlertDetails_Section_EimInt_v47__WLM_assignedBy_Name_v47"
-    Then I see text: "<user>" in : "VMWLM_BatchAlertDetails_Section_EimInt_v47__WLM_Alert_LastUpdatedBy_v47"
+    And I see text: "" in : "VMWLM_BatchAlertDetails_Section_EimInt_v47__WLM_assignedBy_Name_v47"
+    And I see text: "<user>" in : "VMWLM_BatchAlertDetails_Section_EimInt_v47__WLM_Alert_LastUpdatedBy_v47"
     When I click element by id: "VMWLM__uSPReOpen(WLMIETDisproved)"
     And I enter value: "test" to text field with Id: "WLM__ReasonAndComment_for_ReOpen__WLM_Comment"
     And I click button with label: "Save"
@@ -59,7 +59,7 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
       | Reopen    |
     And I am on Main Menu
     And I open menu item: "Group Work->All Screening Batches"
-    When I enter extracted data to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batchName_EimInt"
+    And I enter extracted data to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batchName_EimInt"
     And I select value: "Subjects VM" from multi-choice dropdown list with name: "DATA_SOURCE_ID"
     And I select value: "AML Analytics FF" from multi-choice dropdown list with name: "DATA_SOURCE_ID"
     And I select value: "Employees VM FF" from multi-choice dropdown list with name: "DATA_SOURCE_ID"
@@ -80,7 +80,7 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     And I click on select checkbox in row: "1" in table id: "WLM_AlertsSearchResults_interactiveListTable"
     And I assign alert to "VM LPE Investigator Test" using Mass Action Assign on All Alerts Page
     When I am on Main Menu
-    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    When I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click on element with XPath: "//*[@id='outerSectionVMWLM_MyAlertsSearch']/div[1]/span"
     And I enter value: "01/01/2015" to text field with Id: "VMWLM_MyAlertsSearch__VMWLM_AlertsSearch_CreatedBetween__FROM"
     And I enter remembered value into field with id "VMWLM_MyAlertsSearch__VMWLM_AlertsSearch_AlertID"

@@ -3112,4 +3112,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         extractedData = batchNameCell.getText();
         System.out.println("Batch Name extracted from first row: " + extractedData);
     }
+
+    @When("^I click link in the field with (.+) in the table with id (.+)$")
+    public void iClickLinkInFieldWithXpathInTableWithId(String fieldXpath, String tableId) {
+        String finalXpath = "//table[@id='" + tableId + "']" + fieldXpath;
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, 30);
+            // 1. Wait explicitly for "processing" overlay to disappear
+            String overlayId = tableId + "_processing";
+            wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id(overlayId)));
+            // 2. Wait for and click your desired element
+            WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(finalXpath)));
+            element.click();
+        } catch (Exception e) {
+            System.out.println("An error occurred while clicking on the link with XPath: " + finalXpath);
+        }
+    }
 }
