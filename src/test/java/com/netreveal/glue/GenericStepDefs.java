@@ -32,8 +32,10 @@ import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
@@ -2912,6 +2914,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         extractedList = listElements.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
+    @Then("I assert that I can see any button with the following XPath {string}")
+    public void iAssertThatICanSeeAnyButtonWithXPath(String xpathExpression) {
+        // Use the provided XPath expression to locate the button
+        By xpath = By.xpath(xpathExpression);
+        boolean isPresent = utils.isElementPresent(xpath);
+        assertThat(isPresent).isTrue();
+    }
+
     @Then("^I hover over element using xpath: \"([^\"]*)\" and click element using xpath: \"([^\"]*)\"$")
     public void iHoverOverElementUsingXpathAndClickElement(String hoverElementXpath, String clickElementXpath) {
         waits.waitForElementVisibility(By.xpath(hoverElementXpath));
@@ -3021,5 +3031,101 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                         || (elementValue != null && elementValue.contains(convertedValue))
         );
         iWaitForProcessingEnd();
+    }
+
+    @Then("I extract data from table {string} for row XPath {string} and column class {string} and store it")
+    public void extractDataFromTableForRowXPathAndColumnClassAndStoreIt(String tableName, String rowFullXPath, String columnClass) {
+        // Locate the table using its name
+        By tableXpath = By.xpath("//table[@id='" + tableName + "']");
+        WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+
+        // Locate the row using the provided full XPath expression
+        By rowXpath = By.xpath(rowFullXPath);
+        WebElement rowElement = tableElement.findElement(rowXpath);
+
+        // Locate the cell using the provided column class
+        WebElement cellElement = rowElement.findElement(By.className(columnClass));
+
+        // Extract text from the cell element
+        extractedData = cellElement.getText();
+
+        // Print the extracted data for debugging purposes
+        System.out.println("Data extracted from table '" + tableName + "', row XPath '" + rowFullXPath + "', column class '" + columnClass + "': " + extractedData);
+    }
+
+    @Then("I assert table with name {string} has at least one row")
+    public void iAssertTableWithNameHasAtLeastOneRow(String tableName) {
+        By tableXpath = By.xpath("//table[@id='" + tableName + "']");
+        By nextButtonCriteria = By.xpath("//a[contains(@class, 'btn-toolNext') and @aria-label='Go To Next Page']");
+
+        // Wait for the table to be visible
+        WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+
+        long endTime = System.currentTimeMillis() + 10000; // 10 seconds timeout
+        List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
+
+        while (rows.isEmpty() && System.currentTimeMillis() < endTime) {
+            // Try to paginate if next button is present & displayed
+            List<WebElement> nextButtons = driver.findElements(nextButtonCriteria);
+            if (!nextButtons.isEmpty() && nextButtons.get(0).isDisplayed()) {
+                nextButtons.get(0).click();
+                wait.until(ExpectedConditions.stalenessOf(tableElement)); // Wait for table to refresh
+                tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+                rows = tableElement.findElements(By.xpath(".//tbody/tr"));
+            } else {
+                // No more pages -- wait a bit and retry (maybe data is loading)
+                try {
+                    Thread.sleep(1000); // Sleep 1s before retrying
+                } catch (InterruptedException e) {
+                    // Restore interrupted status
+                    Thread.currentThread().interrupt();
+                }
+                // Re-fetch rows in the (possibly same) table
+                rows = tableElement.findElements(By.xpath(".//tbody/tr"));
+            }
+        }
+
+        assertFalse("Expected at least one data row in the table, but found none after waiting 10 seconds.", rows.isEmpty());
+    }
+
+    @Then("I extract batch name from first row of table {string} and store it")
+    public void extractBatchNameFromFirstRow(String tableId) {
+        WebElement table = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(tableId)));
+
+        // Find header cells
+        List<WebElement> headers = table.findElements(By.xpath(".//th"));
+        int batchNameColIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            if (headers.get(i).getText().trim().equalsIgnoreCase("Batch Name")) {
+                batchNameColIndex = i + 1; // XPath is 1-based
+                break;
+            }
+        }
+        if (batchNameColIndex == -1) {
+            throw new RuntimeException("'Batch Name' column not found!");
+        }
+
+        // Get the first data row
+        WebElement firstRow = table.findElement(By.xpath(".//tbody/tr[1]"));
+        WebElement batchNameCell = firstRow.findElement(By.xpath("./td[" + batchNameColIndex + "]"));
+
+        extractedData = batchNameCell.getText();
+        System.out.println("Batch Name extracted from first row: " + extractedData);
+    }
+
+    @When("^I click link in the field with (.+) in the table with id (.+)$")
+    public void iClickLinkInFieldWithXpathInTableWithId(String fieldXpath, String tableId) {
+        String finalXpath = "//table[@id='" + tableId + "']" + fieldXpath;
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, 30);
+            // 1. Wait explicitly for "processing" overlay to disappear
+            String overlayId = tableId + "_processing";
+            wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id(overlayId)));
+            // 2. Wait for and click your desired element
+            WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(finalXpath)));
+            element.click();
+        } catch (Exception e) {
+            System.out.println("An error occurred while clicking on the link with XPath: " + finalXpath);
+        }
     }
 }
