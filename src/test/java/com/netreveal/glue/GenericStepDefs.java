@@ -3128,4 +3128,72 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             System.out.println("An error occurred while clicking on the link with XPath: " + finalXpath);
         }
     }
+
+    @When("^I click on checkbox with id: \"([^\"]*)\"$")
+    public void iClickOnCheckBoxWithId(String checkboxId) throws Throwable {
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        try {
+            WebElement checkbox = wait.until(ExpectedConditions.elementToBeClickable(By.id(checkboxId)));
+            checkbox.click();
+        } catch (ElementClickInterceptedException e) {
+            WebElement checkbox = driver.findElement(By.id(checkboxId));
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("arguments[0].click();", checkbox);
+        }
+        iWaitForProcessingEnd();
+    }
+
+    @Then("I should see error message: {string}")
+    public void iShouldSeeErrorMessage(String expectedMessage) {
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+
+        // List common selectors where error messages are likely to appear
+        List<By> errorSelectors = List.of(
+                By.cssSelector(".ab-notification.error"),
+                By.cssSelector("[role='alert']"),
+                By.cssSelector("[role='alertdialog']"),
+                By.cssSelector(".error"),
+                By.cssSelector(".validation"),
+                By.id("ab-notification-description")
+        );
+
+        boolean found = false;
+        for (By selector : errorSelectors) {
+            try {
+                WebElement errorElement = wait.until(ExpectedConditions.visibilityOfElementLocated(selector));
+                String errorText = errorElement.getText();
+                // Normalize whitespace if needed
+                String normalizedText = errorText.replaceAll("\\s+", " ").trim();
+                if (normalizedText.contains(expectedMessage)) {
+                    found = true;
+                    break;
+                }
+            } catch (Exception ignored) {
+                // ignore and try next selector
+            }
+        }
+
+        assertThat(found).isTrue(); // or use JUnit's assertTrue for a custom message
+    }
+
+    @When("^I select outcome value: \"([^\"]*)\" from dropdown list with id: \"([^\"]*)\"$")
+    public void iSelectOutcomeValueFromDropdownListWithId(String visibleText, String dropdownId) {
+        // Wait for the dropdown to be visible
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement dropdownElement = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.id(dropdownId))
+        );
+
+        // Use Selenium's Select class to interact with the dropdown
+        Select select = new Select(dropdownElement);
+
+        // Attempt to select the option by visible text
+        try {
+            select.selectByVisibleText(visibleText.trim());
+        } catch (NoSuchElementException e) {
+            throw new NoSuchElementException(
+                    String.format("The value '%s' was not found in the dropdown with id '%s'.", visibleText, dropdownId)
+            );
+        }
+    }
 }
