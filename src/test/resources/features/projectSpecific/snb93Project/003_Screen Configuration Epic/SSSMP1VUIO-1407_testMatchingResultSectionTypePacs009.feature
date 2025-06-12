@@ -1,10 +1,10 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-205 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1407 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
 @Background
 
 @snb_apps_93
 @SSSMP1VUIO-1407
-@snb_apps_93_1.1.0
+@snb_apps_93_1.7.0
 
 Feature: SSSMP1VUIO-1407-Ensure Pacs009 details in matching result section is mapped correctly
 
