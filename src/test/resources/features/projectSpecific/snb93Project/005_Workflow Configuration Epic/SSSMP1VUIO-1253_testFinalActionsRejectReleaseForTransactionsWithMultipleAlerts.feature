@@ -5,7 +5,7 @@
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-1253
 
- Feature: SSSMP1VUIO-1253 Test final actions Reject/Release for transactions with multiple alerts
+ Feature: SSSMP1VUIO-1253 Test final actions Reject for transactions with multiple alerts
 
    Background:
      Given I open NetReveal Environment
