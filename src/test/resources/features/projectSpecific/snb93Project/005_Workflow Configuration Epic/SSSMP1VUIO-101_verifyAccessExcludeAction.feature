@@ -2,6 +2,7 @@
 
  @Background
  @snb_apps_93
+ @snb_apps_93_permissions
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-101Access
 
