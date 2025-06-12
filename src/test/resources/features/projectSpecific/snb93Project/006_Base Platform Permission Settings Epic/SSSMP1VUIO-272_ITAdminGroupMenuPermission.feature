@@ -18,29 +18,31 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     Then I see the following values in field-value pairs in Lists section
-    | Expected Key                                   | Expected Value          |
-    | AML Monitoring Exclusion List-SARIE            |  Generic List           |
-    | AML Monitoring List - SARIE                    |  Generic List           |
-    | AML Monitoring List - SWIFT                    |  Generic List           |
-    | High Risk Countries List                       |  Generic List           |
-    | Internal BIC Codes List                        |  Generic List           |
-    | Internal Currency list                         |  Generic List           |
-    | Internal Keywords list                         |  Generic List           |
-    | OFAC Country List                              |  Generic List           |
-    | SNB Internal Exclusion List                    |  Generic List           |
-    | SNB Internal list                              |  Generic List           |
-    | Worldcheck SARIE Exclusion List                |  Generic List           |
+      | Expected Key                        | Expected Value |
+      | AML Monitoring Exclusion List-SARIE | Generic List   |
+      | AML Monitoring List - SARIE         | Generic List   |
+      | AML Monitoring List - SWIFT         | Generic List   |
+      | High Risk Countries List            | Generic List   |
+      | Internal BIC Codes List             | Generic List   |
+      | Internal Currency list              | Generic List   |
+      | Internal Keywords list              | Generic List   |
+      | OFAC Country List                   | Generic List   |
+      | SNB Internal Exclusion List         | Generic List   |
+      | SNB Internal list                   | Generic List   |
+      | Worldcheck SARIE Exclusion List     | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I filter results by "List Name" column with "WC_SANCTIONS" value
     Then I see the following values in field-value pairs in Lists section
-      | Expected Key                        | Expected Value          |
-      | WC_SANCTIONS_SARIE                   | Group List              |
-      | WC_SANCTIONS_SWIFT                   | Group List              |
+      | Expected Key           | Expected Value |
+      | WC_SANCTIONS_MONEYGRAM | Group List     |
+      | WC_SANCTIONS_QUICKPAY  | Group List     |
+      | WC_SANCTIONS_SARIE     | Group List     |
+      | WC_SANCTIONS_SWIFT     | Group List     |
     Examples:
 
-      | user          |
-      | snb_it_admin  |
+      | user         |
+      | snb_it_admin |
 
   Scenario Outline: 2- Verify if IT Admin can navigate to all required Administration menu items
     When I log into NetReveal as "<user>"
@@ -49,64 +51,64 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
     #    | path to menu item | is path expected | is submenu |
-      | Administration->Authentication->Users                         | True             | False      |
-      | Administration->Authentication->Create User                   | True             | False      |
-      | Administration->Authentication->Groups                        | True             | False      |
-      | Administration->Authentication->Create Group                  | True             | False      |
-      | Administration->Authentication->Home Page Editor              | True             | False      |
-      | Administration->Authentication->LDAP Servers                  | True             | False      |
-      | Administration->User Monitoring->User Trace Results           | True             | False |
-      | Administration->Authorisation->Roles                          | True             | False      |
-      | Administration->Authorisation->Permission Editor              | True             | False      |
-      | Administration->Authorisation->Domains                        | True             | False      |
-      | Administration->Authorisation->Organizational Units           | True             | False      |
-      | Administration->Auditing->Audit Log Search                    | True             | False      |
-      | Administration->Auditing->Audit Configuration                  | True             | False      |
-      | Administration->Auditing->User Summary                        | True             | False      |
-      | Administration->Auditing->Permission Analysis                 | True             | False      |
-      | Administration->Auditing->Role Analysis                       | True             | False      |
-      | Administration->Security->Security Classifications            | True             | False      |
-      | Administration->Security->Authentication Control              | True             | False      |
-      | Administration->Session Management->Active Sessions           | True             | False      |
-      | Administration->Session Management->Session Parameters        | True             | False      |
-      | Administration->Scheduler->Job Schedules                      | True             | False      |
-      | Administration->Connectivity->Dynamic DataSources             | True             | False      |
-      | Administration->Connectivity->DataSource Parameters            | True             | False      |
-      | Administration->Connectivity->External Connectors             | True             | False      |
-      | Administration->Maintenance->Account Statuses          | True             | False      |
-      | Administration->Maintenance->Product Source Types      | True             | False      |
-      | Administration->Maintenance->Branches                  | True             | False      |
-      | Administration->Maintenance->Countries                 | True             | False      |
-      | Administration->Maintenance->Currencies                | True             | False      |
-      | Administration->Maintenance->Customer Statuses         | True             | False      |
-      | Administration->Maintenance->Customer Types            | True             | False      |
-      | Administration->Maintenance->Lookup List               | True             | False      |
-      | Administration->Maintenance->Lookup Range List         | True             | False      |
-      | Administration->Maintenance->Transaction Types         | True             | False      |
-      | Administration->System->Installed Modules       | True             | False      |
-      | Administration->System->System Parameters       | True             | False      |
-      | Administration->System->Licencing               | True             | False      |
-      | Administration->Config Management->Menu Editor         | True             | False      |
-      | Administration->Config Management->Import Configuration| True             | False      |
-      | Administration->Config Management->Export Configuration| True             | False      |
-      | Administration->Operations->Lock Manager          | True             | False      |
-      | Administration->Operations->System Metrics        | True             | False      |
-      | Administration->Operations->Server States         | True             | False      |
-      | Administration->Operations->User Activity Traces  | True             | False      |
-      | Administration->Operations->Tracing Parameters    | True             | False      |
-      | Administration->Operations->Database Release History | True          | False      |
-      | Administration->Operations->Login Notices         | True             | False      |
-      | Administration->Batch Process Monitor     | True | False |
-      | Application Builder->Import Application   | True | False |
-      | Application Builder->Reload Applications  | True | False |
-      | Application Builder->SQL Test Results     | True | False |
-      | Workflow Configurator->Import Workflows   | True | False |
-      | Workflow Configurator->Export Workflows   | True | False |
-      | Workflow Configurator->Reload Workflows   | True | False |
+      | Administration->Authentication->Users                   | True | False |
+      | Administration->Authentication->Create User             | True | False |
+      | Administration->Authentication->Groups                  | True | False |
+      | Administration->Authentication->Create Group            | True | False |
+      | Administration->Authentication->Home Page Editor        | True | False |
+      | Administration->Authentication->LDAP Servers            | True | False |
+      | Administration->User Monitoring->User Trace Results     | True | False |
+      | Administration->Authorisation->Roles                    | True | False |
+      | Administration->Authorisation->Permission Editor        | True | False |
+      | Administration->Authorisation->Domains                  | True | False |
+      | Administration->Authorisation->Organizational Units     | True | False |
+      | Administration->Auditing->Audit Log Search              | True | False |
+      | Administration->Auditing->Audit Configuration           | True | False |
+      | Administration->Auditing->User Summary                  | True | False |
+      | Administration->Auditing->Permission Analysis           | True | False |
+      | Administration->Auditing->Role Analysis                 | True | False |
+      | Administration->Security->Security Classifications      | True | False |
+      | Administration->Security->Authentication Control        | True | False |
+      | Administration->Session Management->Active Sessions     | True | False |
+      | Administration->Session Management->Session Parameters  | True | False |
+      | Administration->Scheduler->Job Schedules                | True | False |
+      | Administration->Connectivity->Dynamic DataSources       | True | False |
+      | Administration->Connectivity->DataSource Parameters     | True | False |
+      | Administration->Connectivity->External Connectors       | True | False |
+      | Administration->Maintenance->Account Statuses           | True | False |
+      | Administration->Maintenance->Product Source Types       | True | False |
+      | Administration->Maintenance->Branches                   | True | False |
+      | Administration->Maintenance->Countries                  | True | False |
+      | Administration->Maintenance->Currencies                 | True | False |
+      | Administration->Maintenance->Customer Statuses          | True | False |
+      | Administration->Maintenance->Customer Types             | True | False |
+      | Administration->Maintenance->Lookup List                | True | False |
+      | Administration->Maintenance->Lookup Range List          | True | False |
+      | Administration->Maintenance->Transaction Types          | True | False |
+      | Administration->System->Installed Modules               | True | False |
+      | Administration->System->System Parameters               | True | False |
+      | Administration->System->Licencing                       | True | False |
+      | Administration->Config Management->Menu Editor          | True | False |
+      | Administration->Config Management->Import Configuration | True | False |
+      | Administration->Config Management->Export Configuration | True | False |
+      | Administration->Operations->Lock Manager                | True | False |
+      | Administration->Operations->System Metrics              | True | False |
+      | Administration->Operations->Server States               | True | False |
+      | Administration->Operations->User Activity Traces        | True | False |
+      | Administration->Operations->Tracing Parameters          | True | False |
+      | Administration->Operations->Database Release History    | True | False |
+      | Administration->Operations->Login Notices               | True | False |
+      | Administration->Batch Process Monitor                   | True | False |
+      | Application Builder->Import Application                 | True | False |
+      | Application Builder->Reload Applications                | True | False |
+      | Application Builder->SQL Test Results                   | True | False |
+      | Workflow Configurator->Import Workflows                 | True | False |
+      | Workflow Configurator->Export Workflows                 | True | False |
+      | Workflow Configurator->Reload Workflows                 | True | False |
 
     Examples:
-      | user          |
-      | snb_it_admin  |
+      | user         |
+      | snb_it_admin |
 
   Scenario Outline: 3- Verify if IT Admin can navigate to all required WLM Administration menu items
     When I log into NetReveal as "<users>"
@@ -198,7 +200,7 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
     Then I see page with title: "Match Exclusion Rule Checker"
 
     Examples:
-      | users         |
+      | users        |
       | snb_it_admin |
 
   Scenario Outline: 4- Verify if IT Admin does not see unpermitted menu items
@@ -219,5 +221,5 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
 
 
     Examples:
-      | users                 |
-      | snb_it_admin         |
+      | users        |
+      | snb_it_admin |
