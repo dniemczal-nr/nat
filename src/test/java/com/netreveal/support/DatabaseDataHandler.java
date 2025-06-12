@@ -1209,27 +1209,35 @@ public class DatabaseDataHandler {
 
     //AML
     public boolean isReadyToOutputFlagSetToDOrNForAlertTimeBaseNotNullRecordsInLastSmbdRun() {
-        // ready_to_output flag should be N or D when alert_time_base is not null
-        //Flag N -> alert_time_base is not null
-        // Expected: count: 1 or 2 record with using distinct and equals to N or D
-        String countQueryDOrN = String.format("select count(distinct ready_to_output) from smbd_detection where \n"
-                + "TO_CHAR(detection_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
-                + "and alert_time_base != ''", getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
-        int countDOrN = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(countQueryDOrN,
-                "count"));
-        String queryDOrN = String.format("select distinct ready_to_output from smbd_detection where \n"
-                + "TO_CHAR(detection_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
-                + "and alert_time_base != ''", getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
-        String flagForNotNullAlertTimeBase = executeSelectStatementAndGetSpecificColumnFirstValue(queryDOrN,
-                "ready_to_output");
-        boolean isCountDOrNValid = countDOrN >= 0 && countDOrN <= 2;
-        boolean isFlagForNotNullAlertTimeBaseValid = (countDOrN == 0) ? flagForNotNullAlertTimeBase.equals("")
-                : (flagForNotNullAlertTimeBase.equals("N") || flagForNotNullAlertTimeBase.equals("D"));
-        if (isCountDOrNValid && isFlagForNotNullAlertTimeBaseValid) {
-            return true;
+        // Check if there are any records where alert_time_base is not null
+        if (getNumberOfRowsInTable("smbd_detection", String.format("TO_CHAR(detection_timestamp, "
+                + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' and alert_time_base != ''",
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries())) > 0) {
+            // ready_to_output flag should be N or D when alert_time_base is not null
+            //Flag N or D -> alert_time_base is not null
+            // Expected: count: 1 or 2 record with using distinct and equals to N or D
+            String countQueryDOrN = String.format("select count(distinct ready_to_output) from smbd_detection where \n"
+                    + "TO_CHAR(detection_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                    + "and alert_time_base != ''", getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+            int countDOrN = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(countQueryDOrN,
+                    "count"));
+            String queryDOrN = String.format("select distinct ready_to_output from smbd_detection where \n"
+                    + "TO_CHAR(detection_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                    + "and alert_time_base != ''", getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+            String flagForNotNullAlertTimeBase = executeSelectStatementAndGetSpecificColumnFirstValue(queryDOrN,
+                    "ready_to_output");
+            boolean isCountDOrNValid = countDOrN > 0 && countDOrN <= 2;
+            boolean isFlagForNotNullAlertTimeBaseValid = flagForNotNullAlertTimeBase.equals("N")
+                    || flagForNotNullAlertTimeBase.equals("D");
+            if (isCountDOrNValid && isFlagForNotNullAlertTimeBaseValid) {
+                return true;
+            } else {
+                logger.error("There is no record with ready_to_output flag set to D or N for not null alert_time_base");
+                return false;
+            }
         } else {
-            logger.error("There is no record with ready_to_output flag set to D or N for not null alert_time_base");
-            return false;
+            // if there are no records, test is skipped
+            return true;
         }
     }
 

@@ -132,7 +132,7 @@ Feature: Regression testing CDD
       | user  | messageName           |
       | admin | Customer_MBv9-937.txt |
 
-  @MetroBaseRegression_CDD_Action
+    @MetroBaseRegression_CDD_Action
     @MetroBatchLoading_CDD_BaseRegression
     @MetroBaseRegression_CDD_CustLoading
   Scenario Outline: Batch Rescore
@@ -232,7 +232,7 @@ Feature: Regression testing CDD
 
 
     # Case when customer is overriden via batch is covered in base regression testing above
-  @MetroBaseRegression_CDD_Validation
+  @MetroBatchValidation_CDD_BaseRegression
   Scenario Outline: Validation of RequestType field in Batch - new customer is loading via batch
     When I log into NetReveal as "<user>"
     And I am on Main Menu

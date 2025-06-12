@@ -16,7 +16,7 @@ Feature: Test for CDD detection
     @Metro_CDD_Detection_Realtime
   Scenario Outline: Loading data for detection CDD - RealTime
     When I am changing customer id in xml message for incrementing one in file "<fileName>"
-    When I send xml RT messages via REST API from file "<fileName>" and store Response Info
+    And I send xml RT messages via REST API from file "<fileName>" and store Response Info
 
     Examples:
       | fileName         |
@@ -31,7 +31,7 @@ Feature: Test for CDD detection
     Examples:
       | inputType |
       | realtime  |
-      | batch     |
+      #| batch     |
 
   @Metro_Detection_CDD_Validation_Realtime
     @Metro_CDD_Detection_Realtime

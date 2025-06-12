@@ -117,7 +117,6 @@ Feature: Test for AML Manual Functionality
       | AmlMan_positive.csv |
 
   @AMLManual_Stage5
-    # TO DO: change logic, do for alert_time_base not null
   Scenario: Checking if ready_to_output flag is set for all detections from last smbd run
     Then I assert that ready_to_output flag is set to D or N for all records in last smdb run
 
