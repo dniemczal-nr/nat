@@ -191,13 +191,13 @@ Feature: Regression testing WLM
       # Works correctly
       # Intermediary BIC
       # No data on DEV2
-      #| SWIFT_BIC2.txt         | HIT      |
+      | SWIFT_BIC2.txt         | HIT      |
       # 50_SWIFT_Country, 51_SWIFT_Country, 52_SWIFT_Country, 53_SWIFT_Country, 54_SWIFT_Country, 55_SWIFT_Country,
       # 56_SWIFT_Country, 57_SWIFT_Country, 59_SWIFT_Country, 70_SWIFT_Country, 72_SWIFT_Country
       | SWIFT_COUNTRY.txt      | HIT      |
       # MBv9-2157
-      #| WLM_MBv9-2157.txt      | NOHIT    |
-      #| SWIFT_77CountryIso.txt | HIT      |
+      | WLM_MBv9-2157.txt      | NOHIT    |
+      | SWIFT_77CountryIso.txt | HIT      |
 
   # MBv9-2005 - defect, come back to ASOP checks, when it's solved
 #      | ASOP_1.txt            | HIT |
