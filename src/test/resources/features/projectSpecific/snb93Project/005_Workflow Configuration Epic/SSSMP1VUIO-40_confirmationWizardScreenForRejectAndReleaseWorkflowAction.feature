@@ -6,6 +6,7 @@
 #@snb_apps_93
 #@snb_apps_93_1.3.0
 @SSSMP1VUIO-40
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-40 Add additional Confirmation wizard screen for Reject and Release workflow action
 

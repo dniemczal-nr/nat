@@ -4,6 +4,7 @@
 @snb_apps_93
 @SSSMP1VUIO-95
 @snb_apps_93_1.2.0
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-95-Workflow Action Compliance Request Reject
 

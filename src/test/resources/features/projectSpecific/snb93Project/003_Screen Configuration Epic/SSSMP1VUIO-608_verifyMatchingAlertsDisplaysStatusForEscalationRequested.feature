@@ -4,6 +4,7 @@
 @snb_apps_93
 @SSSMP1VUIO-608
 @AllAlertsScreenCheck
+@snb_apps_93_003
 
 Feature: SSSMP1VUIO-608-Ensure Matching Alerts Section Displays Statuses for Escalation Requested
 

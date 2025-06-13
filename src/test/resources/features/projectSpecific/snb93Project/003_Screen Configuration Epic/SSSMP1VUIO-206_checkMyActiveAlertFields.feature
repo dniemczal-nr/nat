@@ -4,6 +4,7 @@
 @snb_apps_93
 @SSSMP1VUIO-206
 @MyActiveAlertsScreenCheck
+@snb_apps_93_003
 
 Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB fields
 

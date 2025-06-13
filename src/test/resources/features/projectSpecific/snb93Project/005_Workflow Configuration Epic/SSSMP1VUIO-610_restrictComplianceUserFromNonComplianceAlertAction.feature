@@ -5,7 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-610
 @snb_apps_93_1.3.0
-@screenshot
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Compliance alerts
 

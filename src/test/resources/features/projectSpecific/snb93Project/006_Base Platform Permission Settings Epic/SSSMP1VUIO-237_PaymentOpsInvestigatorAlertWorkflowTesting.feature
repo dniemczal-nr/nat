@@ -5,6 +5,8 @@
 @snb_apps_93
 @SSSMP1VUIO-237
 @snb_apps_93_1.3.0
+@snb_apps_93_006
+
 
 Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissions
 

@@ -4,6 +4,7 @@
 @snb_apps_93
 @snb_apps_93_1.3.0
 @SSSMP1VUIO-92
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-92 New action: Compliance No Response
 

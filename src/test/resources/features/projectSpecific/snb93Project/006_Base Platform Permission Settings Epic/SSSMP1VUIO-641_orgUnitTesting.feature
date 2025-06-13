@@ -5,6 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-641
 @snb_apps_93_1.1.0
+@snb_apps_93_006
 
 Feature: SSSMP1VUIO-641- Test the organization unit presence
 

@@ -5,6 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-702
 @snb_apps_93_1.3.0
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Requested Status
 

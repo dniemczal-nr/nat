@@ -5,6 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-55
 @snb_apps_93_1.1.0
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-55-Verify that the domain is in place and corresponds to the type and subtype
 

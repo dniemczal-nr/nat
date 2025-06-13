@@ -5,6 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-337
 @snb_apps_93_1.1.0
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-337-The alert status is updated to 'Under Investigation' after the Assign action
 
