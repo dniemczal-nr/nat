@@ -25,7 +25,6 @@ Feature: [VMNRUPGRX-1732] - Adding of any documents in WLM alerts screen in docu
     Then I go to the the Audit Log on Alert Details Page
     Then I see value: "Add Document" in column: "Action" in row: "0" in section name: "VMWLM_AuditLogs_New_EimInt_v47"
     Then I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
-    Then I assert that following action: "Add Document" is present on Alert Audit Log page
     And I logout
 
     Examples:
