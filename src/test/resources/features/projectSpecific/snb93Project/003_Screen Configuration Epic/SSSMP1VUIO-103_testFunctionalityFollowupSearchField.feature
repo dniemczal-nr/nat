@@ -5,6 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-103
 @snb_apps_93_1.6.0
+@snb_apps_93_003
 
 Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
 

@@ -2,6 +2,7 @@
 @snb_apps_93
 @SSSMP1VUIO-208
 @snb_apps_93_1.3.0
+@snb_apps_93_003
 
 Feature: SSSMP1VUIO-208-Verify Functionality Of Additional Fields And Buttons on Query Team Alerts Screen
 

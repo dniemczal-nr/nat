@@ -5,6 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-266Menu
 @snb_apps_93_1.3.0
+@snb_apps_93_006
 
 Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
 

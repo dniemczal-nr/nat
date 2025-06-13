@@ -5,6 +5,7 @@
 @snb_apps_93
 @snb_apps_93_1.2.0
 @SSSMP1VUIO-614
+@snb_apps_93_001
 
 Feature: Front-end Sanity Checks & Unit Testing
 

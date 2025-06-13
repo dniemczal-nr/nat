@@ -4,6 +4,7 @@
 @snb_apps_93
 @SSSMP1VUIO-88
 @snb_apps_93_1.3.0
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-88-Action Escalation Requested change status from 'Under Investigation' to 'Escalation Requested'
 

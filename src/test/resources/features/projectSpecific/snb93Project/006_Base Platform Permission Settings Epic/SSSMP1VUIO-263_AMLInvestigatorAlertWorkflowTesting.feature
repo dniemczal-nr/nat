@@ -5,6 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-263
 @snb_apps_93_1.3.0
+@snb_apps_93_006
 
 Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
 

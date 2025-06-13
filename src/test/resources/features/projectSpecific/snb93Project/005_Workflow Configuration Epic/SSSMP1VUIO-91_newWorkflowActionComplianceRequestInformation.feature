@@ -4,6 +4,7 @@
 @snb_apps_93
 @snb_apps_93_1.2.0
 @SSSMP1VUIO-91
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-91 New action: Compliance Request Information (From Compliance Confirmation)
 

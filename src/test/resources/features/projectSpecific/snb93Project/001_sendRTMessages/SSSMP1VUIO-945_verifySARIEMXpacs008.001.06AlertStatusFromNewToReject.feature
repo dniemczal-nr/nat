@@ -4,6 +4,7 @@
  @snb_apps_93
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-945
+ @snb_apps_93_001
 
  Feature: SSSMP1VUIO-945 SARIEMX pacs.008.001.06 Alert (status from New-to-Reject)
 

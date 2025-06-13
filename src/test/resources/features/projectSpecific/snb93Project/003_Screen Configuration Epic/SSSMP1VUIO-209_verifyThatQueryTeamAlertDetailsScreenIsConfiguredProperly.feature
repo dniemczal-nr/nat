@@ -2,6 +2,7 @@
 @snb_apps_93
 @SSSMP1VUIO-209
 @snb_apps_93_1.3.0
+@snb_apps_93_003
 
 Feature: SSSMP1VUIO-209-Verify that Query Team Alert Details screen is configured properly
 

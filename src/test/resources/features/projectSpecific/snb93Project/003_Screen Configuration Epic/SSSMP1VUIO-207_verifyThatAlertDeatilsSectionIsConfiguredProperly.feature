@@ -5,6 +5,7 @@
 @snb_apps_93
 @snb_apps_93_1.1.0
 @SSSMP1VUIO-207
+@snb_apps_93_003
 
 Feature: SSSMP1VUIO-207-Verify that Alert Details section is configured properly
 

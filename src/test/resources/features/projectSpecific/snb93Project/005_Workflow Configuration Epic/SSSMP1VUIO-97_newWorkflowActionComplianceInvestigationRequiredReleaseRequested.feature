@@ -4,6 +4,7 @@
 @snb_apps_93
 @snb_apps_93_1.3.0
 @SSSMP1VUIO-97
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-97 New action: Compliance Investigation Required from Release Requested
 

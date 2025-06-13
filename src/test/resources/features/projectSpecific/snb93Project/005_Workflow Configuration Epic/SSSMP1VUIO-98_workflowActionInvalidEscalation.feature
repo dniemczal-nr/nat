@@ -4,6 +4,7 @@
 @snb_apps_93
 @SSSMP1VUIO-98
 @snb_apps_93_1.1.0
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-98-Workflow Action Invalid Escalation
 

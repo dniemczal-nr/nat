@@ -5,6 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-1272
 @snb_apps_93_1.1.0
+@snb_apps_93_003
 
 Feature: SSSMP1VUIO-1272-Verify No of alerts Fields on Transaction worklist screen
 
