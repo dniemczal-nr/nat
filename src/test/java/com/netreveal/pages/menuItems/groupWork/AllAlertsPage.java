@@ -1070,7 +1070,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public String getFirstAvailableAlertId() {
-        resetResultView();
         waits.waitForProcessingToFinish(processingTable);
         String firstAlertId = firstAvailableAlert.getText();
         scenarioDataContainer.putValue("FIRST_ALERT_ID", firstAlertId);
@@ -1078,7 +1077,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public String getSecondAvailableAlertId() {
-        resetResultView();
         waits.waitForProcessingToFinish(processingTable);
         String secondAlertId = secondAvailableAlert.getText();
         scenarioDataContainer.putValue("SECOND_ALERT_ID", secondAlertId);
