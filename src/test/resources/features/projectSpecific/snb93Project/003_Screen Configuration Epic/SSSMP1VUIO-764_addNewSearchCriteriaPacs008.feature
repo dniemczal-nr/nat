@@ -5,6 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-764
 @snb_apps_93_1.7.0
+@snb_apps_93_003
 
 Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped correctly
 
