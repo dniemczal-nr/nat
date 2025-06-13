@@ -181,7 +181,6 @@ Feature: Regression testing WLM
     # TO DO
 
   @MetroBaseRegression_WLM_Action_QA
-    @test2
   Scenario Outline: Sending SWIFT messages
     When I send xml RT messages via REST API from file "<fileName>" and store Response Info
     And I assert that there is a hit or not hit "<response>" in response after sending WLM message
