@@ -1,11 +1,10 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-205 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1408 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
 @Background
 
 @snb_apps_93
 @SSSMP1VUIO-1408
-@snb_apps_93_1.1.0
-@snb_apps_93_003
+@snb_apps_93_1.7.0
 
 Feature: SSSMP1VUIO-1408-Ensure Pacs009 search criteria are added and mapped correctly
 
@@ -48,7 +47,7 @@ Feature: SSSMP1VUIO-1408-Ensure Pacs009 search criteria are added and mapped cor
       | Receiver Account Number - IBAN    |
       | Requester Name                    |
       | Receiver Name                     |
-      | Requester BIC                        |
+      | Requester BIC                     |
       | Receiver BIC                      |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -94,10 +93,8 @@ Feature: SSSMP1VUIO-1408-Ensure Pacs009 search criteria are added and mapped cor
       | Receiver Account Number - IBAN    |
       | Requester Name                    |
       | Receiver Name                     |
-      | Requester BIC                        |
+      | Requester BIC                     |
       | Receiver BIC                      |
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "2" seconds
 
     Examples:
       | users |
