@@ -3,7 +3,6 @@
 @VMNRUPGRX-1730
 @wlm_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users click the Matches hyperlink it navigates to 'Matches in selected alert' screen with 'Outcome' button.
 
