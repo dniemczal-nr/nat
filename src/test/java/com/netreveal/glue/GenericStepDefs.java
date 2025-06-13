@@ -3197,4 +3197,39 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             );
         }
     }
+
+    @When("I scroll internal section to the element with id: \"([^\"]*)\"$")
+    public void iScrollInternalSectionToElementWithId(String elementId) {
+        // Switch to the iframe first
+        WebElement iframe = driver.findElement(By.cssSelector("iframe[src*='exportData.do']"));
+        driver.switchTo().frame(iframe);
+
+        // Now scroll the section inside the iframe
+        WebElement element = driver.findElement(By.id(elementId));
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});", element
+        );
+
+        // Switch back to the default content if needed
+        driver.switchTo().defaultContent();
+    }
+
+    // Switch to the iframe containing the export button, click the element, then switch back
+    @When("^I click export button by id: \"([^\"]*)\"$")
+    public void iClickExportButtonById(String elementId) throws Throwable {
+        // Locate the iframe by its src attribute (adjust selector if needed)
+        WebElement iframe = driver.findElement(By.cssSelector("iframe[src*='exportData.do']"));
+        driver.switchTo().frame(iframe);
+
+        waits.waitForElementVisibility(By.id(elementId));
+        WebElement element = driver.findElement(By.id(elementId));
+        if (!element.isDisplayed() || !element.isEnabled()) {
+            throw new IllegalStateException("Element with id '" + elementId + "' is not visible or not enabled.");
+        }
+        element.click();
+        iWaitForProcessingEnd();
+
+        // Switch back to the main page content
+        driver.switchTo().defaultContent();
+    }
 }
