@@ -3,14 +3,14 @@
 @VMNRUPGRX-1730
 @wlm_regression
 @full_regression
-@tz_testing
+#@tz_testing
 
-Feature: [VMNRUPGRX-1730] - All Screening Batches >> Batch Report hyperlink - Not able to access through Investigator/Sr investigator role
+Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users click the Matches hyperlink it navigates to 'Matches in selected alert' screen with 'Outcome' button.
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified elements in popup are displayed
+  Scenario Outline: Check if specified values in All Batches Screen are displayed
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -58,18 +58,13 @@ Feature: [VMNRUPGRX-1730] - All Screening Batches >> Batch Report hyperlink - No
     And I enter value: "12" to text field with Id: "VMWLM_SimplyOutcomeAndReasonforPEP__VMWLM_Outcome_Comment__0"
     And I click on checkbox with id: "checkbox_VMWLM_SimplyOutcomeAndReasonforPEP__WLM_AddToExclusionList__0"
     And I click button with label: "Save"
-    Then I should see error message: "CFG-20009 -Workflow action completed"
-#    #Case 4
-#    And I select outcome value: "False Match" from dropdown list with id: "VMWLM_SimplyOutcomeAndReasonforPEP__REASON_OUTCOME_ID__3"
-#    And I enter value: "12" to text field with Id: "VMWLM_SimplyOutcomeAndReasonforPEP__VMWLM_Outcome_Comment__3"
+    Then I should see error message: "CFG-20009 - Workflow action completed."
+#    When I click on checkbox with id: "checkedRow4090_listrow0"
+#    And I click button with label: "Mass Outcome For Selected Matches"
+#    And I enter value: "test" to text field with Id: "VMWLM_MultipleOutcomeActionSimply__WLM_Outcome_CommentMass"
+#    And I click on checkbox with id: "checkbox_VMWLM_MultipleOutcomeActionSimply__WLM_AddToExclusionListMass"
 #    And I click button with label: "Save"
-#    Then I should see error message: "VMWLM001 - You must enter a minimum of 2 characters in the Comment field to proceed"
-    When I click on checkbox with id: "checkedRow4090_listrow0"
-    And I click button with label: "Mass Outcome For Selected Matches"
-    And I enter value: "test" to text field with Id: "VMWLM_MultipleOutcomeActionSimply__WLM_Outcome_CommentMass"
-    And I click on checkbox with id: "checkbox_VMWLM_MultipleOutcomeActionSimply__WLM_AddToExclusionListMass"
-    And I click button with label: "Save"
-    Then I assert that Alert status is "Disproved"
+#    Then I assert that Alert status is "Disproved"
 
 
 

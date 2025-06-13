@@ -10,7 +10,7 @@ Feature: [VMNRUPGRX-1569] - Duplicate value is available for 'Suspected ' in Sta
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified elements in popup are displayed
+  Scenario Outline: Check if specified values are displayed
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -21,6 +21,7 @@ Feature: [VMNRUPGRX-1569] - Duplicate value is available for 'Suspected ' in Sta
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | Suspected  |
+    And I enter value: "W%" to text field with Id: "VMWLM_AlertsSearch__VMWLM_AlertsSearch_BatchName_1"
     Then  I see at least: "1" rows in All Alerts section
     When I will remember First Available Alert Id on All Alerts Page
     And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"

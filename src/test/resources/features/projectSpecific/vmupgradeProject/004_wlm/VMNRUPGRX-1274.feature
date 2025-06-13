@@ -20,6 +20,7 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
       | Created Between/From | 01/01/2015        |
       | Active/Inactive      | Inactive          |
       | Status               | WLM IET Disproved |
+    And I enter value: "W%" to text field with Id: "VMWLM_AlertsSearch__VMWLM_AlertsSearch_BatchName_1"
     Then  I see at least: "1" rows in All Alerts section
     When I will remember First Available Alert Id on All Alerts Page
     And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"

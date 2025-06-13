@@ -3164,6 +3164,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 String errorText = errorElement.getText();
                 // Normalize whitespace if needed
                 String normalizedText = errorText.replaceAll("\\s+", " ").trim();
+                System.out.println("Found error text: '" + normalizedText + "' with selector: " + selector);
                 if (normalizedText.contains(expectedMessage)) {
                     found = true;
                     break;
