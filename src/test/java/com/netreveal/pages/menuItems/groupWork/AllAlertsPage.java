@@ -148,8 +148,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,'LinkedTo')]")
     private WebElement linkedToLabel;
 
-    @FindBy(xpath = "//input[contains(@id,'CreatedBetween') and contains(@id,'FROM')]")
+    @FindBy(id = "SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
     private WebElement dateFrom;
+
+    @FindBy(id = "SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__TO")
+    private WebElement dateTo;
 
     @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_AssignedTo')]")
     private WebElement assignedToField;
@@ -238,6 +241,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAvailableAlert;
+
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[2]")
+    private WebElement secondAvailableAlert;
 
     @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
             + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]")
@@ -483,123 +489,133 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
-            System.out.println("Processing field: " + field + ", value: " + value); // Log the field and value
+            System.out.println("Processing field: " + field + ", value: " + value);
             if (value != null) {
                 switch (field) {
-                    case "Alert ID":
+                    case "Alert ID" -> {
                         value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
                         searchAlertId.sendKeys(value);
-                        break;
-                    case "Date From":
+                    }
+                    case "Date From" -> {
                         if ("<today>".equalsIgnoreCase(value)) {
                             value = java.time.LocalDate.now()
-                                    .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")); // Format today's date
+                                    .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
                         }
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(value);
-                        break;
-                    case "Assigned To":
+                    }
+                    case "Date To" -> {
+                        if ("<today>".equalsIgnoreCase(value)) {
+                            value = java.time.LocalDate.now()
+                                    .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                        }
+                        waits.waitForElementVisibility(dateTo);
+                        dateTo.clear();
+                        dateTo.sendKeys(value);
+                    }
+                    case "Assigned To" -> {
                         waits.waitForElementVisibility(assignedToField);
                         assignedToField.clear();
                         assignedToField.sendKeys(value);
-                        break;
-                    case "Assigned By":
+                    }
+                    case "Assigned By" -> {
                         waits.waitForElementVisibility(assignedByField);
                         assignedByField.clear();
                         assignedByField.sendKeys(value);
-                        break;
-                    case "Active/Inactive":
+                    }
+                    case "Active/Inactive" -> {
                         waits.waitForElementVisibility(activeFlag);
                         utils.chooseValueFromSelectDropdown(activeFlag, allAlerts.getActiveInactive());
-                        break;
-                    case "Status":
+                    }
+                    case "Status" -> {
                         waits.waitForElementVisibility(alertStatus);
                         utils.chooseValueFromSelectDropdown(alertStatus, allAlerts.getStatus());
-                        break;
-                    case "Type/Sub-Type":
+                    }
+                    case "Type/Sub-Type" -> {
                         waits.waitForElementVisibility(typeSubTypeDropDown);
                         utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
-                        break;
-                    case "Data Source":
+                    }
+                    case "Data Source" -> {
                         waits.waitForElementVisibility(dataSourceDropDown);
                         utils.chooseValueFromSelectDropdown(dataSourceDropDown, value);
-                        break;
-                    case "Detection Check":
+                    }
+                    case "Detection Check" -> {
                         waits.waitForElementVisibility(detectionCheckDropDown);
                         utils.chooseValueFromSelectDropdown(detectionCheckDropDown, value);
-                        break;
-                    case "Transaction Reference 20":
+                    }
+                    case "Transaction Reference 20" -> {
                         waits.waitForElementVisibility(transactionReference20);
                         transactionReference20.clear();
                         transactionReference20.sendKeys(value);
-                        break;
-                    case "Amount Between":
+                    }
+                    case "Amount Between" -> {
                         waits.waitForElementVisibility(amountBetween);
                         amountBetween.clear();
                         amountBetween.sendKeys(value);
-                        break;
-                    case "Requester Account Number - IBAN":
+                    }
+                    case "Requester Account Number - IBAN" -> {
                         waits.waitForElementVisibility(requesterAccountNumberIban);
                         requesterAccountNumberIban.clear();
                         requesterAccountNumberIban.sendKeys(value);
-                        break;
-                    case "Requester Name":
+                    }
+                    case "Requester Name" -> {
                         waits.waitForElementVisibility(requesterName);
                         requesterName.clear();
                         requesterName.sendKeys(value);
-                        break;
-                    case "Sender BIC":
+                    }
+                    case "Sender BIC" -> {
                         waits.waitForElementVisibility(senderBic);
                         senderBic.clear();
                         senderBic.sendKeys(value);
-                        break;
-                    case "Third Party BIC":
+                    }
+                    case "Third Party BIC" -> {
                         waits.waitForElementVisibility(thirdpartyBic);
                         thirdpartyBic.clear();
                         thirdpartyBic.sendKeys(value);
-                        break;
-                    case "Information Requested?":
+                    }
+                    case "Information Requested?" -> {
                         waits.waitForElementVisibility(informationRequested);
                         utils.chooseValueFromSelectDropdown(informationRequested, value);
-                        break;
-                    case "Follow-up":
+                    }
+                    case "Follow-up" -> {
                         waits.waitForElementVisibility(followUp);
                         utils.chooseValueFromSelectDropdown(followUp, value);
-                        break;
-                    case "Value Date":
+                    }
+                    case "Value Date" -> {
                         waits.waitForElementVisibility(valueDate);
                         valueDate.clear();
                         valueDate.sendKeys(value);
-                        break;
-                    case "Currency":
+                    }
+                    case "Currency" -> {
                         waits.waitForElementVisibility(currencyValue);
                         utils.chooseValueFromSelectDropdown(currencyValue, value);
-                        break;
-                    case "Receiver Account Number - IBAN":
+                    }
+                    case "Receiver Account Number - IBAN" -> {
                         waits.waitForElementVisibility(receiverAccountNumberIban);
                         receiverAccountNumberIban.clear();
                         receiverAccountNumberIban.sendKeys(value);
-                        break;
-                    case "Receiver Name":
+                    }
+                    case "Receiver Name" -> {
                         waits.waitForElementVisibility(receiverName);
                         receiverName.clear();
                         receiverName.sendKeys(value);
-                        break;
-                    case "Receiver BIC":
+                    }
+                    case "Receiver BIC" -> {
                         waits.waitForElementVisibility(receiverBic);
                         receiverBic.clear();
                         receiverBic.sendKeys(value);
-                        break;
-                    case "Priority?":
+                    }
+                    case "Priority?" -> {
                         waits.waitForElementVisibility(priorityField);
                         utils.chooseValueFromSelectDropdown(priorityField, value);
-                        break;
-                    default:
-                        System.out.println("Unsupported field encountered: " + field); // Log unsupported fields
+                    }
+                    default -> {
+                        System.out.println("Unsupported field encountered: " + field);
                         throw new IllegalArgumentException("Unsupported field: " + field);
+                    }
                 }
             }
         }
@@ -904,6 +920,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
     }
 
+    public void selectSecondAvailableAlert() {
+        waits.waitForElementToBeClickableAndClick(secondAvailableAlert);
+    }
+
     public void selectFirstAvailableAlertWaitingForSeconds(int seconds) {
         waits.waitForElementToBeClickable(firstAvailableAlert, seconds);
         firstAvailableAlert.click();
@@ -1049,11 +1069,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue("alertId", alertId);
     }
 
-    public void getFirstAvailableAlertId() {
-        resetResultView();
+    public String getFirstAvailableAlertId() {
         waits.waitForProcessingToFinish(processingTable);
-        String alertId = firstAvailableAlert.getText();
-        scenarioDataContainer.putValue("alertId", alertId);
+        String firstAlertId = firstAvailableAlert.getText();
+        scenarioDataContainer.putValue("FIRST_ALERT_ID", firstAlertId);
+        return firstAlertId;
+    }
+
+    public String getSecondAvailableAlertId() {
+        waits.waitForProcessingToFinish(processingTable);
+        String secondAlertId = secondAvailableAlert.getText();
+        scenarioDataContainer.putValue("SECOND_ALERT_ID", secondAlertId);
+        return secondAlertId;
     }
 
     public String getAssignment() {
@@ -1121,14 +1148,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         resetResultView();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
-        searchAlertId.sendKeys(scenarioDataContainer.getValue("firstAvailableNotLockedAlertId"));
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("FIRST_ALERT_ID"));
     }
 
     public void searchSecondRememberedAlert() {
         resetResultView();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
-        searchAlertId.sendKeys(scenarioDataContainer.getValue("secondAvailableNotLockedAlertId"));
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("SECOND_ALERT_ID"));
     }
 
     public void clickSendEmailIcon() {
@@ -1340,8 +1367,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectFirstNotLockedCddAlert() {
         // the issue is seems to be click in the alert id before table sorting result are presented to check
-        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
-        driver.manage().timeouts().pageLoadTimeout(2, TimeUnit.SECONDS);
+        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        driver.manage().timeouts().pageLoadTimeout(5, TimeUnit.SECONDS);
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
 

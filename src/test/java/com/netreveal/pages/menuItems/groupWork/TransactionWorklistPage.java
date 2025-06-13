@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.FileReaderSupport;
 import com.netreveal.support.Utils;
 import com.netreveal.support.pages.TransactionWorklist;
 import org.openqa.selenium.*;
@@ -10,6 +11,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWorklistPage> {
 
@@ -51,6 +54,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     @FindBy(xpath = "(//td[contains(@class,'cell_WLM_SelectedTransaction_TransactionId')]/span)[1]")
     private WebElement firstAvailableTransactionId;
+
 
     public WebElement getDateFrom() {
         return dateFrom;
@@ -227,6 +231,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public void openTransaction() {
         boolean found = false;
+        waits.waitForProcessingToFinish(processingTable);
         while (!found) {
             try {
                 String path = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[1]";
@@ -267,4 +272,75 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             }
         }
     }
+
+    public void getTransactionIdFromSecondValueTag(String responseFile) {
+        String xmlContent = FileReaderSupport.read(responseFile);
+        Pattern resultItemPattern = Pattern.compile(
+                "<resultItem.*?>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
+                Pattern.DOTALL);
+        Matcher matcher = resultItemPattern.matcher(xmlContent);
+
+        while (matcher.find()) {
+            String secondValueContent = matcher.group(2).trim();
+            if (!secondValueContent.isEmpty()
+                    && !"APPROVED".equalsIgnoreCase(secondValueContent)
+                    && !"DISAPPROVED".equalsIgnoreCase(secondValueContent)) {
+                scenarioDataContainer.putValue("transactionId", secondValueContent);
+                System.out.println("Transaction ID remembered: " + secondValueContent);
+                return;
+            }
+        }
+        throw new AssertionError("No transaction ID found in the second <value> tag of any <resultItem> block.");
+    }
+
+    public void insertRememberedTransactionIdIntoMessageId() {
+        String txnId = scenarioDataContainer.getValue("transactionId");
+        if (txnId == null || txnId.isEmpty()) {
+            throw new AssertionError("No remembered transaction ID to insert.");
+        }
+        waits.waitForProcessingToFinish(processingTable);
+        // Find the Message Id input field when needed
+        WebElement messageIdField = driver.findElement(By.xpath("//input[contains(@title,'Message Id') or contains(@title,'Message ID')]"));
+        waits.waitForElementVisibility(messageIdField);
+        messageIdField.clear();
+        messageIdField.sendKeys(txnId);
+        System.out.println("Remembered Message ID: " + txnId);
+    }
+
+    public void openTransactionNew() {
+        String path = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[1]";
+        By linkBy = By.xpath(path);
+
+        // Wait for overlays before searching for and clicking link
+        waits.waitForProcessingToFinish(processingTable);
+
+        boolean clicked = false;
+        int attempt = 0;
+        while (!clicked && attempt < 5) {
+            attempt++;
+            try {
+                WebElement link = driver.findElement(linkBy);
+
+                // Scroll into view
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", link);
+
+                // Wait for overlays again (in case they reappear after scroll or sort)
+                waits.waitForProcessingToFinish(processingTable);
+
+                waits.waitForElementToBeClickable(link);
+                link.click();
+                clicked = true;
+            } catch (StaleElementReferenceException e) {
+                // retry
+            } catch (ElementClickInterceptedException e) {
+                waits.waitForProcessingToFinish(processingTable);
+                // optionally sleep a tiny bit before retrying
+                try { Thread.sleep(300); } catch (InterruptedException ignored) { }
+            }
+        }
+        if (!clicked) {
+            throw new RuntimeException("Unable to click first open transaction after several attempts.");
+        }
+    }
+
 }

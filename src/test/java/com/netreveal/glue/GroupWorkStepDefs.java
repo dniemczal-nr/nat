@@ -327,10 +327,24 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstAvailableAlert();
     }
 
-    @When("^I will remember First Available Alert Id on All Alerts Page$")
-    public void iwillRememberFirstAvailableAlertIdOnAllAlertsPage() {
+    @When("^I select the second available alert on All Alerts Page$")
+    public void iSelectTheSecondAvailableAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.getFirstAvailableAlertId();
+        allAlertsPage.selectSecondAvailableAlert();
+    }
+
+    @When("^I will remember First Available Alert Id on All Alerts Page$")
+    public void iWillRememberFirstAvailableAlertIdOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String firstAlertId = allAlertsPage.getFirstAvailableAlertId();
+        ScenarioDataContainer.getInstance().putValue("FIRST_ALERT_ID", firstAlertId);
+    }
+
+    @When("^I will remember Second Available Alert Id on All Alerts Page$")
+    public void iWillRememberSecondAvailableAlertIdOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String secondAlertId = allAlertsPage.getSecondAvailableAlertId();
+        ScenarioDataContainer.getInstance().putValue("SECOND_ALERT_ID", secondAlertId);
     }
 
     @When("^I select the first not locked alert on All Alerts Page$")
@@ -2569,7 +2583,7 @@ public class GroupWorkStepDefs {
     @When("^I open first Active Transaction on Transaction Worklist Page$")
     public void iOpenFirstTransactionOnTransactionWorklistPage() {
         TransactionWorklistPage transactionWorklistPage = new TransactionWorklistPage();
-        transactionWorklistPage.openTransaction();
+        transactionWorklistPage.openTransactionNew();
     }
 
     @When("^I get first available Transactions Id on Transaction Worklist Page$")
