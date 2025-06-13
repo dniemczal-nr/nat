@@ -3,7 +3,6 @@
 @VMNRUPGRX-1730
 @wlm_regression
 @full_regression
-#@tz_testing
 
 Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users click the Matches hyperlink it navigates to 'Matches in selected alert' screen with 'Outcome' button.
 
@@ -59,15 +58,6 @@ Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users 
     And I click on checkbox with id: "checkbox_VMWLM_SimplyOutcomeAndReasonforPEP__WLM_AddToExclusionList__0"
     And I click button with label: "Save"
     Then I should see error message: "CFG-20009 - Workflow action completed."
-#    When I click on checkbox with id: "checkedRow4090_listrow0"
-#    And I click button with label: "Mass Outcome For Selected Matches"
-#    And I enter value: "test" to text field with Id: "VMWLM_MultipleOutcomeActionSimply__WLM_Outcome_CommentMass"
-#    And I click on checkbox with id: "checkbox_VMWLM_MultipleOutcomeActionSimply__WLM_AddToExclusionListMass"
-#    And I click button with label: "Save"
-#    Then I assert that Alert status is "Disproved"
-
-
-
 
     Examples:
       | user  |
