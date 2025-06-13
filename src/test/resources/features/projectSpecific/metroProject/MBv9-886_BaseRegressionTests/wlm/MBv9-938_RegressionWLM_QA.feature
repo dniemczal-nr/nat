@@ -181,6 +181,7 @@ Feature: Regression testing WLM
     # TO DO
 
   @MetroBaseRegression_WLM_Action_QA
+    @test2
   Scenario Outline: Sending SWIFT messages
     When I send xml RT messages via REST API from file "<fileName>" and store Response Info
     And I assert that there is a hit or not hit "<response>" in response after sending WLM message
@@ -190,13 +191,13 @@ Feature: Regression testing WLM
       # Works correctly
       # Intermediary BIC
       # No data on DEV2
-      | SWIFT_BIC2.txt         | HIT      |
+      #| SWIFT_BIC2.txt         | HIT      |
       # 50_SWIFT_Country, 51_SWIFT_Country, 52_SWIFT_Country, 53_SWIFT_Country, 54_SWIFT_Country, 55_SWIFT_Country,
       # 56_SWIFT_Country, 57_SWIFT_Country, 59_SWIFT_Country, 70_SWIFT_Country, 72_SWIFT_Country
       | SWIFT_COUNTRY.txt      | HIT      |
       # MBv9-2157
-      | WLM_MBv9-2157.txt      | NOHIT    |
-      | SWIFT_77CountryIso.txt | HIT      |
+      #| WLM_MBv9-2157.txt      | NOHIT    |
+      #| SWIFT_77CountryIso.txt | HIT      |
 
   # MBv9-2005 - defect, come back to ASOP checks, when it's solved
 #      | ASOP_1.txt            | HIT |

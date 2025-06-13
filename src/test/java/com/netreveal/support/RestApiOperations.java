@@ -83,6 +83,9 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         Matcher matcher = pattern.matcher(testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
                 "//function[@name='ADD-TO-RESPONSE']/resultItem/property[key='alertMatchData']/value"));
         wlmResultValues.put("hitOrNot", matcher.find() ? matcher.group(1) : null);
+        matcher = pattern.matcher(testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
+                "//function[@name='WLM-PROCESS']/resultItem/property[key='code']/value"));
+        wlmResultValues.put("code", matcher.find() ? matcher.group(1) : null);
         return wlmResultValues;
     }
 
@@ -116,8 +119,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
                     String responseBody = sendRequestToProcessRtMessage(fullMessage);
                     String messageId = testDataHandler.getElementTextFromXmlByXpath(fullMessage, "//Message/Id");
                     responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
-                    //TO DO temporary solution for validating response body
-                    System.out.println(responseBody);
 
                     inMessage = false; // Reset for the next message
                 }

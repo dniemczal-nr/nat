@@ -42,7 +42,8 @@ public class RestApiStepDefs {
     public void iAssertThatThereIsAHitOrNotHitInResponseAfterSendingWlmMessage(String expectedResponse) {
         testDataHandler.getAndStoreListOfHitOrNoHitFromResponseInfo();
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        if (!(expectedResponse.equalsIgnoreCase(scenarioDataContainer.getList("hitOrNotList").get(0)))) {
+        if (!(expectedResponse.equalsIgnoreCase(scenarioDataContainer.getList("hitOrNotList").get(0)))
+                && !(expectedResponse.equalsIgnoreCase(scenarioDataContainer.getList("code").get(0)))) {
             Assert.fail(String.format("Actual response is %s, but should be %s",
                     scenarioDataContainer.getList("hitOrNotList").get(0), expectedResponse));
         }

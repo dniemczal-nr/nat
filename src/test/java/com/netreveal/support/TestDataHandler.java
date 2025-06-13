@@ -965,11 +965,14 @@ public class TestDataHandler {
 
     public void getAndStoreListOfHitOrNoHitFromResponseInfo() {
         List<String> hitOrNotList = new ArrayList<>();
+        List<String> codeList = new ArrayList<>();
         for (Map.Entry<String, LinkedHashMap<String, String>> responseInfoEntry
                 : scenarioDataContainer.getMapOfMaps("responseInfo").entrySet()) {
             hitOrNotList.add(responseInfoEntry.getValue().get("hitOrNot"));
+            codeList.add(responseInfoEntry.getValue().get("code"));
         }
         scenarioDataContainer.putList("hitOrNotList", hitOrNotList);
+        scenarioDataContainer.putList("code", codeList);
     }
 
     public boolean areGeneratedAlertsFromRtMessagesSavedInDbAsExpected() throws Exception {
