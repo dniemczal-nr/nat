@@ -31,7 +31,7 @@ Feature: Test for CDD detection
     Examples:
       | inputType |
       | realtime  |
-      #| batch     |
+      | batch     |
 
   @Metro_Detection_CDD_Validation_Realtime
     @Metro_CDD_Detection_Realtime
