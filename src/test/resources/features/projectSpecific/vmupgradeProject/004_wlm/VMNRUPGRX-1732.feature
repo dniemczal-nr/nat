@@ -1,9 +1,9 @@
-#mvn clean verify -Dcucumber.filter.tags="@01_CreateAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-1732" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @VMNRUPGRX-1732
 @wlm_regression
 @full_regression
-@ab_testing
+
 Feature: [VMNRUPGRX-1732] - Adding of any documents in WLM alerts screen in documents tab it is not showing any action in Audit log.
 
   Background:
