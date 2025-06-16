@@ -12,6 +12,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -1136,6 +1137,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
     }
 
+    public void searchRememberedAlertByIndex(int index) {
+        resetResultView();
+        clearButton.click();
+        waits.waitForElementVisibility(searchAlertId);
+        String idsString = scenarioDataContainer.getValue("selectedAlertIds");
+        List<String> alertIds = Arrays.asList(idsString.replaceAll("[\\[\\]\\s]", "").split(","));
+        if (index < 1 || index > alertIds.size()) {
+            throw new IllegalArgumentException("Alert index out of bounds: " + index);
+        }
+        searchAlertId.clear();
+        searchAlertId.sendKeys(alertIds.get(index - 1));
+    }
+
     public void searchRememberedAlertByMessageId() {
         resetResultView();
         clearButton.click();
@@ -1269,6 +1283,53 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue("firstAvailableNotLockedAlertId", firstAvailableNotLockedAlertId.getText());
         waits.waitForElementVisibility(firstAvailableNotLockedAlertCheckbox);
         waits.waitForElementToBeClickableAndClick(firstAvailableNotLockedAlertCheckbox);
+    }
+
+    public void selectCheckboxesForAlertsAndRememberIds(String columnClass, List<String> cellValues) {
+        waits.waitForElementVisibility(alertsSearchResultsTable);
+        List<WebElement> headers = alertsSearchResultsTable.findElements(By.xpath(".//thead//th"));
+        int targetColIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            String thClass = headers.get(i).getAttribute("class");
+            if (thClass != null && thClass.contains(columnClass)) {
+                targetColIndex = i + 1;
+                break;
+            }
+        }
+        if (targetColIndex == -1) {
+            throw new IllegalArgumentException("Column class not found: " + columnClass);
+        }
+
+        List<WebElement> rows = alertsSearchResultsTable.findElements(By.xpath(".//tbody/tr"));
+        List<Integer> usedRowIndexes = new ArrayList<>();
+        List<String> selectedAlertIds = new ArrayList<>();
+
+        for (String cellValue : cellValues) {
+            boolean found = false;
+            for (int i = 0; i < rows.size(); i++) {
+                if (usedRowIndexes.contains(i)) {
+                    continue;
+                }
+                WebElement row = rows.get(i);
+                WebElement cell = row.findElement(By.xpath("./td[" + targetColIndex + "]"));
+                if (cell.getText().trim().equals(cellValue)) {
+                    WebElement checkbox = row.findElement(By.xpath(".//input[@type='checkbox']"));
+                    if (!checkbox.isSelected()) {
+                        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+                    }
+                    String alertId = row.findElement(By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a")).getText();
+                    selectedAlertIds.add(alertId);
+                    usedRowIndexes.add(i);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                System.out.println("DEBUG: No more rows found for value: " + cellValue);
+            }
+        }
+        scenarioDataContainer.putValue("selectedAlertIds", String.valueOf(selectedAlertIds));
+        System.out.println("DEBUG: Selected alert IDs: " + selectedAlertIds);
     }
 
     public void selectSecondNotLockedAlertCheckbox() {
