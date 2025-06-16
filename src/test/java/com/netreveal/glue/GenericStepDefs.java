@@ -3128,4 +3128,28 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             System.out.println("An error occurred while clicking on the link with XPath: " + finalXpath);
         }
     }
+
+    @Then("^I enter the remembered customerId into the field with xpath \"([^']*)\"$")
+    public void enterRememberedCustomerIdIntoField(String xpath) {
+        String customerId = CommonDataHolder.getInstance().getCustomerId();
+        logger.info("Entering remembered customer ID: " + customerId + " into field with xpath: " + xpath);
+        WebElement inputField = driver.findElement(By.xpath(xpath));
+        inputField.clear();
+        inputField.sendKeys(customerId);
+    }
+
+    @Then("I assert that element in {string} is equal to element in {string}")
+    public void iAssertThatElementIsEqualToElement(String xpath1, String xpath2) {
+        WebElement element1 = driver.findElement(By.xpath(xpath1));
+        WebElement element2 = driver.findElement(By.xpath(xpath2));
+
+        String text1 = element1.getText();
+        String text2 = element2.getText();
+        System.out.println("Comparing elements:");
+        System.out.println("Element 1 [xpath: " + xpath1 + "] has text: \"" + text1 + "\"");
+        System.out.println("Element 2 [xpath: " + xpath2 + "] has text: \"" + text2 + "\"");
+
+        assertThat(text1).isEqualTo(text2);
+        System.out.println("Assertion passed: Both elements have equal text.");
+    }
 }

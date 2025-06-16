@@ -275,4 +275,13 @@ public class DatabaseStepDefs {
                     CommonDataHolder.getInstance().getCustomerId()));
         }
     }
+
+    @Then("^I execute the following query and get a customer id$")
+    public void getCustomerIdWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String customerId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customer_source_ref_id");
+        CommonDataHolder.getInstance().setCustomerId(customerId);
+        logger.info("Customer ID: " + customerId);
+    }
+
 }
