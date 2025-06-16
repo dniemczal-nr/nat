@@ -53,6 +53,24 @@ public class RemoteServerOperations {
         }
     }
 
+    public void setConnection(String username, String host, int port, String privKeyPath, String privKeyPass) {
+        try {
+            jsch.addIdentity(privKeyPath, privKeyPass);
+            session = jsch.getSession(username, host, port);
+            session.setConfig("PreferredAuthentications", "publickey");
+            java.util.Properties config = new java.util.Properties();
+            config.put("StrictHostKeyChecking", "no");
+            session.setConfig(config);
+        } catch (JSchException e) {
+            throw new RuntimeException("Failed to create Jsch Session object.", e);
+        }
+        try {
+            session.connect();
+        } catch (JSchException e) {
+            throw new RuntimeException(e.getMessage());
+        }
+    }
+
     public void disconnectSession() {
         session.disconnect();
     }

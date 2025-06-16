@@ -230,14 +230,14 @@ public class DatabaseStepDefs {
                         + "and update_timestamp > current_timestamp - 0.5", "SIGNALS");
     }
 
-    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" "
+    @Then("^I wait to have number of deleted signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" "
             + "seconds$")
     public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals,
                                                                                              String sSeconds) throws Exception {
         Waits waits = new Waits();
         int seconds = Integer.parseInt(sSeconds);
         String query = "select count(1) as SIGNALS from calendar_signal "
-                + "where signal_group_name = 'WLM Delta' "
+                + "where signal_group_name = 'WLM Full' "
                 + "and update_timestamp > current_timestamp - 0.5 "
                 + "and deleted = 'Y'";
         databaseDataHandler = DatabaseDataHandler.getInstance();

@@ -25,7 +25,7 @@ public final class CustomerBatchGenerator extends BaseBatchGenerator {
     }
 
     public void randomiseIdAndName() {
-        String id = RandomStringUtils.randomAlphanumeric(16);
+        String id = RandomStringUtils.randomAlphanumeric(1024);
         CommonDataHolder.getInstance().setCustomerId(id);
         CustomersFields field1 = CustomersFields.CUSTOMERSOURCEUNIQUEID;
         editField(field1.getValue() - 1, id);
