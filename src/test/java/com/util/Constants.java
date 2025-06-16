@@ -55,6 +55,7 @@ public class Constants {
     public static final String sBatchServerHost = "batchServerHost";
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
     public static final String sBatchServerPort = "batchServerPort";
+    public static final String sBatchPrivKeyPass = "batchPrivKeyPass";
 
     public static final String sBatchServerUserName1 = "batchServerUserName1";
     public static final String sBatchServerHost1 = "batchServerHost1";
@@ -81,19 +82,19 @@ public class Constants {
     public static final String sIgsServerPrivateKeyLocalPath = "igsServerPrivateKeyLocalPath";
     public static final String sIgsServerPort = "igsServerPort";
 
-    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/data/acquisition";
+    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal/batch/data/acquisition";
     public static final String sFileSpecsOnBatchServerPath1 = "/opt/netreveal/ZURICH_BATCH/conf/acquisition/"
             + "BatchBridge-CAT";
 
     public static final String sFileSpecsOnBatchServerPath2 = "/opt/netreveal/ZURICH_BATCH/conf/acquisition/"
             + "BatchBridge";
-    public static final String sBatchwatchFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/batchwatch/"
+    public static final String sBatchwatchFolderOnBatchServerPath = "/opt/netreveal/batch/conf/wlm/batchwatch/"
             + "Subject@GSV";
     public static final String sSmbdConfigOnSmbdServerPath = "/opt/NetReveal_SMBD_1/conf/";
     public static final String sSmbdBinOnSmbdServerPath = "/opt/NetReveal_SMBD_1/bin/";
-    public static final String sWatchlistFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/worldcheck";
+    public static final String sWatchlistFolderOnBatchServerPath = "/opt/netreveal/batch/conf/wlm/worldcheck";
     public static final String sModelIdFolderOnRemoteServerPath = "/opt/wlm24_7_shared";
-    public static final String sAcquisitionScheduleFolderOnRemoteServerPath = "/opt/netreveal/ZURICH_BATCH/conf/"
+    public static final String sAcquisitionScheduleFolderOnRemoteServerPath = "/opt/netreveal/batch/conf/"
             + "acquisition/Compliance-ACQ/";
     public static final String sCronScheduleFolderOnRemoteServerPath = "/opt/netreveal/ZURICH_BATCH/conf/"
             + "acquisition/WLM/";
@@ -129,7 +130,7 @@ public class Constants {
     public static final String sScreenshotsFolderPath = "/errorsScreenshots";
     public static final String sWatchlistTestFilesPath = "/watchlist/worldcheck";
     public static final String sTemporaryDataFolderPath = "/temporaryData";
-    public static final String sCustomerTemplateBatch = "20220701000000|0306900871-NAT_W_QA3_001|0306900791|NAT_W_QA3_001||||||JOINT STOCK COMPANY ALFA-BANK||||||||||||||||FR|FR|FR||||||||||||C|ACTIVE||||||||||||||||||||||||123456789||||||||||||||||||||||||||||||||||||||||||||||BdT|||||||||||||||||||||||||||||||\n";
+    public static final String sCustomerTemplateBatch = "20160531000000|CUST-IET-ID-20160531-C6|VMUK|CUST-REF-IET-ID-20160531-C6||||||PARDAZAN SYSTEM NAMAD ARMAN|PARDAZAN SYSTEM NAMAD ARMAN|||||||||||Sa'di St., Manoucohehri St., Goodarzi Alley, Building No. 11, Alborz, Third Floor, No. 9||||IR|IR|IR||||||||||||P|A||||||||||||||||||||||||||||WORLDCHECK USER ID: 3734879; WC CAT: CORPORATE|||||||||||||RETAIL|||||||||||||||||||||||||||||||||||\n";
     public static final String sMqPort = "mqPort";
     public static final String sWlmImiCibOutputOneQueueName = "wlmImiCibOutputOneQueueName";
     public static final String sWlmHoOutputOneQueueName = "wlmHoOutputOneQueueName";
