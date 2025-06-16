@@ -340,6 +340,22 @@ public class GroupWorkStepDefs {
         ScenarioDataContainer.getInstance().putValue("FIRST_ALERT_ID", firstAlertId);
     }
 
+    @When("I select multiple checkboxes and remember alert ids on the All Alerts Page")
+    public void iSelectMultipleCheckboxesAndRememberAlertIds() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstNotLockedAlertCheckbox();
+        allAlertsPage.selectSecondNotLockedAlertCheckbox();
+        String firstId = allAlertsPage.scenarioDataContainer.getValue("firstAvailableNotLockedAlertId");
+        String secondId = allAlertsPage.scenarioDataContainer.getValue("secondAvailableNotLockedAlertId");
+        System.out.println("Selected alert IDs: " + firstId + ", " + secondId);
+    }
+
+    @When("I select checkboxes for alerts with values in column {string} and remember their ids")
+    public void iSelectCheckboxesForAlertsAndRememberIds(String columnClass, List<String> cellValues) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectCheckboxesForAlertsAndRememberIds(columnClass, cellValues);
+    }
+
     @When("^I will remember Second Available Alert Id on All Alerts Page$")
     public void iWillRememberSecondAvailableAlertIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -1268,6 +1284,13 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.resetResultView();
         allAlertsPage.searchRememberedAlert();
+        allAlertsPage.clickSearch();
+    }
+
+    @When("I search remembered Alert number {int} on All Alerts Page")
+    public void iSearchRememberedAlertNumberOnAllAlertsPage(int alertIndex) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchRememberedAlertByIndex(alertIndex);
         allAlertsPage.clickSearch();
     }
 
