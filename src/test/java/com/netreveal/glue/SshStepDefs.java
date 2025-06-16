@@ -93,7 +93,7 @@ public class SshStepDefs {
         remoteServerOperations.sendCommandToRemoteServer(command, false, null);
     }
 
-    @When("^I increment endofday by one for orgUnit code: \"([^\"]*)\"")
+    /*@When("^I increment endofday by one for orgUnit code: \"([^\"]*)\"")
     public void iIncrementEndofdayByOne(String orgunit) {
         String command = "cd ../../opt/netreveal_batch/data/acquisition" + orgunit + "\n"
                 + "filename=\"endofday" + orgunit + ".txt\"\ncurrent_date=$(cat \"$filename\")\n"
@@ -101,7 +101,7 @@ public class SshStepDefs {
                 + "$((current_timestamp + 86400)) # Adding 24 hours (in seconds)\nnext_date"
                 + "=$(date -d \"@$next_timestamp\" +%Y%m%d)\necho \"$next_date\" > \"$filename\"";
         remoteServerOperations.sendSshCommand(username, host, port, privateKeyPath, command);
-    }
+    }*/
 
     @Then("^I assert that the response \"([^\"]*)\" the expected result$")
     public void iAssertThatTheResponseTheExpectedResult(String expected) {
@@ -134,5 +134,15 @@ public class SshStepDefs {
         String fullHostname = Config.getFullHostname(hostname);
         String command = TestDataHandler.getInstance().readLocalFile(commandPath);
         this.response = remoteServerOperations.sendSshCommand(username, fullHostname, port, privateKeyPath, command);
+    }
+
+    @When("^I increment endofday by one")
+    public void iIncrementEndofdayByOne() {
+        String command = "cd ../../opt/netreveal/batch/data/acquisition\n"
+                + "filename=\"endofday.txt\"\ncurrent_date=$(cat \"$filename\")\n"
+                + "current_timestamp=$(date -d \"$current_date\" +%s)\nnext_timestamp="
+                + "$((current_timestamp + 86400)) # Adding 24 hours (in seconds)\nnext_date"
+                + "=$(date -d \"@$next_timestamp\" +%Y%m%d)\necho \"$next_date\" > \"$filename\"";
+        remoteServerOperations.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 }

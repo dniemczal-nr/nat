@@ -397,7 +397,7 @@ public class TestFilesStepDefs {
         scenarioDataContainer.putValue(keyToRemember, scenarioDataContainer.getValue("newTestFileName"));
     }
 
-    @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put "
+    /*@When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put "
             + "it into the file$")
     public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String orgunit,
                                                                               String edit) {
@@ -407,8 +407,10 @@ public class TestFilesStepDefs {
         batchGenerator.editFieldBySMName("ORGUNITCODE", orgunit);
         CommonDataHolder.getInstance().setOrgUnit(orgunit);
         String row = batchGenerator.buildRow();
+
+        System.out.println("Generated Customer Row: " + row);
         CommonDataHolder.getInstance().appendToCustomers(row);
-    }
+    }*/
 
     @When("^I create customers file \"([^\"]*)\" and save it$")
     public void iCreateCustomersAAndSaveIt(String fileName) {
@@ -434,7 +436,8 @@ public class TestFilesStepDefs {
     @Given("I set connection with BATCH server")
     public void iSetConnectionWithBatchServer() {
         remoteServerOperations.setConnection(Config.getBatchServerUserName(1), Config.getBatchServerHost(1),
-                Integer.parseInt(Config.getBatchServerPort(1)), Config.getBatchServerPrivateKeyLocalPath(1));
+                Integer.parseInt(Config.getBatchServerPort(1)), Config.getBatchServerPrivateKeyLocalPath(1),
+                Config.getBatchPrivKeyPass(1));
     }
 
     @Given("I set SFTP Channel connection with BATCH server")
@@ -452,4 +455,24 @@ public class TestFilesStepDefs {
         testDataHandler.createNewFile(".", filename, "\n");
     }
 
+    @When("^I create a customer with \"([^\"]*)\" from template, edit it with \"([^\"]*)\" and put "
+            + "it into the file$")
+    public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String edit) {
+        CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(Config.getCustomersTemplateBatch());
+        batchGenerator.generateRowFromTemplate(edit);
+        batchGenerator.pseudoRandomiseIdAndName(prefix);
+        String row = batchGenerator.buildRow();
+        System.out.println("Generated Customer Row: " + row);
+        CommonDataHolder.getInstance().appendToCustomers(row);
+    }
+
+    @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into directory")
+    public void iInsertFileFromWithCorrectEndofdayIntoDirectory(String filename, String filepath) {
+        String outputPath = filepath + filename.replace("YYYYMMDD", utils.getVariable("endofday"));
+        testDataHandler.copyExplicitFile(filepath + filename, outputPath);
+        remoteServerOperations.putFileInRemoteDirectory(outputPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        File fileToRemove = new File(outputPath);
+        fileToRemove.delete();
+    }
 }
