@@ -90,8 +90,6 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I see value: "Creditor Name" in column: "Beneficiary Name" in row: "1" in section name: "My Alerts"
     And I see value: "CR89370400440532013000" in column: "Beneficiary Account Number" in row: "1" in section name: "My Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "My Alerts"
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "2" seconds
 
     Examples:
       | users |
