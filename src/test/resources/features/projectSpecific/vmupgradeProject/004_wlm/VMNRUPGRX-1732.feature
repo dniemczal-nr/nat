@@ -15,18 +15,51 @@ Feature: [VMNRUPGRX-1732] - Adding of any documents in WLM alerts screen in docu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     When I am providing and submitting a search criteria in WLM view on All Alerts:
-    | field                | value      |
-    | Created Between/From | 01/01/2015 |
-    And I click button with label: "Search"
-    Then I select the first not locked Wlm Alert on the All Alerts Page
+      | field                | value      |
+      | Created Between/From | 01/01/2015 |
+      | Active/Inactive      | Active     |
+    Then I select the first not locked alert on All Alerts Page
     Then I click element by id: "VMWLM_ArchivedDocuments_New_EimInt_v47tab"
     Then I click element by id: "VMWLM_ArchivedDocuments_New_EimInt_v47VMWLM_ArchivedDocument_Add_EimInt_v4710"
     Then I attach document on Alert Details Page
     Then I go to the the Audit Log on Alert Details Page
-    Then I see value: "Add Document" in column: "Action" in row: "0" in section name: "VMWLM_AuditLogs_New_EimInt_v47"
+    Then I get table with name "VMWLM_AuditLogs_New_EimInt_v47_listTable" and store in TABLE_CONTENT
+    Then I extract and verify the presence of values in the table
+      | field  | value        |
+      | Action | Add Document |
     Then I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
-    And I logout
+    Then I get table with name "EIM_AuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
+    Then I extract and verify the presence of values in the table
+      | field  | value        |
+      | Action | Add Document |
 
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    When I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2015 |
+      | Active/Inactive      | Inactive   |
+    Then I select the first not locked alert on All Alerts Page
+    Then I click element by id: "VMWLM_ArchivedDocuments_New_EimInt_v47tab"
+    Then I click element by id: "VMWLM_ArchivedDocuments_New_EimInt_v47VMWLM_ArchivedDocument_Add_EimInt_v4710"
+    Then I attach document on Alert Details Page
+    Then I go to the the Audit Log on Alert Details Page
+    Then I get table with name "VMWLM_AuditLogs_New_EimInt_v47_listTable" and store in TABLE_CONTENT
+    Then I extract and verify the presence of values in the table
+      | field  | value        |
+      | Action | Add Document |
+    Then I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
+    Then I get table with name "EIM_AuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
+    Then I extract and verify the presence of values in the table
+      | field  | value        |
+      | Action | Add Document |
+    And I logout
     Examples:
-      | user  |
-      |test_lpe_inv         |
+      | user               |
+      | test_lpe_inv       |
+      | test_lpe_mgr       |
+      | test_lpe_risksymgr |
+      | test_lpe_fraudtech |
+      | test_lpe_supr      |
+      | test_lpe_snrinv    |
