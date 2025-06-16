@@ -3,6 +3,7 @@
 @VMNRUPGRX-1274
 @wlm_regression
 @full_regression
+@tz_testing
 
 Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
 
@@ -80,7 +81,9 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     And I enter remembered value into field with id "WLM_AlertsSearchResults_interactiveListTable_EIM_AlertId_2_filterCell_0"
     Then I assert table with name "WLM_AlertsSearchResults_interactiveListTable" has at least one row
     And I click on select checkbox in row: "1" in table id: "WLM_AlertsSearchResults_interactiveListTable"
-    And I assign alert to "VM LPE Investigator Test" using Mass Action Assign on All Alerts Page
+    And I assign alert to "VM LPE Supervisor Test" using Mass Action Assign on All Alerts Page
+    And I logout
+    When I log into NetReveal as "<user2>"
     When I am on Main Menu
     When I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click on element with XPath: "//*[@id='outerSectionVMWLM_MyAlertsSearch']/div[1]/span"
@@ -91,5 +94,6 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     And I logout
 
     Examples:
-      | user            |
-      | test_lpe_inv    |
+      | user         | user2         |
+      | test_lpe_inv | test_lpe_supr |
+
