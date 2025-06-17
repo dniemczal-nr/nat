@@ -15,10 +15,12 @@ Feature: [VMNRUPGRX-3262] - VM Custom Standard Lists Import
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I click link with title: "List Name: HM Treasury Confidential Designations list"
-    And I click button with label: "sys_wlm_section_ListData_StdListsys_wlm_button_StdList_export7" in section name: "List Data"
-    And I scroll internal section to the element with id: "submit"
-    And I click export button by id: "submit"
-    And I put file "" from "" local test files to SVN automationTestsWorkspace folder
+    And I click button with label: "sys_wlm_section_ListData_StdListsys_wlm_button_StdList_Import8" in section name: "List Data"
+    #And I scroll internal section to the element with id: "submit"
+    And I click button with label: "Next"
+    And I wait here for: "3" seconds
+    And I click browse button with id: "sys_wlm_screen_stdlistimport_filedetails_1_refresh_allowed__sys_wlm_field_stdlistimport_entirefilepath" and upload file: "testFiles/templates/HM Treasury Confidential Designations list.txt"
+    And I select first value from dropdown list with name: "LOAD_METHOD"
     
 
 
