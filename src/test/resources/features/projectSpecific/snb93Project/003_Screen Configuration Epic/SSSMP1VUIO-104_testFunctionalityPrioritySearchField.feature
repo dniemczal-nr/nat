@@ -38,7 +38,7 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
     And I assert that no Validation Error message is visible on All Alerts Page
 
     Examples:
-      | users                  | 
+      | users                  |
       | admin                  |
 
 
@@ -51,8 +51,10 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
       | Date From       | 01/05/2009          |
       | Active/Inactive | Active              |
       | Status          | New                 |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Data source" column with "SarieMX" value
+    And I filter results by following criteria
+      | column        | value              |
+      | Type/Sub-Type | Payment Operations |
+      | Data source   | SarieMX           |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute Assign action
     And I select key action type: "Assign"
@@ -97,8 +99,10 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
       | Date From       | 01/05/2009          |
       | Active/Inactive | Active              |
       | Status          | New                 |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Data source" column with "SarieMX" value
+    And I filter results by following criteria
+      | column        | value              |
+      | Type/Sub-Type | Payment Operations |
+      | Data source   | SarieMX           |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute Assign action
     And I select key action type: "Assign"

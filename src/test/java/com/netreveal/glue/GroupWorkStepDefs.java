@@ -387,6 +387,17 @@ public class GroupWorkStepDefs {
         utils.filterResultsByColumnAndValue(columnName, filterValue);
     }
 
+    @When("^I filter results by following criteria$")
+    public void iFilterResultsByFollowingCriteria(DataTable dataTable) {
+        List<Map<String, String>> filters = dataTable.asMaps(String.class, String.class);
+        Utils utils = new Utils();
+        for (Map<String, String> filter : filters) {
+            String column = filter.get("column");
+            String value = filter.get("value");
+            utils.filterResultsByColumnAndValue(column, value);
+        }
+    }
+
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
     public void iAmSearchingForAllAlertsInStatusAndTypeOnAllAlertsPage(String status, String type) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
