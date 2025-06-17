@@ -8,6 +8,7 @@ Feature: [VMNRUPGRX-3246] Verify that IET uses the latest configuration (alert t
 
   Background:
   Given I open NetReveal Environment
+
   Scenario Outline: Incorrect detection engine set for CDD and WLM S&P IET
 
     When I log into NetReveal as "<user>"
@@ -16,11 +17,8 @@ Feature: [VMNRUPGRX-3246] Verify that IET uses the latest configuration (alert t
     And I click on element with XPath: "//a[.//text()[contains(., 'Menu Editor')]]"
     And I click on element with XPath: "//span[@id='fhome_cdd']"
     And I click on element with XPath: "//div[contains(@id, 'dhome_cdd')]/div/a[contains(text(), 'Scenario Manager')]"
-    And I see part of value: "ENGINE=RTDE" in field: "LAUNCH_ACTION"
+    And I see value: "ENGINE=RTDE" in field: "LAUNCH_ACTION"
 
-    And I logout
-
-    #And I click on element with XPath: ""
     Examples:
       | user  |
       |admin |
