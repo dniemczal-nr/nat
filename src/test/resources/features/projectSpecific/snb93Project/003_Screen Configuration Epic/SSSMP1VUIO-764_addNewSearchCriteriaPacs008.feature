@@ -89,7 +89,7 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                           | value                  |
       | Transaction Reference 20        | PACS00800109           |
-      | Active/Inactive                 | Active                 |
+#      | Active/Inactive                 | Active                 |
       | Status                          | New                    |
       | Date From                       | 02/10/2023             |
       | Amount Between                  | 1000                   |
