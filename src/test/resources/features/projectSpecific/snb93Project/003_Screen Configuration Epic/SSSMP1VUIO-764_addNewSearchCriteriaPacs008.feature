@@ -100,6 +100,7 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
       | Receiver BIC                    | CREDITOR               |
       | Third Party BIC                 | EFGHUS44               |
       | Alert ID                        | W%                     |
+    And I am providing and submitting a search criteria on My Alerts:
 #    And I enter value: "PACS00800109" to text field: "SNB_TXN_REF_20"
 #    And I enter value: "02/10/2023" to text field: "SNB_VALUE_DATE_FROM"
 #    And I enter value: "1000" to text field with Id: "SNB_WLM_MyAlertsSearch__SNB_WLM_Txn_Amount__FROM"
