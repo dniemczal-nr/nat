@@ -4,8 +4,8 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.MyAlerts;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -17,7 +17,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         return new MyAlertsPage().get();
     }
 
-    @FindBy(xpath = "//span[contains(text(),'+/- Columns']")
+    @FindBy(xpath = "//*[@class='ab-icon ab-icon-add-remove-columns']")
     private WebElement plusMinusColumns;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]")
@@ -57,17 +57,23 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_wrapper')]")
     private WebElement alertsSearchResultsTable;
 
-    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    @FindBy(xpath = "//a[@data-cspid='Search_SNB_WLM_MyAlertsSearch_right_bottom']")
     private WebElement searchButton;
 
     @FindBy(xpath = "//a[contains(@class,'minMaxButton')]")
     private WebElement minMaxButton;
 
-    @FindBy(xpath = "//input[contains(@id,'MyAlertsIDentifier')]")
+    //@FindBy(xpath = "//input[contains(@id,'MyAlertsIDentifier')]")
+    //private WebElement searchAlertId;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_AlertID')]")
     private WebElement searchAlertId;
 
     @FindBy(xpath = "//input[contains(@name,'CREATION_TIMESTAMP_FROM')]")
     private WebElement createdBetweenFrom;
+
+    @FindBy(xpath = "//input[contains(@name,'SNB_WLM_MyAlertsSearch__SNB_INFORMATION_REQUESTED_FLAG')]")
+    private WebElement informationRequested;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAvailableAlert;
@@ -75,7 +81,10 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
 
-    @FindBy(xpath = "//a[contains(@id,'MyAlertsLinkedTo')]")
+    //@FindBy(xpath = "//a[contains(@id,'MyAlertsLinkedTo')]")
+    //private WebElement linkedToSection;
+
+    @FindBy(xpath = "//a[contains(@id,'WLM_AlertsSearch_LinkedTo_Static')]")
     private WebElement linkedToSection;
 
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
@@ -104,6 +113,87 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_RcaFlag')]")
     private WebElement rcaFilterCell;
+
+    @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
+    private WebElement alertSourceDropDown;
+
+    @FindBy(id = "SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
+    private WebElement dateFrom;
+
+    @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
+    private WebElement createdBetweenFromInput;
+
+    @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
+    private WebElement activeFlag;
+
+    @FindBy(xpath = "//select[contains(@id,'STATUS_ID')] | //div[contains(@id,'Status')]//input")
+    private WebElement alertStatus;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_AssignedTo')]")
+    private WebElement assignedToField;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_AssignedBy')]")
+    private WebElement assignedByField;
+
+    @FindBy(xpath = "//input[contains(@name, 'SOURCE_REF_ID')]")
+    private WebElement linkedSubjectRefIdInput;
+
+    @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'Unassigned')]")
+    private WebElement unassignedRadioButton;
+
+    @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'Assigned')]")
+    private WebElement assignedRadioButton;
+
+    @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'All')]")
+    private WebElement allRadioButton;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__SNB_WLM_Transaction_Reference_20')]")
+    private WebElement transactionReference20;
+
+    @FindBy(id = "SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__TO")
+    private WebElement dateTo;
+
+    @FindBy(xpath = "//select[contains(@id,'SNB_WLM_AlertsSearch__AT_DATASOURCE_ID')]")
+    private WebElement dataSourceDropDown;
+
+    @FindBy(xpath = "//select[contains(@id,'SNB_WLM_AlertsSearch__REASON_GROUP_DEF_ID')]")
+    private WebElement detectionCheckDropDown;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Txn_Amount__FROM')]")
+    private WebElement amountBetween;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Requester_Account')]")
+    private WebElement requesterAccountNumberIban;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Requester_Name')]")
+    private WebElement requesterName;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Sender_BIC')]")
+    private WebElement senderBic;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Third_Party_BIC')]")
+    private WebElement thirdpartyBic;
+
+    @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_AlertsSearch__SNB_FOLLOW_UP_FLAG')]")
+    private WebElement followUp;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Txn_Value_Date__FROM')]")
+    private WebElement valueDate;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__AT_TXN_CURRENCY')]")
+    private WebElement currencyValue;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Receiver_Account')]")
+    private WebElement receiverAccountNumberIban;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Receiver_Name')]")
+    private WebElement receiverName;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Receiver_BIC')]")
+    private WebElement receiverBic;
+
+    @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_AlertsSearch__SNB_PRIORITY_FLAG')]")
+    private WebElement priorityField;
 
     public void clickSearch() {
         waits.waitForProcessingToFinish(processingTable);
@@ -145,31 +235,19 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
-        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
-        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
-            waits.waitForElementToBeClickable(By.xpath(checkboxPath));
-            if (!columnCheckbox.isSelected()) {
-                columnCheckbox.click();
-            }
-        } catch (Exception e) {
-            System.out.println("Could not find the checkbox for the column");
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
         }
     }
 
     public void clickColumnOnPlusMinusDropdown(String column) {
-        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+        String checkboxPath = "//span[text()='" + column + "']/preceding-sibling::input";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
-        waits.waitForElementToBeClickable(columnCheckbox);
-        new Actions(driver).moveToElement(columnCheckbox)
-                .moveByOffset(-300, 0)
-                .pause(1000)
-                .click()
-                .pause(2000)
-                .build()
-                .perform();
-        waits.waitForElementInvisibility(columnCheckbox);
+        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        executor.executeScript("arguments[0].click();", columnCheckbox);
     }
 
     public boolean isColumnVisible(String column) {
@@ -291,28 +369,132 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
      * This function fill in the search criteria on My Alerts screen
      */
     public void fillAllAlertsFields(List<Map<String, String>> mapList) {
+        resetResultView();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
             if (value != null) {
                 switch (field) {
-                    case "Type/Sub-Type":
-                        waits.waitForElementVisibility(typeSubTypeDropDown);
-                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
-                        break;
-                    case "Alert ID":
+                    case "Alert ID" -> {
                         value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
                         searchAlertId.sendKeys(value);
-                        break;
-                    case "Date From":
-                        waits.waitForElementVisibility(createdBetweenFrom);
-                        createdBetweenFrom.clear();
-                        createdBetweenFrom.sendKeys(value);
-                        break;
-                    default:
-                        break;
+                    }
+                    case "Date From" -> {
+                        if ("<today>".equalsIgnoreCase(value)) {
+                            value = java.time.LocalDate.now()
+                                    .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                        }
+                        waits.waitForElementVisibility(dateFrom);
+                        dateFrom.clear();
+                        dateFrom.sendKeys(value);
+                    }
+                    case "Date To" -> {
+                        if ("<today>".equalsIgnoreCase(value)) {
+                            value = java.time.LocalDate.now()
+                                    .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                        }
+                        waits.waitForElementVisibility(dateTo);
+                        dateTo.clear();
+                        dateTo.sendKeys(value);
+                    }
+                    case "Assigned To" -> {
+                        waits.waitForElementVisibility(assignedToField);
+                        assignedToField.clear();
+                        assignedToField.sendKeys(value);
+                    }
+                    case "Assigned By" -> {
+                        waits.waitForElementVisibility(assignedByField);
+                        assignedByField.clear();
+                        assignedByField.sendKeys(value);
+                    }
+                    case "Status" -> {
+                        waits.waitForElementVisibility(alertStatus);
+                        utils.chooseValueFromSelectDropdown(alertStatus, value);
+                    }
+                    case "Type/Sub-Type" -> {
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
+                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
+                    }
+                    case "Data Source" -> {
+                        waits.waitForElementVisibility(dataSourceDropDown);
+                        utils.chooseValueFromSelectDropdown(dataSourceDropDown, value);
+                    }
+                    case "Detection Check" -> {
+                        waits.waitForElementVisibility(detectionCheckDropDown);
+                        utils.chooseValueFromSelectDropdown(detectionCheckDropDown, value);
+                    }
+                    case "Transaction Reference 20" -> {
+                        waits.waitForElementVisibility(transactionReference20);
+                        transactionReference20.clear();
+                        transactionReference20.sendKeys(value);
+                    }
+                    case "Amount Between" -> {
+                        waits.waitForElementVisibility(amountBetween);
+                        amountBetween.clear();
+                        amountBetween.sendKeys(value);
+                    }
+                    case "Requester Account Number - IBAN" -> {
+                        waits.waitForElementVisibility(requesterAccountNumberIban);
+                        requesterAccountNumberIban.clear();
+                        requesterAccountNumberIban.sendKeys(value);
+                    }
+                    case "Requester Name" -> {
+                        waits.waitForElementVisibility(requesterName);
+                        requesterName.clear();
+                        requesterName.sendKeys(value);
+                    }
+                    case "Sender BIC" -> {
+                        waits.waitForElementVisibility(senderBic);
+                        senderBic.clear();
+                        senderBic.sendKeys(value);
+                    }
+                    case "Third Party BIC" -> {
+                        waits.waitForElementVisibility(thirdpartyBic);
+                        thirdpartyBic.clear();
+                        thirdpartyBic.sendKeys(value);
+                    }
+                    case "Information Requested?" -> {
+                        waits.waitForElementVisibility(informationRequested);
+                        utils.chooseValueFromSelectDropdown(informationRequested, value);
+                    }
+                    case "Follow-up" -> {
+                        waits.waitForElementVisibility(followUp);
+                        utils.chooseValueFromSelectDropdown(followUp, value);
+                    }
+                    case "Value Date" -> {
+                        waits.waitForElementVisibility(valueDate);
+                        valueDate.clear();
+                        valueDate.sendKeys(value);
+                    }
+                    case "Currency" -> {
+                        waits.waitForElementVisibility(currencyValue);
+                        utils.chooseValueFromSelectDropdown(currencyValue, value);
+                    }
+                    case "Receiver Account Number - IBAN" -> {
+                        waits.waitForElementVisibility(receiverAccountNumberIban);
+                        receiverAccountNumberIban.clear();
+                        receiverAccountNumberIban.sendKeys(value);
+                    }
+                    case "Receiver Name" -> {
+                        waits.waitForElementVisibility(receiverName);
+                        receiverName.clear();
+                        receiverName.sendKeys(value);
+                    }
+                    case "Receiver BIC" -> {
+                        waits.waitForElementVisibility(receiverBic);
+                        receiverBic.clear();
+                        receiverBic.sendKeys(value);
+                    }
+                    case "Priority?" -> {
+                        waits.waitForElementVisibility(priorityField);
+                        utils.chooseValueFromSelectDropdown(priorityField, value);
+                    }
+                    default -> {
+                        System.out.println("Unsupported field encountered: " + field);
+                        throw new IllegalArgumentException("Unsupported field: " + field);
+                    }
                 }
             }
         }

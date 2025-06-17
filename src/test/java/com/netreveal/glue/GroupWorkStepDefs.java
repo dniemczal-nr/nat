@@ -1,9 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
-import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
-import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
-import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
+import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
@@ -23,6 +21,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
+    private QueryTeamAlertsPage queryTeamAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private CaseDetailsPage caseDetailsPage;
@@ -30,6 +29,7 @@ public class GroupWorkStepDefs {
     private SimpleSupport simpleSupport;
     private Utils utils;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private TransactionWorklistPage transactionWorklistPage;
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -63,8 +63,20 @@ public class GroupWorkStepDefs {
         allAlertsPage.resetResultView();
     }
 
+    @When("^I am providing and submitting a search criteria on Query Team Alerts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnQueryTeam(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        queryTeamAlertsPage = QueryTeamAlertsPage.initQueryTeamAlertsPage();
+        queryTeamAlertsPage.resetResultView();
+        queryTeamAlertsPage.fillQueryAlertsFields(list);
+        queryTeamAlertsPage.clickSearch();
+
+    }
+
     @When("^I am providing and submitting a search criteria in WLM view on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaInWlmViewOnAllAlerts(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeSearchView("Watch List Manager");
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
@@ -72,6 +84,7 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
         allAlertsPage.clickSearch();
     }
+
 
     @When("^I am providing and submitting a search criteria on All Minor Groups Page:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnAllMinorGroupsPage(DataTable dataTable) {
@@ -86,6 +99,25 @@ public class GroupWorkStepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.applyFiltersToWlmResultView(list);
+    }
+
+    @When("^I apply the following search criteria on Transaction Worklist Page:$")
+    public void iApplyTheFollowingCriteriaTransactionWorklist(DataTable dataTable) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllTransactions(list);
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.applyCriteriaToTransactionWorklist(simpleSupport.getAllTransactions(), list);
+        transactionWorklistPage.clickSearch();
+    }
+
+    @When("^I apply the following filters on Transaction Worklist Page:$")
+    public void iApplyTheFollowingFiltersTransactionWorklist(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.applyFiltersToTransactionWorklist(list);
     }
 
     @When("I apply the following filters in Related Cases view on Case Details Page:")
@@ -136,10 +168,38 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.isColumnVisible(column)).isFalse();
     }
 
+    @Then("^I double-check if the \"(.*)\" column can be added and deleted from Transaction Worklist page$")
+    public void iDoubleCheckIfTheColumnCanBeAddedAndDeletedFromTransactionWorklist(String column) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.selectColumnToBeVisible(column);
+        assertThat(transactionWorklistPage.isColumnVisible(column)).isTrue();
+        transactionWorklistPage.selectColumnToBeInvisible(column);
+        assertThat(transactionWorklistPage.isColumnVisible(column)).isFalse();
+    }
+
     @Then("^I add the \"(.*)\" column to the result section on all alerts$")
     public void iAddTheColumnToTheResultSectionOnAllAlerts(String column) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectColumnToBeVisible(column);
+        assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
+    }
+
+    @Then("^I add the \"(.*)\" column to the result section on Transaction Worklist if not visible$")
+    public void iAddTheColumnToTheResultSectionOnTransactionWorklistIfNotVisible(String column) throws InterruptedException {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        if (!allAlertsPage.isColumnVisible(column)) {
+            allAlertsPage.selectColumnToBeVisible(column);
+        }
+        assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
+        Thread.sleep(1000 * Integer.parseInt(String.valueOf(5)));
+    }
+
+    @Then("^I add the \"(.*)\" column to the result section on all alerts if not visible$")
+    public void iAddTheColumnToTheResultSectionOnAllAlertsIfNotVisible(String column) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        if (!allAlertsPage.isColumnVisible(column)) {
+            allAlertsPage.selectColumnToBeVisible(column);
+        }
         assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
     }
 
@@ -165,6 +225,22 @@ public class GroupWorkStepDefs {
     @When("^I open alert in status \"(.*)\" on All Alerts Page$")
     public void iOpenAlertInStatusOnAllAlertsPage(String status) {
         allAlertsPage.openAlertInStatus(status);
+    }
+
+    @When("^I open first Alert on Query Team Alerts Page$")
+    public void iOpenFirstAlertOnQueryTeamAlertsPage() {
+        queryTeamAlertsPage.openAlert();
+    }
+
+    @When("^I open first Alert on Transaction Worklist Page$")
+    public void iOpenFirstAlertOnTransactionWorklistPage() {
+        transactionWorklistPage.openFirstAlert();
+    }
+
+    @When("^I open Alert number \"(.*)\" on Transaction Worklist Page$")
+    public void iOpenAlertNumberOnTransactionWorklistPage(String alertNumber) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.openAlert(alertNumber);
     }
 
     @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
@@ -251,10 +327,40 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstAvailableAlert();
     }
 
-    @When("^I will remember First Available Alert Id on All Alerts Page$")
-    public void iwillRememberFirstAvailableAlertIdOnAllAlertsPage() {
+    @When("^I select the second available alert on All Alerts Page$")
+    public void iSelectTheSecondAvailableAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.getFirstAvailableAlertId();
+        allAlertsPage.selectSecondAvailableAlert();
+    }
+
+    @When("^I will remember First Available Alert Id on All Alerts Page$")
+    public void iWillRememberFirstAvailableAlertIdOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String firstAlertId = allAlertsPage.getFirstAvailableAlertId();
+        ScenarioDataContainer.getInstance().putValue("FIRST_ALERT_ID", firstAlertId);
+    }
+
+    @When("I select multiple checkboxes and remember alert ids on the All Alerts Page")
+    public void iSelectMultipleCheckboxesAndRememberAlertIds() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstNotLockedAlertCheckbox();
+        allAlertsPage.selectSecondNotLockedAlertCheckbox();
+        String firstId = allAlertsPage.scenarioDataContainer.getValue("firstAvailableNotLockedAlertId");
+        String secondId = allAlertsPage.scenarioDataContainer.getValue("secondAvailableNotLockedAlertId");
+        System.out.println("Selected alert IDs: " + firstId + ", " + secondId);
+    }
+
+    @When("I select checkboxes for alerts with values in column {string} and remember their ids")
+    public void iSelectCheckboxesForAlertsAndRememberIds(String columnClass, List<String> cellValues) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectCheckboxesForAlertsAndRememberIds(columnClass, cellValues);
+    }
+
+    @When("^I will remember Second Available Alert Id on All Alerts Page$")
+    public void iWillRememberSecondAvailableAlertIdOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String secondAlertId = allAlertsPage.getSecondAvailableAlertId();
+        ScenarioDataContainer.getInstance().putValue("SECOND_ALERT_ID", secondAlertId);
     }
 
     @When("^I select the first not locked alert on All Alerts Page$")
@@ -279,6 +385,17 @@ public class GroupWorkStepDefs {
     public void iFilterResultsByColumnWithValue(String columnName, String filterValue) {
         Utils utils = new Utils();
         utils.filterResultsByColumnAndValue(columnName, filterValue);
+    }
+
+    @When("^I filter results by following criteria$")
+    public void iFilterResultsByFollowingCriteria(DataTable dataTable) {
+        List<Map<String, String>> filters = dataTable.asMaps(String.class, String.class);
+        Utils utils = new Utils();
+        for (Map<String, String> filter : filters) {
+            String column = filter.get("column");
+            String value = filter.get("value");
+            utils.filterResultsByColumnAndValue(column, value);
+        }
     }
 
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
@@ -1099,6 +1216,13 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I am searching for an alert with a remembered id on Query Team Alerts Page$")
+    public void iAmSearchingForAnAlertWithARememberedIdOnQueryTeamPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAlertIdFieldWithRememberedValue();
+        allAlertsPage.clickSearch();
+    }
+
     @When("^I delete first task assigned to \"(.*)\" using trash icon on Alert Details Page$")
     public void iDeleteFirstTaskAssignedToUsingTrashIconOnAlertDetailsPage(String user) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1171,6 +1295,22 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.resetResultView();
         allAlertsPage.searchRememberedAlert();
+        allAlertsPage.clickSearch();
+    }
+
+    @When("I search remembered Alert number {int} on All Alerts Page")
+    public void iSearchRememberedAlertNumberOnAllAlertsPage(int alertIndex) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchRememberedAlertByIndex(alertIndex);
+        allAlertsPage.clickSearch();
+    }
+
+    @When("I search remembered Alert by Message ID on All Alerts Page")
+    public void iSearchRememberedMessageIdOnAllAlertsPage() throws Throwable {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.resetResultView();
+        allAlertsPage.iMaximiseLinkedToSection();
+        allAlertsPage.searchRememberedAlertByMessageId();
         allAlertsPage.clickSearch();
     }
 
@@ -1862,6 +2002,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
+    @When("^I get Message ID from main content on Alert Details Page$")
+    public void iGetMessageIdFromMainContentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+        alertDetailsManualPage.getMessageIdFromMainContent();
+    }
+
     @When("I get Alert ID from main content on WLM Alert Details Page")
     public void iGetAlertIdFromMainContentOnWlmAlertDetailsTab() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -2123,10 +2270,22 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isValidationErrorMsgPresent(message)).isTrue();
     }
 
+    @Then("I assert that no Validation Error message is visible on All Alerts Page")
+    public void iAssertThatNoValidationErrorMessageIsVisibleOnAllAlertsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isAnyErrorMsgPresent()).isTrue();
+    }
+
     @Then("I assert that Error message {string} is visible on Alert Details Page")
     public void iAssertThatErrorMessageIsVisibleOnAlertDetailsPage(String message) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isErrorMsgPresent(message)).isTrue();
+    }
+
+    @Then("I assert that no Error message is visible on Alert Details Page")
+    public void iAssertThatNoErrorMessageIsVisibleOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isAnyErrorMsgPresent()).isFalse();
     }
 
     @Then("I assert that user is assigned correctly on the Alert Details Page")
@@ -2437,5 +2596,33 @@ public class GroupWorkStepDefs {
         assertThat(
                 alertDetailsManualPage.isKeyActionAbsentOrNotClickable(keyAction)
         ).isTrue();
+    }
+
+    @Then("^I assert that button with name: \"(.*)\" is greyed out")
+    public void iAssertThatSaveButtonIsGreyedOut(String buttonName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(
+                alertDetailsManualPage.isButtonGreyedOut(buttonName)
+        ).isTrue();
+    }
+
+    @Then("^I assert that save button with id: \"(.*)\" is not greyed out")
+    public void iAssertThatSaveButtonIsNotGreyedOut(String id) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(
+                alertDetailsManualPage.isButtonGreyedOut(id)
+        ).isFalse();
+    }
+
+    @When("^I open first Active Transaction on Transaction Worklist Page$")
+    public void iOpenFirstTransactionOnTransactionWorklistPage() {
+        TransactionWorklistPage transactionWorklistPage = new TransactionWorklistPage();
+        transactionWorklistPage.openTransactionNew();
+    }
+
+    @When("^I get first available Transactions Id on Transaction Worklist Page$")
+    public void iGetFirstAvailableTransactionsIdOnTransactionWorklistPage() {
+        TransactionWorklistPage transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.getFirstAvailableTransactionId();
     }
 }

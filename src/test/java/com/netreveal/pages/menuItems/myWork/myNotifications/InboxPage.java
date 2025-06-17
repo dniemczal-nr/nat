@@ -21,8 +21,7 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
     }
 
     public boolean isNotificationPresent() {
-        String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'Test Notification')]";
         boolean isNextPagePresent = utils.isElementPresent(goToNextPage);
         while (isNextPagePresent) {
             if (utils.isElementPresent(By.xpath(path))) {
@@ -35,6 +34,24 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
                 e.printStackTrace();
             }
 
+            isNextPagePresent = utils.isElementPresent(goToNextPage);
+        }
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isDescribedNotificationPresent(String expectedNotification) {
+        String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'" + expectedNotification + "')]";
+        boolean isNextPagePresent = utils.isElementPresent(goToNextPage);
+        while (isNextPagePresent) {
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            }
+            goToNextPage.click();
+            try {
+                Thread.sleep(3000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
             isNextPagePresent = utils.isElementPresent(goToNextPage);
         }
         return utils.isElementPresent(By.xpath(path));

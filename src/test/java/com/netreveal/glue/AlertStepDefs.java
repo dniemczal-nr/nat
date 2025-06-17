@@ -7,7 +7,6 @@ import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
 import com.netreveal.support.*;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
@@ -396,7 +395,7 @@ public class AlertStepDefs {
                    || alertAuditLogPage.getThirdLastAction().contains(action)).isTrue();
     }
 
-    @And("I select key action \\{string} on Alert Details Page")
+    @Then("I select key action \\{string} on Alert Details Page")
     public void iSelectKeyActionStringOnAlertDetailsPage() {
     }
 

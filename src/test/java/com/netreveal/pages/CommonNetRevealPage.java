@@ -7,6 +7,8 @@ import org.openqa.selenium.support.*;
 
 import java.util.*;
 
+import static com.google.common.truth.Truth.assertThat;
+
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
     private static final String sHeaderPath = "//h1";
     private static final String sAlternativeHeaderId = "content";
@@ -111,6 +113,12 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
                 waits.waitForElementVisibility((WebElement) itr.next());
             }
         }
+    }
+
+    public void iSeePageWithName(String pageName) {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_SCREEN_TITLE"), pageName);
+        waits.waitForElementVisibility(By.xpath(xpath));
+        assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(pageName);
     }
 
     public void expandAllCollapsedElementsOnPage() {

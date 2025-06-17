@@ -139,28 +139,69 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
+    public void clickDescriptionSort() throws InterruptedException {
+        String today = java.time.LocalDateTime.now().getDayOfWeek().toString().toLowerCase();
+        String output = today.substring(0, 1).toUpperCase() + today.substring(1);
+        String id = "EIM_ListTask" + output + "_sort1";
+        String myElementXPath = "//a[contains(@id, '" + id + "')]";
+
+        if (utils.isElementPresent(By.xpath(myElementXPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(myElementXPath));
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
     public boolean isNewTaskPresent() throws InterruptedException {
         String today = java.time.LocalDateTime.now().getDayOfWeek().toString().toLowerCase();
         String output = today.substring(0, 1).toUpperCase() + today.substring(1);
+        if (output.equals("Monday")) {
+            output += "s";
+        }
+        String id = "EIM_ListTask" + output + "_sort1";
+        String myElementXPath = "//a[contains(@id, '" + id + "')]";
         String todayNextButton = "//form[contains(@onsubmit,'" + output + "')]//span[contains(@class,'chevron-right')]";
         String path = "//td[contains(@class,'Task')]//a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
-        boolean isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
-        if (!isNextPagePresent) {
-            return utils.isElementPresent(By.xpath(path));
-        } else {
-            while (isNextPagePresent) {
-                boolean found = utils.isElementPresent(By.xpath(path));
-                if (found) {
-                    return utils.isElementPresent(By.xpath(path));
-                } else if (utils.isElementPresent(By.xpath(todayNextButton))) {
-                    waits.waitForElementToBeClickableAndClick(By.xpath(todayNextButton));
+
+        boolean isTaskFound = false;
+
+        for (int i = 1; i <= 3 && !isTaskFound; i++) {
+            if (utils.isElementPresent(By.xpath(myElementXPath))) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(myElementXPath));
+                try {
                     Thread.sleep(2000);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
                 }
-                isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
+
+                boolean isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
+                if (!isNextPagePresent) {
+                    isTaskFound = utils.isElementPresent(By.xpath(path));
+                } else {
+                    while (isNextPagePresent) {
+                        boolean found = utils.isElementPresent(By.xpath(path));
+                        if (found) {
+                            isTaskFound = true;
+                            break;
+                        } else if (utils.isElementPresent(By.xpath(todayNextButton))) {
+                            waits.waitForElementToBeClickableAndClick(By.xpath(todayNextButton));
+                            Thread.sleep(2000);
+                        }
+                        isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
+                    }
+                }
+
+                if (!isTaskFound) {
+                    isTaskFound = utils.isElementPresent(By.xpath(path));
+                }
             }
         }
-        return utils.isElementPresent(By.xpath(path));
+
+        return isTaskFound;
     }
 
     public void deleteFirstAvailableTask() {

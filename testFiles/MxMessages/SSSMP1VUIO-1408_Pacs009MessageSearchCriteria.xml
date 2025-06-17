@@ -1,0 +1,51 @@
+<Message>
+	<Id>PACS009_MAP_00108</Id>
+	<Type>SWIFT-MX</Type>
+	<Sequence>SARIE-MX-SNB</Sequence>
+	<Data><![CDATA[
+<Body>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.009.001.08">
+    <FICdtTrf>
+    		<GrpHdr>
+    			<MsgId>MsgTestPacs008Mappings</MsgId>
+    			<SttlmInf>
+    				<SttlmMtd>CLRG</SttlmMtd>
+    				<ThrdRmbrsmntAgtAcct><Id><Othr><Id>SNBIAcc333333333333333333333333333</Id></Othr></Id></ThrdRmbrsmntAgtAcct>
+    			</SttlmInf>
+    		</GrpHdr>
+        <CdtTrfTxInf>
+            <PmtId>
+                <InstrId>PACS00900108</InstrId>
+            </PmtId>
+            <IntrBkSttlmAmt Ccy="EUR">1000.00</IntrBkSttlmAmt>
+            <IntrBkSttlmDt>2023-10-25</IntrBkSttlmDt>
+            <Dbtr>
+                <FinInstnId>
+                    <Nm>Debtor Bank Name</Nm>
+                    <BICFI>DEBTBICXXX</BICFI>
+                </FinInstnId>
+            </Dbtr>
+            <DbtrAcct>
+                <Id>
+                    <IBAN>DE89370400440532013000</IBAN>
+                </Id>
+            </DbtrAcct>
+            <Cdtr>
+                <FinInstnId>
+                    <Nm>Creditor Bank Name</Nm>
+                    <BICFI>CREDTICXXX</BICFI>
+                </FinInstnId>
+            </Cdtr>
+            <CdtrAcct>
+                <Id>
+                    <IBAN>GB29NWBK60161331926819</IBAN>
+                </Id>
+            </CdtrAcct>
+        </CdtTrfTxInf>
+    </FICdtTrf>
+</Document>
+
+</Body>
+
+    ]]></Data>
+</Message>

@@ -10,6 +10,8 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -18,7 +20,6 @@ import org.testng.Assert;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
-import java.nio.file.Paths;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
@@ -30,6 +31,8 @@ import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
@@ -38,6 +41,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private RemoteServerOperations remoteServerOperations = RemoteServerOperations.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
+    private static final Map<String, Set<Integer>> selectedCheckboxRows = new HashMap<>();
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -293,6 +297,41 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             iWaitForProcessingEnd();
         }
     }
+
+    @When("^And I select value: \"([^\"]*)\" from dropdown list name: \"([^\"]*)\" in the popup with id: \"([^\"]*)\"$")
+    public void iSelectValueFromPopupDropdownListWithName(String value, String listName, String popupId) throws Throwable {
+        waits.waitForElementVisibility(By.id(popupId));
+
+        if (value.isEmpty()) {
+            iSelectFirstValueFromDropdownListWithName(listName);
+        } else {
+            String cssSelector = String.format("#%s select[name='%s']", popupId, listName);
+
+            waits.waitForElementVisibility(By.cssSelector(cssSelector));
+
+            Select ddList = new Select(driver.findElement(By.cssSelector(cssSelector)));
+            ddList.selectByVisibleText(utils.getOrConvertValue(value));
+
+            iWaitForProcessingEnd();
+        }
+    }
+
+
+    @When("^I input text: \"([^\"]*)\" into comment field with id: \"([^\"]*)\" in popup with id: \"([^\"]*)\"$")
+    public void iInputTextIntoCommentFieldInPopupWithId(String text, String commentFieldId, String popupId) throws Throwable {
+        waits.waitForElementVisibility(By.id(popupId));
+
+        String cssSelector = String.format("#%s textarea[id='%s']", popupId, commentFieldId);
+        waits.waitForElementVisibility(By.cssSelector(cssSelector));
+
+        WebElement commentField = driver.findElement(By.cssSelector(cssSelector));
+        commentField.clear();
+        commentField.sendKeys(text);
+
+        iWaitForProcessingEnd();
+    }
+
+
 
     @When("I select value: {string} from WLM dropdown list with name: {string}")
     public void iSelectValueFromWlmDropdownListWithName(String value, String listName) throws Throwable {
@@ -583,8 +622,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click popup field by id: \"([^\"]*)\"")
     public void iClickPopUpFieldById(String fieldId) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_LINK_CONTAINING_ID"), fieldId);
-        waits.waitForElementVisibility(By.xpath(xpath));
-        driver.findElement(By.xpath(xpath)).click();
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
+        element.click();
     }
 
     @When("I click CLOSE button$")
@@ -639,20 +679,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         fileElement.sendKeys(canonicalFileName);
     }
 
-    @When("^I click browse button with id: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
-    public void iClickBrowseButton2(String id, String relativeFilePath) throws Throwable {
-        WebDriverWait wait = new WebDriverWait(driver, 30);
 
+    @When("^I click browse button with id: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
+    public void iClickBrowseButtonAndUploadTestsDataFile(String id, String fileName) throws Throwable {
+        WebDriverWait wait = new WebDriverWait(driver, 30);
         wait.until(ExpectedConditions.presenceOfElementLocated(By.id(id)));
 
-        String absoluteFilePath = Paths.get(relativeFilePath).toAbsolutePath().toString();
+        LocalFileDetector detector = new LocalFileDetector();
+        String path = new File(fileName).getAbsolutePath();
+        File file = detector.getLocalFile(path);
 
-        WebElement fileElement = driver.findElement(By.id(id));
-
-        ((JavascriptExecutor) driver).executeScript("arguments[0].style.display='block';", fileElement);
-
-        fileElement.sendKeys(absoluteFilePath);
+        WebElement element = driver.findElement(By.id(id));
+        ((RemoteWebElement)element).setFileDetector(detector);
+        element.sendKeys(file.getAbsolutePath());
     }
+
 
     @When("^I clear filters on interactive section$")
     public void iClearFiltersOnInteractiveSection() throws Throwable {
@@ -922,9 +963,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click on checkbox with name: \"([^\"]*)\"$")
     public void iClickOnCheckBoxWithName(String name) throws Throwable {
+
         String xpath = String.format(utils.getLocatorPropValue("XPATH_CHECKBOX"), name);
-        waits.waitForElementVisibility(By.xpath(xpath));
-        driver.findElement(By.xpath(xpath)).click();
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        try {
+            WebElement checkbox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
+            checkbox.click();
+        } catch (ElementClickInterceptedException e) {
+            WebElement checkbox = driver.findElement(By.xpath(xpath));
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("arguments[0].click();", checkbox);
+        }
         iWaitForProcessingEnd();
     }
 
@@ -1251,22 +1300,48 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iSeeValueInColumnWithHeaderInRowInSectionName(String expectedValue, String columnName,
-                                                              String rowNumber, String sectionName) throws Throwable {
-        int finalRowNumber = utils.getRowNumber(rowNumber) - 1;
-        WebElement section = utils.getSectionByName(sectionName);
-        String value = "";
-        WebElement element;
-        if (section.findElements(By.xpath(".//table/tbody/tr/td[count(//table/thead/tr/th[.='"
-                + columnName + "']/preceding-sibling::th)+1]")).size() > 0) {
-            element = section.findElements(By.xpath(".//table/tbody/tr/td[count(//table/thead/tr/th[.='"
-                    + columnName + "']/preceding-sibling::th)+1]")).get(finalRowNumber);
-        } else {
-            element = section.findElements(By.xpath(".//table/tbody/tr/td[count(//table/tbody/tr/th/a[.='"
-                    + columnName + "']/../preceding-sibling::th)+1]")).get(finalRowNumber);
+    public void iSeeValueInColumnInRowInSectionName(String expectedValue, String columnName, String rowNumber, String sectionName) {
+        int attempts = 0;
+        while (attempts < 3) {
+            try {
+                WebElement section = utils.getSectionByName(sectionName);
+                List<WebElement> headers = section.findElements(By.xpath(".//th"));
+                int columnIndex = -1;
+                for (int i = 0; i < headers.size(); i++) {
+                    if (headers.get(i).getText().trim().equalsIgnoreCase(columnName)) {
+                        columnIndex = i + 1;
+                        break;
+                    }
+                }
+                if (columnIndex == -1) {
+                    throw new NoSuchElementException("Column '" + columnName + "' not found in section '" + sectionName + "'");
+                }
+                List<WebElement> rows = section.findElements(By.xpath(".//tbody/tr[not(contains(@id,'HeaderRow'))]"));
+                int rowIdx = Integer.parseInt(rowNumber) - 1;
+                if (rowIdx < 0 || rowIdx >= rows.size()) {
+                    throw new NoSuchElementException("Row '" + rowNumber + "' not found in section '" + sectionName + "'");
+                }
+                WebElement cell = rows.get(rowIdx).findElement(By.xpath("./td[" + columnIndex + "]"));
+                String actualValue = cell.getText().trim();
+                try {
+                    assertThat(actualValue).isEqualTo(utils.getOrConvertValue(expectedValue));
+                } catch (NoSuchFieldException e) {
+                    throw new RuntimeException("Variable not found for expected value: " + expectedValue, e);
+                }
+                return; // success, exit method
+            } catch (StaleElementReferenceException e) {
+                attempts++;
+                if (attempts == 3) {
+                    throw e;
+                }
+                try {
+                    Thread.sleep(200);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    throw new RuntimeException("Thread interrupted during retry sleep", ie);
+                }
+            }
         }
-        value = element.getText();
-        assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
@@ -1486,6 +1561,34 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + utils.getOrConvertValue(value) + "']")).click();
     }
 
+    @When("^I confirm value: \"([^\"]*)\" is not available in multi-choice dropdown list with name: \"([^\"]*)\"$")
+    public void iConfirmValueIsNotAvailableInMultiChoiceDropdownListWithName(String value, String listName) throws Throwable {
+
+        Boolean isElementPresent;
+        WebDriverWait wait = new WebDriverWait(driver, 40);
+
+        String dropdownPath = ".//select[@name='" + listName + "']/following-sibling::div//input[@type='text']";
+        By dropdown = By.xpath(dropdownPath);
+
+        waits.waitForElementVisibility(dropdown);
+
+        WebElement dropdownElement = driver.findElement(dropdown);
+        wait.until(ExpectedConditions.elementToBeClickable(dropdownElement));
+        dropdownElement.click();
+
+        String valuePath = ".//select[@name='" + listName + "']/..//div[@class='chosen-drop']//li[text()='"
+                + utils.getOrConvertValue(value) + "']";
+
+        try {
+            wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(By.xpath(valuePath))));
+            isElementPresent = true;
+        } catch (Exception e) {
+            isElementPresent = false;
+        }
+        assert !isElementPresent;
+    }
+
+
     @When("^I set variable: \"([^\"]*)\" with value: \"([^\"]*)\"$")
     public void iSetVariableWithValue(String variable, String value) {
         utils.putVariable(variable, value);
@@ -1574,9 +1677,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @When("^I maximise section$")
+    @When("^I maximise SEARCH MY ALERTS section$")
     public void iMaximiseSection2() throws Throwable {
-        String xpath = ".//a[@title='Maximise' and @class='minMaxButton']";
+        String xpath = "//*[@id=\"outerSectionSNB_WLM_MyAlertsSearch\"]/div[1]/span";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
@@ -1618,6 +1721,59 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I do not see following values in dropdown field$")
+    public void iDontSeeFollowingValuesInDropdownField(List<Map<String, String>> valueList) throws Throwable {
+        for (Map<String, String> valueRow : valueList) {
+            try {
+                iSeeValueInDropdownListWithName(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
+                Assert.fail("Value should not be available in the dropdown field");
+            } catch (NoSuchElementException ex) {
+                System.err.println("NoSuchElementException: " + ex.getMessage());
+            } catch (StaleElementReferenceException ex) {
+                System.err.println("StaleElementReferenceException: " + ex.getMessage());
+                iSeeValueInDropdownListWithName(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
+                Assert.fail("Value should not be available in the dropdown field");
+            }
+        }
+    }
+
+    @Then("^I see only following values in dropdown field$")
+    public void iSeeOnlyFollowingValuesInDropdownField(List<Map<String, String>> valueList) throws Throwable {
+        if (valueList.isEmpty()) {
+            throw new IllegalArgumentException("The value list can't be empty.");
+        }
+        WebElement dropdownField = driver.findElement(By.name(valueList.get(0).get("DROPDOWN FIELD NAME")));
+        Select selectField = new Select(dropdownField);
+        List<WebElement> allOptions = selectField.getOptions();
+        List<String> actualValues = new ArrayList<>();
+        for (WebElement option : allOptions) {
+            String optionText = option.getText().trim();
+            if (!optionText.isEmpty()) {
+                actualValues.add(optionText);
+            }
+        }
+        List<String> expectedValues = new ArrayList<>();
+        for (Map<String, String> valueRow : valueList) {
+            expectedValues.add(valueRow.get("VALUE"));
+        }
+        if (!(actualValues.containsAll(expectedValues) && expectedValues.containsAll(actualValues))) {
+            throw new AssertionError("All and only the expected values are not present in the dropdown.");
+        }
+    }
+
+
+    @Then("^I am able to see the below options in the \"([^\"]*)\" list$")
+    public void iAmAbleToSeeTheBelowOptionsInTheList(String listName, DataTable expectedOptions) throws Throwable {
+        List<String> dropdownOptions = expectedOptions.asList(String.class);
+        String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
+        Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
+        List<WebElement> options = ddList.getAllSelectedOptions();
+
+        for (WebElement option : options) {
+            assert (dropdownOptions.contains(option.getText().trim()));
+        }
+    }
+
     @Then("^I see following values in table$")
     public void iSeeFollowingValuesInTable(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
@@ -1642,6 +1798,92 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                         valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
 
             }
+        }
+    }
+
+    @Then("^I see the following values in field-value pairs in \"([^\"]*)\"$")
+    public void iSeeFollowingValuesInPairs(String cssSelector, List<Map<String, String>> pairs) {
+        String cssKeySelector = cssSelector + " .ab-map-field-key";
+        String cssValueSelector = cssSelector + " .ab-map-field-value";
+        for (Map<String, String> pair : pairs) {
+            String expectedKey = pair.get("Expected Key");
+            String expectedValue = pair.get("Expected Value");
+            List<WebElement> keys = driver.findElements(By.cssSelector(cssKeySelector));
+            List<WebElement> values = driver.findElements(By.cssSelector(cssValueSelector));
+            int index = -1;
+            for (int i = 0; i < keys.size(); i++) {
+                if (keys.get(i).getText().trim().equals(expectedKey)) {
+                    index = i;
+                    break;
+                }
+            }
+            assertTrue("Key: " + expectedKey + " not found.", index != -1);
+            String actualValue = values.get(index).getText().trim();
+            assertEquals("Actual value doesn't match expected for key: " + expectedKey, expectedValue, actualValue);
+        }
+    }
+
+    @Then("^I see the following values in field-value pairs in table with id \"([^\"]*)\"$")
+    public void iSeeTheFollowingValuesInFieldValuePairsInTableWithId(String tableId, DataTable dataTable) {
+        WebElement table = driver.findElement(By.id(tableId));
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
+
+        List<Map.Entry<String, String>> actualPairs = new ArrayList<>();
+        for (WebElement row : rows) {
+            String key = row.findElement(By.xpath("./td[1]")).getText().trim();
+            String value = row.findElement(By.xpath("./td[2]")).getText().trim();
+            actualPairs.add(new AbstractMap.SimpleEntry<>(key, value));
+        }
+
+        List<Map.Entry<String, String>> expectedPairs = new ArrayList<>();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> pair : expected) {
+            expectedPairs.add(new AbstractMap.SimpleEntry<>(pair.get("Expected Key"), pair.get("Expected Value")));
+        }
+
+        Comparator<Map.Entry<String, String>> comparator = Comparator
+                .comparing(Map.Entry<String, String>::getKey)
+                .thenComparing(Map.Entry<String, String>::getValue);
+
+        actualPairs.sort(comparator);
+        expectedPairs.sort(comparator);
+
+        assertEquals("Table content does not exactly match expected pairs.", expectedPairs, actualPairs);
+    }
+
+    @Then("^I see the following values in field-value pairs in Lists section$")
+    public void iSeeFollowingValuesInPairsForListsSection(List<Map<String, String>> expectedPairs) {
+        String cssSelector = "td.mainScreenTableCell[data-section-index='0']";
+        String cssNameSelector = cssSelector + " tbody tr td.LIST_DEFINITION_NAME a";
+        String cssTypeSelector = cssSelector + " tbody tr td.LIST_TYPE_COL";
+
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(cssNameSelector)));
+
+        List<WebElement> nameElements = driver.findElements(By.cssSelector(cssNameSelector));
+        List<WebElement> typeElements = driver.findElements(By.cssSelector(cssTypeSelector));
+
+        if (nameElements.size() != typeElements.size()) {
+            throw new IllegalStateException("Mismatch between name and type elements count");
+        }
+
+        Map<String, String> actualPairs = new HashMap<>();
+        for (int i = 0; i < nameElements.size(); i++) {
+            String key = nameElements.get(i).getText().trim();
+            String value = typeElements.get(i).getText().trim();
+            actualPairs.put(key, value);
+        }
+
+        Map<String, String> expectedPairsMap = new HashMap<>();
+        for (Map<String, String> expectedPair : expectedPairs) {
+            String expectedKey = expectedPair.get("Expected Key");
+            String expectedValue = expectedPair.get("Expected Value");
+            expectedPairsMap.put(expectedKey, expectedValue);
+        }
+
+        if (!actualPairs.equals(expectedPairsMap)) {
+            throw new AssertionError("Mismatch between actual and expected field-value pairs.\n"
+                    + "Expected: " + expectedPairsMap + "\nActual: " + actualPairs);
         }
     }
 
@@ -2235,6 +2477,42 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tablepath);
     }
 
+    @When("^I click on select checkbox in table id: \"([^\"]*)\" where ([^\"]*) is \"([^\"]*)\"$")
+    public void iClickOnSelectCheckboxWhereColumnIs(String tableId, String columnClass, String cellValue) throws Throwable {
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement table = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(tableId)));
+
+        List<WebElement> headers = table.findElements(By.xpath(".//thead//th"));
+        int targetColIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            String thClass = headers.get(i).getAttribute("class");
+            if (thClass != null && thClass.contains(columnClass)) {
+                targetColIndex = i + 1;
+                break;
+            }
+        }
+        if (targetColIndex == -1) {
+            throw new IllegalArgumentException("Column class not found: " + columnClass);
+        }
+
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
+        String key = tableId + "|" + columnClass + "|" + cellValue;
+        Set<Integer> usedRows = selectedCheckboxRows.computeIfAbsent(key, k -> new HashSet<>());
+
+        for (int i = 0; i < rows.size(); i++) {
+            WebElement row = rows.get(i);
+            WebElement cell = row.findElement(By.xpath("./td[" + targetColIndex + "]"));
+            if (cell.getText().trim().equals(cellValue) && !usedRows.contains(i)) {
+                WebElement checkbox = row.findElement(By.xpath(".//input[@type='checkbox']"));
+                if (!checkbox.isSelected()) {
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+                    usedRows.add(i);
+                    break;
+                }
+            }
+        }
+    }
+
     @When("^I see notification text: \"(.*)\" in : \"(.*)\"$")
     public void iSeeNotificationTextIn(String text, String sectionName) throws Throwable {
         String xpath = ".//div[contains(@class,'" + sectionName + "')][contains(text(),'" + text + "')]";
@@ -2253,6 +2531,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSelectTodayDateForField(String fieldName) throws Throwable {
         iWaitForProcessingEnd();
         iClickButtonWithLabel("Today");
+    }
+
+    @When("^I set today date for field with name: \"(.*)\"$")
+    public void iSetTodayDateForFieldWithName(String fieldName) throws Throwable {
+        DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+        String todayDate = dateFormat.format(new Date());
+
+        String xpath = String.format(".//input[@name='%s']", fieldName);
+        WebElement dateField = driver.findElement(By.xpath(xpath));
+        dateField.clear();
+        dateField.sendKeys(todayDate);
+    }
+
+    @When("^I set \"(.*)\" date for field name: \"(.*)\"$")
+    public void iSetDateForFieldName(String dateToSet, String fieldName) throws Throwable {
+        String xpath = String.format(".//input[@name='%s']", fieldName);
+        WebElement dateField = driver.findElement(By.xpath(xpath));
+        dateField.clear();
+        dateField.sendKeys(dateToSet);
     }
 
     @When("^I assert that due date available in Audit Log$")
@@ -2424,6 +2721,46 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         for (String text : texts) {
             By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
             assertThat(utils.isElementPresent(xpath)).isTrue();
+        }
+    }
+
+    @Then("I assert that I can see any element with the following field names and values")
+    public void iAssertThatICanSeeAnyElementWithFieldNameAndValue(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> datum : data) {
+            String fieldName = datum.get("field");
+
+            By xpathForFieldName = By.xpath("//*[@name='" + fieldName + "']");
+            assert (utils.isElementPresent(xpathForFieldName)) : "Element not present";
+
+            WebElement fieldElement = driver.findElement(xpathForFieldName);
+
+            if (!fieldElement.isDisplayed()) {
+                fieldElement.click();
+            }
+
+            String actualFieldValue = fieldElement.getAttribute("value");
+
+            if (actualFieldValue != null) {
+                actualFieldValue = actualFieldValue.trim();
+            }
+
+            String fieldValue = datum.get("value");
+
+            if ((actualFieldValue == null) || actualFieldValue.equals("")) {
+                assert (fieldValue == null) || fieldValue.equals("") : "Expected blank but got " + actualFieldValue;
+            } else {
+                assert actualFieldValue.equals(fieldValue) : "Expected " + fieldValue + " but got " + actualFieldValue;
+            }
+        }
+    }
+
+    @Then("I assert that I cannot see any element with the following texts")
+    public void iAssertThatICannotSeeAnyElementWithText(DataTable dataTable) {
+        List<String> texts = dataTable.asList();
+        for (String text : texts) {
+            By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
+            assertThat(utils.isElementPresent(xpath)).isFalse();
         }
     }
 

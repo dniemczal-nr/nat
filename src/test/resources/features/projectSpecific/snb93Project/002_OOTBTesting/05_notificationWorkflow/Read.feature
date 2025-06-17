@@ -1,0 +1,41 @@
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-263 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+
+@Background
+
+@snb_apps_93
+@Permission-OOTB
+@snb_apps_93_1.3.0
+@snb_apps_93_002
+
+Feature:  Permissions - 181 - Notifications - Read
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions can read notification
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Notifications->Inbox"
+    #Create a notification for testing
+    And I click button with label: "Send Notification"
+    And I enter value: "<search>" to text field with Id: "EIM_searchEIMUser_4__EIM_searchEIMUser_userName_7"
+    And I click button with label: "Search"
+    And I click on link with text: "<actionUser>"
+    And I enter value: "Test Notification" to text field with Id: "EIM_NewNotificationDetails__EIM_Notification_1"
+    And I click button with label: "Send"
+    And I wait here for: "3" seconds
+    #Mark notification as unread
+    And I get first available Notification text on Inbox Notification Page
+    And I access first available Notification on Inbox Notification Page
+    Then I assert that Notification can be read on Inbox Notification Page
+
+    Examples:
+      | user                     | actionUser                                  |  search                |
+      | aml_investigator         | SNB AML Investigator Test                   |  %AML%                 |
+      | aml_supervisor           | SNB AML Supervisor Test                     |  %AML%                 |
+      | payment_ops_investigator | SNB Payment Operations Investigator         |  %Payment%             |
+      | payment_ops_supervisor   | SNB Payment Operations Supervisor Test User |  %Payment%             |
+      | compliance_investigator  | SNB Compliance Investigator Test User       |  %Compliance%          |
+      | compliance_supervisor    | SNB Compliance Supervisor Test User         |  %Compliance%          |
+      | ssu_investigator         | SSU Investigator Testing                    |  %SSU%                 |
+      | ssu_supervisor           | SSU Supervisor Test User                    |  %SSU%                 |
