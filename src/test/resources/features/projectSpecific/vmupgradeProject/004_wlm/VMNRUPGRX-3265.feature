@@ -3,7 +3,6 @@
 @VMNRUPGRX-3265
 @wlm_regression
 @full_regression
-@tz_testing
 
   #Before running this feature, ensure that the following files are present in the specified directory:
 
@@ -34,8 +33,6 @@ Feature: [VMNRUPGRX-3265] - Export/Import WLM filtering configuration
     And I click button with label: "Export"
     And I wait here for: "20" seconds
     Then I assert that I can see any element with text "Wlm Configuration exported successfully"
-
-
 
     Examples:
       | user                |
