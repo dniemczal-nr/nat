@@ -617,7 +617,7 @@ public class Utils extends BasePage<Utils> {
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
         waitForTableProcessingToFinish();
-        WebDriverWait wait = new WebDriverWait(driver, 15);
+        WebDriverWait wait = new WebDriverWait(driver, 5);
 
         WebElement filter = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(
@@ -625,61 +625,20 @@ public class Utils extends BasePage<Utils> {
                 )
         );
 
-        try {
-            ((JavascriptExecutor) driver).executeScript(
-                    "var el = document.getElementById('floating-scrollbar');"
-                            + "if (el) { el.style.display = 'none'; }"
-            );
-        } catch (Exception e) {
-            System.out.println("[DEBUG] Could not hide floating scrollbar: " + e.getMessage());
-        }
-
-        // Click the filter options button if present
-        try {
-            WebElement filterButton = filter.findElement(
-                    By.xpath("./following-sibling::button[contains(@class,'ui-combobox-button')]")
-            );
-            filterButton.click();
-            wait.until(ExpectedConditions.elementToBeClickable(filterButton));
-        } catch (Exception e) {
-            System.out.println("[DEBUG] Filter options button not found or not clickable.");
-        }
-
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filter);
         filter.click();
         filter.clear();
 
         String trimmedValue = filterValue == null ? "" : filterValue.trim();
-        System.out.println("[DEBUG] Pasting value into filter: '" + trimmedValue + "'");
 
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript(
+        ((JavascriptExecutor) driver).executeScript(
                 "arguments[0].value = arguments[1];"
-                        + "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
-                        + "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                        +
+                        "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
+                        +
+                        "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
                 filter, trimmedValue
         );
-
-        // Wait for dropdown options to appear
-        List<WebElement> dropdowns = wait.until(
-                ExpectedConditions.presenceOfAllElementsLocatedBy(By.cssSelector("ul.ui-autocomplete"))
-        );
-        boolean optionClicked = false;
-        for (WebElement dropdown : dropdowns) {
-            List<WebElement> options = dropdown.findElements(
-                    By.cssSelector("li.ui-menu-item a.ui-menu-item-wrapper")
-            );
-            for (WebElement option : options) {
-                if (option.getText().equals(trimmedValue)) {
-                    option.click();
-                    optionClicked = true;
-                    break;
-                }
-            }
-            if (optionClicked) {
-                break;
-            }
-        }
 
         filter.sendKeys(Keys.ENTER);
         waitForTableProcessingToFinish();
