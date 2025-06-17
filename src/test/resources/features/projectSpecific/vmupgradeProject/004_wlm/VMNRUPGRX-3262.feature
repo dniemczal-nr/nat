@@ -3,7 +3,8 @@
 @VMNRUPGRX-3262
 @wlm_regression
 @full_regression
-@tz_testing
+
+  #Before running this feature, ensure that the following files are present in the specified directory:
 
 Feature: [VMNRUPGRX-3262] - VM Custom Standard Lists Import
 
