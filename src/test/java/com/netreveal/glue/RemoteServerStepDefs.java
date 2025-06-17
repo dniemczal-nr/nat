@@ -161,9 +161,9 @@ public class RemoteServerStepDefs {
                 Config.getAcquisitionFolderOnBatchServerPath());
     }
 
-    @When("I read and store date from endofday file from BATCH server for orgUnit code: {string}")
-    public void iReadDateFromEndofdayFileOnBatchServer(String orgUnitCode) {
-        String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
+    @When("I read and store date from endofday file from BATCH server")
+    public void iReadDateFromEndofdayFileOnBatchServer() {
+        String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
         scenarioDataContainer.putValue("endofday", endOfday.trim());
     }

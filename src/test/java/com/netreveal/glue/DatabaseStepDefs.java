@@ -230,14 +230,14 @@ public class DatabaseStepDefs {
                         + "and update_timestamp > current_timestamp - 0.5", "SIGNALS");
     }
 
-    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" "
+    @Then("^I wait to have number of deleted signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" "
             + "seconds$")
     public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals,
                                                                                              String sSeconds) throws Exception {
         Waits waits = new Waits();
         int seconds = Integer.parseInt(sSeconds);
         String query = "select count(1) as SIGNALS from calendar_signal "
-                + "where signal_group_name = 'WLM Delta' "
+                + "where signal_group_name = 'WLM Full' "
                 + "and update_timestamp > current_timestamp - 0.5 "
                 + "and deleted = 'Y'";
         databaseDataHandler = DatabaseDataHandler.getInstance();
@@ -275,4 +275,13 @@ public class DatabaseStepDefs {
                     CommonDataHolder.getInstance().getCustomerId()));
         }
     }
+
+    @Then("^I execute the following query and get a customer id$")
+    public void getCustomerIdWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String customerId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customer_source_ref_id");
+        CommonDataHolder.getInstance().setCustomerId(customerId);
+        logger.info("Customer ID: " + customerId);
+    }
+
 }
