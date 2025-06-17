@@ -82,7 +82,7 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
 #    And I change search view to "Watch List Manager" on All Alerts Page
-#    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
+    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
     And I maximise SEARCH MY ALERTS section
     #SNB Attributes CHECK
