@@ -16,13 +16,15 @@
      And I am on Main Menu
      And I open menu item: "Group Work->All Alerts"
      And I am providing and submitting a search criteria in WLM view on All Alerts:
-       | field           | value      |
-       | Date From       | 01/05/2009 |
-       | Alert ID        | %W%        |
-       | Active/Inactive | Active     |
-       | Status          | New        |
+       | field           | value              |
+       | Date From       | 01/05/2009         |
+       | Alert ID        | %W%                |
+       | Active/Inactive | Active             |
+       | Status          | New                |
+       | Data Source     | SarieMX            |
+       | Type/Sub-Type   | Payment Operations |
      And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-     And I filter results by "Data source" column with "SarieMX" value
+#     And I filter results by "Data source" column with "SarieMX" value
      Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute Assign action
      And I select key action type: "Assign"
