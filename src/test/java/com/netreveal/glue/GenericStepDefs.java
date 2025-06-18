@@ -2829,7 +2829,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickOnElementWithXPath(String xpath) throws Throwable {
         try {
             WebElement element = driver.findElement(By.xpath(xpath));
-            element.click();
+            waits.waitForElementToBeClickableAndClick(element);
             iWaitForProcessingEnd();
         } catch (NoSuchElementException e) {
             System.out.println("Element not found for XPath: " + xpath);
