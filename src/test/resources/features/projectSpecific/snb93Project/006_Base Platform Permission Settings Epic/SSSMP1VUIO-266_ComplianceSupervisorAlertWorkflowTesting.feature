@@ -390,8 +390,9 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
+      | Data Source     | SarieMX    |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Data source" column with "SarieMX" value
+#    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select the Alert Details subpage on the Alert Details page

@@ -250,8 +250,9 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
       | Status          | New        |
+      | Data Source     | SarieMX            |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Data source" column with "SarieMX" value
+#    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
@@ -304,7 +305,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | Status          | New        |
       | Data Source     | SarieMX    |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Data source" column with "SarieMX" value
+#    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
