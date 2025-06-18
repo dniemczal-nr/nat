@@ -18,12 +18,8 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
       | SELECT CUSTOMER_SOURCE_REF_ID, COUNT(ALERT_KEY) FROM ALERT_HEADER ah WHERE ah.WW_DOMAIN_CODE='WLM_PEP' AND ah.WW_STATUS_ACTIVE_FLAG = 'Y' AND ah.FIRST_REASON = 'PEP' GROUP BY CUSTOMER_SOURCE_REF_ID HAVING COUNT(ALERT_KEY)>1 |
     And I click element by id: "VMWLM_AlertsSearch_LinkedTo_Static_1"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field                | value      |
-      | Created Between/From | 01/01/2015 |
-      | Active/Inactive      | Active     |
-
-    And I filter results by "Check Reason" column with "PEP" value
+    And I click element by id: "VMWLM_AlertsSearch_SupplementaryAttr_Static_1"
+    And I select value: "PEP" from tokenized list with name: "Check Reason"
     And I select the first not locked alert on All Alerts Page
     And I select key action "Match" on Alert Details Page
     And I select key action "True - Inside PEP" on Alert Details Page
