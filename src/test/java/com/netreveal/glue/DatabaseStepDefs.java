@@ -244,9 +244,9 @@ public class DatabaseStepDefs {
         databaseDataHandler.getFirstAmlAlertVisibleOnUiFromAlertHeaderTable();
     }
 
-    @When("^I update first aml alert identifier to be visible on UI")
-    public void iUpdateFirstAmlAlertIdentifierToBeVisibleOnUi() {
-        databaseDataHandler.makeChosenAlertVisibleOnUi();
+    @When("^I update valid flag to Y for aml alerts")
+    public void iUpdateValidFlagToYForAmlAlerts() {
+        databaseDataHandler.makeAlertsVisibleOnUi();
     }
 
     @When("^I update first aml alert identifier to be invisible on UI")
@@ -324,6 +324,28 @@ public class DatabaseStepDefs {
     @Then("I assert that there is at least one SMBD detection")
     public void iAssertThatThereIsAtLeastOneSmbdDetection() {
         assertThat(databaseDataHandler.getNumberOfSmbdDetections()).isAtLeast(1);
+    }
+
+    @When("I store number of smbd detections in scenario data container")
+    public void iStoreNumberOfSmbdDetectionsInScenarioDataContainer() {
+        databaseDataHandler.storeNumberOfSmbdDetectionsInContainer();
+    }
+
+    @When("I store number of AML Alerts in scenario data container")
+    public void iStoreNumberOfAmlAlertsInScenarioDataContainer() {
+        databaseDataHandler.storeNumberOfAmlAlertsInContainer();
+    }
+
+    @Then("I assert that there are new detections to compare with number from container")
+    public void iAssertThatThereAreNewDetectionsToCompareWithNumberFromContainer() {
+        assertThat(databaseDataHandler.getNumberOfSmbdDetections())
+                .isGreaterThan(Integer.parseInt(scenarioDataContainer.getValue("numberOfDetections")));
+    }
+
+    @Then("I assert that there are new aml alerts to compare with number from container")
+    public void iAssertThatThereAreNewAmlAlertsToCompareWithNumberFromContainer() {
+        assertThat(databaseDataHandler.getNumberOfAmlAlerts())
+                .isGreaterThan(Integer.parseInt(scenarioDataContainer.getValue("numberOfAmlAlerts")));
     }
 
     @Then("I verify data in DB for generated Batch alerts and store results")

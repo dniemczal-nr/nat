@@ -220,7 +220,7 @@ Feature: Regression testing CDD
     And I navigate to "Summary" tab on Customer Details Page
     Then I assert that customer category is "<custCat>" on Customer Details Page
     When I navigate to "Alerts" tab on Customer Details Page
-    When I navigate to "Open CDD/KYC Alerts" tab in Alerts tab on Customer Details Page
+    And I navigate to "Open CDD/KYC Alerts" tab in Alerts tab on Customer Details Page
     Then I assert that there is no alert type "<requestTypeNeg>" in Alerts tab on Customer Details Page
     But I assert that there is alert type "<requestTypePos>" in Alerts tab on Customer Details Page
     And I logout
@@ -242,7 +242,7 @@ Feature: Regression testing CDD
     And I navigate to "Summary" tab on Customer Details Page
     Then I assert that customer category is "<custCat>" on Customer Details Page
     When I navigate to "Alerts" tab on Customer Details Page
-    When I navigate to "Open CDD/KYC Alerts" tab in Alerts tab on Customer Details Page
+    And I navigate to "Open CDD/KYC Alerts" tab in Alerts tab on Customer Details Page
     Then I assert that there is no alert type "<requestTypeNeg>" in Alerts tab on Customer Details Page
     But I assert that there is alert type "<requestTypePos>" in Alerts tab on Customer Details Page
     And I logout

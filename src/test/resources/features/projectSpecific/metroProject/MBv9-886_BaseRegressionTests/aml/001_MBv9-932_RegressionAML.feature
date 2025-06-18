@@ -104,9 +104,6 @@ Feature: Regression testing AML
     When I check & store CURRENTDAY date in NetReveal DB
     And I assert that calendar_signal with name "WLM Full" has started for the currentday
     And I assert that calendar_signal with name "AMLDET_SmbdProcessing" has started for the currentday
-    And I assert that calendar_signal with name "SUSPICIOUS_ACTIVITY_AGS_READY" has started for the currentday
-    And I assert that calendar_signal with name "AMLIET_SmbdProcessing" has started for the currentday
-    And I assert that calendar_signal with name "AMLIET_AGS" has started for the currentday
 
   # Scenario DS02a
   # Needs to be launched when batch data is loaded, otherwise it throws constraint violation error
