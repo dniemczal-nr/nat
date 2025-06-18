@@ -126,7 +126,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
     private WebElement activeFlag;
 
-    @FindBy(xpath = "//select[contains(@id,'STATUS_ID')] | //div[contains(@id,'Status')]//input")
+    @FindBy(xpath = "//div[contains(@id,'Status_tokenised_dropdown')]//input[contains(@class,'chosen-search-input')]")
     private WebElement alertStatus;
 
     @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_AssignedTo')]")
@@ -147,52 +147,52 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'All')]")
     private WebElement allRadioButton;
 
-    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__SNB_WLM_Transaction_Reference_20')]")
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__SNB_WLM_Transaction_Reference_20')]")
     private WebElement transactionReference20;
 
-    @FindBy(id = "SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__TO")
+    @FindBy(id = "SNB_WLM_AlertsSearch__WLM_MyAlertsSearch_CreatedBetween__TO")
     private WebElement dateTo;
 
-    @FindBy(xpath = "//select[contains(@id,'SNB_WLM_AlertsSearch__AT_DATASOURCE_ID')]")
+    @FindBy(xpath = "//select[contains(@id,'SNB_WLM_MyAlertsSearch__AT_DATASOURCE_ID')]")
     private WebElement dataSourceDropDown;
 
-    @FindBy(xpath = "//select[contains(@id,'SNB_WLM_AlertsSearch__REASON_GROUP_DEF_ID')]")
+    @FindBy(xpath = "//select[contains(@id,'SNB_MyWLM_AlertsSearch__REASON_GROUP_DEF_ID')]")
     private WebElement detectionCheckDropDown;
 
-    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Txn_Amount__FROM')]")
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Txn_Amount__FROM')]")
     private WebElement amountBetween;
 
-    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Requester_Account')]")
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Requester_Account')]")
     private WebElement requesterAccountNumberIban;
 
-    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Requester_Name')]")
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Requester_Name')]")
     private WebElement requesterName;
 
-    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Sender_BIC')]")
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Sender_BIC')]")
     private WebElement senderBic;
 
-    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Third_Party_BIC')]")
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Third_Party_BIC')]")
     private WebElement thirdpartyBic;
 
-    @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_AlertsSearch__SNB_FOLLOW_UP_FLAG')]")
+    @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_FOLLOW_UP_FLAG')]")
     private WebElement followUp;
 
-    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Txn_Value_Date__FROM')]")
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Txn_Value_Date__FROM')]")
     private WebElement valueDate;
 
-    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__AT_TXN_CURRENCY')]")
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__AT_TXN_CURRENCY')]")
     private WebElement currencyValue;
 
-    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Receiver_Account')]")
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Receiver_Account')]")
     private WebElement receiverAccountNumberIban;
 
-    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Receiver_Name')]")
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Receiver_Name')]")
     private WebElement receiverName;
 
-    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Receiver_BIC')]")
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Receiver_BIC')]")
     private WebElement receiverBic;
 
-    @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_AlertsSearch__SNB_PRIORITY_FLAG')]")
+    @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_PRIORITY_FLAG')]")
     private WebElement priorityField;
 
     public void clickSearch() {
