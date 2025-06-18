@@ -82,13 +82,13 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementToBeClickableAndClick(WebElement locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.elementToBeClickable(locator));
         locator.click();
     }
 
     public void waitForElementToBeClickableAndClick(By locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.elementToBeClickable(locator));
         driver.findElement(locator).click();
     }
@@ -105,7 +105,7 @@ public class Waits extends BasePage<Waits> {
 
     public void waitForProcessingToFinish(WebElement processingField) {
         try {
-            waitForElementVisibility(processingField, 25);
+            waitForElementVisibility(processingField, 10);
             waitForElementInvisibility(processingField);
         } catch (Exception ignored) {
         }
@@ -113,7 +113,7 @@ public class Waits extends BasePage<Waits> {
 
     public WebElement getElementWithWaitForElementVisibility(By locator) {
         try {
-            return new WebDriverWait(driver, 30).until(ExpectedConditions.presenceOfElementLocated(locator));
+            return new WebDriverWait(driver, 10).until(ExpectedConditions.presenceOfElementLocated(locator));
         } catch (Exception e) {
             if (e instanceof NoSuchElementException) {
                 throw new NoSuchElementException("[Test can't locate the element: " + locator.toString()

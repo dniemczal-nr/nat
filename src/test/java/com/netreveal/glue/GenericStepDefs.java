@@ -589,7 +589,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click button with label: \"([^\"]*)\"$")
     public void iClickButtonWithLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
-        waits.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath), 10);
         try {
             driver.findElement(By.xpath(xpath)).click();
             driver.switchTo();
