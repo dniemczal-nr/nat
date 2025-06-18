@@ -2482,4 +2482,10 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectFirstNotLockedWlmAlert();
     }
+
+    @When("I fulfill PEP Type with {string} and click Save on WLM Action Comment Page")
+    public void iFulfillPEPTypeAndClickSaveOnWlmActionCommentPage(String pepTypeValue) {
+        alertDetailsManualPage.selectPepType(pepTypeValue);
+        alertDetailsManualPage.clickSave();
+    }
 }
