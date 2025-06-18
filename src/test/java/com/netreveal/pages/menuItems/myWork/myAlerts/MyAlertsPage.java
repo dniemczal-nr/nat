@@ -114,6 +114,87 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_RcaFlag')]")
     private WebElement rcaFilterCell;
 
+    @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
+    private WebElement alertSourceDropDown;
+
+    @FindBy(id = "SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
+    private WebElement dateFrom;
+
+    @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
+    private WebElement createdBetweenFromInput;
+
+    @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
+    private WebElement activeFlag;
+
+    @FindBy(xpath = "//div[contains(@id,'Status_tokenised_dropdown')]//input[contains(@class,'chosen-search-input')]")
+    private WebElement alertStatus;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_AssignedTo')]")
+    private WebElement assignedToField;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_AssignedBy')]")
+    private WebElement assignedByField;
+
+    @FindBy(xpath = "//input[contains(@name, 'SOURCE_REF_ID')]")
+    private WebElement linkedSubjectRefIdInput;
+
+    @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'Unassigned')]")
+    private WebElement unassignedRadioButton;
+
+    @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'Assigned')]")
+    private WebElement assignedRadioButton;
+
+    @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'All')]")
+    private WebElement allRadioButton;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__SNB_WLM_Transaction_Reference_20')]")
+    private WebElement transactionReference20;
+
+    @FindBy(id = "SNB_WLM_AlertsSearch__WLM_MyAlertsSearch_CreatedBetween__TO")
+    private WebElement dateTo;
+
+    @FindBy(xpath = "//select[contains(@id,'SNB_WLM_MyAlertsSearch__AT_DATASOURCE_ID')]")
+    private WebElement dataSourceDropDown;
+
+    @FindBy(xpath = "//select[contains(@id,'SNB_MyWLM_AlertsSearch__REASON_GROUP_DEF_ID')]")
+    private WebElement detectionCheckDropDown;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Txn_Amount__FROM')]")
+    private WebElement amountBetween;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Requester_Account')]")
+    private WebElement requesterAccountNumberIban;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Requester_Name')]")
+    private WebElement requesterName;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Sender_BIC')]")
+    private WebElement senderBic;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Third_Party_BIC')]")
+    private WebElement thirdpartyBic;
+
+    @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_FOLLOW_UP_FLAG')]")
+    private WebElement followUp;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Txn_Value_Date__FROM')]")
+    private WebElement valueDate;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__AT_TXN_CURRENCY')]")
+    private WebElement currencyValue;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Receiver_Account')]")
+    private WebElement receiverAccountNumberIban;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Receiver_Name')]")
+    private WebElement receiverName;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_WLM_Receiver_BIC')]")
+    private WebElement receiverBic;
+
+    @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_PRIORITY_FLAG')]")
+    private WebElement priorityField;
+
     public void clickSearch() {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(searchButton);
@@ -210,6 +291,25 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         }
     }
 
+    public void iMaximiseSearchMyAlertsSection() throws Throwable {
+        String xpath = "//*[@id=\"outerSectionSNB_WLM_MyAlertsSearch\"]/div[1]/span";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+
+        String[] panelIds = {
+                "WLM_AlertsSearch_LinkedTo_Static",
+                "WLM_AlertsSearch_SupplementaryAttr_Static"
+        };
+        for (String panelId : panelIds) {
+            By expandButton = By.id(panelId);
+            waits.waitForElementVisibility(expandButton);
+            WebElement button = driver.findElement(expandButton);
+            if (button.getAttribute("class").contains("collapsed")) {
+                button.click();
+            }
+        }
+    }
+
     public void searchRememberedAlert() {
         resetResultView();
         expandSearchMyAlertsSection();
@@ -284,37 +384,135 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                 && createdBetweenFrom.isDisplayed());
     }
 
-    /**
-     * This function fill in the search criteria on My Alerts screen
-     */
     public void fillAllAlertsFields(List<Map<String, String>> mapList) {
+        resetResultView();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
+            System.out.println("Processing field: " + field + ", value: " + value);
             if (value != null) {
                 switch (field) {
-                    case "Type/Sub-Type":
-                        waits.waitForElementVisibility(typeSubTypeDropDown);
-                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
-                        break;
-                    case "Alert ID":
+                    case "Alert ID" -> {
                         value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
                         searchAlertId.sendKeys(value);
-                        break;
-                    case "Date From":
-                        waits.waitForElementVisibility(createdBetweenFrom);
-                        createdBetweenFrom.clear();
-                        createdBetweenFrom.sendKeys(value);
-                        break;
-                    case "Information Requested":
+                    }
+                    case "Date From" -> {
+                        if ("<today>".equalsIgnoreCase(value)) {
+                            value = java.time.LocalDate.now()
+                                    .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                        }
+                        waits.waitForElementVisibility(dateFrom);
+                        dateFrom.clear();
+                        dateFrom.sendKeys(value);
+                    }
+                    case "Date To" -> {
+                        if ("<today>".equalsIgnoreCase(value)) {
+                            value = java.time.LocalDate.now()
+                                    .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                        }
+                        waits.waitForElementVisibility(dateTo);
+                        dateTo.clear();
+                        dateTo.sendKeys(value);
+                    }
+                    case "Assigned To" -> {
+                        waits.waitForElementVisibility(assignedToField);
+                        assignedToField.clear();
+                        assignedToField.sendKeys(value);
+                    }
+                    case "Assigned By" -> {
+                        waits.waitForElementVisibility(assignedByField);
+                        assignedByField.clear();
+                        assignedByField.sendKeys(value);
+                    }
+                    case "Status" -> {
+                        waits.waitForElementVisibility(alertStatus);
+                        alertStatus.clear();
+                        alertStatus.sendKeys(value);
+                    }
+                    case "Type/Sub-Type" -> {
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
+                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
+                    }
+                    case "Data Source" -> {
+                        waits.waitForElementVisibility(dataSourceDropDown);
+                        utils.chooseValueFromSelectDropdown(dataSourceDropDown, value);
+                    }
+                    case "Detection Check" -> {
+                        waits.waitForElementVisibility(detectionCheckDropDown);
+                        utils.chooseValueFromSelectDropdown(detectionCheckDropDown, value);
+                    }
+                    case "Transaction Reference 20" -> {
+                        waits.waitForElementVisibility(transactionReference20);
+                        transactionReference20.clear();
+                        transactionReference20.sendKeys(value);
+                    }
+                    case "Amount Between" -> {
+                        waits.waitForElementVisibility(amountBetween);
+                        amountBetween.clear();
+                        amountBetween.sendKeys(value);
+                    }
+                    case "Requester Account Number - IBAN" -> {
+                        waits.waitForElementVisibility(requesterAccountNumberIban);
+                        requesterAccountNumberIban.clear();
+                        requesterAccountNumberIban.sendKeys(value);
+                    }
+                    case "Requester Name" -> {
+                        waits.waitForElementVisibility(requesterName);
+                        requesterName.clear();
+                        requesterName.sendKeys(value);
+                    }
+                    case "Sender BIC" -> {
+                        waits.waitForElementVisibility(senderBic);
+                        senderBic.clear();
+                        senderBic.sendKeys(value);
+                    }
+                    case "Third Party BIC" -> {
+                        waits.waitForElementVisibility(thirdpartyBic);
+                        thirdpartyBic.clear();
+                        thirdpartyBic.sendKeys(value);
+                    }
+                    case "Information Requested?" -> {
                         waits.waitForElementVisibility(informationRequested);
-                        informationRequested.clear();
-                        informationRequested.sendKeys(value);
-                        break;
-                    default:
-                        break;
+                        utils.chooseValueFromSelectDropdown(informationRequested, value);
+                    }
+                    case "Follow-up" -> {
+                        waits.waitForElementVisibility(followUp);
+                        utils.chooseValueFromSelectDropdown(followUp, value);
+                    }
+                    case "Value Date" -> {
+                        waits.waitForElementVisibility(valueDate);
+                        valueDate.clear();
+                        valueDate.sendKeys(value);
+                    }
+                    case "Currency" -> {
+                        waits.waitForElementVisibility(currencyValue);
+                        utils.chooseValueFromSelectDropdown(currencyValue, value);
+                    }
+                    case "Receiver Account Number - IBAN" -> {
+                        waits.waitForElementVisibility(receiverAccountNumberIban);
+                        receiverAccountNumberIban.clear();
+                        receiverAccountNumberIban.sendKeys(value);
+                    }
+                    case "Receiver Name" -> {
+                        waits.waitForElementVisibility(receiverName);
+                        receiverName.clear();
+                        receiverName.sendKeys(value);
+                    }
+                    case "Receiver BIC" -> {
+                        waits.waitForElementVisibility(receiverBic);
+                        receiverBic.clear();
+                        receiverBic.sendKeys(value);
+                    }
+                    case "Priority?" -> {
+                        waits.waitForElementVisibility(priorityField);
+                        utils.chooseValueFromSelectDropdown(priorityField, value);
+                    }
+                    default -> {
+                        System.out.println("Unsupported field encountered: " + field);
+                        throw new IllegalArgumentException("Unsupported field: " + field);
+                    }
                 }
             }
         }
