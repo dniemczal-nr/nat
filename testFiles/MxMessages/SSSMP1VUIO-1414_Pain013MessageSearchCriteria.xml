@@ -4,77 +4,22 @@
 	<Sequence>SARIE-MX-SNB</Sequence>
 	<Data><![CDATA[
 <Body>
-<?xml version="1.0" encoding="UTF-8"?>
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.013.001.11">
-    <CstmrDrctDbtInitn>
-        <GrpHdr>
-            <MsgId>MSGID00001</MsgId>
-            <CreDtTm>2024-06-08T12:00:00</CreDtTm>
-            <NbOfTxs>1</NbOfTxs>
-            <CtrlSum>100.00</CtrlSum>
-            <InitgPty>
-                <Nm>Debtor Name</Nm>
-            </InitgPty>
-        </GrpHdr>
-        <PmtInf>
-            <PmtInfId>PMTINF00001</PmtInfId>
-            <PmtMtd>DD</PmtMtd>
-            <NbOfTxs>1</NbOfTxs>
-            <CtrlSum>100.00</CtrlSum>
-            <PmtTpInf>
-                <SvcLvl>
-                    <Cd>SEPA</Cd>
-                </SvcLvl>
-            </PmtTpInf>
-            <ReqdColltnDt>2024-06-10</ReqdColltnDt>
-            <Cdtr>
-                <Nm>AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN</Nm>
-                <Id>
-                    <OrgId>
-                        <AnyBIC>CREDITOR</AnyBIC>
-                    </OrgId>
-                </Id>
-            </Cdtr>
-            <CdtrAcct>
-                <Id>
-                    <IBAN>CR89370400440532013000</IBAN>
-                </Id>
-            </CdtrAcct>
-            <CdtrAgt>
-                <FinInstnId>
-                    <BICFI>CREDITOR</BICFI>
-                </FinInstnId>
-            </CdtrAgt>
-            <ChrgBr>SLEV</ChrgBr>
-            <Dbtr>
-                <Nm>Debtor Name</Nm>
-                <Id>
-                    <OrgId>
-                        <AnyBIC>DEBTORBI</AnyBIC>
-                    </OrgId>
-                </Id>
-            </Dbtr>
-            <DbtrAcct>
-                <Id>
-                    <IBAN>DE21500105170123456789</IBAN>
-                </Id>
-            </DbtrAcct>
-            <DbtrAgt>
-                <FinInstnId>
-                    <BICFI>DEBTORBI</BICFI>
-                </FinInstnId>
-            </DbtrAgt>
-            <DrctDbtTxInf>
-                <PmtId>
-                    <EndToEndId>E2E0001</EndToEndId>
-                </PmtId>
-                <InstdAmt Ccy="EUR">100.00</InstdAmt>
-                <DrctDbtTx>
-                    <MndtRltdInf>
-                        <MndtId>MANDATE0001</MndtId>
-                        <DtOfSgntr>2024-01-01</DtOfSgntr>
-                    </MndtRltdInf>
-                </DrctDbtTx>
+        <CdtrPmtActvtnReq>
+            <GrpHdr>
+                <MsgId>MSGID123456789</MsgId>
+                <CreDtTm>2024-06-08T12:00:00</CreDtTm>
+                <NbOfTxs>1</NbOfTxs>
+                <CtrlSum>100.00</CtrlSum>
+                <InitgPty>
+                    <Nm>Initiating Party</Nm>
+                </InitgPty>
+            </GrpHdr>
+            <PmtInf>
+                <PmtInfId>PMTINFID123456789</PmtInfId>
+                <PmtMtd>TRF</PmtMtd>
+                <NbOfTxs>1</NbOfTxs>
+                <CtrlSum>100.00</CtrlSum>
                 <Dbtr>
                     <Nm>Debtor Name</Nm>
                     <Id>
@@ -88,18 +33,27 @@
                         <IBAN>DE21500105170123456789</IBAN>
                     </Id>
                 </DbtrAcct>
-                <DbtrAgt>
-                    <FinInstnId>
-                        <BICFI>DEBTORBI</BICFI>
-                    </FinInstnId>
-                </DbtrAgt>
-                <RmtInf>
-                    <Ustrd>Payment for invoice 12345</Ustrd>
-                </RmtInf>
-            </DrctDbtTxInf>
-        </PmtInf>
-    </CstmrDrctDbtInitn>
-</Document>
+                <CdtTrfTx>
+                    <Cdtr>
+                        <Nm>AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN</Nm>
+                        <Id>
+                            <OrgId>
+                                <AnyBIC>CREDITOR</AnyBIC>
+                            </OrgId>
+                        </Id>
+                    </Cdtr>
+                    <CdtrAcct>
+                        <Id>
+                            <IBAN>CR89370400440532013000</IBAN>
+                        </Id>
+                    </CdtrAcct>
+                    <Amt>
+                        <InstdAmt Ccy="EUR">100.00</InstdAmt>
+                    </Amt>
+                </CdtTrfTx>
+            </PmtInf>
+        </CdtrPmtActvtnReq>
+    </Document>
 </Body>
     ]]></Data>
 </Message>

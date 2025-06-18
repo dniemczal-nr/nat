@@ -37,6 +37,7 @@ Feature: SSSMP1VUIO-1414-Ensure Pain013 search criteria are added and mapped cor
       | Alert ID                        | W%                                                                                                                 |
     And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PAIN013_MAP_00111" value
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     #SNB Attributes CHECK
     And I assert that I can see any element with text "SNB Attributes"
     And I assert that I can see any element with the following texts
@@ -73,7 +74,6 @@ Feature: SSSMP1VUIO-1414-Ensure Pain013 search criteria are added and mapped cor
     #SNB Attributes CHECK
     And I am providing and submitting a search criteria on My Alerts:
       | field                           | value                                                                                                              |
-      | Date From                       | 02/10/2023                                                                                                         |
       | Requester Account Number - IBAN | DE21500105170123456789                                                                                             |
       | Receiver Account Number - IBAN  | CR89370400440532013000                                                                                             |
       | Requester Name                  | Debtor Name                                                                                                        |
