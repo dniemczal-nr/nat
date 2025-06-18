@@ -21,14 +21,18 @@ Feature: SSSMP1VUIO-1407-Ensure Pacs009 details in matching result section is ma
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
     And I wait here for: "2" seconds
-    And I enter value: "PACS00900108" to text field: "SNB_TXN_REF_20"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | Alert Identifier | W%           |
+      | SNB_TXN_REF_20   | PACS00900108 |
+      | Active/Inactive  | Active       |
+      | Status           | New          |
+#    And I enter value: "PACS00900108" to text field: "SNB_TXN_REF_20"
+#    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
+#    And I click button with label: "Search"
     And I reset result view on All Alerts Page
     And I filter results by "Realtime Message ID" column with "PACS009_MAP_00108" value
-    And I filter results by "Status" column with "New" value
+#    And I filter results by "Status" column with "New" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     #SNB Attributes in Matching Alerts section CHECK
     And I see value: "PACS00900108" in column: "Ref 20" in row: "1" in section name: "Matching Alerts"
