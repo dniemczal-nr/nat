@@ -284,4 +284,64 @@ public class DatabaseStepDefs {
         logger.info("Customer ID: " + customerId);
     }
 
+    @Then("^I execute the following query and get list of Alert Type Codes$")
+    public void getAlertTypeCodeListWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        List<String> alertTypeCodes = databaseDataHandler.executeSelectStatementAndGetColumnAsList(query, "ALERTTYPE_CODE");
+        CommonDataHolder.getInstance().setAlertTypeCodeList(alertTypeCodes);
+        logger.info("Alert Type Codes: " + alertTypeCodes);
+    }
+
+
+
+    @Then("I assert that I can see all database values in the table with id {string}")
+    public void iAssertThatICanSeeAllDatabaseValuesOnFront(String tableId) {
+        List<String> dbValues = CommonDataHolder.getInstance().getAlertTypeCodeList();
+        if (dbValues == null) {
+            throw new IllegalStateException("Alert Type Codes list is null. Ensure the DB query step was executed.");
+        }
+
+        // Fetch and normalize UI values (remove leading/trailing quotes)
+        List<String> rawUiValues = utils.getValuesFromTable(tableId);
+        List<String> uiValues = rawUiValues.stream()
+                .map(s -> s == null ? null : s.replaceAll("^\"|\"$", ""))
+                .collect(java.util.stream.Collectors.toList());
+
+        // Normalize DB values as well
+        List<String> normalizedDbValues = dbValues.stream()
+                .map(s -> s == null ? null : s.replaceAll("^\"|\"$", ""))
+                .collect(java.util.stream.Collectors.toList());
+
+        logger.info("DB values: {}", normalizedDbValues);
+        logger.info("UI values: {}", uiValues);
+
+        // Log differences
+        List<String> missingInUI = new java.util.ArrayList<>(normalizedDbValues);
+        missingInUI.removeAll(uiValues);
+        if (!missingInUI.isEmpty()) {
+            logger.warn("Values present in DB but missing in UI: {}", missingInUI);
+        }
+
+        List<String> extraInUI = new java.util.ArrayList<>(uiValues);
+        extraInUI.removeAll(normalizedDbValues);
+        if (!extraInUI.isEmpty()) {
+            logger.warn("Values present in UI but not in DB: {}", extraInUI);
+        }
+
+        // Assert all DB values are present in UI
+        for (String value : normalizedDbValues) {
+            boolean isPresent = uiValues.contains(value);
+            logger.info("Comparing value: '{}' in table with id: {} - Present: {}", value, tableId, isPresent);
+            assertThat(isPresent).isTrue();
+        }
+    }
+
+    @Then("^I execute the following query and get list of Alert Type Desc")
+    public void getAlertTypeDescListWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        List<String> alertTypeCodes = databaseDataHandler.executeSelectStatementAndGetColumnAsList(query, "ALERTTYPE_DESC");
+        logger.info("Values fetched from DB for ALERTTYPE_DESC: {}", alertTypeCodes);
+        CommonDataHolder.getInstance().setAlertTypeCodeList(alertTypeCodes);
+        logger.info("Alert Type Desc: {}", alertTypeCodes);
+    }
 }

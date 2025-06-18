@@ -497,6 +497,11 @@ public class DatabaseDataHandler {
         return netRevealDatabase.getSingleColumnValuesFromResultSet(col).get(0);
     }
 
+    public List<String> executeSelectStatementAndGetColumnAsList(String query, String col) {
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet(col);
+    }
+
     public void executeUpdateStatementAndCommit(String query) {
         String[] queries = new String[1];
         queries[0] = query;

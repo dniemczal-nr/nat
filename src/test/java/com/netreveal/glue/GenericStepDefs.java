@@ -3256,4 +3256,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         // Switch back to the main page content
         driver.switchTo().defaultContent();
     }
+
+    @Then("^I check that text field with Id: \"([^\"]*)\" has \"([^\"]*)\" characters$")
+    public void iCheckTextFieldCharacterCount(String fieldId, int expectedCount) {
+        waits.waitForElementVisibility(By.id(fieldId));
+        String fieldValue = driver.findElement(By.id(fieldId)).getAttribute("value");
+        int actualCount = fieldValue != null ? fieldValue.length() : 0;
+        assertEquals("Character count does not match.", expectedCount, actualCount);
+    }
 }

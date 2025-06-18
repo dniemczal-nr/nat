@@ -937,4 +937,19 @@ public class Utils extends BasePage<Utils> {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", element);
     }
+
+    public List<String> getValuesFromTable(String tableId) {
+        List<String> values = new ArrayList<>();
+        // Locate the table by id
+        WebElement table = driver.findElement(By.id(tableId));
+        // Find all cell elements (td)
+        List<WebElement> cells = table.findElements(By.xpath(".//td"));
+        for (WebElement cell : cells) {
+            String text = cell.getText();
+            if (text != null) {
+                values.add(text.trim());
+            }
+        }
+        return values;
+    }
 }
