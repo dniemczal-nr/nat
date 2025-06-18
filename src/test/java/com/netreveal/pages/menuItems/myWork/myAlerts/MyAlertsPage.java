@@ -117,7 +117,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
     private WebElement alertSourceDropDown;
 
-    @FindBy(id = "SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
+    @FindBy(id = "SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
     private WebElement dateFrom;
 
     @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
@@ -291,6 +291,25 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         }
     }
 
+    public void iMaximiseSearchMyAlertsSection() throws Throwable {
+        String xpath = "//*[@id=\"outerSectionSNB_WLM_MyAlertsSearch\"]/div[1]/span";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+
+        String[] panelIds = {
+                "WLM_AlertsSearch_LinkedTo_Static",
+                "WLM_AlertsSearch_SupplementaryAttr_Static"
+        };
+        for (String panelId : panelIds) {
+            By expandButton = By.id(panelId);
+            waits.waitForElementVisibility(expandButton);
+            WebElement button = driver.findElement(expandButton);
+            if (button.getAttribute("class").contains("collapsed")) {
+                button.click();
+            }
+        }
+    }
+
     public void searchRememberedAlert() {
         resetResultView();
         expandSearchMyAlertsSection();
@@ -365,14 +384,12 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                 && createdBetweenFrom.isDisplayed());
     }
 
-    /**
-     * This function fill in the search criteria on My Alerts screen
-     */
     public void fillAllAlertsFields(List<Map<String, String>> mapList) {
         resetResultView();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
+            System.out.println("Processing field: " + field + ", value: " + value);
             if (value != null) {
                 switch (field) {
                     case "Alert ID" -> {
@@ -411,7 +428,8 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                     }
                     case "Status" -> {
                         waits.waitForElementVisibility(alertStatus);
-                        utils.chooseValueFromSelectDropdown(alertStatus, value);
+                        alertStatus.clear();
+                        alertStatus.sendKeys(value);
                     }
                     case "Type/Sub-Type" -> {
                         waits.waitForElementVisibility(typeSubTypeDropDown);

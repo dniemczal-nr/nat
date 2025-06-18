@@ -49,7 +49,6 @@ public class MyWorkStepDefs {
     public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.expandSearchMyAlertsSection();
-        myAlertsPage.maximiseLinkedToSection();
         myAlertsPage.resetResultView();
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         myAlertsPage.fillAllAlertsFields(list);
