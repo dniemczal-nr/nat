@@ -7,7 +7,7 @@ Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visibl
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check for Operation/SAMA/SSU domain
+  Scenario Outline: Check for "<domain>" domain
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
