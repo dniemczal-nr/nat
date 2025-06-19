@@ -95,7 +95,7 @@
      And I open menu item: "Group Work->Transaction Worklist"
      And I wait here for: "5" seconds
      And I search for the remembered transaction ID in the Message Id field
-     And I wait here for: "15" seconds
+     And I wait here for: "5" seconds
      And I open first Active Transaction on Transaction Worklist Page
      And I open Alert number "1" on Transaction Worklist Page
     #Execute Assign action

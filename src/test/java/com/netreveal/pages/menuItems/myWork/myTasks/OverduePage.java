@@ -118,7 +118,11 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     }
 
     public boolean isCorrectTaskPresent() {
-        waits.waitForElementVisibility(getHeader());
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("taskDescription") + "')]";
         return utils.isElementPresent(By.xpath(path));

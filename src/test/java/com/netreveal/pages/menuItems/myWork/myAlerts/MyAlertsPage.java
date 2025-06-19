@@ -389,6 +389,10 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         for (Map.Entry<String, String> entry : criteria.entrySet()) {
             String field = entry.getKey();
             String value = entry.getValue();
+            // Skip header keys if present
+            if ("field".equalsIgnoreCase(field) || "value".equalsIgnoreCase(field)) {
+                continue;
+            }
             System.out.println("Processing field: " + field + ", value: " + value);
             if (value != null) {
                 switch (field) {
