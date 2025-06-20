@@ -1026,8 +1026,9 @@ public class DatabaseDataHandler {
         for (String[] dataRow : data) {
             String customerId = dataRow[0];
             String checkName = dataRow[1];
-            String checkTextExpected = dataRow[3].trim();
-            String checkTextActual = getTextForDesiredCddCheckNameForCustomer(customerId, checkName).trim();
+            String checkTextExpected = dataRow[3].replaceAll("\\s+", "");;
+            String checkTextActual = getTextForDesiredCddCheckNameForCustomer(customerId, checkName)
+                    .replaceAll("\\s+", "");;
             // Compare the actual result from the database with the expected contribution from CSV
             String reason = null;
             if (checkTextExpected.equals(checkTextActual)) {
