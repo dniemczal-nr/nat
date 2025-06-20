@@ -9,7 +9,7 @@ Feature: SNBV8-1637 - Check if Operation Supervisor is able to perform workflow 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: I perform workflow action SNB_WLM_uAlertInvestigationRequired using Supervisor user
+  Scenario Outline: I perform workflow action SNB_WLM_uAlertInvestigationRequired using "<user2>" user
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -46,4 +46,4 @@ Feature: SNBV8-1637 - Check if Operation Supervisor is able to perform workflow 
 
     Examples:
       | user  | user2         | username                   | group                        | username2             | group2                         |
-      | admin | opssupervisor | SNB Operations Supervisor* | Operations Supervisory Group | SNB Ops Investigator* | Operations Investigation Group |
+      | opsinsvestigator | opssupervisor | SNB Operations Supervisor* | Operations Supervisory Group | SNB Ops Investigator* | Operations Investigation Group |
