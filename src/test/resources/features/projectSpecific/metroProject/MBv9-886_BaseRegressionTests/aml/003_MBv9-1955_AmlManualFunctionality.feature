@@ -16,6 +16,7 @@ Feature: Test for AML Manual Functionality
   @MetroBatchLoading_AMLManual
     @AMLManual_Stage1
   Scenario Outline: Loading test data for AML Manual
+    # TO DO Add transaction which will have alert time base null detection (D)
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
@@ -27,7 +28,8 @@ Feature: Test for AML Manual Functionality
     And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     And I increment the latest endofday from Acquisition Progress page by one
-    And I change timestamp in "<fileName>" file in "<directory>" local batch directory for endofday plus one
+    And I change timestamp in "TRANSACTIONS" file in "<directory>" local batch directory for endofday plus one
+    And I change timestamp in "CUSTOMERS" file in "<directory>" local batch directory for endofday plus one
     And I rename all files in "<directory>" local batch directory by adding incremented endofday
     And I pack all files in "<directory>" local batch directory into Envelope Zip File
     And I put test file from directory "<directory>" into a waiting folder
@@ -37,8 +39,8 @@ Feature: Test for AML Manual Functionality
     Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
-      | directory | fileName     |
-      | MBv9-1955 | TRANSACTIONS |
+      | directory |
+      | MBv9-1955 |
 
   @Metro_AmlManual_PreValidation_Batch
   Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)
@@ -61,6 +63,11 @@ Feature: Test for AML Manual Functionality
     And I assert that calendar_signal with name "SUSPICIOUS_ACTIVITY_AGS_READY" has started for the currentday
     And I assert that calendar_signal with name "AMLIET_SmbdProcessing" has started for the currentday
     And I assert that calendar_signal with name "AMLIET_AGS" has started for the currentday
+
+  @AMLManual_Stage2
+  Scenario: Storing number of detections and alerts before AML Manual launch
+    When I store number of smbd detections in scenario data container
+    And I store number of AML Alerts in scenario data container
 
   @AMLManual_Stage2
   Scenario Outline: AML Manual - starting a process on UI
@@ -108,6 +115,11 @@ Feature: Test for AML Manual Functionality
 #    When I change ready_to_output flag to W for last smbd run
 
   @AMLManual_Stage4
+  Scenario: Checking if there are new smbd detection and alerts after launching AML Manual
+    Then I assert that there are new detections to compare with number from container
+    And I assert that there are new aml alerts to compare with number from container
+
+  @AMLManual_Stage4
     # TO DO: think how to distinguish automatic and manual
   Scenario Outline: Checking detections
     Then I check AML detections amount with file "<fileName>"
@@ -117,7 +129,6 @@ Feature: Test for AML Manual Functionality
       | AmlMan_positive.csv |
 
   @AMLManual_Stage5
-    # TO DO: change logic, do for alert_time_base not null
   Scenario: Checking if ready_to_output flag is set for all detections from last smbd run
     Then I assert that ready_to_output flag is set to D or N for all records in last smdb run
 

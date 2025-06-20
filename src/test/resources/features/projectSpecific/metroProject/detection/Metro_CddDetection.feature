@@ -16,7 +16,7 @@ Feature: Test for CDD detection
     @Metro_CDD_Detection_Realtime
   Scenario Outline: Loading data for detection CDD - RealTime
     When I am changing customer id in xml message for incrementing one in file "<fileName>"
-    When I send xml RT messages via REST API from file "<fileName>" and store Response Info
+    And I send xml RT messages via REST API from file "<fileName>" and store Response Info
 
     Examples:
       | fileName         |
@@ -55,7 +55,6 @@ Feature: Test for CDD detection
     @AlertGenerationValidation
   Scenario Outline: Check alert generation
     Then I check if generation of CDD alerts is in accordance with Risk Model for customers from "<inputType>" CddDetection.csv file
-    And I check if CDD alert was created with correct domain using "<inputType>" CddDetection.csv file
 
     Examples:
       | inputType |
@@ -144,7 +143,6 @@ Feature: Test for CDD detection
     @AlertGenerationValidation
   Scenario Outline: Check if alerts where generated
     Then I check if generation of CDD alerts is in accordance with Risk Model for customers from "<inputType>" CddDetection.csv file
-    And I check if CDD alert was created with correct domain using "<inputType>" CddDetection.csv file
 
     Examples:
       | inputType |

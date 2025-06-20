@@ -83,6 +83,9 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         Matcher matcher = pattern.matcher(testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
                 "//function[@name='ADD-TO-RESPONSE']/resultItem/property[key='alertMatchData']/value"));
         wlmResultValues.put("hitOrNot", matcher.find() ? matcher.group(1) : null);
+        matcher = pattern.matcher(testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
+                "//function[@name='WLM-PROCESS']/resultItem/property[key='code']/value"));
+        wlmResultValues.put("code", matcher.find() ? matcher.group(1) : null);
         return wlmResultValues;
     }
 

@@ -132,7 +132,7 @@ Feature: Regression testing CDD
       | user  | messageName           |
       | admin | Customer_MBv9-937.txt |
 
-  @MetroBaseRegression_CDD_Action
+    @MetroBaseRegression_CDD_Action
     @MetroBatchLoading_CDD_BaseRegression
     @MetroBaseRegression_CDD_CustLoading
   Scenario Outline: Batch Rescore
@@ -207,3 +207,46 @@ Feature: Regression testing CDD
       | user  | messageName           |
       | admin | Customer_MBv9-937.txt |
 
+  @MetroBaseRegression_CDD_Action
+    @MetroBaseRegression_CDD_CustLoading
+  Scenario Outline: Validation of RequestType field in RT Messages
+    When I am changing customer id in xml message for incrementing one in file "<messageName>"
+    And I send xml RT messages via REST API from file "<messageName>" and store Response Info
+    And I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I am searching for customer from message "<messageName>" with incremented number on Customers Page
+    And I select the first available Customer on Customers Page
+    And I navigate to "Summary" tab on Customer Details Page
+    Then I assert that customer category is "<custCat>" on Customer Details Page
+    When I navigate to "Alerts" tab on Customer Details Page
+    And I navigate to "Open CDD/KYC Alerts" tab in Alerts tab on Customer Details Page
+    Then I assert that there is no alert type "<requestTypeNeg>" in Alerts tab on Customer Details Page
+    But I assert that there is alert type "<requestTypePos>" in Alerts tab on Customer Details Page
+    And I logout
+
+    Examples:
+      | user  | messageName                 | requestTypePos            | requestTypeNeg            | custCat  |
+      | admin | Customer_RequestTypeOB.txt  | CDD - Customer Acceptance | CDD - ODD                 | Prospect |
+      | admin | Customer_RequestTypeODD.txt | CDD - ODD                 | CDD - Customer Acceptance | Retail   |
+
+
+    # Case when customer is overriden via batch is covered in base regression testing above
+  @MetroBatchValidation_CDD_BaseRegression
+  Scenario Outline: Validation of RequestType field in Batch - new customer is loading via batch
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I am searching for customer from CUSTOMERS file in the directory "MBV9-937" in row <row> on Customers Page
+    And I select the first available Customer on Customers Page
+    And I navigate to "Summary" tab on Customer Details Page
+    Then I assert that customer category is "<custCat>" on Customer Details Page
+    When I navigate to "Alerts" tab on Customer Details Page
+    And I navigate to "Open CDD/KYC Alerts" tab in Alerts tab on Customer Details Page
+    Then I assert that there is no alert type "<requestTypeNeg>" in Alerts tab on Customer Details Page
+    But I assert that there is alert type "<requestTypePos>" in Alerts tab on Customer Details Page
+    And I logout
+
+    Examples:
+      | user  | row | custCat | requestTypePos | requestTypeNeg            |
+      | admin | 2   | Retail  | CDD - ODD      | CDD - Customer Acceptance |

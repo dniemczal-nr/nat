@@ -6,13 +6,12 @@
 
 Feature: Test for AML detection
 
-  # Not applicable when AGS is launched, left commented in case of issue with AGS service
-#  @AmlDetectionPrerequirements
-#  Scenario: Set ready_to_output flag to W for last smbd detection
-#    When I change ready_to_output flag to W for last smbd run
+  @AmlDetectionPrerequirements
+  Scenario: Set ready_to_output flag to W for last smbd detection
+    When I change ready_to_output flag to W for last smbd run
 
   Scenario Outline: Checking transactions
-    # TO DO check query
+    # Transactions are there, but updated_timestamp does not change
     Then I assert that there are at least one transaction in file "AmlDetection_<fileName>.csv"
 
     Examples:
@@ -36,6 +35,7 @@ Feature: Test for AML detection
       | CUST-UNIQ-000092 |
 
   Scenario Outline: Checking detections
+    # Problematic: SS057, SS054, SS031 (P1), SS004 (N3 - N5)
     Then I check AML detections amount with file "AmlDetection_<fileName>.csv"
 
     Examples:
@@ -45,6 +45,9 @@ Feature: Test for AML detection
 
   Scenario: Checking if ready_to_output flag is set for all detections from last smbd run
     Then I assert that ready_to_output flag is set to D or N for all records in last smdb run
+
+  Scenario: Updating valid flag for alerts
+    When I update valid flag to Y for aml alerts
 
   Scenario Outline: Checking alert generation - positive
     Then I assert that alert is generated based on file "<fileName>" with positive cases

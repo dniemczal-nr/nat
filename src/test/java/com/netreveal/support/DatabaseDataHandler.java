@@ -156,6 +156,33 @@ public class DatabaseDataHandler {
         return getNumberOfRowsInTable("SMBD_DETECTION", condition);
     }
 
+    //AML
+    public int getNumberOfAmlAlerts() {
+        String alertIdentifier = "A%";
+        String condition = String.format("TO_CHAR(ww_creation_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' "
+                        + "AND alert_identifier LIKE '%s' AND source_system = 'SM'",
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), alertIdentifier);
+        return getNumberOfRowsInTable("alert_header", condition);
+    }
+
+    //AML
+    public void storeNumberOfSmbdDetectionsInContainer() {
+        String condition = String.format("TO_CHAR(DETECTION_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'",
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+        scenarioDataContainer.putValue("numberOfDetections", String.valueOf(getNumberOfRowsInTable(
+                "SMBD_DETECTION", condition)));
+    }
+
+    //AML
+    public void storeNumberOfAmlAlertsInContainer() {
+        String alertIdentifier = "A%";
+        String condition = String.format("TO_CHAR(ww_creation_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' "
+                        + "AND alert_identifier LIKE '%s' AND source_system = 'SM'",
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), alertIdentifier);
+        scenarioDataContainer.putValue("numberOfAmlAlerts", String.valueOf(getNumberOfRowsInTable(
+                "alert_header", condition)));
+    }
+
     public int getNumberUndeletedCalendarSignals() {
         return getNumberOfRowsInTable("CALENDAR_SIGNAL", "DELETED='N'");
     }
@@ -1209,27 +1236,35 @@ public class DatabaseDataHandler {
 
     //AML
     public boolean isReadyToOutputFlagSetToDOrNForAlertTimeBaseNotNullRecordsInLastSmbdRun() {
-        // ready_to_output flag should be N or D when alert_time_base is not null
-        //Flag N -> alert_time_base is not null
-        // Expected: count: 1 or 2 record with using distinct and equals to N or D
-        String countQueryDOrN = String.format("select count(distinct ready_to_output) from smbd_detection where \n"
-                + "TO_CHAR(detection_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
-                + "and alert_time_base != ''", getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
-        int countDOrN = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(countQueryDOrN,
-                "count"));
-        String queryDOrN = String.format("select distinct ready_to_output from smbd_detection where \n"
-                + "TO_CHAR(detection_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
-                + "and alert_time_base != ''", getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
-        String flagForNotNullAlertTimeBase = executeSelectStatementAndGetSpecificColumnFirstValue(queryDOrN,
-                "ready_to_output");
-        boolean isCountDOrNValid = countDOrN >= 0 && countDOrN <= 2;
-        boolean isFlagForNotNullAlertTimeBaseValid = (countDOrN == 0) ? flagForNotNullAlertTimeBase.equals("")
-                : (flagForNotNullAlertTimeBase.equals("N") || flagForNotNullAlertTimeBase.equals("D"));
-        if (isCountDOrNValid && isFlagForNotNullAlertTimeBaseValid) {
-            return true;
+        // Check if there are any records where alert_time_base is not null
+        if (getNumberOfRowsInTable("smbd_detection", String.format("TO_CHAR(detection_timestamp, "
+                + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' and alert_time_base != ''",
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries())) > 0) {
+            // ready_to_output flag should be N or D when alert_time_base is not null
+            //Flag N or D -> alert_time_base is not null
+            // Expected: count: 1 or 2 record with using distinct and equals to N or D
+            String countQueryDOrN = String.format("select count(distinct ready_to_output) from smbd_detection where \n"
+                    + "TO_CHAR(detection_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                    + "and alert_time_base != ''", getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+            int countDOrN = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(countQueryDOrN,
+                    "count"));
+            String queryDOrN = String.format("select distinct ready_to_output from smbd_detection where \n"
+                    + "TO_CHAR(detection_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                    + "and alert_time_base != ''", getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+            String flagForNotNullAlertTimeBase = executeSelectStatementAndGetSpecificColumnFirstValue(queryDOrN,
+                    "ready_to_output");
+            boolean isCountDOrNValid = countDOrN > 0 && countDOrN <= 2;
+            boolean isFlagForNotNullAlertTimeBaseValid = flagForNotNullAlertTimeBase.equals("N")
+                    || flagForNotNullAlertTimeBase.equals("D");
+            if (isCountDOrNValid && isFlagForNotNullAlertTimeBaseValid) {
+                return true;
+            } else {
+                logger.error("There is no record with ready_to_output flag set to D or N for not null alert_time_base");
+                return false;
+            }
         } else {
-            logger.error("There is no record with ready_to_output flag set to D or N for not null alert_time_base");
-            return false;
+            // if there are no records, test is skipped
+            return true;
         }
     }
 
@@ -1386,15 +1421,19 @@ public class DatabaseDataHandler {
         String alertIdentifier = "A%";
         String query = String.format("SELECT ALERT_IDENTIFIER FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
                 + "AND VALID_FLAG='Y' AND source_system = 'SM' AND\n"
-                + "TO_CHAR(CREATED_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", alertIdentifier,
+                + "TO_CHAR(WW_CREATION_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", alertIdentifier,
                 getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
         scenarioDataContainer.putValue("firstInUiAmlAlert", executeSelectStatementAndGetSpecificColumnFirstValue(
                 query, "alert_identifier"));
     }
 
-    public void makeChosenAlertVisibleOnUi() {
-        String query = String.format("UPDATE ALERT_HEADER SET VALID_FLAG='Y' WHERE ALERT_IDENTIFIER='%s'",
-                scenarioDataContainer.getValue("firstNotInUiAmlAlert"));
+    public void makeAlertsVisibleOnUi() {
+        String alertIdentifier = "A%";
+        String query = String.format("update alert_header set valid_flag = 'Y' where TO_CHAR("
+                        + " WW_CREATION_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                        + " and alert_identifier like '%s'\n"
+                        + " and source_system = 'SM'",
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), alertIdentifier);
         executeUpdateStatementAndCommit(query);
     }
 
@@ -1419,10 +1458,8 @@ public class DatabaseDataHandler {
 
     //AML
     public void updateReadyToOutputFlagForLastSmbdDetection() {
-        String updateQuery = String.format("update smbd_detection set ready_to_output = 'W' where ready_to_output='Y' "
-                + "and to_char(detection_timestamp, 'yyyy-MM-dd') = '%s'",
-                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
-        executeUpdateStatementAndCommit(updateQuery);
+        executeUpdateStatementAndCommit("update smbd_detection set ready_to_output = 'W' "
+                + "where ready_to_output='Y'");
     }
 
     public HashSet<Orgunit> getOrgunits() {
