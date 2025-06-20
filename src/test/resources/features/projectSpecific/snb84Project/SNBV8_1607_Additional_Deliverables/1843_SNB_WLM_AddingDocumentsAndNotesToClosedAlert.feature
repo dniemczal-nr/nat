@@ -111,5 +111,5 @@ Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visibl
     Then I add a note on Alert Details Page
 
     Examples:
-      | user  | domain         | select_user | group                        | group2                        | group3                      | sanct_user      | domain2       |
-      | admin | Operations WLM | System User | Operations Supervisory Group | Sanctions Investigation Group | Sanctions Supervisory Group | sanctsupervisor | Sanctions WLM |
+      | user          | domain         | select_user | group                        | group2                        | group3                      | sanct_user      | domain2       |
+      | opssupervisor | Operations WLM | System User | Operations Supervisory Group | Sanctions Investigation Group | Sanctions Supervisory Group | sanctsupervisor | Sanctions WLM |

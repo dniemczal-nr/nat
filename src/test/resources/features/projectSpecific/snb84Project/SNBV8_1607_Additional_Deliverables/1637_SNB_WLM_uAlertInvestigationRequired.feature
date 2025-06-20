@@ -45,5 +45,5 @@ Feature: SNBV8-1637 - Check if Operation Supervisor is able to perform workflow 
     Then I assert that Alert status is "New" on Alert Details Page
 
     Examples:
-      | user  | user2         | username                   | group                        | username2             | group2                         |
+      | user            | user2         | username                   | group                        | username2             | group2                         |
       | opsinvestigator | opssupervisor | SNB Operations Supervisor* | Operations Supervisory Group | SNB Ops Investigator* | Operations Investigation Group |

@@ -8,7 +8,7 @@ Feature: SNBV8-1653 - Check if Operation Supervisor is able to perform workflow 
     Given I open NetReveal Environment
 
   Scenario Outline: I perform workflow action SNB_WLM_uAlertInvestigationRequired using user: "<user>"
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
@@ -25,7 +25,7 @@ Feature: SNBV8-1653 - Check if Operation Supervisor is able to perform workflow 
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     And I logout
 
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am clearing search criteria on All Alerts Page
@@ -40,5 +40,5 @@ Feature: SNBV8-1653 - Check if Operation Supervisor is able to perform workflow 
     Then I assert that Alert status is "New" on Alert Details Page
 
     Examples:
-      | user          |
-      | opssupervisor |
+      | user1           | user2         |
+      | opsinvestigator | opssupervisor |
