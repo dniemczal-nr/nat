@@ -19,8 +19,9 @@ Feature: Generating alerts with status Reopened
       | Active/Inactive | Inactive   |
       | Status          | Closed     |
     And I wait here for: "1" seconds
+    And I scroll to element with id: "SNB_WLM_AlertsSearchResults_interactiveListTable"
     And I enter value: "<type>" to filter field: "Type/Sub-Type"
-    And I select the first not locked alert on All Alerts Page
+    And I select the first available alert on All Alerts Page
     Then I assert that Alert status is "Closed" on Alert Details Page
     When I hove over Key Actions button
     And I select key action "Reopen" on Alert Details Page

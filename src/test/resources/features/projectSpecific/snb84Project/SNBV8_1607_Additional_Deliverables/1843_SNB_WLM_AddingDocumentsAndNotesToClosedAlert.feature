@@ -2,13 +2,12 @@
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBv8_1843_SNB_WLM_AddingDocumentsAndNotesToClosedAlert
-@MStag
 Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visible to Ops Investigator
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check for Operation users
+  Scenario Outline: Check for "<domain>" domain
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -21,7 +20,6 @@ Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visibl
       | Active/Inactive   | Active     |
       | Status            | New        |
     And I wait here for: "1" seconds
-    #And I filter results by "Type/Sub-Type" column with "<domain>" value
     And I scroll screen down
     And I assign one of alerts to me on All Alerts screen
     And I hove over Key Actions button

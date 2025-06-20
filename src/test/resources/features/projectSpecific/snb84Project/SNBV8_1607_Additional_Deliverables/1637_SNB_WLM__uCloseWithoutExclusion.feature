@@ -30,8 +30,8 @@ Feature: SNBV8-1637 - Check if Operation Supervisor is able to perform workflow 
     Then I assert that Alert status is exactly "Close Requested" on Alert Details Page
 
     Examples:
-      | user  | assignedToUsername         | group                        |
-      | admin | SNB Operations Supervisor* | Operations Supervisory Group |
+      | user            | assignedToUsername         | group                        |
+      | opsinvestigator | SNB Operations Supervisor* | Operations Supervisory Group |
 
   Scenario Outline: Perform Close without Exclusion action
     When I log into NetReveal as "<user>"

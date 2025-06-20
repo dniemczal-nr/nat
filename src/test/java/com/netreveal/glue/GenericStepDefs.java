@@ -1080,6 +1080,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @Then("^I do not see any value in text field with class: \"([^\"]*)\"$")
+    public void iDoNotSeeAnyValueInTextFieldWithClass(String fieldName) throws Throwable {
+        WebElement section = utils.getPopupSectionByName("");
+        String xpath = String.format(".//input[@name='%s']", fieldName);
+        waits.waitForElementPresence(By.xpath(xpath));
+        WebElement textField = section.findElement(By.xpath(xpath));
+        String textFieldValue = textField.getAttribute("value");
+        if (!textFieldValue.isEmpty()) {
+            throw new AssertionError("Expected the text field to be empty, but it contains: " + textFieldValue);
+        }
+        iWaitForProcessingEnd();
+    }
+
     @Then("^I see value: \"([^\"]*)\" in dropdown field: \"([^\"]*)\"$")
     public void iSeeValueInDropdownFieldWithLabel(String value, String fieldName) throws Throwable {
         String xpath = utils.getLocatorPropValue("XPATH_DROPDOWN_FIELD");
