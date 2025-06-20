@@ -2,12 +2,13 @@
 
   #Functionality Not working as intednded
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCase
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCase
 @All
 @Smoke
 @GEN_151_LinkToAnotherCase
 @ignore
+@NetRevealOOTB
 
 Feature: Permissions - 151 - Case - Link to Another Case
 

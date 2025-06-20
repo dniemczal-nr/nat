@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_192_CreateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCustomer
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCustomer
 @All
 @GEN_192_CreateAssociatedInformation
+@NetRevealOOTB
 
 Feature: Permissions - 192 - Customer - Create Associated Party
 

@@ -2,11 +2,12 @@
 
 #functionality not working as intended
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAlert
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAlert
 @All
 @GEN_049_LinkAssociatedPartiesToCurrentAlert
 @ignore
+@NetRevealOOTB
 
 Feature: Permissions - 049 - Alert - Link Associated Party(s) To Current Alert
 

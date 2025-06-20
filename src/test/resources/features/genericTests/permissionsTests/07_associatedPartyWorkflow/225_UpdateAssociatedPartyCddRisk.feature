@@ -1,10 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_225_UpdateAssociatedPartyCddRisk" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAssociatedParty
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAssociatedParty
 @All
 @Smoke
 @GEN_225_UpdateAssociatedPartyCddRisk
+@NetRevealOOTB
 
 Feature: Permissions - 225 - Associated Party - Update Associated Party CDD Risk
 

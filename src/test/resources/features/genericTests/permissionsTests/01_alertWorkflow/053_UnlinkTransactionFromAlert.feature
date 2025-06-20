@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_053_UnlinkTransactionFromAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAlert
+##@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAlert
 @All
 @GEN_053_UnlinkTransactionFromAlert
+@NetRevealOOTB
 
 Feature: Permissions - 053 - Alert - Unlink Transaction from Alert
 

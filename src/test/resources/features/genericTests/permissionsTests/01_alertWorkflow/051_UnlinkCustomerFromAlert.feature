@@ -1,10 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_051_UnlinkCustomerFromAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAlert
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAlert
 @All
 @Smoke
 @GEN_051_UnlinkCustomerFromAlert
+@NetRevealOOTB
 
 Feature: Permissions - 051 - Alert - Unlink Customer from Alert
 

@@ -2,8 +2,8 @@
 
 # There's no Associated Party from "External" source
 
-#@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAssociatedParty
+##@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAssociatedParty
 @All
 @GEN_230_UpdateRca
 @ignore

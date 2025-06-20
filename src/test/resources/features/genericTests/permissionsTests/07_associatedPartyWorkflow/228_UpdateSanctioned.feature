@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_228_UpdateSanctioned" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAssociatedParty
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAssociatedParty
 @All
 @GEN_228_UpdateSanctioned
+@NetRevealOOTB
 
 Feature: Permissions - 228 - Associated Party - Update Sanctioned
 

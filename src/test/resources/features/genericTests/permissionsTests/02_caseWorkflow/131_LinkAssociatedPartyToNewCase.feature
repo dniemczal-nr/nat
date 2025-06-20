@@ -1,10 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_131_LinkAssociatedPartyToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCase
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCase
 @All
 @Smoke_Tests
 @GEN_131_LinkAssociatedPartyToNewCase
+@NetRevealOOTB
 
 Feature: Permissions - 131 - Case - Link Associated Party To New Case
 

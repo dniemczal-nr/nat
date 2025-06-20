@@ -1,11 +1,12 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_001_CreateAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAlert
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAlert
 @All
 @Smoke
 @Smoke_Tests
 @GEN_001_CreateAlert
+@NetRevealOOTB
 
 Feature: Permissions - 001 - Alert - Create Alert
 

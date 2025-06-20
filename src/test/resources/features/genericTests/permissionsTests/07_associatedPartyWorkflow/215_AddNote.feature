@@ -1,10 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_215_AddNote" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAssociatedParty
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAssociatedParty
 @All
 @GEN_215_AddNote
 @ignore
+@NetRevealOOTB
 
 Feature: Permissions - 215 - Associated Party - Add Note
 

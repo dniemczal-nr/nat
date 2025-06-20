@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_169_EditMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsMinorGroup
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsMinorGroup
 @All
 @GEN_169_EditMinorGroup
+@NetRevealOOTB
 
 Feature: Permissions - 169 - Minor Groups - Edit Minor Group
 

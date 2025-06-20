@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_102_LinkTransactionToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCase
+##@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCase
 @All
 @GEN_102_LinkTransactionToCurrentCase
 

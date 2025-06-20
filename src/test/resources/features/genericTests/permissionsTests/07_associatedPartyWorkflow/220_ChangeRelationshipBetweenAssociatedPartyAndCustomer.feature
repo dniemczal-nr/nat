@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_220_ChangeRelationshipBetweenAssociatedPartyAndCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAssociatedParty
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAssociatedParty
 @All
 @GEN_220_ChangeRelationshipBetweenAssociatedPartyAndCustomer
+@NetRevealOOTB
 
 Feature: Permissions - 220 - Associated Party - Change Relationship between Associated Party and Customer
 

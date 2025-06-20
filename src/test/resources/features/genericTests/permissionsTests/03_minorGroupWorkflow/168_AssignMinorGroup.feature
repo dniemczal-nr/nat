@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_168_AssignMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsMinorGroup
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsMinorGroup
 @All
 @GEN_168_AssignMinorGroup
+@NetRevealOOTB
 
 Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
 

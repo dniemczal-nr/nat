@@ -2,12 +2,13 @@
 
 #Functionality Not working as intednded
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCase
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCase
 @All
 @Smoke
 @GEN_089_LinkCustomerToExistingCase
 @ignore
+@NetRevealOOTB
 
 Feature: Permissions - 089 - Case - Link Customer(s) To Existing Case
 

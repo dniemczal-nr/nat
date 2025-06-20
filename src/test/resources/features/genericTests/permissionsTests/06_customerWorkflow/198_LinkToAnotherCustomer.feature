@@ -1,10 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_198_LinkToAnotherCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCustomer
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCustomer
 @All
 @Smoke
 @GEN_198_LinkToAnotherCustomer
+@NetRevealOOTB
 
 Feature: Permissions - 198 - Customer - Link To Another Customer
 

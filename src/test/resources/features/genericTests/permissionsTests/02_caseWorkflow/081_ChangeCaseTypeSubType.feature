@@ -2,8 +2,8 @@
 
 #No DATA - Case - AML - Under Investigation
 
-#@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCase
+##@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCase
 @All
 @GEN_081_ChangeCaseTypeSubType
 @ignore

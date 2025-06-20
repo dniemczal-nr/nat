@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_190_DeleteAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCustomer
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCustomer
 @All
 @GEN_190_DeleteAssociatedInformation
+@NetRevealOOTB
 
 Feature: Permissions - 190 - Customer - Delete Associated Information
 

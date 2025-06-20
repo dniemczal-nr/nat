@@ -1,10 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_144_ChangeRelationshipTypeOfCustomerToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCase
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCase
 @All
 @Smoke
 @GEN_144_ChangeRelationshipTypeOfCustomerToCase
+@NetRevealOOTB
 
 Feature: Permissions - 144 - Case - Change relationship type of Customer to Case
 

@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_198_UpdateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCustomer
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCustomer
 @All
 @GEN_198_UpdateAssociatedInformation
+@NetRevealOOTB
 
 Feature: Permissions - 189 - Customer - Update Associated Information
 

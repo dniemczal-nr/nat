@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_231_AddOrUpdateAccountExemptionStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAccount
+##@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAccount
 @All
 @GEN_231_AddOrUpdateAccountExemptionStatus
 

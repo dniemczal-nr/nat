@@ -2,8 +2,8 @@
 
 #No AML alert
 
-#@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAlert
+##@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAlert
 @All
 @GEN_061_MakeMainCustomer
 @ignore

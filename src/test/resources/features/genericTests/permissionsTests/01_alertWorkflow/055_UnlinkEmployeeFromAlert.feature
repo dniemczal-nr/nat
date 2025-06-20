@@ -2,11 +2,12 @@
 
 #No employee
 
-#@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAlert
+##@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAlert
 @All
 @GEN_055_UnlinkEmployeeFromAlert
 @ignore
+@NetRevealOOTB
 
 Feature: Permissions - 055 - Alert - Unlink Employee from Alert
 

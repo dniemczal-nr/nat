@@ -2,8 +2,8 @@
 
 #not in the scope
 
-#@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCustomer
+##@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCustomer
 @All
 @GEN_201_RemoveCustomerAssociatedPartyLink
 

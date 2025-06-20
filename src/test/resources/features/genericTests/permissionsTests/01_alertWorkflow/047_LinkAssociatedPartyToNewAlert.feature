@@ -2,11 +2,12 @@
 
 #Not working as intended
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAlert
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAlert
 @All
 @GEN_047_LinkAssociatedPartyToNewAlert
 @ignore
+@NetRevealOOTB
 
 Feature: Permissions - 047 - Alert - Link Associated Party To New Alert
 

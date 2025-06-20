@@ -1,10 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_050_LinkAssociatedPartiesToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAlert
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAlert
 @All
 @Smoke
 @GEN_050_LinkAssociatedPartiesToNewAlert
+@NetRevealOOTB
 
 Feature: Permissions - 050 - Alert - Link Associated Party(s) To New Alert
 

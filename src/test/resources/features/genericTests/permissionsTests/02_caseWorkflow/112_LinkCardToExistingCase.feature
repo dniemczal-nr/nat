@@ -3,8 +3,8 @@
         #Functionality Not working as intednded
 
 
-#@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCase
+##@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCase
 @All
 @GEN_112_LinkCardToExistingCase
 @ignore

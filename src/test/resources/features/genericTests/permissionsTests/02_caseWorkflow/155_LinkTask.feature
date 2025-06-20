@@ -2,8 +2,8 @@
 
   #Functionality Not working as intednded
 
-#@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCase
+##@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCase
 @All
 @GEN_155_LinkTask
 @ignore

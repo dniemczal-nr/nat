@@ -1,10 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_181_ReadNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsNotification
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsNotification
 @All
 @Smoke
 @GEN_181_ReadNotification
+@NetRevealOOTB
 
 Feature:  Permissions - 181 - Notifications - Read
 

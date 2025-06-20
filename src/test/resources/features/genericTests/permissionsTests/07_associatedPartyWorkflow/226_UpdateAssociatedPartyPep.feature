@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_226_UpdateAssociatedPartyPep" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAssociatedParty
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAssociatedParty
 @All
 @GEN_226_UpdateAssociatedPartyPep
+@NetRevealOOTB
 
 Feature: Permissions - 226 - Associated Party - Update Associated Party PEP
 

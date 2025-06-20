@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_232_AddOrUpdateAccountMonitoringStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAccount
+##@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAccount
 @All
 @GEN_232_AddOrUpdateAccountMonitoringStatus
 

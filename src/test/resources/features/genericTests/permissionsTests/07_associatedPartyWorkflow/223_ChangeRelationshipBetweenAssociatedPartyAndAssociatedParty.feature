@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_223_ChangeRelationshipBetweenAssociatedPartyAndAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAssociatedParty
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAssociatedParty
 @All
 @GEN_223_ChangeRelationshipBetweenAssociatedPartyAndAssociatedParty
+@NetRevealOOTB
 
 Feature: Permissions - 223 - Associated Party - Change Relationship between Associated Party and Associated Party
 

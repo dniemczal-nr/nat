@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_171_AddNote" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsMinorGroup
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsMinorGroup
 @All
 @GEN_171_AddNote
+@NetRevealOOTB
 
 Feature: Permissions - 171 - Minor Groups - Add Note to Minor Group
 

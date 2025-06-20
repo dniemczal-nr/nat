@@ -2,11 +2,12 @@
 
 #Sort by newest not working - (creating workaround for weekly view will take long time - TODO )
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsTask
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsTask
 @All
 @GEN_172_CreateTask
 @ignore
+@NetRevealOOTB
 
 Feature:  Permissions - 172 - Tasks - Create Task
 

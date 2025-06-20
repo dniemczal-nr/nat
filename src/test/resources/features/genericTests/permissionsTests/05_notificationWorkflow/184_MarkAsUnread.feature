@@ -1,10 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_184_MarkNotificationAsUnread" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsNotification
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsNotification
 @All
 @Smoke
 @GEN_184_MarkNotificationAsUnread
+@NetRevealOOTB
 
 Feature:  Permissions - 184 - Notifications - Mark As Unread
 

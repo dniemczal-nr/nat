@@ -1,10 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_017_LinkCustomersToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAlert
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAlert
 @All
 @Smoke
 @GEN_017_LinkCustomersToCurrentAlert
+@NetRevealOOTB
 
 Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
 

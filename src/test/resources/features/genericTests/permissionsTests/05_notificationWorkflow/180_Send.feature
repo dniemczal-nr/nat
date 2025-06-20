@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_180_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsNotification
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsNotification
 @All
 @GEN_180_SendNotification
+@NetRevealOOTB
 
 Feature:  Permissions - 180 - Notifications - Send
 

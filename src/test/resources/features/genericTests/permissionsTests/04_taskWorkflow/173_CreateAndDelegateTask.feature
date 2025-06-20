@@ -2,12 +2,13 @@
 
   #Sort by newest not working - (creating workaround for weekly view will take long time - TODO )
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsTask
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsTask
 @All
 @Smoke
 @GEN_173_CreateAndDelegateTask
 @ignore
+@NetRevealOOTB
 
 Feature:  Permissions - 173 - Tasks - Create and Delegate Task
 

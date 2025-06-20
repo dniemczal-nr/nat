@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_060_ChangeRelationshipTypeOfCustomerToAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAlert
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAlert
 @All
 @GEN_060_ChangeRelationshipTypeOfCustomerToAlert
+@NetRevealOOTB
 
 Feature: Permissions - 060 - Alert - Change relationship type of Customer to Alert
 
