@@ -46,4 +46,4 @@ Feature: SNBV8-1637 - Check if Operation Supervisor is able to perform workflow 
 
     Examples:
       | user  | user2         | username                   | group                        | username2             | group2                         |
-      | opsinsvestigator | opssupervisor | SNB Operations Supervisor* | Operations Supervisory Group | SNB Ops Investigator* | Operations Investigation Group |
+      | opsinvestigator | opssupervisor | SNB Operations Supervisor* | Operations Supervisory Group | SNB Ops Investigator* | Operations Investigation Group |
