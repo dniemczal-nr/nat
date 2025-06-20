@@ -344,4 +344,13 @@ public class DatabaseStepDefs {
         CommonDataHolder.getInstance().setAlertTypeCodeList(alertTypeCodes);
         logger.info("Alert Type Desc: {}", alertTypeCodes);
     }
+
+    @Then("^I execute the following query and get list of Alert Is Active")
+    public void getAlertIsActiveListWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        List<String> alertTypeCodes = databaseDataHandler.executeSelectStatementAndGetColumnAsList(query, "IS_ACTIVE");
+        logger.info("Values fetched from DB for IS_ACTIVE: {}", alertTypeCodes);
+        CommonDataHolder.getInstance().setAlertTypeCodeList(alertTypeCodes);
+        logger.info("IS_ACTIVE: {}", alertTypeCodes);
+    }
 }

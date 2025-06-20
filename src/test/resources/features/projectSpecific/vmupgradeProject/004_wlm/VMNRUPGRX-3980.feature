@@ -3,8 +3,6 @@
 @VMNRUPGRX-3980
 @wlm_regression
 @full_regression
-@tz_testing
-
 
 Feature: [VMNRUPGRX-3980] - Verify Management of IET WLM Alert Types via Maintenance Screenn
 
@@ -46,6 +44,7 @@ Feature: [VMNRUPGRX-3980] - Verify Management of IET WLM Alert Types via Mainten
     # Step6
     When I click link with title: "Alert Type Code: test123"
     And I enter value: "testtesttesttesttesttesttesttesttesttesttesttesttetesttesttesttesttesttesttesttesttesttesttesttesttetesttesttesttesttesttesttesttesttesttesttesttesttetesttesttesttesttesttesttesttesttesttesttesttesttetesttesttesttesttesttesttesttesttesttesttesttesttetest123" to text field with Id: "VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_Description"
+    And I click on checkbox with id: "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive"
     And I click button with label: "Submit"
     And I click link with title: "Alert Type Code: test123"
     And I check that text field with Id: "VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_Description" has "250" characters
@@ -54,11 +53,26 @@ Feature: [VMNRUPGRX-3980] - Verify Management of IET WLM Alert Types via Mainten
     And I execute the following query and get list of Alert Type Desc
       | SELECT ALERTTYPE_DESC FROM VM_IETWLM_ALERTTYPE |
     Then I assert that I can see all database values in the table with id "VMIETWLM_AlertTypeList_listTable"
-
-
-
+    #Step9
+    When I hover over element using xpath: "//*[@id='link_12']" and click element using xpath: "//*[@id='link_12']/li/ul/li[1]/a"
+    And I enter value: "testtesttesttesttesttesttesttesttesttesttesttesttetesttesttesttesttesttesttesttesttesttesttesttesttetesttesttesttesttesttesttesttesttesttesttesttesttetesttesttesttesttesttesttesttesttesttesttesttesttetesttesttesttesttesttesttesttesttesttesttesttesttetest123" to text field with Id: "VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_Description"
+    And I click on checkbox with id: "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive"
+    And I click button with label: "Submit"
+    And I click link with title: "Alert Type Code: test123"
+    And I check that text field with Id: "VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_Description" has "250" characters
+    And I click button with label: "Submit"
+    And I wait here for: "4" seconds
+    And I execute the following query and get list of Alert Is Active
+      | SELECT IS_ACTIVE FROM VM_IETWLM_ALERTTYPE |
+    Then I assert that I can see all database values in the table with id "VMIETWLM_AlertTypeList_listTable"
+    When I hover over element using xpath: "//*[@id='link_12']" and click element using xpath: "//*[@id='link_12']/li/ul/li[2]/a"
+    And I click button with label: "Delete"
+    And I wait here for: "4" seconds
+    And I execute the following query and get list of Alert Type Codes
+      | SELECT ALERTTYPE_CODE FROM VM_IETWLM_ALERTTYPE |
+    Then I assert that I can see all database values in the table with id "VMIETWLM_AlertTypeList_listTable"
+    And I logout
 
     Examples:
       | user                |
       | test_lpe_risksysmgr |
-      #| test_lpe_fraudtech  |
