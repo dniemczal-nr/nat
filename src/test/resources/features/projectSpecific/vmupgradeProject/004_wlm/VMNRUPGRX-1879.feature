@@ -3,7 +3,7 @@
 @VMNRUPGRX-1879
 @wlm_regression
 @full_regression
-@ab_testing
+
 Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Reopened and updating the status
 
 #  Background:
@@ -31,12 +31,12 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
 #      | directory |
 #      | MBv9-938  |
 
-@PEPTypeCustomerInsidePEPPolicy
+
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify alert count for given CUSTOMER_ID in WLM_PEP domain with reason PEP
+  Scenario Outline: Verify alert count for given CUSTOMER_ID in WLM_PEP domain with reason PEP Inside PEP Policy
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -121,12 +121,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
 #      | test_lpe_supr      |
 #      | test_lpe_snrinv    |
 
-  @PEPTypeCustomerOutsidePEPPolicy
-
-  Background:
-    Given I open NetReveal Environment
-
-  Scenario Outline: Verify alert count for given CUSTOMER_ID in WLM_PEP domain with reason PEP
+  Scenario Outline: Verify alert count for given CUSTOMER_ID in WLM_PEP domain with reason PEP Outside PEP Policy
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -211,12 +206,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
 #      | test_lpe_supr      |
 #      | test_lpe_snrinv    |
 
-  @TypeCustomerOWL
-
-  Background:
-    Given I open NetReveal Environment
-
-  Scenario Outline: Verify alert count for given CUSTOMER_ID in WLM_PEP domain with reason PEP
+  Scenario Outline: Verify alert count for given CUSTOMER_ID in WLM_PEP domain with reason OWL
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -301,12 +291,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
 #      | test_lpe_supr      |
 #      | test_lpe_snrinv    |
 
-  @TypeCustomerSanction
-
-  Background:
-    Given I open NetReveal Environment
-
-  Scenario Outline: Verify alert count for given CUSTOMER_ID in WLM_PEP domain with reason PEP
+  Scenario Outline: Verify alert count for given CUSTOMER_ID in WLM_PEP domain with reason Sanction
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
