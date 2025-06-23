@@ -3152,4 +3152,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(text1).isEqualTo(text2);
         System.out.println("Assertion passed: Both elements have equal text.");
     }
+
+    @Then ("I ensure the checkbox with id {string} is selected")
+    public void ensureCheckboxSelected(String id) {
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement checkbox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(id)));
+        if (!checkbox.isSelected()) {
+            try {
+                checkbox.click();
+            } catch (ElementClickInterceptedException e) {
+                ((JavascriptExecutor)driver).executeScript("arguments[0].click();", checkbox);
+            }
+        }
+    }
 }
