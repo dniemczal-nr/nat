@@ -3290,4 +3290,44 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
         assertFalse("An error message was displayed on the page.", errorFound);
     }
+
+    @When("^I select the checkbox for a row with status \"([^\"]*)\" in table id \"([^\"]*)\"$")
+    public void iSelectCheckboxForStatusInTable(String expectedStatus, String tableId) throws Throwable {
+        // Locate all rows in the specified table body
+        List<WebElement> rows = driver.findElements(By.xpath("//table[@id='" + tableId + "']/tbody/tr"));
+
+        // Find header position for Status column, to make the solution robust
+        List<WebElement> headers = driver.findElements(By.xpath("//table[@id='" + tableId + "']/thead/tr[2]/th"));
+        int statusColIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            if (headers.get(i).getText().trim().equalsIgnoreCase("Status")) {
+                statusColIndex = i + 1;
+                break;
+            }
+        }
+        if (statusColIndex == -1) {
+            throw new Exception("Status column not found!");
+        }
+
+        boolean found = false;
+
+        for (WebElement row : rows) {
+            WebElement statusCell = row.findElement(By.xpath("td[" + statusColIndex + "]"));
+            String statusText = statusCell.getText().trim();
+
+            if (statusText.equalsIgnoreCase(expectedStatus)) {
+                // Find the checkbox in this row (usually 1st <td>)
+                WebElement checkbox = row.findElement(By.xpath("td[1]//input[@type='checkbox']"));
+                if (!checkbox.isSelected()) {
+                    // Click using JavaScript for reliability
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+                }
+                found = true;
+                break; // If only first match is needed, remove break for "all matches"
+            }
+        }
+        if (!found) {
+            throw new Exception("No row found with status: " + expectedStatus);
+        }
+    }
 }
