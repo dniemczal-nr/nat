@@ -172,19 +172,17 @@ public class RemoteServerOperations {
         }
     }
 
-    public String putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) {
+    public void putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) {
         try {
             sftpChannel.cd(remoteDirectoryPath);
-            InputStream inputStream = sftpChannel.get(remoteDirectoryPath + "/" + sourceFilePath);
-            logger.info("Remote Server Connection: {}", "Write file to remote directory - SUCCESS");
-            return readRemoteFile(inputStream);
+            sftpChannel.put(sourceFilePath, remoteDirectoryPath);
+            logger.info("Remote Server Connection: {}", "Put file in a remote directory - SUCCESS");
         } catch (SftpException e) {
+            logger.warn("Possible solution -> check sAcquisitionFolderOnBatchServerPath variable in Constants.java");
             throw new RuntimeException(e.getMessage());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
         }
     }
-    
+
     private String readRemoteFile(InputStream inputStream) throws IOException {
         Scanner s = new Scanner(inputStream);
         String result = s.hasNext() ? s.next() : "";
