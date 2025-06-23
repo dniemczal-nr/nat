@@ -13,6 +13,11 @@ Feature: Test for AML Manual Functionality
   Background:
     Given I open NetReveal Environment
 
+  @AMLManual_Stage1
+  Scenario: Storing number of detections and alerts before AML Manual launch
+    When I store number of smbd detections in scenario data container
+    And I store number of AML Alerts in scenario data container
+
   @MetroBatchLoading_AMLManual
     @AMLManual_Stage1
   Scenario Outline: Loading test data for AML Manual
@@ -66,6 +71,8 @@ Feature: Test for AML Manual Functionality
 
   @AMLManual_Stage2
   Scenario: Storing number of detections and alerts before AML Manual launch
+    Then I assert that there are new detections to compare with number from container
+    And I assert that there are new aml alerts to compare with number from container
     When I store number of smbd detections in scenario data container
     And I store number of AML Alerts in scenario data container
 
