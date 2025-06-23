@@ -63,6 +63,7 @@ Feature: SSSMP1VUIO-1414-Ensure Pain013 search criteria are added and mapped cor
       | users |
       | admin |
 
+
   Scenario Outline: 2-SNB Attributes test on My Work My Active Alerts
     When I log into NetReveal as "<users>"
     And I am on Main Menu

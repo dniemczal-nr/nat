@@ -7,7 +7,7 @@
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.013.001.11">
         <CdtrPmtActvtnReq>
             <GrpHdr>
-                <MsgId>MSGID123456789</MsgId>
+                <MsgId>MSGID123456788</MsgId>
                 <CreDtTm>2024-06-08T12:00:00</CreDtTm>
                 <NbOfTxs>1</NbOfTxs>
                 <CtrlSum>100.00</CtrlSum>
