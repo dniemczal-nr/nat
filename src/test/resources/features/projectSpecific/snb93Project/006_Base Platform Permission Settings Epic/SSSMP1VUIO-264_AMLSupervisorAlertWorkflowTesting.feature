@@ -239,13 +239,19 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     #2 No Response alert check
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "W%" on all alerts page
+#    And I click button with label: "Select View"
+#    And I click on link with text: "Watch List Manager"
+#    And I am clearing search criteria on All Alerts Page
+#    And I reset result view on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value                 |
+      | Date From       | 01/05/2009            |
+      | Alert ID        | W%             |
+      | Active/Inactive | Active                |
+      | Status          | No Response |
+#    And I am searching for alert with ID "W%" on all alerts page
     And I filter results by "Type/Sub-Type" column with "AML" value
-    And I filter results by "Status" column with "No Response" value
+#    And I filter results by "Status" column with "No Response" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I assert that Key Action "Assign" is present on Alert Details Page
@@ -274,7 +280,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+#    And I wait here for: "5" seconds
 #    #execute Reject action
 #    And I hove over Key Actions button
 #    And I select key action type: "Reject"
@@ -295,8 +301,8 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
+#    And I am clearing search criteria on All Alerts Page
+#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
