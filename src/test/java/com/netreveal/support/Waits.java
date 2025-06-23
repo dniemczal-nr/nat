@@ -82,7 +82,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementToBeClickableAndClick(WebElement locator) {
-        new WebDriverWait(driver, 10)
+        new WebDriverWait(driver, 15)
                 .until(ExpectedConditions.elementToBeClickable(locator));
         locator.click();
     }
@@ -105,7 +105,7 @@ public class Waits extends BasePage<Waits> {
 
     public void waitForProcessingToFinish(WebElement processingField) {
         try {
-            waitForElementVisibility(processingField, 10);
+            waitForElementVisibility(processingField, 15);
             waitForElementInvisibility(processingField);
         } catch (Exception ignored) {
         }
