@@ -60,11 +60,11 @@ Feature: Testing the mx mapping
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Test Message"
     And I change the data source on test message screen to "GenericTransaction"
-    And I read the swift message from file "<swift_message_file>"
+    And I read the swift message from file "testFiles/mxpaths/<swift_message_file>"
     And I enter the swift message to the message text area
     And I submit the test message wlm
     Then I read and remember all of the parsed fields
-    Then I verify that the fields expected in the "<fieldsFilename>" are present
+    Then I verify that the fields expected in the "testFiles/mxpaths/<fieldsFilename>" are present
 
     Examples:
       | swift_message_file     | fieldsFilename                |

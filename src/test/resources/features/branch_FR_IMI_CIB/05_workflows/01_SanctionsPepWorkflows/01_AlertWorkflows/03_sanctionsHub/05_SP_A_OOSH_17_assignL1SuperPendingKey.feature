@@ -18,6 +18,7 @@ Feature: 05 SP Alert OOSH Workflows - 17 - Assign to L1 third user on a Pending 
       | Status          | Pending         |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I select key action type: "Assign to L1 third user"
     And I search for "0108684_nm_l1_loc%sor_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
@@ -42,6 +43,7 @@ Feature: 05 SP Alert OOSH Workflows - 17 - Assign to L1 third user on a Pending 
       | Status          | Pending         |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I select key action type: "Assign to L1 third user"
     And I search for "<assignToSearch>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
@@ -61,6 +63,7 @@ Feature: 05 SP Alert OOSH Workflows - 17 - Assign to L1 third user on a Pending 
       | Status          | Pending         |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I assert that "Assign to L1 supervisor" action is absent or not clickable
     And I assert that "Assign to L1 third user" action is absent or not clickable
 

@@ -10,10 +10,12 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 public class WatchlistManagerStepDefs {
 
@@ -80,17 +82,48 @@ public class WatchlistManagerStepDefs {
     @Then("^I verify that the fields expected in the \"(.*)\" are present$")
     public void iVerifyThatTheFieldsExpectedInTheArePresent(String fileName) {
         String expectedFields = FileReaderSupport.read(fileName);
-        String key = "";
-        String value = "";
+        Map<String, String> parsedFields = CommonDataHolder.getInstance().getParsedFields();
+        List<String> mismatches = new ArrayList<>();
+        
         for (String expectedField: expectedFields.split("\n")) {
             logger.debug("Expected field: " + expectedField);
-            key = expectedField.split(":")[0].trim();
-            value = expectedField.split(":")[1].trim();
+            String key = expectedField.split(":")[0].trim();
+            String value = expectedField.split(":")[1].trim();
             logger.debug("Expected key: " + key);
             logger.debug("Expected value: " + value);
-            logger.debug("Actual values for that key: " + CommonDataHolder.getInstance().getParsedFields().get(key));
-            assertThat(CommonDataHolder.getInstance().getParsedFields().containsKey(key)).isTrue();
-            assertThat(CommonDataHolder.getInstance().getParsedFields().get(key).contains(value)).isTrue();
+            
+            String actualValue = parsedFields.get(key);
+            logger.debug("Actual values for that key: " + actualValue);
+            
+            // Sprawdzenie czy klucz istnieje
+            if (!parsedFields.containsKey(key)) {
+                String error = String.format("Key '%s' not found in parsed fields", key);
+                logger.warn(error);
+                mismatches.add(error);
+                continue;
+            }
+            
+            // Sprawdzenie wartości
+            if (actualValue == null) {
+                String error = String.format("Value for key '%s' is null, expected: %s", key, value);
+                logger.warn(error);
+                mismatches.add(error);
+            } else if (!actualValue.contains(value)) {
+                String error = String.format("Value mismatch for key '%s'. Expected to contain: '%s', but got: '%s'",
+                    key, value, actualValue);
+                logger.warn(error);
+                mismatches.add(error);
+            }
+        }
+        
+        // Końcowa asercja sprawdzająca wszystkie niezgodności
+        if (!mismatches.isEmpty()) {
+            String errorMessage = String.format("Found %d field verification failures:%n%s",
+                mismatches.size(),
+                String.join("\n", mismatches));
+            assertWithMessage(errorMessage)
+                .that(mismatches)
+                .isEmpty();
         }
     }
 

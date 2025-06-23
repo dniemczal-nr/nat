@@ -19,6 +19,7 @@ Feature: 05 SP Alert OOSH Workflows - 31 - Stop L2 on an Under Investigation L2 
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I hove over Key Actions button
     And I select key action type: "Stop L2"
     And I verify the reasons available
       | Confirmed as relevant |
@@ -42,6 +43,7 @@ Feature: 05 SP Alert OOSH Workflows - 31 - Stop L2 on an Under Investigation L2 
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I select key action type: "Stop L2"
     And I fill the comment, reason, flag "<flag>" and hit save on "Confirmed as relevant" and Comment screen
     Then I assert that Alert status is "Stopped L2"
@@ -63,6 +65,7 @@ Feature: 05 SP Alert OOSH Workflows - 31 - Stop L2 on an Under Investigation L2 
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I assert that "Block L2" action is absent or not clickable
     And I assert that "Stop L2" action is absent or not clickable
 
