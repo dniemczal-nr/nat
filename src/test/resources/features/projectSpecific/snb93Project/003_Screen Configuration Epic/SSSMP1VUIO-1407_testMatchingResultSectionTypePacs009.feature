@@ -96,7 +96,7 @@ Feature: SSSMP1VUIO-1407-Ensure Pacs009 details in matching result section is ma
 #    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
 #    And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PACS009_MAP_00108" value
-    And I reset result view on All Alerts Page
+#    And I reset result view on All Alerts Page
     And I see value: "PACS00900108" in column: "Ref 20" in row: "1" in section name: "My Alerts"
     And I see value: "FICdtTrf" in column: "Message Type" in row: "1" in section name: "My Alerts"
     And I see value: "25/10/2023 GMT+0100" in column: "Value Date" in row: "1" in section name: "My Alerts"
