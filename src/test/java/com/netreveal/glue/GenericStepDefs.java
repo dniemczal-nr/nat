@@ -947,6 +947,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click on checkbox with id: \"([^\"]*)\"$")
+    public void iClickOnCheckBoxWithId(String id) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_CHECKBOX_ID"), id);
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        try {
+            WebElement checkbox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
+            checkbox.click();
+        } catch (ElementClickInterceptedException e) {
+            WebElement checkbox = driver.findElement(By.xpath(xpath));
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("arguments[0].click();", checkbox);
+        }
+        iWaitForProcessingEnd();
+    }
+
     @Then("^I see tab with label: \"([^\"]*)\"$")
     public void iSeeTabWithLabel(String label) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TAB"), label);
