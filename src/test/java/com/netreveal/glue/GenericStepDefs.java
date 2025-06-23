@@ -3264,4 +3264,30 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         int actualCount = fieldValue != null ? fieldValue.length() : 0;
         assertEquals("Character count does not match.", expectedCount, actualCount);
     }
+
+    @Then("I should not see any error message")
+    public void iShouldNotSeeAnyErrorMessage() {
+        WebDriverWait wait = new WebDriverWait(driver, 2);
+
+        List<By> errorSelectors = List.of(
+                By.cssSelector(".ab-notification.error"),
+                By.cssSelector("[role='alert']"),
+                By.cssSelector("[role='alertdialog']"),
+                By.cssSelector(".error"),
+                By.cssSelector(".validation"),
+                By.id("ab-notification-description")
+        );
+
+        boolean errorFound = false;
+        for (By selector : errorSelectors) {
+            List<WebElement> elements = driver.findElements(selector);
+            for (WebElement el : elements) {
+                if (el.isDisplayed() && !el.getText().trim().isEmpty()) {
+                    errorFound = true;
+                    System.out.println("Unexpected error message found: '" + el.getText() + "' with selector: " + selector);
+                }
+            }
+        }
+        assertFalse("An error message was displayed on the page.", errorFound);
+    }
 }
