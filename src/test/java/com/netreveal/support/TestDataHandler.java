@@ -611,6 +611,15 @@ public class TestDataHandler {
         return subjectIdList;
     }
 
+    public void getAndStoreListOfHitOrNoHitFromResponseInfo() {
+        List<String> hitOrNotList = new ArrayList<>();
+        for (Map.Entry<String, LinkedHashMap<String, String>> responseInfoEntry
+                : scenarioDataContainer.getMapOfMaps("responseInfo").entrySet()) {
+            hitOrNotList.add(responseInfoEntry.getValue().get("hitOrNot"));
+        }
+        scenarioDataContainer.putList("hitOrNotList", hitOrNotList);
+    }
+
     public List<String> getListOfCustomersIdsFromCustomerFile(String customerFileName) {
         LinkedHashMap<String, LinkedHashMap<String, String>> customersFileData
                 = mapSpecFileColumnNamesWithTestFileData(EntityType.CUSTOMER,

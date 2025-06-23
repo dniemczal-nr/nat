@@ -49,6 +49,11 @@ public class DatabaseStepDefs {
                 scenarioDataContainer.getList("atTransactionGroupIdList"));
     }
 
+    @Then("I assert that alert is generated based on file AmlDetection_positive.csv")
+    public void iAssertThatAlertIsGeneratedBasedOnFileAmlDetectionPositiveCsv() throws IOException {
+        databaseDataHandler.checkNumberOfGeneratedAlertsForSmbdForPositiveScenarios();
+    }
+
     @When("I get from DB and store alerts that have just been generated from stored batchwatch "
             + "CUSTOMERS file data")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromStoredBatchwatchCustomersFileData() {
