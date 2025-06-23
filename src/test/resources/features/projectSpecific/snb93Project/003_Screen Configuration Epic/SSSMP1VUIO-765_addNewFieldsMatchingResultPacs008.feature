@@ -139,7 +139,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
 #    And I enter value: "PACS00800109" to text field: "SNB_TXN_REF_20"
 #    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
 #    And I click button with label: "Search"
-    And I reset result view on All Alerts Page
+#    And I reset result view on All Alerts Page
     And I filter results by "Realtime Message ID" column with "PACS008_MAPRESULT_1_00109" value
 #    And I filter results by "Status" column with "New" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
@@ -176,7 +176,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I enter value: "PACS00800109" to text field: "SNB_TXN_REF_20"
     And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
-    And I reset result view on All Alerts Page
+#    And I reset result view on All Alerts Page
     And I filter results by "Realtime Message ID" column with "PACS008_MAPRESULT_1_00109" value
     And I filter results by "Status" column with "Rejected" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value

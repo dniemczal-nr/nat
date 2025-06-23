@@ -389,7 +389,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         for (Map.Entry<String, String> entry : criteria.entrySet()) {
             String field = entry.getKey();
             String value = entry.getValue();
-            // Skip header keys if present
+//             Skip header keys if present
             if ("field".equalsIgnoreCase(field) || "value".equalsIgnoreCase(field)) {
                 continue;
             }
