@@ -2671,38 +2671,41 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         List<Map<String, String>> fieldValues = dataTable.asMaps(String.class, String.class);
 
         String[] lines = tableContent.split("\n");
-
+        boolean rowWithAllValuesFound = false;
         boolean successfullyParsed = false;
 
-        for (Map<String, String> fieldValue : fieldValues) {
-            String field = fieldValue.get("field");
-            String value = fieldValue.get("value");
+        for (String line : lines) {
+            String[] parts = line.split("\t");
+            successfullyParsed = successfullyParsed || (parts.length > 1);
 
-            boolean pairFound = false;
+            boolean allMatch = true;
+            for (Map<String, String> fieldValue : fieldValues) {
+                String value = fieldValue.get("value");
+                boolean foundInRow = false;
 
-            for (String line : lines) {
-                String[] parts = line.split("\t");
-
-                if (parts.length > 1) {
-                    successfullyParsed = true;
-                    for (String part : parts) {
-                        if (part.trim().equals(value)) {
-                            pairFound = true;
-                            break;
-                        }
+                for (String part : parts) {
+                    if (part.trim().equals(value)) {
+                        foundInRow = true;
+                        break;
                     }
                 }
+                if (!foundInRow) {
+                    allMatch = false;
+                    break;
+                }
             }
-
-            if (!pairFound) {
-                throw new AssertionError("Field-value pair not found: " + field + " = " + value);
+            if (allMatch) {
+                rowWithAllValuesFound = true;
+                break;
             }
         }
-
         if (!successfullyParsed) {
             throw new AssertionError("Failed to parse table content correctly.");
         }
-        System.out.println("All field-value pairs were successfully found in the table.");
+        if (!rowWithAllValuesFound) {
+            throw new AssertionError("No row contains all field-value pairs together.");
+        }
+        System.out.println("All field-value pairs were found in the same row.");
     }
 
     @Then("I extract and verify the absence of values in the table")
