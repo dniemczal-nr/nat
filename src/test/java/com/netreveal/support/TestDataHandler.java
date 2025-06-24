@@ -327,13 +327,26 @@ public class TestDataHandler {
 
     public void createNewTextFile(String outputFilePath, String outputFileName, String content) {
         String fullPath = outputFilePath + "/" + outputFileName;
-        try {
-            FileWriter myWriter = new FileWriter(fullPath);
-            myWriter.write(content);
-            myWriter.close();
+        try (BufferedWriter myWriter = new BufferedWriter(new FileWriter(fullPath))) {
+            String[] rows = content.split("\\R");
+            // Filter out any empty or whitespace-only rows:
+            List<String> nonEmptyRows = new ArrayList<>();
+            for (String row : rows) {
+                if (!row.trim().isEmpty()) {
+                    nonEmptyRows.add(row);
+                }
+            }
+            int size = nonEmptyRows.size();
+            for (int i = 0; i < size; i++) {
+                myWriter.write(nonEmptyRows.get(i));
+                if (i < size - 1) {
+                    myWriter.newLine(); // Only add newline between lines, not after the last one
+                }
+            }
         } catch (IOException ex) {
             throw new RuntimeException(ex.getMessage());
         }
+        System.out.println(fullPath);
     }
 
     public void createNewLocalDirectory(String localPath, String directoryName) {
