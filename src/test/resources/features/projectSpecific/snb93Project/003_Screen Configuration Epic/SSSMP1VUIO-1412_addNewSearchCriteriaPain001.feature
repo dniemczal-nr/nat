@@ -23,15 +23,18 @@ Feature: SSSMP1VUIO-1412-Ensure Pain 001 search criteria are added and mapped co
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I wait here for: "2" seconds
-    And I enter value: "PAIN00100109" to text field: "SNB_TXN_REF_20"
-    And I enter value: "DE21500105170123456789" to text field: "SNB_REQUESTER_ACCOUNT"
-    And I enter value: "CR89370400440532013000" to text field: "SNB_RECEIVER_ACCOUNT"
-    And I enter value: "Debtor Name" to text field: "SNB_REQUESTER_NAME"
-    And I enter value: "AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" to text field: "SNB_RECEIVER_NAME"
-    And I enter value: "DEBTBICX" to text field: "AT_TXN_SENDER_BIC"
-    And I enter value: "CREDTICX" to text field: "AT_TXN_RECEIVER_BIC"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                           | value                                                                                                          |
+      | Transaction Reference 20        | PAIN00100109                                                                                                   |
+      | Active/Inactive                 | Active                                                                                                         |
+      | Status                          | New                                                                                                            |
+      | Requester Account Number - IBAN | DE21500105170123456789                                                                                         |
+      | Receiver Account Number - IBAN  | CR89370400440532013000                                                                                         |
+      | Requester Name                  | Debtor Name                                                                                                    |
+      | Receiver Name                   | AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN           |
+      | Sender BIC                      | DEBTBICX                                                                                                       |
+      | Receiver BIC                    | CREDTICX                                                                                                       |
+      | Alert ID                        | W%                                                                                                             |
     And I filter results by "Realtime Message ID" column with "PAIN001_MAP_00109" value
     And I filter results by "Status" column with "New" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
@@ -69,15 +72,15 @@ Feature: SSSMP1VUIO-1412-Ensure Pain 001 search criteria are added and mapped co
     #Check search criteria fields
     And I maximise SEARCH MY ALERTS section
     #SNB Attributes CHECK
-    And I enter value: "PAIN00100109" to text field: "SNB_TXN_REF_20"
-    And I enter value: "DE21500105170123456789" to text field: "SNB_REQUESTER_ACCOUNT"
-    And I enter value: "CR89370400440532013000" to text field: "SNB_RECEIVER_ACCOUNT"
-    And I enter value: "Debtor Name" to text field: "SNB_REQUESTER_NAME"
-    And I enter value: "AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" to text field: "SNB_RECEIVER_NAME"
-    And I enter value: "DEBTBICX" to text field: "AT_TXN_SENDER_BIC"
-    And I enter value: "CREDTICX" to text field: "AT_TXN_RECEIVER_BIC"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
+      | field                           | value                                                                                                          |
+      | Transaction Reference 20        | PAIN00100109                                                                                                   |
+      | Requester Account Number - IBAN | DE21500105170123456789                                                                                         |
+      | Receiver Account Number - IBAN  | CR89370400440532013000                                                                                         |
+      | Requester Name                  | Debtor Name                                                                                                    |
+      | Receiver Name                   | AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN           |
+      | Sender BIC                      | DEBTBICX                                                                                                       |
+      | Receiver BIC                    | CREDTICX                                                                                                       |
+      | Alert ID                        | W%                                                                                                             |
     And I filter results by "Realtime Message ID" column with "PAIN001_MAP_00109" value
     And I assert that I can see any element with text "SNB Attributes"
     And I assert that I can see any element with the following texts
