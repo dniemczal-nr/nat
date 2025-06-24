@@ -68,9 +68,9 @@ Feature: SSSMP1VUIO-1411-Ensure Pain 001 matching result are added and mapped co
     And I maximise SEARCH MY ALERTS section
     #SNB Attributes CHECK
     And I am providing and submitting a search criteria on My Alerts:
-      | field                           | value                                                                                                |
-      | Transaction Reference 20        | PACS00800109                                                                                         |
-      | Alert ID                        | W%
+      | field                    | value        |
+      | Transaction Reference 20 | PACS00800109 |
+      | Alert ID                 | W%           |
     And I filter results by "Realtime Message ID" column with "PAIN001_MAP_00109" value
     And I see value: "PAIN00100109" in column: "Ref 20" in row: "1" in section name: "My Alerts"
     And I see value: "CstmrCdtTrfInitn" in column: "Message Type" in row: "1" in section name: "My Alerts"
