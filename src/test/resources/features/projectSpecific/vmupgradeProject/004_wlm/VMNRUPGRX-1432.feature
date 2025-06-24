@@ -1,16 +1,15 @@
-#mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-3264" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-1432" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@VMNRUPGRX-3264
+@VMNRUPGRX-1432
 @wlm_regression
 @full_regression
-@tz_testing
 
-Feature: [VMNRUPGRX-3264] - Export VM's custom WLM Matching Algorithms
+Feature: [VMNRUPGRX-1432] - Able to perform mass action on WLM Alerts of different active status from My Alerts (WLM) and All Alerts(WLM) screen.
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if VM's custom WLM Matching Algorithms export is available for specified user
+  Scenario Outline: Check if mass action on WLM Alerts of different active status from My Alerts (WLM) and All Alerts(WLM) screen is working as expected
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
