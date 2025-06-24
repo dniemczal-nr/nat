@@ -328,11 +328,20 @@ public class TestDataHandler {
     public void createNewTextFile(String outputFilePath, String outputFileName, String content) {
         String fullPath = outputFilePath + "/" + outputFileName;
         try (BufferedWriter myWriter = new BufferedWriter(new FileWriter(fullPath))) {
-            // Split on any kind of linebreak (\n, \r\n, etc.)
-            String[] rows = content.split("\\n");
+            String[] rows = content.split("\\R");
+            // Filter out any empty or whitespace-only rows:
+            List<String> nonEmptyRows = new ArrayList<>();
             for (String row : rows) {
-                myWriter.write(row);
-                myWriter.newLine();
+                if (!row.trim().isEmpty()) {
+                    nonEmptyRows.add(row);
+                }
+            }
+            int size = nonEmptyRows.size();
+            for (int i = 0; i < size; i++) {
+                myWriter.write(nonEmptyRows.get(i));
+                if (i < size - 1) {
+                    myWriter.newLine(); // Only add newline between lines, not after the last one
+                }
             }
         } catch (IOException ex) {
             throw new RuntimeException(ex.getMessage());
