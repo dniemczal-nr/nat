@@ -7,6 +7,7 @@
 @WlmEsAlerts
 @08_UndoFail
 #@QuickRegressionAlerts
+@WIP
 
 Feature: WLM - ES - 008 - Alert - Undo Fail key action
 
@@ -20,18 +21,19 @@ Feature: WLM - ES - 008 - Alert - Undo Fail key action
     And I click element by id: "WLMRB_CustomerFilter__WLMRB_Work_AlertDateBetween_DATE__FROM"
     And I select today date for field: "WLMRB_CustomerFilter__WLMRB_Work_AlertDateBetween_DATE__FROM"
     And I enter value: "AVAL" to alerted entities organization unit text field
-    And I enter value: "1" to text field with Id: "WLMRB_SelectedCustomer_interactiveListTable_WLMRB_TransactionWorklistNumberOfAlerts_E_filterCell_0"
-    And I enter value: "1" to text field with Id: "WLMRB_SelectedCustomer_interactiveListTable_WLMRB_TransactionWorklistNumberOfAlerts_E_filterCell_1"
     And I click element by id: "Search_spanicon"
     And I enter value: "<status>" to text field with title: "Consolid. Status"
     And I wait for end of the processing
     And I click link with title: "Linked Alerts: ∇"
     And I wait for end of the processing
-    And I select the first not locked alert on Trade Finance All Alerts Page
-    And I select key action "Undo Fail" and reason "Other" on RBI Alert Details Page
+    And I select the first not locked alert on Alerted Entities All Alerts Page
+    And I select key action "Fail" and reason "Other" on RBI Alert Details Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is exactly "Failed" on Alert Details Page
+    And I select key action "Do Not Report" and reason "Other" on RBI Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is exactly "Approve Pass" on Alert Details Page
 
     Examples:
       | user      | status |
-      | rbi-admin | Failed |
+      | rbi-admin | Hit    |
