@@ -284,15 +284,13 @@ public class DatabaseStepDefs {
         logger.info("Customer ID: " + customerId);
     }
 
-    @Then("^I execute the following query and get list of Alert Type Codes$")
+    @When("^I execute the following query and get list of Alert Type Codes$")
     public void getAlertTypeCodeListWithQuery(String query) {
         databaseDataHandler = DatabaseDataHandler.getInstance();
         List<String> alertTypeCodes = databaseDataHandler.executeSelectStatementAndGetColumnAsList(query, "ALERTTYPE_CODE");
         CommonDataHolder.getInstance().setAlertTypeCodeList(alertTypeCodes);
         logger.info("Alert Type Codes: " + alertTypeCodes);
     }
-
-
 
     @Then("I assert that I can see all database values in the table with id {string}")
     public void iAssertThatICanSeeAllDatabaseValuesOnFront(String tableId) {

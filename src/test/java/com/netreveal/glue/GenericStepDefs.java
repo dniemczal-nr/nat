@@ -3167,7 +3167,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @Then("I should see error message: {string}")
+    @Then("I should see message: {string}")
     public void iShouldSeeErrorMessage(String expectedMessage) {
         WebDriverWait wait = new WebDriverWait(driver, 10);
 
@@ -3188,7 +3188,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 String errorText = errorElement.getText();
                 // Normalize whitespace if needed
                 String normalizedText = errorText.replaceAll("\\s+", " ").trim();
-                System.out.println("Found error text: '" + normalizedText + "' with selector: " + selector);
+                System.out.println("Found text: '" + normalizedText + "' with selector: " + selector);
                 if (normalizedText.contains(expectedMessage)) {
                     found = true;
                     break;
@@ -3291,12 +3291,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertFalse("An error message was displayed on the page.", errorFound);
     }
 
-    @When("^I select the checkbox for a row with status \"([^\"]*)\" in table id \"([^\"]*)\"$")
-    public void iSelectCheckboxForStatusInTable(String expectedStatus, String tableId) throws Throwable {
-        // Locate all rows in the specified table body
+    @When("^I select the checkbox for (\\d+) rows with status \"([^\"]*)\" in table id \"([^\"]*)\"$")
+    public void iSelectCheckboxesForStatusInTable(int count, String expectedStatus, String tableId) throws Throwable {
         List<WebElement> rows = driver.findElements(By.xpath("//table[@id='" + tableId + "']/tbody/tr"));
-
-        // Find header position for Status column, to make the solution robust
         List<WebElement> headers = driver.findElements(By.xpath("//table[@id='" + tableId + "']/thead/tr[2]/th"));
         int statusColIndex = -1;
         for (int i = 0; i < headers.size(); i++) {
@@ -3309,25 +3306,24 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new Exception("Status column not found!");
         }
 
-        boolean found = false;
-
+        int selected = 0;
         for (WebElement row : rows) {
             WebElement statusCell = row.findElement(By.xpath("td[" + statusColIndex + "]"));
             String statusText = statusCell.getText().trim();
 
             if (statusText.equalsIgnoreCase(expectedStatus)) {
-                // Find the checkbox in this row (usually 1st <td>)
                 WebElement checkbox = row.findElement(By.xpath("td[1]//input[@type='checkbox']"));
                 if (!checkbox.isSelected()) {
-                    // Click using JavaScript for reliability
                     ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
                 }
-                found = true;
-                break; // If only first match is needed, remove break for "all matches"
+                selected++;
+                if (selected == count) {
+                    break;
+                }
             }
         }
-        if (!found) {
-            throw new Exception("No row found with status: " + expectedStatus);
+        if (selected < count) {
+            throw new Exception("Only " + selected + " rows found with status: " + expectedStatus);
         }
     }
 }
