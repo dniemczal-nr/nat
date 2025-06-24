@@ -38,7 +38,6 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
       | Alert ID                        | W%                     |
     And I select value: "EUR – Euro Currency" from dropdown list with name: "AT_TXN_CURRENCY"
     And I filter results by "Realtime Message ID" column with "PACS008_MAPv2_00109" value
-    And I filter results by "Status" column with "New" value
     #SNB Attributes CHECK
     And I assert that I can see any element with text "SNB Attributes"
     And I assert that I can see any element with the following texts
