@@ -33,11 +33,11 @@ Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Message Type" column with "CdtrPmtActvtnReq" value
     #SNB Attributes CHECK
-    And I see value: "" in column: "Ref 20" in row: "1" in section name: "Matching Alerts"
+    And I do not see any value in column name: "Ref 20" in section: "Matching Alerts"
     And I see value: "CdtrPmtActvtnReq" in column: "Message Type" in row: "1" in section name: "Matching Alerts"
-    And I see value: "" in column: "Value Date" in row: "1" in section name: "Matching Alerts"
-    And I see value: "" in column: "Amount" in row: "1" in section name: "Matching Alerts"
-    And I see value: "" in column: "Currency" in row: "1" in section name: "Matching Alerts"
+    And I do not see any value in column name: "Value Date" in section: "Matching Alerts"
+    And I do not see any value in column name: "Amount" in section: "Matching Alerts"
+    And I do not see any value in column name: "Currency" in section: "Matching Alerts"
     And I see value: "CREDITOR" in column: "Receiver BIC" in row: "1" in section name: "Matching Alerts"
     And I see value: "DEBTORBI" in column: "Sender BIC" in row: "1" in section name: "Matching Alerts"
     And I see value: "Debtor Name" in column: "Remitter Name" in row: "1" in section name: "Matching Alerts"
@@ -67,24 +67,22 @@ Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section
     #Check search criteria fields
     And I maximise SEARCH MY ALERTS section
     #SNB Attributes CHECK
-    And I am providing and submitting a search criteria on My Alerts:
-      | field                           | value                                                                                                              |
-      | Alert ID                        | W%                                                                                                                 |
+    And I enter value: "%W%" to text field with Id: "SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_AlertID"
     And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PAIN013_MAP_00111" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I see value: "" in column: "Ref 20" in row: "1" in section name: "Matching Alerts"
-    And I see value: "CdtrPmtActvtnReq" in column: "Message Type" in row: "1" in section name: "Matching Alerts"
-    And I see value: "" in column: "Value Date" in row: "1" in section name: "Matching Alerts"
-    And I see value: "" in column: "Amount" in row: "1" in section name: "Matching Alerts"
-    And I see value: "" in column: "Currency" in row: "1" in section name: "Matching Alerts"
-    And I see value: "CREDITOR" in column: "Receiver BIC" in row: "1" in section name: "Matching Alerts"
-    And I see value: "DEBTORBI" in column: "Sender BIC" in row: "1" in section name: "Matching Alerts"
-    And I see value: "Debtor Name" in column: "Remitter Name" in row: "1" in section name: "Matching Alerts"
-    And I see value: "DE21500105170123456789" in column: "Remitter Account Number" in row: "1" in section name: "Matching Alerts"
-    And I see value: "AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" in column: "Beneficiary Name" in row: "1" in section name: "Matching Alerts"
-    And I see value: "CR89370400440532013000" in column: "Beneficiary Account Number" in row: "1" in section name: "Matching Alerts"
-    And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
+    And I do not see any value in column name: "Ref 20" in section: "My Alerts"
+    And I see value: "CdtrPmtActvtnReq" in column: "Message Type" in row: "1" in section name: "My Alerts"
+    And I do not see any value in column name: "Value Date" in section: "My Alerts"
+    And I do not see any value in column name: "Amount" in section: "My Alerts"
+    And I do not see any value in column name: "Currency" in section: "My Alerts"
+    And I see value: "CREDITOR" in column: "Receiver BIC" in row: "1" in section name: "My Alerts"
+    And I see value: "DEBTORBI" in column: "Sender BIC" in row: "1" in section name: "My Alerts"
+    And I see value: "Debtor Name" in column: "Remitter Name" in row: "1" in section name: "My Alerts"
+    And I see value: "DE21500105170123456789" in column: "Remitter Account Number" in row: "1" in section name: "My Alerts"
+    And I see value: "AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" in column: "Beneficiary Name" in row: "1" in section name: "My Alerts"
+    And I see value: "CR89370400440532013000" in column: "Beneficiary Account Number" in row: "1" in section name: "My Alerts"
+    And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "My Alerts"
 
     Examples:
       | users |

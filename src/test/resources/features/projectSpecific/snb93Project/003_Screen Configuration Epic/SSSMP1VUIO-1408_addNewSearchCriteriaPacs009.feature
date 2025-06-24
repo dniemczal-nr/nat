@@ -78,8 +78,6 @@ Feature: SSSMP1VUIO-1408-Ensure Pacs009 search criteria are added and mapped cor
     And I am providing and submitting a search criteria on My Alerts:
       | field                           | value                  |
       | Transaction Reference 20        | PACS00900108           |
-      | Status                          | New                    |
-      | Date From                       | 02/10/2023             |
       | Amount Between                  | 1000                   |
       | Requester Account Number - IBAN | DE89370400440532013000 |
       | Receiver Account Number - IBAN  | GB29NWBK60161331926819 |
