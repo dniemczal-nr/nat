@@ -25,7 +25,7 @@ public final class CustomerBatchGenerator extends BaseBatchGenerator {
     }
 
     public void randomiseIdAndName() {
-        String id = RandomStringUtils.randomAlphanumeric(1024);
+        String id = RandomStringUtils.randomAlphanumeric(16);
         CommonDataHolder.getInstance().setCustomerId(id);
         CustomersFields field1 = CustomersFields.CUSTOMERSOURCEUNIQUEID;
         editField(field1.getValue() - 1, id);
@@ -38,11 +38,11 @@ public final class CustomerBatchGenerator extends BaseBatchGenerator {
     public void pseudoRandomiseIdAndName(String prefix) {
         CustomersFields field1 = CustomersFields.CUSTOMERSOURCEUNIQUEID;
         CustomersFields field2 = CustomersFields.CUSTOMERSOURCEREFID;
-        CustomersFields field3 = CustomersFields.CUSTOMERNAME;
+        // CustomersFields field3 = CustomersFields.CUSTOMERNAME;
         String id = prefix + RandomStringUtils.randomAlphanumeric(16);
         editField(field1.getValue(), id);
         editField(field2.getValue(), id);
-        editField(field3.getValue(), id);
+        // editField(field3.getValue(), id);
         CommonDataHolder.getInstance().setCustomerId(id);
     }
 }

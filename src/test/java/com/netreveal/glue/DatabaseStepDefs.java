@@ -241,24 +241,25 @@ public class DatabaseStepDefs {
                 + "and update_timestamp > current_timestamp - 0.5 "
                 + "and deleted = 'Y'";
         databaseDataHandler = DatabaseDataHandler.getInstance();
-        final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
+        final int previousSignals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
         final int signalsIncrement = Integer.parseInt(numberOfSignals);
         int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
         ));
         boolean isFinished = signals == previousSignals + signalsIncrement;
-        for (int i = 0; i < seconds && !isFinished; i += 30) {
-            waits.waitForSeconds("30");
+        for (int i = 0; i < seconds && !isFinished; i += 10) {
+            waits.waitForSeconds("10");
             signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
             ));
+            //System.out.println("previousSignals: " + previousSignals + ", signals: " + signals);
             isFinished = signals == previousSignals + signalsIncrement;
         }
         if (isFinished) {
-            logger.info("The WLM delta signals have been deleted.");
+            logger.info("The WLM Full signals have been deleted.");
             logger.info("Number of signals: " + signalsIncrement);
         } else {
-            logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature"
+            logger.warn("The WLM Full signals have not been deleted, or something went wrong. Marking the feature"
                     + " as failed");
-            throw new Exception("Number of deleted WLM calendar signals has not increased.");
+            throw new Exception("Number of deleted WLM Full calendar signals has not increased.");
         }
     }
 

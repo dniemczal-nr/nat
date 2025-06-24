@@ -455,11 +455,20 @@ public class TestFilesStepDefs {
         testDataHandler.createNewFile(".", filename, "\n");
     }
 
-    @When("^I create a customer with \"([^\"]*)\" from template, edit it with \"([^\"]*)\" and put "
-            + "it into the file$")
+    @When("^I create a customer with \"([^\"]*)\" from template, edit it with \"([^\"]*)\" and put it into the file$")
     public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String edit) {
+        String endOfDay = scenarioDataContainer.getValue("endofday");
+        String combinedEdit;
+
+        if (edit == null || edit.trim().isEmpty()) {
+            combinedEdit = "0:" + endOfDay + "000000";
+        } else {
+            // Prepend "0:<endofday>;" if there is an edit string
+            combinedEdit = "0:" + endOfDay + "000000" + "," + edit;
+        }
+
         CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(Config.getCustomersTemplateBatch());
-        batchGenerator.generateRowFromTemplate(edit);
+        batchGenerator.generateRowFromTemplate(combinedEdit);
         batchGenerator.pseudoRandomiseIdAndName(prefix);
         String row = batchGenerator.buildRow();
         System.out.println("Generated Customer Row: " + row);
@@ -468,7 +477,12 @@ public class TestFilesStepDefs {
 
     @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into directory")
     public void iInsertFileFromWithCorrectEndofdayIntoDirectory(String filename, String filepath) {
-        String outputPath = filepath + filename.replace("YYYYMMDD", utils.getVariable("endofday"));
+        String endOfDay = scenarioDataContainer.getValue("endofday");
+        if (endOfDay == null) {
+            throw new IllegalStateException("endofday variable must be set before using this step!");
+        }
+        String outputPath = filepath + filename.replace("YYYYMMDD", endOfDay);
+        System.out.println(outputPath);
         testDataHandler.copyExplicitFile(filepath + filename, outputPath);
         remoteServerOperations.putFileInRemoteDirectory(outputPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
