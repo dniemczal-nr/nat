@@ -3326,4 +3326,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new Exception("Only " + selected + " rows found with status: " + expectedStatus);
         }
     }
+
+    @When("^I enter current date value to text field with id: \"([^\"]*)\"$")
+    public void iEnterCurrentValueToTextFieldWithId(String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+        String currentDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date());
+        driver.findElement(By.id(fieldId)).sendKeys(currentDate);
+        iWaitForProcessingEnd();
+    }
 }

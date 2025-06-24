@@ -352,4 +352,15 @@ public class DatabaseStepDefs {
         CommonDataHolder.getInstance().setAlertTypeCodeList(alertTypeCodes);
         logger.info("IS_ACTIVE: {}", alertTypeCodes);
     }
+
+    @Then("^The remembered customer exists in the table with id \"([^\"]*)\"$")
+    public void theRememberedCustomerExistsInTableWithId(String tableId) {
+        String customerId = CommonDataHolder.getInstance().getCustomerId();
+        List<String> tableValues = utils.getValuesFromTable(tableId);
+        boolean isPresent = tableValues.contains(customerId);
+        logger.info("Checking if customer {} is present in table with id {}: {}", customerId, tableId, isPresent);
+        if (!isPresent) {
+            throw new AssertionError(String.format("Customer %s not found in UI table with id %s", customerId, tableId));
+        }
+    }
 }
