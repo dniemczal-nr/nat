@@ -23,9 +23,12 @@ Feature: SSSMP1VUIO-1411-Ensure Pain 001 matching result are added and mapped co
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I wait here for: "2" seconds
-    And I enter value: "PAIN00100109" to text field: "SNB_TXN_REF_20"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                    | value        |
+      | Alert ID                 | W%           |
+      | Transaction Reference 20 | PAIN00100109 |
+      | Active/Inactive          | Active       |
+      | Status                   | New          |
     And I filter results by "Realtime Message ID" column with "PAIN001_MAP_00109" value
     And I filter results by "Status" column with "New" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
@@ -64,9 +67,10 @@ Feature: SSSMP1VUIO-1411-Ensure Pain 001 matching result are added and mapped co
     #Check search criteria fields
     And I maximise SEARCH MY ALERTS section
     #SNB Attributes CHECK
-    And I enter value: "PAIN00100109" to text field: "SNB_TXN_REF_20"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
+    And I am providing and submitting a search criteria on My Alerts:
+      | field                           | value                                                                                                |
+      | Transaction Reference 20        | PACS00800109                                                                                         |
+      | Alert ID                        | W%
     And I filter results by "Realtime Message ID" column with "PAIN001_MAP_00109" value
     And I see value: "PAIN00100109" in column: "Ref 20" in row: "1" in section name: "My Alerts"
     And I see value: "CstmrCdtTrfInitn" in column: "Message Type" in row: "1" in section name: "My Alerts"
