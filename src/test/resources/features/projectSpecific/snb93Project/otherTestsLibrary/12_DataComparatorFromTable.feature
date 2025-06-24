@@ -2,7 +2,6 @@
 
 @Background
 
-@screenshot
 
 Feature: 12_DataComparatorFromTable
 

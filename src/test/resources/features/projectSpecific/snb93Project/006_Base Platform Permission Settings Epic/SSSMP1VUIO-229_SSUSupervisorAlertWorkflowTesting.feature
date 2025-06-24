@@ -250,8 +250,9 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
       | Status          | New        |
+      | Data Source     | SarieMX            |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Data source" column with "SarieMX" value
+#    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
@@ -294,8 +295,8 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
+#    And I am clearing search criteria on All Alerts Page
+#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
@@ -304,7 +305,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | Status          | New        |
       | Data Source     | SarieMX    |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Data source" column with "SarieMX" value
+#    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action

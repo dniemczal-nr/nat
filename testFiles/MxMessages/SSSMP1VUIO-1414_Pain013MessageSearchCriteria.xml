@@ -1,0 +1,59 @@
+<Message>
+	<Id>PAIN013_MAP_00111</Id>
+	<Type>SWIFT-MX</Type>
+	<Sequence>SARIE-MX-SNB</Sequence>
+	<Data><![CDATA[
+<Body>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.013.001.11">
+        <CdtrPmtActvtnReq>
+            <GrpHdr>
+                <MsgId>MSGID123456788</MsgId>
+                <CreDtTm>2024-06-08T12:00:00</CreDtTm>
+                <NbOfTxs>1</NbOfTxs>
+                <CtrlSum>100.00</CtrlSum>
+                <InitgPty>
+                    <Nm>Initiating Party</Nm>
+                </InitgPty>
+            </GrpHdr>
+            <PmtInf>
+                <PmtInfId>PMTINFID123456789</PmtInfId>
+                <PmtMtd>TRF</PmtMtd>
+                <NbOfTxs>1</NbOfTxs>
+                <CtrlSum>100.00</CtrlSum>
+                <Dbtr>
+                    <Nm>Debtor Name</Nm>
+                    <Id>
+                        <OrgId>
+                            <AnyBIC>DEBTORBI</AnyBIC>
+                        </OrgId>
+                    </Id>
+                </Dbtr>
+                <DbtrAcct>
+                    <Id>
+                        <IBAN>DE21500105170123456789</IBAN>
+                    </Id>
+                </DbtrAcct>
+                <CdtTrfTx>
+                    <Cdtr>
+                        <Nm>AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN</Nm>
+                        <Id>
+                            <OrgId>
+                                <AnyBIC>CREDITOR</AnyBIC>
+                            </OrgId>
+                        </Id>
+                    </Cdtr>
+                    <CdtrAcct>
+                        <Id>
+                            <IBAN>CR89370400440532013000</IBAN>
+                        </Id>
+                    </CdtrAcct>
+                    <Amt>
+                        <InstdAmt Ccy="EUR">100.00</InstdAmt>
+                    </Amt>
+                </CdtTrfTx>
+            </PmtInf>
+        </CdtrPmtActvtnReq>
+    </Document>
+</Body>
+    ]]></Data>
+</Message>

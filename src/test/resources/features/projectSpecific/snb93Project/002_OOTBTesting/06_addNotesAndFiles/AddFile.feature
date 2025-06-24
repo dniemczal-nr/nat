@@ -20,10 +20,15 @@ Feature:  OOTB - Notes and Files - Add and delete files
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
     And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "W%" on all alerts page
+#    And I reset result view on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value  |
+      | Alert ID        | W%     |
+      | Active/Inactive | Active |
+      | Status          | New    |
+#    And I am searching for alert with ID "W%" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
+#    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I click element by id: "WLM_AttachedFiles_EimInt_v46tab"
@@ -38,12 +43,12 @@ Feature:  OOTB - Notes and Files - Add and delete files
       | Test Comment For Adding File |
 
     Examples:
-      | user                      | Domain                |
-      | aml_investigator          | AML                   |
-      | aml_supervisor            | AML                   |
-      | payment_ops_investigator  | Payment Operations    |
-      | payment_ops_supervisor    | Payment Operations    |
-      | compliance_investigator   | Compliance            |
-      | compliance_supervisor     | Compliance            |
-      | ssu_investigator          | SSU                   |
-      | ssu_supervisor            | SSU                   |
+      | user                     | Domain             |
+      | aml_investigator         | AML                |
+      | aml_supervisor           | AML                |
+      | payment_ops_investigator | Payment Operations |
+      | payment_ops_supervisor   | Payment Operations |
+      | compliance_investigator  | Compliance         |
+      | compliance_supervisor    | Compliance         |
+      | ssu_investigator         | SSU                |
+      | ssu_supervisor           | SSU                |

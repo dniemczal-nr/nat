@@ -21,19 +21,23 @@ Feature: SSSMP1VUIO-1408-Ensure Pacs009 search criteria are added and mapped cor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
+#    And I change search view to "Watch List Manager" on All Alerts Page
     And I wait here for: "2" seconds
-    And I enter value: "PACS00900108" to text field: "SNB_TXN_REF_20"
-    And I enter value: "25/10/2023" to text field: "SNB_VALUE_DATE_FROM"
-    And I enter value: "1000" to text field with Id: "SNB_WLM_AlertsSearch__SNB_WLM_Txn_Amount__FROM"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                           | value                  |
+      | Transaction Reference 20        | PACS00900108           |
+      | Active/Inactive                 | Active                 |
+      | Status                          | New                    |
+      | Date From                       | 02/10/2023             |
+      | Amount Between                  | 1000                   |
+      | Requester Account Number - IBAN | DE89370400440532013000 |
+      | Receiver Account Number - IBAN  | GB29NWBK60161331926819 |
+      | Requester Name                  | Debtor Bank Name       |
+      | Receiver Name                   | Creditor Bank Name     |
+      | Sender BIC                      | DEBTBICX               |
+      | Receiver BIC                    | CREDTICX               |
+      | Alert ID                        | W%                     |
     And I select value: "EUR – Euro Currency" from dropdown list with name: "AT_TXN_CURRENCY"
-    And I enter value: "DE89370400440532013000" to text field: "SNB_REQUESTER_ACCOUNT"
-    And I enter value: "GB29NWBK60161331926819" to text field: "SNB_RECEIVER_ACCOUNT"
-    And I enter value: "Debtor Bank Name" to text field: "SNB_REQUESTER_NAME"
-    And I enter value: "Creditor Bank Name" to text field: "SNB_RECEIVER_NAME"
-    And I enter value: "DEBTBICX" to text field: "AT_TXN_SENDER_BIC"
-    And I enter value: "CREDTICX" to text field: "AT_TXN_RECEIVER_BIC"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PACS009_MAP_00108" value
     And I filter results by "Status" column with "New" value
@@ -71,18 +75,21 @@ Feature: SSSMP1VUIO-1408-Ensure Pacs009 search criteria are added and mapped cor
     #Check search criteria fields
     And I maximise SEARCH MY ALERTS section
     #SNB Attributes CHECK
-    And I enter value: "PACS00900108" to text field: "SNB_TXN_REF_20"
-    And I enter value: "25/10/2023" to text field: "SNB_VALUE_DATE_FROM"
-    And I enter value: "1000" to text field with Id: "SNB_WLM_AlertsSearch__SNB_WLM_Txn_Amount__FROM"
-    And I select value: "EUR – Euro Currency" from dropdown list with name: "AT_TXN_CURRENCY"
-    And I enter value: "DE89370400440532013000" to text field: "SNB_REQUESTER_ACCOUNT"
-    And I enter value: "GB29NWBK60161331926819" to text field: "SNB_RECEIVER_ACCOUNT"
-    And I enter value: "Debtor Bank Name" to text field: "SNB_REQUESTER_NAME"
-    And I enter value: "Creditor Bank Name" to text field: "SNB_RECEIVER_NAME"
-    And I enter value: "DEBTBICX" to text field: "AT_TXN_SENDER_BIC"
-    And I enter value: "CREDTICX" to text field: "AT_TXN_RECEIVER_BIC"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
+    And I am providing and submitting a search criteria on My Alerts:
+      | field                           | value                  |
+      | Transaction Reference 20        | PACS00900108           |
+      | Active/Inactive                 | Active                 |
+      | Status                          | New                    |
+      | Date From                       | 02/10/2023             |
+      | Amount Between                  | 1000                   |
+      | Requester Account Number - IBAN | DE89370400440532013000 |
+      | Receiver Account Number - IBAN  | GB29NWBK60161331926819 |
+      | Requester Name                  | Debtor Bank Name       |
+      | Receiver Name                   | Creditor Bank Name     |
+      | Sender BIC                      | DEBTBICX               |
+      | Receiver BIC                    | CREDTICX               |
+      | Alert ID                        | W%                     |
+#    And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PACS009_MAP_00108" value
     And I assert that I can see any element with text "SNB Attributes"
     And I assert that I can see any element with the following texts

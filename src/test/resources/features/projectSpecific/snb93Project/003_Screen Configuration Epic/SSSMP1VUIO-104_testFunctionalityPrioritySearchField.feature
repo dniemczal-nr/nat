@@ -17,11 +17,11 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value               |
-      | Date From       | 01/05/2009          |
-      | Active/Inactive | Active              |
-      | Status          | New                 |
-      | Priority?       | Yes                 |
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+      | Priority?       | Yes        |
     And I assert that no Validation Error message is visible on All Alerts Page
     And I logout
     #Check My Alerts page
@@ -30,16 +30,16 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click element by id: "outerSectionSNB_WLM_MyAlertsSearch"
     And I am providing and submitting a search criteria on My Alerts:
-      | field           | value               |
-      | Date From       | 01/05/2009          |
-      | Active/Inactive | Active              |
-      | Status          | New                 |
-      | Priority?       | No                 |
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+      | Priority?       | No         |
     And I assert that no Validation Error message is visible on All Alerts Page
 
     Examples:
-      | users                  |
-      | admin                  |
+      | users |
+      | admin |
 
 
   Scenario Outline: Test visibility of Priority pop up save button on Rejected status.
@@ -47,14 +47,14 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value               |
-      | Date From       | 01/05/2009          |
-      | Active/Inactive | Active              |
-      | Status          | New                 |
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+      | Data source     | SarieMX    |
     And I filter results by following criteria
       | column        | value              |
       | Type/Sub-Type | Payment Operations |
-      | Data source   | SarieMX           |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute Assign action
     And I select key action type: "Assign"
@@ -95,14 +95,14 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value               |
-      | Date From       | 01/05/2009          |
-      | Active/Inactive | Active              |
-      | Status          | New                 |
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+      | Data Source     | SarieMX    |
     And I filter results by following criteria
       | column        | value              |
       | Type/Sub-Type | Payment Operations |
-      | Data source   | SarieMX           |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute Assign action
     And I select key action type: "Assign"

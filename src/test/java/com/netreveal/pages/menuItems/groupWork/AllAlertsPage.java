@@ -669,13 +669,25 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void changeSearchView(String view) {
-        waits.waitForElementToBeClickableAndClick(chooseViewDropdown);
+        // Simple waiter: wait up to 10 seconds for the dropdown to be visible
+        int timeout = 10;
+        int waited = 0;
+        while (waited < timeout && !chooseViewDropdown.isDisplayed()) {
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            waited += 0.5;
+        }
+        chooseViewDropdown.click();
+
         if (view.equals("Generic")) {
-            waits.waitForElementToBeClickableAndClick(selectGenericViewButton);
+            selectGenericViewButton.click();
         } else if (view.equals("Watch List Manager")) {
-            waits.waitForElementToBeClickableAndClick(selectWatchListManagerViewButton);
+            selectWatchListManagerViewButton.click();
         } else if (view.equals("Insurance")) {
-            waits.waitForElementToBeClickableAndClick(selectInsuranceViewButton);
+            selectInsuranceViewButton.click();
         } else {
             logger.error("FAIL  {}", "There is no such view to choose");
         }
@@ -1132,7 +1144,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void searchRememberedAlert() {
         resetResultView();
         clearButton.click();
-        waits.waitForElementVisibility(searchAlertId);
+        waits.waitForElementVisibility(searchAlertId, 10);
         searchAlertId.clear();
         searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
     }

@@ -589,7 +589,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click button with label: \"([^\"]*)\"$")
     public void iClickButtonWithLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
-        waits.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath), 10);
         try {
             driver.findElement(By.xpath(xpath)).click();
             driver.switchTo();
@@ -1678,11 +1678,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I maximise SEARCH MY ALERTS section$")
-    public void iMaximiseSection2() throws Throwable {
+    public void iMaximiseSearchMyAlertsSection() throws Throwable {
         String xpath = "//*[@id=\"outerSectionSNB_WLM_MyAlertsSearch\"]/div[1]/span";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
+
+        String[] panelIds = {
+                "WLM_AlertsSearch_LinkedTo_Static",
+                "WLM_AlertsSearch_SupplementaryAttr_Static"
+        };
+        for (String panelId : panelIds) {
+            By expandButton = By.id(panelId);
+            waits.waitForElementVisibility(expandButton);
+            WebElement button = driver.findElement(expandButton);
+            if (button.getAttribute("class").contains("collapsed")) {
+                button.click();
+                iWaitForProcessingEnd();
+            }
+        }
     }
 
     @When("^I see following columns in section$")

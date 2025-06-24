@@ -17,12 +17,13 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"
     And I am providing and submitting a search criteria on Query Team Alerts:
-      | field                           | value         |
-      | Date From                       | 01/05/2009    |
-      | Active/Inactive                 | Active        |
-      | Information Requested?          | No            |
+      | field                  | value      |
+      | Date From              | 01/05/2009 |
+      | Active/Inactive        | Active     |
+      | Information Requested? | No         |
+      | Status                 | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Status" column with "New" value
+#    And I filter results by "Status" column with "New" value
     And I open first Alert on Query Team Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
@@ -77,12 +78,13 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"
     And I am providing and submitting a search criteria on Query Team Alerts:
-      | field                           | value         |
-      | Date From                       | 01/05/2009    |
-      | Active/Inactive                 | Active        |
-      | Information Requested?          | No            |
+      | field                  | value      |
+      | Date From              | 01/05/2009 |
+      | Active/Inactive        | Active     |
+      | Information Requested? | No         |
+      | Status                 | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Status" column with "New" value
+#    And I filter results by "Status" column with "New" value
     And I open first Alert on Query Team Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
@@ -137,12 +139,13 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"
     And I am providing and submitting a search criteria on Query Team Alerts:
-      | field                           | value         |
-      | Date From                       | 01/05/2009    |
-      | Active/Inactive                 | Active        |
-      | Information Requested?          | No            |
+      | field                  | value      |
+      | Date From              | 01/05/2009 |
+      | Active/Inactive        | Active     |
+      | Information Requested? | No         |
+      | Status                 | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Status" column with "New" value
+#    And I filter results by "Status" column with "New" value
     And I open first Alert on Query Team Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
@@ -245,10 +248,10 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I assert that I can see any element with text "Follow-up?"
     And I click element by id: "popup_null__SNB_WLM_AlertDetails_FollowUpFlag__SNB_WLM_FollowUp_Popup"
     And I assert that I can see any element with the following texts
-      | Follow-up             |
-      | Comment               |
+      | Follow-up |
+      | Comment   |
     And I see following values in dropdown field
-      | VALUE | DROPDOWN FIELD NAME            |
-      | Yes   | SNB_FOLLOW_UP_FLAG             |
-      | No    | SNB_FOLLOW_UP_FLAG             |
+      | VALUE | DROPDOWN FIELD NAME |
+      | Yes   | SNB_FOLLOW_UP_FLAG  |
+      | No    | SNB_FOLLOW_UP_FLAG  |
     And I click CLOSE button

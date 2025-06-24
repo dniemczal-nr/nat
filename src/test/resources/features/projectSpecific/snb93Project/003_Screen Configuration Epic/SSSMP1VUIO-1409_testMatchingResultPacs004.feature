@@ -21,13 +21,20 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I wait here for: "2" seconds
-    And I enter value: "PACS00400111" to text field: "SNB_TXN_REF_20"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
+#    And I change search view to "Watch List Manager" on All Alerts Page
+#    And I wait here for: "2" seconds
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                    | value        |
+      | Alert ID                 | W%           |
+      | Transaction Reference 20 | PACS00400111 |
+      | Active/Inactive          | Active       |
+      | Status                   | New          |
+      | Alert ID                 | W%           |
+#    And I enter value: "PACS00400111" to text field: "SNB_TXN_REF_20"
+#    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
+#    And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PACS004_MAP_00111" value
-    And I filter results by "Status" column with "New" value
+#    And I filter results by "Status" column with "New" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     #SNB Attributes CHECK
     #SNB Attributes in Matching Alerts section CHECK
@@ -64,9 +71,16 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
     #Check search criteria fields
     And I maximise SEARCH MY ALERTS section
     #SNB Attributes CHECK
-    And I enter value: "PACS00400111" to text field: "SNB_TXN_REF_20"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
+    And I am providing and submitting a search criteria on My Alerts:
+      | Transaction Reference 20 | PACS00400111       |
+      | Requester Name           | Debtor Bank Name   |
+      | Receiver Name            | Creditor Bank Name |
+      | Sender BIC               | DEBTBICX           |
+      | Receiver BIC             | CREDTICX           |
+      | ALert ID                 | W%                 |
+#    And I enter value: "PACS00400111" to text field: "SNB_TXN_REF_20"
+#    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
+#    And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PACS004_MAP_00111" value
     And I see value: "PACS00400111" in column: "Ref 20" in row: "1" in section name: "My Alerts"
     And I see value: "FIToFIPmtRtr" in column: "Message Type" in row: "1" in section name: "My Alerts"

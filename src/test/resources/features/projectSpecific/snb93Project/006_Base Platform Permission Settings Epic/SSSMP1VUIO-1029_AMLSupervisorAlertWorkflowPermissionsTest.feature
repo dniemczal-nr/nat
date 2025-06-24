@@ -17,7 +17,7 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
     #Assign Action
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
+#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value               |
       | Date From       | 01/05/2009          |
@@ -34,7 +34,7 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
     #Reqest Release Action
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
+#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value               |
       | Date From       | 01/05/2009          |
@@ -57,7 +57,7 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
     #Request Reject Action
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
+#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value               |
       | Date From       | 01/05/2009          |
@@ -84,7 +84,7 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
     #Check if Request Information, Request Reject, Request Release actions are not available in Under Investigation
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
+#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value               |
       | Date From       | 01/05/2009          |
@@ -100,7 +100,7 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
     #Check if Reject is available in Reject Requested
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
+#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value                  |
       | Date From       | 01/05/2009             |
@@ -114,7 +114,7 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
     #Check if Release is available in Release Requested
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
+#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value                   |
       | Date From       | 01/05/2009              |
