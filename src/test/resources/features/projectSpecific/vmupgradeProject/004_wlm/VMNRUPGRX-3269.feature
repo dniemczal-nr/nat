@@ -26,7 +26,6 @@ Feature: [VMNRUPGRX-3269] - WLM Full Customer List vs. Delta Watchlist Screening
     And I select value: "Subjects VM" from multi-choice dropdown list with name: "DATA_SOURCE_ID"
     And I enter current date value to text field with id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batch_StartDate_EimInt__FROM"
     And I click button with label: "Submit"
-    #And I click first link on table with id: "WLM_ActiveWLMBatches_EimInt_interactiveListTable"
     And I click on element with XPath: "//a[starts-with(@title, 'Batch name:')]"
     Then The remembered customer exists in the table with id "WLM_CustomerBatch_MatchResult_ListAlert_EimInt_interactiveListTable"
 
