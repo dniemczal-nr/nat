@@ -5,6 +5,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.MyAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -126,7 +127,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
     private WebElement activeFlag;
 
-    @FindBy(xpath = "//div[contains(@id,'Status_tokenised_dropdown')]//input[contains(@class,'chosen-search-input')]")
+    @FindBy(id = "WLM_MyAlertsSearch_Status_tokenised_dropdown_SNB_WLM_MyAlertsSearch")
     private WebElement alertStatus;
 
     @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_AssignedTo')]")
@@ -431,9 +432,12 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                         assignedByField.sendKeys(value);
                         break;
                     case "Status":
+                        expandSearchMyAlertsSection();
                         waits.waitForElementVisibility(alertStatus);
-                        alertStatus.clear();
-                        alertStatus.sendKeys(value);
+                        WebElement input = alertStatus.findElement(By.cssSelector(".chosen-choices input.chosen-search-input"));
+                        input.clear();
+                        input.click();
+                        input.sendKeys(value + Keys.ENTER);
                         break;
                     case "Type/Sub-Type":
                         waits.waitForElementVisibility(typeSubTypeDropDown);

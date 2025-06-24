@@ -23,16 +23,17 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
       | Status          | New        |
       | Priority?       | Yes        |
     And I assert that no Validation Error message is visible on All Alerts Page
-    And I logout
+    And I am logging out
     #Check My Alerts page
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I click element by id: "outerSectionSNB_WLM_MyAlertsSearch"
+    And I maximise SEARCH MY ALERTS section
+#    And I click element by id: "outerSectionSNB_WLM_MyAlertsSearch"
     And I am providing and submitting a search criteria on My Alerts:
       | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Active/Inactive | Active     |
+#      | Date From       | 01/05/2009 |
+#      | Active/Inactive | Active     |
       | Status          | New        |
       | Priority?       | No         |
     And I assert that no Validation Error message is visible on All Alerts Page
@@ -51,7 +52,7 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
       | Status          | New        |
-      | Data source     | SarieMX    |
+      | Data Source     | SarieMX    |
     And I filter results by following criteria
       | column        | value              |
       | Type/Sub-Type | Payment Operations |

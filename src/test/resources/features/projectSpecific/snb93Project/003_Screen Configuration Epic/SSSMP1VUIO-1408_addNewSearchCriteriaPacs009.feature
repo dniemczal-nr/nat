@@ -78,7 +78,6 @@ Feature: SSSMP1VUIO-1408-Ensure Pacs009 search criteria are added and mapped cor
     And I am providing and submitting a search criteria on My Alerts:
       | field                           | value                  |
       | Transaction Reference 20        | PACS00900108           |
-      | Active/Inactive                 | Active                 |
       | Status                          | New                    |
       | Date From                       | 02/10/2023             |
       | Amount Between                  | 1000                   |
