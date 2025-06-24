@@ -286,7 +286,7 @@
      Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
      #Check second response after alert is Rejected
      And I wait here for: "5" seconds
-     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.2"
+     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
      And I save the response to file "testFiles/MxMessages/secondResponse.xml.out"
      And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/secondResponse.xml.out"
      Examples:
