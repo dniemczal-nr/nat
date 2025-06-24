@@ -110,7 +110,11 @@ public class CommonDataHolder {
     }
 
     public void appendToCustomers(String customerRow) {
-        this.customers += customerRow;
+        if (this.customers.isEmpty()) {
+            this.customers = customerRow;
+        } else {
+            this.customers += "\n" + customerRow;
+        }
     }
 
     public String getAccounts() {
