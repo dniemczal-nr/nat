@@ -1,0 +1,274 @@
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-32 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+
+@Background
+
+@snb_apps_93
+@SSSMP1VUIO-1107_X
+@snb_apps_93_1.1.0
+
+
+Feature: SSSMP1VUIO-1107- The Assign mass action button is not implemented
+
+  Background:
+    Given I open NetReveal Environment
+
+
+  Scenario Outline: Verify if Inactive Alerts with different domains cannot be actioned as a part of Mass Assign Action
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I reset result view on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value              |
+      | Date From       | 01/05/2009         |
+      | Active/Inactive | Inactive           |
+    And I wait for end of the processing
+    And I filter results by "Type/Sub-Type" column with "<domain>" value
+    And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
+      | <domain> |
+      | <domain> |
+    And I click button with label: "Assign"
+    And I assert that Error message "WRN5556 - You can only mass assign active alerts." is visible on Alert Details Page
+    Examples:
+      | users                   | domain |
+      | compliance_investigator | Compliance |
+      | compliance_supervisor   | Compliance |
+      | aml_investigator        | AML |
+      | aml_supervisor          | AML |
+      | payment_ops_investigator|Payment Operations |
+      | payment_ops_supervisor  |Payment Operations |
+      | ssu_investigator        | SSU |
+      | ssu_investigator        | SSU |
+
+  Scenario Outline: Verify if Alerts with different domains cannot be actioned as a part of Mass Assign Action
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I reset result view on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value              |
+      | Date From       | 01/05/2009         |
+      | Active/Inactive | Active             |
+    And I filter results by "Status" column with "<Status>" value
+    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+    And I wait here for: "5" seconds
+    And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
+      | <Status> |
+      | <Status> |
+    And I click button with label: "Assign"
+    And I assert that Error message "WRN5602 - Selected alerts are in different domains. Please select alerts from the same domain to proceed." is visible on Alert Details Page
+
+    Examples:
+      | users                   | RealtimeMsgID           | Status |
+      | compliance_investigator | BEAST_REST_TEST_DOMINIK | New    |
+      | compliance_supervisor   | BEAST_REST_TEST_DOMINIK | New    |
+
+  Scenario Outline: Verify if Alerts with the same domain With status New can be actioned as a part of Mass Assign Action from All Alerts screen and change status to Under Investigation.
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+    And I filter results by "Type/Sub-Type" column with "<domain>" value
+    And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
+      | <domain> |
+      | <domain> |
+    And I click button with label: "Assign"
+    And I select value: "<Group>" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Workflow completion success message is visible on Confirmation page
+    #And I am clearing search criteria on All Alerts Page
+    And I search remembered Alert number 1 on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+     #Check audit log
+    When I go to the the Audit Log on Alert Details Page
+    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus1>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    And I assert that following domain: "<domain>" is present on Alert Audit Log page
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert number 2 on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    #And I wait for end of the processing
+    Then I go to the the Audit Log on Alert Details Page
+    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus1>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    And I assert that following domain: "<domain>" is present on Alert Audit Log page
+
+    Examples:
+      | users                   | Action               | Comment          | AuditFromStatus1 | AuditToStatus1      | Reason                    | domain     | Group                         |
+      | compliance_investigator | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | Compliance | Compliance Investigator Group |
+      | compliance_supervisor   | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | Compliance | Compliance Supervisor Group   |
+      | aml_investigator        | Assign (Mass Action)   | Autotest Comment | New              | Under Investigation  | Alert Ready For Treatment | AML                   | AML Investigator Group        |
+      | aml_supervisor          | Assign (Mass Action)   | Autotest Comment | New              | Under Investigation  | Alert Ready For Treatment | AML                   | AML Supervisor Group          |
+      | payment_ops_investigator| Assign (Mass Action)   | Autotest Comment | New              | Under Investigation  | Alert Ready For Treatment | Payment Operations    | Payment Operations Investigator Group |
+      | payment_ops_supervisor  | Assign (Mass Action)   | Autotest Comment | New              | Under Investigation  | Alert Ready For Treatment | Payment Operations    | Payment Operations Supervisor Group |
+      | ssu_investigator        | Assign (Mass Action)   | Autotest Comment | New              | Under Investigation  | Alert Ready For Treatment | SSU                   | SSU Investigator Group |
+      | ssu_supervisor          | Assign (Mass Action)   | Autotest Comment | New              | Under Investigation  | Alert Ready For Treatment | SSU                   | SSU Supervisor Group   |
+
+  Scenario Outline: Verify if multiple Alerts with the same domain can be actioned as a part of Mass Assign Action from All Alerts screen.
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value               |
+      | Date From       | 01/05/2009          |
+      | Active/Inactive | Active              |
+      | Status          | Under Investigation |
+    And I filter results by "Type/Sub-Type" column with "<domain>" value
+    And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
+      | <domain> |
+      | <domain> |
+    And I click button with label: "Assign"
+    And I select value: "<Group>" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Workflow completion success message is visible on Confirmation page
+    And I search remembered Alert number 1 on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    #Check audit log
+    Then I go to the the Audit Log on Alert Details Page
+    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus1>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    And I assert that following domain: "<domain>" is present on Alert Audit Log page
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert number 2 on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    Then I go to the the Audit Log on Alert Details Page
+    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus1>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    And I assert that following domain: "<domain>" is present on Alert Audit Log page
+
+    Examples:
+      | users                   | Action               | Comment          | AuditFromStatus1 | AuditToStatus1      | Reason                    | domain     | Group                         |
+      | compliance_investigator | Assign (Mass Action) | Autotest Comment | Under Investigation   | Under Investigation | Alert Ready For Treatment | Compliance | Compliance Investigator Group |
+      | compliance_supervisor   | Assign (Mass Action) | Autotest Comment | Under Investigation   | Under Investigation | Alert Ready For Treatment | Compliance | Compliance Supervisor Group   |
+      | aml_investigator        | Assign (Mass Action)   | Autotest Comment | Under Investigation | Under Investigation  | Alert Ready For Treatment | AML  | AML Investigator Group   |
+      | aml_supervisor          | Assign (Mass Action)   | Autotest Comment | Under Investigation | Under Investigation  | Alert Ready For Treatment | AML  | AML Supervisor Group     |
+      | payment_ops_investigator| Assign (Mass Action)   | Autotest Comment | Under Investigation  | Under Investigation  | Alert Ready For Treatment | Payment Operations    | Payment Operations Investigator Group |
+      | payment_ops_supervisor  | Assign (Mass Action)   | Autotest Comment | Under Investigation  | Under Investigation  | Alert Ready For Treatment | Payment Operations    | Payment Operations Supervisor Group |
+      | ssu_investigator        | Assign (Mass Action)   | Autotest Comment | Under Investigation  | Under Investigation  | Alert Ready For Treatment | SSU   | SSU Investigator Group |
+      | ssu_investigator        | Assign (Mass Action)   | Autotest Comment | Under Investigation  | Under Investigation  | Alert Ready For Treatment | SSU   | SSU Supervisor Group   |
+
+  Scenario Outline: Verify if Alerts with different domains cannot be actioned as a part of Mass Assign Action from My Active Alerts screen
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I reset result view on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value              |
+      | Date From       | 01/05/2009         |
+      | Active/Inactive | Active             |
+    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+    And I filter results by "Status" column with "<Status>" value
+    And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
+      | <Status> |
+    And I click button with label: "Assign"
+    And I select value: "<Group>" from dropdown list with name: "GROUP_ID"
+    And I search and select for "<User>" user in "<Group>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Workflow completion success message is visible on Confirmation page
+    And I wait for end of the processing
+    #And I am on Main Menu
+    #And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value              |
+      | Date From       | 01/05/2009         |
+      | Active/Inactive | Active             |
+    And I filter results by "Status" column with "<Status>" value
+    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+    And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
+      | <Status> |
+    And I click button with label: "Assign"
+    And I select value: "<Group>" from dropdown list with name: "GROUP_ID"
+    And I search and select for "<User>" user in "<Group>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Workflow completion success message is visible on Confirmation page
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I maximise SEARCH MY ALERTS section
+    And I am providing and submitting a search criteria on My Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+    And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
+      | <Status2> |
+      | <Status2> |
+    And I click button with label: "Assign"
+    And I assert that Error message "WRN5602 - Selected alerts are in different domains. Please select alerts from the same domain to proceed." is visible on Alert Details Page
+
+    Examples:
+      | users                   |  Group                         | RealtimeMsgID           | Status | Status2 | User |
+      | compliance_investigator |  Compliance Investigator Group | BEAST_REST_TEST_DOMINIK | New    | Under Investigation | %compliance_investigator% |
+      | compliance_supervisor   |  Compliance Supervisor Group   | BEAST_REST_TEST_DOMINIK | New    | Under Investigation | %compliance_supervisor% |
+
+  Scenario Outline: Verify if My Active Alerts can be actioned as a part of Mass Assign Action from My Active Alerts screen
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I maximise SEARCH MY ALERTS section
+    And I am providing and submitting a search criteria on My Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+    And I filter results by "Status" column with "<Status>" value
+    And I filter results by "Type/Sub-Type" column with "<domain>" value
+    And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
+      | <domain> |
+      | <domain> |
+    And I click button with label: "Assign"
+    And I select value: "<Group>" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Workflow completion success message is visible on Confirmation page
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert number 1 on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    #Check audit log
+    When I go to the the Audit Log on Alert Details Page
+    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus1>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    And I assert that following domain: "<domain>" is present on Alert Audit Log page
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert number 2 on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    Then I go to the the Audit Log on Alert Details Page
+    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus1>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    And I assert that following domain: "<domain>" is present on Alert Audit Log page
+
+
+    Examples:
+      | users                   | Action               | Comment          | AuditFromStatus1     | AuditToStatus1      | Reason                    | domain     | Group                         |Status|
+      | compliance_investigator | Assign (Mass Action) | Autotest Comment | Under Investigation  | Under Investigation | Alert Ready For Treatment | Compliance | Compliance Investigator Group |Under Investigation |
+      | compliance_supervisor   | Assign (Mass Action) | Autotest Comment | Under Investigation  | Under Investigation | Alert Ready For Treatment | Compliance | Compliance Supervisor Group   |Under Investigation |
+      | aml_investigator        | Assign (Mass Action)   | Autotest Comment | Under Investigation | Under Investigation  | Alert Ready For Treatment | AML      | AML Investigator Group        |Under Investigation |
+      | aml_supervisor          | Assign (Mass Action)   | Autotest Comment | Under Investigation | Under Investigation  | Alert Ready For Treatment | AML      | AML Supervisor Group          |Under Investigation |
+      | payment_ops_investigator| Assign (Mass Action)   | Autotest Comment | Under Investigation | Under Investigation  | Alert Ready For Treatment | Payment Operations    | Payment Operations Investigator Group |Under Investigation |
+      | payment_ops_supervisor  | Assign (Mass Action)   | Autotest Comment | Under Investigation | Under Investigation  | Alert Ready For Treatment | Payment Operations    | Payment Operations Supervisor Group |Under Investigation |
+      | ssu_investigator        | Assign (Mass Action)   | Autotest Comment | Under Investigation | Under Investigation  | Alert Ready For Treatment | SSU                   | SSU Investigator Group |Under Investigation |
+      | ssu_supervisor          | Assign (Mass Action)   | Autotest Comment | Under Investigation | Under Investigation  | Alert Ready For Treatment | SSU                   | SSU Supervisor Group   |Under Investigation |
