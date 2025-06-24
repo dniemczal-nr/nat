@@ -706,12 +706,10 @@ public class DatabaseDataHandler {
         for (String[] dataRow : data) {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
-            String txnId = "%" + scenarioName + "%" + scenarioVariant + "%";
-            String condition = String.format("v.source_txn_unique_id like '%s' and TO_CHAR(tt.last_updated_timestamp, "
-                        + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", txnId,
-                    getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
-            int numberOfTransactions = getNumberOfRowsInTable("v_sm_transactions v join transaction_type tt "
-                    + "on tt.txn_type_code =v.txn_source_type_code", condition);
+            String txnId = "%" + scenarioName + "%" + scenarioVariant + "%" + "-" + scenarioDataContainer
+                    .getValue("iterationNumber");
+            String condition = String.format("source_txn_unique_id like '%s'", txnId);
+            int numberOfTransactions = getNumberOfRowsInTable("v_sm_transactions", condition);
             String[] errorMessage = new String[] {
                     scenarioName,
                     scenarioVariant,
