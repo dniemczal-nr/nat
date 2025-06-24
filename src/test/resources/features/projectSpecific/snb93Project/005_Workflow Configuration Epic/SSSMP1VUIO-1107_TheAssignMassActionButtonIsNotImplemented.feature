@@ -5,6 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-1107_X
 @snb_apps_93_1.1.0
+@snb_apps_93_005
 
 
 Feature: SSSMP1VUIO-1107- The Assign mass action button is not implemented
