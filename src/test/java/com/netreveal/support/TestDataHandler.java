@@ -334,6 +334,7 @@ public class TestDataHandler {
         } catch (IOException ex) {
             throw new RuntimeException(ex.getMessage());
         }
+        System.out.println(fullPath);
     }
 
     public void createNewLocalDirectory(String localPath, String directoryName) {

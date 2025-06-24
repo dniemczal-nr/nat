@@ -130,7 +130,7 @@ public class Constants {
     public static final String sScreenshotsFolderPath = "/errorsScreenshots";
     public static final String sWatchlistTestFilesPath = "/watchlist/worldcheck";
     public static final String sTemporaryDataFolderPath = "/temporaryData";
-    public static final String sCustomerTemplateBatch = "20160531000000|CUST-IET-ID-20160531-C6|VMUK|CUST-REF-IET-ID-20160531-C6||||||PARDAZAN SYSTEM NAMAD ARMAN|PARDAZAN SYSTEM NAMAD ARMAN|||||||||||Sa'di St., Manoucohehri St., Goodarzi Alley, Building No. 11, Alborz, Third Floor, No. 9||||IR|IR|IR||||||||||||P|A||||||||||||||||||||||||||||WORLDCHECK USER ID: 3734879; WC CAT: CORPORATE|||||||||||||RETAIL|||||||||||||||||||||||||||||||||||\n";
+    public static final String sCustomerTemplateBatch = "20170104000000^]CUST-IET-ID-20170104-C1^]VMUK^]CUST-REF-IET-ID-20170104-C1^]^]^]^]^]^]HIRBOD CO^]HIRBOD CO^]^]^]^]^]^]^]^]^]^]^]Islamic Republic of Iran^]^]^]^]IR^]IR^]IR^]^]^]^]^]^]^]^]^]^]^]^]C^]A^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]WORLDCHECK USER ID: 1505412; WC CAT: CORPORATE^]^]^]^]^]^]^]^]^]^]^]^]^]RETAIL^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]^]";
     public static final String sMqPort = "mqPort";
     public static final String sWlmImiCibOutputOneQueueName = "wlmImiCibOutputOneQueueName";
     public static final String sWlmHoOutputOneQueueName = "wlmHoOutputOneQueueName";
