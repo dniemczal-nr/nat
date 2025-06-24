@@ -327,10 +327,13 @@ public class TestDataHandler {
 
     public void createNewTextFile(String outputFilePath, String outputFileName, String content) {
         String fullPath = outputFilePath + "/" + outputFileName;
-        try {
-            FileWriter myWriter = new FileWriter(fullPath);
-            myWriter.write(content);
-            myWriter.close();
+        try (BufferedWriter myWriter = new BufferedWriter(new FileWriter(fullPath))) {
+            // Split on any kind of linebreak (\n, \r\n, etc.)
+            String[] rows = content.split("\\n");
+            for (String row : rows) {
+                myWriter.write(row);
+                myWriter.newLine();
+            }
         } catch (IOException ex) {
             throw new RuntimeException(ex.getMessage());
         }
