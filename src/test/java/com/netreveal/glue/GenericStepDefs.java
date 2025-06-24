@@ -3165,4 +3165,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
     }
+
+    @Then("I get the Alert ID from the second Alert on the All Alerts Page")
+    public void getAlertIdFromSecondAlert() {
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        By processingTableLocator = By.xpath(".//div[contains(@class, 'dataTables_processing')]");
+        By secondNotLockedAlertLocator = By.xpath("(//td[contains(@class,'ALERT_IDENTIFIER')][not(preceding-sibling::td[@class=' ROW_LOCK']/img)]//a)[2]");
+
+        WebDriverWait wait = new WebDriverWait(driver, 5);  // Adjust the timeout as needed
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(processingTableLocator));
+
+        WebElement secondNotLockedAlert = wait.until(ExpectedConditions.visibilityOfElementLocated(secondNotLockedAlertLocator));
+        String alertId = secondNotLockedAlert.getText();
+
+        scenarioDataContainer.putValue("alertId2", alertId);
+    }
 }
