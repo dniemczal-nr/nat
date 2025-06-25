@@ -3180,4 +3180,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         scenarioDataContainer.putValue("alertId2", alertId);
     }
+
+    @Then("^I ensure the checkbox with id \"([^\"]*)\" is deselected$")
+    public void iEnsureCheckboxWithIdIsDeselected(String checkboxId) throws Throwable {
+        waits.waitForElementVisibility(By.id(checkboxId));
+        WebElement checkbox = driver.findElement(By.id(checkboxId));
+        if (checkbox.isSelected()) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+        }
+    }
 }
