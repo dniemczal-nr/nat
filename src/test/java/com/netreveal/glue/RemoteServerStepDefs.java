@@ -103,8 +103,10 @@ public class RemoteServerStepDefs {
         if (fileName.contains("remembered:")) {
             fileName = scenarioDataContainer.getValue(fileName.replace("remembered:", ""));
         }
-        String sourceFullPath = testDataHandler.getSpecifiedTestFilesLocalPath(localSource) + File.separator + fileName;
+        String localPath = testDataHandler.getSpecifiedTestFilesLocalPath(localSource);
+        String sourceFullPath = (localPath != null ? localPath + File.separator + fileName : null);
         String destinationPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDestination);
+        System.out.println("Putting file: " + sourceFullPath + " to remote path: " + destinationPath);
         remoteServerOperations.putFileInRemoteDirectory(sourceFullPath, destinationPath);
     }
 

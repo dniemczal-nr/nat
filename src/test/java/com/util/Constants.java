@@ -105,6 +105,8 @@ public class Constants {
     public static final String sTestDataFolderPath = "./testFiles";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
     public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";
+    public static final String sTemplatesFolderPath = "./testFiles/templates";
+
 
     //CROSS ENVIRONMENT DATA
     public static final String sGroupsTestFilesFolderPath = sTestDataFolderPath + "/userGroups";

@@ -46,18 +46,18 @@ Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users 
     And I enter value: "1" to text field with Id: "VMWLM_SimplyOutcomeAndReasonforPEP__VMWLM_Outcome_Comment__0"
     And I click on checkbox with id: "checkbox_VMWLM_SimplyOutcomeAndReasonforPEP__WLM_AddToExclusionList__0"
     And I click button with label: "Save"
-    Then I should see error message: "VMWLM001 - You must enter a minimum of 2 characters in the Comment field to proceed"
+    Then I should see message: "VMWLM001 - You must enter a minimum of 2 characters in the Comment field to proceed"
     #Case 2
     When I select outcome value: "False Match" from dropdown list with id: "VMWLM_SimplyOutcomeAndReasonforPEP__REASON_OUTCOME_ID__0"
     And I enter value: "1" to text field with Id: "VMWLM_SimplyOutcomeAndReasonforPEP__VMWLM_Outcome_Comment__0"
     And I click button with label: "Save"
-    Then I should see error message: "VMWLM001 - You must enter a minimum of 2 characters in the Comment field to proceed"
+    Then I should see message: "VMWLM001 - You must enter a minimum of 2 characters in the Comment field to proceed"
     #Case 3:
     And I select outcome value: "False Match" from dropdown list with id: "VMWLM_SimplyOutcomeAndReasonforPEP__REASON_OUTCOME_ID__0"
     And I enter value: "12" to text field with Id: "VMWLM_SimplyOutcomeAndReasonforPEP__VMWLM_Outcome_Comment__0"
     And I click on checkbox with id: "checkbox_VMWLM_SimplyOutcomeAndReasonforPEP__WLM_AddToExclusionList__0"
     And I click button with label: "Save"
-    Then I should see error message: "CFG-20009 - Workflow action completed."
+    Then I should see message: "CFG-20009 - Workflow action completed."
 
     Examples:
       | user  |

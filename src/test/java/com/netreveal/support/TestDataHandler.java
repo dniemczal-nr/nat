@@ -2229,6 +2229,8 @@ public class TestDataHandler {
                 return Config.getTemporaryDataFolderPath();
             case "Insurance AML Detection":
                 return Config.getInsuranceAmlDetectionFilesPath();
+            case "Templates":
+                return Config.getTemplatesFilesPath();
             default:
                 return null;
         }

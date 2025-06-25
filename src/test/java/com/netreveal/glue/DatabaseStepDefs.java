@@ -363,4 +363,14 @@ public class DatabaseStepDefs {
             throw new AssertionError(String.format("Customer %s not found in UI table with id %s", customerId, tableId));
         }
     }
+
+    @Then("^I execute the following query and assert data exists in the database$")
+    public void assertDataExistsInDatabaseWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        List<Map<String, String>> results = databaseDataHandler.executeSelectStatementAndGetAllRows(query);
+        logger.info("Number of rows returned: " + (results != null ? results.size() : 0));
+        if (results == null || results.isEmpty()) {
+            throw new AssertionError("No data found in the database for the given query: " + query);
+        }
+    }
 }
