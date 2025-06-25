@@ -71,6 +71,7 @@ Feature: SSSMP1VUIO-1412-Ensure Pain 001 search criteria are added and mapped co
     And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
     And I maximise SEARCH MY ALERTS section
+    And I am providing and submitting a search criteria on My Alerts:
     #SNB Attributes CHECK
       | field                           | value                                                                                                          |
       | Transaction Reference 20        | PAIN00100109                                                                                                   |
