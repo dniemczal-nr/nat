@@ -73,7 +73,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//input[contains(@name,'CREATION_TIMESTAMP_FROM')]")
     private WebElement createdBetweenFrom;
 
-    @FindBy(xpath = "//input[contains(@name,'SNB_WLM_MyAlertsSearch__SNB_INFORMATION_REQUESTED_FLAG')]")
+    @FindBy(xpath = "//select[contains(@name,'SNB_INFORMATION_REQUESTED_FLAG')]")
     private WebElement informationRequested;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
@@ -484,7 +484,14 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                         break;
                     case "Information Requested?":
                         waits.waitForElementVisibility(informationRequested);
-                        utils.chooseValueFromSelectDropdown(informationRequested, value);
+                        Select infoRequestedSelect = new Select(informationRequested);
+                        if ("Yes".equalsIgnoreCase(value)) {
+                            infoRequestedSelect.selectByValue("Y");
+                        } else if ("No".equalsIgnoreCase(value)) {
+                            infoRequestedSelect.selectByValue("N");
+                        } else {
+                            infoRequestedSelect.selectByValue("");
+                        }
                         break;
                     case "Follow-up":
                         waits.waitForElementVisibility(followUp);
