@@ -2625,4 +2625,11 @@ public class GroupWorkStepDefs {
         TransactionWorklistPage transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         transactionWorklistPage.getFirstAvailableTransactionId();
     }
+
+    @When("^I should see \"(.*)\" in the \"(.*)\" column$")
+    public void iShouldSeeValueInColumn(String expectedValue, String columnName) {
+        Utils utils = new Utils();
+        boolean isPresent = utils.isColumnValuePresent(columnName, expectedValue);
+        Assert.assertTrue(isPresent, "Expected to find value '" + expectedValue + "' in column '" + columnName + "', but did not.");
+    }
 }
