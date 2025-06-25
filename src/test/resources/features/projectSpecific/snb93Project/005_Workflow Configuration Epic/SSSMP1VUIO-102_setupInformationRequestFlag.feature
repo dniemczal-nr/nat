@@ -53,6 +53,7 @@ Feature: SSSMP1VUIO-102 Setup Information Request Flag
       | Alert ID               | remembered |
       | Information Requested? | Yes        |
     Then I select the first available alert on My Alerts Page
+
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
 #    And I change search view to "Watch List Manager" on All Alerts Page

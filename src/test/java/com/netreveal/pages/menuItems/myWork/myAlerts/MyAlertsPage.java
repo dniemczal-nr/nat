@@ -364,7 +364,9 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void selectFirstAvailableAlert() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+        waits.waitForElementInvisibility(processingField);
+        waits.waitForElementToBeClickable(firstAvailableAlert);
+        firstAvailableAlert.click();
     }
 
     public void maximiseSearchWindow() {
