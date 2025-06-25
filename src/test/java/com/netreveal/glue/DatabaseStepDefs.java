@@ -285,4 +285,92 @@ public class DatabaseStepDefs {
         logger.info("Customer ID: " + customerId);
     }
 
+    @When("^I execute the following query and get list of Alert Type Codes$")
+    public void getAlertTypeCodeListWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        List<String> alertTypeCodes = databaseDataHandler.executeSelectStatementAndGetColumnAsList(query, "ALERTTYPE_CODE");
+        CommonDataHolder.getInstance().setAlertTypeCodeList(alertTypeCodes);
+        logger.info("Alert Type Codes: " + alertTypeCodes);
+    }
+
+    @Then("I assert that I can see all database values in the table with id {string}")
+    public void iAssertThatICanSeeAllDatabaseValuesOnFront(String tableId) {
+        List<String> dbValues = CommonDataHolder.getInstance().getAlertTypeCodeList();
+        if (dbValues == null) {
+            throw new IllegalStateException("Alert Type Codes list is null. Ensure the DB query step was executed.");
+        }
+
+        // Fetch and normalize UI values (remove leading/trailing quotes)
+        List<String> rawUiValues = utils.getValuesFromTable(tableId);
+        List<String> uiValues = rawUiValues.stream()
+                .map(s -> s == null ? null : s.replaceAll("^\"|\"$", ""))
+                .collect(java.util.stream.Collectors.toList());
+
+        // Normalize DB values as well
+        List<String> normalizedDbValues = dbValues.stream()
+                .map(s -> s == null ? null : s.replaceAll("^\"|\"$", ""))
+                .collect(java.util.stream.Collectors.toList());
+
+        logger.info("DB values: {}", normalizedDbValues);
+        logger.info("UI values: {}", uiValues);
+
+        // Log differences
+        List<String> missingInUI = new java.util.ArrayList<>(normalizedDbValues);
+        missingInUI.removeAll(uiValues);
+        if (!missingInUI.isEmpty()) {
+            logger.warn("Values present in DB but missing in UI: {}", missingInUI);
+        }
+
+        List<String> extraInUI = new java.util.ArrayList<>(uiValues);
+        extraInUI.removeAll(normalizedDbValues);
+        if (!extraInUI.isEmpty()) {
+            logger.warn("Values present in UI but not in DB: {}", extraInUI);
+        }
+
+        // Assert all DB values are present in UI
+        for (String value : normalizedDbValues) {
+            boolean isPresent = uiValues.contains(value);
+            logger.info("Comparing value: '{}' in table with id: {} - Present: {}", value, tableId, isPresent);
+            assertThat(isPresent).isTrue();
+        }
+    }
+
+    @Then("^I execute the following query and get list of Alert Type Desc")
+    public void getAlertTypeDescListWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        List<String> alertTypeCodes = databaseDataHandler.executeSelectStatementAndGetColumnAsList(query, "ALERTTYPE_DESC");
+        logger.info("Values fetched from DB for ALERTTYPE_DESC: {}", alertTypeCodes);
+        CommonDataHolder.getInstance().setAlertTypeCodeList(alertTypeCodes);
+        logger.info("Alert Type Desc: {}", alertTypeCodes);
+    }
+
+    @Then("^I execute the following query and get list of Alert Is Active")
+    public void getAlertIsActiveListWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        List<String> alertTypeCodes = databaseDataHandler.executeSelectStatementAndGetColumnAsList(query, "IS_ACTIVE");
+        logger.info("Values fetched from DB for IS_ACTIVE: {}", alertTypeCodes);
+        CommonDataHolder.getInstance().setAlertTypeCodeList(alertTypeCodes);
+        logger.info("IS_ACTIVE: {}", alertTypeCodes);
+    }
+
+    @Then("^The remembered customer exists in the table with id \"([^\"]*)\"$")
+    public void theRememberedCustomerExistsInTableWithId(String tableId) {
+        String customerId = CommonDataHolder.getInstance().getCustomerId();
+        List<String> tableValues = utils.getValuesFromTable(tableId);
+        boolean isPresent = tableValues.contains(customerId);
+        logger.info("Checking if customer {} is present in table with id {}: {}", customerId, tableId, isPresent);
+        if (!isPresent) {
+            throw new AssertionError(String.format("Customer %s not found in UI table with id %s", customerId, tableId));
+        }
+    }
+
+    @Then("^I execute the following query and assert data exists in the database$")
+    public void assertDataExistsInDatabaseWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        List<Map<String, String>> results = databaseDataHandler.executeSelectStatementAndGetAllRows(query);
+        logger.info("Number of rows returned: " + (results != null ? results.size() : 0));
+        if (results == null || results.isEmpty()) {
+            throw new AssertionError("No data found in the database for the given query: " + query);
+        }
+    }
 }

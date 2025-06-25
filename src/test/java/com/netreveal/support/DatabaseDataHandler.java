@@ -497,6 +497,11 @@ public class DatabaseDataHandler {
         return netRevealDatabase.getSingleColumnValuesFromResultSet(col).get(0);
     }
 
+    public List<String> executeSelectStatementAndGetColumnAsList(String query, String col) {
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet(col);
+    }
+
     public void executeUpdateStatementAndCommit(String query) {
         String[] queries = new String[1];
         queries[0] = query;
@@ -562,5 +567,27 @@ public class DatabaseDataHandler {
         logger.info("is imported with errors: " + isImportedWithErrors);
         logger.info("is imported with errors: " + isImportedWithErrors);
         return isImportedWithErrors;
+    }
+
+    public List<Map<String, String>> executeSelectStatementAndGetAllRows(String query) {
+        netRevealDatabase.loadQueryResultSet(query);
+        ResultSet resultSet = netRevealDatabase.getQueryResultSet();
+        List<Map<String, String>> rows = new ArrayList<>();
+        try {
+            int columnCount = resultSet.getMetaData().getColumnCount();
+            while (resultSet.next()) {
+                Map<String, String> row = new HashMap<>();
+                for (int i = 1; i <= columnCount; i++) {
+                    String columnName = resultSet.getMetaData().getColumnName(i);
+                    String value = resultSet.getString(i);
+                    row.put(columnName, value);
+                }
+                rows.add(row);
+            }
+        } catch (SQLException e) {
+            logger.error("Error processing result set", e);
+            throw new RuntimeException(e);
+        }
+        return rows;
     }
 }

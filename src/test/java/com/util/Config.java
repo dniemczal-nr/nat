@@ -166,6 +166,10 @@ public class Config {
         return getEnvironmentFolderPath() + sInsuranceAmlDetectionFolderPath;
     }
 
+    public static String getTemplatesFilesPath() {
+        return sTemplatesFolderPath;
+    }
+
     public static String getSqlQueriesFolderPath() {
         return sSqlQueriesFolderPath;
     }

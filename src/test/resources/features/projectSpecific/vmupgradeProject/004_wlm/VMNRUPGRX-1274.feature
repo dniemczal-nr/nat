@@ -14,12 +14,14 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that I am on the "Watch List Manager" screen on All Alerts Page
-    When I am providing and submitting a search criteria in WLM view on All Alerts:
+    When I am providing a search criteria in WLM view on All Alerts:
       | field                | value             |
       | Alert ID             | W%                |
       | Created Between/From | 01/01/2015        |
       | Active/Inactive      | Inactive          |
       | Status               | WLM IET Disproved |
+    And I enter value: "W%" to text field with Id: "VMWLM_AlertsSearch__VMWLM_AlertsSearch_BatchName_1"
+    And I click button with label: "Search"
     Then  I see at least: "1" rows in All Alerts section
     When I will remember First Available Alert Id on All Alerts Page
     And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
@@ -71,14 +73,16 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     Then I assert table with name "WLM_CustomerBatch_MatchResult_ListAlert_EimInt_interactiveListTable" has at least one row
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I assert that I am on the "Watch List Manager" screen on All Alerts Page
     And I enter remembered value into field with id "VMWLM_AlertsSearch__VMWLM_AlertsSearch_AlertID_1"
-    And I am providing a search criteria in WLM view on All Alerts:
-      | field                | value      |
-      | Created Between/From | 01/01/2015 |
+    And I enter value: "01/01/2015" to text field with Id: "VMWLM_AlertsSearch__VMWLM_AlertsSearch_CreatedBetween_1__FROM"
     And I click button with label: "Search"
+    And I enter remembered value into field with id "WLM_AlertsSearchResults_interactiveListTable_EIM_AlertId_2_filterCell_0"
     Then I assert table with name "WLM_AlertsSearchResults_interactiveListTable" has at least one row
     And I click on select checkbox in row: "1" in table id: "WLM_AlertsSearchResults_interactiveListTable"
-    And I assign alert to "VM LPE Investigator Test" using Mass Action Assign on All Alerts Page
+    And I assign alert to "VM LPE Supervisor Test" using Mass Action Assign on All Alerts Page
+    And I logout
+    When I log into NetReveal as "<user2>"
     When I am on Main Menu
     When I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click on element with XPath: "//*[@id='outerSectionVMWLM_MyAlertsSearch']/div[1]/span"
@@ -89,5 +93,6 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     And I logout
 
     Examples:
-      | user            |
-      | test_lpe_inv    |
+      | user         | user2         |
+      | test_lpe_inv | test_lpe_supr |
+
