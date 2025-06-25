@@ -949,6 +949,30 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click on checkbox with id: \"([^\"]*)\" for flag: \"([^\"]*)\"$")
+    public void iClickOnCheckBoxWithIdForFlag(String id, String flag) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_CHECKBOX_ID"), id);
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement checkbox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
+        if (!(checkbox.isSelected()) && flag.contains("Y")) {
+            try {
+                checkbox.click();
+            } catch (ElementClickInterceptedException e) {
+                JavascriptExecutor js = (JavascriptExecutor) driver;
+                js.executeScript("arguments[0].click();", checkbox);
+            }
+        }
+        if (checkbox.isSelected() && flag.contains("N")) {
+            try {
+                checkbox.click();
+            } catch (ElementClickInterceptedException e) {
+                JavascriptExecutor js = (JavascriptExecutor) driver;
+                js.executeScript("arguments[0].click();", checkbox);
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
     @Then("^I see tab with label: \"([^\"]*)\"$")
     public void iSeeTabWithLabel(String label) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TAB"), label);
@@ -2878,7 +2902,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickOnElementWithXPath(String xpath) throws Throwable {
         try {
             WebElement element = driver.findElement(By.xpath(xpath));
-            element.click();
+            waits.waitForElementToBeClickableAndClick(element);
             iWaitForProcessingEnd();
         } catch (NoSuchElementException e) {
             System.out.println("Element not found for XPath: " + xpath);
