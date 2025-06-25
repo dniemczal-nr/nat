@@ -1,0 +1,30 @@
+#mvn clean verify -Dcucumber.filter.\tags="@VMNRUPGRX-2854" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@VMNRUPGRX-2854
+@aml_regression
+@full_regression
+
+Feature: [VMNRUPGRX-2854] AML Alerts displays QA Flag value as blank inside the alert details screen
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: AML Alerts displays QA Flag value as blank inside the alert details screen.
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value                     |
+      | Date From       | 01/01/2000                |
+      | Active/Inactive | Active                    |
+      | Type/Sub-Type   | AML - Suspicious Activity |
+      | Status          | New                       |
+      | QA Flag         | No                        |
+    And I select the first not locked alert on All Alerts Page
+    And I click element by id: "VMAML__SMAlertManagement_v32tab"
+    And I see text: "N" in : "QA_FLAG"
+
+    Examples:
+      | user  |
+      | admin |
+
