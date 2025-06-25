@@ -14,7 +14,7 @@ Feature: [VMNRUPGRX-3981] - Verify that IET processes only WLM alerts with a "Ne
   Scenario Outline: Verify that IET not processes WLM alerts with a "Assigned" status when active
     When I increment endofday by one
     And I read and store date from endofday file from BATCH server
-    Given I create a customer with "BEAST_AB_" from template, edit it with "6:Mehdi,8:KAMMOUN,10:Mehdi KAMMOUN,24:IT" and put it into the file
+    Given I create a customer with "BEAST_AB_" from template, edit it with "6:Mehdi,8:KAMMOUN,10:Mehdi KAMMOU,24:IT" and put it into the file
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
