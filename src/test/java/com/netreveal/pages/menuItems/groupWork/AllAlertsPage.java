@@ -181,6 +181,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@name, 'SOURCE_REF_ID')]")
     private WebElement linkedSubjectRefIdInput;
 
+    @FindBy(xpath = "//select[contains(@name, 'QA_FLAG')]")
+    private WebElement qaFlag;
+
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
 
@@ -394,6 +397,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(linkedSubjectRefIdInput);
                         linkedSubjectRefIdInput.clear();
                         linkedSubjectRefIdInput.sendKeys(value);
+                        break;
+                    case "QA Flag":
+                        waits.waitForElementVisibility(qaFlag);
+                        utils.chooseValueFromSelectDropdown(qaFlag, value);
                         break;
                     /*case "Assignment Status":
                         if (value.equalsIgnoreCase("unassigned")) {
