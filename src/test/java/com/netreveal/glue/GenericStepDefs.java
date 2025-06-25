@@ -3152,4 +3152,187 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(text1).isEqualTo(text2);
         System.out.println("Assertion passed: Both elements have equal text.");
     }
+
+    @When("^I click on checkbox with id: \"([^\"]*)\"$")
+    public void iClickOnCheckBoxWithId(String checkboxId) throws Throwable {
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        try {
+            WebElement checkbox = wait.until(ExpectedConditions.elementToBeClickable(By.id(checkboxId)));
+            checkbox.click();
+        } catch (ElementClickInterceptedException e) {
+            WebElement checkbox = driver.findElement(By.id(checkboxId));
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("arguments[0].click();", checkbox);
+        }
+        iWaitForProcessingEnd();
+    }
+
+    @Then("I should see message: {string}")
+    public void iShouldSeeErrorMessage(String expectedMessage) {
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+
+        // List common selectors where error messages are likely to appear
+        List<By> errorSelectors = List.of(
+                By.cssSelector(".ab-notification.error"),
+                By.cssSelector("[role='alert']"),
+                By.cssSelector("[role='alertdialog']"),
+                By.cssSelector(".error"),
+                By.cssSelector(".validation"),
+                By.id("ab-notification-description")
+        );
+
+        boolean found = false;
+        for (By selector : errorSelectors) {
+            try {
+                WebElement errorElement = wait.until(ExpectedConditions.visibilityOfElementLocated(selector));
+                String errorText = errorElement.getText();
+                // Normalize whitespace if needed
+                String normalizedText = errorText.replaceAll("\\s+", " ").trim();
+                System.out.println("Found text: '" + normalizedText + "' with selector: " + selector);
+                if (normalizedText.contains(expectedMessage)) {
+                    found = true;
+                    break;
+                }
+            } catch (Exception ignored) {
+                // ignore and try next selector
+            }
+        }
+
+        assertThat(found).isTrue(); // or use JUnit's assertTrue for a custom message
+    }
+
+    @When("^I select outcome value: \"([^\"]*)\" from dropdown list with id: \"([^\"]*)\"$")
+    public void iSelectOutcomeValueFromDropdownListWithId(String visibleText, String dropdownId) {
+        // Wait for the dropdown to be visible
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement dropdownElement = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.id(dropdownId))
+        );
+
+        // Use Selenium's Select class to interact with the dropdown
+        Select select = new Select(dropdownElement);
+
+        // Attempt to select the option by visible text
+        try {
+            select.selectByVisibleText(visibleText.trim());
+        } catch (NoSuchElementException e) {
+            throw new NoSuchElementException(
+                    String.format("The value '%s' was not found in the dropdown with id '%s'.", visibleText, dropdownId)
+            );
+        }
+    }
+
+    @When("I scroll internal section to the element with id: \"([^\"]*)\"$")
+    public void iScrollInternalSectionToElementWithId(String elementId) {
+        // Switch to the iframe first
+        WebElement iframe = driver.findElement(By.cssSelector("iframe[src*='exportData.do']"));
+        driver.switchTo().frame(iframe);
+
+        // Now scroll the section inside the iframe
+        WebElement element = driver.findElement(By.id(elementId));
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});", element
+        );
+
+        // Switch back to the default content if needed
+        driver.switchTo().defaultContent();
+    }
+
+    // Switch to the iframe containing the export button, click the element, then switch back
+    @When("^I click export button by id: \"([^\"]*)\"$")
+    public void iClickExportButtonById(String elementId) throws Throwable {
+        // Locate the iframe by its src attribute (adjust selector if needed)
+        WebElement iframe = driver.findElement(By.cssSelector("iframe[src*='exportData.do']"));
+        driver.switchTo().frame(iframe);
+
+        waits.waitForElementVisibility(By.id(elementId));
+        WebElement element = driver.findElement(By.id(elementId));
+        if (!element.isDisplayed() || !element.isEnabled()) {
+            throw new IllegalStateException("Element with id '" + elementId + "' is not visible or not enabled.");
+        }
+        element.click();
+        iWaitForProcessingEnd();
+
+        // Switch back to the main page content
+        driver.switchTo().defaultContent();
+    }
+
+    @Then("^I check that text field with Id: \"([^\"]*)\" has \"([^\"]*)\" characters$")
+    public void iCheckTextFieldCharacterCount(String fieldId, int expectedCount) {
+        waits.waitForElementVisibility(By.id(fieldId));
+        String fieldValue = driver.findElement(By.id(fieldId)).getAttribute("value");
+        int actualCount = fieldValue != null ? fieldValue.length() : 0;
+        assertEquals("Character count does not match.", expectedCount, actualCount);
+    }
+
+    @Then("I should not see any error message")
+    public void iShouldNotSeeAnyErrorMessage() {
+        WebDriverWait wait = new WebDriverWait(driver, 2);
+
+        List<By> errorSelectors = List.of(
+                By.cssSelector(".ab-notification.error"),
+                By.cssSelector("[role='alert']"),
+                By.cssSelector("[role='alertdialog']"),
+                By.cssSelector(".error"),
+                By.cssSelector(".validation"),
+                By.id("ab-notification-description")
+        );
+
+        boolean errorFound = false;
+        for (By selector : errorSelectors) {
+            List<WebElement> elements = driver.findElements(selector);
+            for (WebElement el : elements) {
+                if (el.isDisplayed() && !el.getText().trim().isEmpty()) {
+                    errorFound = true;
+                    System.out.println("Unexpected error message found: '" + el.getText() + "' with selector: " + selector);
+                }
+            }
+        }
+        assertFalse("An error message was displayed on the page.", errorFound);
+    }
+
+    @When("^I select the checkbox for (\\d+) rows with status \"([^\"]*)\" in table id \"([^\"]*)\"$")
+    public void iSelectCheckboxesForStatusInTable(int count, String expectedStatus, String tableId) throws Throwable {
+        List<WebElement> rows = driver.findElements(By.xpath("//table[@id='" + tableId + "']/tbody/tr"));
+        List<WebElement> headers = driver.findElements(By.xpath("//table[@id='" + tableId + "']/thead/tr[2]/th"));
+        int statusColIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            if (headers.get(i).getText().trim().equalsIgnoreCase("Status")) {
+                statusColIndex = i + 1;
+                break;
+            }
+        }
+        if (statusColIndex == -1) {
+            throw new Exception("Status column not found!");
+        }
+
+        int selected = 0;
+        for (WebElement row : rows) {
+            WebElement statusCell = row.findElement(By.xpath("td[" + statusColIndex + "]"));
+            String statusText = statusCell.getText().trim();
+
+            if (statusText.equalsIgnoreCase(expectedStatus)) {
+                WebElement checkbox = row.findElement(By.xpath("td[1]//input[@type='checkbox']"));
+                if (!checkbox.isSelected()) {
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+                }
+                selected++;
+                if (selected == count) {
+                    break;
+                }
+            }
+        }
+        if (selected < count) {
+            throw new Exception("Only " + selected + " rows found with status: " + expectedStatus);
+        }
+    }
+
+    @When("^I enter current date value to text field with id: \"([^\"]*)\"$")
+    public void iEnterCurrentValueToTextFieldWithId(String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+        String currentDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date());
+        driver.findElement(By.id(fieldId)).sendKeys(currentDate);
+        iWaitForProcessingEnd();
+    }
 }
