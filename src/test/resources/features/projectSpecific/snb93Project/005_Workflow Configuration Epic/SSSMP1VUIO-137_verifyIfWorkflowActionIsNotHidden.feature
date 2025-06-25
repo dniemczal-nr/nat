@@ -4,9 +4,9 @@
 
 
 @Background
-#@snb_apps_93
+@snb_apps_93
 @SSSMP1VUIO-137
-#@snb_apps_93_1.6.0
+@snb_apps_93_1.8.0
 
 Feature: SSSMP1VUIO-137-Confirm if the workflow actions are in proper state hidden/not hidden
 
