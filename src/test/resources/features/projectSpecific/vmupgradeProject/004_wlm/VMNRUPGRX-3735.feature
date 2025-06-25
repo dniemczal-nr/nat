@@ -3,7 +3,6 @@
 @VMNRUPGRX-3735
 @wlm_regression
 @full_regression
-@ab_testing
 
 Feature: [VMNRUPGRX-3735] - Verify that authorized users can include specific WLM alert types (e.g., Sanctions) for IET processing.
 
