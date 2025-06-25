@@ -65,7 +65,7 @@ public class Config {
     }
 
     public static String getLoginURL() {
-        String loginURL = "http://" + appHostName + ":" + getAppPort() + appsLoginURL;
+        String loginURL = "https://" + appHostName + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
         return loginURL;
     }
