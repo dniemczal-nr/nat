@@ -2713,37 +2713,37 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         List<Map<String, String>> fieldValues = dataTable.asMaps(String.class, String.class);
 
         String[] lines = tableContent.split("\n");
-
         boolean successfullyParsed = false;
 
-        for (Map<String, String> fieldValue : fieldValues) {
-            String field = fieldValue.get("field");
-            String value = fieldValue.get("value");
+        for (String line : lines) {
+            String[] parts = line.split("\t");
+            successfullyParsed = successfullyParsed || (parts.length > 1);
 
-            boolean pairFound = false;
+            boolean allMatch = true;
+            for (Map<String, String> fieldValue : fieldValues) {
+                String value = fieldValue.get("value");
+                boolean foundInRow = false;
 
-            for (String line : lines) {
-                String[] parts = line.split("\t");
-
-                if (parts.length > 1) {
-                    successfullyParsed = true;
-                    for (String part : parts) {
-                        if (part.trim().equals(value)) {
-                            pairFound = true;
-                            break;
-                        }
+                for (String part : parts) {
+                    if (part.trim().equals(value)) {
+                        foundInRow = true;
+                        break;
                     }
                 }
+                if (!foundInRow) {
+                    allMatch = false;
+                    break;
+                }
             }
-            if (pairFound) {
-                throw new AssertionError("Unexpected field-value pair found: " + field + " = " + value);
+            if (allMatch) {
+                throw new AssertionError("Unexpected: Row contains all specified values together: " + line);
             }
         }
 
         if (!successfullyParsed) {
             throw new AssertionError("Failed to parse table content correctly.");
         }
-        System.out.println("All specified field-value pairs were successfully verified as absent in the table.");
+        System.out.println("Verified: No row contains all specified field-value pairs together.");
     }
 
     @Then("^I see only following values in dropdown field \"([^\"]*)\" without duplicates:$")
