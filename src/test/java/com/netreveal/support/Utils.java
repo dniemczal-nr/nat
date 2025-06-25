@@ -1015,4 +1015,43 @@ public class Utils extends BasePage<Utils> {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", element);
     }
+
+    public boolean isColumnValuePresent(String columnName, String expectedValue) {
+        waitForTableProcessingToFinish();
+        WebDriverWait wait = new WebDriverWait(driver, 5);
+
+        // Find the column index for the column header
+        List<WebElement> headers = wait.until(
+                ExpectedConditions.visibilityOfAllElementsLocatedBy(
+                        By.xpath("//table//th")
+                )
+        );
+        int colIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            if (columnName.equals(headers.get(i).getText().trim())) {
+                colIndex = i + 1; // XPath is 1-based
+                break;
+            }
+        }
+        if (colIndex == -1) {
+            return false; // header not found
+        }
+
+        // Locate first data row for that column
+        List<WebElement> dataCells = driver.findElements(By.xpath(
+                "//table//tr[not(contains(@class,'filter'))][position()>1]/td[" + colIndex + "]"
+        ));
+        if (dataCells.isEmpty()) {
+            dataCells = driver.findElements(By.xpath(
+                    "//table//tbody/tr[1]/td[" + colIndex + "]"
+            ));
+        }
+        if (dataCells.isEmpty()) {
+            return false;
+        }
+
+        String actualValue = dataCells.get(0).getText().trim();
+        String trimmedExpectedValue = expectedValue == null ? "" : expectedValue.trim();
+        return actualValue.equals(trimmedExpectedValue);
+    }
 }
