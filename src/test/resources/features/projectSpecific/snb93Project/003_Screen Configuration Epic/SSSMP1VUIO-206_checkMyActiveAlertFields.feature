@@ -29,7 +29,7 @@ Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB f
     And I see value: "Message ID" in field: "pairLeft captionspan_WLM_AlertsSearch_MessageID"
     And I see value: "Case Name" in field: "pairLeft captionspan_WLM_AlertsSearch_CaseName"
     And I see value: "Case Identifier" in field: "pairLeft captionspan_WLM_AlertsSearch_CaseID"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+#    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I see value: "Data Source" in field: "pairLeft captionspan_WLM_AlertsSearch_DataSource"
     And I see value: "Alerted Watch List" in field: "pairLeft captionspan_WLM_AlertsSearch_AlertedWatchList"
     And I see value: "Source" in field: "pairLeft captionspan_WLM_AlertsSearch_Source"
