@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@180" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.215 -Dapplication.port=9090 -DisCurrentIterationDelta=true -DcurrentIterationNumber=44
+#mvn clean verify -Dtags="@180" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=nordea95aml.qa.ui.1.fs.caws.local -Dapplication.port=8443 -DisCurrentIterationDelta=true -DcurrentIterationNumber=44
 
 @180
 @SmbdRegression

@@ -12,7 +12,7 @@ public class Constants {
 
     public static final String sDefaultAppHostname = "10.222.21.209";
     public static final String sDefaultZeppelinHostname = "10.222.21.209";
-    public static final String sDefaultAppPort = "9090";
+    public static final String sDefaultAppPort = "8443";
     public static final String sDefaultZeppelinPort = "8088";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String zeppelinLoginURL = "/#/";
