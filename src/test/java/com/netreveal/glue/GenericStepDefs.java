@@ -589,7 +589,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click button with label: \"([^\"]*)\"$")
     public void iClickButtonWithLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
-        waits.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath), 10);
         try {
             driver.findElement(By.xpath(xpath)).click();
             driver.switchTo();
@@ -1677,12 +1677,66 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("^I maximise SEARCH FOR ALERTS section$")
+    public void iMaximiseSearchForAlertsSection() throws Throwable {
+        String sectionXpath = "//*[@id=\"outerSectionSNB_WLM_AlertsSearch\"]";
+        String buttonXpath = sectionXpath + "/div[1]/span";
+        waits.waitForElementVisibility(By.xpath(buttonXpath));
+
+        WebElement section = driver.findElement(By.xpath(sectionXpath));
+        WebElement minMaxButton = driver.findElement(By.xpath(buttonXpath));
+
+        if (minMaxButton.getAttribute("class").contains("ab-collapse")
+                && minMaxButton.getAttribute("title").toLowerCase().contains("maximise")) {
+            minMaxButton.click();
+            iWaitForProcessingEnd();
+        }
+
+        waits.waitForElementVisibility(By.xpath(sectionXpath + "[not(contains(@class,'closed_vertical'))]"));
+
+        String[] panelIds = {
+                "WLM_AlertsSearch_CoreAttr_Static",
+                "WLM_AlertsSearch_SupplementaryAttr_Static",
+                "WLM_AlertsSearch_LinkedTo_Static",
+                "WLM_AlertsSearch_AssignmentAttr_Static",
+                "SNB_WLM_SNBSearchAttributes_Static"
+        };
+        for (String panelId : panelIds) {
+            By panelBy = By.id(panelId);
+            try {
+                waits.waitForElementVisibility(panelBy, 5);
+                WebElement panel = driver.findElement(panelBy);
+                if (panel.getAttribute("class").contains("closed_vertical")
+                        || panel.getAttribute("class").contains("collapsed")) {
+                    panel.click();
+                    iWaitForProcessingEnd();
+                }
+            } catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e) {
+                throw new RuntimeException("Panel with id '" + panelId + "' was not found.", e);
+            }
+        }
+    }
+
     @When("^I maximise SEARCH MY ALERTS section$")
-    public void iMaximiseSection2() throws Throwable {
+    public void iMaximiseSearchMyAlertsSection() throws Throwable {
         String xpath = "//*[@id=\"outerSectionSNB_WLM_MyAlertsSearch\"]/div[1]/span";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
+
+        String[] panelIds = {
+                "WLM_AlertsSearch_LinkedTo_Static",
+                "WLM_AlertsSearch_SupplementaryAttr_Static"
+        };
+        for (String panelId : panelIds) {
+            By expandButton = By.id(panelId);
+            waits.waitForElementVisibility(expandButton);
+            WebElement button = driver.findElement(expandButton);
+            if (button.getAttribute("class").contains("collapsed")) {
+                button.click();
+                iWaitForProcessingEnd();
+            }
+        }
     }
 
     @When("^I see following columns in section$")

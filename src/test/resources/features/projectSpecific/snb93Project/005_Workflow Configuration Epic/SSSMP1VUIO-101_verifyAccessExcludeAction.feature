@@ -4,6 +4,7 @@
  @snb_apps_93
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-101Access
+ @snb_apps_93_005
 
  Feature: SSSMP1VUIO-101-Verify Access To Exclude Action
 
@@ -23,7 +24,7 @@
        | Data Source     | SarieMX    |
        | Detection Check | <check>    |
      And I filter results by "Type/Sub-Type" column with "<domain>" value
-     And I wait here for: "5" seconds
+#     And I wait here for: "5" seconds
      Then I select the first not locked Wlm Alert on the All Alerts Page
      And I select the Alert Details subpage on the Alert Details page
      And I get Alert ID from main content on Alert Details Page

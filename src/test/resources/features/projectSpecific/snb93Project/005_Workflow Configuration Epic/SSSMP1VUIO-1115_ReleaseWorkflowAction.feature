@@ -4,6 +4,7 @@
  @snb_apps_93
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-1115
+ @snb_apps_93_005
 
  Feature: SSSMP1VUIO-1115 New action Release: From Release Requested to Released
 
@@ -20,8 +21,9 @@
        | Alert ID        | %W%        |
        | Active/Inactive | Active     |
        | Status          | New        |
+       | Data Source     | SarieMX            |
      And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-     And I filter results by "Data source" column with "SarieMX" value
+#     And I filter results by "Data source" column with "SarieMX" value
      Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute Assign action
      And I select key action type: "Assign"

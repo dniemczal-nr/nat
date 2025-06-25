@@ -4,6 +4,7 @@
 @snb_apps_93
 @SSSMP1VUIO-93
 @snb_apps_93_1.4.0
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-93-Workflow Action Compliance Information Received (from Information Requested)
 

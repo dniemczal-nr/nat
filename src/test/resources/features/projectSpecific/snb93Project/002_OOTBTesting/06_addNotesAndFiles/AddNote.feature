@@ -5,6 +5,7 @@
 @snb_apps_93
 @Permission-OOTB
 @snb_apps_93_1.3.0
+@snb_apps_93_002
 
 Feature:  OOTB - Notes and Files - Add Note
 
@@ -15,13 +16,17 @@ Feature:  OOTB - Notes and Files - Add Note
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "W%" on all alerts page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+      | Alert ID        | W%         |
+#    And I am clearing search criteria on All Alerts Page
+#    And I reset result view on All Alerts Page
+#    And I am searching for alert with ID "W%" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
+#    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I click element by id: "WLM_AlertNotes_EimInt_v46tab"
@@ -29,12 +34,12 @@ Feature:  OOTB - Notes and Files - Add Note
     And I assert that new Note is created on Alert Details Page
 
     Examples:
-      | user                      | Domain                |
-      | aml_investigator          | AML                   |
-      | aml_supervisor            | AML                   |
-      | payment_ops_investigator  | Payment Operations    |
-      | payment_ops_supervisor    | Payment Operations    |
-      | compliance_investigator   | Compliance            |
-      | compliance_supervisor     | Compliance            |
-      | ssu_investigator          | SSU                   |
-      | ssu_supervisor            | SSU                   |
+      | user                     | Domain             |
+      | aml_investigator         | AML                |
+      | aml_supervisor           | AML                |
+      | payment_ops_investigator | Payment Operations |
+      | payment_ops_supervisor   | Payment Operations |
+      | compliance_investigator  | Compliance         |
+      | compliance_supervisor    | Compliance         |
+      | ssu_investigator         | SSU                |
+      | ssu_supervisor           | SSU                |

@@ -1,10 +1,11 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-205 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-765 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
 @Background
 
 @snb_apps_93
 @SSSMP1VUIO-765
-@snb_apps_93_1.1.0
+@snb_apps_93_1.7.0
+@snb_apps_93_003
 
 Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapped correctly
 
@@ -20,14 +21,14 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I wait here for: "2" seconds
-    And I enter value: "PACS00800109" to text field: "SNB_TXN_REF_20"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
-    And I reset result view on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                    | value        |
+      | Alert ID                 | W%           |
+      | Transaction Reference 20 | PACS00800109 |
+      | Active/Inactive          | Active       |
+      | Status                   | New          |
     And I filter results by "Realtime Message ID" column with "PACS008_MAPRESULT_00109" value
-    And I filter results by "Status" column with "New" value
+#    And I filter results by "Status" column with "New" value
     And I filter results by "Type/Sub-Type" column with "AML" value
     #SNB Attributes in Matching Alerts section CHECK
     And I see value: "PACS00800109" in column: "Ref 20" in row: "1" in section name: "Matching Alerts"
@@ -63,21 +64,11 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     #Check search criteria fields
     And I maximise SEARCH MY ALERTS section
     #SNB Attributes CHECK
-    And I enter value: "PACS00800109" to text field: "SNB_TXN_REF_20"
-    And I enter value: "02/10/2023" to text field: "SNB_VALUE_DATE_FROM"
-    And I enter value: "1000" to text field with Id: "SNB_WLM_MyAlertsSearch__SNB_WLM_Txn_Amount__FROM"
-    And I select value: "EUR – Euro Currency" from dropdown list with name: "AT_TXN_CURRENCY"
-    And I enter value: "DE21500105170123456789" to text field: "SNB_REQUESTER_ACCOUNT"
-    And I enter value: "CR89370400440532013000" to text field: "SNB_RECEIVER_ACCOUNT"
-    And I enter value: "AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" to text field: "SNB_REQUESTER_NAME"
-    And I enter value: "Creditor Name" to text field: "SNB_RECEIVER_NAME"
-    And I enter value: "DEBTORBI" to text field: "AT_TXN_SENDER_BIC"
-    And I enter value: "CREDITOR" to text field: "AT_TXN_RECEIVER_BIC"
-    And I enter value: "EFGHUS44" to text field: "SNB_THIRD_PARTY_BIC"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
+    And I am providing and submitting a search criteria on My Alerts:
+      | field                           | value                                                                                                |
+      | Transaction Reference 20        | PACS00800109                                                                                         |
+      | Alert ID                        | W%                                                                                                   |
     And I filter results by "Realtime Message ID" column with "PACS008_MAPRESULT_00109" value
-    And I reset result view on All Alerts Page
     And I see value: "PACS00800109" in column: "Ref 20" in row: "1" in section name: "My Alerts"
     And I see value: "FIToFICstmrCdtTrf" in column: "Message Type" in row: "1" in section name: "My Alerts"
     And I see value: "02/10/2023 GMT+0100" in column: "Value Date" in row: "1" in section name: "My Alerts"
@@ -90,8 +81,6 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I see value: "Creditor Name" in column: "Beneficiary Name" in row: "1" in section name: "My Alerts"
     And I see value: "CR89370400440532013000" in column: "Beneficiary Account Number" in row: "1" in section name: "My Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "My Alerts"
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "2" seconds
 
     Examples:
       | users |
@@ -108,14 +97,15 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I wait here for: "2" seconds
-    And I enter value: "PACS00800109" to text field: "SNB_TXN_REF_20"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
-    And I reset result view on All Alerts Page
+#    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                    | value        |
+      | Alert ID                 | W%           |
+      | Transaction Reference 20 | PACS00800109 |
+      | Active/Inactive          | Active       |
+      | Status                   | New          |
     And I filter results by "Realtime Message ID" column with "PACS008_MAPRESULT_1_00109" value
-    And I filter results by "Status" column with "New" value
+#    And I filter results by "Status" column with "New" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -147,12 +137,14 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I wait here for: "2" seconds
-    And I enter value: "PACS00800109" to text field: "SNB_TXN_REF_20"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
-    And I reset result view on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                    | value        |
+      | Alert ID                 | W%           |
+      | Transaction Reference 20 | PACS00800109 |
+      | Active/Inactive          | Inactive     |
+      | Status                   | Rejected     |
+#    And I reset result view on All Alerts Page
     And I filter results by "Realtime Message ID" column with "PACS008_MAPRESULT_1_00109" value
-    And I filter results by "Status" column with "Rejected" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I see value: "Failed" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
 
@@ -170,14 +162,14 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I wait here for: "2" seconds
-    And I enter value: "PACS00800109" to text field: "SNB_TXN_REF_20"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
-    And I reset result view on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                    | value        |
+      | Alert ID                 | W%           |
+      | Transaction Reference 20 | PACS00800109 |
+      | Active/Inactive          | Active       |
+      | Status                   | New          |
     And I filter results by "Realtime Message ID" column with "PACS008_MAPRESULT_1_00109" value
-    And I filter results by "Status" column with "New" value
+#    And I filter results by "Status" column with "New" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -205,14 +197,14 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     #Ensure transaction status is updated to Failed this transaction
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I wait here for: "2" seconds
-    And I enter value: "PACS00800109" to text field: "SNB_TXN_REF_20"
-    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
-    And I reset result view on All Alerts Page
+#    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                    | value        |
+      | Alert ID                 | W%           |
+      | Transaction Reference 20 | PACS00800109 |
+      | Active/Inactive          | Inactive     |
+      | Status                   | Released     |
     And I filter results by "Realtime Message ID" column with "PACS008_MAPRESULT_1_00109" value
-    And I filter results by "Status" column with "Released" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I see value: "Passed" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
 

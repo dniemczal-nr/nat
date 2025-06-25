@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.menuItems.groupWork.TransactionWorklistPage;
 import com.netreveal.support.*;
 import com.netreveal.support.generators.CsvReader;
 import com.netreveal.support.generators.MessageCsvRow;
@@ -42,6 +43,12 @@ public class RealtimeStepDefs {
     private String message;
     private String checkContentActual;
     private String expectedCheck;
+    private String transactionId;
+    private final TransactionWorklistPage transactionWorklistPage;
+
+    public RealtimeStepDefs(TransactionWorklistPage transactionWorklistPage) {
+        this.transactionWorklistPage = transactionWorklistPage;
+    }
 
     @When("^I prepare a message an onboarding message for orgUnit \"([^\"]*)\" and save customer id$")
     public void iPrepareAMessageAnOnboardingMessageForOrgUnitAndSaveCustomerId(String orgUnit) {
@@ -228,6 +235,11 @@ public class RealtimeStepDefs {
         FileWriterSupport.write(arg0, response);
     }
 
+    @When("^I save the response which can be empty to file \"(.*)\"$")
+    public void iSaveTheEmptyResponseToFile(String filePath) {
+        FileWriterSupport.write(filePath, response == null ? "" : response);
+    }
+
     @When("^I clear the message queue \"(.*)\"$")
     public void iClearTheMessageQueue(String queue) {
         try {
@@ -316,6 +328,39 @@ public class RealtimeStepDefs {
         if (!allCorrect) {
             throw new AssertionError("One or more <resultItem> blocks failed validation for APPROVED in the second <value> tag.");
         }
+    }
+
+    @When("^I check the Id tag in the response file \"([^\"]*)\" should not be \"([^\"]*)\" for unexpected second response$")
+    public void iCheckTheIdTagForUnexpectedSecondResponseNew(String responseFile, String forbiddenId) {
+        String xmlContent = FileReaderSupport.read(responseFile);
+
+        Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>", Pattern.DOTALL);
+        Matcher idMatcher = idPattern.matcher(xmlContent);
+        String id = null;
+
+        if (idMatcher.find()) {
+            id = idMatcher.group(1).trim();
+        } else {
+            System.out.println("Validation passed: <Id> tag not found. Treating as no second response sent.");
+            return;
+        }
+
+        if (forbiddenId.equals(id)) {
+            System.out.println("Validation failed: <Id> indicates unexpected second response was sent.");
+            throw new AssertionError("Second response was sent when it should NOT have been. <Id>: " + id);
+        } else {
+            System.out.println("Validation passed: <Id> is not for a second response. Treating as no second response sent.");
+        }
+    }
+
+    @When("^I remember the transaction ID from the response file \"([^\"]*)\"$")
+    public void rememberTransactionId(String responseFile) {
+        transactionWorklistPage.getTransactionIdFromSecondValueTag(responseFile);
+    }
+
+    @When("^I search for the remembered transaction ID in the Message Id field$")
+    public void searchForRememberedTransactionIdInMessageId() {
+        transactionWorklistPage.insertRememberedTransactionIdIntoMessageId();
     }
 
     @Then("^I compare the expected checks with the actual checks$")

@@ -12,6 +12,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -668,13 +669,25 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void changeSearchView(String view) {
-        waits.waitForElementToBeClickableAndClick(chooseViewDropdown);
+        // Simple waiter: wait up to 10 seconds for the dropdown to be visible
+        int timeout = 10;
+        int waited = 0;
+        while (waited < timeout && !chooseViewDropdown.isDisplayed()) {
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            waited += 0.5;
+        }
+        chooseViewDropdown.click();
+
         if (view.equals("Generic")) {
-            waits.waitForElementToBeClickableAndClick(selectGenericViewButton);
+            selectGenericViewButton.click();
         } else if (view.equals("Watch List Manager")) {
-            waits.waitForElementToBeClickableAndClick(selectWatchListManagerViewButton);
+            selectWatchListManagerViewButton.click();
         } else if (view.equals("Insurance")) {
-            waits.waitForElementToBeClickableAndClick(selectInsuranceViewButton);
+            selectInsuranceViewButton.click();
         } else {
             logger.error("FAIL  {}", "There is no such view to choose");
         }
@@ -1069,11 +1082,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue("alertId", alertId);
     }
 
-    public void getFirstAvailableAlertId() {
-        resetResultView();
+    public String getFirstAvailableAlertId() {
         waits.waitForProcessingToFinish(processingTable);
-        String alertId = firstAvailableAlert.getText();
-        scenarioDataContainer.putValue("alertId", alertId);
+        String firstAlertId = firstAvailableAlert.getText();
+        scenarioDataContainer.putValue("FIRST_ALERT_ID", firstAlertId);
+        return firstAlertId;
+    }
+
+    public String getSecondAvailableAlertId() {
+        waits.waitForProcessingToFinish(processingTable);
+        String secondAlertId = secondAvailableAlert.getText();
+        scenarioDataContainer.putValue("SECOND_ALERT_ID", secondAlertId);
+        return secondAlertId;
     }
 
     public String getAssignment() {
@@ -1124,9 +1144,22 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void searchRememberedAlert() {
         resetResultView();
         clearButton.click();
-        waits.waitForElementVisibility(searchAlertId);
+        waits.waitForElementVisibility(searchAlertId, 10);
         searchAlertId.clear();
         searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+    }
+
+    public void searchRememberedAlertByIndex(int index) {
+        resetResultView();
+        clearButton.click();
+        waits.waitForElementVisibility(searchAlertId);
+        String idsString = scenarioDataContainer.getValue("selectedAlertIds");
+        List<String> alertIds = Arrays.asList(idsString.replaceAll("[\\[\\]\\s]", "").split(","));
+        if (index < 1 || index > alertIds.size()) {
+            throw new IllegalArgumentException("Alert index out of bounds: " + index);
+        }
+        searchAlertId.clear();
+        searchAlertId.sendKeys(alertIds.get(index - 1));
     }
 
     public void searchRememberedAlertByMessageId() {
@@ -1141,14 +1174,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         resetResultView();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
-        searchAlertId.sendKeys(scenarioDataContainer.getValue("firstAvailableNotLockedAlertId"));
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("FIRST_ALERT_ID"));
     }
 
     public void searchSecondRememberedAlert() {
         resetResultView();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
-        searchAlertId.sendKeys(scenarioDataContainer.getValue("secondAvailableNotLockedAlertId"));
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("SECOND_ALERT_ID"));
     }
 
     public void clickSendEmailIcon() {
@@ -1264,6 +1297,53 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(firstAvailableNotLockedAlertCheckbox);
     }
 
+    public void selectCheckboxesForAlertsAndRememberIds(String columnClass, List<String> cellValues) {
+        waits.waitForElementVisibility(alertsSearchResultsTable);
+        List<WebElement> headers = alertsSearchResultsTable.findElements(By.xpath(".//thead//th"));
+        int targetColIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            String thClass = headers.get(i).getAttribute("class");
+            if (thClass != null && thClass.contains(columnClass)) {
+                targetColIndex = i + 1;
+                break;
+            }
+        }
+        if (targetColIndex == -1) {
+            throw new IllegalArgumentException("Column class not found: " + columnClass);
+        }
+
+        List<WebElement> rows = alertsSearchResultsTable.findElements(By.xpath(".//tbody/tr"));
+        List<Integer> usedRowIndexes = new ArrayList<>();
+        List<String> selectedAlertIds = new ArrayList<>();
+
+        for (String cellValue : cellValues) {
+            boolean found = false;
+            for (int i = 0; i < rows.size(); i++) {
+                if (usedRowIndexes.contains(i)) {
+                    continue;
+                }
+                WebElement row = rows.get(i);
+                WebElement cell = row.findElement(By.xpath("./td[" + targetColIndex + "]"));
+                if (cell.getText().trim().equals(cellValue)) {
+                    WebElement checkbox = row.findElement(By.xpath(".//input[@type='checkbox']"));
+                    if (!checkbox.isSelected()) {
+                        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+                    }
+                    String alertId = row.findElement(By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a")).getText();
+                    selectedAlertIds.add(alertId);
+                    usedRowIndexes.add(i);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                System.out.println("DEBUG: No more rows found for value: " + cellValue);
+            }
+        }
+        scenarioDataContainer.putValue("selectedAlertIds", String.valueOf(selectedAlertIds));
+        System.out.println("DEBUG: Selected alert IDs: " + selectedAlertIds);
+    }
+
     public void selectSecondNotLockedAlertCheckbox() {
         scenarioDataContainer.putValue("secondAvailableNotLockedAlertId", secondAvailableNotLockedAlertId.getText());
         waits.waitForElementVisibility(secondAvailableNotLockedAlertCheckbox);
@@ -1360,8 +1440,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectFirstNotLockedCddAlert() {
         // the issue is seems to be click in the alert id before table sorting result are presented to check
-        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
-        driver.manage().timeouts().pageLoadTimeout(2, TimeUnit.SECONDS);
+        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        driver.manage().timeouts().pageLoadTimeout(5, TimeUnit.SECONDS);
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
 

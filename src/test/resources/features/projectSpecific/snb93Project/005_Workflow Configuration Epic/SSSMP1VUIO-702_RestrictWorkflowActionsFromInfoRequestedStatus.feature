@@ -5,6 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-702
 @snb_apps_93_1.3.0
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Requested Status
 
@@ -65,7 +66,7 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
+#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
@@ -117,12 +118,15 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<Alerts>" on all alerts page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Alert ID        | <Alerts>       |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Status" column with "New" value
+#    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"

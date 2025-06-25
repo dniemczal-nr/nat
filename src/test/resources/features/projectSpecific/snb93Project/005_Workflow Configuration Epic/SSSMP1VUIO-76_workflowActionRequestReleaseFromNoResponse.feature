@@ -4,6 +4,7 @@
 @snb_apps_93
 @SSSMP1VUIO-76
 @snb_apps_93_1.3.0
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-76-Workflow Action Request Release From No-Response
 
@@ -14,7 +15,7 @@ Feature: SSSMP1VUIO-76-Workflow Action Request Release From No-Response
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
+#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/11/2024 |

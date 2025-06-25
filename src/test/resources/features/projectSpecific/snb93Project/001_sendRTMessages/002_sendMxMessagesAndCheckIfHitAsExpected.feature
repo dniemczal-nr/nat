@@ -2,6 +2,7 @@
 
 @Background
 @mxmessage_sanity
+@snb_apps_93_001
 
 Feature: 00 Sanity - 10 - Verification of MX message processing in real-time
 

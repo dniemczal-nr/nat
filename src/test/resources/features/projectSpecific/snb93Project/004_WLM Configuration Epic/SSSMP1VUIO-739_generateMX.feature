@@ -4,6 +4,7 @@
 @snb_apps_93
 @snb_apps_93_1.1.0
 @SSSMP1VUIO-739
+@snb_apps_93_004
 
 Feature: SSSMP1VUIO-739-Generate MX message and check the response properties
 

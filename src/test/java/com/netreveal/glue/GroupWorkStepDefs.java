@@ -334,9 +334,33 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I will remember First Available Alert Id on All Alerts Page$")
-    public void iwillRememberFirstAvailableAlertIdOnAllAlertsPage() {
+    public void iWillRememberFirstAvailableAlertIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.getFirstAvailableAlertId();
+        String firstAlertId = allAlertsPage.getFirstAvailableAlertId();
+        ScenarioDataContainer.getInstance().putValue("FIRST_ALERT_ID", firstAlertId);
+    }
+
+    @When("I select multiple checkboxes and remember alert ids on the All Alerts Page")
+    public void iSelectMultipleCheckboxesAndRememberAlertIds() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstNotLockedAlertCheckbox();
+        allAlertsPage.selectSecondNotLockedAlertCheckbox();
+        String firstId = allAlertsPage.scenarioDataContainer.getValue("firstAvailableNotLockedAlertId");
+        String secondId = allAlertsPage.scenarioDataContainer.getValue("secondAvailableNotLockedAlertId");
+        System.out.println("Selected alert IDs: " + firstId + ", " + secondId);
+    }
+
+    @When("I select checkboxes for alerts with values in column {string} and remember their ids")
+    public void iSelectCheckboxesForAlertsAndRememberIds(String columnClass, List<String> cellValues) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectCheckboxesForAlertsAndRememberIds(columnClass, cellValues);
+    }
+
+    @When("^I will remember Second Available Alert Id on All Alerts Page$")
+    public void iWillRememberSecondAvailableAlertIdOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String secondAlertId = allAlertsPage.getSecondAvailableAlertId();
+        ScenarioDataContainer.getInstance().putValue("SECOND_ALERT_ID", secondAlertId);
     }
 
     @When("^I select the first not locked alert on All Alerts Page$")
@@ -361,6 +385,17 @@ public class GroupWorkStepDefs {
     public void iFilterResultsByColumnWithValue(String columnName, String filterValue) {
         Utils utils = new Utils();
         utils.filterResultsByColumnAndValue(columnName, filterValue);
+    }
+
+    @When("^I filter results by following criteria$")
+    public void iFilterResultsByFollowingCriteria(DataTable dataTable) {
+        List<Map<String, String>> filters = dataTable.asMaps(String.class, String.class);
+        Utils utils = new Utils();
+        for (Map<String, String> filter : filters) {
+            String column = filter.get("column");
+            String value = filter.get("value");
+            utils.filterResultsByColumnAndValue(column, value);
+        }
     }
 
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
@@ -1260,6 +1295,13 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.resetResultView();
         allAlertsPage.searchRememberedAlert();
+        allAlertsPage.clickSearch();
+    }
+
+    @When("I search remembered Alert number {int} on All Alerts Page")
+    public void iSearchRememberedAlertNumberOnAllAlertsPage(int alertIndex) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchRememberedAlertByIndex(alertIndex);
         allAlertsPage.clickSearch();
     }
 
@@ -2575,7 +2617,7 @@ public class GroupWorkStepDefs {
     @When("^I open first Active Transaction on Transaction Worklist Page$")
     public void iOpenFirstTransactionOnTransactionWorklistPage() {
         TransactionWorklistPage transactionWorklistPage = new TransactionWorklistPage();
-        transactionWorklistPage.openTransaction();
+        transactionWorklistPage.openTransactionNew();
     }
 
     @When("^I get first available Transactions Id on Transaction Worklist Page$")

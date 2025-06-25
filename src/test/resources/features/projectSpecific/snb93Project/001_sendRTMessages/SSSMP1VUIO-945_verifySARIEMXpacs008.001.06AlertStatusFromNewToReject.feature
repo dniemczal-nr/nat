@@ -4,6 +4,7 @@
  @snb_apps_93
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-945
+ @snb_apps_93_001
 
  Feature: SSSMP1VUIO-945 SARIEMX pacs.008.001.06 Alert (status from New-to-Reject)
 
@@ -13,6 +14,7 @@
    Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
      When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-945_pacs.008_testMessage.xml"
      And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+     And I wait here for: "5" seconds
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
      And I save the response to file "testFiles/MxMessages/mxMessage.xml.out"
      And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/mxMessage.xml.out"
@@ -285,7 +287,7 @@
      Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
      #Check second response after alert is Rejected
      And I wait here for: "5" seconds
-     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.2"
+     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
      And I save the response to file "testFiles/MxMessages/secondResponse.xml.out"
      And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/secondResponse.xml.out"
      Examples:

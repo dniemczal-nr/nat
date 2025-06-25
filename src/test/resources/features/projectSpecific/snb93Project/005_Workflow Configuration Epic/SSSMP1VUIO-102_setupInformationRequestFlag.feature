@@ -4,6 +4,7 @@
 @snb_apps_93
 @snb_apps_93_1.0.0
 @SSSMP1VUIO-102
+@snb_apps_93_005
 # done thanks to Radek and Damian :-)
 
 Feature: SSSMP1VUIO-102 Setup Information Request Flag
@@ -43,22 +44,25 @@ Feature: SSSMP1VUIO-102 Setup Information Request Flag
     And I assert that snbInformationRequestedFlag is as expected: "<snbInformationRequestedFlag>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
+#    And I change search view to "Watch List Manager" on All Alerts Page
     And I maximise SEARCH MY ALERTS section
-    And I select value: "Yes" from dropdown list with name: "SNB_INFORMATION_REQUESTED_FLAG"
+#    And I select value: "Yes" from dropdown list with name: "SNB_INFORMATION_REQUESTED_FLAG"
     And I am providing and submitting a search criteria on My Alerts:
       | field                  | value      |
       | Date From              | 01/01/2000 |
       | Alert ID               | remembered |
-    And I select the first available alert on My Alerts Page
+      | Information Requested? | Yes        |
+    Then I select the first available alert on My Alerts Page
+
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I select value: "No" from dropdown list with name: "SNB_INFORMATION_REQUESTED_FLAG"
+#    And I change search view to "Watch List Manager" on All Alerts Page
+#    And I select value: "No" from dropdown list with name: "SNB_INFORMATION_REQUESTED_FLAG"
     And I am providing and submitting a search criteria on My Alerts:
       | field                  | value      |
       | Date From              | 01/01/2000 |
       | Alert ID               | remembered |
+      | Information Requested? | No         |
     And I assert that I can not go to Alert Details Page by clicking Alert Identifier
 
     Examples:

@@ -248,7 +248,6 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     }
 
     public boolean isCorrectTaskPresent() {
-        waits.waitForElementVisibility(getHeader());
         String path;
         if (utils.isElementPresent(firstMondayTask)) {
             path = "//td[@class='cell_EIM_Task_urlLink']/a[contains(text(),'"

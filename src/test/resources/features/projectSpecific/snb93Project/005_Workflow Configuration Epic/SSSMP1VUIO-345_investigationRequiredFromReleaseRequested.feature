@@ -2,6 +2,7 @@
 @snb_apps_93
 @SSSMP1VUIO-345
 @snb_apps_93_1.3.0
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-345-Action Investigation Required change status from 'Release Requested' to 'Under Investigation'
 

@@ -2,6 +2,7 @@
 @snb_apps_93
 @SSSMP1VUIO-208
 @snb_apps_93_1.3.0
+@snb_apps_93_003
 
 Feature: SSSMP1VUIO-208-Verify Functionality Of Additional Fields And Buttons on Query Team Alerts Screen
 
@@ -48,7 +49,7 @@ Feature: SSSMP1VUIO-208-Verify Functionality Of Additional Fields And Buttons on
       | Priority        | No         |
     #Export Results to CSV
     And I click button with label: "SNB_WLM_Query_AlertsSearchResultsSNB_WLM_QAlertsSearchResultsExpToExcel4"
-    And I wait here for: "20" seconds
+    And I wait here for: "5" seconds
     And I assert that no Validation Error message is visible on All Alerts Page
     
 

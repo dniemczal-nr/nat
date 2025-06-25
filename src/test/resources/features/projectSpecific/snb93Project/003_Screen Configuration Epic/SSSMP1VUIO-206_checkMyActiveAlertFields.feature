@@ -4,6 +4,7 @@
 @snb_apps_93
 @SSSMP1VUIO-206
 @MyActiveAlertsScreenCheck
+@snb_apps_93_003
 
 Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB fields
 
@@ -22,13 +23,13 @@ Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB f
     And I see value: "Created Between" in field: "pairLeft captionspan_WLM_AlertsSearch_CreatedBetween"
     And I see value: "Last Updated Between" in field: "pairLeft captionspan_WLM_AlertsSearch_LastUpdatedBetween"
     And I see value: "Assigned By" in field: "pairLeft captionspan_WLM_MyAlertsSearch_AssignedBy"
-    And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
+#    And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
     And I see value: "Main Customer Name" in field: "pairLeft captionspan_WLM_AlertsSearch_SubjectName"
     And I see value: "Main Customer ID" in field: "pairLeft captionspan_WLM_AlertsSearch_SubjectID"
     And I see value: "Message ID" in field: "pairLeft captionspan_WLM_AlertsSearch_MessageID"
     And I see value: "Case Name" in field: "pairLeft captionspan_WLM_AlertsSearch_CaseName"
     And I see value: "Case Identifier" in field: "pairLeft captionspan_WLM_AlertsSearch_CaseID"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+#    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I see value: "Data Source" in field: "pairLeft captionspan_WLM_AlertsSearch_DataSource"
     And I see value: "Alerted Watch List" in field: "pairLeft captionspan_WLM_AlertsSearch_AlertedWatchList"
     And I see value: "Source" in field: "pairLeft captionspan_WLM_AlertsSearch_Source"

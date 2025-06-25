@@ -4,6 +4,7 @@
 @snb_apps_93
 @SSSMP1VUIO-63
 @snb_apps_93_1.0.0
+@snb_apps_93_003
 
 
 Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-AML domain

@@ -2,7 +2,6 @@
 
 @Background
 
-@screenshot
 
 Feature: 09 Verify that the domain is in place
 
