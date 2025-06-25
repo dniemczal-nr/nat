@@ -225,7 +225,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value                 |
       | Date From       | 01/05/2009            |
-      | Alert ID        | <Alerts>              |
+      | Alert ID        | W%                    |
       | Active/Inactive | Active                |
       | Status          | Information Requested |
     And I filter results by "Type/Sub-Type" column with "AML" value
@@ -237,17 +237,17 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     #2 No Response alert check
-    And I am on Main Menu
+    Then I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
 #    And I click button with label: "Select View"
 #    And I click on link with text: "Watch List Manager"
 #    And I am clearing search criteria on All Alerts Page
 #    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value                 |
-      | Date From       | 01/05/2009            |
-      | Alert ID        | W%             |
-      | Active/Inactive | Active                |
+      | field           | value       |
+      | Date From       | 01/05/2009  |
+      | Alert ID        | W%          |
+      | Active/Inactive | Active      |
       | Status          | No Response |
 #    And I am searching for alert with ID "W%" on all alerts page
     And I filter results by "Type/Sub-Type" column with "AML" value
