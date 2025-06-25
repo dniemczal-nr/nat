@@ -341,6 +341,8 @@ public class RemoteServerOperations {
                 return Config.getSmbdConfigFolderOnSmbdServerPath();
             case "SMBD Bin":
                 return Config.getSmbdBinOnSmbdServerPath();
+            case "Batch Server Acquisition":
+                return Config.getAcquisitionFolderOnBatchServerPath();
             default:
                 return null;
         }
