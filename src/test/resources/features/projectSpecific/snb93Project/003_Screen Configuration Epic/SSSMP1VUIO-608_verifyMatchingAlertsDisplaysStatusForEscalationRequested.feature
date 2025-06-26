@@ -50,8 +50,10 @@ Feature: SSSMP1VUIO-608-Ensure Matching Alerts Section Displays Statuses for Esc
       | Active/Inactive | Active               |
       | Status          | Escalation Requested |
     And I scroll to element with id: "SNB_WLM_AlertsSearchResults"
-    And I filter results by "Type/Sub-Type" column with "" value
-    And I filter results by "Status" column with "" value
+    And I clear filtering in "Type/Sub-Type" column
+    And I clear filtering in "Status" column
+#    And I filter results by "Type/Sub-Type" column with "" value
+#    And I filter results by "Status" column with "" value
     And I see values: "Escalation Requested" in field: "STATUS_CODE"
 
 

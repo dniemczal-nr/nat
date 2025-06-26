@@ -644,6 +644,33 @@ public class Utils extends BasePage<Utils> {
         waitForTableProcessingToFinish();
     }
 
+    public void clearFilterByColumn(String columnName) {
+        waitForTableProcessingToFinish();
+        WebDriverWait wait = new WebDriverWait(driver, 5);
+
+        WebElement filter = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath("//input[@title='" + columnName + "']")
+                )
+        );
+
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filter);
+        filter.click();
+        filter.clear();
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].value = '';"
+                        +
+                        "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
+                        +
+                        "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                filter
+        );
+
+        filter.sendKeys(Keys.ENTER);
+        waitForTableProcessingToFinish();
+    }
+
     public void chooseElementFromTokenizedDropdown(WebElement dropdownElement, String value) {
         waits.waitForElementToBeClickableAndClick(dropdownElement);
         String resultChildPath = "//ul[contains(@class,'result')]/li";
