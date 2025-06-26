@@ -1112,7 +1112,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void assignFirstNotLockedAlertToMeUsingHyperlink() {
-        resetResultView();
         waits.waitForProcessingToFinish(processingTable);
         boolean found = false;
         while (!found) {

@@ -1236,6 +1236,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
+    @Then("^I do not see any value in section id: \"([^\"]*)\"$")
+    public void iDoNotSeeValueInSectionId(String sectionName) throws Throwable {
+        String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
+                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName + "']"
+                + "//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//table//a[@id='"
+                + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | "
+                + ".//h3/a[text()='" + sectionName + "']/ancestor::div | .//div[@id='"
+                + sectionName + "'] | .//tr/td/form[@name='" + sectionName + "'] |  .//div[contains(@class,'"
+                + sectionName + "')]/table";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        String rowsXPath = "//table[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow')) and not(contains(@id,'Limiter'))]";
+        List<WebElement> rows = driver.findElements(By.xpath(rowsXPath));
+        Assert.assertTrue(rows.isEmpty(), "Section '" + sectionName + "' is not empty!");
+    }
+
     @Then("^I see status: \"([^\"]*)\"$")
     public void iSeeStatus(String statusName) {
         String currentStatus = "";
