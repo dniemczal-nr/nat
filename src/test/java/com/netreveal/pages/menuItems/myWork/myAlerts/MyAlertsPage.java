@@ -366,7 +366,11 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public void selectFirstAvailableAlert() {
         waits.waitForElementInvisibility(processingField);
         waits.waitForElementToBeClickable(firstAvailableAlert);
-        firstAvailableAlert.click();
+        try {
+            firstAvailableAlert.click();
+        } catch (org.openqa.selenium.ElementClickInterceptedException e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", firstAvailableAlert);
+        }
     }
 
     public void maximiseSearchWindow() {
