@@ -26,7 +26,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     Then I select key action type: "Reopen"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                | value      |
@@ -45,7 +45,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I go to the the Audit Log on Alert Details Page
     And I get table with name "VMWLM_AuditLogs_New_EimInt_v47_listTable" and store in TABLE_CONTENT
     Then I assert there is no row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
@@ -86,7 +86,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I go to the the Audit Log on Alert Details Page
     And I get table with name "VMWLM_AuditLogs_New_EimInt_v47_listTable" and store in TABLE_CONTENT
     Then I assert there is a row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
@@ -122,7 +122,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     Then I select key action type: "Reopen"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                | value      |
@@ -142,7 +142,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I go to the the Audit Log on Alert Details Page
     And I get table with name "VMWLM_AuditLogs_New_EimInt_v47_listTable" and store in TABLE_CONTENT
     Then I assert there is no row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
@@ -183,7 +183,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I go to the the Audit Log on Alert Details Page
     And I get table with name "VMWLM_AuditLogs_New_EimInt_v47_listTable" and store in TABLE_CONTENT
     Then I assert there is a row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
@@ -219,7 +219,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     Then I select key action type: "Reopen"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                | value      |
@@ -238,7 +238,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I go to the the Audit Log on Alert Details Page
     And I get table with name "VMWLM_AuditLogs_New_EimInt_v47_listTable" and store in TABLE_CONTENT
     Then I assert there is no row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
@@ -279,7 +279,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I go to the the Audit Log on Alert Details Page
     And I get table with name "VMWLM_AuditLogs_New_EimInt_v47_listTable" and store in TABLE_CONTENT
     Then I assert there is a row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
@@ -315,7 +315,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     Then I select key action type: "Reopen"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                | value      |
@@ -334,7 +334,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I go to the the Audit Log on Alert Details Page
     And I get table with name "VMWLM_AuditLogs_New_EimInt_v47_listTable" and store in TABLE_CONTENT
     Then I assert there is no row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
@@ -375,7 +375,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I go to the the Audit Log on Alert Details Page
     And I get table with name "VMWLM_AuditLogs_New_EimInt_v47_listTable" and store in TABLE_CONTENT
     Then I assert there is a row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
