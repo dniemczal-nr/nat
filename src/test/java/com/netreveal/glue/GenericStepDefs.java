@@ -3360,7 +3360,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @Then ("I ensure the checkbox with id {string} is selected")
+    @When ("I ensure the checkbox with id {string} is selected")
     public void ensureCheckboxSelected(String id) {
         WebDriverWait wait = new WebDriverWait(driver, 10);
         WebElement checkbox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(id)));
@@ -3373,7 +3373,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @Then("^I ensure the checkbox with id \"([^\"]*)\" is deselected$")
+    @When("^I ensure the checkbox with id \"([^\"]*)\" is deselected$")
     public void iEnsureCheckboxWithIdIsDeselected(String checkboxId) throws Throwable {
         waits.waitForElementVisibility(By.id(checkboxId));
         WebElement checkbox = driver.findElement(By.id(checkboxId));
