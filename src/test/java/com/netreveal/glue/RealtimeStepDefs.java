@@ -306,6 +306,7 @@ public class RealtimeStepDefs {
         }
     }
 
+
     @When("^I read the checks from the response file and confirm APPROVED for second <value> tags \"(.*)\"$")
     public void iReadTheChecksFromTheResponseFileAndConfirmApproved(String responseFile) {
         String xmlContent = FileReaderSupport.read(responseFile);
