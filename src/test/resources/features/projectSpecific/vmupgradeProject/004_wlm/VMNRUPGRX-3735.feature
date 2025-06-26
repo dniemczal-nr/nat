@@ -14,7 +14,7 @@ Feature: [VMNRUPGRX-3735] - Verify that authorized users can include specific WL
   Scenario Outline: Verify that authorized users can include specific WLM alert types (e.g., Sanctions) for IET processing
     When I increment endofday by one
     And I read and store date from endofday file from BATCH server
-    Given I create a customer with "BEAST_AB_" from template, edit it with "6:Mehdi,8:KAMMOUN,10:Mehdi KAMMOUN,24:IT" and put it into the file
+    Given I create a customer with "NAT_AB_" from template, edit it with "6:Mehdi,8:KAMMOUN,10:Mehdi KAMMOUN,24:IT" and put it into the file
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
@@ -26,7 +26,7 @@ Feature: [VMNRUPGRX-3735] - Verify that authorized users can include specific WL
     And I click element with label: "SANCTIONS"
     And I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is selected
     Then I click button with label: "Submit"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -46,7 +46,7 @@ Feature: [VMNRUPGRX-3735] - Verify that authorized users can include specific WL
   Scenario Outline: Check if specified menu items are not displayed
     When I log into NetReveal as "<user-negative>"
     And I am on Main Menu
-    And I assert that menu item: "Administration->Maintenance->IET WLM Alert Types" "is not" available
+    Then I assert that menu item: "Administration->Maintenance->IET WLM Alert Types" "is not" available
 
     Examples:
       | user-negative   |
@@ -60,8 +60,8 @@ Feature: [VMNRUPGRX-3735] - Verify that authorized users can include specific WL
     And I am on Main Menu
     And I open menu item: "Administration->Maintenance->IET WLM Alert Types"
     And I click element with label: "SANCTIONS"
-    And I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
-    Then I click button with label: "Submit"
+    Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
+    And I click button with label: "Submit"
 
     Examples:
       | user  |
