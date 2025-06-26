@@ -44,14 +44,14 @@ Feature: SSSMP1VUIO-608-Ensure Matching Alerts Section Displays Statuses for Esc
   #Check that Escalation Requested status displays correctly in Matching Alerts
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value                |
       | Date From       | 01/01/2005           |
       | Active/Inactive | Active               |
       | Status          | Escalation Requested |
     And I scroll to element with id: "SNB_WLM_AlertsSearchResults"
-    And I filter results by "Type/Sub-Type" column with "" value
-    And I filter results by "Status" column with "" value
+    And I filter results by "Status" column with "Escalation Requested" value
     And I see values: "Escalation Requested" in field: "STATUS_CODE"
 
 
