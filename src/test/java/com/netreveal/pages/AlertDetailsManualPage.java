@@ -2125,6 +2125,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(assignKeyActionButton);
                 break;
             case "Assign to me":
+            case "Assign to Me":
                 keyAction(assignToMeKeyActionButton);
                 break;
             case "Reopen":
