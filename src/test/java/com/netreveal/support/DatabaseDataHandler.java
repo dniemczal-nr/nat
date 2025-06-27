@@ -336,7 +336,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         return orgunits;
     }
     
-    public String getAlertIdentifierForResponseTxnId(String transactionId) throws InterruptedException {
+    public ArrayList<String> getAlertIdentifierForResponseTxnId(String transactionId) throws InterruptedException {
         String query = """
                 select alert_identifier from alert_header
                 where alert_key in (
@@ -346,20 +346,24 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 where at_transaction_group_id = '%s'
                 ))
                 """.formatted(transactionId);
-        String result;
+        ArrayList<String> results = new ArrayList<>();
+        
         for (int i = 0; i < 10; i++) {
             try {
-                result = executeSelectStatementAndGetSpecificColumn(query, "alert_identifier");
+                netRevealDatabase.setConnection();
+                netRevealDatabase.loadQueryResultSet(query);
+                results = netRevealDatabase.getSingleColumnValuesFromResultSet("alert_identifier");
+                if (!results.isEmpty()) {
+                    return results;
+                }
             } catch (Exception e) {
                 System.out.println("Exception: " + e);
                 waits.waitForSeconds("2");
-                continue;
-            }
-            if (result != null) {
-                return result;
+            } finally {
+                netRevealDatabase.closeConnection();
             }
         }
-        return null;
+        return results;
     }
 
     public ArrayList<String> getCheckListForAlertIdentifier(String alertIdentifier) {

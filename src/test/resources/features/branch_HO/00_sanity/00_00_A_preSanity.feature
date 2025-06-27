@@ -107,7 +107,7 @@ Feature: 00 A WLM Import Internal lists
       | ISP org unit codes             |
       | ISP WC sanctions keywords list |
 
-  @prep_worldchek
+  @prep_worldchek_HO
   Scenario: I insert the worldcheck list with the values for TF tests
     Given I set connection with BATCH server
     And I check the number of full screening signals today and store it

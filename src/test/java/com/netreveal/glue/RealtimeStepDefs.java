@@ -42,8 +42,8 @@ public class RealtimeStepDefs {
     private String message;
     private String checkContentActual;
     private String expectedCheck;
-    private String alertIdentifier;
-    ArrayList<String> checkList;
+    private ArrayList<String> alertIdentifiers;
+    private ArrayList<String> checkList;
 
     @When("^I prepare a message an onboarding message for orgUnit \"([^\"]*)\" and save customer id$")
     public void iPrepareAMessageAnOnboardingMessageForOrgUnitAndSaveCustomerId(String orgUnit) {
@@ -251,16 +251,20 @@ public class RealtimeStepDefs {
         Matcher matcher = pattern.matcher(xmlContent);
         if (matcher.find()) {
             String transactionId = matcher.group(1).trim();
-            alertIdentifier =
+            alertIdentifiers =
                     DatabaseDataHandler.initDatabaseDataHandler().getAlertIdentifierForResponseTxnId(transactionId);
-            System.out.println("Alert identifier: " + alertIdentifier);
+            System.out.println("Alert identifiers: " + String.join(", ", alertIdentifiers));
         }
     }
     
     @When("^I read the actual checks for the alert identifier from database")
     public void iReadTheActualChecksForTheAlertIdentifierFromDatabase() {
-        checkList = DatabaseDataHandler.initDatabaseDataHandler()
-                .getCheckListForAlertIdentifier(alertIdentifier);
+        checkList = new ArrayList<>();
+        for (String alertId : alertIdentifiers) {
+            ArrayList<String> checksForAlert = DatabaseDataHandler.initDatabaseDataHandler()
+                    .getCheckListForAlertIdentifier(alertId);
+            checkList.addAll(checksForAlert);
+        }
     }
     
     @When("^I read the actual checks from the response file \"(.*)\"$")
@@ -285,8 +289,8 @@ public class RealtimeStepDefs {
     @Then("^I compare the expected checks with the actual checks$")
     public void iCompareTheExpectedChecksWithTheActualChecks() {
         if (!checkList.contains(expectedCheck)) {
-            String message = "Exppected check: %s\nActual check: %s\nAlert identifier: %s".formatted(expectedCheck,
-                    checkList, alertIdentifier);
+            String message = "Expected check: %s\nActual checks: %s\nAlert identifiers: %s".formatted(expectedCheck,
+                    checkList, String.join(", ", alertIdentifiers));
             throw new AssertionError(message);
         }
     }
@@ -294,8 +298,8 @@ public class RealtimeStepDefs {
     @Then("^I assert the actual checks contain \"([^\"]*)\"$")
     public void iAssertTheActualChecksContain(String check) {
         if (!checkContentActual.contains(check)) {
-            String message = "Exppected check: %s\nActual check: %s\nAlert identifier: %s".formatted(check,
-                    checkContentActual, alertIdentifier);
+            String message = "Expected check: %s\nActual check: %s\nAlert identifiers: %s".formatted(check,
+                    checkContentActual, String.join(", ", alertIdentifiers));
             throw new AssertionError(message);
         }
     }
