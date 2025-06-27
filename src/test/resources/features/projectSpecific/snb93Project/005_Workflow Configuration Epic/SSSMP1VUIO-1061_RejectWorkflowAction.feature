@@ -74,6 +74,9 @@
      Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
      Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
      Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
+     #Rejected By field verification
+     And I navigate to "Alert Details" tab on TF Alert Details Page
+     Then I see value: "System User" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
 
      Examples:
        | users | Action         | Comment          | AuditFromStatus     | AuditToStatus    | Reason | Domain             |
