@@ -50,7 +50,7 @@ public class MyWorkStepDefs {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.resetResultView();
         Map<String, String> criteria = dataTable.asMap(String.class, String.class);
-        myAlertsPage.fillAllAlertsFields(criteria);
+        myAlertsPage.fillMyAlertsFields(criteria);
         myAlertsPage.clickSearch();
     }
 
@@ -404,7 +404,6 @@ public class MyWorkStepDefs {
     @When("^I search remembered Alert on My Alerts Page$")
     public void iSearchRememberedAlertOnAllAlertsPage() {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
-        myAlertsPage.resetResultView();
         myAlertsPage.searchRememberedAlert();
         myAlertsPage.clickSearch();
     }

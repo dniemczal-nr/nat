@@ -77,6 +77,7 @@ public class GroupWorkStepDefs {
     public void iAmProvidingAndSubmittingASearchCriteriaInWlmViewOnAllAlerts(DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.changeSearchView("Watch List Manager");
+        allAlertsPage.clickClearButtonToClearSearchCriteria();
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
@@ -1299,7 +1300,6 @@ public class GroupWorkStepDefs {
     @When("I search remembered Alert on All Alerts Page")
     public void iSearchRememberedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.resetResultView();
         allAlertsPage.searchRememberedAlert();
         allAlertsPage.clickSearch();
     }
