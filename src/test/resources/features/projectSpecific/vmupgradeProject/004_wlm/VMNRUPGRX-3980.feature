@@ -28,7 +28,7 @@ Feature: [VMNRUPGRX-3980] - Verify Management of IET WLM Alert Types via Mainten
     When I enter value: "1234567890123456789012345678901234567890123451167890" to text field with Id: "VMIETWLM_AlertType_Add__VMIETWLM_AlertType_Code"
     And I enter value: "testtesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttestte" to text field with Id: "VMIETWLM_AlertType_Add__VMIETWLM_AlertType_Description"
     And I click button with label: "Submit"
-    Then I should see error message: "CFG-10027 - Code exceeds maximum length of 50."
+    Then I should see message: "CFG-10027 - Code exceeds maximum length of 50."
     # Step5
     When I enter value: "test123" to text field with Id: "VMIETWLM_AlertType_Add__VMIETWLM_AlertType_Code"
     And I enter value: "test" to text field with Id: "VMIETWLM_AlertType_Add__VMIETWLM_AlertType_Description"

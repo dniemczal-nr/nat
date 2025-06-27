@@ -373,4 +373,16 @@ public class DatabaseStepDefs {
             throw new AssertionError("No data found in the database for the given query: " + query);
         }
     }
+
+    @Then("^The remembered customer has no open alert")
+    public void theRememberedCustomerHasNoOpenAlert() {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String customerId = CommonDataHolder.getInstance().getCustomerId();
+        String query = String.format("select count(1) as alertCount from alert_header where subject_id = '%s'", customerId);
+        String results = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "alertCount");
+        int alertCount = Integer.parseInt(results);
+        if (alertCount > 0) {
+            throw new AssertionError(String.format("Alerts exist for the customer %s", customerId));
+        }
+    }
 }
