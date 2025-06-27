@@ -3359,4 +3359,56 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id(fieldId)).sendKeys(currentDate);
         iWaitForProcessingEnd();
     }
+
+    @Then("^I ensure to see value greater than 0 in column: \"([^\"]*)\" in row: \"([^\"]*)\" in table id: \"([^\"]*)\"$")
+    public void iEnsureToSeeValueGreaterThanZeroInColumnWithHeaderInRowInTableId(String columnName,
+                                                                                 String rowNumber,
+                                                                                 String tableId) throws Throwable {
+        WebElement table = driver.findElement(By.id(tableId));
+
+        // Find all header columns in THEAD
+        List<WebElement> headers = table.findElements(By.xpath(".//thead/tr/th"));
+        int colIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            String headerText = headers.get(i).getText().replace("\u00A0", " ").trim(); // Sometimes &nbsp; is used
+            System.out.println("Header " + i + ": " + headerText);
+            if (headerText.equals(columnName)) {
+                colIndex = i;
+                break;
+            }
+        }
+        if (colIndex == -1) {
+            throw new AssertionError("Column '" + columnName + "' not found in table with id '" + tableId + "'");
+        }
+
+        // Only consider rows that are visible and have data (skip hidden or structural rows)
+        List<WebElement> dataRows = table.findElements(By.xpath(".//tbody/tr[not(contains(@style,'display: none')) and (contains(@class,'even') or contains(@class,'odd'))]"));
+
+        int rowIdx = Integer.parseInt(rowNumber); // If your 'utils.getRowNumber()' just parses the int, otherwise use that.
+
+        if (rowIdx < 1 || rowIdx > dataRows.size()) {
+            throw new AssertionError("Row " + rowIdx + " not found in table with id '" + tableId + "', visible data rows: " + dataRows.size());
+        }
+        WebElement row = dataRows.get(rowIdx - 1);
+
+        // Find all cells (both th and td)
+        List<WebElement> cells = row.findElements(By.xpath("./th|./td"));
+        System.out.println("Row " + rowIdx + " has " + cells.size() + " cells.");
+        if (colIndex < 0 || colIndex >= cells.size()) {
+            throw new AssertionError("Column index " + (colIndex + 1) + " not found in row " + rowIdx + " (has " + cells.size() + " cells)");
+        }
+
+        WebElement cell = cells.get(colIndex);
+        String valueText = cell.getText().replaceAll("[^\\d.\\-]", "");
+        System.out.println("Value in row " + rowIdx + ", column '" + columnName + "': " + valueText);
+
+        if (valueText.isEmpty()) {
+            throw new AssertionError("No numeric value found in row " + rowIdx + ", column '" + columnName + "'");
+        }
+
+        double value = Double.parseDouble(valueText);
+        if (!(value > 0)) {
+            throw new AssertionError("Value " + value + " is not greater than 0 in row " + rowIdx + ", column '" + columnName + "'");
+        }
+    }
 }
