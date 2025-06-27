@@ -1,12 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-3894" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-3745" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@VMNRUPGRX-3894
+@VMNRUPGRX-3745
 @wlm_regression
 @full_regression
-  @tz_testing
 
-
-Feature: [VMNRUPGRX-3894] - Verify the system's behaviour when all WLM alert types are deselected.
+Feature: [VMNRUPGRX-3745] - Verify the system's behaviour when all WLM alert types are deselected.
 
   Background:
     Given I set connection with BATCH server
@@ -44,7 +42,6 @@ Feature: [VMNRUPGRX-3894] - Verify the system's behaviour when all WLM alert typ
     And I click button with label: "Search"
     And I click on element with XPath: "//table[@id='VMEIM_ListCustomersMatching_interactiveListTable']//td[contains(@class, 'CUSTOMER_NAME')]/a"
     And I click on element with XPath: "//table[@id='VMEIM_CustomerAlertsList_interactiveListTable']//td[contains(@class, 'ALERT_IDENTIFIER')]/a"
-    #Then I see value: "<string>" in column: "IET Score" in row: "<string>" in section name: "All Matches"
     Then I ensure to see value greater than 0 in column: "IET Score" in row: "1" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
 
     Examples:
