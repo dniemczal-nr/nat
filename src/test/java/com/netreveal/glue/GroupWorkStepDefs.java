@@ -2511,6 +2511,7 @@ public class GroupWorkStepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setBatchAlertDetailsList(list);
         allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
-        assertThat(allScreeningBatchesPagePage.checkBatchAlertDetailsFields(simpleSupport.getBatchAlertDetails())).isTrue();
+        assertThat(allScreeningBatchesPagePage.checkBatchAlertDetailsFields(
+                simpleSupport.getBatchAlertDetails())).isTrue();
     }
 }

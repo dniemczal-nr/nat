@@ -156,6 +156,5 @@ public class StepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         jobSchedulesPage = JobSchedulesPage.initJobSchedulesPage();
         jobSchedulesPage.verifyDetails(list);
-
     }
 }
