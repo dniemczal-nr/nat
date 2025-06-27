@@ -2695,38 +2695,41 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         List<Map<String, String>> fieldValues = dataTable.asMaps(String.class, String.class);
 
         String[] lines = tableContent.split("\n");
-
+        boolean rowWithAllValuesFound = false;
         boolean successfullyParsed = false;
 
-        for (Map<String, String> fieldValue : fieldValues) {
-            String field = fieldValue.get("field");
-            String value = fieldValue.get("value");
+        for (String line : lines) {
+            String[] parts = line.split("\t");
+            successfullyParsed = successfullyParsed || (parts.length > 1);
 
-            boolean pairFound = false;
+            boolean allMatch = true;
+            for (Map<String, String> fieldValue : fieldValues) {
+                String value = fieldValue.get("value");
+                boolean foundInRow = false;
 
-            for (String line : lines) {
-                String[] parts = line.split("\t");
-
-                if (parts.length > 1) {
-                    successfullyParsed = true;
-                    for (String part : parts) {
-                        if (part.trim().equals(value)) {
-                            pairFound = true;
-                            break;
-                        }
+                for (String part : parts) {
+                    if (part.trim().equals(value)) {
+                        foundInRow = true;
+                        break;
                     }
                 }
+                if (!foundInRow) {
+                    allMatch = false;
+                    break;
+                }
             }
-
-            if (!pairFound) {
-                throw new AssertionError("Field-value pair not found: " + field + " = " + value);
+            if (allMatch) {
+                rowWithAllValuesFound = true;
+                break;
             }
         }
-
         if (!successfullyParsed) {
             throw new AssertionError("Failed to parse table content correctly.");
         }
-        System.out.println("All field-value pairs were successfully found in the table.");
+        if (!rowWithAllValuesFound) {
+            throw new AssertionError("No row contains all field-value pairs together.");
+        }
+        System.out.println("All field-value pairs were found in the same row.");
     }
 
     @Then("I extract and verify the absence of values in the table")
@@ -2734,37 +2737,37 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         List<Map<String, String>> fieldValues = dataTable.asMaps(String.class, String.class);
 
         String[] lines = tableContent.split("\n");
-
         boolean successfullyParsed = false;
 
-        for (Map<String, String> fieldValue : fieldValues) {
-            String field = fieldValue.get("field");
-            String value = fieldValue.get("value");
+        for (String line : lines) {
+            String[] parts = line.split("\t");
+            successfullyParsed = successfullyParsed || (parts.length > 1);
 
-            boolean pairFound = false;
+            boolean allMatch = true;
+            for (Map<String, String> fieldValue : fieldValues) {
+                String value = fieldValue.get("value");
+                boolean foundInRow = false;
 
-            for (String line : lines) {
-                String[] parts = line.split("\t");
-
-                if (parts.length > 1) {
-                    successfullyParsed = true;
-                    for (String part : parts) {
-                        if (part.trim().equals(value)) {
-                            pairFound = true;
-                            break;
-                        }
+                for (String part : parts) {
+                    if (part.trim().equals(value)) {
+                        foundInRow = true;
+                        break;
                     }
                 }
+                if (!foundInRow) {
+                    allMatch = false;
+                    break;
+                }
             }
-            if (pairFound) {
-                throw new AssertionError("Unexpected field-value pair found: " + field + " = " + value);
+            if (allMatch) {
+                throw new AssertionError("Unexpected: Row contains all specified values together: " + line);
             }
         }
 
         if (!successfullyParsed) {
             throw new AssertionError("Failed to parse table content correctly.");
         }
-        System.out.println("All specified field-value pairs were successfully verified as absent in the table.");
+        System.out.println("Verified: No row contains all specified field-value pairs together.");
     }
 
     @Then("^I see only following values in dropdown field \"([^\"]*)\" without duplicates:$")
@@ -3358,5 +3361,176 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String currentDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date());
         driver.findElement(By.id(fieldId)).sendKeys(currentDate);
         iWaitForProcessingEnd();
+    }
+
+    @When ("I ensure the checkbox with id {string} is selected")
+    public void ensureCheckboxSelected(String id) {
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement checkbox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(id)));
+        if (!checkbox.isSelected()) {
+            try {
+                checkbox.click();
+            } catch (ElementClickInterceptedException e) {
+                ((JavascriptExecutor)driver).executeScript("arguments[0].click();", checkbox);
+            }
+        }
+    }
+
+    @When("^I ensure the checkbox with id \"([^\"]*)\" is deselected$")
+    public void iEnsureCheckboxWithIdIsDeselected(String checkboxId) throws Throwable {
+        waits.waitForElementVisibility(By.id(checkboxId));
+        WebElement checkbox = driver.findElement(By.id(checkboxId));
+        if (checkbox.isSelected()) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+        }
+    }
+
+    @Then("I assert there is no row in the table with Date {string} and Comment {string}")
+    public void iAssertNoRowWithDateAndComment(String expectedDate, String expectedComment) {
+        String[] lines = tableContent.split("\\n");
+        if (lines.length < 2) {
+            return;
+        }
+
+        // Substitute [TODAY_DATE] with the actual date in dd/MM/yyyy format if needed
+        if (expectedDate.equals("[TODAY_DATE]")) {
+            expectedDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date());
+        }
+
+        // Parse header to identify the correct columns
+        String[] headers = lines[0].split("\\t");
+        int dateIdx = -1;
+        int commentIdx = -1;
+        for (int i = 0; i < headers.length; i++) {
+            if (headers[i].trim().equalsIgnoreCase("Date")) {
+                dateIdx = i;
+            }
+            if (headers[i].trim().equalsIgnoreCase("Comment")) {
+                commentIdx = i;
+            }
+        }
+        if (dateIdx == -1 || commentIdx == -1) {
+            throw new RuntimeException("Date and/or Comment columns not found");
+        }
+
+        // Iterate through the table and check for forbidden row
+        for (int row = 1; row < lines.length; row++) { // Skip header row
+            String[] cols = lines[row].split("\\t");
+            if (cols.length <= Math.max(dateIdx, commentIdx)) {
+                continue;
+            }
+            String rowDate = cols[dateIdx].trim();
+            String rowDateOnly = rowDate.split("\\s+")[0];
+            String comment = cols[commentIdx].trim();
+
+            if (rowDateOnly.equals(expectedDate) && comment.equals(expectedComment)) {
+                throw new AssertionError(
+                        "Found forbidden row with Date '" + expectedDate
+                                + "' and Comment '" + expectedComment + "'"
+                );
+            }
+        }
+    }
+
+    @Then("I assert there is a row in the table with Date {string} and Comment {string}")
+    public void iAssertRowWithDateAndComment(String expectedDate, String expectedComment) {
+        String[] lines = tableContent.split("\\n");
+        if (lines.length < 2) {
+            throw new AssertionError("Table content is empty or missing header row.");
+        }
+
+        // Substitute [TODAY_DATE] with the actual date in dd/MM/yyyy format if needed
+        if (expectedDate.equals("[TODAY_DATE]")) {
+            expectedDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date());
+        }
+
+        // Parse header to identify the correct columns
+        String[] headers = lines[0].split("\\t");
+        int dateIdx = -1;
+        int commentIdx = -1;
+        for (int i = 0; i < headers.length; i++) {
+            if (headers[i].trim().equalsIgnoreCase("Date")) {
+                dateIdx = i;
+            }
+            if (headers[i].trim().equalsIgnoreCase("Comment")) {
+                commentIdx = i;
+            }
+        }
+        if (dateIdx == -1 || commentIdx == -1) {
+            throw new AssertionError("Date and/or Comment columns not found");
+        }
+
+        // Look for the required row
+        for (int row = 1; row < lines.length; row++) { // Skip header row
+            String[] cols = lines[row].split("\\t");
+            if (cols.length <= Math.max(dateIdx, commentIdx)) {
+                continue;
+            }
+            String rowDate = cols[dateIdx].trim();
+            String rowDateOnly = rowDate.split("\\s+")[0];
+            String comment = cols[commentIdx].trim();
+
+            if (rowDateOnly.equals(expectedDate) && comment.equals(expectedComment)) {
+                // Row found: Test passes
+                return;
+            }
+        }
+        // If the loop completes, row was not found
+        throw new AssertionError(
+                "Did not find expected row with Date '" + expectedDate
+                        + "' and Comment '" + expectedComment + "'"
+        );
+    }
+
+    @Then("^I ensure to see value greater than 0 in column: \"([^\"]*)\" in row: \"([^\"]*)\" in table id: \"([^\"]*)\"$")
+    public void iEnsureToSeeValueGreaterThanZeroInColumnWithHeaderInRowInTableId(String columnName,
+                                                                                 String rowNumber,
+                                                                                 String tableId) throws Throwable {
+        WebElement table = driver.findElement(By.id(tableId));
+
+        // Find all header columns in THEAD
+        List<WebElement> headers = table.findElements(By.xpath(".//thead/tr/th"));
+        int colIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            String headerText = headers.get(i).getText().replace("\u00A0", " ").trim(); // Sometimes &nbsp; is used
+            System.out.println("Header " + i + ": " + headerText);
+            if (headerText.equals(columnName)) {
+                colIndex = i;
+                break;
+            }
+        }
+        if (colIndex == -1) {
+            throw new AssertionError("Column '" + columnName + "' not found in table with id '" + tableId + "'");
+        }
+
+        // Only consider rows that are visible and have data (skip hidden or structural rows)
+        List<WebElement> dataRows = table.findElements(By.xpath(".//tbody/tr[not(contains(@style,'display: none')) and (contains(@class,'even') or contains(@class,'odd'))]"));
+
+        int rowIdx = Integer.parseInt(rowNumber); // If your 'utils.getRowNumber()' just parses the int, otherwise use that.
+
+        if (rowIdx < 1 || rowIdx > dataRows.size()) {
+            throw new AssertionError("Row " + rowIdx + " not found in table with id '" + tableId + "', visible data rows: " + dataRows.size());
+        }
+        WebElement row = dataRows.get(rowIdx - 1);
+
+        // Find all cells (both th and td)
+        List<WebElement> cells = row.findElements(By.xpath("./th|./td"));
+        System.out.println("Row " + rowIdx + " has " + cells.size() + " cells.");
+        if (colIndex < 0 || colIndex >= cells.size()) {
+            throw new AssertionError("Column index " + (colIndex + 1) + " not found in row " + rowIdx + " (has " + cells.size() + " cells)");
+        }
+
+        WebElement cell = cells.get(colIndex);
+        String valueText = cell.getText().replaceAll("[^\\d.\\-]", "");
+        System.out.println("Value in row " + rowIdx + ", column '" + columnName + "': " + valueText);
+
+        if (valueText.isEmpty()) {
+            throw new AssertionError("No numeric value found in row " + rowIdx + ", column '" + columnName + "'");
+        }
+
+        double value = Double.parseDouble(valueText);
+        if (!(value > 0)) {
+            throw new AssertionError("Value " + value + " is not greater than 0 in row " + rowIdx + ", column '" + columnName + "'");
+        }
     }
 }

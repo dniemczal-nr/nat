@@ -2231,6 +2231,8 @@ public class TestDataHandler {
                 return Config.getInsuranceAmlDetectionFilesPath();
             case "Templates":
                 return Config.getTemplatesFilesPath();
+            case "Attachments":
+                return Config.getAttachmentsTestFilesFolderPath();
             default:
                 return null;
         }
