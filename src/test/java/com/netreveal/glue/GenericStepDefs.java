@@ -3533,4 +3533,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Value " + value + " is not greater than 0 in row " + rowIdx + ", column '" + columnName + "'");
         }
     }
+
+    @Then("I assert there are no duplicate remembered alerts in the All Alerts results")
+    public void iAssertThereAreNoDuplicateRememberedAlertsInTheAllAlertsResults() {
+        String rememberedAlertId = ScenarioDataContainer.getInstance().getValue("alertId");
+        List<WebElement> alertIdCells = driver.findElements(By.xpath("//td[contains(@class, 'ALERT_IDENTIFIER')]//a"));
+        int count = 0;
+        for (WebElement cell : alertIdCells) {
+            if (cell.getText().trim().equals(rememberedAlertId)) {
+                count++;
+            }
+        }
+        if (count > 1) {
+            throw new AssertionError("Duplicate alert found: alert ID " + rememberedAlertId + " appears " + count + " times in results!");
+        }
+        System.out.println("No duplicate for alert ID " + rememberedAlertId + " present in results.");
+    }
 }
