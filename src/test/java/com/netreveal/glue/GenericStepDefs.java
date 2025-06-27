@@ -3360,6 +3360,125 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When ("I ensure the checkbox with id {string} is selected")
+    public void ensureCheckboxSelected(String id) {
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement checkbox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(id)));
+        if (!checkbox.isSelected()) {
+            try {
+                checkbox.click();
+            } catch (ElementClickInterceptedException e) {
+                ((JavascriptExecutor)driver).executeScript("arguments[0].click();", checkbox);
+            }
+        }
+    }
+
+    @When("^I ensure the checkbox with id \"([^\"]*)\" is deselected$")
+    public void iEnsureCheckboxWithIdIsDeselected(String checkboxId) throws Throwable {
+        waits.waitForElementVisibility(By.id(checkboxId));
+        WebElement checkbox = driver.findElement(By.id(checkboxId));
+        if (checkbox.isSelected()) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+        }
+    }
+
+    @Then("I assert there is no row in the table with Date {string} and Comment {string}")
+    public void iAssertNoRowWithDateAndComment(String expectedDate, String expectedComment) {
+        String[] lines = tableContent.split("\\n");
+        if (lines.length < 2) {
+            return;
+        }
+
+        // Substitute [TODAY_DATE] with the actual date in dd/MM/yyyy format if needed
+        if (expectedDate.equals("[TODAY_DATE]")) {
+            expectedDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date());
+        }
+
+        // Parse header to identify the correct columns
+        String[] headers = lines[0].split("\\t");
+        int dateIdx = -1;
+        int commentIdx = -1;
+        for (int i = 0; i < headers.length; i++) {
+            if (headers[i].trim().equalsIgnoreCase("Date")) {
+                dateIdx = i;
+            }
+            if (headers[i].trim().equalsIgnoreCase("Comment")) {
+                commentIdx = i;
+            }
+        }
+        if (dateIdx == -1 || commentIdx == -1) {
+            throw new RuntimeException("Date and/or Comment columns not found");
+        }
+
+        // Iterate through the table and check for forbidden row
+        for (int row = 1; row < lines.length; row++) { // Skip header row
+            String[] cols = lines[row].split("\\t");
+            if (cols.length <= Math.max(dateIdx, commentIdx)) {
+                continue;
+            }
+            String rowDate = cols[dateIdx].trim();
+            String rowDateOnly = rowDate.split("\\s+")[0];
+            String comment = cols[commentIdx].trim();
+
+            if (rowDateOnly.equals(expectedDate) && comment.equals(expectedComment)) {
+                throw new AssertionError(
+                        "Found forbidden row with Date '" + expectedDate
+                                + "' and Comment '" + expectedComment + "'"
+                );
+            }
+        }
+    }
+
+    @Then("I assert there is a row in the table with Date {string} and Comment {string}")
+    public void iAssertRowWithDateAndComment(String expectedDate, String expectedComment) {
+        String[] lines = tableContent.split("\\n");
+        if (lines.length < 2) {
+            throw new AssertionError("Table content is empty or missing header row.");
+        }
+
+        // Substitute [TODAY_DATE] with the actual date in dd/MM/yyyy format if needed
+        if (expectedDate.equals("[TODAY_DATE]")) {
+            expectedDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date());
+        }
+
+        // Parse header to identify the correct columns
+        String[] headers = lines[0].split("\\t");
+        int dateIdx = -1;
+        int commentIdx = -1;
+        for (int i = 0; i < headers.length; i++) {
+            if (headers[i].trim().equalsIgnoreCase("Date")) {
+                dateIdx = i;
+            }
+            if (headers[i].trim().equalsIgnoreCase("Comment")) {
+                commentIdx = i;
+            }
+        }
+        if (dateIdx == -1 || commentIdx == -1) {
+            throw new AssertionError("Date and/or Comment columns not found");
+        }
+
+        // Look for the required row
+        for (int row = 1; row < lines.length; row++) { // Skip header row
+            String[] cols = lines[row].split("\\t");
+            if (cols.length <= Math.max(dateIdx, commentIdx)) {
+                continue;
+            }
+            String rowDate = cols[dateIdx].trim();
+            String rowDateOnly = rowDate.split("\\s+")[0];
+            String comment = cols[commentIdx].trim();
+
+            if (rowDateOnly.equals(expectedDate) && comment.equals(expectedComment)) {
+                // Row found: Test passes
+                return;
+            }
+        }
+        // If the loop completes, row was not found
+        throw new AssertionError(
+                "Did not find expected row with Date '" + expectedDate
+                        + "' and Comment '" + expectedComment + "'"
+        );
+    }
+
     @Then("^I ensure to see value greater than 0 in column: \"([^\"]*)\" in row: \"([^\"]*)\" in table id: \"([^\"]*)\"$")
     public void iEnsureToSeeValueGreaterThanZeroInColumnWithHeaderInRowInTableId(String columnName,
                                                                                  String rowNumber,
