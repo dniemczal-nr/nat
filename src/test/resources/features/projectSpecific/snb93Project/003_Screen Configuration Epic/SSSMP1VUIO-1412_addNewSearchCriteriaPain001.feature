@@ -21,8 +21,6 @@ Feature: SSSMP1VUIO-1412-Ensure Pain 001 search criteria are added and mapped co
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I wait here for: "2" seconds
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                           | value                                                                                                          |
       | Transaction Reference 20        | PAIN00100109                                                                                                   |
@@ -67,10 +65,8 @@ Feature: SSSMP1VUIO-1412-Ensure Pain 001 search criteria are added and mapped co
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
-    #Check search criteria fields
     And I maximise SEARCH MY ALERTS section
+    And I am providing and submitting a search criteria on My Alerts:
     #SNB Attributes CHECK
       | field                           | value                                                                                                          |
       | Transaction Reference 20        | PAIN00100109                                                                                                   |

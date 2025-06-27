@@ -387,6 +387,12 @@ public class GroupWorkStepDefs {
         utils.filterResultsByColumnAndValue(columnName, filterValue);
     }
 
+    @When("^I clear filtering in \"(.*)\" column$")
+    public void iFilterResultsByColumnWithValue(String columnName) {
+        Utils utils = new Utils();
+        utils.clearFilterByColumn(columnName);
+    }
+
     @When("^I filter results by following criteria$")
     public void iFilterResultsByFollowingCriteria(DataTable dataTable) {
         List<Map<String, String>> filters = dataTable.asMaps(String.class, String.class);
