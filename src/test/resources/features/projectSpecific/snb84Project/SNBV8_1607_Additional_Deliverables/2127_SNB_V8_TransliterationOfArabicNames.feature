@@ -3,7 +3,7 @@
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8-2127_TransliterationOfArabicNames
 
-Feature: SNBV8-2127 Transliteration of all screening fields
+Feature: SNBV8-2127 - Transliteration of all screening fields
 
   Background:
     Given I open NetReveal Environment
