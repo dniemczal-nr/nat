@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-3981" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@VMNRUPGRX-3735
+@VMNRUPGRX-3981
 @wlm_regression
 @full_regression
 
@@ -199,6 +199,7 @@ Feature: [VMNRUPGRX-3981] - Verify that IET processes only WLM alerts with a "Ne
     And I click button with label: "Submit"
 
     Examples:
+
       | user                |
       | test_lpe_risksysmgr |
       | test_lpe_fraudtech  |
