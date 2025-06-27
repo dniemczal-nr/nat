@@ -3,14 +3,17 @@ package com.netreveal.glue;
 import com.google.common.base.Splitter;
 import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.pages.menuItems.watchlistManager.Lists.ListsPage;
+import com.netreveal.pages.menuItems.watchlistManager.administration.DataSourceCheckPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.util.Config;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
+import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -19,6 +22,7 @@ public class WatchlistManagerStepDefs {
 
     private AdHocLookupPage adHocLookupPage;
     private ModelRepositoryPage modelRepositoryPage;
+    private DataSourceCheckPage dataSourceCheckPage;
 
     private ListsPage listsPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -145,5 +149,22 @@ public class WatchlistManagerStepDefs {
         String listFileLocalPath = Config.getStandardListsFolderPath() + File.separator + standardListName;
         listsPage.passListFileUsingChooseFileButton(listFileLocalPath);
         listsPage.chooseListLoadMethod(loadMethod);
+    }
+
+    @Then("I check if {string} data source is available in {string} section and click it")
+    public void iCheckIfDataSourceIsAvailableInSectionAndClickIt(String dataSource, String sectionName) {
+        dataSourceCheckPage = DataSourceCheckPage.initDataSourceCheckPage();
+        dataSourceCheckPage.checkDataSourceName(dataSource, sectionName);
+    }
+
+    @Then("I Verify if configuration matches the documentation:")
+    public void iVerifyIfConfigurationMatchesTheDocumentation(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        dataSourceCheckPage.checkDetectionData(list);
+    }
+
+    @Then("I assert that selected value in {string} dropdown is {string}")
+    public void iAssertThatSelectedValueInDropdownIs(String dropdown, String value) {
+        dataSourceCheckPage.checkDropdown(dropdown, value);
     }
 }

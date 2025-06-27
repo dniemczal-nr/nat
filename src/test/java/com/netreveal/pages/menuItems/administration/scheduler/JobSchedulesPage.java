@@ -4,6 +4,10 @@ import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
+
+import java.util.List;
+import java.util.Map;
 
 public class JobSchedulesPage extends CommonNetRevealPage<JobSchedulesPage> {
     public static JobSchedulesPage initJobSchedulesPage() {
@@ -41,5 +45,25 @@ public class JobSchedulesPage extends CommonNetRevealPage<JobSchedulesPage> {
     public void clickCancelButton() {
         waits.waitForProcessingToFinish(processingTable);
         cancelButton.click();
+    }
+
+    public void verifyDetails(List<Map<String, String>> list) {
+        String xpath;
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String name = aList.get("name");
+            String value = aList.get("value");
+            if (field.equals("input")) {
+                xpath = "//input[@name='" + name + "']";
+                waits.waitForElementVisibility(By.xpath(xpath));
+                assert driver.findElement(By.xpath(xpath)).getAttribute("value").equals(value);
+            } else if (field.equals("select")) {
+                waits.waitForElementVisibility(driver.findElement(By.xpath("//select[@name='" + name + "']")));
+                Select select = new Select(driver.findElement(By.xpath("//select[@name='" + name + "']")));
+                assert select.getFirstSelectedOption().getAttribute("value").equals(value);
+            } else {
+                assert false;
+            }
+        }
     }
 }
