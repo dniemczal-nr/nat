@@ -10,6 +10,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -217,7 +218,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
-        //waits.waitForProcessingToFinish(processingTable);
     }
 
     public void selectColumnToBeInvisible(String column) {
@@ -391,8 +391,41 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                 && createdBetweenFrom.isDisplayed());
     }
 
-    public void fillAllAlertsFields(Map<String, String> criteria) {
-        resetResultView();
+    public void fillMyAlertsFields(Map<String, String> criteria) {
+        Map<String, WebElement> fieldToElement = new HashMap<>();
+        fieldToElement.put("Alert ID", searchAlertId);
+        fieldToElement.put("Date From", dateFrom);
+        fieldToElement.put("Date To", dateTo);
+        fieldToElement.put("Assigned To", assignedToField);
+        fieldToElement.put("Assigned By", assignedByField);
+        fieldToElement.put("Status", alertStatus);
+        fieldToElement.put("Type/Sub-Type", typeSubTypeDropDown);
+        fieldToElement.put("Data Source", dataSourceDropDown);
+        fieldToElement.put("Detection Check", detectionCheckDropDown);
+        fieldToElement.put("Transaction Reference 20", transactionReference20);
+        fieldToElement.put("Amount Between", amountBetween);
+        fieldToElement.put("Requester Account Number - IBAN", requesterAccountNumberIban);
+        fieldToElement.put("Requester Name", requesterName);
+        fieldToElement.put("Sender BIC", senderBic);
+        fieldToElement.put("Third Party BIC", thirdpartyBic);
+        fieldToElement.put("Information Requested?", informationRequested);
+        fieldToElement.put("Follow-up", followUp);
+        fieldToElement.put("Value Date", valueDate);
+        fieldToElement.put("Currency", currencyValue);
+        fieldToElement.put("Receiver Account Number - IBAN", receiverAccountNumberIban);
+        fieldToElement.put("Receiver Name", receiverName);
+        fieldToElement.put("Receiver BIC", receiverBic);
+        fieldToElement.put("Priority?", priorityField);
+
+        // Wait for all relevant elements to be visible
+        for (Map.Entry<String, String> entry : criteria.entrySet()) {
+            String field = entry.getKey();
+            if (fieldToElement.containsKey(field) && fieldToElement.get(field) != null) {
+                waits.waitForElementVisibility(fieldToElement.get(field));
+            }
+        }
+
+        // Process the fields as before, but without waiting
         for (Map.Entry<String, String> entry : criteria.entrySet()) {
             String field = entry.getKey();
             String value = entry.getValue();
@@ -403,9 +436,8 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
             if (value != null) {
                 switch (field) {
                     case "Alert ID":
-                    case "ALert ID": // handle typo/case
+                    case "ALert ID":
                         value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
-                        waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
                         searchAlertId.sendKeys(value);
                         break;
@@ -414,7 +446,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                             value = java.time.LocalDate.now()
                                     .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
                         }
-                        waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(value);
                         break;
@@ -423,73 +454,59 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                             value = java.time.LocalDate.now()
                                     .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
                         }
-                        waits.waitForElementVisibility(dateTo);
                         dateTo.clear();
                         dateTo.sendKeys(value);
                         break;
                     case "Assigned To":
-                        waits.waitForElementVisibility(assignedToField);
                         assignedToField.clear();
                         assignedToField.sendKeys(value);
                         break;
                     case "Assigned By":
-                        waits.waitForElementVisibility(assignedByField);
                         assignedByField.clear();
                         assignedByField.sendKeys(value);
                         break;
                     case "Status":
                         expandSearchMyAlertsSection();
-                        waits.waitForElementVisibility(alertStatus);
                         WebElement input = alertStatus.findElement(By.cssSelector(".chosen-choices input.chosen-search-input"));
                         input.clear();
                         input.click();
                         input.sendKeys(value + Keys.ENTER);
                         break;
                     case "Type/Sub-Type":
-                        waits.waitForElementVisibility(typeSubTypeDropDown);
                         utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
                         break;
                     case "Data Source":
-                        waits.waitForElementVisibility(dataSourceDropDown);
                         utils.chooseValueFromSelectDropdown(dataSourceDropDown, value);
                         break;
                     case "Detection Check":
-                        waits.waitForElementVisibility(detectionCheckDropDown);
                         utils.chooseValueFromSelectDropdown(detectionCheckDropDown, value);
                         break;
                     case "Transaction Reference 20":
-                        waits.waitForElementVisibility(transactionReference20);
                         transactionReference20.clear();
                         transactionReference20.sendKeys(value);
                         break;
                     case "Amount Between":
-                        waits.waitForElementVisibility(amountBetween);
                         amountBetween.clear();
                         amountBetween.sendKeys(value);
                         break;
                     case "Requester Account Number - IBAN":
                     case "Requester Account - IBAN":
-                        waits.waitForElementVisibility(requesterAccountNumberIban);
                         requesterAccountNumberIban.clear();
                         requesterAccountNumberIban.sendKeys(value);
                         break;
                     case "Requester Name":
-                        waits.waitForElementVisibility(requesterName);
                         requesterName.clear();
                         requesterName.sendKeys(value);
                         break;
                     case "Sender BIC":
-                        waits.waitForElementVisibility(senderBic);
                         senderBic.clear();
                         senderBic.sendKeys(value);
                         break;
                     case "Third Party BIC":
-                        waits.waitForElementVisibility(thirdpartyBic);
                         thirdpartyBic.clear();
                         thirdpartyBic.sendKeys(value);
                         break;
                     case "Information Requested?":
-                        waits.waitForElementVisibility(informationRequested);
                         Select infoRequestedSelect = new Select(informationRequested);
                         if ("Yes".equalsIgnoreCase(value)) {
                             infoRequestedSelect.selectByValue("Y");
@@ -500,36 +517,29 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                         }
                         break;
                     case "Follow-up":
-                        waits.waitForElementVisibility(followUp);
                         utils.chooseValueFromSelectDropdown(followUp, value);
                         break;
                     case "Value Date":
-                        waits.waitForElementVisibility(valueDate);
                         valueDate.clear();
                         valueDate.sendKeys(value);
                         break;
                     case "Currency":
-                        waits.waitForElementVisibility(currencyValue);
                         utils.chooseValueFromSelectDropdown(currencyValue, value);
                         break;
                     case "Receiver Account Number - IBAN":
                     case "Receiver Account - IBAN":
-                        waits.waitForElementVisibility(receiverAccountNumberIban);
                         receiverAccountNumberIban.clear();
                         receiverAccountNumberIban.sendKeys(value);
                         break;
                     case "Receiver Name":
-                        waits.waitForElementVisibility(receiverName);
                         receiverName.clear();
                         receiverName.sendKeys(value);
                         break;
                     case "Receiver BIC":
-                        waits.waitForElementVisibility(receiverBic);
                         receiverBic.clear();
                         receiverBic.sendKeys(value);
                         break;
                     case "Priority?":
-                        waits.waitForElementVisibility(priorityField);
                         utils.chooseValueFromSelectDropdown(priorityField, value);
                         break;
                     default:

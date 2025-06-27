@@ -1300,7 +1300,6 @@ public class GroupWorkStepDefs {
     @When("I search remembered Alert on All Alerts Page")
     public void iSearchRememberedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.resetResultView();
         allAlertsPage.searchRememberedAlert();
         allAlertsPage.clickSearch();
     }
