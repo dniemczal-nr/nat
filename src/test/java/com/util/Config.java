@@ -86,6 +86,10 @@ public class Config {
         return sBatchwatchFolderOnBatchServerPath;
     }
 
+    public static String getAmlAnalyticsFfGsvFolderOnBatchServerPath() {
+        return sAmlAnalyticsFfGsvFolderOnBatchServerPath;
+    }
+
     public static String getSmbdConfigFolderOnSmbdServerPath() {
         return sSmbdConfigOnSmbdServerPath;
     }

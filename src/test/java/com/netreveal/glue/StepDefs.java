@@ -1,9 +1,11 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.pages.menuItems.administration.scheduler.JobSchedulesPage;
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.*;
 import com.netreveal.support.pages.*;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 import io.qameta.allure.Step;
 
@@ -19,6 +21,7 @@ public class StepDefs {
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
+    private JobSchedulesPage jobSchedulesPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -146,5 +149,13 @@ public class StepDefs {
         boolean areExpectedPresent = menuHelper.checkForMenuItemsPresence(expectedMenuItemsSet);
         boolean areUnexpectedAbsent = menuHelper.checkForMenuItemsAbsence(unexpectedMenuItemsSet);
         assertThat(areExpectedPresent && areUnexpectedAbsent).isTrue();
+    }
+
+    @Then("I Verify job details:")
+    public void iVerifyJobDetails(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        jobSchedulesPage = JobSchedulesPage.initJobSchedulesPage();
+        jobSchedulesPage.verifyDetails(list);
+
     }
 }

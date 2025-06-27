@@ -1,10 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
-import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
-import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
-import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
-import com.netreveal.pages.menuItems.groupWork.QueryTeamAlertsPage;
+import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
@@ -27,6 +24,7 @@ public class GroupWorkStepDefs {
     private QueryTeamAlertsPage queryTeamAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
+    private AllScreeningBatchesPage allScreeningBatchesPagePage;
     private CaseDetailsPage caseDetailsPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
@@ -2487,5 +2485,32 @@ public class GroupWorkStepDefs {
     public void iFulfillPEPTypeAndClickSaveOnWlmActionCommentPage(String pepTypeValue) {
         alertDetailsManualPage.selectPepType(pepTypeValue);
         alertDetailsManualPage.clickSave();
+    }
+
+    @Then("I verify Subject Name: {string} on Screening Batches Page")
+    public void iVerifySubjectNameOnScreeningBatchesPage(String name) {
+        allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
+        allScreeningBatchesPagePage.verifySubject(name);
+    }
+
+    @Then("I verify number of alerts: {string} on Screening Batches Page")
+    public void iVerifyNumberOfAlertsOnScreeningBatchesPage(String number) {
+        allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
+        allScreeningBatchesPagePage.verifyNumberOfAlerts(number);
+    }
+
+    @Then("I verify Detection Check: {string} on Screening Batches Page")
+    public void iVerifyDetectionCheckOnScreeningBatchesPage(String detection) {
+        allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
+        allScreeningBatchesPagePage.verifyDetection(detection);
+    }
+
+    @Then("I assert that Batch Alert details have following data:")
+    public void iAssertThatBatchAlertDetailsHaveFollowingData(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setBatchAlertDetailsList(list);
+        allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
+        assertThat(allScreeningBatchesPagePage.checkBatchAlertDetailsFields(simpleSupport.getBatchAlertDetails())).isTrue();
     }
 }
