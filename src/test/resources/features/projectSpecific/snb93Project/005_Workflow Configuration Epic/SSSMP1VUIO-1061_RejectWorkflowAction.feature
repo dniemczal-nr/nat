@@ -81,3 +81,116 @@
      Examples:
        | users | Action         | Comment          | AuditFromStatus     | AuditToStatus    | Reason | Domain             |
        | admin | Reject         | Autotest Comment | Reject Requested    | Rejected         | Others | Payment Operations |
+
+
+   Scenario: Prepare test message
+     When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1061_Generate2Alerts.xml"
+     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+
+   Scenario Outline: 2-Test transaction status on All alerts matching screen - Failed/Rejected status
+     When I log into NetReveal as "<users>"
+     And I am on Main Menu
+     And I open menu item: "Group Work->All Alerts"
+#    And I change search view to "Watch List Manager" on All Alerts Page
+     And I am providing and submitting a search criteria in WLM view on All Alerts:
+       | field                    | value        |
+       | Alert ID                 | W%           |
+       | Active/Inactive          | Active       |
+       | Status                   | New          |
+     And I filter results by "Realtime Message ID" column with "AUTO_2ALERTS_001" value
+#    And I filter results by "Status" column with "New" value
+     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+     And I select the first not locked Wlm Alert on the All Alerts Page
+     And I wait here for: "5" seconds
+    #MAKING ASSIGN ACTION ON ALERT
+     And I select key action type: "Assign"
+     And I search and select for "%System User%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+     And I add and save comment on the Reason and Comment page
+     Then I assert that Workflow completion success message is visible on Alert Details Page
+    #MAKING Request Reject ON ALERT
+     And I select key action type: "Request Reject"
+     And I select value: "Others" from dropdown list with name: "REASON_CODE"
+     And I add and save comment on the Reason and Comment page staying on the current Alert
+     And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
+     And I click button with label: "Search"
+     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+     And I assert that Alert status is "Reject Requested"
+     #Execute Reject action
+     And I hove over Key Actions button
+     And I select key action type: "Reject"
+     And I select value: "Others" from dropdown list with name: "REASON_CODE"
+     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+     And I click radio button with label: "Stay on this alert"
+     And I click button with label: "Save"
+     And I wait here for: "5" seconds
+     And I click button with label: "Confirm"
+     And I assert that Alert status is "Rejected"
+     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+     And I wait here for: "5" seconds
+     And I get Message ID from main content on Alert Details Page
+    #Ensure transaction status is updated to Failed this transaction
+     And I am on Main Menu
+     And I open menu item: "Group Work->All Alerts"
+     And I change search view to "Watch List Manager" on All Alerts Page
+     And I wait here for: "2" seconds
+     And I am clearing search criteria on All Alerts Page
+     And I select value: "" from dropdown list with name: "ACTIVE_FLAG"
+     And I am providing and submitting a search criteria in WLM view on All Alerts:
+       | field                    | value        |
+       | Alert ID                 | W%           |
+#    And I reset result view on All Alerts Page
+     And I filter results by "Realtime Message ID" column with "AUTO_2ALERTS_001" value
+     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+     And I filter results by "Status" column with "Rejected" value
+     Then I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
+     And I filter results by "Type/Sub-Type" column with "AML" value
+     And I apply the following filters in WLM result view on All Alerts:
+       | field               | value                |
+       | Message Id          | remembered           |
+     And I select the first not locked Wlm Alert on the All Alerts Page
+     And I wait here for: "5" seconds
+    #MAKING ASSIGN ACTION ON ALERT
+     And I select key action type: "Assign"
+     And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
+     And I add and save comment on the Reason and Comment page
+     Then I assert that Workflow completion success message is visible on Alert Details Page
+    #MAKING Request Reject ON ALERT
+     And I select key action type: "Request Reject"
+     And I select value: "Others" from dropdown list with name: "REASON_CODE"
+     And I add and save comment on the Reason and Comment page staying on the current Alert
+     And I select value: "AML Supervisor Group" from dropdown list with name: "GROUP_ID"
+     And I click button with label: "Search"
+     And I search and select for "%System%" user in "AML Supervisor Group" group on the Search EIM User Page
+     And I assert that Alert status is "Reject Requested"
+     #Execute Reject action
+     And I hove over Key Actions button
+     And I select key action type: "Reject"
+     And I select value: "Others" from dropdown list with name: "REASON_CODE"
+     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+     And I click radio button with label: "Stay on this alert"
+     And I click button with label: "Save"
+     And I wait here for: "5" seconds
+     And I click button with label: "Confirm"
+     And I assert that Alert status is "Rejected"
+     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+     And I wait here for: "5" seconds
+     And I get Message ID from main content on Alert Details Page
+    #Ensure transaction status is updated to Failed this transaction
+     And I am on Main Menu
+     And I open menu item: "Group Work->All Alerts"
+     And I change search view to "Watch List Manager" on All Alerts Page
+     And I wait here for: "2" seconds
+     And I am providing and submitting a search criteria in WLM view on All Alerts:
+       | field                    | value        |
+       | Alert ID                 | W%           |
+       | Active/Inactive          | Inactive     |
+       | Status                   | Rejected     |
+#    And I reset result view on All Alerts Page
+     And I filter results by "Realtime Message ID" column with "AUTO_2ALERTS_001" value
+     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+     And I see value: "Failed" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
+
+     Examples:
+       | users |
+       | admin |
