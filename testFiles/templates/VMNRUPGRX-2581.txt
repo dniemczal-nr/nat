@@ -1,0 +1,2 @@
+subject_dob,subject_city,subject_country,subject_country_code,subject_address,subject_name,subject_pob,subject_role,subject_id,delta_record_flag,organization,fp_wlm_timestamp_str
+1936/07/01,Baghdad,Iraq,IRQ,Baghdad Mosuk,Abdel Karim CHOLLOY,Mosul,Prime Minister,337,Y,VMAMLA,17/3/2022 14:47:59
