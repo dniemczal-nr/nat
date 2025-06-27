@@ -4,14 +4,14 @@
 @wlm_regression
 @full_regression
 
-Feature: [VMNRUPGRX-3745] - Verify the system's behaviour when all WLM alert types are deselected.
+Feature: [VMNRUPGRX-3745] - Verify that newly added alert types can be excluded from IET processing.
 
   Background:
     Given I set connection with BATCH server
     And I set SFTP Channel connection with BATCH server
     And I open NetReveal Environment
 
-  Scenario Outline: Check if WLM alert types can be deselected and the system behaves correctly
+  Scenario Outline: Check if newly added alert types can be excluded from IET processing
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Maintenance->IET WLM Alert Types"
