@@ -3435,3 +3435,18 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3434;;;;pain.001;;;;MX debtor proxy agent account name check against the WC Sanctions ISP Madrid  ;;;;;;;;
 3435;;;;pain.001;;;;MX debtor proxy agent account name check against White list ;;;;;;;;
 3436;;;;pain.001;;;;MX debtor proxy agent account name check against White List Madrid;;;;;;;;
+3439;;;;pacs.004;;;;MX original creditor agent branch name check against Bad Guys Madrid;;;;;;;;
+3440;;;;pacs.004;;;;MX original creditor agent branch name check against White List Madrid;;;;;;;;
+3461;;;;pacs.004;;;;MX original creditor agent branch name check against Bad_Guys_all_ISP;;;;;;;;
+3462;;;;pacs.004;;;;MX original creditor agent branch name check against Bad_Guys_custom_ISP ;;;;;;;;
+3463;;;;pacs.004;;;;MX original creditor agent branch name check against Cuba non USD ISP;;;;;;;;
+3464;;;;pacs.004;;;;MX original creditor agent branch name check against Internal List CFT ;;;;;;;;
+3465;;;;pacs.004;;;;MX original creditor agent branch name check against List_of_Subjects_with_Note_18;;;;;;;;
+3466;;;;pacs.004;;;;MX original creditor agent branch name check against Stop descriptor all ISP;;;;;;;;
+3467;;;;pacs.004;;;;MX original creditor agent branch name check against Stop descriptor Crimea ISP;;;;;;;;
+3468;;;;pacs.004;;;;MX original creditor agent branch name check against Stop descriptor USD ISP ;;;;;;;;
+3469;;;;pacs.004;;;;MX original creditor agent branch name check against the Stop Descriptor Donbass Republic ;;;;;;;;
+3470;;;;pacs.004;;;;MX original creditor agent branch name check against the WC Antiterrorism  ;;;;;;;;
+3471;;;;pacs.004;;;;MX original creditor agent branch name check against the WC port and airport ISP Madrid ;;;;;;;;
+3472;;;;pacs.004;;;;MX original creditor agent branch name check against the WC Sanctions ISP Madrid  ;;;;;;;;
+3473;;;;pacs.004;;;;MX original creditor agent branch name check against White list ;;;;;;;;
