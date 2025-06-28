@@ -3069,7 +3069,6 @@
 3069;iban;;iban;pacs.008;/IBAN$;I;/EimHdr/MessageValues/Direction;MX grouped IBAN check against Armament Control list;;;0327;/Body/Document/FIToFICstmrCdtTrf/SplmtryData/Envlp/IBAN;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
 3070;data;;data;camt.998;/PrtryData/Data;;;MX grouped ISO Name field check against ISO EUEMBARGO COUNTRIES;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3071;data;;data;camt.998;/PrtryData/Data;;;MX grouped Alias check against Moodys Watchlist;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;additional field value 1;xpath;checkName;;Related JIRA Defects;xpath ID;real xpath;file path;file name;Present?;
 3072;data;;data;camt.998;/PrtryData/Data;;;MX 3rd reimbursement agent account name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3073;data;;data;camt.998;/PrtryData/Data;;;MX 3rd reimbursement agent account name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3074;data;;data;camt.998;/PrtryData/Data;;;MX 3rd reimbursement agent name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
@@ -3437,6 +3436,26 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3436;;;;pain.001;;;;MX debtor proxy agent account name check against White List Madrid;;;;;;;;
 3439;;;;pacs.004;;;;MX original creditor agent branch name check against Bad Guys Madrid;;;;;;;;
 3440;;;;pacs.004;;;;MX original creditor agent branch name check against White List Madrid;;;;;;;;
+3441;;;;pacs.004;;;;MX original creditor schema name check against Bad Guys Madrid;;;;;;;;
+3442;;;;pacs.004;;;;MX original creditor schema name check against White List Madrid;;;;;;;;
+3443;;;;pacs.004;;;;MX original debtor agent branch name check against Bad Guys Madrid;;;;;;;;
+3444;;;;pacs.004;;;;MX original debtor agent branch name check against White List Madrid;;;;;;;;
+3445;;;;pacs.004;;;;MX related party debtor account name check against Bad Guys Madrid;;;;;;;;
+3446;;;;pacs.004;;;;MX related party debtor account name check against Bad_Guys_all_ISP;;;;;;;;
+3447;;;;pacs.004;;;;MX related party debtor account name check against Bad_Guys_custom_ISP ;;;;;;;;
+3448;;;;pacs.004;;;;MX related party debtor account name check against Cuba non USD ISP;;;;;;;;
+3449;;;;pacs.004;;;;MX related party debtor account name check against Internal List CFT ;;;;;;;;
+3450;;;;pacs.004;;;;MX related party debtor account name check against List_of_Subjects_with_Note_18;;;;;;;;
+3451;;;;pacs.004;;;;MX related party debtor account name check against Stop descriptor all ISP;;;;;;;;
+3452;;;;pacs.004;;;;MX related party debtor account name check against Stop descriptor Crimea ISP;;;;;;;;
+3453;;;;pacs.004;;;;MX related party debtor account name check against Stop descriptor USD ISP ;;;;;;;;
+3454;;;;pacs.004;;;;MX related party debtor account name check against the Armament Control List  ;;;;;;;;
+3455;;;;pacs.004;;;;MX related party debtor account name check against the Stop Descriptor Donbass Republic ;;;;;;;;
+3456;;;;pacs.004;;;;MX related party debtor account name check against the WC Antiterrorism  ;;;;;;;;
+3457;;;;pacs.004;;;;MX related party debtor account name check against the WC port and airport ISP Madrid ;;;;;;;;
+3458;;;;pacs.004;;;;MX related party debtor account name check against the WC Sanctions ISP Madrid  ;;;;;;;;
+3459;;;;pacs.004;;;;MX related party debtor account name check against White list ;;;;;;;;
+3460;;;;pacs.004;;;;MX related party debtor account name check against White List Madrid;;;;;;;;
 3461;;;;pacs.004;;;;MX original creditor agent branch name check against Bad_Guys_all_ISP;;;;;;;;
 3462;;;;pacs.004;;;;MX original creditor agent branch name check against Bad_Guys_custom_ISP ;;;;;;;;
 3463;;;;pacs.004;;;;MX original creditor agent branch name check against Cuba non USD ISP;;;;;;;;
@@ -3450,8 +3469,6 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3471;;;;pacs.004;;;;MX original creditor agent branch name check against the WC port and airport ISP Madrid ;;;;;;;;
 3472;;;;pacs.004;;;;MX original creditor agent branch name check against the WC Sanctions ISP Madrid  ;;;;;;;;
 3473;;;;pacs.004;;;;MX original creditor agent branch name check against White list ;;;;;;;;
-3441;;;;pacs.004;;;;MX original creditor schema name check against Bad Guys Madrid;;;;;;;;
-3442;;;;pacs.004;;;;MX original creditor schema name check against White List Madrid;;;;;;;;
 3474;;;;pacs.004;;;;MX original creditor schema name check against Bad_Guys_all_ISP;;;;;;;;
 3475;;;;pacs.004;;;;MX original creditor schema name check against Bad_Guys_custom_ISP ;;;;;;;;
 3476;;;;pacs.004;;;;MX original creditor schema name check against Cuba non USD ISP;;;;;;;;
@@ -3465,8 +3482,6 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3484;;;;pacs.004;;;;MX original creditor schema name check against the WC port and airport ISP Madrid ;;;;;;;;
 3485;;;;pacs.004;;;;MX original creditor schema name check against the WC Sanctions ISP Madrid  ;;;;;;;;
 3486;;;;pacs.004;;;;MX original creditor schema name check against White list ;;;;;;;;
-3443;;;;pacs.004;;;;MX original debtor agent branch name check against Bad Guys Madrid;;;;;;;;
-3444;;;;pacs.004;;;;MX original debtor agent branch name check against White List Madrid;;;;;;;;
 3487;;;;pacs.004;;;;MX original debtor agent branch name check against Bad_Guys_all_ISP;;;;;;;;
 3488;;;;pacs.004;;;;MX original debtor agent branch name check against Bad_Guys_custom_ISP ;;;;;;;;
 3489;;;;pacs.004;;;;MX original debtor agent branch name check against Cuba non USD ISP;;;;;;;;
@@ -3480,3 +3495,4 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3497;;;;pacs.004;;;;MX original debtor agent branch name check against the WC port and airport ISP Madrid ;;;;;;;;
 3498;;;;pacs.004;;;;MX original debtor agent branch name check against the WC Sanctions ISP Madrid  ;;;;;;;;
 3499;;;;pacs.004;;;;MX original debtor agent branch name check against White list ;;;;;;;;
+ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;additional field value 1;xpath;checkName;;Related JIRA Defects;xpath ID;real xpath;file path;file name;Present?;
