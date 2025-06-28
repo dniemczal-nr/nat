@@ -3419,3 +3419,19 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3418;data;;data;camt.998;/PrtryData/Data;;;MX underlying intermediary agent account name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3419;data;;data;camt.998;/PrtryData/Data;;;MX underlying intermediary agent name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3420;data;;data;camt.998;/PrtryData/Data;;;MX underlying intermediary agent name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3421;;;;pain.001;;;;MX debtor proxy agent account name check against Bad Guys Madrid;;;;;;;;
+3422;;;;pain.001;;;;MX debtor proxy agent account name check against Bad_Guys_all_ISP;;;;;;;;
+3423;;;;pain.001;;;;MX debtor proxy agent account name check against Bad_Guys_custom_ISP ;;;;;;;;
+3424;;;;pain.001;;;;MX debtor proxy agent account name check against Cuba non USD ISP;;;;;;;;
+3425;;;;pain.001;;;;MX debtor proxy agent account name check against Internal List CFT ;;;;;;;;
+3426;;;;pain.001;;;;MX debtor proxy agent account name check against List_of_Subjects_with_Note_18;;;;;;;;
+3427;;;;pain.001;;;;MX debtor proxy agent account name check against Stop descriptor all ISP;;;;;;;;
+3428;;;;pain.001;;;;MX debtor proxy agent account name check against Stop descriptor Crimea ISP;;;;;;;;
+3429;;;;pain.001;;;;MX debtor proxy agent account name check against Stop descriptor USD ISP ;;;;;;;;
+3430;;;;pain.001;;;;MX debtor proxy agent account name check against the Armament Control List  ;;;;;;;;
+3431;;;;pain.001;;;;MX debtor proxy agent account name check against the Stop Descriptor Donbass Republic ;;;;;;;;
+3432;;;;pain.001;;;;MX debtor proxy agent account name check against the WC Antiterrorism  ;;;;;;;;
+3433;;;;pain.001;;;;MX debtor proxy agent account name check against the WC port and airport ISP Madrid ;;;;;;;;
+3434;;;;pain.001;;;;MX debtor proxy agent account name check against the WC Sanctions ISP Madrid  ;;;;;;;;
+3435;;;;pain.001;;;;MX debtor proxy agent account name check against White list ;;;;;;;;
+3436;;;;pain.001;;;;MX debtor proxy agent account name check against White List Madrid;;;;;;;;

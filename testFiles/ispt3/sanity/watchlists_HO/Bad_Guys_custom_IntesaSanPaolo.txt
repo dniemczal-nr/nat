@@ -186,3 +186,4 @@ ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|
 277||Y||country_of_residence|||||||||||||||||||||||||||||||||
 278||Y|||||address_line||||||||||||||||||||||||||||||
 279||Y||||||||||||||||||||||||||||||||||LEI|
+280||Y||debtor_proxy_agent_account_name|||||||||||||||||||||||||||||||||

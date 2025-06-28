@@ -3391,6 +3391,22 @@ Feature: 07 WLM TF - 03 -
       | 3418          | testFiles/mxMessagesCheck/3418.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 3419          | testFiles/mxMessagesCheck/3419.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 3420          | testFiles/mxMessagesCheck/3420.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3421          | testFiles/mxMessagesCheck/3421.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3422          | testFiles/mxMessagesCheck/3422.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3423          | testFiles/mxMessagesCheck/3423.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3424          | testFiles/mxMessagesCheck/3424.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3425          | testFiles/mxMessagesCheck/3425.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3426          | testFiles/mxMessagesCheck/3426.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3427          | testFiles/mxMessagesCheck/3427.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3428          | testFiles/mxMessagesCheck/3428.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3429          | testFiles/mxMessagesCheck/3429.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3430          | testFiles/mxMessagesCheck/3430.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3431          | testFiles/mxMessagesCheck/3431.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3432          | testFiles/mxMessagesCheck/3432.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3433          | testFiles/mxMessagesCheck/3433.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3434          | testFiles/mxMessagesCheck/3434.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3435          | testFiles/mxMessagesCheck/3435.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3436          | testFiles/mxMessagesCheck/3436.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
 
  @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group1
  @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group2

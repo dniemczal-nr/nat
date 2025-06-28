@@ -193,3 +193,4 @@ ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|
 277||Y||additional_transaction_information|||||||||||||||||||||||||||||||||
 278||Y|||||additional_information||||||||||||||||||||||||||||||
 279||Y||||||||||||||||||||||||||||||||||AnyBIC|
+280||Y||debtor_proxy_agent_account_name|||||||||||||||||||||||||||||||||

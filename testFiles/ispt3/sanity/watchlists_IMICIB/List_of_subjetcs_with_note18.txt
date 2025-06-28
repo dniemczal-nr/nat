@@ -177,3 +177,4 @@ ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|
 276||Y|||||under_ultimate_debtor_name||||||||||||||||||||||||||||||
 277||Y||identification|||||||||||||||||||||||||||||||||
 278||Y|||||instruction_for_debtor_agent||||||||||||||||||||||||||||||
+279||Y||under_ultimate_creditor_name|||||||||||||||||||||||||||||||||

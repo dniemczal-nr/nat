@@ -179,3 +179,4 @@ ROW_ID|BVD_ID_NUMBER|SANCTION_LIST|THRESHOLD|ORBISID|STATUS|NAME|ALIAS~|PREVIOUS
 276|||||||under_ultimate_debtor_name|||||||||||||||||
 277||||||additional_remittance_information||||||||||||||||||
 278|||||||data|||||||||||||||||
+279||||||debtor_proxy_agent_account_name||||||||||||||||||

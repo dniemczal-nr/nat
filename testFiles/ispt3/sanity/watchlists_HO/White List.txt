@@ -178,3 +178,4 @@ ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|
 277||Y||city_of_birth|||||||||||||||||||||||||||||||||
 278||Y|||||country_of_birth||||||||||||||||||||||||||||||
 279||Y||||||||||||||||||||||||||||||||||BICFI|
+280||Y||debtor_proxy_agent_account_name|||||||||||||||||||||||||||||||||
