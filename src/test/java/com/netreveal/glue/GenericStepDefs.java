@@ -3533,4 +3533,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Value " + value + " is not greater than 0 in row " + rowIdx + ", column '" + columnName + "'");
         }
     }
+
+    @Then("I assert that I can see any text in the element with xpath: {string}")
+    public void iAssertThatICanSeeAnyTextInElementWithXpath(String xpath) {
+        waits.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String elementText = element.getText().trim();
+        assertThat(elementText).isNotEmpty();
+    }
 }
