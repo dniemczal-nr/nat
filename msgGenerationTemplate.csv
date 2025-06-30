@@ -1,3 +1,4 @@
+ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;additional field value 1;xpath;checkName;;Related JIRA Defects;xpath ID;real xpath;file path;file name;Present?;
 0001;3rd_reimbursement_agent_acc_name;_msg1S;3rd_reimbursement_agent_acc_name_msg1S;pacs.009;/GrpHdr/SttlmInf/ThrdRmbrsmntAgtAcct/Nm;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX 3rd reimbursement agent acc name check against the WC Sanctions ISP Madrid;;;0436;/Body/Document/FICdtTrf/GrpHdr/SttlmInf/ThrdRmbrsmntAgtAcct/Nm;testFiles/mxpaths/pacs009;message2_1.xml;TRUE;
 0002;3rd_reimbursement_agent_name;_msg1S;3rd_reimbursement_agent_name_msg1S;pacs.009;/GrpHdr/SttlmInf/ThrdRmbrsmntAgt/BrnchId/Nm;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX 3rd reimbursement agent name check against the WC Sanctions ISP Madrid;;;0434;/Body/Document/FICdtTrf/GrpHdr/SttlmInf/ThrdRmbrsmntAgt/BrnchId/Nm;testFiles/mxpaths/pacs009;message2_1.xml;TRUE;
 0003;creditor_agent_name;_msg1S;creditor_agent_name_msg1S;pacs.009;/CdtTrfTxInf/CdtrAgt/BrnchId/Nm;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX creditor agent name check against the WC Sanctions ISP Madrid;;;0341;/Body/Document/FICdtTrf/CdtTrfTxInf/CdtrAgt/BrnchId/Nm;testFiles/mxpaths/pacs009;message2_1.xml;TRUE;
@@ -3495,4 +3496,3 @@
 3497;;;;pacs.004;;;;MX original debtor agent branch name check against the WC port and airport ISP Madrid ;;;;;;;;
 3498;;;;pacs.004;;;;MX original debtor agent branch name check against the WC Sanctions ISP Madrid  ;;;;;;;;
 3499;;;;pacs.004;;;;MX original debtor agent branch name check against White list ;;;;;;;;
-ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;additional field value 1;xpath;checkName;;Related JIRA Defects;xpath ID;real xpath;file path;file name;Present?;
