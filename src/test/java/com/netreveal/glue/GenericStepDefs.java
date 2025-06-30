@@ -3549,4 +3549,37 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
         System.out.println("No duplicate for alert ID " + rememberedAlertId + " present in results.");
     }
+
+    @When("I store alert count for remembered customerId from DB in variable {string}")
+    public void storeAlertCountForRememberedCustomerFromDB(String variableName) {
+        String customerId = CommonDataHolder.getInstance().getCustomerId();
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
+        String query = String.format(
+                "select count(1) as alertCount from alert_header where customer_source_ref_id = '%s' and is_open = 'Y' and ww_status_active_flag = 'Y'",
+                customerId
+        );
+        System.out.println("DEBUG: Final SQL = " + query);
+        String dbCount = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "alertCount");
+        scenarioDataContainer.putValue(variableName, dbCount);
+    }
+
+    @When("I store value from UI element xpath {string} in variable {string}")
+    public void storeValueFromUIElementXpath(String elementXpath, String variableName) {
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        WebElement element = driver.findElement(By.xpath(elementXpath));
+        String value = element.getText().trim();
+        scenarioDataContainer.putValue(variableName, value);
+    }
+
+    @Then("^I compare scenario variable \"([^\"]*)\" with scenario variable \"([^\"]*)\"$")
+    public void compareScenarioVariables(String var1, String var2) {
+        Object val1 = scenarioDataContainer.getValue(var1);
+        Object val2 = scenarioDataContainer.getValue(var2);
+        if (val1 == null || val2 == null) {
+            throw new AssertionError("One of the variables is null: " + var1 + "=" + val1 + ", " + var2 + "=" + val2);
+        }
+        System.out.println("Comparing scenario variables: " + var1 + "=" + val1 + ", " + var2 + "=" + val2);
+        assertThat(val1.toString()).isEqualTo(val2.toString());
+    }
 }
