@@ -46,14 +46,10 @@ Feature: SSSMP1VUIO-608-Ensure Matching Alerts Section Displays Statuses for Esc
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value                |
-      | Date From       | 01/01/2005           |
+      | Date From       | 01/05/2009           |
       | Active/Inactive | Active               |
       | Status          | Escalation Requested |
     And I scroll to element with id: "SNB_WLM_AlertsSearchResults"
-    And I clear filtering in "Type/Sub-Type" column
-    And I clear filtering in "Status" column
-#    And I filter results by "Type/Sub-Type" column with "" value
-#    And I filter results by "Status" column with "" value
     And I see values: "Escalation Requested" in field: "STATUS_CODE"
 
 
