@@ -525,7 +525,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             System.out.println("Processing field: " + field + ", value: " + value);
             if (value != null) {
                 switch (field) {
-                    case "ALert ID":
+                    case "Alert ID":
                         value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
