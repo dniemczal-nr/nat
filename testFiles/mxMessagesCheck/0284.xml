@@ -12,7 +12,7 @@
         <Fr>
             <FIId>
                 <FinInstnId>
-                    <BICFI>ISPP</BICFI>
+                    <BICFI>BCITESMM</BICFI>
                     <ClrSysMmbId>
                         <MmbId>Parisian Bank</MmbId>
                     </ClrSysMmbId>
@@ -22,7 +22,7 @@
         <To>
             <FIId>
                 <FinInstnId>
-                    <BICFI>ISPP</BICFI>
+                    <BICFI>BCITESMM</BICFI>
                     <ClrSysMmbId>
                         <MmbId>Behdad</MmbId>
                     </ClrSysMmbId>
