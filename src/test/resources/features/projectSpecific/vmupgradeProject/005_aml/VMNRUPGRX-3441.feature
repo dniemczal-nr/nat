@@ -34,10 +34,10 @@ Feature: [VMNRUPGRX-3441] - Able to see duplicate alerts, when added more than 1
     Then I assert there are no duplicate remembered alerts in the All Alerts results
 
     Examples:
-      | user               |
-      | test_lpe_inv       |
-      | test_lpe_mgr       |
-      | test_lpe_risksymgr |
-      | test_lpe_fraudtech |
-      | test_lpe_supr      |
-      | test_lpe_snrinv    |
+      | user                |
+      | test_lpe_inv        |
+      | test_lpe_mgr        |
+      | test_lpe_risksysmgr |
+      | test_lpe_fraudtech  |
+      | test_lpe_supr       |
+      | test_lpe_snrinv     |
