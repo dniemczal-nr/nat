@@ -128,6 +128,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@title,'Number') and contains(@title,'From')]")
     private WebElement numberOfMatchesFromFilter;
 
+    @FindBy(xpath = "//input[contains(@title,'Transaction Status')]")
+    private WebElement transactionStatusFilter;
+
+    @FindBy(xpath = "//input[contains(@title,'Message ID')]")
+    private WebElement messageIdFiltering;
+
     @FindBy(xpath = "//input[contains(@title,'Number') and contains(@title,'To')]")
     private WebElement numberOfMatchesToFilter;
 
@@ -677,17 +683,28 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "Status Filter":
                         waits.waitForProcessingToFinish(processingTable);
                         statusFilterInput.sendKeys(value);
-                        typeSubTypeFilterInput.sendKeys(Keys.ENTER);
+                        statusFilterInput.sendKeys(Keys.ENTER);
                         break;
                     case "NumberOfMatchesTo Filter":
                         waits.waitForProcessingToFinish(processingTable);
                         numberOfMatchesToFilter.sendKeys(value);
-                        typeSubTypeFilterInput.sendKeys(Keys.ENTER);
+                        numberOfMatchesToFilter.sendKeys(Keys.ENTER);
                         break;
                     case "NumberOfMatchesFrom Filter":
                         waits.waitForProcessingToFinish(processingTable);
                         numberOfMatchesFromFilter.sendKeys(value);
-                        typeSubTypeFilterInput.sendKeys(Keys.ENTER);
+                        numberOfMatchesFromFilter.sendKeys(Keys.ENTER);
+                        break;
+                    case "Transaction Status Filter":
+                        waits.waitForProcessingToFinish(processingTable);
+                        transactionStatusFilter.sendKeys(value);
+                        transactionStatusFilter.sendKeys(Keys.ENTER);
+                        break;
+                    case "Message ID Filter":
+                        value = value.equals("remembered") ? scenarioDataContainer.getValue("messageId") : value;
+                        waits.waitForElementVisibility(processingTable);
+                        messageIdFiltering.sendKeys(value);
+                        messageIdFiltering.sendKeys(Keys.ENTER);
                         break;
                     default:
                         logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
