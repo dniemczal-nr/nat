@@ -1,0 +1,52 @@
+<Message>
+	<Id>AUTO_2ALERTS_001</Id>
+	<Type>SWIFT-MX</Type>
+	<Sequence>SARIE-MX-SNB</Sequence>
+	<Data><![CDATA[
+<Body>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.029.001.09">
+    <CstmrPmtCxlReq>
+        <CxlDtls>
+            <OrgnlPmtInfAndSts>
+                <TxInfAndSts>
+                    <OrgnlTxRef>
+                        <Dbtr>
+                            <Agt>
+                                <FinInstnId>
+                                    <BICFI>DEBTORBI</BICFI>
+                                </FinInstnId>
+                                <BrnchId>
+                                    <Nm>Debtor Name</Nm>
+                                </BrnchId>
+                            </Agt>
+                        </Dbtr>
+                        <Cdtr>
+                            <Agt>
+                                <FinInstnId>
+                                    <BICFI>CREDITOR</BICFI>
+                                </FinInstnId>
+                                <BrnchId>
+                                    <Nm>AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN</Nm>
+                                </BrnchId>
+                            </Agt>
+                        </Cdtr>
+                    </OrgnlTxRef>
+                </TxInfAndSts>
+            </OrgnlPmtInfAndSts>
+        </CxlDtls>
+        <ModDtls>
+            <OrgnlTxRef>
+                <SttlmInf>
+                    <ThrdRmbrsmntAgt>
+                        <FinInstnId>
+                            <BICFI>EFGHUS44</BICFI>
+                        </FinInstnId>
+                    </ThrdRmbrsmntAgt>
+                </SttlmInf>
+            </OrgnlTxRef>
+        </ModDtls>
+    </CstmrPmtCxlReq>
+</Document>
+</Body>
+    ]]></Data>
+</Message>
