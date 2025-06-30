@@ -3,7 +3,6 @@
 @VMNRUPGRX-3797
 @aml_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-3797] Command and Control AML Detection Dimensions
 
