@@ -1,0 +1,40 @@
+<Message>
+     <Id>eaa3793d-04af-4781-9dcc-a09e7602299e</Id>
+     <Type>SWIFT</Type>
+     <Sequence>pulsar-swift</Sequence>
+     <Data><![CDATA[{1:F01AGRIFRPP869BXXX7408657683}{2:I103BYLADEM1SWUN}{3:{121:4ce5137c-e70b-4360-91d0-d878d6e0cfb6}}{4:
+:20:5MZPEFMLG5
+:23B:CRED
+:23E:CHQB
+:32A:240405SEK0599165,00
+:33B:SEK0397000,00
+:36:1,0000000
+:50K:/7000082015
+Claudia Alexander
+072 Victoria Mall Apt. 455
+DE-10909 West Denise
+:51A:SFCECY2LXXX
+:52D:/120000003
+Moreno, Castillo and Hall
+3433 Murillo Shore Apt. 508
+89630 South Antoniotown
+:53B:/460000009
+Mexico
+:54B:/770000321
+Thailand
+:55B:/KW445321268526909573
+Saint Vincent and the Grenadines
+:56C:/NWarren PLC
+:57B:/DE192780199
+Malta
+:59F:/DE2001484510
+1/Oscar Martinez
+2/9077 Charles Landing
+2/49698 Santiagoville
+3/US/United States
+:70:/INV/BV9/1YVS//K4C3V///ROC/263
+XLG
+:71A:SHA
+-}
+]]></Data>
+     </Message>

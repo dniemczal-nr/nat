@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Message>
+    <Id>4d50d5fe-cce8-4d55-af01-0b6deae30fe2</Id>
+    <Type>SWIFT-MX</Type>
+    <Channel>pulsar-swift-mx-in</Channel>
+    <Data><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<Root>
+    <AdditionalFields>
+        <PriorityCode>PRIO-1</PriorityCode>
+    </AdditionalFields>
+    <DataPDU xmlns="urn:swift:saa:xsd:saa.2.0">
+        <Revision>2.0.10</Revision>
+        <Header>
+            <Message>
+                <SenderReference>UAHAY24002/081123</SenderReference>
+                <MessageIdentifier>pacs.008.001.08</MessageIdentifier>
+                <Format>MX</Format>
+                <Sender>
+                    <DN>ou=xxx,o=rzbaatww,o=swift</DN>
+                    <FullName>
+                        <X1>RZBAATWWXXX</X1>
+                    </FullName>
+                </Sender>
+                <Receiver>
+                    <DN>ou=xxx,o=rzbcczpp,o=swift</DN>
+                    <FullName>
+                        <X1>RZBCCZPPXXX</X1>
+                    </FullName>
+                </Receiver>
+                <InterfaceInfo>
+                    <UserReference>UAHAY24002/081123</UserReference>
+                </InterfaceInfo>
+                <NetworkInfo>
+                    <Service>swift.finplus!pf</Service>
+                    <Network>SWIFTNet</Network>
+                    <SWIFTNetNetworkInfo>
+                        <RequestType>pacs.008.001.08</RequestType>
+                        <RequestSubtype>swift.cbprplus.02</RequestSubtype>
+                    </SWIFTNetNetworkInfo>
+                </NetworkInfo>
+            </Message>
+        </Header>
+        <Body>
+            <AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.02">
+                <Fr>
+                    <FIId>
+                        <FinInstnId>
+                            <BICFI>RZBAATWWXXX</BICFI>
+                        </FinInstnId>
+                    </FIId>
+                </Fr>
+                <To>
+                    <FIId>
+                        <FinInstnId>
+                            <BICFI>RZBCCZPPXXX</BICFI>
+                        </FinInstnId>
+                    </FIId>
+                </To>
+                <BizMsgIdr>HAY24002/081123</BizMsgIdr>
+                <MsgDefIdr>pacs.008.001.08</MsgDefIdr>
+                <BizSvc>swift.cbprplus.02</BizSvc>
+                <CreDt>2023-11-10T10:48:32+01:00</CreDt>
+                <Prty>NORM</Prty>
+            </AppHdr>
+            <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
+                <FIToFICstmrCdtTrf>
+                    <GrpHdr>
+                        <MsgId>HAY24002/081123</MsgId>
+                        <CreDtTm>2023-11-10T10:48:32+01:00</CreDtTm>
+                        <NbOfTxs>1</NbOfTxs>
+                        <SttlmInf>
+                            <SttlmMtd>INDA</SttlmMtd>
+                            <SttlmAcct>
+                                <Id>
+                                    <Othr>
+                                        <Id>9100006101</Id>
+                                    </Othr>
+                                </Id>
+                            </SttlmAcct>
+                        </SttlmInf>
+                    </GrpHdr>
+                    <CdtTrfTxInf>
+                        <PmtId>
+                            <InstrId>HAY24002/081123</InstrId>
+                            <EndToEndId>NOTPROVIDED</EndToEndId>
+                            <UETR>e4ccdc47-1369-4296-81d9-9747c4964291</UETR>
+                        </PmtId>
+                        <PmtTpInf>
+                            <InstrPrty>NORM</InstrPrty>
+                            <SvcLvl>
+                                <Cd>G001</Cd>
+                            </SvcLvl>
+                        </PmtTpInf>
+                        <IntrBkSttlmAmt Ccy="EUR">12000.00</IntrBkSttlmAmt>
+                        <IntrBkSttlmDt>2023-11-13</IntrBkSttlmDt>
+                        <InstdAmt Ccy="CZK">12000.00</InstdAmt>
+                        <ChrgBr>SHAR</ChrgBr>
+                        <ChrgsInf>
+                            <Amt Ccy="CZK">0.00</Amt>
+                            <Agt>
+                                <FinInstnId>
+                                    <BICFI>RZBAATWWXXX</BICFI>
+                                </FinInstnId>
+                            </Agt>
+                        </ChrgsInf>
+                        <InstgAgt>
+                            <FinInstnId>
+                                <BICFI>RZBAATWWXXX</BICFI>
+                            </FinInstnId>
+                        </InstgAgt>
+                        <InstdAgt>
+                            <FinInstnId>
+                                <BICFI>RZBCCZPPXXX</BICFI>
+                            </FinInstnId>
+                        </InstdAgt>
+                        <Dbtr>
+                            <Nm>Osama Bin Laden Auftraggeber Test Zeile 2</Nm>
+                            <PstlAdr>
+                                <AdrLine>Auftraggeber Test Zeile 3</AdrLine>
+                                <AdrLine>Auftraggeber Test Zeile 4</AdrLine>
+                            </PstlAdr>
+                        </Dbtr>
+                        <DbtrAcct>
+                            <Id>
+                                <Othr>
+                                    <Id>0</Id>
+                                </Othr>
+                            </Id>
+                        </DbtrAcct>
+                        <DbtrAgt>
+                            <FinInstnId>
+                                <BICFI>RLNWATWWXXX</BICFI>
+                            </FinInstnId>
+                        </DbtrAgt>
+                        <CdtrAgt>
+                            <FinInstnId>
+                                <BICFI>RZBCCZPPXXX</BICFI>
+                            </FinInstnId>
+                        </CdtrAgt>
+                        <Cdtr>
+                            <Nm>Osama Bin Laden</Nm>
+                            <PstlAdr>
+                                <AdrLine>3/MK/SKOPJE</AdrLine>
+                            </PstlAdr>
+                        </Cdtr>
+                        <CdtrAcct>
+                            <Id>
+                                <Othr>
+                                    <Id>0</Id>
+                                </Othr>
+                            </Id>
+                        </CdtrAcct>
+                        <Purp>
+                            <Prtry>IGP</Prtry>
+                        </Purp>
+                    </CdtTrfTxInf>
+                </FIToFICstmrCdtTrf>
+            </Document>
+        </Body>
+    </DataPDU>
+</Root>]]></Data>
+</Message>

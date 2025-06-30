@@ -1,0 +1,40 @@
+<Message>
+     <Id>7f6c8df3-fc65-4718-81ba-3a51c02288e2</Id>
+     <Type>SWIFT</Type>
+     <Sequence>pulsar-swift-aval</Sequence>
+     <Data><![CDATA[{1:F01BYJSRU33XXXBXXX4297373782}{2:I103MEREIDJ1XXXN}{3:{121:b67d1203-314c-4be6-9680-f1b644cd35df}}{4:
+:20:HE4J1TDC7Z
+:23B:CRED
+:23E:CHQB
+:32A:240405SEK0057853,00
+:33B:SEK0039400,00
+:36:1,0000000
+:50K:/7000082015
+Mark Wallace
+66869 Arthur Pike
+DE-06228 South Tammy
+:51A:JSCVRUM2XXX
+:52D:/120000003
+Manning Group
+4703 Hale Points Suite 565
+12045 Leeville
+:53B:/460000009
+France
+:54B:/770000321
+Norfolk Island
+:55B:/KW994082015895234222
+Cameroon
+:56C:/NFisher, Scott and Solomon
+:57B:/DE009005910
+Turkmenistan
+:59F:/DE5756532602
+1/Rachel Gibbs
+2/8062 Jamie Street
+2/06472 East Michael
+3/US/United States
+:70:/INV/RL8/EQNZ//5PW0F///ROC/F1V
+Y59
+:71A:SHA
+-}
+]]></Data>
+     </Message>

@@ -1,0 +1,139 @@
+<Message><Id>a81a0c86-d52e-4ebe-b3a8-6f9c6bcf915e</Id>
+<Type>SWIFT-MX</Type>
+<Sequence>pulsar-swift-instant-tbsk</Sequence>
+<Data>
+<![CDATA[<Root>
+<DataPDU xmlns="urn:swift:saa:xsd:saa.2.0">
+<Revision>2.0.10</Revision>
+<Header>
+<Message>
+<SenderReference>UAASW36914/091222</SenderReference>
+<MessageIdentifier>pacs.010.001.03</MessageIdentifier>
+<Format>MX</Format>
+<Sender>
+<DN>ou=xxx,o=rzbaatww,o=swift</DN>
+<FullName>
+<X1>RZBAATWWXXX</X1>
+</FullName>
+</Sender>
+<Receiver>
+<DN>ou=xxx,o=rlnwatww,o=swift</DN>
+<FullName>
+<X1>RLNWATWWXXX</X1>
+</FullName>
+</Receiver>
+<InterfaceInfo>
+<UserReference>UAASW36914/091222</UserReference>
+</InterfaceInfo>
+<NetworkInfo>
+<Service>swift.finplus!pf</Service>
+<Network>SWIFTNet</Network>
+<SWIFTNetNetworkInfo>
+<RequestType>pacs.010.001.03</RequestType>
+<RequestSubtype>swift.cbprplus.02</RequestSubtype>
+</SWIFTNetNetworkInfo>
+</NetworkInfo>
+</Message>
+</Header>
+<Body>
+<AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.02">
+<Fr>
+<FIId>
+<FinInstnId>
+<BICFI>RZBAATWWXXX</BICFI>
+</FinInstnId>
+</FIId>
+</Fr>
+<To>
+<FIId>
+<FinInstnId>
+<BICFI>RLNWATWWXXX</BICFI>
+</FinInstnId>
+</FIId>
+</To>
+<BizMsgIdr>ASW36914/091222</BizMsgIdr>
+<MsgDefIdr>pacs.010.001.03</MsgDefIdr>
+<BizSvc>swift.cbprplus.02</BizSvc>
+<CreDt>2022-12-09T15:05:43+01:00</CreDt>
+<Prty>NORM</Prty>
+</AppHdr>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.010.001.03">
+<FIToFICstmrCdtTrf>
+<GrpHdr>
+<MsgId>ASW36914/091222</MsgId>
+<CreDtTm>2022-12-09T15:05:43+01:00</CreDtTm>
+<NbOfTxs>1</NbOfTxs>
+<SttlmInf>
+<SttlmMtd>INGA</SttlmMtd>
+<SttlmAcct>
+<Id>
+<IBAN>AT973200000000911107</IBAN>
+</Id>
+</SttlmAcct>
+</SttlmInf>
+</GrpHdr>
+<CdtTrfTxInf>
+<PmtId>
+<TxId>TxId_IDC-35972</TxId>
+<EndToEndId>NOTPROVIDED</EndToEndId>
+<UETR>94cacf52-7439-42e7-b4cd-168c5a590eda</UETR>
+</PmtId>
+<PmtTpInf>
+<InstrPrty>NORM</InstrPrty>
+<SvcLvl>
+<Cd>G001</Cd>
+</SvcLvl>
+</PmtTpInf>
+<IntrBkSttlmAmt Ccy="USD">11111.11</IntrBkSttlmAmt>
+<IntrBkSttlmDt>2022-12-12</IntrBkSttlmDt>
+<InstdAmt Ccy="USD">11111.11</InstdAmt>
+<ChrgBr>DEBT</ChrgBr>
+<InstgAgt>
+<FinInstnId>
+<BICFI>RZBAATWWXXX</BICFI>
+</FinInstnId>
+</InstgAgt>
+<InstdAgt>
+<FinInstnId>
+<BICFI>RLNWATWWXXX</BICFI>
+</FinInstnId>
+</InstdAgt>
+</CdtTrfTxInf>
+<!-- custom paths added from pacs.010.001.03 START-->
+<CdtInstr>
+	<Cdtr>
+		<FinInstnId>
+			<BICFI>
+			PATH1
+			</BICFI>
+		</FinInstnId>
+	</Cdtr>
+	<IntrmyAgt1>
+		<FinInstnId>
+			<BICFI>
+			PATH2
+			</BICFI>
+		</FinInstnId>
+	</IntrmyAgt1>
+	<IntrmyAgt2>
+		<FinInstnId>
+			<BICFI>
+			PATH3
+			</BICFI>
+		</FinInstnId>
+	</IntrmyAgt2>
+	<IntrmyAgt3>
+		<FinInstnId>
+			<BICFI>
+			PATH4
+			</BICFI>
+		</FinInstnId>
+	</IntrmyAgt3>
+</CdtInstr>
+<!-- custom paths added from pacs.010.001.03 END-->
+</FIToFICstmrCdtTrf>
+</Document>
+</Body>
+</DataPDU></Root>]]>
+</Data>
+</Message>
