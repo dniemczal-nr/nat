@@ -278,7 +278,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_paginate')]")
     private WebElement previousNextButton;
 
-    @FindBy(xpath = "//span[contains(@id,'clear')]")
+    @FindBy(xpath = "//a[@id='clear' and @type='button' and .//span[text()='Clear']]")
     private WebElement clearButton;
 
     @FindBy(xpath = "//span[contains(@id,'AssignAlert')]")
