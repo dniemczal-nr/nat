@@ -26,7 +26,7 @@ public class CsvReader {
             }
             
             if (fields.length < EXPECTED_COLUMNS) {
-                logger.error("Nieprawidłowa liczba kolumn w wierszu CSV. Oczekiwano {} kolumn, znaleziono {}. Wiersz: {}",
+                logger.debug("Nieprawidłowa liczba kolumn w wierszu CSV. Oczekiwano {} kolumn, znaleziono {}. Wiersz: {}",
                         EXPECTED_COLUMNS, fields.length, line);
             }
             
