@@ -164,6 +164,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
     private WebElement searchAlertId;
 
+    @FindBy(xpath = "//input[@id='SNB_WLM_AlertsSearch__WLM_AlertsSearch_MessageID']")
+    private WebElement messageId;
+
     @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_MessageID') or contains(@id, 'SNB_WLM_AlertsSearch__WLM_AlertsSearch_MessageID')]")
     private WebElement searchAlerbyMessageId;
 
@@ -486,10 +489,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void fillWlmViewSearchCriteria(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         expandSupplementaryAttributesLabel();
         expandAssignmentAttributesLabel();
+        expandLinkedToLabel();
         resetResultView();
 
         Map<String, WebElement> fieldToElement = new java.util.HashMap<>();
         fieldToElement.put("Alert ID", searchAlertId);
+        fieldToElement.put("Message ID", messageId);
         fieldToElement.put("Date From", dateFrom);
         fieldToElement.put("Date To", dateTo);
         fieldToElement.put("Assigned To", assignedToField);
@@ -520,12 +525,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             System.out.println("Processing field: " + field + ", value: " + value);
             if (value != null) {
                 switch (field) {
-                    case "Alert ID":
                     case "ALert ID":
                         value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
                         searchAlertId.sendKeys(value);
+                        break;
+                    case "Message ID":
+                        value = value.equals("remembered") ? scenarioDataContainer.getValue("messageId") : value;
+                        waits.waitForElementVisibility(messageId);
+                        messageId.clear();
+                        messageId.sendKeys(value);
                         break;
                     case "Date From":
                         if ("<today>".equalsIgnoreCase(value)) {
