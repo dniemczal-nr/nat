@@ -3,9 +3,8 @@
 @VMNRUPGRX-3798
 @aml_regression
 @full_regression
-@ab_testing
 
-Feature: [VMNRUPGRX-3441] -Command and Control AML Detection Series
+Feature: [VMNRUPGRX-3798] -Command and Control AML Detection Series
 
   Background:
     Given I open NetReveal Environment
