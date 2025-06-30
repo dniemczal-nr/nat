@@ -136,6 +136,12 @@ public class BackOfficeStepDefs {
         assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
     }
 
+    @When("^I assert that in Open AML Alerts Tab has at least one record on Customer Page$")
+    public void iAssertThatInOpenAmlAlertsTabHasAtLeastOneRecordOnCustomerPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
+    }
+
     @When("^I select alert and choose icon Assign To Me \\(Mass Action\\) on Customers Page$")
     public void iSelectAlertAndChooseIconAssignToMeMassActionOnCustomersPage() {
         customersPage = CustomersPage.initCustomersPage();

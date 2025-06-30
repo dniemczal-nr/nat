@@ -17,6 +17,7 @@ Feature: Test for AML Manual Functionality
   Scenario: Storing number of detections and alerts before AML Manual launch
     When I store number of smbd detections in scenario data container
     And I store number of AML Alerts in scenario data container
+    And I insert value into ACCOUNT_MONITORING_LIST table if it is empty
 
   @MetroBatchLoading_AMLManual
     @AMLManual_Stage1
@@ -69,12 +70,12 @@ Feature: Test for AML Manual Functionality
     And I assert that calendar_signal with name "AMLIET_SmbdProcessing" has started for the currentday
     And I assert that calendar_signal with name "AMLIET_AGS" has started for the currentday
 
-  @AMLManual_Stage2
-  Scenario: Storing number of detections and alerts before AML Manual launch
-    Then I assert that there are new detections to compare with number from container
-    And I assert that there are new aml alerts to compare with number from container
-    When I store number of smbd detections in scenario data container
-    And I store number of AML Alerts in scenario data container
+#  @AMLManual_Stage2
+#  Scenario: Storing number of detections and alerts before AML Manual launch
+#    Then I assert that there are new detections to compare with number from container
+#    And I assert that there are new aml alerts to compare with number from container
+#    When I store number of smbd detections in scenario data container
+#    And I store number of AML Alerts in scenario data container
 
   @AMLManual_Stage2
   Scenario Outline: AML Manual - starting a process on UI

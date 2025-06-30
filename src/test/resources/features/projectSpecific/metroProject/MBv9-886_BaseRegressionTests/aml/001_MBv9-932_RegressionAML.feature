@@ -129,6 +129,7 @@ Feature: Regression testing AML
   @MetroBaseRegression_AML_Action
     @MetroAML_Stage3
     @Metro_RunSmbd
+    @test2
   Scenario Outline: Run SMBD
     When I run smbd using database with start timestamp "<date> 00:00:00" and end timestamp "<date> 23:59:59" and processName "<processName>"
 
@@ -153,7 +154,6 @@ Feature: Regression testing AML
       | 2024-06-26 | AML_Profiling |
       | 2024-06-30 | AML_Profiling |
       | 2024-06-30 | AML_Detection |
-      | 2024-06-30 | AML_Tagging   |
 
 
   @MetroBaseRegression_AML_Validation

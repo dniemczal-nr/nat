@@ -6,9 +6,9 @@
 
 Feature: Test for AML detection
 
-  @AmlDetectionPrerequirements
-  Scenario: Set ready_to_output flag to W for last smbd detection
-    When I change ready_to_output flag to W for last smbd run
+#  @AmlDetectionPrerequirements
+#  Scenario: Set ready_to_output flag to W for last smbd detection
+#    When I change ready_to_output flag to W for last smbd run
 
 
   Scenario Outline: Checking transactions
@@ -47,8 +47,8 @@ Feature: Test for AML detection
   Scenario: Checking if ready_to_output flag is set for all detections from last smbd run
     Then I assert that ready_to_output flag is set to D or N for all records in last smdb run
 
-  Scenario: Updating valid flag for alerts
-    When I update valid flag to Y for aml alerts
+#  Scenario: Updating valid flag for alerts
+#    When I update valid flag to Y for aml alerts
 
   Scenario Outline: Checking alert generation - positive
     Then I assert that alert is generated based on file "<fileName>" with positive cases

@@ -40,6 +40,16 @@ public class DatabaseStepDefs {
         databaseDataHandler.insertRowIntoAccountMonitoringListIfItIsEmpty();
     }
 
+    @When("I insert value into ACCOUNT_MONITORING_LIST table")
+    public void iInsertValueIntoAccountMonitoringListTable() throws SQLException {
+        databaseDataHandler.insertRowIntoAccountMonitoringList();
+    }
+
+    @Then("I assert that account from current iteration was successfully inserted into ACCOUNT_MONITORING_LIST table")
+    public void iAssertThatAccountFromCurrentIterationWasSuccessfullyInsertedIntoAccountMonitoringListTable() {
+        assertThat(databaseDataHandler.isCurrentAccountInsertedIntoAccountMonitoringList()).isTrue();
+    }
+
     @When("I insert values into METRO_HRKEYWORDS table if it is empty")
     public void iInsertValuesIntoMetroHrkeywordsTableIfItIsEmpty() throws CsvValidationException, SQLException,
             IOException {
@@ -283,10 +293,23 @@ public class DatabaseStepDefs {
                 .isAtLeast(1);
     }
 
+    // TO DO: If works correctly for automatic process, remove above one and do refactor!
+    @Then("I assert that AML Operations process with name {string} and notes {string} has started")
+    public void iAssertThatAmlOperationsProcessWithNameAndNotesHasStarted(String processName, String notes) {
+        assertThat(databaseDataHandler.getNumberOfAmlOrchProcessesAfterStartingAmlOperationWithoutProcessingDate(
+                processName, notes)).isAtLeast(1);
+    }
+
     @Then("I assert that AML Orch process with name {string} for endofday has started")
     public void iAssertThatAmlOrchProcessWithNameForEndofdayHasStarted(String processName) {
         assertThat(databaseDataHandler.getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(processName))
                 .isAtLeast(1);
+    }
+
+    @Then("I assert that AML Orch process with name {string} has started")
+    public void iAssertThatAmlOrchProcessWithNameHasStarted(String processName) {
+        assertThat(databaseDataHandler.getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDateWithoutStartDate(
+                processName)).isAtLeast(1);
     }
 
     @Then("I assert that param value from batch process with name {string} is equal to endofday")
@@ -309,16 +332,31 @@ public class DatabaseStepDefs {
 
     @Then("I assert that AML Operations process with name {string} for endofday and notes {string} has finished "
             + "successfully")
-    public void iAssertThatAmlOperationProcessWithNameForDateInFormatYyyyMmDdHasFinishedSuccessfully(String processName,
+    public void iAssertThatAmlOperationProcessWithNameForEndofdayDateInFormatYyyyMmDdHasFinishedSuccessfully(String processName,
                                                                                                      String notes) {
         assertThat(databaseDataHandler.getStatusOfProceededAmlOperationWithProcessNameDateAndNotes(processName, notes))
                 .isEqualTo("SUCCEEDED");
     }
 
+    // TO DO: Remove above if this one is working for automatic process and do refactor!
+    @Then("I assert that AML Operations process with name {string} and notes {string} has finished "
+            + "successfully")
+    public void iAssertThatAmlOperationProcessWithNameAndNotesHasFinishedSuccessfully(String processName,
+                                                                                                     String notes) {
+        assertThat(databaseDataHandler.getStatusOfProceededAmlOperationWithProcessNameDateAndNotesWithoutProcessingDate(
+                processName, notes)).isEqualTo("SUCCEEDED");
+    }
+
     @Then("I assert that AML Orch process with name {string} for endofday has finished successfully")
-    public void iAssertThatAmlProcessWithNameForDateInFormatYyyyMmDdHasFinishedSuccessfully(String processName) {
-        assertThat(databaseDataHandler.getStatusOfAmlOrchWithProcessNameDate(processName))
-                .isEqualTo("SUCCEEDED");
+    public void iAssertThatAmlOrchProcessWithNameForEndofdayHasFinishedSuccessfully(String processName) {
+        assertThat(databaseDataHandler.getStatusOfAmlOrchWithProcessNameDate(processName)).isEqualTo(
+                "SUCCEEDED");
+    }
+
+    @Then("I assert that AML Orch process with name {string} has finished successfully")
+    public void iAssertThatAmlOrhcProcessWithNameHasFinishedSuccessfully(String processName) {
+        assertThat(databaseDataHandler.getStatusOfAmlOrchWithProcessNameDateWithoutStartDate(processName)).isEqualTo(
+                "SUCCEEDED");
     }
 
     @Then("I assert that there is at least one SMBD detection")

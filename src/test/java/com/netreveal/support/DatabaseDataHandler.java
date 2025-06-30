@@ -98,11 +98,32 @@ public class DatabaseDataHandler {
     }
 
     //AML
+    public int getNumberOfAmlOrchProcessesAfterStartingAmlOperationWithoutProcessingDate(String processName,
+                                                                                         String notes) {
+        int amlorchJobId = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
+                String.format("select amlorch_job_id from metro_amloperations where operation_type = '%s' "
+                                + "and to_char(begin_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' "
+                                + "and operation_notes = '%s'",
+                        processName, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(),
+                        notes), "amlorch_job_id"));
+        String condition = String.format("id = %d", amlorchJobId);
+        return getNumberOfRowsInTable("amlorch_job_run", condition);
+    }
+
+    //AML
     public int getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(String processName) {
         String date = "%" + scenarioDataContainer.getValue("CURRENTDAY") + "%";
         String condition = String.format("process_name = '%s' and to_char(CREATED_TIMESTAMP, "
                 + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' and TO_CHAR(start_date, 'yyyyMMdd') LIKE '%s'",
                 processName, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), date);
+        return getNumberOfRowsInTable("amlorch_job_run", condition);
+    }
+
+    //AML
+    public int getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDateWithoutStartDate(String processName) {
+        String condition = String.format("process_name = '%s' and to_char(CREATED_TIMESTAMP, "
+                        + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", processName,
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
         return getNumberOfRowsInTable("amlorch_job_run", condition);
     }
 
@@ -118,12 +139,32 @@ public class DatabaseDataHandler {
         return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
     }
 
+    //AML
+    public String getStatusOfProceededAmlOperationWithProcessNameDateAndNotesWithoutProcessingDate(String processName,
+                                                                                                   String notes) {
+        int amlorchJobId = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
+                String.format("select amlorch_job_id from metro_amloperations where operation_type = '%s'\n"
+                                + "and to_char(begin_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                                + "and operation_notes = '%s'",
+                        processName, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), notes),
+                "amlorch_job_id"));
+        String query = String.format("select status from amlorch_job_run where id = %d", amlorchJobId);
+        return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
+    }
+
     public String getStatusOfAmlOrchWithProcessNameDate(String processName) {
         String date = "%" + scenarioDataContainer.getValue("CURRENTDAY") + "%";
         String query = String.format("select status from amlorch_job_run where process_name = '%s'\n"
                 + "and to_char(created_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') like '%s'\n"
                 + "and to_char(start_date, 'yyyyMMdd') LIKE '%s'", processName,
                 getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), date);
+        return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
+    }
+
+    public String getStatusOfAmlOrchWithProcessNameDateWithoutStartDate(String processName) {
+        String query = String.format("select status from amlorch_job_run where process_name = '%s'\n"
+                        + "and to_char(created_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') like '%s'", processName,
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
         return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
     }
 
@@ -764,6 +805,36 @@ public class DatabaseDataHandler {
             preparedStatement.setString(6, "METRO");
             preparedStatement.executeUpdate();
         }
+    }
+
+    //AML
+    public void insertRowIntoAccountMonitoringList() throws SQLException {
+        // Getting account_id after incrementation
+        String accountIdBody = "TA_AML_DS02a_P1_ACC_1-" + scenarioDataContainer.getValue("iterationNumber");
+        String accountId = executeSelectStatementAndGetSpecificColumnFirstValue(String.format("select account_id "
+                        + "from accounts where account_id = '%s'\n"
+                        + "and TO_CHAR(last_updated_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", accountIdBody,
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries()), "account_id");
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String dateString = sdf.format(java.sql.Date.valueOf("2028-01-01"));
+        String insertQuery = "INSERT INTO ACCOUNT_MONITORING_LIST "
+                + "(ACCOUNT_ID, LIST_ID, EXPIRY_DATE, CREATION_TIMESTAMP, COMMENTS, ORGANISATIONAL_UNIT) VALUES "
+                + "(?,?,?,?,?,?)";
+        Connection connection = netRevealDatabase.getConnection();
+        PreparedStatement preparedStatement = connection.prepareStatement(insertQuery);
+        preparedStatement.setString(1, accountId);
+        preparedStatement.setInt(2, 1003);
+        preparedStatement.setString(3, dateString);
+        preparedStatement.setString(4, "2025-01-27 00:00:00");
+        preparedStatement.setString(5, "Test DS02a P1");
+        preparedStatement.setString(6, "METRO");
+        preparedStatement.executeUpdate();
+    }
+
+    //AML
+    public boolean isCurrentAccountInsertedIntoAccountMonitoringList() {
+        return getNumberOfRowsInTable("account_monitoring_list", String.format("account_id='%s'",
+                scenarioDataContainer.getValue("iterationNumber"))) == 1;
     }
 
     //CDD
