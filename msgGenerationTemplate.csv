@@ -2799,22 +2799,22 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 2798;related_sender_name;;related_sender_name;head.001;/AppHdr/Rltd/Fr/OrgId/Nm;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX related sender name check against List_of_Subjects_with_Note_18;;;1202;/Body/AppHdr/Rltd/Fr/OrgId/Nm;testFiles/mxpaths/head001;message2_1.xml;TRUE;
 2799;sender_contact_details_name;;sender_contact_details_name;head.001;/AppHdr/Fr/OrgId/CtctDtls/Nm;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX sender contact details name check against List_of_Subjects_with_Note_18;;;1195;/Body/AppHdr/Fr/OrgId/CtctDtls/Nm;testFiles/mxpaths/head001;message2_1.xml;TRUE;
 2800;sender_financial_institution_name;;sender_financial_institution_name;head.001;/AppHdr/Fr/FIId/FinInstnId/Nm;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX sender financial institution name check against List_of_Subjects_with_Note_18;;;1196;/Body/AppHdr/Fr/FIId/FinInstnId/Nm;testFiles/mxpaths/head001;message2_1.xml;TRUE;
-2801;creditor_agent_bic8;;creditor_agent_bic8;pacs.008;/CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX creditor_agent_bic8 check against the WC BIC code for ISP Madrid  ;;;0254;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
-2802;creditor_agent_bic11;;creditor_agent_bic11;pacs.008;/CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX creditor_agent_bic11 check against the WC BIC code for ISP Madrid  ;;;0254;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
-2803;creditor_bic8;;creditor_bic8;pacs.008;/CdtTrfTxInf/Cdtr/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX creditor_bic8 check against the WC BIC code for ISP Madrid  ;;;0258;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Cdtr/Id/OrgId/AnyBIC;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
-2804;creditor_bic11;;creditor_bic11;pacs.008;/CdtTrfTxInf/Cdtr/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX creditor_bic11 check against the WC BIC code for ISP Madrid  ;;;0258;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Cdtr/Id/OrgId/AnyBIC;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
-2805;debtor_agent_bic8;;debtor_agent_bic8;pacs.008;/CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX debtor_agent_bic8 check against the WC BIC code for ISP Madrid  ;;;0253;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
-2806;debtor_agent_bic11;;debtor_agent_bic11;pacs.008;/CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX debtor_agent_bic11 check against the WC BIC code for ISP Madrid  ;;;0253;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
-2807;debtor_bic8;;debtor_bic8;pacs.008;/CdtTrfTxInf/Dbtr/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX debtor_bic8 check against the WC BIC code for ISP Madrid  ;;;0260;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Dbtr/Id/OrgId/AnyBIC;testFiles/mxpaths/pacs008;message2_1.xml;TRUE;
-2808;debtor_bic11;;debtor_bic11;pacs.008;/CdtTrfTxInf/Dbtr/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX debtor_bic11 check against the WC BIC code for ISP Madrid  ;;;0260;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Dbtr/Id/OrgId/AnyBIC;testFiles/mxpaths/pacs008;message2_1.xml;TRUE;
-2809;payee_bic8;;payee_bic8;camt.107;/Chq/Pyee/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX payee_bic8 check against the WC BIC code for ISP Madrid  ;;;1259;/Body/Document/ChqPresntmntNtfctn/Chq/Pyee/Id/OrgId/AnyBIC;testFiles/mxpaths/camt107;message2_1.xml;TRUE;
-2810;payee_bic11;;payee_bic11;camt.107;/Chq/Pyee/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX payee_bic11 check against the WC BIC code for ISP Madrid  ;;;1259;/Body/Document/ChqPresntmntNtfctn/Chq/Pyee/Id/OrgId/AnyBIC;testFiles/mxpaths/camt107;message2_1.xml;TRUE;
-2811;payer_bic8;;payer_bic8;camt.107;/Chq/Pyer/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX payer_bic8 check against the WC BIC code for ISP Madrid  ;;;1260;/Body/Document/ChqPresntmntNtfctn/Chq/Pyer/Id/OrgId/AnyBIC;testFiles/mxpaths/camt107;message2_1.xml;TRUE;
-2812;payer_bic11;;payer_bic11;camt.107;/Chq/Pyer/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX payer_bic11 check against the WC BIC code for ISP Madrid  ;;;1260;/Body/Document/ChqPresntmntNtfctn/Chq/Pyer/Id/OrgId/AnyBIC;testFiles/mxpaths/camt107;message2_1.xml;TRUE;
-2813;receiver_bic8;;receiver_bic8;head.001;/AppHdr/To/FIId/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX receiver_bic8 check against the WC BIC code for ISP Madrid;;;1211;/Body/AppHdr/To/FIId/FinInstnId/BICFI;testFiles/mxpaths/head001;message2_2.xml;TRUE;
-2814;receiver_bic11;;receiver_bic11;head.001;/AppHdr/To/FIId/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX receiver_bic11 check against the WC BIC code for ISP Madrid  ;;;1211;/Body/AppHdr/To/FIId/FinInstnId/BICFI;testFiles/mxpaths/head001;message2_2.xml;TRUE;
-2815;sender_bic8;;sender_bic8;head.001;/AppHdr/Fr/FIId/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX sender_bic8 check against the WC BIC code for ISP Madrid  ;;;1212;/Body/AppHdr/Fr/FIId/FinInstnId/BICFI;testFiles/mxpaths/head001;message2_1.xml;TRUE;
-2816;sender_bic11;;sender_bic11;head.001;/AppHdr/Fr/FIId/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX sender_bic11 check against the WC BIC code for ISP Madrid  ;;;1212;/Body/AppHdr/Fr/FIId/FinInstnId/BICFI;testFiles/mxpaths/head001;message2_1.xml;TRUE;
+2801;creditor_agent_bic8;;creditor_agent_bic8;pacs.008;/CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX creditor_agent_bic8 check against the WC BIC code ISP Madrid;;;0254;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
+2802;creditor_agent_bic11;;creditor_agent_bic11;pacs.008;/CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX creditor_agent_bic11 check against the WC BIC code ISP Madrid;;;0254;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
+2803;creditor_bic8;;creditor_bic8;pacs.008;/CdtTrfTxInf/Cdtr/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX creditor_bic8 check against the WC BIC code ISP Madrid;;;0258;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Cdtr/Id/OrgId/AnyBIC;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
+2804;creditor_bic11;;creditor_bic11;pacs.008;/CdtTrfTxInf/Cdtr/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX creditor_bic11 check against the WC BIC code ISP Madrid;;;0258;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Cdtr/Id/OrgId/AnyBIC;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
+2805;debtor_agent_bic8;;debtor_agent_bic8;pacs.008;/CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX debtor_agent_bic8 check against the WC BIC code ISP Madrid;;;0253;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
+2806;debtor_agent_bic11;;debtor_agent_bic11;pacs.008;/CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX debtor_agent_bic11 check against the WC BIC code ISP Madrid;;;0253;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
+2807;debtor_bic8;;debtor_bic8;pacs.008;/CdtTrfTxInf/Dbtr/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX debtor_bic8 check against the WC BIC code ISP Madrid;;;0260;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Dbtr/Id/OrgId/AnyBIC;testFiles/mxpaths/pacs008;message2_1.xml;TRUE;
+2808;debtor_bic11;;debtor_bic11;pacs.008;/CdtTrfTxInf/Dbtr/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX debtor_bic11 check against the WC BIC code ISP Madrid;;;0260;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Dbtr/Id/OrgId/AnyBIC;testFiles/mxpaths/pacs008;message2_1.xml;TRUE;
+2809;payee_bic8;;payee_bic8;camt.107;/Chq/Pyee/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX payee_bic8 check against the WC BIC code ISP Madrid;;;1259;/Body/Document/ChqPresntmntNtfctn/Chq/Pyee/Id/OrgId/AnyBIC;testFiles/mxpaths/camt107;message2_1.xml;TRUE;
+2810;payee_bic11;;payee_bic11;camt.107;/Chq/Pyee/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX payee_bic11 check against the WC BIC code ISP Madrid;;;1259;/Body/Document/ChqPresntmntNtfctn/Chq/Pyee/Id/OrgId/AnyBIC;testFiles/mxpaths/camt107;message2_1.xml;TRUE;
+2811;payer_bic8;;payer_bic8;camt.107;/Chq/Pyer/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX payer_bic8 check against the WC BIC code ISP Madrid;;;1260;/Body/Document/ChqPresntmntNtfctn/Chq/Pyer/Id/OrgId/AnyBIC;testFiles/mxpaths/camt107;message2_1.xml;TRUE;
+2812;payer_bic11;;payer_bic11;camt.107;/Chq/Pyer/Id/OrgId/AnyBIC;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX payer_bic11 check against the WC BIC code ISP Madrid;;;1260;/Body/Document/ChqPresntmntNtfctn/Chq/Pyer/Id/OrgId/AnyBIC;testFiles/mxpaths/camt107;message2_1.xml;TRUE;
+2813;receiver_bic8;;receiver_bic8;head.001;/AppHdr/To/FIId/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX receiver_bic8 check against the WC BIC code ISP Madrid;;;1211;/Body/AppHdr/To/FIId/FinInstnId/BICFI;testFiles/mxpaths/head001;message2_2.xml;TRUE;
+2814;receiver_bic11;;receiver_bic11;head.001;/AppHdr/To/FIId/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX receiver_bic11 check against the WC BIC code ISP Madrid;;;1211;/Body/AppHdr/To/FIId/FinInstnId/BICFI;testFiles/mxpaths/head001;message2_2.xml;TRUE;
+2815;sender_bic8;;sender_bic8;head.001;/AppHdr/Fr/FIId/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX sender_bic8 check against the WC BIC code ISP Madrid;;;1212;/Body/AppHdr/Fr/FIId/FinInstnId/BICFI;testFiles/mxpaths/head001;message2_1.xml;TRUE;
+2816;sender_bic11;;sender_bic11;head.001;/AppHdr/Fr/FIId/FinInstnId/BICFI;0306900871;/EimHdr/CustomeValues/AssignedUnit;MX sender_bic11 check against the WC BIC code ISP Madrid;;;1212;/Body/AppHdr/Fr/FIId/FinInstnId/BICFI;testFiles/mxpaths/head001;message2_1.xml;TRUE;
 2817;3rd_reimbursement_agent_iban;;3rd_reimbursement_agent_iban;pacs.009;/GrpHdr/SttlmInf/ThrdRmbrsmntAgtAcct/Id/IBAN;I;/EimHdr/MessageValues/Direction;MX 3rd reimbursement agent iban check against the Armament Control List;;;0496;/Body/Document/FICdtTrf/GrpHdr/SttlmInf/ThrdRmbrsmntAgtAcct/Id/IBAN;testFiles/mxpaths/pacs009;message2_1.xml;TRUE;
 2818;creditor_agent_iban;;creditor_agent_iban;pacs.009;/CdtTrfTxInf/CdtrAgtAcct/Id/IBAN;I;/EimHdr/MessageValues/Direction;MX creditor agent iban check against the Armament Control List;;;0474;/Body/Document/FICdtTrf/CdtTrfTxInf/CdtrAgtAcct/Id/IBAN;testFiles/mxpaths/pacs009;message2_1.xml;TRUE;
 2819;creditor_iban;;creditor_iban;pacs.009;/CdtTrfTxInf/CdtrAcct/Id/IBAN;I;/EimHdr/MessageValues/Direction;MX creditor iban check against the Armament Control List;;;0473;/Body/Document/FICdtTrf/CdtTrfTxInf/CdtrAcct/Id/IBAN;testFiles/mxpaths/pacs009;message2_1.xml;TRUE;
@@ -2895,7 +2895,7 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 2894;under_ultimate_debtor_name;;under_ultimate_debtor_name;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/UltmtDbtr/Nm;I;/EimHdr/MessageValues/Direction;MX underlying ultimate debtor name check against the Armament Control List;;;0422;/Body/Document/FICdtTrf/CdtTrfTxInf/UndrlygCstmrCdtTrf/UltmtDbtr/Nm;testFiles/mxpaths/pacs009;message2_1.xml;TRUE;
 2895;creditor_agent_branch_name;;creditor_agent_branch_name;camt.054;/Ntfctn/Ntry/NtryDtls/TxDtls/RltdAgts/CdtrAgt/BrnchId/Nm;I;/EimHdr/MessageValues/Direction;MX creditor agent branch name check against the Armament Control List;;https://netreveal.atlassian.net/browse/ISPWLMGEP-2079;0708;/Body/Document/BkToCstmrDbtCdtNtfctn/Ntfctn/Ntry/NtryDtls/TxDtls/RltdAgts/CdtrAgt/BrnchId/Nm;testFiles/mxpaths/camt054;message2_1.xml;TRUE;
 2896;creditor_contact_details_name;;creditor_contact_details_name;pacs.008;/CdtTrfTxInf/Cdtr/CtctDtls/Nm;I;/EimHdr/MessageValues/Direction;MX creditor contact details name check against the Armament Control List;;;0174;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Cdtr/CtctDtls/Nm;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
-2897;debtor_authorisation_name;;debtor_authorisation_name;pacs.008;/CdtTrfTxInf/Tax/Dbtr/Authstn/Nm;I;/EimHdr/MessageValues/Direction;MX debtor auth. name check against the Armament Control List;;;0224;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Tax/Dbtr/Authstn/Nm;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
+2897;debtor_authorisation_name;;debtor_authorisation_name;pacs.008;/CdtTrfTxInf/Tax/Dbtr/Authstn/Nm;I;/EimHdr/MessageValues/Direction;MX debtor authorisation name check against the Armament Control List;;;0224;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Tax/Dbtr/Authstn/Nm;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
 2898;debtor_contact_details_name;;debtor_contact_details_name;pacs.008;/CdtTrfTxInf/Dbtr/CtctDtls/Nm;I;/EimHdr/MessageValues/Direction;MX debtor contact details name check against the Armament Control List;;;0182;/Body/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Dbtr/CtctDtls/Nm;testFiles/mxpaths/pacs008;message2_2.xml;TRUE;
 2899;delivering_agent_name;;delivering_agent_name;camt.054;/Ntfctn/Ntry/NtryDtls/TxDtls/RltdAgts/DlvrgAgt/BrnchId/Nm;I;/EimHdr/MessageValues/Direction;MX delivering agent name check against the Armament Control List;;https://netreveal.atlassian.net/browse/ISPWLMGEP-2079;0712;/Body/Document/BkToCstmrDbtCdtNtfctn/Ntfctn/Ntry/NtryDtls/TxDtls/RltdAgts/DlvrgAgt/BrnchId/Nm;testFiles/mxpaths/camt054;message2_1.xml;TRUE;
 2900;initiating_party_contact_details_name;;initiating_party_contact_details_name;camt.054;/Ntfctn/Ntry/NtryDtls/TxDtls/RltdPties/InitgPty/Pty/CtctDtls/Nm;I;/EimHdr/MessageValues/Direction;MX initiating party contact details name check against the Armament Control List;;https://netreveal.atlassian.net/browse/ISPWLMGEP-2079;0744;/Body/Document/BkToCstmrDbtCdtNtfctn/Ntfctn/Ntry/NtryDtls/TxDtls/RltdPties/InitgPty/Pty/CtctDtls/Nm;testFiles/mxpaths/camt054;message2_1.xml;TRUE;
@@ -3088,8 +3088,8 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3087;data;;data;camt.998;/PrtryData/Data;;;MX branch identification name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3088;data;;data;camt.998;/PrtryData/Data;;;MX charge requestor name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3089;data;;data;camt.998;/PrtryData/Data;;;MX charge requestor name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3090;data;;data;camt.998;/PrtryData/Data;;;MX charges account name check against Bad Guys Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3091;data;;data;camt.998;/PrtryData/Data;;;MX charges account name check against White List Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3090;data;;data;camt.998;/PrtryData/Data;;;MX charges account name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3091;data;;data;camt.998;/PrtryData/Data;;;MX charges account name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3092;data;;data;camt.998;/PrtryData/Data;;;MX charges account owner name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3093;data;;data;camt.998;/PrtryData/Data;;;MX charges account owner name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3094;data;;data;camt.998;/PrtryData/Data;;;MX charges agent account name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
@@ -3136,16 +3136,16 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3135;data;;data;camt.998;/PrtryData/Data;;;MX debtor name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3136;data;;data;camt.998;/PrtryData/Data;;;MX delivering agent name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3137;data;;data;camt.998;/PrtryData/Data;;;MX delivering agent name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3138;data;;data;camt.998;/PrtryData/Data;;;MX drawer agent acc name check against Bad Guys Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3139;data;;data;camt.998;/PrtryData/Data;;;MX drawer agent acc name check against White List Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3140;data;;data;camt.998;/PrtryData/Data;;;MX drawer agent name check against Bad Guys Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3141;data;;data;camt.998;/PrtryData/Data;;;MX drawer agent name check against White List Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3138;data;;data;camt.998;/PrtryData/Data;;;MX drawer agent acc name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3139;data;;data;camt.998;/PrtryData/Data;;;MX drawer agent acc name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3140;data;;data;camt.998;/PrtryData/Data;;;MX drawer agent name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3141;data;;data;camt.998;/PrtryData/Data;;;MX drawer agent name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3142;data;;data;camt.998;/PrtryData/Data;;;MX financial institution identification name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3143;data;;data;camt.998;/PrtryData/Data;;;MX financial institution identification name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3144;data;;data;camt.998;/PrtryData/Data;;;MX financial institution name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3145;data;;data;camt.998;/PrtryData/Data;;;MX financial institution name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3146;data;;data;camt.998;/PrtryData/Data;;;MX forwarding agent name check against Bad Guys Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3147;data;;data;camt.998;/PrtryData/Data;;;MX forwarding agent name check against White List Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3146;data;;data;camt.998;/PrtryData/Data;;;MX forwarding agent name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3147;data;;data;camt.998;/PrtryData/Data;;;MX forwarding agent name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3148;data;;data;camt.998;/PrtryData/Data;;;MX garnishee name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3149;data;;data;camt.998;/PrtryData/Data;;;MX garnishee name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3150;data;;data;camt.998;/PrtryData/Data;;;MX garnishment admin name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
@@ -3163,8 +3163,8 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3162;data;;data;camt.998;/PrtryData/Data;;;MX header instructing agent name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3163;data;;data;camt.998;/PrtryData/Data;;;MX header settlement account name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3164;data;;data;camt.998;/PrtryData/Data;;;MX header settlement account name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3165;data;;data;camt.998;/PrtryData/Data;;;MX identification name check against Bad Guys Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3166;data;;data;camt.998;/PrtryData/Data;;;MX identification name check against White List Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3165;data;;data;camt.998;/PrtryData/Data;;;MX identification name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3166;data;;data;camt.998;/PrtryData/Data;;;MX identification name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3167;data;;data;camt.998;/PrtryData/Data;;;MX initiating party contact details name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3168;data;;data;camt.998;/PrtryData/Data;;;MX initiating party contact details name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3169;data;;data;camt.998;/PrtryData/Data;;;MX initiating party name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
@@ -3223,8 +3223,8 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3222;data;;data;camt.998;/PrtryData/Data;;;MX original creditor scheme contact details name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3223;data;;data;camt.998;/PrtryData/Data;;;MX original debtor account name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3224;data;;data;camt.998;/PrtryData/Data;;;MX original debtor account name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3225;data;;data;camt.998;/PrtryData/Data;;;MX original debtor agent acc name check against Bad Guys Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3226;data;;data;camt.998;/PrtryData/Data;;;MX original debtor agent acc name check against White List Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3225;data;;data;camt.998;/PrtryData/Data;;;MX original debtor agent acc name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3226;data;;data;camt.998;/PrtryData/Data;;;MX original debtor agent acc name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3227;data;;data;camt.998;/PrtryData/Data;;;MX original debtor agent name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3228;data;;data;camt.998;/PrtryData/Data;;;MX original debtor agent name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3229;data;;data;camt.998;/PrtryData/Data;;;MX original debtor contact details name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
@@ -3235,14 +3235,14 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3234;data;;data;camt.998;/PrtryData/Data;;;MX original settlement account name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3235;data;;data;camt.998;/PrtryData/Data;;;MX originator name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3236;data;;data;camt.998;/PrtryData/Data;;;MX originator name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3237;data;;data;camt.998;/PrtryData/Data;;;MX payee acc name check against Bad Guys Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3238;data;;data;camt.998;/PrtryData/Data;;;MX payee acc name check against White List Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3237;data;;data;camt.998;/PrtryData/Data;;;MX payee acc name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3238;data;;data;camt.998;/PrtryData/Data;;;MX payee acc name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3239;data;;data;camt.998;/PrtryData/Data;;;MX payee contact details name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3240;data;;data;camt.998;/PrtryData/Data;;;MX payee contact details name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3241;data;;data;camt.998;/PrtryData/Data;;;MX payee name check against Bad Guys Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3242;data;;data;camt.998;/PrtryData/Data;;;MX payee name check against White List Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3243;data;;data;camt.998;/PrtryData/Data;;;MX payer acc name check against Bad Guys Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3244;data;;data;camt.998;/PrtryData/Data;;;MX payer acc name check against White List Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3241;data;;data;camt.998;/PrtryData/Data;;;MX payee name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3242;data;;data;camt.998;/PrtryData/Data;;;MX payee name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3243;data;;data;camt.998;/PrtryData/Data;;;MX payer acc name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3244;data;;data;camt.998;/PrtryData/Data;;;MX payer acc name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3245;data;;data;camt.998;/PrtryData/Data;;;MX payer account name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3246;data;;data;camt.998;/PrtryData/Data;;;MX payer account name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3247;data;;data;camt.998;/PrtryData/Data;;;MX payer contact details name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
@@ -3354,12 +3354,12 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3353;data;;data;camt.998;/PrtryData/Data;;;MX ultimate debtor contact details name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3354;data;;data;camt.998;/PrtryData/Data;;;MX ultimate debtor name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3355;data;;data;camt.998;/PrtryData/Data;;;MX ultimate debtor name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3356;data;;data;camt.998;/PrtryData/Data;;;MX under creditor agent account name check against Bad Guys Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3357;data;;data;camt.998;/PrtryData/Data;;;MX under creditor agent account name check against White List Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3358;data;;data;camt.998;/PrtryData/Data;;;MX under debtor account name check against Bad Guys Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3359;data;;data;camt.998;/PrtryData/Data;;;MX under debtor account name check against White List Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3360;data;;data;camt.998;/PrtryData/Data;;;MX under remitt. garnish adm contact details name check against Bad Guys Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
-3361;data;;data;camt.998;/PrtryData/Data;;;MX under remitt. garnish adm contact details name check against White List Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3356;data;;data;camt.998;/PrtryData/Data;;;MX under creditor agent account name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3357;data;;data;camt.998;/PrtryData/Data;;;MX under creditor agent account name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3358;data;;data;camt.998;/PrtryData/Data;;;MX under debtor account name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3359;data;;data;camt.998;/PrtryData/Data;;;MX under debtor account name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3360;data;;data;camt.998;/PrtryData/Data;;;MX under remitt. garnish adm contact details name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
+3361;data;;data;camt.998;/PrtryData/Data;;;MX under remitt. garnish adm contact details name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3362;data;;data;camt.998;/PrtryData/Data;;;MX under remitt. garnish adm name check against Bad_Guys_all_ISP;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3363;data;;data;camt.998;/PrtryData/Data;;;MX under remitt. garnish adm name check against White List Madrid ;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3364;data;;data;camt.998;/PrtryData/Data;;;MX underlying creditor account name check against Bad Guys Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
@@ -3421,19 +3421,19 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3420;data;;data;camt.998;/PrtryData/Data;;;MX underlying intermediary agent name check against White List Madrid;;;1096;/Body/Document/CshMgmtPrtryMsg/PrtryData/Data;testFiles/mxpaths/camt998;message2_1.xml;TRUE;#N/A
 3421;;;;pain.001;;;;MX debtor proxy agent account name check against Bad Guys Madrid;;;;;;;;
 3422;;;;pain.001;;;;MX debtor proxy agent account name check against Bad_Guys_all_ISP;;;;;;;;
-3423;;;;pain.001;;;;MX debtor proxy agent account name check against Bad_Guys_custom_ISP ;;;;;;;;
+3423;;;;pain.001;;;;MX debtor proxy agent account name check against Bad_Guys_custom_ISP;;;;;;;;
 3424;;;;pain.001;;;;MX debtor proxy agent account name check against Cuba non USD ISP;;;;;;;;
-3425;;;;pain.001;;;;MX debtor proxy agent account name check against Internal List CFT ;;;;;;;;
+3425;;;;pain.001;;;;MX debtor proxy agent account name check against Internal List CFT;;;;;;;;
 3426;;;;pain.001;;;;MX debtor proxy agent account name check against List_of_Subjects_with_Note_18;;;;;;;;
 3427;;;;pain.001;;;;MX debtor proxy agent account name check against Stop descriptor all ISP;;;;;;;;
 3428;;;;pain.001;;;;MX debtor proxy agent account name check against Stop descriptor Crimea ISP;;;;;;;;
-3429;;;;pain.001;;;;MX debtor proxy agent account name check against Stop descriptor USD ISP ;;;;;;;;
-3430;;;;pain.001;;;;MX debtor proxy agent account name check against the Armament Control List  ;;;;;;;;
-3431;;;;pain.001;;;;MX debtor proxy agent account name check against the Stop Descriptor Donbass Republic ;;;;;;;;
-3432;;;;pain.001;;;;MX debtor proxy agent account name check against the WC Antiterrorism  ;;;;;;;;
-3433;;;;pain.001;;;;MX debtor proxy agent account name check against the WC port and airport ISP Madrid ;;;;;;;;
-3434;;;;pain.001;;;;MX debtor proxy agent account name check against the WC Sanctions ISP Madrid  ;;;;;;;;
-3435;;;;pain.001;;;;MX debtor proxy agent account name check against White list ;;;;;;;;
+3429;;;;pain.001;;;;MX debtor proxy agent account name check against Stop descriptor USD ISP;;;;;;;;
+3430;;;;pain.001;;;;MX debtor proxy agent account name check against the Armament Control List;;;;;;;;
+3431;;;;pain.001;;;;MX debtor proxy agent account name check against the Stop Descriptor Donbass Republic;;;;;;;;
+3432;;;;pain.001;;;;MX debtor proxy agent account name check against the WC Antiterrorism;;;;;;;;
+3433;;;;pain.001;;;;MX debtor proxy agent account name check against the WC port and airport ISP Madrid;;;;;;;;
+3434;;;;pain.001;;;;MX debtor proxy agent account name check against the WC Sanctions ISP Madrid;;;;;;;;
+3435;;;;pain.001;;;;MX debtor proxy agent account name check against White list;;;;;;;;
 3436;;;;pain.001;;;;MX debtor proxy agent account name check against White List Madrid;;;;;;;;
 3439;;;;pacs.004;;;;MX original creditor agent branch name check against Bad Guys Madrid;;;;;;;;
 3440;;;;pacs.004;;;;MX original creditor agent branch name check against White List Madrid;;;;;;;;
@@ -3443,56 +3443,56 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3444;;;;pacs.004;;;;MX original debtor agent branch name check against White List Madrid;;;;;;;;
 3445;;;;pacs.004;;;;MX related party debtor account name check against Bad Guys Madrid;;;;;;;;
 3446;;;;pacs.004;;;;MX related party debtor account name check against Bad_Guys_all_ISP;;;;;;;;
-3447;;;;pacs.004;;;;MX related party debtor account name check against Bad_Guys_custom_ISP ;;;;;;;;
+3447;;;;pacs.004;;;;MX related party debtor account name check against Bad_Guys_custom_ISP;;;;;;;;
 3448;;;;pacs.004;;;;MX related party debtor account name check against Cuba non USD ISP;;;;;;;;
-3449;;;;pacs.004;;;;MX related party debtor account name check against Internal List CFT ;;;;;;;;
+3449;;;;pacs.004;;;;MX related party debtor account name check against Internal List CFT;;;;;;;;
 3450;;;;pacs.004;;;;MX related party debtor account name check against List_of_Subjects_with_Note_18;;;;;;;;
 3451;;;;pacs.004;;;;MX related party debtor account name check against Stop descriptor all ISP;;;;;;;;
 3452;;;;pacs.004;;;;MX related party debtor account name check against Stop descriptor Crimea ISP;;;;;;;;
-3453;;;;pacs.004;;;;MX related party debtor account name check against Stop descriptor USD ISP ;;;;;;;;
-3454;;;;pacs.004;;;;MX related party debtor account name check against the Armament Control List  ;;;;;;;;
-3455;;;;pacs.004;;;;MX related party debtor account name check against the Stop Descriptor Donbass Republic ;;;;;;;;
-3456;;;;pacs.004;;;;MX related party debtor account name check against the WC Antiterrorism  ;;;;;;;;
-3457;;;;pacs.004;;;;MX related party debtor account name check against the WC port and airport ISP Madrid ;;;;;;;;
-3458;;;;pacs.004;;;;MX related party debtor account name check against the WC Sanctions ISP Madrid  ;;;;;;;;
-3459;;;;pacs.004;;;;MX related party debtor account name check against White list ;;;;;;;;
+3453;;;;pacs.004;;;;MX related party debtor account name check against Stop descriptor USD ISP;;;;;;;;
+3454;;;;pacs.004;;;;MX related party debtor account name check against the Armament Control List;;;;;;;;
+3455;;;;pacs.004;;;;MX related party debtor account name check against the Stop Descriptor Donbass Republic;;;;;;;;
+3456;;;;pacs.004;;;;MX related party debtor account name check against the WC Antiterrorism;;;;;;;;
+3457;;;;pacs.004;;;;MX related party debtor account name check against the WC port and airport ISP Madrid;;;;;;;;
+3458;;;;pacs.004;;;;MX related party debtor account name check against the WC Sanctions ISP Madrid;;;;;;;;
+3459;;;;pacs.004;;;;MX related party debtor account name check against White list;;;;;;;;
 3460;;;;pacs.004;;;;MX related party debtor account name check against White List Madrid;;;;;;;;
 3461;;;;pacs.004;;;;MX original creditor agent branch name check against Bad_Guys_all_ISP;;;;;;;;
-3462;;;;pacs.004;;;;MX original creditor agent branch name check against Bad_Guys_custom_ISP ;;;;;;;;
+3462;;;;pacs.004;;;;MX original creditor agent branch name check against Bad_Guys_custom_ISP;;;;;;;;
 3463;;;;pacs.004;;;;MX original creditor agent branch name check against Cuba non USD ISP;;;;;;;;
-3464;;;;pacs.004;;;;MX original creditor agent branch name check against Internal List CFT ;;;;;;;;
+3464;;;;pacs.004;;;;MX original creditor agent branch name check against Internal List CFT;;;;;;;;
 3465;;;;pacs.004;;;;MX original creditor agent branch name check against List_of_Subjects_with_Note_18;;;;;;;;
 3466;;;;pacs.004;;;;MX original creditor agent branch name check against Stop descriptor all ISP;;;;;;;;
 3467;;;;pacs.004;;;;MX original creditor agent branch name check against Stop descriptor Crimea ISP;;;;;;;;
-3468;;;;pacs.004;;;;MX original creditor agent branch name check against Stop descriptor USD ISP ;;;;;;;;
-3469;;;;pacs.004;;;;MX original creditor agent branch name check against the Stop Descriptor Donbass Republic ;;;;;;;;
-3470;;;;pacs.004;;;;MX original creditor agent branch name check against the WC Antiterrorism  ;;;;;;;;
-3471;;;;pacs.004;;;;MX original creditor agent branch name check against the WC port and airport ISP Madrid ;;;;;;;;
-3472;;;;pacs.004;;;;MX original creditor agent branch name check against the WC Sanctions ISP Madrid  ;;;;;;;;
-3473;;;;pacs.004;;;;MX original creditor agent branch name check against White list ;;;;;;;;
+3468;;;;pacs.004;;;;MX original creditor agent branch name check against Stop descriptor USD ISP;;;;;;;;
+3469;;;;pacs.004;;;;MX original creditor agent branch name check against the Stop Descriptor Donbass Republic;;;;;;;;
+3470;;;;pacs.004;;;;MX original creditor agent branch name check against the WC Antiterrorism;;;;;;;;
+3471;;;;pacs.004;;;;MX original creditor agent branch name check against the WC port and airport ISP Madrid;;;;;;;;
+3472;;;;pacs.004;;;;MX original creditor agent branch name check against the WC Sanctions ISP Madrid;;;;;;;;
+3473;;;;pacs.004;;;;MX original creditor agent branch name check against White list;;;;;;;;
 3474;;;;pacs.004;;;;MX original creditor schema name check against Bad_Guys_all_ISP;;;;;;;;
-3475;;;;pacs.004;;;;MX original creditor schema name check against Bad_Guys_custom_ISP ;;;;;;;;
+3475;;;;pacs.004;;;;MX original creditor schema name check against Bad_Guys_custom_ISP;;;;;;;;
 3476;;;;pacs.004;;;;MX original creditor schema name check against Cuba non USD ISP;;;;;;;;
-3477;;;;pacs.004;;;;MX original creditor schema name check against Internal List CFT ;;;;;;;;
+3477;;;;pacs.004;;;;MX original creditor schema name check against Internal List CFT;;;;;;;;
 3478;;;;pacs.004;;;;MX original creditor schema name check against List_of_Subjects_with_Note_18;;;;;;;;
 3479;;;;pacs.004;;;;MX original creditor schema name check against Stop descriptor all ISP;;;;;;;;
 3480;;;;pacs.004;;;;MX original creditor schema name check against Stop descriptor Crimea ISP;;;;;;;;
-3481;;;;pacs.004;;;;MX original creditor schema name check against Stop descriptor USD ISP ;;;;;;;;
-3482;;;;pacs.004;;;;MX original creditor schema name check against the Stop Descriptor Donbass Republic ;;;;;;;;
-3483;;;;pacs.004;;;;MX original creditor schema name check against the WC Antiterrorism  ;;;;;;;;
-3484;;;;pacs.004;;;;MX original creditor schema name check against the WC port and airport ISP Madrid ;;;;;;;;
-3485;;;;pacs.004;;;;MX original creditor schema name check against the WC Sanctions ISP Madrid  ;;;;;;;;
-3486;;;;pacs.004;;;;MX original creditor schema name check against White list ;;;;;;;;
+3481;;;;pacs.004;;;;MX original creditor schema name check against Stop descriptor USD ISP;;;;;;;;
+3482;;;;pacs.004;;;;MX original creditor schema name check against the Stop Descriptor Donbass Republic;;;;;;;;
+3483;;;;pacs.004;;;;MX original creditor schema name check against the WC Antiterrorism;;;;;;;;
+3484;;;;pacs.004;;;;MX original creditor schema name check against the WC port and airport ISP Madrid;;;;;;;;
+3485;;;;pacs.004;;;;MX original creditor schema name check against the WC Sanctions ISP Madrid;;;;;;;;
+3486;;;;pacs.004;;;;MX original creditor schema name check against White list;;;;;;;;
 3487;;;;pacs.004;;;;MX original debtor agent branch name check against Bad_Guys_all_ISP;;;;;;;;
-3488;;;;pacs.004;;;;MX original debtor agent branch name check against Bad_Guys_custom_ISP ;;;;;;;;
+3488;;;;pacs.004;;;;MX original debtor agent branch name check against Bad_Guys_custom_ISP;;;;;;;;
 3489;;;;pacs.004;;;;MX original debtor agent branch name check against Cuba non USD ISP;;;;;;;;
-3490;;;;pacs.004;;;;MX original debtor agent branch name check against Internal List CFT ;;;;;;;;
+3490;;;;pacs.004;;;;MX original debtor agent branch name check against Internal List CFT;;;;;;;;
 3491;;;;pacs.004;;;;MX original debtor agent branch name check against List_of_Subjects_with_Note_18;;;;;;;;
 3492;;;;pacs.004;;;;MX original debtor agent branch name check against Stop descriptor all ISP;;;;;;;;
 3493;;;;pacs.004;;;;MX original debtor agent branch name check against Stop descriptor Crimea ISP;;;;;;;;
-3494;;;;pacs.004;;;;MX original debtor agent branch name check against Stop descriptor USD ISP ;;;;;;;;
-3495;;;;pacs.004;;;;MX original debtor agent branch name check against the Stop Descriptor Donbass Republic ;;;;;;;;
-3496;;;;pacs.004;;;;MX original debtor agent branch name check against the WC Antiterrorism  ;;;;;;;;
-3497;;;;pacs.004;;;;MX original debtor agent branch name check against the WC port and airport ISP Madrid ;;;;;;;;
-3498;;;;pacs.004;;;;MX original debtor agent branch name check against the WC Sanctions ISP Madrid  ;;;;;;;;
-3499;;;;pacs.004;;;;MX original debtor agent branch name check against White list ;;;;;;;;
+3494;;;;pacs.004;;;;MX original debtor agent branch name check against Stop descriptor USD ISP;;;;;;;;
+3495;;;;pacs.004;;;;MX original debtor agent branch name check against the Stop Descriptor Donbass Republic;;;;;;;;
+3496;;;;pacs.004;;;;MX original debtor agent branch name check against the WC Antiterrorism;;;;;;;;
+3497;;;;pacs.004;;;;MX original debtor agent branch name check against the WC port and airport ISP Madrid;;;;;;;;
+3498;;;;pacs.004;;;;MX original debtor agent branch name check against the WC Sanctions ISP Madrid;;;;;;;;
+3499;;;;pacs.004;;;;MX original debtor agent branch name check against White list;;;;;;;;

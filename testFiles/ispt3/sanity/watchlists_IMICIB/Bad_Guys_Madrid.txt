@@ -192,4 +192,4 @@ ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|
 279||Y||||||||||||||||||||||||||||||||||LEI|
 280||Y||debtor_proxy_agent_account_name|||||||||||||||||||||||||||||||||
 281||Y||additional_entry_information|||||||||||||||||||||||||||||||||
-282||Y||instrution_information|||||||||||||||||||||||||||||||||
+282||Y||instruction_information|||||||||||||||||||||||||||||||||
