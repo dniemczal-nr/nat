@@ -6,6 +6,7 @@ Feature: 05 TF Alert IC Workflows - 083 - Stop and Freeze L3 on Under Investigat
     Given I open NetReveal Environment
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_04
+  @tempdebug
   Scenario: Testing Stop and Freeze L3 on Under Investigation AMLO L3 alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu

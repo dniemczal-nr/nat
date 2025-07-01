@@ -23,7 +23,7 @@ Feature: 05 TF Alert IC Workflows - 026 - Request information and info received 
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Request Info" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Request Info Sanctions" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Further Information Required |
     And I fill the comment, reason and hit save on "Further Information Required" and Comment screen
@@ -37,7 +37,7 @@ Feature: 05 TF Alert IC Workflows - 026 - Request information and info received 
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment                 |
-      | Request Info                 |
+      | Request Info Sanctions       |
       | System User                  |
       | Pending                      |
       | Pending RFI                  |
@@ -70,7 +70,7 @@ Feature: 05 TF Alert IC Workflows - 026 - Request information and info received 
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Request Info" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Request Info Sanctions" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Pending RFI"
     And I select key action "Info Received" on Alert Details Page TF without remembering the alert ID
@@ -79,39 +79,39 @@ Feature: 05 TF Alert IC Workflows - 026 - Request information and info received 
 
     Examples:
       | user                                    | status                            |
-      |             0100871_tf_l1_analyst_maker | New                               |
-      |           0100871_tf_l1_analyst_checker | Assigned                          |
-      |                0100871_tf_l1_supervisor | Pending                           |
-      |            0100871_tf_l2_fiuac_ho_maker | Pending Review L3 (C) (FL2)       |
-      |          0100871_tf_l2_fiuac_ho_checker | Stop Investigation AMLO From L1  |
-      |   0100871_tf_l1_local_aml_officer_maker | Stop Investigation L3            |
+      | 0100871_tf_l1_analyst_maker             | New                               |
+      | 0100871_tf_l1_analyst_checker           | Assigned                          |
+      | 0100871_tf_l1_supervisor                | Pending                           |
+      | 0100871_tf_l2_fiuac_ho_maker            | Pending Review L3 (C) (FL2)       |
+      | 0100871_tf_l2_fiuac_ho_checker          | Stop Investigation AMLO From L1   |
+      | 0100871_tf_l1_local_aml_officer_maker   | Stop Investigation L3             |
       | 0100871_tf_l1_local_aml_officer_checker | Pending L3 From L1                |
-      |             0100871_tf_l1_analyst_maker | Release Proposed L2 (M)           |
-      |             0100871_tf_l1_analyst_maker | Under Investigation L1            |
-      |             0100871_tf_l1_analyst_maker | Linked                            |
-      |             0100871_tf_l1_analyst_maker | QA Review (WLM TF)                |
-      |             0100871_tf_l1_analyst_maker | QA Review (WLM TF) (M)            |
-      |             0100871_tf_l1_analyst_maker | QA Review (WLM TF) (AMLO)         |
-      |             0100871_tf_l1_analyst_maker | QA Review (WLM TF) (L2)           |
-      |             0100871_tf_l1_analyst_maker | QA Review (WLM TF) (L3)           |
-      |             0100871_tf_l1_analyst_maker | QA Review (WLM TF) (L3 From L1)   |
-      |             0100871_tf_l1_analyst_maker | To Be Escalated To L2             |
-      |             0100871_tf_l1_analyst_maker | To Be Escalated From L1 To L3     |
-      |             0100871_tf_l1_analyst_maker | To Be Escalated To L2 (S)         |
-      |             0100871_tf_l1_analyst_maker | Under Investigation L2            |
-      |             0100871_tf_l1_analyst_maker | Under Investigation L3 From L1    |
-      |             0100871_tf_l1_analyst_maker | Under Investigation L3 (M) (FL 2) |
-      |             0100871_tf_l1_analyst_maker | Under Investigation AMLO From L1  |
-      |             0100871_tf_l1_analyst_maker | Under Investigation AMLO L3       |
-      |             0100871_tf_l1_analyst_maker | False Positive                    |
-      |             0100871_tf_l1_analyst_maker | False Positive L3 From L1         |
-      |             0100871_tf_l1_analyst_maker | False Positive L3 (M) (FL 2)      |
-      |             0100871_tf_l1_analyst_maker | Possible True Hit                 |
-      |             0100871_tf_l1_analyst_maker | Possible True Hit L3 From L1      |
-      |             0100871_tf_l1_analyst_maker | Possible True Hit L3 (M)          |
-      |             0100871_tf_l1_analyst_maker | Stop Proposed L2 (M)             |
-      |             0100871_tf_l1_analyst_maker | Stop Proposed L2 (C)             |
-      |             0100871_tf_l1_analyst_maker | To Be Escalated To L3             |
+      | 0100871_tf_l1_analyst_maker             | Release Proposed L2 (M)           |
+      | 0100871_tf_l1_analyst_maker             | Under Investigation L1            |
+      | 0100871_tf_l1_analyst_maker             | Linked                            |
+      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF)                |
+      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (M)            |
+      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (AMLO)         |
+      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (L2)           |
+      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (L3)           |
+      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (L3 From L1)   |
+      | 0100871_tf_l1_analyst_maker             | To Be Escalated To L2             |
+      | 0100871_tf_l1_analyst_maker             | To Be Escalated From L1 To L3     |
+      | 0100871_tf_l1_analyst_maker             | To Be Escalated To L2 (S)         |
+      | 0100871_tf_l1_analyst_maker             | Under Investigation L2            |
+      | 0100871_tf_l1_analyst_maker             | Under Investigation L3 From L1    |
+      | 0100871_tf_l1_analyst_maker             | Under Investigation L3 (M) (FL 2) |
+      | 0100871_tf_l1_analyst_maker             | Under Investigation AMLO From L1  |
+      | 0100871_tf_l1_analyst_maker             | Under Investigation AMLO L3       |
+      | 0100871_tf_l1_analyst_maker             | False Positive                    |
+      | 0100871_tf_l1_analyst_maker             | False Positive L3 From L1         |
+      | 0100871_tf_l1_analyst_maker             | False Positive L3 (M) (FL 2)      |
+      | 0100871_tf_l1_analyst_maker             | Possible True Hit                 |
+      | 0100871_tf_l1_analyst_maker             | Possible True Hit L3 From L1      |
+      | 0100871_tf_l1_analyst_maker             | Possible True Hit L3 (M)          |
+      | 0100871_tf_l1_analyst_maker             | Stop Proposed L2 (M)              |
+      | 0100871_tf_l1_analyst_maker             | Stop Proposed L2 (C)              |
+      | 0100871_tf_l1_analyst_maker             | To Be Escalated To L3             |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Checking if user with enough permissions cannot perform Request Information on an inactive TF Alert (initial status test, negative)
@@ -124,7 +124,7 @@ Feature: 05 TF Alert IC Workflows - 026 - Request information and info received 
       | Active/Inactive | <active>              |
       | Status          | <status>              |
     And I select the first not locked alert on All Alerts Page
-    And I assert that "Pending RFI" action is absent or not clickable
+    And I assert that "Request Info Sanctions" action is absent or not clickable
 
     Examples:
       | active   | status                      |
@@ -160,16 +160,16 @@ Feature: 05 TF Alert IC Workflows - 026 - Request information and info received 
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I assert that "Request Info" action is absent or not clickable
+    And I assert that "Request Info Sanctions" action is absent or not clickable
 
     Examples:
       | user                                 |
-      |           0100871_tf_l3_aml_function |
+      | 0100871_tf_l3_aml_function           |
       | tf_first_level_control               |
       | tf_second_level_control              |
       | tf_third_level_control               |
       | tf_governance_2                      |
       | tf_compliance_audit                  |
-      |          0100871_tf_compliance_audit |
-      |                   0100871_tf_qa_team |
+      | 0100871_tf_compliance_audit          |
+      | 0100871_tf_qa_team                   |
       | 0100871_tf_competence_center_manager |

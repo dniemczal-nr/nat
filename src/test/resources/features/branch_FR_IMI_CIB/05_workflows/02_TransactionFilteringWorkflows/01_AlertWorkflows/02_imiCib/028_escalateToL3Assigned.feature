@@ -32,14 +32,14 @@ Feature: 05 TF Alert IC Workflows - 028 - Escalate To L3 on an Assigned TF alert
     And I verify the reasons available
       | To be investigated |
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
-    Then I assert that Alert status is "To Be Escalated From L1 to L3"
+    Then I assert that Alert status is "To Be Escalated From L1 To L3"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment                  |
       | Escalate to L3                |
       | System User                   |
       | Assigned                      |
-      | To Be Escalated From L1 to L3 |
+      | To Be Escalated From L1 To L3 |
       | To be investigated            |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
@@ -65,7 +65,7 @@ Feature: 05 TF Alert IC Workflows - 028 - Escalate To L3 on an Assigned TF alert
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Escalate to L3" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
-    Then I assert that Alert status is "To Be Escalated From L1 to L3"
+    Then I assert that Alert status is "To Be Escalated From L1 To L3"
 
     Examples:
       | user                        |
