@@ -48,10 +48,10 @@ Feature: 05 TF Alert IC Workflows - 011 - QA review a released L1 TF alert (mass
     Then I assert that Alert status is "QA Review (WLM TF)"
     And I assert TF alert is last updated by "0100871TF QA Team"
     And I assert audit log contains the following entries
-      | Test comment         |
-      | Assign               |
-      | 0100871TF QA Team    |
-      | New                  |
-      | Assigned             |
-      | Investigation Needed |
+      | Test comment       |
+      | QA Review          |
+      | 0100871TF QA Team  |
+      | Released L1        |
+      | QA Review (WLM TF) |
+      | All                |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |

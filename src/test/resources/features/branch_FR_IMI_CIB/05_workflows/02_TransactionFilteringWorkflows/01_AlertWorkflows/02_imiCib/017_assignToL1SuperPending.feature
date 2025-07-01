@@ -11,6 +11,7 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 third user a Pending TF a
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
+  @tempdebug
   Scenario: Testing Assign to L1 third user action with an admin user (more detailed workflow test)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -43,7 +44,7 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 third user a Pending TF a
       | System User                  |
       | Pending                      |
       | Under Investigation L1       |
-      | To be reviewed by third user |
+      | To be reviewed by Third User |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
