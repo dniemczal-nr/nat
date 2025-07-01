@@ -295,7 +295,7 @@
                 </DbtrAcct>
                 <DbtrAgt>
                     <FinInstnId>
-                        <BICFI>debtagtbic11</BICFI>
+                        <BICFI>debtagtbi11</BICFI>
                         <Nm>debtor_agent_name_abafgsuya</Nm>
                     </FinInstnId>
                     <BrnchId>
