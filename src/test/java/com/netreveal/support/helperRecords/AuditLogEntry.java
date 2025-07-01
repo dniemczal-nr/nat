@@ -15,4 +15,24 @@ public record AuditLogEntry(
         String performedBy,
         String fromStatus,
         String toStatus,
-        String reason) {}
+        String reason) {
+            
+    @Override
+    public String toString() {
+        return String.format("""
+                Audit Log Entry:
+                Date: %s
+                Action: %s
+                Performed by: %s
+                Status change: %s -> %s
+                Reason: %s
+                Comment: %s""",
+                date,
+                action,
+                performedBy,
+                fromStatus,
+                toStatus,
+                reason,
+                comment);
+    }
+}
