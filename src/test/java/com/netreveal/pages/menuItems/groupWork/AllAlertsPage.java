@@ -496,7 +496,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         expandSupplementaryAttributesLabel();
         expandAssignmentAttributesLabel();
         expandLinkedToLabel();
-        resetResultView();
 
         Map<String, WebElement> fieldToElement = new java.util.HashMap<>();
         fieldToElement.put("Alert ID", searchAlertId);
