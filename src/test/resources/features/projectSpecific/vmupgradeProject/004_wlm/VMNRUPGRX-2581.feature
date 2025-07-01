@@ -45,7 +45,7 @@ Feature: [VMNRUPGRX-2581] - Detection - AML Analytics FF - Full AML Analytics ag
       | input  | JOB_TIMEOUT     | 5                                                                  |
       | select | CHILD_JOB_ID    | -1                                                                 |
     When I put file "VMNRUPGRX-2581.txt" from "Templates" local test files into "AML Analytics FF@gsv" remote server folder
-    And I put file "VMNRUPGRX-2581.flag" from "Templates" local test files into "AML Analytics FF@gsv" remote server folder
+    And I put file "VMNRUPGRX-2581.txt.flag" from "Templates" local test files into "AML Analytics FF@gsv" remote server folder
     And I wait here for: "60" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Screening Batches"
