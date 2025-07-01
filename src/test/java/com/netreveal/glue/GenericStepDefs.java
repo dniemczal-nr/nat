@@ -3533,4 +3533,26 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Value " + value + " is not greater than 0 in row " + rowIdx + ", column '" + columnName + "'");
         }
     }
+
+    @Then("I click first link that contains text {string}")
+    public void iClickFirstLinkThatContainsText(String linkText) {
+        By elementXpath = By.xpath("(//a[contains(normalize-space(text()), '" + linkText + "')])[1]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @Then("^I see only following values in dropdown field at \"([^\"]*)\"$")
+    public void iSeeOnlyFollowingValuesInDropdownFieldAt(String dropdownXpath, List<String> values) throws Throwable {
+        WebElement dropdownField = driver.findElement(By.xpath(dropdownXpath));
+        Select selectField = new Select(dropdownField);
+        List<WebElement> allOptions = selectField.getOptions();
+        List<String> actualValues = allOptions.stream()
+                .map(e -> e.getText().trim())
+                .filter(t -> !t.isEmpty())
+                .collect(Collectors.toList());
+        if (!(actualValues.containsAll(values) && values.containsAll(actualValues))) {
+            throw new AssertionError("All and only the expected values are not present in the dropdown.\nExpected: "
+                    + values + "\nActual: " + actualValues);
+        }
+    }
+
 }
