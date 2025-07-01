@@ -50,6 +50,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private List<String> extractedList;
     private String extractedRow;
 
+
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
         this.generic = new Generic(utils);
@@ -3582,4 +3583,55 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         System.out.println("Comparing scenario variables: " + var1 + "=" + val1 + ", " + var2 + "=" + val2);
         assertThat(val1.toString()).isEqualTo(val2.toString());
     }
+
+    @Then("I see date range field: {string}")
+    public void iSeeDateRangeField(String fieldName) {
+        WebElement labelElement = driver.findElement(By.xpath("//*[text()='" + fieldName + "']"));
+        WebElement fromInput = labelElement.findElement(By.xpath("following::input[1]"));
+        WebElement toInput = labelElement.findElement(By.xpath("following::input[2]"));
+
+        Assert.assertTrue(fromInput.isDisplayed(), "From date field not displayed!");
+        Assert.assertTrue(toInput.isDisplayed(), "To date field not displayed!");
+
+        String fromType = fromInput.getAttribute("type");
+        String toType = toInput.getAttribute("type");
+        Assert.assertTrue(fromType.equals("date") || fromType.equals("text"), "From date field is not a date input!");
+        Assert.assertTrue(toType.equals("date") || toType.equals("text"), "To date field is not a date input!");
+    }
+
+    @When("^I select a random value from the dropdown with id \"([^\"]*)\"$")
+    public void selectRandomValueFromDropdownById(String dropdownId) throws Throwable {
+        waits.waitForElementVisibility(By.id(dropdownId));
+        WebElement selectElement = driver.findElement(By.id(dropdownId));
+        selectRandomValueFromSelectElement(selectElement);
+    }
+
+    private void selectRandomValueFromSelectElement(WebElement selectElement) throws Throwable {
+        Select select = new Select(selectElement);
+        List<WebElement> options = select.getOptions();
+
+        // Build a list of only the options with non-empty value
+        List<WebElement> validOptions = new ArrayList<>();
+        for (WebElement option : options) {
+            String value = option.getAttribute("value");
+            if (value != null && !value.trim().isEmpty()) {
+                validOptions.add(option);
+            }
+        }
+
+        if (validOptions.isEmpty()) {
+            throw new Exception("No selectable (non-empty) options found in the dropdown");
+        }
+
+        // Choose randomly from the valid options
+        int randomIndex = new Random().nextInt(validOptions.size());
+        WebElement randomOption = validOptions.get(randomIndex);
+
+        select.selectByValue(randomOption.getAttribute("value"));
+        // Optionally, store it
+        utils.putVariable("SELECTED_RANDOM_DROPDOWN_VALUE", randomOption.getAttribute("value"));
+
+        iWaitForProcessingEnd();
+    }
+
 }
