@@ -37,17 +37,18 @@ Feature: 003 - Smoke - Create one Alert each method
   Scenario Outline: Generate RT SOAP Transaction Filtering Alert
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    And I send messages via SOAP API from file "./testFiles/realTimeMessages/SOAP_message.xml"
+    And I send messages via SOAP API from file "./testFiles/realTimeMessages/SOAP_message.xml" and return with "HIT"
 
     Examples:
       | users     |
       | admin     |
 
+      @WIP
   Scenario Outline: Generate RT Pulsar Transaction Filtering Alert
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    And I send messages via Pulsar from file "./testFiles/realTimeMessages/Pulsar/bae/internal/nr-wlm-GenericTransaction-in/pulsar-swift-example_msg3.xml" and return with "NOHIT"
+    And I send messages via Pulsar from file "<file>" to "<inputTopic>" and return to "<responseTopic>" with "<HIT/NOHT>"
 
     Examples:
-      | users     |
-      | admin     |
+      | users     | file                                                                                                         | inputTopic                                | responseTopic                              | HIT/NOHT |
+      | admin     | ./testFiles/realTimeMessages/Pulsar/bae/internal/nr-wlm-GenericTransaction-in/pulsar-swift-example_msg3.xml  | bae/internal/nr-wlm-GenericTransaction-in | bae/internal/nr-wlm-GenericTransaction-out | NOHIT    |

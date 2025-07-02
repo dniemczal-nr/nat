@@ -21,8 +21,8 @@ import static com.google.common.truth.Truth.assertThat;
 
 public class PulsarApiStepDefs {
 
-    @When("I send messages via Pulsar from file {string} and return with {string}")
-    public void iSendMessagesViaPulsarFromFileAndReturnWith(String messagesFileName, String HitNoHit) {
+    @When("I send messages via Pulsar from file {string} to {string} and return to {string} with {string}")
+    public void iSendMessagesViaPulsarFromFileAndReturnWith(String messagesFileName,String inputTopic ,String ResponseTopic , String HitNoHit) {
         PulsarClient client = null;
         Producer<String> producer = null;
         Consumer<String> consumer = null;
@@ -46,13 +46,13 @@ public class PulsarApiStepDefs {
 
             consumer = client.newConsumer(Schema.STRING)
                     .topics(Arrays.asList(
-                            "bae/internal/nr-wlm-GenericTransaction-out"
+                            ResponseTopic
                     ))
                     .subscriptionName("my-subscription")
                     .subscribe();
 
             producer = client.newProducer(Schema.STRING)
-                    .topic("bae/internal/nr-wlm-GenericTransaction-in")
+                    .topic(inputTopic)
                     .create();
 
             String messageContent = readMessagesFromFile(messagesFileName);
