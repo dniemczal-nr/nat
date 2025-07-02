@@ -1,42 +1,39 @@
-<Message><Id>8d48a3fa-60dd-4720-b10d-d6fc33b2a1ec</Id>
-<Type>SWIFT-MX</Type>
-<Sequence>pulsar-swift-example</Sequence>
-<Data>
-<![CDATA[<Root>
+<Message><Id>8d48a3fa-60dd-4720-b10d-d6fc33b2a1ed</Id>
+    <Type>SWIFT-MX</Type>
+    <Sequence>pulsar-swift-example</Sequence>
+    <Data>
+        <![CDATA[<?xml version="1.0" ?>
+<Root>
 <DataPDU xmlns="urn:swift:saa:xsd:saa.2.0">
 <Revision>2.0.10</Revision>
 <Header>
 <Message>
-<SenderReference>UAASW36914/091222</SenderReference>
-<MessageIdentifier>pacs.010.001.03</MessageIdentifier>
+<SenderReference>UAASW93413/111124</SenderReference>
+<MessageIdentifier>pacs.009.001.08</MessageIdentifier>
 <Format>MX</Format>
 <Sender>
-<DN>ou=xxx,o=rzbaatww,o=swift</DN>
+<DN>o=rzbaatww,o=swift</DN>
 <FullName>
 <X1>RZBAATWWXXX</X1>
 </FullName>
 </Sender>
 <Receiver>
-<DN>ou=xxx,o=rlnwatww,o=swift</DN>
+<DN>ou=e1s1,o=ebasbebb,o=swift</DN>
 <FullName>
-<X1>RLNWATWWXXX</X1>
+<X1>EBASBEBBXXX</X1>
 </FullName>
 </Receiver>
 <InterfaceInfo>
-<UserReference>UAASW36914/091222</UserReference>
+<UserReference>UAASW93413/111124</UserReference>
 </InterfaceInfo>
 <NetworkInfo>
-<Service>swift.finplus!pf</Service>
+<Service>ebacl.e1s1.payments.iast</Service>
 <Network>SWIFTNet</Network>
-<SWIFTNetNetworkInfo>
-<RequestType>pacs.010.001.03</RequestType>
-<RequestSubtype>swift.cbprplus.02</RequestSubtype>
-</SWIFTNetNetworkInfo>
 </NetworkInfo>
 </Message>
 </Header>
 <Body>
-<AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.02">
+<AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.01">
 <Fr>
 <FIId>
 <FinInstnId>
@@ -47,36 +44,33 @@
 <To>
 <FIId>
 <FinInstnId>
-<BICFI>RLNWATWWXXX</BICFI>
+<BICFI>BBRUBEBBXXX</BICFI>
 </FinInstnId>
 </FIId>
 </To>
-<BizMsgIdr>ASW36914/091222</BizMsgIdr>
-<MsgDefIdr>pacs.010.001.03</MsgDefIdr>
-<BizSvc>swift.cbprplus.02</BizSvc>
-<CreDt>2022-12-09T15:05:43+01:00</CreDt>
+<BizMsgIdr>ASW93413/111124</BizMsgIdr>
+<MsgDefIdr>pacs.009.001.08COV</MsgDefIdr>
+<CreDt>2024-11-11T14:57:14Z</CreDt>
 <Prty>NORM</Prty>
 </AppHdr>
-<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.010.001.03">
-<FIToFICstmrCdtTrf>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.009.001.08">
+<FICdtTrf>
 <GrpHdr>
-<MsgId>ASW36914/091222</MsgId>
-<CreDtTm>2022-12-09T15:05:43+01:00</CreDtTm>
+<MsgId>NONREF</MsgId>
+<CreDtTm>2024-11-11T15:57:14+01:00</CreDtTm>
 <NbOfTxs>1</NbOfTxs>
 <SttlmInf>
-<SttlmMtd>INGA</SttlmMtd>
-<SttlmAcct>
-<Id>
-<IBAN>AT973200000000911107</IBAN>
-</Id>
-</SttlmAcct>
+<SttlmMtd>CLRG</SttlmMtd>
+<ClrSys>
+<Cd>EBA</Cd>
+</ClrSys>
 </SttlmInf>
 </GrpHdr>
 <CdtTrfTxInf>
 <PmtId>
-<TxId>TxId_IDC-35972</TxId>
-<EndToEndId>NOTPROVIDED</EndToEndId>
-<UETR>94cacf52-7439-42e7-b4cd-168c5a590eda</UETR>
+<InstrId>ASW93413/111124</InstrId>
+<EndToEndId>ASW93413/111124</EndToEndId>
+<UETR>5819aded-54cb-4132-ac3d-2148e0a1b9ab</UETR>
 </PmtId>
 <PmtTpInf>
 <InstrPrty>NORM</InstrPrty>
@@ -84,10 +78,8 @@
 <Cd>G001</Cd>
 </SvcLvl>
 </PmtTpInf>
-<IntrBkSttlmAmt Ccy="USD">11111.11</IntrBkSttlmAmt>
-<IntrBkSttlmDt>2022-12-12</IntrBkSttlmDt>
-<InstdAmt Ccy="USD">11111.11</InstdAmt>
-<ChrgBr>DEBT</ChrgBr>
+<IntrBkSttlmAmt Ccy="EUR">10000.00</IntrBkSttlmAmt>
+<IntrBkSttlmDt>2024-11-11</IntrBkSttlmDt>
 <InstgAgt>
 <FinInstnId>
 <BICFI>RZBAATWWXXX</BICFI>
@@ -95,45 +87,64 @@
 </InstgAgt>
 <InstdAgt>
 <FinInstnId>
-<BICFI>RLNWATWWXXX</BICFI>
+<BICFI>XXXXXXBBXXX</BICFI>
 </FinInstnId>
 </InstdAgt>
+<Dbtr>
+<FinInstnId>
+<BICFI>XXXXXXUKXXX</BICFI>
+</FinInstnId>
+</Dbtr>
+<Cdtr>
+<FinInstnId>
+<BICFI>XXXXXXHBXXX</BICFI>
+</FinInstnId>
+</Cdtr>
+<UndrlygCstmrCdtTrf>
+<Dbtr>
+<Nm>AL-IRAQI</Nm>
+<PstlAdr>
+<AdrLine>STREET </AdrLine>
+<AdrLine>UA 03045 CITY Kyiv</AdrLine>
+</PstlAdr>
+</Dbtr>
+<DbtrAcct>
+<Id>
+<IBAN>UA883808050000000026000000000</IBAN>
+</Id>
+</DbtrAcct>
+<DbtrAgt>
+<FinInstnId>
+<BICFI>XXXXXXUKXXX</BICFI>
+</FinInstnId>
+</DbtrAgt>
+<CdtrAgt>
+<FinInstnId>
+<BICFI>XXXXXXHBXXX</BICFI>
+</FinInstnId>
+</CdtrAgt>
+<Cdtr>
+<Nm>AL-IRAQI</Nm>
+<PstlAdr>
+<AdrLine>Bekescsaba</AdrLine>
+<AdrLine>UA</AdrLine>
+</PstlAdr>
+</Cdtr>
+<CdtrAcct>
+<Id>
+<IBAN>UA883808050000000026000000000</IBAN>
+</Id>
+</CdtrAcct>
+<RmtInf>
+<Ustrd>polymers</Ustrd>
+</RmtInf>
+<InstdAmt Ccy="EUR">10000.00</InstdAmt>
+</UndrlygCstmrCdtTrf>
 </CdtTrfTxInf>
-<!-- custom paths added from pacs.010.001.03 START-->
-<CdtInstr>
-	<Cdtr>
-		<FinInstnId>
-			<BICFI>
-			PATH1
-			</BICFI>
-		</FinInstnId>
-	</Cdtr>
-	<IntrmyAgt1>
-		<FinInstnId>
-			<BICFI>
-			PATH2
-			</BICFI>
-		</FinInstnId>
-	</IntrmyAgt1>
-	<IntrmyAgt2>
-		<FinInstnId>
-			<BICFI>
-			PATH3
-			</BICFI>
-		</FinInstnId>
-	</IntrmyAgt2>
-	<IntrmyAgt3>
-		<FinInstnId>
-			<BICFI>
-			PATH4
-			</BICFI>
-		</FinInstnId>
-	</IntrmyAgt3>
-</CdtInstr>
-<!-- custom paths added from pacs.010.001.03 END-->
-</FIToFICstmrCdtTrf>
+</FICdtTrf>
 </Document>
 </Body>
-</DataPDU></Root>]]>
-</Data>
+</DataPDU>
+</Root>]]>
+    </Data>
 </Message>

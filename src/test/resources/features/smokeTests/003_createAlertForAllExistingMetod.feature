@@ -46,7 +46,7 @@ Feature: 003 - Smoke - Create one Alert each method
   Scenario Outline: Generate RT Pulsar Transaction Filtering Alert
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    And I send messages via Pulsar from file "./testFiles/realTimeMessages/Pulsar/bae/internal/nr-wlm-GenericTransaction-in/pulsar-swift-example_msg2.xml" and return with "HIT"
+    And I send messages via Pulsar from file "./testFiles/realTimeMessages/Pulsar/bae/internal/nr-wlm-GenericTransaction-in/pulsar-swift-example_msg3.xml" and return with "NOHIT"
 
     Examples:
       | users     |
