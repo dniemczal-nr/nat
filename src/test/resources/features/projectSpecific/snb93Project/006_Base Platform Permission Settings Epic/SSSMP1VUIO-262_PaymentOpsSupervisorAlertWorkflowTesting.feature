@@ -23,12 +23,7 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
-#    And I change search view to "Watch List Manager" on All Alerts Page
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-#    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
  #2 Perform initial assign action for the alert
@@ -85,9 +80,6 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I change search view to "Watch List Manager" on All Alerts Page
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value                 |
       | Date From       | 01/05/2009            |
@@ -116,10 +108,6 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
-#    And I change search view to "Watch List Manager" on All Alerts Page
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -160,9 +148,6 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I change search view to "Watch List Manager" on All Alerts Page
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value       |
       | Date From       | 01/05/2009  |
@@ -214,10 +199,6 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I change search view to "Watch List Manager" on All Alerts Page
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
@@ -252,8 +233,6 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
     And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
@@ -275,10 +254,6 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I change search view to "Watch List Manager" on All Alerts Page
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
@@ -307,9 +282,6 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -338,10 +310,6 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>             |
       | Active/Inactive | Active               |
       | Status          | Escalation Requested |
-#    And I change search view to "Watch List Manager" on All Alerts Page
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "Escalation Requested" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -369,9 +337,6 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>   |
       | Active/Inactive | Active     |
       | Status          | New        |
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -392,9 +357,6 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I change search view to "Watch List Manager" on All Alerts Page
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
@@ -407,15 +369,15 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
 #    #execute Reject action
-#    And I hove over Key Actions button
-#    And I select key action type: "Reject"
-#    And I select value: "Others" from dropdown list with name: "REASON_CODE"
-#    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
-#    And I click radio button with label: "Stay on this alert"
-#    And I click button with label: "Save"
-#    And I wait here for: "5" seconds
-#    And I click button with label: "Confirm"
-#    And I assert that Alert status is "Rejected"
+    And I hove over Key Actions button
+    And I select key action type: "Reject"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I click radio button with label: "Stay on this alert"
+    And I click button with label: "Save"
+    And I wait here for: "5" seconds
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Rejected"
 
     Examples:
       | users                  | Action         | Status           | Alerts | Domain             |
@@ -473,3 +435,54 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     Examples:
       | users                  | Action          | Status            | Domain             |
       | payment_ops_supervisor | Request Release | Release Requested | Payment Operations |
+
+  Scenario Outline: 9 - Escalated Alert - Positive test for Payment Ops Supervisor to perform Escalate to Compliance
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value                 |
+      | Date From       | 01/05/2009            |
+      | Active/Inactive | Active                |
+      | Status          | New                   |
+      | Type/Sub-Type   | Payment Operations    |
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    #Execute Assign action
+    And I select key action type: "Assign"
+    And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Alert status is "Under Investigation"
+    #Execute Request Escalation action
+    When I hove over Key Actions button
+    And I select key action type: "Request Escalation"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    Then I assert that Alert status is "Escalation Requested"
+    And I logout
+    #login as Payment Ops Supervisor
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value                 |
+      | Date From       | 01/05/2009            |
+      | Active/Inactive | Active                |
+      | Status          | Escalation Requested  |
+      | Type/Sub-Type   | Payment Operations    |
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    And I select key action type: "Escalate to Compliance"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see following values in dropdown field
+      | VALUE                                    | DROPDOWN FIELD NAME              |
+      | Compliance Investigator Group            | GROUP_ID                         |
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    Then I assert that Alert status is "Compliance Confirmation"
+
+    Examples:
+      | users                     |
+      | payment_ops_supervisor    |
