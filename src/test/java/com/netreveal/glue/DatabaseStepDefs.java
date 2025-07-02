@@ -385,4 +385,16 @@ public class DatabaseStepDefs {
             throw new AssertionError(String.format("Alerts exist for the customer %s", customerId));
         }
     }
+
+    @Then("^I execute the following query and get a profile key$")
+    public void getProfilekeyWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String customerId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "PROFILEKEY");
+        if (customerId == null || customerId.isEmpty()) {
+            throw new AssertionError("No customer id found for the given query: " + query);
+        }
+        CommonDataHolder.getInstance().setCustomerId(customerId);
+        scenarioDataContainer.putValue("customerId", customerId); // Add this line
+        logger.info("Customer ID: " + customerId);
+    }
 }

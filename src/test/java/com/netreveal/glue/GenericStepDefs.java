@@ -3579,4 +3579,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         inputField.clear();
         inputField.sendKeys(customerId);
     }
+
+    @When("^I enter date value with offset ([-+]?\\d+) days to text field with id: \"([^\"]*)\"$")
+    public void iEnterDateValueWithOffsetToTextFieldWithId(int dayOffset, String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DAY_OF_MONTH, dayOffset);
+        String targetDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(calendar.getTime());
+
+        driver.findElement(By.id(fieldId)).sendKeys(targetDate);
+        iWaitForProcessingEnd();
+    }
 }

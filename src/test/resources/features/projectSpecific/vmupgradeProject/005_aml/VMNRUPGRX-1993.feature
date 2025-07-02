@@ -33,7 +33,6 @@ Feature: [VMNRUPGRX-1993] User is able to link same customer more than once to t
     Then I assert there are no duplicate customers in the Customers section
     And I assert there are no duplicate Main Customer values in the Customers section
 
-
     Examples:
       | user  |
       | admin |
