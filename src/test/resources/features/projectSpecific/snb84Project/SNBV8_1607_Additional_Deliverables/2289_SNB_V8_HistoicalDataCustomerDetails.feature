@@ -3,7 +3,7 @@
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8-2289_SNB_V8_HistoicalDataCustomerDetails
 
-Feature: Historical Data on Customer Details screen
+Feature: SNBV8-2282 - Historical Data on Customer Details screen
 
   Background:
     Given I open NetReveal Environment
