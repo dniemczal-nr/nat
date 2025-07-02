@@ -4,8 +4,9 @@
 
 @snb_apps_93
 @SSSMP1VUIO-266Menu
-@snb_apps_93_1.3.0
+@snb_apps_93_1.7.0
 @snb_apps_93_006
+@list_permission
 
 Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
 
@@ -74,9 +75,29 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I see page with title: "Standard List Manager"
+    Then I see the following values in field-value pairs in Lists section
+      | Expected Key                                   | Expected Value          |
+      | AML Monitoring Exclusion List-SARIE            |  Generic List           |
+      | AML Monitoring List - SARIE                    |  Generic List           |
+      | AML Monitoring List - SWIFT                    |  Generic List           |
+      | High Risk Countries List                       |  Generic List           |
+      | Internal BIC Codes List                        |  Generic List           |
+      | Internal Currency list                         |  Generic List           |
+      | Internal Keywords list                         |  Generic List           |
+      | OFAC Country List                              |  Generic List           |
+      | SNB Internal Exclusion List                    |  Generic List           |
+      | SNB Internal list                              |  Generic List           |
+      | Worldcheck SARIE Exclusion List                |  Generic List           |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I see page with title: "Worldcheck List Manager"
+    And I filter results by "List Name" column with "WC_SANCTIONS" value
+    Then I see the following values in field-value pairs in Lists section
+      | Expected Key           | Expected Value |
+      | WC_SANCTIONS_MONEYGRAM | Group List     |
+      | WC_SANCTIONS_QUICKPAY  | Group List     |
+      | WC_SANCTIONS_SARIE     | Group List     |
+      | WC_SANCTIONS_SWIFT     | Group List     |
 #Check HomePage and Get Next TF Alert
     And I am on Main Menu
     And I fetch and store all of the menu items available
