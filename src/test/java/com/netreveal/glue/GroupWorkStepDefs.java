@@ -25,6 +25,7 @@ public class GroupWorkStepDefs {
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private AllScreeningBatchesPage allScreeningBatchesPagePage;
+    private AllDisclosuresPage allDisclosuresPage;
     private CaseDetailsPage caseDetailsPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
@@ -2513,5 +2514,13 @@ public class GroupWorkStepDefs {
         allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
         assertThat(allScreeningBatchesPagePage.checkBatchAlertDetailsFields(
                 simpleSupport.getBatchAlertDetails())).isTrue();
+    }
+
+    @When("^I am providing and submitting a search criteria on All Disclosures:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnAllDisclosures(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.fillAllDisclosureFields(list);
+        allDisclosuresPage.clickSearch();
     }
 }
