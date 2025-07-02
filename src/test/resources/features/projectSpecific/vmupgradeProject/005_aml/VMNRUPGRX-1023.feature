@@ -3,7 +3,6 @@
 @VMNRUPGRX-1023
 @aml_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-1023] Wizard Screen AML DAML Case creation failing
 

@@ -3541,4 +3541,42 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String elementText = element.getText().trim();
         assertThat(elementText).isNotEmpty();
     }
+
+    @Then("I assert there are no duplicate customers in the Customers section")
+    public void iAssertThereAreNoDuplicateCustomersInTheCustomersSection() {
+        List<WebElement> customerIdCells = driver.findElements(By.xpath("//td[contains(@class, 'CUSTOMER_SOURCE_REF_ID')]//a"));
+        Set<String> uniqueCustomerIds = new HashSet<>();
+        for (WebElement cell : customerIdCells) {
+            String customerId = cell.getText().trim();
+            if (!uniqueCustomerIds.add(customerId)) {
+                throw new AssertionError("Duplicate customer found: customer ID " + customerId + " appears more than once in Customers section!");
+            }
+        }
+        System.out.println("No duplicate customers present in Customers section.");
+    }
+
+    @Then("I assert there are no duplicate Main Customer values in the Customers section")
+    public void iAssertThereAreNoDuplicateMainCustomerValuesInTheCustomersSection() {
+        List<WebElement> mainCustomerCells = driver.findElements(By.xpath("//td[contains(@class, 'IS_MAIN_CUSTOMER')]"));
+        Set<String> uniqueMainCustomerValues = new HashSet<>();
+        for (WebElement cell : mainCustomerCells) {
+            String value = cell.getText().trim();
+            if (!uniqueMainCustomerValues.add(value)) {
+                throw new AssertionError("Duplicate Main Customer value found: '" + value + "' appears more than once in Customers section!");
+            }
+        }
+        System.out.println("No duplicate Main Customer values present in Customers section.");
+    }
+
+    @Then("^I enter remembered customer id value into field with id \"([^\"]*)\"$")
+    public void enterRememberedCustomerIdValueIntoFieldWithId(String fieldId) {
+        String customerId = scenarioDataContainer.getValue("customerId"); // use lowercase 'c'
+        if (customerId == null) {
+            throw new IllegalStateException("No customerId found in scenarioDataContainer. Make sure it was set before this step.");
+        }
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
+        inputField.clear();
+        inputField.sendKeys(customerId);
+    }
 }
