@@ -317,10 +317,10 @@
                 <FIId>
                     <FinInstnId>
                         <BICFI>ABCDUS33123</BICFI>
-                        <Nm>Fi rel to name</Nm>
+                        <Nm>receiver_financial_institution_name</Nm>
                     </FinInstnId>
                     <BrnchId>
-                        <Nm>Branch to related name</Nm>
+                        <Nm>receiver_branch_name</Nm>
                     </BrnchId>
                 </FIId>
             </To>
@@ -329,16 +329,8 @@
             <CreDt>2023-10-10T10:00:00</CreDt>
         </Rltd>
     </AppHdr>
-    <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.004.001.13">
-        <PmtRtr>
-            <GrpHdr>
-                <MsgId>Message id</MsgId>
-                <CreDtTm>2023-07-07T09:47:05.842+08:00</CreDtTm>
-                <NbOfTxs>1</NbOfTxs>
-                <SttlmInf>
-                    <SttlmMtd>COVE</SttlmMtd>
-                </SttlmInf>
-            </GrpHdr>
-        </PmtRtr>
+    <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.009.001.11">
+        <FICdtTrf>
+        </FICdtTrf>
     </Document>
 </Body>

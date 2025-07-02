@@ -176,3 +176,4 @@ ID	LIST NAME	ACTIVATION FLAG	LAST NAME	FIRST NAME	ACTIVATION FROM	ACTIVATION TO	
 275		Y		under_ultimate_debtor_contact_details_name																																	
 276		Y					under_ultimate_debtor_name																														
 277		Y		debtor_proxy_agent_account_name																																	
+278		Y		additional_remmitance_information																																	
