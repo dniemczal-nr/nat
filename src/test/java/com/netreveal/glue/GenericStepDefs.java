@@ -2184,6 +2184,26 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
+    @When("^I click table header with name \"([^\"]*)\" in section \"([^\"]*)\"$")
+    public void iClickTableHeaderWithNameInSection(String headerName, String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        String headerXpath = ".//th[div[normalize-space(text())='" + headerName + "'] or a[normalize-space(text())='" + headerName + "']]";
+        WebElement header = section.findElement(By.xpath(headerXpath));
+        waits.waitForElementVisibility(header);
+        try {
+            WebElement link = header.findElement(By.xpath(".//a[normalize-space(text())='" + headerName + "']"));
+            waits.waitForElementToBeClickableAndClick(link);
+        } catch (NoSuchElementException e) {
+            // Fallback: click the header directly
+            waits.waitForElementToBeClickableAndClick(header);
+        }
+        try {
+            waits.waitForSeconds("1");
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     @When("I click first link on table with class: \"([^\"]*)\"$")
     public void iClickFirstLinkOnTableWithClass(String tableDivClass) {
         By elementXpath = By.xpath("(//div[contains(@class, '"
