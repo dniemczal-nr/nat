@@ -337,6 +337,8 @@ public class RemoteServerOperations {
         switch (directoryName) {
             case "Batchwatch":
                 return Config.getBatchwatchFolderOnBatchServerPath();
+            case "AML Analytics FF@gsv":
+                return Config.getAmlAnalyticsFfGsvFolderOnBatchServerPath();
             case "SMBD Config":
                 return Config.getSmbdConfigFolderOnSmbdServerPath();
             case "SMBD Bin":

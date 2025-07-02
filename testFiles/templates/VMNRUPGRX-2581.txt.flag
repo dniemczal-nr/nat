@@ -1,0 +1,4 @@
+Field_separator=,
+Multi_Value_Separator=|
+Field_Separator_Ignore_Enclose_Char='
+Encoding=UTF-8
