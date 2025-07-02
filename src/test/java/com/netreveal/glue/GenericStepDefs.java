@@ -46,6 +46,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private String tableContent;
+    private String descriptionFromUI;
     private String extractedData;
     private List<String> extractedList;
     private String extractedRow;
@@ -206,7 +207,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I enter value: \"([^\"]*)\" to filter field: \"([^\"]*)\"$")
     public void iEnterValueToFilterField(String value, String shortFieldName) throws Throwable {
-        String xpath = ".//input[contains(@title,'" + shortFieldName +  "')][contains(@class, 'ui-autocomplete-input')]";
+        String xpath = ".//input[contains(@title,'" + shortFieldName + "')][contains(@class, 'ui-autocomplete-input')]";
         WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
@@ -665,7 +666,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         File file = detector.getLocalFile(path);
 
         WebElement element = driver.findElement(By.id(id));
-        ((RemoteWebElement)element).setFileDetector(detector);
+        ((RemoteWebElement) element).setFileDetector(detector);
         element.sendKeys(file.getAbsolutePath());
     }
 
@@ -3364,7 +3365,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When ("I ensure the checkbox with id {string} is selected")
+    @When("I ensure the checkbox with id {string} is selected")
     public void ensureCheckboxSelected(String id) {
         WebDriverWait wait = new WebDriverWait(driver, 10);
         WebElement checkbox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(id)));
@@ -3372,7 +3373,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             try {
                 checkbox.click();
             } catch (ElementClickInterceptedException e) {
-                ((JavascriptExecutor)driver).executeScript("arguments[0].click();", checkbox);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
             }
         }
     }
@@ -3632,6 +3633,44 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.putVariable("SELECTED_RANDOM_DROPDOWN_VALUE", randomOption.getAttribute("value"));
 
         iWaitForProcessingEnd();
+    }
+
+    @Then("^I enter the remembered alertId into the field with xpath \"([^\"]*)\"$")
+    public void enterRememberedAlertIdIntoField(String xpath) {
+        String alertId = ScenarioDataContainer.getInstance().getValue("alertId");
+        logger.info("Entering remembered alert ID: " + alertId + " into field with xpath: " + xpath);
+        WebElement inputField = driver.findElement(By.xpath(xpath));
+        inputField.clear();
+        inputField.sendKeys(alertId);
+    }
+
+    @Then("I ensure checkbox {string} is selected")
+    public void iEnsureCheckboxIsSelected(String xpath) {
+        WebElement checkbox = driver.findElement(By.xpath(xpath));
+        if (!checkbox.isSelected()) {
+            checkbox.click();
+        }
+        // Optionally wait for grid to redraw or the column to appear
+    }
+
+    @When("I remember value at Description field")
+    public void rememberValueAtDescriptionField() {
+        WebElement descriptionInput = driver.findElement(
+                By.cssSelector("span.fieldspan_EIM_TransactionDescription_Mention input[name='MENTION']")
+        );
+        String descriptionFromUI = descriptionInput.getAttribute("value").trim();
+        ScenarioDataContainer.getInstance().putValue("descriptionFromUI", descriptionFromUI);
+        System.out.println("Remembered Description from UI: " + descriptionFromUI); // For debugging
+    }
+
+    @Then("I compare values from UI and from database")
+    public void compareValuesFromUIAndDatabase() {
+        String descriptionFromUI = (String) ScenarioDataContainer.getInstance().getValue("descriptionFromUI");
+        String descriptionFromDB = (String) ScenarioDataContainer.getInstance().getValue("transactionDescription");
+        Assert.assertNotNull(descriptionFromUI, "Description from UI is null");
+        Assert.assertNotNull(descriptionFromDB, "Description from DB is null");
+        Assert.assertEquals(descriptionFromDB, descriptionFromUI, "Descriptions do not match!");
+        System.out.println("UI and DB descriptions match: " + descriptionFromUI);
     }
 
 }
