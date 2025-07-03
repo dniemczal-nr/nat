@@ -3533,4 +3533,115 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Value " + value + " is not greater than 0 in row " + rowIdx + ", column '" + columnName + "'");
         }
     }
+
+    @Then("I assert that I can see any text in the element with xpath: {string}")
+    public void iAssertThatICanSeeAnyTextInElementWithXpath(String xpath) {
+        waits.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String elementText = element.getText().trim();
+        assertThat(elementText).isNotEmpty();
+    }
+
+    @Then("I assert there are no duplicate customers in the Customers section")
+    public void iAssertThereAreNoDuplicateCustomersInTheCustomersSection() {
+        List<WebElement> customerIdCells = driver.findElements(By.xpath("//td[contains(@class, 'CUSTOMER_SOURCE_REF_ID')]//a"));
+        Set<String> uniqueCustomerIds = new HashSet<>();
+        for (WebElement cell : customerIdCells) {
+            String customerId = cell.getText().trim();
+            if (!uniqueCustomerIds.add(customerId)) {
+                throw new AssertionError("Duplicate customer found: customer ID " + customerId + " appears more than once in Customers section!");
+            }
+        }
+        System.out.println("No duplicate customers present in Customers section.");
+    }
+
+    @Then("I assert there are no duplicate Main Customer values in the Customers section")
+    public void iAssertThereAreNoDuplicateMainCustomerValuesInTheCustomersSection() {
+        List<WebElement> mainCustomerCells = driver.findElements(By.xpath("//td[contains(@class, 'IS_MAIN_CUSTOMER')]"));
+        Set<String> uniqueMainCustomerValues = new HashSet<>();
+        for (WebElement cell : mainCustomerCells) {
+            String value = cell.getText().trim();
+            if (!uniqueMainCustomerValues.add(value)) {
+                throw new AssertionError("Duplicate Main Customer value found: '" + value + "' appears more than once in Customers section!");
+            }
+        }
+        System.out.println("No duplicate Main Customer values present in Customers section.");
+    }
+
+    @Then("^I enter remembered customer id value into field with id \"([^\"]*)\"$")
+    public void enterRememberedCustomerIdValueIntoFieldWithId(String fieldId) {
+        String customerId = scenarioDataContainer.getValue("customerId"); // use lowercase 'c'
+        if (customerId == null) {
+            throw new IllegalStateException("No customerId found in scenarioDataContainer. Make sure it was set before this step.");
+        }
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
+        inputField.clear();
+        inputField.sendKeys(customerId);
+    }
+
+    @When("^I enter date value with offset ([-+]?\\d+) days to text field with id: \"([^\"]*)\"$")
+    public void iEnterDateValueWithOffsetToTextFieldWithId(int dayOffset, String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DAY_OF_MONTH, dayOffset);
+        String targetDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(calendar.getTime());
+
+        driver.findElement(By.id(fieldId)).sendKeys(targetDate);
+        iWaitForProcessingEnd();
+    }
+
+    @Then("I assert all dates in column {string} in TABLE_CONTENT are in the future")
+    public void allDatesInColumnAreInTheFuture(String columnName) throws Exception {
+        // Split tableContent into lines
+        String[] lines = tableContent.trim().split("\\R");
+        if (lines.length < 2) {
+            throw new AssertionError("No data rows found in TABLE_CONTENT");
+        }
+
+        // Get main header, find column index
+        String[] headers = lines[0].split("\t");
+        int colIdx = -1;
+        for (int i = 0; i < headers.length; i++) {
+            if (headers[i].trim().equalsIgnoreCase(columnName)) {
+                colIdx = i;
+                break;
+            }
+        }
+        if (colIdx == -1) {
+            throw new AssertionError("Column '" + columnName + "' not found");
+        }
+
+        // Prepare current date for comparison (ignore time part)
+        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+        sdf.setLenient(false);
+        java.util.Date today = sdf.parse(sdf.format(new java.util.Date()));
+
+        // Check all rows (start from i = 1 to skip header)
+        for (int i = 1; i < lines.length; i++) {
+            String[] cells = lines[i].split("\t");
+            if (cells.length <= colIdx) {
+                continue; // skip rows that don't have enough columns
+            }
+            String dateStr = cells[colIdx].trim();
+
+            // SKIP rows if the value in the date column is not a valid date
+            // Here, skip if it matches the header or is empty or doesn't match date pattern
+            if (dateStr.isEmpty() || dateStr.equalsIgnoreCase(columnName) || !dateStr.matches("\\d{2}/\\d{2}/\\d{4}")) {
+                continue;
+            }
+
+            java.util.Date expDate;
+            try {
+                expDate = sdf.parse(dateStr);
+            } catch (Exception e) {
+                throw new AssertionError("Invalid date format '" + dateStr + "' in row " + (i + 1));
+            }
+            if (!expDate.after(today)) {
+                throw new AssertionError("Date '" + dateStr + "' in row " + (i + 1) + " is not in the future");
+            }
+        }
+    }
 }
