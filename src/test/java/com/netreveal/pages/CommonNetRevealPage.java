@@ -15,7 +15,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
-    @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
+    @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')] | //*[@id='SNB_WLM_AlertsSearchResults_interactiveListTable_processing']")
     protected WebElement processingTable;
     @FindBy(xpath = "//div[contains(@class,'notification warning')]//p[contains(text(),'locked')] "
             + "| //div[contains(@class,'notification warning')]//p[contains(text(),'in use by other')]")
