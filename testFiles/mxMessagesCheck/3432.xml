@@ -5,7 +5,7 @@
             <CutOff>13/02/2026 12:20:13</CutOff>
         </CustomeValues>
         <MessageValues>
-            <Direction>O</Direction>
+            <Direction>I</Direction>
         </MessageValues>
     </EimHdr>
     <AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.04">

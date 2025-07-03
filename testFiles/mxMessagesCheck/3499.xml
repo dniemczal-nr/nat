@@ -325,11 +325,11 @@
                     </SttlmInf>
                     <MndtRltdInf>
                         <AmdmntInfDtls>
-                            <OrgnlDbtrAgtr>
+                            <OrgnlDbtrAgt>
                                 <BrnchId>
                                     <Nm>original_debtor_agent_branch_name</Nm>
                                 </BrnchId>
-                            </OrgnlDbtrAgtr>
+                            </OrgnlDbtrAgt>
                         </AmdmntInfDtls>
                     </MndtRltdInf>
                     <RmtInf>

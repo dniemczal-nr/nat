@@ -178,3 +178,4 @@ ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|
 277||Y||identification|||||||||||||||||||||||||||||||||
 278||Y|||||instruction_for_debtor_agent||||||||||||||||||||||||||||||
 279||Y||debtor_proxy_agent_account_name|||||||||||||||||||||||||||||||||
+280||Y||related_party_debtor_acc_name|||||||||||||||||||||||||||||||||
