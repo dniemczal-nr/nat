@@ -22,15 +22,15 @@ Feature: [VMNRUPGRX-4057] - Not able to see Pop up Icon in Description column in
       | Created Between/From | 01/01/2015                |
     And I select the first available alert on All Alerts Page
     And I wait here for: "2" seconds
-    Then I click on element with XPath: "//a[@title='Contrib Trx: View']"
-    When I execute the following query and get a Transaction ID
+    And I click on element with XPath: "//a[@title='Contrib Trx: View']"
+    And I execute the following query and get a Transaction ID
     |SELECT t.SOURCE_TXN_NUM FROM TRANSACTIONS t WHERE t.TXN_ID IN (SELECT dtx.TXN_ID FROM DET_TXN_LINK dtx JOIN ALERT_REASONS ar on ar.DATASOURCE_RECORD_ID = dtx.TXN_ID JOIN ALERT_HEADER ah ON ah.ALERT_KEY = ar.ALERT_KEY WHERE ah.ALERT_IDENTIFIER='[alertId]') AND LENGTH(t.TRANS_REF_DESC) > 50|
     And I click on element with XPath: "//a[@id='ToolTables_VMAML_Alert_ContributingTransactions_interactiveListTable_5']"
-    And I ensure checkbox "//span[text()='Description']/preceding-sibling::input[@type='checkbox']" is selected
-    And I click on element with XPath: "//div[contains(@class,'DTTT_collection_background')]"
-    Then I click on element with XPath: "//a[contains(@id,'EIM_TransactionListDecriptionPopup')]"
+    Then I ensure checkbox "//span[text()='Description']/preceding-sibling::input[@type='checkbox']" is selected
+    When I click on element with XPath: "//div[contains(@class,'DTTT_collection_background')]"
+    And I click on element with XPath: "//a[contains(@id,'EIM_TransactionListDecriptionPopup')]"
     And I wait here for: "2" seconds
-    When I remember value at Description field
+    And I remember value at Description field
     And I execute the following query and get a Transaction Description
     |SELECT t.TRANS_REF_DESC FROM TRANSACTIONS t where t.SOURCE_TXN_NUM ='[transactionId]'|
     Then I compare values from UI and from database

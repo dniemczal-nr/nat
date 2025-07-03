@@ -3446,6 +3446,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             expectedDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date());
         }
 
+        // Substitute [transactionId] and [alertId] in expectedComment
+        expectedComment = expectedComment
+                .replace("[transactionId]", ScenarioDataContainer.getInstance().getValue("transactionId"))
+                .replace("[alertId]", ScenarioDataContainer.getInstance().getValue("alertId"));
+
         // Parse header to identify the correct columns
         String[] headers = lines[0].split("\\t");
         int dateIdx = -1;
@@ -3635,7 +3640,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @Then("^I enter the remembered alertId into the field with xpath \"([^\"]*)\"$")
+    @When("^I enter the remembered alertId into the field with xpath \"([^\"]*)\"$")
     public void enterRememberedAlertIdIntoField(String xpath) {
         String alertId = ScenarioDataContainer.getInstance().getValue("alertId");
         logger.info("Entering remembered alert ID: " + alertId + " into field with xpath: " + xpath);
@@ -3673,4 +3678,60 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         System.out.println("UI and DB descriptions match: " + descriptionFromUI);
     }
 
+    @When("I select and unlink this transaction in the UI by Transaction ID")
+    public void unlinkTransactionByTransactionId() {
+        String txnId = ScenarioDataContainer.getInstance().getValue("transactionId");
+        WebDriverWait wait = new WebDriverWait(driver, 20);
+
+        // 1. Find the table row with the Transaction ID
+        String rowXpath = "//table[@id='VMAML_Alert_ContributingTransactions_interactiveListTable']//tr[td[contains(@class,'SOURCE_TXN_NUM') and .//a[text()='" + txnId + "']]]";
+
+        WebElement row = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(rowXpath)));
+
+        // 2. Click the Unlink button in the row (last <td> with a <a>)
+        WebElement unlinkBtn = row.findElement(By.xpath(".//td[contains(@class,'UNLINK_IMG_SRC_IMG')]//a"));
+        unlinkBtn.click();
+
+        // 3. Wait for processing (optional)
+        By processingOverlay = By.id("VMAML_Alert_ContributingTransactions_interactiveListTable_processing");
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(processingOverlay));
+    }
+
+    @When("I select and link this transaction in the UI by Transaction ID")
+    public void linkTransactionByTransactionId() {
+        String txnId = ScenarioDataContainer.getInstance().getValue("transactionId");
+        WebDriverWait wait = new WebDriverWait(driver, 20);
+
+        // 1. Find the table row with the Transaction ID in the correct cell.
+        String rowXpath = "//table[@id='VMAML_Alert_ContributingTransactions_interactiveListTable']//tr[td[contains(@class,'SOURCE_TXN_NUM') and .//a[text()='" + txnId + "']]]";
+        WebElement row = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(rowXpath)));
+
+        // 2. Find the checkbox in that row.
+        WebElement checkbox = row.findElement(By.xpath(".//input[@type='checkbox' and contains(@name,'checkedRow')]"));
+
+        // 3. Select the checkbox via JavaScript if not already selected.
+        if (!checkbox.isSelected()) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+        }
+
+        // 4. Click the "Link transaction(s) to current alert" button by ID.
+        WebElement linkBtn = wait.until(ExpectedConditions.elementToBeClickable(By.id("VMAML_Alert_ContributingTransactionsEIM__LinkTransactionsToCurrentAlert6")));
+        linkBtn.click();
+
+        // 5. Wait for the processing overlay to disappear (optional but robust!).
+        By processingOverlay = By.id("VMAML_Alert_ContributingTransactions_interactiveListTable_processing");
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(processingOverlay));
+    }
+
+    @Then("I assert success notification includes the transaction id")
+    public void assertSuccessNotificationIncludesTxnId() {
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        String txnId = ScenarioDataContainer.getInstance().getValue("transactionId");
+        WebElement notification = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.cssSelector(".ab-notification.success #ab-notification-description")));
+        String notificationText = notification.getText();
+        if (!notificationText.contains(txnId)) {
+            throw new AssertionError("Notification text: '" + notificationText + "' does not contain transactionId: " + txnId);
+        }
+    }
 }

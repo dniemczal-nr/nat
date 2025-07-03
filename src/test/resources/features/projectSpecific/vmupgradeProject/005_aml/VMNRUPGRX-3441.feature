@@ -21,14 +21,14 @@ Feature: [VMNRUPGRX-3441] - Able to see duplicate alerts, when added more than 1
       | Type/Sub-Type        | AML - Suspicious Activity |
     And I click button with label: "Search"
     And I will remember First Available Alert Id on All Alerts Page
-    Then I select the first available alert on All Alerts Page
-    When I am on Main Menu
+    And I select the first available alert on All Alerts Page
+    And I am on Main Menu
     And I open menu item: "Back Office->Accounts"
     And I search all account on Accounts Page
     And I wait here for: "10" seconds
     And I click on element with XPath: "//th[contains(@class,'check') and contains(.,'Select All')]"
-    Then I link Account To current Alert on Accounts Page (Mass Action)
-    When I am on Main Menu
+    And I link Account To current Alert on Accounts Page (Mass Action)
+    And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search remembered Alert on All Alerts Page
     Then I assert there are no duplicate remembered alerts in the All Alerts results

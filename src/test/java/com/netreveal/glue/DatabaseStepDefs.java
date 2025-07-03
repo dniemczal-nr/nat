@@ -386,12 +386,11 @@ public class DatabaseStepDefs {
         }
     }
 
-    @Then("^I execute the following query and get an alert id$")
+    @When("^I execute the following query and get an alert id$")
     public void getAlertIdWithQuery(String query) {
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String alertId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
-                query, "ALERT_IDENTIFIER"
-        );
+                query, "ALERT_IDENTIFIER");
         ScenarioDataContainer.getInstance().putValue("alertId", alertId);
         logger.info("Alert ID: " + alertId);
     }
@@ -408,20 +407,19 @@ public class DatabaseStepDefs {
     }
 
 
-    @Then("^I execute the following query and get a Transaction ID$")
+    @When("^I execute the following query and get a Transaction ID$")
     public void getTransactionIdWithQuery(String query) {
         // Replace [alertId], [userId], etc. if present
         query = replaceKnownVariables(query);
 
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String transactionId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
-                query, "SOURCE_TXN_NUM"
-        );
+                query, "SOURCE_TXN_NUM");
         ScenarioDataContainer.getInstance().putValue("transactionId", transactionId);
         logger.info("Transaction ID: " + transactionId);
     }
 
-    @Then("^I execute the following query and get a Transaction Description$")
+    @When("^I execute the following query and get a Transaction Description$")
     public void getTransactionDescriptionWithQuery(io.cucumber.datatable.DataTable dataTable) {
         // Get the query string from the DataTable
         String query = dataTable.cell(0, 0);
@@ -437,8 +435,7 @@ public class DatabaseStepDefs {
 
         // Execute the query and fetch TRANS_REF_DESC column
         String transactionDescription = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
-                query, "TRANS_REF_DESC"
-        );
+                query, "TRANS_REF_DESC");
         ScenarioDataContainer.getInstance().putValue("transactionDescription", transactionDescription);
         logger.info("Transaction Description: " + transactionDescription);
     }
