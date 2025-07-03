@@ -78,6 +78,7 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.changeSearchView("Watch List Manager");
         allAlertsPage.clickClearButtonToClearSearchCriteria();
+        allAlertsPage.resetResultView();
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
