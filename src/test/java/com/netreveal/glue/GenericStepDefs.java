@@ -46,11 +46,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private String tableContent;
-    private String descriptionFromUI;
     private String extractedData;
     private List<String> extractedList;
     private String extractedRow;
-
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -207,7 +205,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I enter value: \"([^\"]*)\" to filter field: \"([^\"]*)\"$")
     public void iEnterValueToFilterField(String value, String shortFieldName) throws Throwable {
-        String xpath = ".//input[contains(@title,'" + shortFieldName + "')][contains(@class, 'ui-autocomplete-input')]";
+        String xpath = ".//input[contains(@title,'" + shortFieldName +  "')][contains(@class, 'ui-autocomplete-input')]";
         WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
@@ -666,7 +664,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         File file = detector.getLocalFile(path);
 
         WebElement element = driver.findElement(By.id(id));
-        ((RemoteWebElement) element).setFileDetector(detector);
+        ((RemoteWebElement)element).setFileDetector(detector);
         element.sendKeys(file.getAbsolutePath());
     }
 
@@ -3365,7 +3363,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("I ensure the checkbox with id {string} is selected")
+    @When ("I ensure the checkbox with id {string} is selected")
     public void ensureCheckboxSelected(String id) {
         WebDriverWait wait = new WebDriverWait(driver, 10);
         WebElement checkbox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(id)));
@@ -3373,7 +3371,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             try {
                 checkbox.click();
             } catch (ElementClickInterceptedException e) {
-                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+                ((JavascriptExecutor)driver).executeScript("arguments[0].click();", checkbox);
             }
         }
     }
@@ -3445,11 +3443,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if (expectedDate.equals("[TODAY_DATE]")) {
             expectedDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date());
         }
-
-        // Substitute [transactionId] and [alertId] in expectedComment
-        expectedComment = expectedComment
-                .replace("[transactionId]", ScenarioDataContainer.getInstance().getValue("transactionId"))
-                .replace("[alertId]", ScenarioDataContainer.getInstance().getValue("alertId"));
 
         // Parse header to identify the correct columns
         String[] headers = lines[0].split("\\t");
@@ -3541,197 +3534,114 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @Then("I assert there are no duplicate remembered alerts in the All Alerts results")
-    public void iAssertThereAreNoDuplicateRememberedAlertsInTheAllAlertsResults() {
-        String rememberedAlertId = ScenarioDataContainer.getInstance().getValue("alertId");
-        List<WebElement> alertIdCells = driver.findElements(By.xpath("//td[contains(@class, 'ALERT_IDENTIFIER')]//a"));
-        int count = 0;
-        for (WebElement cell : alertIdCells) {
-            if (cell.getText().trim().equals(rememberedAlertId)) {
-                count++;
+    @Then("I assert that I can see any text in the element with xpath: {string}")
+    public void iAssertThatICanSeeAnyTextInElementWithXpath(String xpath) {
+        waits.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String elementText = element.getText().trim();
+        assertThat(elementText).isNotEmpty();
+    }
+
+    @Then("I assert there are no duplicate customers in the Customers section")
+    public void iAssertThereAreNoDuplicateCustomersInTheCustomersSection() {
+        List<WebElement> customerIdCells = driver.findElements(By.xpath("//td[contains(@class, 'CUSTOMER_SOURCE_REF_ID')]//a"));
+        Set<String> uniqueCustomerIds = new HashSet<>();
+        for (WebElement cell : customerIdCells) {
+            String customerId = cell.getText().trim();
+            if (!uniqueCustomerIds.add(customerId)) {
+                throw new AssertionError("Duplicate customer found: customer ID " + customerId + " appears more than once in Customers section!");
             }
         }
-        if (count > 1) {
-            throw new AssertionError("Duplicate alert found: alert ID " + rememberedAlertId + " appears " + count + " times in results!");
-        }
-        System.out.println("No duplicate for alert ID " + rememberedAlertId + " present in results.");
+        System.out.println("No duplicate customers present in Customers section.");
     }
 
-    @When("I store alert count for remembered customerId from DB in variable {string}")
-    public void storeAlertCountForRememberedCustomerFromDB(String variableName) {
-        String customerId = CommonDataHolder.getInstance().getCustomerId();
-        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-        DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
-        String query = String.format(
-                "select count(1) as alertCount from alert_header where customer_source_ref_id = '%s' and is_open = 'Y' and ww_status_active_flag = 'Y'",
-                customerId
-        );
-        System.out.println("DEBUG: Final SQL = " + query);
-        String dbCount = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "alertCount");
-        scenarioDataContainer.putValue(variableName, dbCount);
-    }
-
-    @When("I store value from UI element xpath {string} in variable {string}")
-    public void storeValueFromUIElementXpath(String elementXpath, String variableName) {
-        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-        WebElement element = driver.findElement(By.xpath(elementXpath));
-        String value = element.getText().trim();
-        scenarioDataContainer.putValue(variableName, value);
-    }
-
-    @Then("^I compare scenario variable \"([^\"]*)\" with scenario variable \"([^\"]*)\"$")
-    public void compareScenarioVariables(String var1, String var2) {
-        Object val1 = scenarioDataContainer.getValue(var1);
-        Object val2 = scenarioDataContainer.getValue(var2);
-        if (val1 == null || val2 == null) {
-            throw new AssertionError("One of the variables is null: " + var1 + "=" + val1 + ", " + var2 + "=" + val2);
-        }
-        System.out.println("Comparing scenario variables: " + var1 + "=" + val1 + ", " + var2 + "=" + val2);
-        assertThat(val1.toString()).isEqualTo(val2.toString());
-    }
-
-    @Then("I see date range field: {string}")
-    public void iSeeDateRangeField(String fieldName) {
-        WebElement labelElement = driver.findElement(By.xpath("//*[text()='" + fieldName + "']"));
-        WebElement fromInput = labelElement.findElement(By.xpath("following::input[1]"));
-        WebElement toInput = labelElement.findElement(By.xpath("following::input[2]"));
-
-        Assert.assertTrue(fromInput.isDisplayed(), "From date field not displayed!");
-        Assert.assertTrue(toInput.isDisplayed(), "To date field not displayed!");
-
-        String fromType = fromInput.getAttribute("type");
-        String toType = toInput.getAttribute("type");
-        Assert.assertTrue(fromType.equals("date") || fromType.equals("text"), "From date field is not a date input!");
-        Assert.assertTrue(toType.equals("date") || toType.equals("text"), "To date field is not a date input!");
-    }
-
-    @When("^I select a random value from the dropdown with id \"([^\"]*)\"$")
-    public void selectRandomValueFromDropdownById(String dropdownId) throws Throwable {
-        waits.waitForElementVisibility(By.id(dropdownId));
-        WebElement selectElement = driver.findElement(By.id(dropdownId));
-        selectRandomValueFromSelectElement(selectElement);
-    }
-
-    private void selectRandomValueFromSelectElement(WebElement selectElement) throws Throwable {
-        Select select = new Select(selectElement);
-        List<WebElement> options = select.getOptions();
-
-        // Build a list of only the options with non-empty value
-        List<WebElement> validOptions = new ArrayList<>();
-        for (WebElement option : options) {
-            String value = option.getAttribute("value");
-            if (value != null && !value.trim().isEmpty()) {
-                validOptions.add(option);
+    @Then("I assert there are no duplicate Main Customer values in the Customers section")
+    public void iAssertThereAreNoDuplicateMainCustomerValuesInTheCustomersSection() {
+        List<WebElement> mainCustomerCells = driver.findElements(By.xpath("//td[contains(@class, 'IS_MAIN_CUSTOMER')]"));
+        Set<String> uniqueMainCustomerValues = new HashSet<>();
+        for (WebElement cell : mainCustomerCells) {
+            String value = cell.getText().trim();
+            if (!uniqueMainCustomerValues.add(value)) {
+                throw new AssertionError("Duplicate Main Customer value found: '" + value + "' appears more than once in Customers section!");
             }
         }
+        System.out.println("No duplicate Main Customer values present in Customers section.");
+    }
 
-        if (validOptions.isEmpty()) {
-            throw new Exception("No selectable (non-empty) options found in the dropdown");
+    @Then("^I enter remembered customer id value into field with id \"([^\"]*)\"$")
+    public void enterRememberedCustomerIdValueIntoFieldWithId(String fieldId) {
+        String customerId = scenarioDataContainer.getValue("customerId"); // use lowercase 'c'
+        if (customerId == null) {
+            throw new IllegalStateException("No customerId found in scenarioDataContainer. Make sure it was set before this step.");
         }
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
+        inputField.clear();
+        inputField.sendKeys(customerId);
+    }
 
-        // Choose randomly from the valid options
-        int randomIndex = new Random().nextInt(validOptions.size());
-        WebElement randomOption = validOptions.get(randomIndex);
+    @When("^I enter date value with offset ([-+]?\\d+) days to text field with id: \"([^\"]*)\"$")
+    public void iEnterDateValueWithOffsetToTextFieldWithId(int dayOffset, String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
 
-        select.selectByValue(randomOption.getAttribute("value"));
-        // Optionally, store it
-        utils.putVariable("SELECTED_RANDOM_DROPDOWN_VALUE", randomOption.getAttribute("value"));
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DAY_OF_MONTH, dayOffset);
+        String targetDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(calendar.getTime());
 
+        driver.findElement(By.id(fieldId)).sendKeys(targetDate);
         iWaitForProcessingEnd();
     }
 
-    @When("^I enter the remembered alertId into the field with xpath \"([^\"]*)\"$")
-    public void enterRememberedAlertIdIntoField(String xpath) {
-        String alertId = ScenarioDataContainer.getInstance().getValue("alertId");
-        logger.info("Entering remembered alert ID: " + alertId + " into field with xpath: " + xpath);
-        WebElement inputField = driver.findElement(By.xpath(xpath));
-        inputField.clear();
-        inputField.sendKeys(alertId);
-    }
-
-    @Then("I ensure checkbox {string} is selected")
-    public void iEnsureCheckboxIsSelected(String xpath) {
-        WebElement checkbox = driver.findElement(By.xpath(xpath));
-        if (!checkbox.isSelected()) {
-            checkbox.click();
-        }
-        // Optionally wait for grid to redraw or the column to appear
-    }
-
-    @When("I remember value at Description field")
-    public void rememberValueAtDescriptionField() {
-        WebElement descriptionInput = driver.findElement(
-                By.cssSelector("span.fieldspan_EIM_TransactionDescription_Mention input[name='MENTION']")
-        );
-        String descriptionFromUI = descriptionInput.getAttribute("value").trim();
-        ScenarioDataContainer.getInstance().putValue("descriptionFromUI", descriptionFromUI);
-        System.out.println("Remembered Description from UI: " + descriptionFromUI); // For debugging
-    }
-
-    @Then("I compare values from UI and from database")
-    public void compareValuesFromUIAndDatabase() {
-        String descriptionFromUI = (String) ScenarioDataContainer.getInstance().getValue("descriptionFromUI");
-        String descriptionFromDB = (String) ScenarioDataContainer.getInstance().getValue("transactionDescription");
-        Assert.assertNotNull(descriptionFromUI, "Description from UI is null");
-        Assert.assertNotNull(descriptionFromDB, "Description from DB is null");
-        Assert.assertEquals(descriptionFromDB, descriptionFromUI, "Descriptions do not match!");
-        System.out.println("UI and DB descriptions match: " + descriptionFromUI);
-    }
-
-    @When("I select and unlink this transaction in the UI by Transaction ID")
-    public void unlinkTransactionByTransactionId() {
-        String txnId = ScenarioDataContainer.getInstance().getValue("transactionId");
-        WebDriverWait wait = new WebDriverWait(driver, 20);
-
-        // 1. Find the table row with the Transaction ID
-        String rowXpath = "//table[@id='VMAML_Alert_ContributingTransactions_interactiveListTable']//tr[td[contains(@class,'SOURCE_TXN_NUM') and .//a[text()='" + txnId + "']]]";
-
-        WebElement row = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(rowXpath)));
-
-        // 2. Click the Unlink button in the row (last <td> with a <a>)
-        WebElement unlinkBtn = row.findElement(By.xpath(".//td[contains(@class,'UNLINK_IMG_SRC_IMG')]//a"));
-        unlinkBtn.click();
-
-        // 3. Wait for processing (optional)
-        By processingOverlay = By.id("VMAML_Alert_ContributingTransactions_interactiveListTable_processing");
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(processingOverlay));
-    }
-
-    @When("I select and link this transaction in the UI by Transaction ID")
-    public void linkTransactionByTransactionId() {
-        String txnId = ScenarioDataContainer.getInstance().getValue("transactionId");
-        WebDriverWait wait = new WebDriverWait(driver, 20);
-
-        // 1. Find the table row with the Transaction ID in the correct cell.
-        String rowXpath = "//table[@id='VMAML_Alert_ContributingTransactions_interactiveListTable']//tr[td[contains(@class,'SOURCE_TXN_NUM') and .//a[text()='" + txnId + "']]]";
-        WebElement row = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(rowXpath)));
-
-        // 2. Find the checkbox in that row.
-        WebElement checkbox = row.findElement(By.xpath(".//input[@type='checkbox' and contains(@name,'checkedRow')]"));
-
-        // 3. Select the checkbox via JavaScript if not already selected.
-        if (!checkbox.isSelected()) {
-            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+    @Then("I assert all dates in column {string} in TABLE_CONTENT are in the future")
+    public void allDatesInColumnAreInTheFuture(String columnName) throws Exception {
+        // Split tableContent into lines
+        String[] lines = tableContent.trim().split("\\R");
+        if (lines.length < 2) {
+            throw new AssertionError("No data rows found in TABLE_CONTENT");
         }
 
-        // 4. Click the "Link transaction(s) to current alert" button by ID.
-        WebElement linkBtn = wait.until(ExpectedConditions.elementToBeClickable(By.id("VMAML_Alert_ContributingTransactionsEIM__LinkTransactionsToCurrentAlert6")));
-        linkBtn.click();
+        // Get main header, find column index
+        String[] headers = lines[0].split("\t");
+        int colIdx = -1;
+        for (int i = 0; i < headers.length; i++) {
+            if (headers[i].trim().equalsIgnoreCase(columnName)) {
+                colIdx = i;
+                break;
+            }
+        }
+        if (colIdx == -1) {
+            throw new AssertionError("Column '" + columnName + "' not found");
+        }
 
-        // 5. Wait for the processing overlay to disappear (optional but robust!).
-        By processingOverlay = By.id("VMAML_Alert_ContributingTransactions_interactiveListTable_processing");
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(processingOverlay));
-    }
+        // Prepare current date for comparison (ignore time part)
+        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+        sdf.setLenient(false);
+        java.util.Date today = sdf.parse(sdf.format(new java.util.Date()));
 
-    @Then("I assert success notification includes the transaction id")
-    public void assertSuccessNotificationIncludesTxnId() {
-        WebDriverWait wait = new WebDriverWait(driver, 10);
-        String txnId = ScenarioDataContainer.getInstance().getValue("transactionId");
-        WebElement notification = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.cssSelector(".ab-notification.success #ab-notification-description")));
-        String notificationText = notification.getText();
-        if (!notificationText.contains(txnId)) {
-            throw new AssertionError("Notification text: '" + notificationText + "' does not contain transactionId: " + txnId);
+        // Check all rows (start from i = 1 to skip header)
+        for (int i = 1; i < lines.length; i++) {
+            String[] cells = lines[i].split("\t");
+            if (cells.length <= colIdx) {
+                continue; // skip rows that don't have enough columns
+            }
+            String dateStr = cells[colIdx].trim();
+
+            // SKIP rows if the value in the date column is not a valid date
+            // Here, skip if it matches the header or is empty or doesn't match date pattern
+            if (dateStr.isEmpty() || dateStr.equalsIgnoreCase(columnName) || !dateStr.matches("\\d{2}/\\d{2}/\\d{4}")) {
+                continue;
+            }
+
+            java.util.Date expDate;
+            try {
+                expDate = sdf.parse(dateStr);
+            } catch (Exception e) {
+                throw new AssertionError("Invalid date format '" + dateStr + "' in row " + (i + 1));
+            }
+            if (!expDate.after(today)) {
+                throw new AssertionError("Date '" + dateStr + "' in row " + (i + 1) + " is not in the future");
+            }
         }
     }
 }
