@@ -668,47 +668,66 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void applyFiltersToWlmResultView(List<Map<String, String>> mapList) {
         resetResultView();
-        for (Map<String, String> aList : mapList) {
-            String field = aList.get("field");
-            String value = aList.get("value");
-
-            if (value != null) {
-                switch (field) {
-                    case "TypeSubType Filter":
+        if (mapList == null || mapList.isEmpty()) {
+            logger.info("No filters provided to apply.");
+            return;
+        }
+        for (Map<String, String> filter : mapList) {
+            String field = filter.get("field");
+            String value = filter.get("value");
+            if (field == null || value == null || value.trim().isEmpty()) {
+                continue;
+            }
+            Runnable filterAction = null;
+            switch (field) {
+                case "TypeSubType Filter":
+                    filterAction = () -> {
                         waits.waitForProcessingToFinish(processingTable);
                         typeSubTypeFilterInput.sendKeys(value);
                         typeSubTypeFilterInput.sendKeys(Keys.ENTER);
-                        break;
-                    case "Status Filter":
+                    };
+                    break;
+                case "Status Filter":
+                    filterAction = () -> {
                         waits.waitForProcessingToFinish(processingTable);
                         statusFilterInput.sendKeys(value);
                         statusFilterInput.sendKeys(Keys.ENTER);
-                        break;
-                    case "NumberOfMatchesTo Filter":
+                    };
+                    break;
+                case "NumberOfMatchesTo Filter":
+                    filterAction = () -> {
                         waits.waitForProcessingToFinish(processingTable);
                         numberOfMatchesToFilter.sendKeys(value);
                         numberOfMatchesToFilter.sendKeys(Keys.ENTER);
-                        break;
-                    case "NumberOfMatchesFrom Filter":
+                    };
+                    break;
+                case "NumberOfMatchesFrom Filter":
+                    filterAction = () -> {
                         waits.waitForProcessingToFinish(processingTable);
                         numberOfMatchesFromFilter.sendKeys(value);
                         numberOfMatchesFromFilter.sendKeys(Keys.ENTER);
-                        break;
-                    case "Transaction Status Filter":
+                    };
+                    break;
+                case "Transaction Status Filter":
+                    filterAction = () -> {
                         waits.waitForProcessingToFinish(processingTable);
                         transactionStatusFilter.sendKeys(value);
                         transactionStatusFilter.sendKeys(Keys.ENTER);
-                        break;
-                    case "Message ID Filter":
-                        value = value.equals("remembered") ? scenarioDataContainer.getValue("messageId") : value;
+                    };
+                    break;
+                case "Message ID Filter":
+                    filterAction = () -> {
+                        String actualValue = value.equals("remembered") ? scenarioDataContainer.getValue("messageId") : value;
                         waits.waitForElementVisibility(processingTable);
-                        messageIdFiltering.sendKeys(value);
+                        messageIdFiltering.sendKeys(actualValue);
                         messageIdFiltering.sendKeys(Keys.ENTER);
-                        break;
-                    default:
-                        logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
-                        break;
-                }
+                    };
+                    break;
+                default:
+                    logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
+            }
+            if (filterAction != null) {
+                filterAction.run();
             }
         }
     }
