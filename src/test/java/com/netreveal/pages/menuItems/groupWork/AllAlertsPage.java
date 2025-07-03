@@ -668,10 +668,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void applyFiltersToWlmResultView(List<Map<String, String>> mapList) {
         resetResultView();
-        ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight);");
+
+        // Scroll to the outer section to ensure filters are visible and avoid timeout issues
+        try {
+            WebElement outerSection = driver.findElement(By.id("outerSectionSNB_WLM_AlertsSearchResults"));
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", outerSection);
+        } catch (Exception e) {
+            throw new RuntimeException("Could not scroll to outerSectionSNB_WLM_AlertsSearchResults: " + e.getMessage());
+        }
 
         if (mapList == null || mapList.isEmpty()) {
-            logger.info("No filters provided to apply.");
             return;
         }
         for (Map<String, String> filter : mapList) {
@@ -726,7 +732,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     };
                     break;
                 default:
-                    logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
+                    break;
             }
             if (filterAction != null) {
                 filterAction.run();
