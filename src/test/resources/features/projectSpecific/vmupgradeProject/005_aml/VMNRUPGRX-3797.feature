@@ -22,78 +22,78 @@ Feature: [VMNRUPGRX-3797] Command and Control AML Detection Dimensions
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
-      | Actioned Rate |
-      | Open Status |
+      | Actioned Rate   |
+      | Open Status     |
       | Actioned Status |
-      | Total |
+      | Total           |
     And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[3]/td[2]"
     When I select value: "Alert Timestamp" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Alert Timestamp |
-      | Total |
+      | Total           |
     And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[3]/td[13]/b"
     When I select value: "Branch" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Branch |
-      | Total |
+      | Total  |
     And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[3]/td[4]/b"
     When I select value: "Check Score" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Check Score |
-      | Total |
+      | Total       |
     And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[4]/td[2]/b"
     When I select value: "Customer Segment" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Customer Segment |
-      | Total |
+      | Total            |
     And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[4]/td[16]/b"
     When I select value: "Employee" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Employee |
-      | Total |
+      | Total    |
     And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[4]/td[3]/b"
     When I select value: "Org Unit" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Org Unit |
-      | Total |
+      | Total    |
     And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[4]/td[6]/b"
     When I select value: "Scenario" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Scenario |
-      | Total |
+      | Total    |
     When I select value: "Scenario Group" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Scenario Group |
-      | Total |
+      | Total          |
     And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[4]/td[3]/b"
     When I select value: "Status" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Status |
-      | Total |
+      | Total  |
     When I select value: "True/False Positive" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | True/False Positive |
-      | Total |
+      | Total               |
 
     Examples:
       | user                |

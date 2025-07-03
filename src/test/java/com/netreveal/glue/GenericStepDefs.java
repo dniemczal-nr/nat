@@ -3592,4 +3592,56 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id(fieldId)).sendKeys(targetDate);
         iWaitForProcessingEnd();
     }
+
+    @Then("I assert all dates in column {string} in TABLE_CONTENT are in the future")
+    public void allDatesInColumnAreInTheFuture(String columnName) throws Exception {
+        // Split tableContent into lines
+        String[] lines = tableContent.trim().split("\\R");
+        if (lines.length < 2) {
+            throw new AssertionError("No data rows found in TABLE_CONTENT");
+        }
+
+        // Get main header, find column index
+        String[] headers = lines[0].split("\t");
+        int colIdx = -1;
+        for (int i = 0; i < headers.length; i++) {
+            if (headers[i].trim().equalsIgnoreCase(columnName)) {
+                colIdx = i;
+                break;
+            }
+        }
+        if (colIdx == -1) {
+            throw new AssertionError("Column '" + columnName + "' not found");
+        }
+
+        // Prepare current date for comparison (ignore time part)
+        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+        sdf.setLenient(false);
+        java.util.Date today = sdf.parse(sdf.format(new java.util.Date()));
+
+        // Check all rows (start from i = 1 to skip header)
+        for (int i = 1; i < lines.length; i++) {
+            String[] cells = lines[i].split("\t");
+            if (cells.length <= colIdx) {
+                continue; // skip rows that don't have enough columns
+            }
+            String dateStr = cells[colIdx].trim();
+
+            // SKIP rows if the value in the date column is not a valid date
+            // Here, skip if it matches the header or is empty or doesn't match date pattern
+            if (dateStr.isEmpty() || dateStr.equalsIgnoreCase(columnName) || !dateStr.matches("\\d{2}/\\d{2}/\\d{4}")) {
+                continue;
+            }
+
+            java.util.Date expDate;
+            try {
+                expDate = sdf.parse(dateStr);
+            } catch (Exception e) {
+                throw new AssertionError("Invalid date format '" + dateStr + "' in row " + (i + 1));
+            }
+            if (!expDate.after(today)) {
+                throw new AssertionError("Date '" + dateStr + "' in row " + (i + 1) + " is not in the future");
+            }
+        }
+    }
 }

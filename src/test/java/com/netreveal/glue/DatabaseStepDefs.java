@@ -386,7 +386,7 @@ public class DatabaseStepDefs {
         }
     }
 
-    @Then("^I execute the following query and get a profile key$")
+    @When("^I execute the following query and get a profile key$")
     public void getProfilekeyWithQuery(String query) {
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String customerId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "PROFILEKEY");
