@@ -668,6 +668,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void applyFiltersToWlmResultView(List<Map<String, String>> mapList) {
         resetResultView();
+        ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight);");
+
         if (mapList == null || mapList.isEmpty()) {
             logger.info("No filters provided to apply.");
             return;
