@@ -2,7 +2,7 @@
 
  @Background
  @snb_apps_93
- @snb_apps_93_1.2.0
+ @snb_apps_93_1.8.0
  @SSSMP1VUIO-1061
  @snb_apps_93_005
 
@@ -100,9 +100,8 @@
        | Status                   | New                |
        | Type/Sub-Type            | Payment Operations |
      And I filter results by "Realtime Message ID" column with "AUTO_2ALERTS_001" value
-#    And I filter results by "Status" column with "New" value
      And I select the first not locked Wlm Alert on the All Alerts Page
-     And I wait here for: "5" seconds
+     And I wait here for: "2" seconds
     #MAKING ASSIGN ACTION ON ALERT
      And I select key action type: "Assign"
      And I search and select for "%System User%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -123,11 +122,11 @@
      And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
      And I click radio button with label: "Stay on this alert"
      And I click button with label: "Save"
-     And I wait here for: "5" seconds
+     And I wait here for: "2" seconds
      And I click button with label: "Confirm"
      And I assert that Alert status is "Rejected"
      And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
-     And I wait here for: "5" seconds
+     And I wait here for: "2" seconds
      And I get Message ID from main content on Alert Details Page
     #Ensure transaction status is updated to Failed this transaction
      And I am on Main Menu
@@ -148,7 +147,7 @@
      And I filter results by "Type/Sub-Type" column with "AML" value
      And I filter results by "Status" column with "New" value
      And I select the first not locked Wlm Alert on the All Alerts Page
-     And I wait here for: "5" seconds
+     And I wait here for: "2" seconds
     #MAKING ASSIGN ACTION ON ALERT
      And I select key action type: "Assign"
      And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
@@ -169,24 +168,21 @@
      And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
      And I click radio button with label: "Stay on this alert"
      And I click button with label: "Save"
-     And I wait here for: "5" seconds
+     And I wait here for: "2" seconds
      And I click button with label: "Confirm"
      And I assert that Alert status is "Rejected"
      And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
-     And I wait here for: "5" seconds
+     And I wait here for: "2" seconds
      And I get Message ID from main content on Alert Details Page
     #Ensure transaction status is updated to Failed this transaction
      And I am on Main Menu
      And I open menu item: "Group Work->All Alerts"
-     And I change search view to "Watch List Manager" on All Alerts Page
-     And I wait here for: "2" seconds
      And I am providing and submitting a search criteria in WLM view on All Alerts:
        | field                    | value              |
        | Alert ID                 | W%                 |
        | Active/Inactive          | Inactive           |
        | Status                   | Rejected           |
        | Type/Sub-Type            | Payment Operations |
-#    And I reset result view on All Alerts Page
      And I apply the following filters in WLM result view on All Alerts:
        | field                      | value                |
        | Message ID Filter          | remembered           |
