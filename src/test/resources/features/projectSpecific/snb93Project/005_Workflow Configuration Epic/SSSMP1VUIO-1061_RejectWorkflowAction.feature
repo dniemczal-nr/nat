@@ -94,11 +94,11 @@
      And I open menu item: "Group Work->All Alerts"
 #    And I change search view to "Watch List Manager" on All Alerts Page
      And I am providing and submitting a search criteria in WLM view on All Alerts:
-       | field                    | value              |
-       | Alert ID                 | W%                 |
-       | Active/Inactive          | Active             |
-       | Status                   | New                |
-       | Type/Sub-Type            | Payment Operations |
+       | field           | value              |
+       | Alert ID        | W%                 |
+       | Active/Inactive | Active             |
+       | Status          | New                |
+       | Type/Sub-Type   | Payment Operations |
      And I filter results by "Realtime Message ID" column with "AUTO_2ALERTS_001" value
      And I select the first not locked Wlm Alert on the All Alerts Page
      And I wait here for: "2" seconds
@@ -134,10 +134,10 @@
      And I wait here for: "2" seconds
      And I am clearing search criteria on All Alerts Page
      And I am providing and submitting a search criteria in WLM view on All Alerts:
-       | field                    | value        |
-       | Alert ID                 | W%           |
+       | field    | value |
+       | Alert ID | W%    |
 #    And I reset result view on All Alerts Page
-     And I scroll to element with id: "SNB_WLM_AlertsSearchResults"
+     And I add the "Message ID" column to the result section on all alerts if not visible
      And I apply the following filters in WLM result view on All Alerts:
        | field             | value      |
        | Message ID Filter | remembered |
@@ -179,14 +179,14 @@
      And I am on Main Menu
      And I open menu item: "Group Work->All Alerts"
      And I am providing and submitting a search criteria in WLM view on All Alerts:
-       | field                    | value              |
-       | Alert ID                 | W%                 |
-       | Active/Inactive          | Inactive           |
-       | Status                   | Rejected           |
-       | Type/Sub-Type            | Payment Operations |
+       | field           | value              |
+       | Alert ID        | W%                 |
+       | Active/Inactive | Inactive           |
+       | Status          | Rejected           |
+       | Type/Sub-Type   | Payment Operations |
      And I apply the following filters in WLM result view on All Alerts:
-       | field                      | value                |
-       | Message ID Filter          | remembered           |
+       | field             | value      |
+       | Message ID Filter | remembered |
      And I filter results by "Realtime Message ID" column with "AUTO_2ALERTS_001" value
      And I see value: "Failed" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
 

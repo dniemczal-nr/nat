@@ -673,9 +673,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             String value = aList.get("value");
 
             if (value != null) {
-                // Ensure the column is visible before filtering
-                selectColumnToBeVisible(field);
-
                 switch (field) {
                     case "TypeSubType Filter":
                         waits.waitForProcessingToFinish(processingTable);
