@@ -15,16 +15,16 @@ Feature: [VMNRUPGRX-3558] - When unlinked a transaction from an alert, transacti
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I execute the following query and get an alert id
-    |SELECT DISTINCT ah.ALERT_IDENTIFIER FROM ALERT_HEADER ah JOIN ALERT_REASONS ar ON ah.ALERT_KEY = ar.ALERT_KEY WHERE ar.DATASOURCE_RECORD_ID IN (SELECT TXN_ID FROM DET_TXN_LINK WHERE DETECTION_ID IN (SELECT DETECTION_ID FROM DET_TXN_LINK GROUP BY DETECTION_ID HAVING COUNT(*) > 5))|
+      | SELECT DISTINCT ah.ALERT_IDENTIFIER FROM ALERT_HEADER ah JOIN ALERT_REASONS ar ON ah.ALERT_KEY = ar.ALERT_KEY WHERE ar.DATASOURCE_RECORD_ID IN (SELECT TXN_ID FROM DET_TXN_LINK WHERE DETECTION_ID IN (SELECT DETECTION_ID FROM DET_TXN_LINK GROUP BY DETECTION_ID HAVING COUNT(*) > 5)) |
     And I enter the remembered alertId into the field with xpath "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
     And I am providing and submitting a search criteria on All Alerts:
-      | field                | value                     |
-      | Created Between/From | 01/01/2015                |
+      | field                | value      |
+      | Created Between/From | 01/01/2015 |
     And I select the first available alert on All Alerts Page
     And I wait here for: "2" seconds
     Then I click on element with XPath: "//a[@title='Contrib Trx: View']"
     When I execute the following query and get a Transaction ID
-    |SELECT t.SOURCE_TXN_NUM FROM ALERT_HEADER ah JOIN ALERT_REASONS ar ON ah.ALERT_KEY = ar.ALERT_KEY JOIN DET_TXN_LINK dtx ON ar.REASON_SRC_UNIQUE_ID = dtx.DETECTION_ID JOIN TRANSACTIONS t ON dtx.TXN_ID = t.TXN_ID WHERE ah.ALERT_IDENTIFIER = '[alertId]'|
+      | SELECT t.SOURCE_TXN_NUM FROM ALERT_HEADER ah JOIN ALERT_REASONS ar ON ah.ALERT_KEY = ar.ALERT_KEY JOIN DET_TXN_LINK dtx ON ar.REASON_SRC_UNIQUE_ID = dtx.DETECTION_ID JOIN TRANSACTIONS t ON dtx.TXN_ID = t.TXN_ID WHERE ah.ALERT_IDENTIFIER = '[alertId]' |
     And I wait here for: "2" seconds
     And I select and link this transaction in the UI by Transaction ID
     And I select and unlink this transaction in the UI by Transaction ID
@@ -32,12 +32,11 @@ Feature: [VMNRUPGRX-3558] - When unlinked a transaction from an alert, transacti
     When I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60_spanicon"
     And I get table with name "EIM_AuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
     Then I assert there is a row in the table with Date "[TODAY_DATE]" and Comment "Unlink Transaction [transactionId] From Alert [alertId]"
-    
+
 
     Examples:
-
-      | user         |
-      | test_lpe_inv |
+      | user                |
+      | test_lpe_inv        |
       | test_lpe_mgr        |
       | test_lpe_risksysmgr |
       | test_lpe_fraudtech  |

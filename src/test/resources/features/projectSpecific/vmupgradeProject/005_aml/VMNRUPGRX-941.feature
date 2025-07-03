@@ -93,8 +93,8 @@ Feature: [VMNRUPGRX-941] - Test Cases Summary For New Fields to be added on Sear
 
     Examples:
 
-      | user         |
-      | test_lpe_inv |
+      | user                |
+      | test_lpe_inv        |
       | test_lpe_mgr        |
       | test_lpe_risksysmgr |
       | test_lpe_fraudtech  |

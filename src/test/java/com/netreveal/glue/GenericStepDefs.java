@@ -3684,7 +3684,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("I store value from UI element xpath {string} in variable {string}")
-    public void storeValueFromUIElementXpath(String elementXpath, String variableName) {
+    public void storeValueFromUIElementXpathInVariable(String elementXpath, String variableName) {
         ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
         WebElement element = driver.findElement(By.xpath(elementXpath));
         String value = element.getText().trim();
@@ -3692,7 +3692,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I compare scenario variable \"([^\"]*)\" with scenario variable \"([^\"]*)\"$")
-    public void compareScenarioVariables(String var1, String var2) {
+    public void compareScenarioVariableWithScenarioVariable(String var1, String var2) {
         Object val1 = scenarioDataContainer.getValue(var1);
         Object val2 = scenarioDataContainer.getValue(var2);
         if (val1 == null || val2 == null) {
@@ -3753,7 +3753,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I enter the remembered alertId into the field with xpath \"([^\"]*)\"$")
-    public void enterRememberedAlertIdIntoField(String xpath) {
+    public void enterRememberedAlertIdIntoFieldWithXpath(String xpath) {
         String alertId = ScenarioDataContainer.getInstance().getValue("alertId");
         logger.info("Entering remembered alert ID: " + alertId + " into field with xpath: " + xpath);
         WebElement inputField = driver.findElement(By.xpath(xpath));
