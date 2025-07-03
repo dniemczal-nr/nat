@@ -137,7 +137,7 @@
        | field                    | value        |
        | Alert ID                 | W%           |
 #    And I reset result view on All Alerts Page
-     And I scroll to element with id: "SNB_WLM_AlertsSearchResults_interactiveListTable"
+     And I scroll to element with id: "SNB_WLM_AlertsSearchResults"
      And I apply the following filters in WLM result view on All Alerts:
        | field             | value      |
        | Message ID Filter | remembered |
