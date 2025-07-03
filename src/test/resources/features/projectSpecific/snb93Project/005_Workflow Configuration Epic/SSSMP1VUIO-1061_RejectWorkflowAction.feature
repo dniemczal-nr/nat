@@ -184,6 +184,7 @@
        | Active/Inactive | Inactive           |
        | Status          | Rejected           |
        | Type/Sub-Type   | Payment Operations |
+     And I add the "Message ID" column to the result section on all alerts if not visible
      And I apply the following filters in WLM result view on All Alerts:
        | field             | value      |
        | Message ID Filter | remembered |
