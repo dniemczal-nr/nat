@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@Metro_Detection_AML" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Metro_Detection_AML_New
+@Metro_Detection_AML
 @Metro_AML
 @MBV9-1640
 

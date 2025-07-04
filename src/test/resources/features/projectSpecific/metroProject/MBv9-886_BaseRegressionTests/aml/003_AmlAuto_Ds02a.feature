@@ -141,7 +141,7 @@ Feature: Test for AML Auto Functionality
       | processName              |
       | AMLMANIET_Processing     |
       | AML_ProcessingAndTagging |
-      # ?
+      # ? - not sure about this, remove when unnecessary
       | AML_Detection            |
       | AMLIET_Processing        |
 

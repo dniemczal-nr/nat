@@ -312,7 +312,6 @@ public class DatabaseStepDefs {
                 .isAtLeast(1);
     }
 
-    // TO DO: If works correctly for automatic process, remove above one and do refactor!
     @Then("I assert that AML Operations process with name {string} and notes {string} has started")
     public void iAssertThatAmlOperationsProcessWithNameAndNotesHasStarted(String processName, String notes) {
         assertThat(databaseDataHandler.getNumberOfAmlOrchProcessesAfterStartingAmlOperationWithoutProcessingDate(
@@ -357,7 +356,6 @@ public class DatabaseStepDefs {
                 .isEqualTo("SUCCEEDED");
     }
 
-    // TO DO: Remove above if this one is working for automatic process and do refactor!
     @Then("I assert that AML Operations process with name {string} and notes {string} has finished "
             + "successfully")
     public void iAssertThatAmlOperationProcessWithNameAndNotesHasFinishedSuccessfully(String processName,
