@@ -56,6 +56,25 @@ public class DatabaseStepDefs {
         databaseDataHandler.addEntriesToMetroHrKeywordsIfItIsEmpty();
     }
 
+    @Then("I assert that METRO_HRKEYWORDS table is not empty")
+    public void iAssertThatMetroHrkeywordsTableIsNotEmpty() {
+        assertThat(databaseDataHandler.isMetroHrKeywordsTableNotEmpty()).isTrue();
+    }
+
+    @Then("I assert that txnTypeCode: {string} was added to Transaction Type table")
+    public void iAssertThatTxnTypeCodeWasAddedToTransactionTypeTable(String txnTypeCode) {
+        assertThat(databaseDataHandler.isTxnTypeCodeAddedToTransactionTypeTable(txnTypeCode)).isTrue();
+    }
+
+    @When("I insert txnTypeCode: {string}, txnTypeDesc: {string}, scope: {string}, instrument: {string}, "
+            + "region: {string} into Transaction type table if there is no such txnTypeCode")
+    public void iInsertTxnTypeCodeTxnTypeDescScopeInstrumentRegionIntoTransactionTypeIfThereIsNoSuchTxnTypeCode(
+            String txnTypeCode, String txnTypeDesc, String scope, String instrument, String region)
+            throws SQLException {
+        databaseDataHandler.insertValuesIntoTransactionTypeTableIfNotAlreadyThere(txnTypeCode, txnTypeDesc, scope,
+                instrument, region);
+    }
+
     @When("I insert values prod_src_type_code: {string}, prod_id: {string}, vers_id: {int} "
             + "and prod_src_type_desc: {string} for table Prod_src_type if values are not already there")
     public void iInsertValuesProdSrcTypeCodeProdIdVersIdAndProdSrcTypeDescForTableProdSrcTypeIfValuesAreNotAlreadyThere(
@@ -302,14 +321,14 @@ public class DatabaseStepDefs {
 
     @Then("I assert that AML Orch process with name {string} for endofday has started")
     public void iAssertThatAmlOrchProcessWithNameForEndofdayHasStarted(String processName) {
-        assertThat(databaseDataHandler.getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(processName))
+        assertThat(databaseDataHandler.getNumberOfRowsFromAmlOrchJobTableForProcessNameAndEndofday(processName))
                 .isAtLeast(1);
     }
 
-    @Then("I assert that AML Orch process with name {string} has started")
-    public void iAssertThatAmlOrchProcessWithNameHasStarted(String processName) {
-        assertThat(databaseDataHandler.getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDateWithoutStartDate(
-                processName)).isAtLeast(1);
+    @Then("I assert that AML Orch process with name {string} and date in format YYYYMMDD {string} has started")
+    public void iAssertThatAmlOrchProcessWithNameAndDateInFormatYyyyMmDdHasStarted(String processName, String date) {
+        assertThat(databaseDataHandler.getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(
+                processName, date)).isAtLeast(1);
     }
 
     @Then("I assert that param value from batch process with name {string} is equal to endofday")
@@ -349,13 +368,14 @@ public class DatabaseStepDefs {
 
     @Then("I assert that AML Orch process with name {string} for endofday has finished successfully")
     public void iAssertThatAmlOrchProcessWithNameForEndofdayHasFinishedSuccessfully(String processName) {
-        assertThat(databaseDataHandler.getStatusOfAmlOrchWithProcessNameDate(processName)).isEqualTo(
+        assertThat(databaseDataHandler.getStatusOfAmlOrchWithProcessNameAndEndofday(processName)).isEqualTo(
                 "SUCCEEDED");
     }
 
-    @Then("I assert that AML Orch process with name {string} has finished successfully")
-    public void iAssertThatAmlOrhcProcessWithNameHasFinishedSuccessfully(String processName) {
-        assertThat(databaseDataHandler.getStatusOfAmlOrchWithProcessNameDateWithoutStartDate(processName)).isEqualTo(
+    @Then("I assert that AML Orch process with name {string} and date in format YYYYMMDD {string} has finished successfully")
+    public void iAssertThatAmlOrchProcessWithNameAndDateInFormatYyyyMmDdHasFinishedSuccessfully(String processName,
+                                                                                                String date) {
+        assertThat(databaseDataHandler.getStatusOfAmlOrchWithProcessNameAndDate(processName, date)).isEqualTo(
                 "SUCCEEDED");
     }
 

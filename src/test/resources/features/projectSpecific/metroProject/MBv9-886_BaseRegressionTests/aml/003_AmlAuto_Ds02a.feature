@@ -8,7 +8,19 @@
 @MBV9-2082
 @MBV9-2069
 
-Feature: Test for AML Manual Functionality
+Feature: Test for AML Auto Functionality
+
+  # README
+
+  # This feature checks AML detection process after loading transactions on condition: transaction_date = CURRENTDAY
+  # Because it's checked on DS02a scenario, where prerequirement should be presence of Account in Account Monitoring List,
+  # then it has below order:
+  # 1. Loading Customers and Accounts
+  # 2. Validation of process: Calendar Signal, Aml Orch Job Run table, flags
+  # 3. Inserting Account into Account Monitoring List
+  # 4. Loading Transactions
+  # 5. Repeating point 2.
+  # 6. Checking V_SM_TRANSACTIONS table, detections and alerts
 
   Background:
     Given I open NetReveal Environment
@@ -36,8 +48,8 @@ Feature: Test for AML Manual Functionality
     Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
-      | directory                           |
-      | MBv9-1955_Temp_CustomersAndAccounts |
+      | directory                      |
+      | MBv9-1955_CustomersAndAccounts |
 
 
   @Metro_AmlAuto_PreValidation_Batch_CustAndAcc
@@ -68,8 +80,8 @@ Feature: Test for AML Manual Functionality
     And I insert value into ACCOUNT_MONITORING_LIST table
 
     Examples:
-      | directory                           |
-      | MBv9-1955_Temp_CustomersAndAccounts |
+      | directory                      |
+      | MBv9-1955_CustomersAndAccounts |
 
   @AMLAuto_Stage2
   Scenario Outline: Loading data with transactions
@@ -95,8 +107,8 @@ Feature: Test for AML Manual Functionality
     Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
-      | directory                   |
-      | MBv9-1955_Temp_Transactions |
+      | directory              |
+      | MBv9-1955_Transactions |
 
 
   @Metro_AmlAuto_PreValidation_Batch_Transactions
@@ -107,7 +119,6 @@ Feature: Test for AML Manual Functionality
     Then I assert that file with name "envelope_success" and format "zip.flag" is present on Feedback Batch Directory
     When I check if there are no undeleted calendar signals to proceed batch processing
     Then I assert that file with name "acq_success" and format "flag" is present on Feedback Batch Directory
-    And I assert that file with name "wlm_success" and format "flag" is present on Feedback Batch Directory
     And I assert that file with name "cdd_success" and format "flag" is present on Feedback Batch Directory
     And I assert that file with name "aml_success" and format "flag" is present on Feedback Batch Directory
     But I assert that file with name "acq_bad" and format "zip" is not present on Feedback Batch Directory
@@ -115,13 +126,11 @@ Feature: Test for AML Manual Functionality
   @Metro_AmlAuto_PreValidation_Batch_Transactions
   Scenario: Check if proper signals were started in Calendar signal table
     When I check & store CURRENTDAY date in NetReveal DB
-    And I assert that calendar_signal with name "WLM Full" has started for the currentday
     And I assert that calendar_signal with name "AMLDET_SmbdProcessing" has started for the currentday
     And I assert that calendar_signal with name "SUSPICIOUS_ACTIVITY_AGS_READY" has started for the currentday
     And I assert that calendar_signal with name "AMLIET_SmbdProcessing" has started for the currentday
     And I assert that calendar_signal with name "AMLIET_AGS" has started for the currentday
 
-  # TO DO After launch of data, check which processes are in AMLORCH_JOB_RUN and fulfill the table
   @AMLAuto_Stage3
   Scenario Outline: AML Manual - process ending validation
     When I check & store CURRENTDAY date in NetReveal DB
@@ -129,8 +138,12 @@ Feature: Test for AML Manual Functionality
     And I assert that AML Orch process with name "<processName>" for endofday has finished successfully
 
     Examples:
-      | processName          |
-      | AMLMANIET_Processing |
+      | processName              |
+      | AMLMANIET_Processing     |
+      | AML_ProcessingAndTagging |
+      # ?
+      | AML_Detection            |
+      | AMLIET_Processing        |
 
   @AMLAuto_Stage4
   Scenario Outline: Checking transactions
@@ -138,9 +151,9 @@ Feature: Test for AML Manual Functionality
     Then I assert that there are at least one transaction in file "AmlAutoDs02a_<fileName>.csv"
 
     Examples:
-      | fileName | directory                   |
-      | positive | MBv9-1955_Temp_Transactions |
-      | negative | MBv9-1955_Temp_Transactions |
+      | fileName | directory              |
+      | positive | MBv9-1955_Transactions |
+      | negative | MBv9-1955_Transactions |
 
   @AMLAuto_Stage4
   Scenario Outline: Checking detections

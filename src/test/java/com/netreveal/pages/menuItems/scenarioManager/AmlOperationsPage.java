@@ -28,7 +28,6 @@ public class AmlOperationsPage extends CommonNetRevealPage<AmlOperationsPage> {
     public void enterDateInProcessingDate(String date) {
         inputProcessingDate.clear();
         date = date.replaceAll("-", "/");
-        System.out.println(date);
         inputProcessingDate.sendKeys(date);
     }
 }

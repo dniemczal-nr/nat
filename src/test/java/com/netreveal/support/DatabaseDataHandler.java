@@ -111,7 +111,7 @@ public class DatabaseDataHandler {
     }
 
     //AML
-    public int getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(String processName) {
+    public int getNumberOfRowsFromAmlOrchJobTableForProcessNameAndEndofday(String processName) {
         String date = "%" + scenarioDataContainer.getValue("CURRENTDAY") + "%";
         String condition = String.format("process_name = '%s' and to_char(CREATED_TIMESTAMP, "
                 + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' and TO_CHAR(start_date, 'yyyyMMdd') LIKE '%s'",
@@ -120,10 +120,10 @@ public class DatabaseDataHandler {
     }
 
     //AML
-    public int getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDateWithoutStartDate(String processName) {
+    public int getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(String processName, String date) {
         String condition = String.format("process_name = '%s' and to_char(CREATED_TIMESTAMP, "
-                        + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", processName,
-                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+                        + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' and TO_CHAR(start_date, 'yyyyMMdd') LIKE '%s'",
+                processName, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), date);
         return getNumberOfRowsInTable("amlorch_job_run", condition);
     }
 
@@ -152,7 +152,7 @@ public class DatabaseDataHandler {
         return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
     }
 
-    public String getStatusOfAmlOrchWithProcessNameDate(String processName) {
+    public String getStatusOfAmlOrchWithProcessNameAndEndofday(String processName) {
         String date = "%" + scenarioDataContainer.getValue("CURRENTDAY") + "%";
         String query = String.format("select status from amlorch_job_run where process_name = '%s'\n"
                 + "and to_char(created_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') like '%s'\n"
@@ -161,10 +161,11 @@ public class DatabaseDataHandler {
         return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
     }
 
-    public String getStatusOfAmlOrchWithProcessNameDateWithoutStartDate(String processName) {
+    public String getStatusOfAmlOrchWithProcessNameAndDate(String processName, String date) {
         String query = String.format("select status from amlorch_job_run where process_name = '%s'\n"
-                        + "and to_char(created_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') like '%s'", processName,
-                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
+                        + "and to_char(created_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') like '%s'\n"
+                        + "and to_char(start_date, 'yyyyMMdd') LIKE '%s'", processName,
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), date);
         return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
     }
 
@@ -895,6 +896,39 @@ public class DatabaseDataHandler {
             preparedStatement.setString(4, productSourceTypeDesc);
             preparedStatement.executeUpdate();
         }
+    }
+
+    //AML
+    public void insertValuesIntoTransactionTypeTableIfNotAlreadyThere(String txnTypeCode, String txnTypeDesc,
+                                                                      String scope, String instrument, String region)
+            throws SQLException {
+        if (getNumberOfRowsInTable("transaction_type", String.format("txn_type_code = '%s'",
+                txnTypeCode)) == 0) {
+            String insertQuery = "INSERT INTO transaction_type (txn_type_code, version_id, txn_type_desc, scope, "
+                    + "instrument, region) VALUES (?, ?, ?, ?, ?, ?)";
+            Connection connection = netRevealDatabase.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(insertQuery);
+            preparedStatement.setString(1, txnTypeCode);
+            preparedStatement.setInt(2, 0);
+            preparedStatement.setString(3, txnTypeDesc);
+            preparedStatement.setString(4, scope);
+            preparedStatement.setString(5, instrument);
+            preparedStatement.setString(6, region);
+            preparedStatement.executeUpdate();
+        } else {
+            Log.info("Transaction type with code " + txnTypeCode + " already exists in the database.");
+        }
+    }
+
+    //AML
+    public boolean isMetroHrKeywordsTableNotEmpty() {
+        return getNumberOfRowsInTable("METRO_HRKEYWORDS", "1=1") > 0;
+    }
+
+    //AML
+    public boolean isTxnTypeCodeAddedToTransactionTypeTable(String txnTypeCode) {
+        return getNumberOfRowsInTable("TRANSACTION_TYPE", String.format("txn_type_code ='%s'",
+                txnTypeCode)) > 0;
     }
 
     //AML
