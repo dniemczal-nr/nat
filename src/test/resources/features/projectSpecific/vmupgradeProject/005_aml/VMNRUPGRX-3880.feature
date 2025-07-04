@@ -3,7 +3,6 @@
 @VMNRUPGRX-3880
 @aml_regression
 @full_regression
-  @tz_testing
 
 Feature: [VMNRUPGRX-3880] Current Monitors" Displaying Incorrect Information
 
