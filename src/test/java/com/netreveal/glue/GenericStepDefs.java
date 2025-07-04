@@ -3846,4 +3846,58 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Notification text: '" + notificationText + "' does not contain transactionId: " + txnId);
         }
     }
+
+    @Then("^I see only the following value-label pairs in dropdown field$")
+    public void iSeeOnlyTheFollowingValueLabelPairsInDropdownField(List<Map<String, String>> valueList) {
+        if (valueList.isEmpty()) {
+            throw new IllegalArgumentException("The value list can't be empty.");
+        }
+        String dropdownFieldName = valueList.get(0).get("DROPDOWN FIELD NAME");
+        WebElement dropdownField = driver.findElement(By.name(dropdownFieldName));
+        Select select = new Select(dropdownField);
+
+        // Build expected pairs of (value, label)
+        List<Map.Entry<String, String>> expectedOptions = new ArrayList<>();
+        for (Map<String, String> row : valueList) {
+            expectedOptions.add(Map.entry(row.get("VALUE"), row.get("LABEL")));
+        }
+
+        // Get actual pairs of (value, label) from DOM, skip empty entries
+        List<Map.Entry<String, String>> actualOptions = new ArrayList<>();
+        for (WebElement option : select.getOptions()) {
+            String v = option.getAttribute("value");
+            String t = option.getText().trim();
+            if (v == null || v.isEmpty()) {
+                continue;
+            }
+            actualOptions.add(Map.entry(v, t));
+        }
+
+        // Check size
+        if (actualOptions.size() != expectedOptions.size()) {
+            throw new AssertionError(
+                    "Dropdown contains " + actualOptions.size()
+                            + " non-empty options, but expected " + expectedOptions.size());
+        }
+
+        // Now check for each expected (value, label) that it exists in actual
+        for (Map.Entry<String, String> expected : expectedOptions) {
+            boolean found = false;
+            for (Map.Entry<String, String> actual : actualOptions) {
+                if (expected.getKey().equals(actual.getKey())
+                        && expected.getValue().equals(actual.getValue())) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                throw new AssertionError(
+                        "Dropdown is missing option with value='"
+                                + expected.getKey()
+                                + "' and label='"
+                                + expected.getValue()
+                                + "'");
+            }
+        }
+    }
 }
