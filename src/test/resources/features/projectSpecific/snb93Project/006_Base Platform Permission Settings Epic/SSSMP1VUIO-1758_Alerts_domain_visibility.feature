@@ -18,9 +18,6 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I maximise SEARCH FOR ALERTS section
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
     And I see only following values in dropdown field
       | VALUE    | DROPDOWN FIELD NAME |
       | <Domain> | DOMAIN_ID           |
@@ -40,9 +37,6 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I maximise SEARCH FOR ALERTS section
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
     And I see only following values in dropdown field
       | VALUE     | DROPDOWN FIELD NAME |
       | <Domain1> | DOMAIN_ID           |
