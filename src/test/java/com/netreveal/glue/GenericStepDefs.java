@@ -24,6 +24,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.concurrent.TimeUnit;
@@ -2705,7 +2707,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
             boolean allMatch = true;
             for (Map<String, String> fieldValue : fieldValues) {
-                String value = fieldValue.get("value");
+                String rawValue = fieldValue.get("value");
+                String value = substituteVariables(rawValue, scenarioDataContainer); // <-- VARIABLE RESOLVE
                 boolean foundInRow = false;
 
                 for (String part : parts) {
@@ -2746,7 +2749,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
             boolean allMatch = true;
             for (Map<String, String> fieldValue : fieldValues) {
-                String value = fieldValue.get("value");
+                String rawValue = fieldValue.get("value");
+                String value = substituteVariables(rawValue, scenarioDataContainer); // <-- VARIABLE RESOLVE
                 boolean foundInRow = false;
 
                 for (String part : parts) {
@@ -3899,5 +3903,61 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                                 + "'");
             }
         }
+    }
+
+    @Then("^I select date \"(\\d+)\" days from now for field: \"([^\"]*)\"$")
+    public void selectDateNDaysFromNowForField(int days, String field) {
+        LocalDate futureDate = LocalDate.now().plusDays(days);
+        String formattedDate = futureDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")); // Adjust format for your application
+
+        WebElement dateField = locateFieldByLabelOrId(field); // Implement this lookup for your AUT
+        dateField.clear();
+        dateField.sendKeys(formattedDate);
+    }
+
+    public WebElement locateFieldByLabelOrId(String field) {
+        List<WebElement> labels = driver.findElements(By.xpath("//label[normalize-space(text())='" + field + "']"));
+        if (!labels.isEmpty()) {
+            String forAttr = labels.get(0).getAttribute("for");
+            if (forAttr != null && !forAttr.isEmpty()) {
+                return driver.findElement(By.id(forAttr));
+            }
+        }
+        List<WebElement> fields = driver.findElements(By.name(field));
+        if (!fields.isEmpty()) {
+            return fields.get(0);
+        }
+        fields = driver.findElements(By.id(field));
+        if (!fields.isEmpty()) {
+            return fields.get(0);
+        }
+        throw new NoSuchElementException("Field '" + field + "' not found by label, name, or id.");
+    }
+
+    @Then("^I see text: \"([^\"]*)\" in element with XPath: \"([^\"]*)\"$")
+    public void iSeeTextInElementWithXPath(String text, String xpath) {
+        WebElement el = driver.findElement(By.xpath(xpath));
+        String actualText = el.getText().trim();
+        assertEquals(text, actualText);
+    }
+
+    private String substituteVariables(String input, ScenarioDataContainer scenarioDataContainer) {
+        if (input == null) {
+            return null;
+        }
+        Pattern p = Pattern.compile("\\{(\\w+)}|\\$(\\w+)");
+        Matcher m = p.matcher(input);
+        StringBuffer sb = new StringBuffer();
+        while (m.find()) {
+            String key = m.group(1) != null ? m.group(1) : m.group(2);
+            String value = scenarioDataContainer.getValue(key);
+            if (value != null) {
+                m.appendReplacement(sb, Matcher.quoteReplacement(value));
+            } else {
+                m.appendReplacement(sb, m.group(0));
+            }
+        }
+        m.appendTail(sb);
+        return sb.toString();
     }
 }
