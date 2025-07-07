@@ -1671,6 +1671,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I see following values in fields$")
+    public void iSeeFollowingValuesInFields(List<Map<String, String>> valueList) {
+        for (Map<String, String> valueRow : valueList) {
+            String expectedValue = valueRow.get("VALUE");
+            String fieldName = valueRow.get("FIELD NAME");
+            assertVisibleFieldValueEquals(expectedValue, fieldName);
+        }
+    }
+
+    private void assertVisibleFieldValueEquals(String expectedValue, String fieldName) {
+        String inputXpath = "//input[@name='" + fieldName + "']";
+        WebElement input = driver.findElement(By.xpath(inputXpath));
+        WebElement container = input.findElement(By.xpath("./ancestor::span[contains(@class, 'pairRight')]"));
+        WebElement valueSpan = container.findElement(By.xpath(".//span[contains(@class,'ab-value')]"));
+        assertThat(valueSpan.getText()).contains(expectedValue);
+    }
+
     @Then("^I see following values in field in section with given name$")
     public void iSeeFollowingValuesInFieldInSectioName(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
@@ -2202,6 +2219,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+    }
+
+
+
+    @When("^I click link table header with name \"([^\"]*)\" in table with id \"([^\"]*)\"$")
+    public void iClickLinkTableHeaderWithNameInTableWithId(String headerName, String tableId) throws InterruptedException {
+        WebElement table = driver.findElement(By.id(tableId));
+        WebElement headerLink = table.findElement(By.xpath(".//th/a[normalize-space(text())='" + headerName + "']"));
+        waits.waitForElementVisibility(headerLink);
+        waits.waitForElementToBeClickableAndClick(headerLink);
+        waits.waitForSeconds("1");
     }
 
     @When("I click first link on table with class: \"([^\"]*)\"$")
