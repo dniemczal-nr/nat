@@ -112,26 +112,32 @@ public class BackOfficeStepDefs {
         customersPage.accessFirstAvailableCustomer();
     }
 
-    @When("^I assure that in Open AML Alerts Tab has at least one record on Customer Page$")
+    @Then("^I assure that in Open AML Alerts Tab has at least one record on Customer Page$")
     public void iAssureThatInOpenAMLAlertsTabHasAtLeastOneRecordOnCustomerPage() {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.assureThatInOpenAMLAlertsTabHasAtLeastOneRecord();
     }
 
-    @When("^I assert that in Open CDD/KYC Alerts Tab has at least one record on Customer Page$")
+    @Then("^I assert that in Open CDD/KYC Alerts Tab has at least one record on Customer Page$")
     public void iAssertThatInOpenCddKycAlertsTabHasAtLeastOneRecordOnCustomerPage() {
         customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
     }
 
-    @When("^I assert that in All Alerts Tab has at least one record on Customer Page$")
+    @Then("^I assert that in All Alerts Tab has at least one record on Customer Page$")
     public void iAssertThatInAllAlertsTabHasAtLeastOneRecordOnCustomerPage() {
         customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
     }
 
-    @When("^I assert that in Open WLM Alerts Tab has at least one record on Customer Page$")
+    @Then("^I assert that in Open WLM Alerts Tab has at least one record on Customer Page$")
     public void iAssertThatInOpenWlmAlertsTabHasAtLeastOneRecordOnCustomerPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
+    }
+
+    @Then("^I assert that in Open AML Alerts Tab has at least one record on Customer Page$")
+    public void iAssertThatInOpenAmlAlertsTabHasAtLeastOneRecordOnCustomerPage() {
         customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
     }

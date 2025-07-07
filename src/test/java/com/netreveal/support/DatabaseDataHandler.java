@@ -98,10 +98,31 @@ public class DatabaseDataHandler {
     }
 
     //AML
-    public int getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(String processName) {
+    public int getNumberOfAmlOrchProcessesAfterStartingAmlOperationWithoutProcessingDate(String processName,
+                                                                                         String notes) {
+        int amlorchJobId = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
+                String.format("select amlorch_job_id from metro_amloperations where operation_type = '%s' "
+                                + "and to_char(begin_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' "
+                                + "and operation_notes = '%s'",
+                        processName, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(),
+                        notes), "amlorch_job_id"));
+        String condition = String.format("id = %d", amlorchJobId);
+        return getNumberOfRowsInTable("amlorch_job_run", condition);
+    }
+
+    //AML
+    public int getNumberOfRowsFromAmlOrchJobTableForProcessNameAndEndofday(String processName) {
         String date = "%" + scenarioDataContainer.getValue("CURRENTDAY") + "%";
         String condition = String.format("process_name = '%s' and to_char(CREATED_TIMESTAMP, "
                 + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' and TO_CHAR(start_date, 'yyyyMMdd') LIKE '%s'",
+                processName, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), date);
+        return getNumberOfRowsInTable("amlorch_job_run", condition);
+    }
+
+    //AML
+    public int getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(String processName, String date) {
+        String condition = String.format("process_name = '%s' and to_char(CREATED_TIMESTAMP, "
+                        + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' and TO_CHAR(start_date, 'yyyyMMdd') LIKE '%s'",
                 processName, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), date);
         return getNumberOfRowsInTable("amlorch_job_run", condition);
     }
@@ -118,11 +139,32 @@ public class DatabaseDataHandler {
         return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
     }
 
-    public String getStatusOfAmlOrchWithProcessNameDate(String processName) {
+    //AML
+    public String getStatusOfProceededAmlOperationWithProcessNameDateAndNotesWithoutProcessingDate(String processName,
+                                                                                                   String notes) {
+        int amlorchJobId = Integer.parseInt(executeSelectStatementAndGetSpecificColumnFirstValue(
+                String.format("select amlorch_job_id from metro_amloperations where operation_type = '%s'\n"
+                                + "and to_char(begin_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                                + "and operation_notes = '%s'",
+                        processName, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), notes),
+                "amlorch_job_id"));
+        String query = String.format("select status from amlorch_job_run where id = %d", amlorchJobId);
+        return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
+    }
+
+    public String getStatusOfAmlOrchWithProcessNameAndEndofday(String processName) {
         String date = "%" + scenarioDataContainer.getValue("CURRENTDAY") + "%";
         String query = String.format("select status from amlorch_job_run where process_name = '%s'\n"
                 + "and to_char(created_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') like '%s'\n"
                 + "and to_char(start_date, 'yyyyMMdd') LIKE '%s'", processName,
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), date);
+        return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
+    }
+
+    public String getStatusOfAmlOrchWithProcessNameAndDate(String processName, String date) {
+        String query = String.format("select status from amlorch_job_run where process_name = '%s'\n"
+                        + "and to_char(created_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') like '%s'\n"
+                        + "and to_char(start_date, 'yyyyMMdd') LIKE '%s'", processName,
                 getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), date);
         return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
     }
@@ -706,12 +748,10 @@ public class DatabaseDataHandler {
         for (String[] dataRow : data) {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
-            String txnId = "%" + scenarioName + "%" + scenarioVariant + "%";
-            String condition = String.format("v.source_txn_unique_id like '%s' and TO_CHAR(tt.last_updated_timestamp, "
-                        + "'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", txnId,
-                    getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries());
-            int numberOfTransactions = getNumberOfRowsInTable("v_sm_transactions v join transaction_type tt "
-                    + "on tt.txn_type_code =v.txn_source_type_code", condition);
+            String txnId = "%" + scenarioName + "%" + scenarioVariant + "%" + "-" + scenarioDataContainer
+                    .getValue("iterationNumber");
+            String condition = String.format("source_txn_unique_id like '%s'", txnId);
+            int numberOfTransactions = getNumberOfRowsInTable("v_sm_transactions", condition);
             String[] errorMessage = new String[] {
                     scenarioName,
                     scenarioVariant,
@@ -766,6 +806,36 @@ public class DatabaseDataHandler {
             preparedStatement.setString(6, "METRO");
             preparedStatement.executeUpdate();
         }
+    }
+
+    //AML
+    public void insertRowIntoAccountMonitoringList() throws SQLException {
+        // Getting account_id after incrementation
+        String accountIdBody = "TA_AML_DS02a_P1_ACC_1-" + scenarioDataContainer.getValue("iterationNumber");
+        String accountId = executeSelectStatementAndGetSpecificColumnFirstValue(String.format("select account_id "
+                        + "from accounts where account_id = '%s'\n"
+                        + "and TO_CHAR(last_updated_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'", accountIdBody,
+                getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries()), "account_id");
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String dateString = sdf.format(java.sql.Date.valueOf("2028-01-01"));
+        String insertQuery = "INSERT INTO ACCOUNT_MONITORING_LIST "
+                + "(ACCOUNT_ID, LIST_ID, EXPIRY_DATE, CREATION_TIMESTAMP, COMMENTS, ORGANISATIONAL_UNIT) VALUES "
+                + "(?,?,?,?,?,?)";
+        Connection connection = netRevealDatabase.getConnection();
+        PreparedStatement preparedStatement = connection.prepareStatement(insertQuery);
+        preparedStatement.setString(1, accountId);
+        preparedStatement.setInt(2, 1003);
+        preparedStatement.setString(3, dateString);
+        preparedStatement.setString(4, "2025-01-27 00:00:00");
+        preparedStatement.setString(5, "Test DS02a P1");
+        preparedStatement.setString(6, "METRO");
+        preparedStatement.executeUpdate();
+    }
+
+    //AML
+    public boolean isCurrentAccountInsertedIntoAccountMonitoringList() {
+        return getNumberOfRowsInTable("account_monitoring_list", String.format("account_id='%s'",
+                scenarioDataContainer.getValue("iterationNumber"))) == 1;
     }
 
     //CDD
@@ -826,6 +896,39 @@ public class DatabaseDataHandler {
             preparedStatement.setString(4, productSourceTypeDesc);
             preparedStatement.executeUpdate();
         }
+    }
+
+    //AML
+    public void insertValuesIntoTransactionTypeTableIfNotAlreadyThere(String txnTypeCode, String txnTypeDesc,
+                                                                      String scope, String instrument, String region)
+            throws SQLException {
+        if (getNumberOfRowsInTable("transaction_type", String.format("txn_type_code = '%s'",
+                txnTypeCode)) == 0) {
+            String insertQuery = "INSERT INTO transaction_type (txn_type_code, version_id, txn_type_desc, scope, "
+                    + "instrument, region) VALUES (?, ?, ?, ?, ?, ?)";
+            Connection connection = netRevealDatabase.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(insertQuery);
+            preparedStatement.setString(1, txnTypeCode);
+            preparedStatement.setInt(2, 0);
+            preparedStatement.setString(3, txnTypeDesc);
+            preparedStatement.setString(4, scope);
+            preparedStatement.setString(5, instrument);
+            preparedStatement.setString(6, region);
+            preparedStatement.executeUpdate();
+        } else {
+            Log.info("Transaction type with code " + txnTypeCode + " already exists in the database.");
+        }
+    }
+
+    //AML
+    public boolean isMetroHrKeywordsTableNotEmpty() {
+        return getNumberOfRowsInTable("METRO_HRKEYWORDS", "1=1") > 0;
+    }
+
+    //AML
+    public boolean isTxnTypeCodeAddedToTransactionTypeTable(String txnTypeCode) {
+        return getNumberOfRowsInTable("TRANSACTION_TYPE", String.format("txn_type_code ='%s'",
+                txnTypeCode)) > 0;
     }
 
     //AML
@@ -1026,8 +1129,9 @@ public class DatabaseDataHandler {
         for (String[] dataRow : data) {
             String customerId = dataRow[0];
             String checkName = dataRow[1];
-            String checkTextExpected = dataRow[3].trim();
-            String checkTextActual = getTextForDesiredCddCheckNameForCustomer(customerId, checkName).trim();
+            String checkTextExpected = dataRow[3].replaceAll("\\s+", "");;
+            String checkTextActual = getTextForDesiredCddCheckNameForCustomer(customerId, checkName)
+                    .replaceAll("\\s+", "");;
             // Compare the actual result from the database with the expected contribution from CSV
             String reason = null;
             if (checkTextExpected.equals(checkTextActual)) {

@@ -80,6 +80,15 @@ public class TestFilesStepDefs {
         databaseDataHandler.compareCustomerCddCheckTextUsingCddDetectionCsvFile(inputType);
     }
 
+    @When("I store iteration number in batch file from directory {string} in scenario data container")
+    public void iStoreIterationNumberInBatchFileFromDirectoryInScenarioDataContainer(String directoryName)
+            throws IOException {
+        //Iteration of id goes through every file and every row in the directory, so it's irrelevant from which file
+        //iteration number is taken. In this case it's taken from CUSTOMERS file.
+        scenarioDataContainer.putValue("iterationNumber", testDataHandler.getIterationNumberFromCustomerIdFromBatchFile(
+                testDataHandler.getCustomerIdFromBatchFileInRow(directoryName).get(1)));
+    }
+
     @When("I am changing customer id in xml message for incrementing one in file {string}")
     public void iAmChangingCustomerIdInXmlMessageForIncrementingOneInFile(String fileName) throws IOException {
         testDataHandler.incrementCustomerIdInMessageFile(fileName);

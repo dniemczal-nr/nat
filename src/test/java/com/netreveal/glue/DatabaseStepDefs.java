@@ -40,10 +40,39 @@ public class DatabaseStepDefs {
         databaseDataHandler.insertRowIntoAccountMonitoringListIfItIsEmpty();
     }
 
+    @When("I insert value into ACCOUNT_MONITORING_LIST table")
+    public void iInsertValueIntoAccountMonitoringListTable() throws SQLException {
+        databaseDataHandler.insertRowIntoAccountMonitoringList();
+    }
+
+    @Then("I assert that account from current iteration was successfully inserted into ACCOUNT_MONITORING_LIST table")
+    public void iAssertThatAccountFromCurrentIterationWasSuccessfullyInsertedIntoAccountMonitoringListTable() {
+        assertThat(databaseDataHandler.isCurrentAccountInsertedIntoAccountMonitoringList()).isTrue();
+    }
+
     @When("I insert values into METRO_HRKEYWORDS table if it is empty")
     public void iInsertValuesIntoMetroHrkeywordsTableIfItIsEmpty() throws CsvValidationException, SQLException,
             IOException {
         databaseDataHandler.addEntriesToMetroHrKeywordsIfItIsEmpty();
+    }
+
+    @Then("I assert that METRO_HRKEYWORDS table is not empty")
+    public void iAssertThatMetroHrkeywordsTableIsNotEmpty() {
+        assertThat(databaseDataHandler.isMetroHrKeywordsTableNotEmpty()).isTrue();
+    }
+
+    @Then("I assert that txnTypeCode: {string} was added to Transaction Type table")
+    public void iAssertThatTxnTypeCodeWasAddedToTransactionTypeTable(String txnTypeCode) {
+        assertThat(databaseDataHandler.isTxnTypeCodeAddedToTransactionTypeTable(txnTypeCode)).isTrue();
+    }
+
+    @When("I insert txnTypeCode: {string}, txnTypeDesc: {string}, scope: {string}, instrument: {string}, "
+            + "region: {string} into Transaction type table if there is no such txnTypeCode")
+    public void iInsertTxnTypeCodeTxnTypeDescScopeInstrumentRegionIntoTransactionTypeIfThereIsNoSuchTxnTypeCode(
+            String txnTypeCode, String txnTypeDesc, String scope, String instrument, String region)
+            throws SQLException {
+        databaseDataHandler.insertValuesIntoTransactionTypeTableIfNotAlreadyThere(txnTypeCode, txnTypeDesc, scope,
+                instrument, region);
     }
 
     @When("I insert values prod_src_type_code: {string}, prod_id: {string}, vers_id: {int} "
@@ -283,10 +312,22 @@ public class DatabaseStepDefs {
                 .isAtLeast(1);
     }
 
+    @Then("I assert that AML Operations process with name {string} and notes {string} has started")
+    public void iAssertThatAmlOperationsProcessWithNameAndNotesHasStarted(String processName, String notes) {
+        assertThat(databaseDataHandler.getNumberOfAmlOrchProcessesAfterStartingAmlOperationWithoutProcessingDate(
+                processName, notes)).isAtLeast(1);
+    }
+
     @Then("I assert that AML Orch process with name {string} for endofday has started")
     public void iAssertThatAmlOrchProcessWithNameForEndofdayHasStarted(String processName) {
-        assertThat(databaseDataHandler.getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(processName))
+        assertThat(databaseDataHandler.getNumberOfRowsFromAmlOrchJobTableForProcessNameAndEndofday(processName))
                 .isAtLeast(1);
+    }
+
+    @Then("I assert that AML Orch process with name {string} and date in format YYYYMMDD {string} has started")
+    public void iAssertThatAmlOrchProcessWithNameAndDateInFormatYyyyMmDdHasStarted(String processName, String date) {
+        assertThat(databaseDataHandler.getNumberOfRowsFromAmlOrchJobTableForProcessNameAndDate(
+                processName, date)).isAtLeast(1);
     }
 
     @Then("I assert that param value from batch process with name {string} is equal to endofday")
@@ -309,16 +350,31 @@ public class DatabaseStepDefs {
 
     @Then("I assert that AML Operations process with name {string} for endofday and notes {string} has finished "
             + "successfully")
-    public void iAssertThatAmlOperationProcessWithNameForDateInFormatYyyyMmDdHasFinishedSuccessfully(String processName,
+    public void iAssertThatAmlOperationProcessWithNameForEndofdayDateInFormatYyyyMmDdHasFinishedSuccessfully(String processName,
                                                                                                      String notes) {
         assertThat(databaseDataHandler.getStatusOfProceededAmlOperationWithProcessNameDateAndNotes(processName, notes))
                 .isEqualTo("SUCCEEDED");
     }
 
+    @Then("I assert that AML Operations process with name {string} and notes {string} has finished "
+            + "successfully")
+    public void iAssertThatAmlOperationProcessWithNameAndNotesHasFinishedSuccessfully(String processName,
+                                                                                                     String notes) {
+        assertThat(databaseDataHandler.getStatusOfProceededAmlOperationWithProcessNameDateAndNotesWithoutProcessingDate(
+                processName, notes)).isEqualTo("SUCCEEDED");
+    }
+
     @Then("I assert that AML Orch process with name {string} for endofday has finished successfully")
-    public void iAssertThatAmlProcessWithNameForDateInFormatYyyyMmDdHasFinishedSuccessfully(String processName) {
-        assertThat(databaseDataHandler.getStatusOfAmlOrchWithProcessNameDate(processName))
-                .isEqualTo("SUCCEEDED");
+    public void iAssertThatAmlOrchProcessWithNameForEndofdayHasFinishedSuccessfully(String processName) {
+        assertThat(databaseDataHandler.getStatusOfAmlOrchWithProcessNameAndEndofday(processName)).isEqualTo(
+                "SUCCEEDED");
+    }
+
+    @Then("I assert that AML Orch process with name {string} and date in format YYYYMMDD {string} has finished successfully")
+    public void iAssertThatAmlOrchProcessWithNameAndDateInFormatYyyyMmDdHasFinishedSuccessfully(String processName,
+                                                                                                String date) {
+        assertThat(databaseDataHandler.getStatusOfAmlOrchWithProcessNameAndDate(processName, date)).isEqualTo(
+                "SUCCEEDED");
     }
 
     @Then("I assert that there is at least one SMBD detection")

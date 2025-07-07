@@ -48,6 +48,12 @@ public class ScenarioManagerStepDefs {
         amlOperationsPage.enterValueInProcessingDate();
     }
 
+    @When("I enter date {string} in format DD-MM-YYYY into processing input field on AML Operations Page")
+    public void iEnterDateInFormatDdMmYyyyIntoProcessingInputFieldOnAmlOperationsPage(String date) {
+        amlOperationsPage = AmlOperationsPage.initAmlOperationsPage();
+        amlOperationsPage.enterDateInProcessingDate(date);
+    }
+
     @When("I click on the {string} tab on CDD Configuration Page")
     public void iClickOnTheTabOnConfigurationPage(String tabName) {
         cddConfigurationPage = CddConfigurationPage.initCddConfigurationPage();

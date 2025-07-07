@@ -6,18 +6,19 @@
 
 Feature: Test for AML detection
 
-  @AmlDetectionPrerequirements
-  Scenario: Set ready_to_output flag to W for last smbd detection
-    When I change ready_to_output flag to W for last smbd run
+  # README:
+
+  # This is a continuation of 001_AmlManual_LoadingTestDataAndValidateTheProcess.feature
+  # Checking V_SM_TRANSACTIONS table, detections, alerts
 
   Scenario Outline: Checking transactions
-    # Transactions are there, but updated_timestamp does not change
+    When I store iteration number in batch file from directory "<directory>" in scenario data container
     Then I assert that there are at least one transaction in file "AmlDetection_<fileName>.csv"
 
     Examples:
-      | fileName |
-      | positive |
-      | negative |
+      | fileName | directory |
+      | positive | MBv9-932  |
+      | negative | MBv9-932  |
 
   Scenario Outline: Checking transactions and detections for SS001 negative (OOTB customer)
     Then I assert that there is proper amount of transactions for SS001 scenario negative for ootb customer "<customerId>"
@@ -35,7 +36,6 @@ Feature: Test for AML detection
       | CUST-UNIQ-000092 |
 
   Scenario Outline: Checking detections
-    # Problematic: SS057, SS054, SS031 (P1), SS004 (N3 - N5)
     Then I check AML detections amount with file "AmlDetection_<fileName>.csv"
 
     Examples:
@@ -45,9 +45,6 @@ Feature: Test for AML detection
 
   Scenario: Checking if ready_to_output flag is set for all detections from last smbd run
     Then I assert that ready_to_output flag is set to D or N for all records in last smdb run
-
-  Scenario: Updating valid flag for alerts
-    When I update valid flag to Y for aml alerts
 
   Scenario Outline: Checking alert generation - positive
     Then I assert that alert is generated based on file "<fileName>" with positive cases
