@@ -3846,4 +3846,38 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Notification text: '" + notificationText + "' does not contain transactionId: " + txnId);
         }
     }
+
+    @When("I click the first available alert link in the {string} table")
+    public void clickFirstAvailableAlertLink(String tableId) {
+        // Get the table by ID
+        WebElement table = driver.findElement(By.id(tableId));
+        // Find the first link in the "Select Alert" column
+        // - .findElement will return the first matching link
+        // The "Select Alert" column contains an <a> element with href and title starting with "Select Alert: Select:"
+        WebElement alertLink = table.findElement(By.cssSelector("td.SELECT_ALERT a[title^='Select Alert: Select:']"));
+        // Click on the link
+        alertLink.click();
+    }
+
+    @Then("I ensure checkbox id {string} is selected")
+    public void iEnsureCheckboxIdIsSelected(String checkboxId) {
+        // If checkboxId is an XPath, extract the id
+        String id = checkboxId;
+        if (checkboxId.startsWith("//")) {
+            // Extract id from XPath string
+            Pattern p = Pattern.compile("@id='(.*?)'");
+            Matcher m = p.matcher(checkboxId);
+            if (m.find()) {
+                id = m.group(1);
+            }
+        }
+
+        // Find the actual checkbox and its label
+        WebElement checkbox = driver.findElement(By.id(id));
+        if (!checkbox.isSelected()) {
+            // Find the associated label and click it
+            WebElement label = driver.findElement(By.cssSelector("label[for='" + id + "']"));
+            label.click();
+        }
+    }
 }
