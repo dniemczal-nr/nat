@@ -26,7 +26,7 @@ Feature: [VMNRUPGRX-948] - Test Cases Summary For New Fields to be added on Sear
     Then I select key action type: "Reopen"
     And I enter value: "NAT - ABTest" to text field: "COMMENT"
     And I click button with label: "Save"
-    When I select key action type: "QA Review"
+    And I select key action type: "QA Review"
     And I click button with label: "Save"
     And I assert that Error message "CFG-10059 - There were validation errors, see below." is visible on Alert Details Page
     And I select value: "Amber" from dropdown list with name: "OUTCOME"
@@ -35,19 +35,19 @@ Feature: [VMNRUPGRX-948] - Test Cases Summary For New Fields to be added on Sear
     And I click on element with XPath: "//*[@id='VMWLM_BatchAlertDetails_Section_EimInt_v47tab']"
     Then I see text: "Y" in element with XPath: "//span[contains(@class,'fieldspan_VMWLM_AlertManagement_QAFlag')]"
     And I see text: "Amber" in element with XPath: "//span[contains(@class,'fieldspan_VMWLM_AlertManagement_QAOutcome')]"
-    And I am on Main Menu
+    When I am on Main Menu
     And I execute the following query and get an alert id
       | SELECT ALERT_IDENTIFIER FROM ALERT_HEADER WHERE WW_DOMAIN_CODE='WLM_PEP' AND WW_STATUS_ACTIVE_FLAG='Y' AND QA_FLAG ='Y' AND QA_OUTCOME='Amber' ORDER BY WW_LATEST_ACTION_TIMESTAMP DESC |
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                | value      |
       | Created Between/From | 01/01/2015 |
-      | QA Outcome           | Amber      |
-      | QA Flag              | Yes        |
       | Active/Inactive      | Active     |
       | Status               | Reopened   |
     And I click element by id: "VMWLM_AlertsSearch__VMWLM_SearchAlertWLMQAPerformedOn__FROM"
     And I click button with label: "Today"
+    And I select value: "Yes" from dropdown list with name: "QA_FLAG"
+    And I select value: "Amber" from dropdown list with name: "QA_OUTCOME"
     And I click button with label: "Search"
     Then I get table with name "WLM_AlertsSearchResults_interactiveListTable" and store in TABLE_CONTENT
     And I extract and verify the presence of values in the table
@@ -58,12 +58,12 @@ Feature: [VMNRUPGRX-948] - Test Cases Summary For New Fields to be added on Sear
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                | value      |
       | Created Between/From | 01/01/2015 |
-      | QA Outcome           | Amber      |
-      | QA Flag              | No         |
       | Active/Inactive      | Active     |
       | Status               | Reopened   |
     And I click element by id: "VMWLM_AlertsSearch__VMWLM_SearchAlertWLMQAPerformedOn__FROM"
     And I click button with label: "Today"
+    And I select value: "No" from dropdown list with name: "QA_FLAG"
+    And I select value: "Amber" from dropdown list with name: "QA_OUTCOME"
     And I click button with label: "Search"
     Then I get table with name "WLM_AlertsSearchResults_interactiveListTable" and store in TABLE_CONTENT
     And I extract and verify the absence of values in the table
@@ -71,15 +71,16 @@ Feature: [VMNRUPGRX-948] - Test Cases Summary For New Fields to be added on Sear
       | Alert ID | $alertId |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click on element with XPath: "//*[@id='VMWLM_AlertsSearch__VMWLM_SearchAlertWLMQAPerformedOn__FROM']"
-    And I select date "4" days from now for field: "VMWLM_AlertsSearch__VMWLM_SearchAlertWLMQAPerformedOn__FROM"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                | value      |
       | Created Between/From | 01/01/2015 |
-      | QA Outcome           | Amber      |
-      | QA Flag              | Yes        |
       | Active/Inactive      | Active     |
       | Status               | Reopened   |
+    And I select value: "Yes" from dropdown list with name: "QA_FLAG"
+    And I select value: "Amber" from dropdown list with name: "QA_OUTCOME"
+    And I click on element with XPath: "//*[@id='VMWLM_AlertsSearch__VMWLM_SearchAlertWLMQAPerformedOn__FROM']"
+    And I select date "4" days from now for field: "VMWLM_AlertsSearch__VMWLM_SearchAlertWLMQAPerformedOn__FROM"
+    And I click button with label: "Search"
     Then I get table with name "WLM_AlertsSearchResults_interactiveListTable" and store in TABLE_CONTENT
     And I extract and verify the absence of values in the table
       | field    | value    |

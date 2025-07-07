@@ -3905,14 +3905,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @Then("^I select date \"(\\d+)\" days from now for field: \"([^\"]*)\"$")
-    public void selectDateNDaysFromNowForField(int days, String field) {
-        LocalDate futureDate = LocalDate.now().plusDays(days);
-        String formattedDate = futureDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")); // Adjust format for your application
+    @When("^I select date \"(\\d+)\" days from now for field: \"([^\"]*)\"$")
+    public void selectDateNDaysFromNowForField(int daysFromNow, String fieldId) throws Throwable {
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        LocalDate target = LocalDate.now().plusDays(daysFromNow);
+        String formattedDate = dtf.format(target);
 
-        WebElement dateField = locateFieldByLabelOrId(field); // Implement this lookup for your AUT
-        dateField.clear();
-        dateField.sendKeys(formattedDate);
+        WebElement input = driver.findElement(By.id(fieldId));
+        input.clear();
+        input.sendKeys(formattedDate);
+
+        // Optionally verify
+        assert input.getAttribute("value").equals(formattedDate);
     }
 
     public WebElement locateFieldByLabelOrId(String field) {
@@ -3959,5 +3963,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
         m.appendTail(sb);
         return sb.toString();
+    }
+
+    @When("^I expand section with id: \"([^\"]*)\"$")
+    public void iExpandSectionWithId(String sectionId) {
+        WebElement toggle = driver.findElement(By.id(sectionId));
+        String classAttr = toggle.getAttribute("class");
+        if (!classAttr.contains("expanded")) {
+            toggle.click();
+        }
     }
 }
