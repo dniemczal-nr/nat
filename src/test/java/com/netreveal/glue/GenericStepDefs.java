@@ -2221,8 +2221,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-
-
     @When("^I click link table header with name \"([^\"]*)\" in table with id \"([^\"]*)\"$")
     public void iClickLinkTableHeaderWithNameInTableWithId(String headerName, String tableId) throws InterruptedException {
         WebElement table = driver.findElement(By.id(tableId));
