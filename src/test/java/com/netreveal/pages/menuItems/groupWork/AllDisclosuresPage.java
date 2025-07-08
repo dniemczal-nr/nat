@@ -92,6 +92,10 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
     @FindBy(xpath = "//*[contains(@id,'DEFENCE_REQUESTED')]")
     private WebElement defenceRequestedDropdown;
 
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
+            + "td[contains(@class,'ROW_LOCK')]/img)]/a)[1]")
+    private WebElement firstAvailableDisclosureName;
+
 
     public boolean checkDisclosureDetailsFields(AllDisclosuresDetails disclosureDetails) {
         boolean check = true;
@@ -289,4 +293,7 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
         }
     }
 
+    public void selectFirstAvailableCase() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableDisclosureName);
+    }
 }

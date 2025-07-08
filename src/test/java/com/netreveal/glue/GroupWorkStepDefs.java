@@ -2523,4 +2523,10 @@ public class GroupWorkStepDefs {
         allDisclosuresPage.fillAllDisclosureFields(list);
         allDisclosuresPage.clickSearch();
     }
+
+    @When("^I select the first available case on All Disclosures Page$")
+    public void iSelectTheFirstAvailableCaseOnAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.selectFirstAvailableCase();
+    }
 }
