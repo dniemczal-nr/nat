@@ -93,9 +93,16 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
     private WebElement defenceRequestedDropdown;
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
-            + "td[contains(@class,'ROW_LOCK')]/img)]/a)[1]")
+            + "td[contains(@class,' ROW_LOCK')]/img)]/a)[1]")
     private WebElement firstAvailableDisclosureName;
 
+    @FindBy(xpath = "(//td[contains(@class,'ActionCode')][not(preceding-sibling::"
+            + "td[contains(@class,' ROW_LOCK')]/img)]/a[text()='Edit'])[1]")
+    private WebElement firstAvailableDisclosureNameToEdit;
+
+    @FindBy(xpath = "(//td[contains(@class,'ViewPreview')][not(preceding-sibling::"
+            + "td[contains(@class,' ROW_LOCK')]/img)]/a[text()='View'])[1]")
+    private WebElement firstAvailableDisclosureNameToView;
 
     public boolean checkDisclosureDetailsFields(AllDisclosuresDetails disclosureDetails) {
         boolean check = true;
@@ -295,5 +302,13 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
 
     public void selectFirstAvailableCase() {
         waits.waitForElementToBeClickableAndClick(firstAvailableDisclosureName);
+    }
+
+    public void selectFirstAvailableCaseToEdit() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableDisclosureNameToEdit);
+    }
+
+    public void selectFirstAvailableCaseToView() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableDisclosureNameToView);
     }
 }
