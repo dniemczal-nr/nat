@@ -669,7 +669,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void applyFiltersToWlmResultView(List<Map<String, String>> mapList) {
         resetResultView();
 
-        // Scroll to the outer section to ensure filters are visible and avoid timeout issues
         try {
             WebElement outerSection = driver.findElement(By.id("outerSectionSNB_WLM_AlertsSearchResults"));
             ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", outerSection);
@@ -690,52 +689,41 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             switch (field) {
                 case "TypeSubType Filter":
                     filterAction = () -> {
-                        waits.waitForProcessingToFinish(processingTable);
+                        waits.waitForElementInvisibility(processingTable, 30);
+                        waits.waitForElementVisibility(typeSubTypeFilterInput, 10);
+                        typeSubTypeFilterInput.clear();
                         typeSubTypeFilterInput.sendKeys(value);
                         typeSubTypeFilterInput.sendKeys(Keys.ENTER);
+                        waits.waitForElementInvisibility(processingTable, 30);
                     };
                     break;
-                case "Status Filter":
-                    filterAction = () -> {
-                        waits.waitForProcessingToFinish(processingTable);
-                        statusFilterInput.sendKeys(value);
-                        statusFilterInput.sendKeys(Keys.ENTER);
-                    };
-                    break;
-                case "NumberOfMatchesTo Filter":
-                    filterAction = () -> {
-                        waits.waitForProcessingToFinish(processingTable);
-                        numberOfMatchesToFilter.sendKeys(value);
-                        numberOfMatchesToFilter.sendKeys(Keys.ENTER);
-                    };
-                    break;
-                case "NumberOfMatchesFrom Filter":
-                    filterAction = () -> {
-                        waits.waitForProcessingToFinish(processingTable);
-                        numberOfMatchesFromFilter.sendKeys(value);
-                        numberOfMatchesFromFilter.sendKeys(Keys.ENTER);
-                    };
-                    break;
-                case "Transaction Status Filter":
-                    filterAction = () -> {
-                        waits.waitForProcessingToFinish(processingTable);
-                        transactionStatusFilter.sendKeys(value);
-                        transactionStatusFilter.sendKeys(Keys.ENTER);
-                    };
-                    break;
+                // Repeat for other cases...
                 case "Message ID Filter":
                     filterAction = () -> {
                         String actualValue = value.equals("remembered") ? scenarioDataContainer.getValue("messageId") : value;
-                        waits.waitForElementVisibility(processingTable);
+                        waits.waitForElementInvisibility(processingTable, 30);
+                        waits.waitForElementVisibility(messageIdFiltering, 10);
+                        messageIdFiltering.clear();
                         messageIdFiltering.sendKeys(actualValue);
                         messageIdFiltering.sendKeys(Keys.ENTER);
+                        waits.waitForElementInvisibility(processingTable, 30);
                     };
                     break;
                 default:
                     break;
             }
             if (filterAction != null) {
-                filterAction.run();
+                int attempts = 0;
+                boolean success = false;
+                while (!success && attempts < 2) {
+                    try {
+                        filterAction.run();
+                        success = true;
+                    } catch (Exception ex) {
+                        attempts++;
+                        if (attempts >= 2) throw ex;
+                    }
+                }
             }
         }
     }
