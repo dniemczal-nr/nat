@@ -1,7 +1,7 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-1308 -Dheadless=false
 
 @VMNRUPGRX-1308
-@wlm_regression
+@aml_regression
 @full_regression
 
 Feature: [VMNRUPGRX-1308] - Changes required to Customer Segment mapping - Scenario Manager
