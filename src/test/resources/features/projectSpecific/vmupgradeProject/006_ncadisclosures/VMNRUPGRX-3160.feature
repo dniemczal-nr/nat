@@ -15,9 +15,9 @@ Feature: [VMNRUPGRX-3160] - In All Disclosures search screen, Type/Sub-Type fiel
     And I open menu item: "Group Work->All Disclosures"
     And I click element by id: "DISC_SearchDiscSupplementaryRegion_1"
     And I see only following values in dropdown field at "//select[@name='DOMAIN_ID']"
-    |AML - DAML|
-    |AML - Manual SAR|
-    |AML - Suspicious Activity|
+      | AML - DAML                |
+      | AML - Manual SAR          |
+      | AML - Suspicious Activity |
     And I logout
 
     Examples:

@@ -28,7 +28,7 @@ Feature: [VMNRUPGRX-3223] - Add NCA Failure and Submitted statuses to Preview
       | field             | value           |
       | Created Date From | 01/01/2015      |
       | Disclosure Type   | PoCA            |
-      | Disclosure Status | Submitted     |
+      | Disclosure Status | Submitted       |
       | Org Unit          | Virgin Money UK |
     And I select the first available case to view on All Disclosures Page
     Then I assert that I can see any element with text "Preview Report"

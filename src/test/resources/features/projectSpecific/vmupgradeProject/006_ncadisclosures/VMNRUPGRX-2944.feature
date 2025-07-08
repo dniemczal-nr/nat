@@ -62,8 +62,8 @@ Feature: [VMNRUPGRX-2944] - For Update Sar Id /Enter Moratorium Actions, when da
     And I logout
 
     Examples:
-      | user         |
-      | test_lpe_inv |
+      | user                |
+      | test_lpe_inv        |
       | test_lpe_risksysmgr |
       | test_lpe_snrinv     |
       | test_live_supr      |
