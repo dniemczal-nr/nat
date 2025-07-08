@@ -3881,7 +3881,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @Then("I click first link that contains text {string}")
+    @When("I click first link that contains text {string}")
     public void iClickFirstLinkThatContainsText(String linkText) {
         By elementXpath = By.xpath("(//a[contains(normalize-space(text()), '" + linkText + "')])[1]");
         waits.waitForElementToBeClickableAndClick(elementXpath);

@@ -23,11 +23,11 @@ Feature: [VMNRUPGRX-2944] - For Update Sar Id /Enter Moratorium Actions, when da
       | Org Unit          | Virgin Money UK |
     And I select the first available case on All Disclosures Page
     Then I assert that Case status is "Disclosure in progress" on Case Details Page
-    And I click on element with XPath: "//span[contains(@id, 'Content')]"
+    When I click on element with XPath: "//span[contains(@id, 'Content')]"
     And I click on element with XPath: "//a[contains(text(), 'Update SAR Id')]"
     Then I assert that I can see any element with text "Acknowledge Disclosure"
-    Then I check field format by xpath: "//input[@name='DAML_DUE_DATE']" with expected format: "Date format"
-    And I click button with label: "Cancel"
+    And I check field format by xpath: "//input[@name='DAML_DUE_DATE']" with expected format: "Date format"
+    When I click button with label: "Cancel"
     # Status DAML Declined
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
@@ -39,11 +39,11 @@ Feature: [VMNRUPGRX-2944] - For Update Sar Id /Enter Moratorium Actions, when da
       | Org Unit          | Virgin Money UK |
     And I select the first available case on All Disclosures Page
     Then I assert that Case status is "DAML Declined" on Case Details Page
-    And I click on element with XPath: "//span[contains(@id, 'Content')]"
+    When I click on element with XPath: "//span[contains(@id, 'Content')]"
     And I click on element with XPath: "//a[contains(text(), 'Enter Moratorium Period')]"
     Then I assert that I can see any element with text "Entering Moratorium"
-    Then I check field format by xpath: "//input[@name='MORATORIUM_DUE_DATE']" with expected format: "Date format"
-    And I click button with label: "Cancel"
+    And I check field format by xpath: "//input[@name='MORATORIUM_DUE_DATE']" with expected format: "Date format"
+    When I click button with label: "Cancel"
     # Status Moratorium
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
@@ -55,10 +55,10 @@ Feature: [VMNRUPGRX-2944] - For Update Sar Id /Enter Moratorium Actions, when da
       | Org Unit          | Virgin Money UK |
     And I select the first available case on All Disclosures Page
     Then I assert that Case status is "Moratorium" on Case Details Page
-    And I click on element with XPath: "//span[contains(@id, 'Content')]"
+    When I click on element with XPath: "//span[contains(@id, 'Content')]"
     And I click on element with XPath: "//a[contains(text(), 'Update Moratorium Response')]"
     Then I assert that I can see any element with text "Update Moratorium Response"
-    Then I check field format by xpath: "//span[contains(@class,'Moratorium_Date')]//span[contains(@class,'ab-value')]" with expected format: "Date format"
+    And I check field format by xpath: "//span[contains(@class,'Moratorium_Date')]//span[contains(@class,'ab-value')]" with expected format: "Date format"
     And I click button with label: "Cancel"
     And I logout
 
