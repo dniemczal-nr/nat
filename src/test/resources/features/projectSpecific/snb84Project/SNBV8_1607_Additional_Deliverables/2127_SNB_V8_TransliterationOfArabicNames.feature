@@ -30,7 +30,7 @@ Feature: SNBV8-2127 - Transliteration of all screening fields
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I see value: "<cust_name>" in text field with class: "CUST_NAME"
+    Then I see value: "<cust_name>" in text field with class: "CUST_NAME"
     When I click element by id: "EIM_SubjectDetAlertsHeadAlertstab"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I am on WLM Alert Details Page
@@ -46,7 +46,7 @@ Feature: SNBV8-2127 - Transliteration of all screening fields
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I see value: "<cust_name>" in text field with class: "CUST_NAME"
+    Then I see value: "<cust_name>" in text field with class: "CUST_NAME"
     When I click element by id: "EIM_SubjectDetAlertsHeadAlertstab"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I am on WLM Alert Details Page
@@ -62,7 +62,7 @@ Feature: SNBV8-2127 - Transliteration of all screening fields
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I see value: "<cust_name>" in text field with class: "CUST_NAME"
+    Then I see value: "<cust_name>" in text field with class: "CUST_NAME"
     When I click element by id: "EIM_SubjectDetAlertsHeadAlertstab"
     Then I do not see any value in section id: "EIM_CustomerAlerts_AllAlerts"
 
@@ -77,7 +77,7 @@ Feature: SNBV8-2127 - Transliteration of all screening fields
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I see value: "<cust_name>" in text field with class: "CUST_NAME"
+    Then I see value: "<cust_name>" in text field with class: "CUST_NAME"
     When I click element by id: "EIM_SubjectDetAlertsHeadAlertstab"
     Then I do not see any value in section id: "EIM_CustomerAlerts_AllAlerts"
 
@@ -92,7 +92,7 @@ Feature: SNBV8-2127 - Transliteration of all screening fields
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I see value: "<cust_name>" in text field with class: "CUST_NAME"
+    Then I see value: "<cust_name>" in text field with class: "CUST_NAME"
     When I click element by id: "EIM_SubjectDetAlertsHeadAlertstab"
     Then I do not see any value in section id: "EIM_CustomerAlerts_AllAlerts"
 
@@ -107,7 +107,7 @@ Feature: SNBV8-2127 - Transliteration of all screening fields
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I see value: "<cust_name>" in text field with class: "CUST_NAME"
+    Then I see value: "<cust_name>" in text field with class: "CUST_NAME"
     When I click element by id: "EIM_SubjectDetAlertsHeadAlertstab"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I am on WLM Alert Details Page
