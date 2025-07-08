@@ -25,7 +25,6 @@ Feature: [VMNRUPGRX-2502] - In Contributing transaction section Transaction id a
     And I assert that Key Action "Create NCA Disclosure" is present on Alert Details Page
 
     Examples:
-
       | user                |
       | test_lpe_inv        |
       | test_lpe_mgr        |
