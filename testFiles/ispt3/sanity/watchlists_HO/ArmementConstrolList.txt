@@ -204,3 +204,4 @@ ID|S-NDG|CLONE|NDG|INTESTAZIONE PF|DENOMINAZIONE PG|INDIRIZZO|CAP|CITTA|PROVINCI
 303|||||address_line|||||||||||
 304||||||||||||||||iban
 305|||||debtor_proxy_agent_account_name|||||||||||
+306|||||related_party_debtor_acc_name|||||||||||

@@ -181,3 +181,5 @@ ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|
 280||Y||debtor_proxy_agent_account_name|||||||||||||||||||||||||||||||||
 281||Y||additional_entry_information|||||||||||||||||||||||||||||||||
 282||Y||instruction_information|||||||||||||||||||||||||||||||||
+283||Y|||||instruction_information||||||||||||||||||||||||||||||
+284||Y||related_party_debtor_acc_name|||||||||||||||||||||||||||||||||

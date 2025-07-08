@@ -179,3 +179,4 @@ ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|
 278||Y|||||province_of_birth||||||||||||||||||||||||||||||
 279||Y||||||||||||||||||||||||||||||||||LEI|
 280||Y||debtor_proxy_agent_account_name|||||||||||||||||||||||||||||||||
+281||Y||related_party_debtor_acc_name|||||||||||||||||||||||||||||||||
