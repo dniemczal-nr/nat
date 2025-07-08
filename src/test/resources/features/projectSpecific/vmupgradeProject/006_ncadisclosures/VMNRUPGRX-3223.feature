@@ -4,7 +4,6 @@
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-3223] - Add NCA Failure and Submitted statuses to Preview
 
   Background:
