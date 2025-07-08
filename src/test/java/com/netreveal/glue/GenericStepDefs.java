@@ -24,8 +24,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.concurrent.TimeUnit;
@@ -2707,8 +2705,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
             boolean allMatch = true;
             for (Map<String, String> fieldValue : fieldValues) {
-                String rawValue = fieldValue.get("value");
-                String value = substituteVariables(rawValue, scenarioDataContainer); // <-- VARIABLE RESOLVE
+                String value = fieldValue.get("value");
                 boolean foundInRow = false;
 
                 for (String part : parts) {
@@ -2749,8 +2746,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
             boolean allMatch = true;
             for (Map<String, String> fieldValue : fieldValues) {
-                String rawValue = fieldValue.get("value");
-                String value = substituteVariables(rawValue, scenarioDataContainer); // <-- VARIABLE RESOLVE
+                String value = fieldValue.get("value");
                 boolean foundInRow = false;
 
                 for (String part : parts) {
@@ -3851,126 +3847,37 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @Then("^I see only the following value-label pairs in dropdown field$")
-    public void iSeeOnlyTheFollowingValueLabelPairsInDropdownField(List<Map<String, String>> valueList) {
-        if (valueList.isEmpty()) {
-            throw new IllegalArgumentException("The value list can't be empty.");
-        }
-        String dropdownFieldName = valueList.get(0).get("DROPDOWN FIELD NAME");
-        WebElement dropdownField = driver.findElement(By.name(dropdownFieldName));
-        Select select = new Select(dropdownField);
-
-        // Build expected pairs of (value, label)
-        List<Map.Entry<String, String>> expectedOptions = new ArrayList<>();
-        for (Map<String, String> row : valueList) {
-            expectedOptions.add(Map.entry(row.get("VALUE"), row.get("LABEL")));
-        }
-
-        // Get actual pairs of (value, label) from DOM, skip empty entries
-        List<Map.Entry<String, String>> actualOptions = new ArrayList<>();
-        for (WebElement option : select.getOptions()) {
-            String v = option.getAttribute("value");
-            String t = option.getText().trim();
-            if (v == null || v.isEmpty()) {
-                continue;
-            }
-            actualOptions.add(Map.entry(v, t));
-        }
-
-        // Check size
-        if (actualOptions.size() != expectedOptions.size()) {
-            throw new AssertionError(
-                    "Dropdown contains " + actualOptions.size()
-                            + " non-empty options, but expected " + expectedOptions.size());
-        }
-
-        // Now check for each expected (value, label) that it exists in actual
-        for (Map.Entry<String, String> expected : expectedOptions) {
-            boolean found = false;
-            for (Map.Entry<String, String> actual : actualOptions) {
-                if (expected.getKey().equals(actual.getKey())
-                        && expected.getValue().equals(actual.getValue())) {
-                    found = true;
-                    break;
-                }
-            }
-            if (!found) {
-                throw new AssertionError(
-                        "Dropdown is missing option with value='"
-                                + expected.getKey()
-                                + "' and label='"
-                                + expected.getValue()
-                                + "'");
-            }
-        }
+    @When("I click the first available alert link in the {string} table")
+    public void clickFirstAvailableAlertLink(String tableId) {
+        // Get the table by ID
+        WebElement table = driver.findElement(By.id(tableId));
+        // Find the first link in the "Select Alert" column
+        // - .findElement will return the first matching link
+        // The "Select Alert" column contains an <a> element with href and title starting with "Select Alert: Select:"
+        WebElement alertLink = table.findElement(By.cssSelector("td.SELECT_ALERT a[title^='Select Alert: Select:']"));
+        // Click on the link
+        alertLink.click();
     }
 
-    @When("^I select date \"(\\d+)\" days from now for field: \"([^\"]*)\"$")
-    public void selectDateNDaysFromNowForField(int daysFromNow, String fieldId) throws Throwable {
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        LocalDate target = LocalDate.now().plusDays(daysFromNow);
-        String formattedDate = dtf.format(target);
-
-        WebElement input = driver.findElement(By.id(fieldId));
-        input.clear();
-        input.sendKeys(formattedDate);
-
-        // Optionally verify
-        assert input.getAttribute("value").equals(formattedDate);
-    }
-
-    public WebElement locateFieldByLabelOrId(String field) {
-        List<WebElement> labels = driver.findElements(By.xpath("//label[normalize-space(text())='" + field + "']"));
-        if (!labels.isEmpty()) {
-            String forAttr = labels.get(0).getAttribute("for");
-            if (forAttr != null && !forAttr.isEmpty()) {
-                return driver.findElement(By.id(forAttr));
+    @Then("I ensure checkbox id {string} is selected")
+    public void iEnsureCheckboxIdIsSelected(String checkboxId) {
+        // If checkboxId is an XPath, extract the id
+        String id = checkboxId;
+        if (checkboxId.startsWith("//")) {
+            // Extract id from XPath string
+            Pattern p = Pattern.compile("@id='(.*?)'");
+            Matcher m = p.matcher(checkboxId);
+            if (m.find()) {
+                id = m.group(1);
             }
         }
-        List<WebElement> fields = driver.findElements(By.name(field));
-        if (!fields.isEmpty()) {
-            return fields.get(0);
-        }
-        fields = driver.findElements(By.id(field));
-        if (!fields.isEmpty()) {
-            return fields.get(0);
-        }
-        throw new NoSuchElementException("Field '" + field + "' not found by label, name, or id.");
-    }
 
-    @Then("^I see text: \"([^\"]*)\" in element with XPath: \"([^\"]*)\"$")
-    public void iSeeTextInElementWithXPath(String text, String xpath) {
-        WebElement el = driver.findElement(By.xpath(xpath));
-        String actualText = el.getText().trim();
-        assertEquals(text, actualText);
-    }
-
-    private String substituteVariables(String input, ScenarioDataContainer scenarioDataContainer) {
-        if (input == null) {
-            return null;
-        }
-        Pattern p = Pattern.compile("\\{(\\w+)}|\\$(\\w+)");
-        Matcher m = p.matcher(input);
-        StringBuffer sb = new StringBuffer();
-        while (m.find()) {
-            String key = m.group(1) != null ? m.group(1) : m.group(2);
-            String value = scenarioDataContainer.getValue(key);
-            if (value != null) {
-                m.appendReplacement(sb, Matcher.quoteReplacement(value));
-            } else {
-                m.appendReplacement(sb, m.group(0));
-            }
-        }
-        m.appendTail(sb);
-        return sb.toString();
-    }
-
-    @When("^I expand section with id: \"([^\"]*)\"$")
-    public void iExpandSectionWithId(String sectionId) {
-        WebElement toggle = driver.findElement(By.id(sectionId));
-        String classAttr = toggle.getAttribute("class");
-        if (!classAttr.contains("expanded")) {
-            toggle.click();
+        // Find the actual checkbox and its label
+        WebElement checkbox = driver.findElement(By.id(id));
+        if (!checkbox.isSelected()) {
+            // Find the associated label and click it
+            WebElement label = driver.findElement(By.cssSelector("label[for='" + id + "']"));
+            label.click();
         }
     }
 }
