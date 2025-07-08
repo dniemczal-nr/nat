@@ -92,7 +92,6 @@ Feature: [VMNRUPGRX-941] - Test Cases Summary For New Fields to be added on Sear
     Then I assert that I can see any element with text "Alerted Account ID"
 
     Examples:
-
       | user                |
       | test_lpe_inv        |
       | test_lpe_mgr        |
