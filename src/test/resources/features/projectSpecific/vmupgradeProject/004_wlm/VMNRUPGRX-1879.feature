@@ -56,13 +56,13 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     Then I assert there is no row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
 
     Examples:
-      | user               |
-      | test_lpe_inv       |
-      | test_lpe_mgr       |
-      | test_lpe_risksymgr |
-      | test_lpe_fraudtech |
-      | test_lpe_supr      |
-      | test_lpe_snrinv    |
+      | user                |
+      | test_lpe_inv        |
+      | test_lpe_mgr        |
+      | test_lpe_risksysmgr |
+      | test_lpe_fraudtech  |
+      | test_lpe_supr       |
+      | test_lpe_snrinv     |
 
   Scenario Outline: Verify Open WLM Alert Flag is changing while customer has not active WLM Alerts - True - Inside PEP Policy
     When I log into NetReveal as "<user>"
@@ -97,13 +97,13 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     Then I assert there is a row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
 
     Examples:
-      | user               |
-      | test_lpe_inv       |
-      | test_lpe_mgr       |
-      | test_lpe_risksymgr |
-      | test_lpe_fraudtech |
-      | test_lpe_supr      |
-      | test_lpe_snrinv    |
+      | user                |
+      | test_lpe_inv        |
+      | test_lpe_mgr        |
+      | test_lpe_risksysmgr |
+      | test_lpe_fraudtech  |
+      | test_lpe_supr       |
+      | test_lpe_snrinv     |
 
   Scenario Outline: Verify Open WLM Alert Flag is not changing while customer still has active WLM Alerts - True - Outside PEP Policy
     When I log into NetReveal as "<user>"
@@ -153,13 +153,13 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     Then I assert there is no row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
 
     Examples:
-      | user               |
-      | test_lpe_inv       |
-      | test_lpe_mgr       |
-      | test_lpe_risksymgr |
-      | test_lpe_fraudtech |
-      | test_lpe_supr      |
-      | test_lpe_snrinv    |
+      | user                |
+      | test_lpe_inv        |
+      | test_lpe_mgr        |
+      | test_lpe_risksysmgr |
+      | test_lpe_fraudtech  |
+      | test_lpe_supr       |
+      | test_lpe_snrinv     |
 
   Scenario Outline: Verify Open WLM Alert Flag is changing while customer has not active WLM Alerts - True - Outside PEP Policy
     When I log into NetReveal as "<user>"
@@ -194,13 +194,13 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     Then I assert there is a row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
 
     Examples:
-      | user               |
-      | test_lpe_inv       |
-      | test_lpe_mgr       |
-      | test_lpe_risksymgr |
-      | test_lpe_fraudtech |
-      | test_lpe_supr      |
-      | test_lpe_snrinv    |
+      | user                |
+      | test_lpe_inv        |
+      | test_lpe_mgr        |
+      | test_lpe_risksysmgr |
+      | test_lpe_fraudtech  |
+      | test_lpe_supr       |
+      | test_lpe_snrinv     |
 
   Scenario Outline: Verify Open WLM Alert Flag is not changing while customer still has active WLM Alerts - True - OWL
     When I log into NetReveal as "<user>"
@@ -249,13 +249,13 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     Then I assert there is no row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
 
     Examples:
-      | user               |
-      | test_lpe_inv       |
-      | test_lpe_mgr       |
-      | test_lpe_risksymgr |
-      | test_lpe_fraudtech |
-      | test_lpe_supr      |
-      | test_lpe_snrinv    |
+      | user                |
+      | test_lpe_inv        |
+      | test_lpe_mgr        |
+      | test_lpe_risksysmgr |
+      | test_lpe_fraudtech  |
+      | test_lpe_supr       |
+      | test_lpe_snrinv     |
 
   Scenario Outline: Verify Open WLM Alert Flag is changing while customer has not active WLM Alerts - True - OWL
     When I log into NetReveal as "<user>"
@@ -290,13 +290,13 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     Then I assert there is a row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
 
     Examples:
-      | user               |
-      | test_lpe_inv       |
-      | test_lpe_mgr       |
-      | test_lpe_risksymgr |
-      | test_lpe_fraudtech |
-      | test_lpe_supr      |
-      | test_lpe_snrinv    |
+      | user                |
+      | test_lpe_inv        |
+      | test_lpe_mgr        |
+      | test_lpe_risksysmgr |
+      | test_lpe_fraudtech  |
+      | test_lpe_supr       |
+      | test_lpe_snrinv     |
 
   Scenario Outline: Verify Open WLM Alert Flag is not changing while customer still has active WLM Alerts - True - Sanction
     When I log into NetReveal as "<user>"
@@ -345,13 +345,13 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     Then I assert there is no row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
 
     Examples:
-      | user               |
-      | test_lpe_inv       |
-      | test_lpe_mgr       |
-      | test_lpe_risksymgr |
-      | test_lpe_fraudtech |
-      | test_lpe_supr      |
-      | test_lpe_snrinv    |
+      | user                |
+      | test_lpe_inv        |
+      | test_lpe_mgr        |
+      | test_lpe_risksysmgr |
+      | test_lpe_fraudtech  |
+      | test_lpe_supr       |
+      | test_lpe_snrinv     |
 
   Scenario Outline: Verify Open WLM Alert Flag is changing while customer has not active WLM Alerts - True - Sanction
     When I log into NetReveal as "<user>"
@@ -386,10 +386,10 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     Then I assert there is a row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
 
     Examples:
-      | user               |
-      | test_lpe_inv       |
-      | test_lpe_mgr       |
-      | test_lpe_risksymgr |
-      | test_lpe_fraudtech |
-      | test_lpe_supr      |
-      | test_lpe_snrinv    |
+      | user                |
+      | test_lpe_inv        |
+      | test_lpe_mgr        |
+      | test_lpe_risksysmgr |
+      | test_lpe_fraudtech  |
+      | test_lpe_supr       |
+      | test_lpe_snrinv     |
