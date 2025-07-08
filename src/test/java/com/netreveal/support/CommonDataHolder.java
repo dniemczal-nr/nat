@@ -216,6 +216,7 @@ public class CommonDataHolder {
     }
 
     public String getCurrentAlertId() {
+        logger.info("Fetching current alert id as: %s".formatted(currentAlertId));
         return currentAlertId;
     }
 

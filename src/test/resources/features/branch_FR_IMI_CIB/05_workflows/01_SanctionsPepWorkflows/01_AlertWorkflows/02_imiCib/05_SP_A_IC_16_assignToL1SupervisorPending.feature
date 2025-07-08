@@ -21,16 +21,16 @@ Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 third user on a Pending S&
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "Assign to L1 third user"
-    And I fill the comment, reason and hit save on "To be reviewed by third user" and Comment screen
+    And I select key action type: "Assign to L1 Third User"
+    And I fill the comment, reason and hit save on "To be reviewed by Third User" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<user>"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "To be reviewed by third user" is present on Alert Audit Log page
-    And I assert that following action: "Assign to L1 third user" is present on Alert Audit Log page
+    And I assert that following reason: "To be reviewed by Third User" is present on Alert Audit Log page
+    And I assert that following action: "Assign to L1 Third User" is present on Alert Audit Log page
 
     Examples:
       | user                            |

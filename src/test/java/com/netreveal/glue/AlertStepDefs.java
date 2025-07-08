@@ -498,7 +498,7 @@ public class AlertStepDefs {
         var commonDataHolder = CommonDataHolder.getInstance();
         var page = AlertDetailsManualPage.initAlertDetailsManualPage();
         page.clickOnAlertManagementTabPage();
-        commonDataHolder.setFirstAlertId(page.getAlertIdFromAlertManagement());
+        commonDataHolder.setCurrentAlertId(page.getAlertIdFromAlertManagement());
     }
     
     @Then("I assert that the alert changed")

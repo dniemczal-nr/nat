@@ -69,6 +69,7 @@ public class OutcomePage extends CommonNetRevealPage<OutcomePage> {
 
     public OutcomePage selectOutcomeByText(String toSelect) {
         areaOutcome.click();
+        areaOutcomeWritable.clear();
         areaOutcomeWritable.sendKeys(toSelect);
         firstOption.click();
         return this;

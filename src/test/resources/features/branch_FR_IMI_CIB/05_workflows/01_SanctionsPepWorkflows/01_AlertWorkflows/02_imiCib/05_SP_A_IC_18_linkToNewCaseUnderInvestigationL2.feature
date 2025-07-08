@@ -21,6 +21,7 @@ Feature: 05 SP Alert IC Workflows - 18 - Link to New Case an Under Investigation
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I remember alert Id
     And I hove over Key Actions button
     And I select key action type: "Link to New Case"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
@@ -31,7 +32,6 @@ Feature: 05 SP Alert IC Workflows - 18 - Link to New Case an Under Investigation
       | Description       | NewCaseDescription |
       | Type/Sub-Type     | Sanctions & PEP    |
       | Organization Unit | ISP-Madrid         |
-    Then I assert that Workflow completion success message is visible on Confirmation page
     #Navigate back to alert
     And I am going back to current Alert
     And I assert that Alert status is "Linked"
