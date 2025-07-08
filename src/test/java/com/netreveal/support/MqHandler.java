@@ -43,6 +43,29 @@ public class MqHandler {
         connection.close();
     }
 
+    public void sendMessages(java.util.List<String> messages) throws javax.jms.JMSException {
+        MQConnectionFactory connectionFactory = new MQConnectionFactory();
+        connectionFactory.setHostName(hostname);
+        connectionFactory.setPort(port);
+        connectionFactory.setChannel(channel);
+        connectionFactory.setQueueManager(queueManager);
+        connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+
+        Connection connection = connectionFactory.createConnection(userId, userPwd);
+        Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+        MessageProducer mProducer = session.createProducer(session.createQueue(queueName));
+        try {
+            for (String message : messages) {
+                TextMessage textMessage = session.createTextMessage(message);
+                mProducer.send(textMessage);
+            }
+        } finally {
+            mProducer.close();
+            session.close();
+            connection.close();
+        }
+    }
+
     public String getLatestMessageContaining(String queueName, String contained) throws JMSException {
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
         connectionFactory.setHostName(hostname);

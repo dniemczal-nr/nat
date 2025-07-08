@@ -219,6 +219,29 @@ public class RealtimeStepDefs {
         }
     }
 
+    @When("^I send the prepared WLM TF messages for IMI CIB on queue \"(.*)\"$")
+    public void iSendAllPreparedWlmTFMessagesForImicibOnQueue(String queue) {
+        // Fetch from CommonDataHolder if not set locally
+        if (message == null) {
+            message = CommonDataHolder.getInstance().getWlmTfRawMessage();
+        }
+        if (message == null) {
+            throw new IllegalStateException("No message prepared. Please prepare a WLM TF message before sending.");
+        }
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, queue, userId, userPwd);
+        java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("<Message>.*?</Message>", java.util.regex.Pattern.DOTALL);
+        java.util.regex.Matcher matcher = pattern.matcher(message);
+        java.util.List<String> messages = new java.util.ArrayList<>();
+        while (matcher.find()) {
+            messages.add(matcher.group());
+        }
+        try {
+            mqHandler.sendMessages(messages);
+        } catch (javax.jms.JMSException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     @When("^I save the WLM TF response on queue \"(.*)\"$")
     public void iSaveTheWlmTfResponseOnQueue(String arg0) {
         outputQueue = arg0;
