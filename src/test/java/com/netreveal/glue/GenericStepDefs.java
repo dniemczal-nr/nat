@@ -1674,24 +1674,58 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I see following values in fields$")
     public void iSeeFollowingValuesInFields(List<Map<String, String>> valueList) {
         for (Map<String, String> valueRow : valueList) {
-            String expectedValue = valueRow.get("VALUE");
             String fieldName = valueRow.get("FIELD NAME");
-            assertVisibleFieldValueEquals(expectedValue, fieldName);
+            String expectedValue = valueRow.get("VALUE");
+            Utils.assertVisibleFieldValueEquals(driver, fieldName,expectedValue);
         }
     }
 
-    private void assertVisibleFieldValueEquals(String expectedValue, String fieldName) {
-        String inputXpath = "//input[@name='" + fieldName + "']";
-        WebElement input = driver.findElement(By.xpath(inputXpath));
-        WebElement container = input.findElement(By.xpath("./ancestor::span[contains(@class, 'pairRight')]"));
-        WebElement valueSpan = container.findElement(By.xpath(".//span[contains(@class,'ab-value')]"));
-        assertThat(valueSpan.getText()).contains(expectedValue);
+    private WebElement getSectionByNameUseMap(String sectionName) {
+        Map<String, String> sectionMap = new HashMap<>();
+        sectionMap.put("Alert Details", "SNB_EIM_HistWLMAlertDetails_BatchAlertDetails");
+        // Add more: sectionMap.put("Other Section Name", "sectionDivIdHere");
+        String sectionId = sectionMap.get(sectionName);
+        if (sectionId == null) {
+            return null;
+        }
+        try {
+            return driver.findElement(By.id(sectionId));
+        } catch (NoSuchElementException ex) {
+            return null;
+        }
+    }
+
+    @Then("^I see following values in fields in section with name$")
+    public void iSeeFollowingValuesInFieldInSectionWithGivenName(List<Map<String, String>> valueList) throws Throwable {
+        for (Map<String, String> row : valueList) {
+            String sectionName = row.get("SECTION NAME");
+            String fieldName = row.get("FIELD NAME");
+            String expectedValue = row.get("VALUE");
+            WebElement section = getSectionByNameUseMap(sectionName);
+            if (section == null) {
+                throw new AssertionError("Section '" + sectionName + "' not found!");
+            }
+            List<WebElement> inputs = section.findElements(By.xpath(".//input[@name='" + fieldName + "']"));
+            if (inputs.isEmpty()) {
+                throw new AssertionError("Field '" + fieldName + "' not found in section '" + sectionName + "'!");
+            }
+            String actualValue = inputs.get(0).getAttribute("value");
+            if (!expectedValue.equals(actualValue)) {
+                throw new AssertionError(
+                        "Expected value '" + expectedValue + "' for field '" + fieldName
+                                + "' in section '" + sectionName + "', but found '" + actualValue + "'.");
+            }
+        }
     }
 
     @Then("^I see following values in field in section with given name$")
     public void iSeeFollowingValuesInFieldInSectioName(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
             try {
+                String xpath = String.format(utils.getLocatorPropValue("XPATH_SECTION"));
+                waits.waitForElementVisibility(By.xpath(xpath));
+                iWaitForProcessingEnd();
+
                 iClickOnTabWithLabel(valueRow.get("SECTION NAME"));
                 iSeeValueInFieldWithLabelInSection(valueRow.get("VALUE"), valueRow.get("FIELD NAME"),
                         valueRow.get("SECTION NAME"));
@@ -2220,8 +2254,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new RuntimeException(e);
         }
     }
-
-
 
     @When("^I click link table header with name \"([^\"]*)\" in table with id \"([^\"]*)\"$")
     public void iClickLinkTableHeaderWithNameInTableWithId(String headerName, String tableId) throws InterruptedException {
