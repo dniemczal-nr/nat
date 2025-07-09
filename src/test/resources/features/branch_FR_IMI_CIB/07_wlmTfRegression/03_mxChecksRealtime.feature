@@ -8,6 +8,7 @@ Feature: 07 WLM TF - 03 -
   @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group1
   @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group2
   @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group3
+  @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group4
   Scenario: I clear the output message queue
     When I clear the message queue "QLTNNF0.DATAGRAM.GWO.ISOBOUI1"
 
@@ -3469,19 +3470,19 @@ Feature: 07 WLM TF - 03 -
       | 3498          | testFiles/mxMessagesCheck/3498.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 3499          | testFiles/mxMessagesCheck/3499.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
 
- @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group1
- @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group2
- @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group3
- @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group4
- Scenario: Generate test results report
-   Given all test results are available in output files
-   When I read all test results from "testFiles/mxMessagesCheck/*.out"
-   And I read test configurations from "msgGenerationTemplate.csv"
-   Then I generate a CSV report with columns:
-     | Test ID      |
-     | Message Type |
-     | Field Name   |
-     | Check Name   |
-     | Status       |
-     | Alert ID     |
-     | Timestamp    |
+  @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group1
+  @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group2
+  @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group3
+  @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group4
+  Scenario: Generate test results report
+    Given all test results are available in output files
+    When I read all test results from "testFiles/mxMessagesCheck/*.out"
+    And I read test configurations from "msgGenerationTemplate.csv"
+    Then I generate a CSV report with columns:
+      | Test ID      |
+      | Message Type |
+      | Field Name   |
+      | Check Name   |
+      | Status       |
+      | Alert ID     |
+      | Timestamp    |
