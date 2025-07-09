@@ -4053,7 +4053,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 isFormatCorrect = fieldValue != null && (
                         fieldValue.matches("\\d{2}/\\d{2}/\\d{4}")
                                 || fieldValue.matches("\\d{4}-\\d{2}-\\d{2}")
-                        );
+                );
                 break;
             case "number":
             case "numeric":
@@ -4067,5 +4067,44 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
 
         assertTrue("Field value does not match expected format (" + expectedFormat + "): " + fieldValue, isFormatCorrect);
+    }
+
+    @When("^I enter a valid unique SAR ID into the field with id \"([^\"]*)\"$")
+    public void enterRandomUniqueSarId(String fieldId) {
+        String sarId = generateRandomSarId(generatedSarIds);
+        WebElement field = driver.findElement(By.id(fieldId));
+        field.clear();
+        field.sendKeys(sarId);
+        System.out.println("Generated SAR ID: " + sarId);
+    }
+
+    private Set<String> generatedSarIds = new HashSet<>();
+
+    private String generateRandomSarId(Set<String> existingSarIds) {
+        Random rnd = new Random();
+        String sarId;
+        do {
+            int len = 6 + rnd.nextInt(7); // 6-12 digits
+            StringBuilder sb = new StringBuilder();
+            sb.append(1 + rnd.nextInt(9));
+            for (int i = 1; i < len; i++) {
+                sb.append(rnd.nextInt(10));
+            }
+            sarId = sb.toString();
+        }
+        while (existingSarIds.contains(sarId));
+        existingSarIds.add(sarId);
+        return sarId;
+    }
+
+    @When("^I remember Alert Identifier from first row in Current Alerts tab on Case Details Page$")
+    public void rememberFirstAlertIdInCurrentAlertsTab() {
+        By alertIdXpath = By.xpath(
+                "//table[@id='EIM_CaseEntitiesAlerts_interactiveListTable']/tbody/tr[1]/td[contains(@class,'ALERT_IDENTIFIER')]/a"
+        );
+        WebElement alertIdLink = driver.findElement(alertIdXpath);
+        String alertId = alertIdLink.getText();
+        scenarioDataContainer.putValue("alertId", alertId);
+        System.out.println("Remembered alertId: " + alertId);
     }
 }
