@@ -46,6 +46,7 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
+import static com.google.common.truth.Truth.assertThat;
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
@@ -938,4 +939,13 @@ public class Utils extends BasePage<Utils> {
         }
         return result;
     }
+
+    public static void assertVisibleFieldValueEquals(WebDriver driver, String fieldName, String expectedValue) {
+        String inputXpath = "//input[@name='" + fieldName + "']";
+        WebElement input = driver.findElement(By.xpath(inputXpath));
+        WebElement container = input.findElement(By.xpath("./ancestor::span[contains(@class, 'pairRight')]"));
+        WebElement valueSpan = container.findElement(By.xpath(".//span[contains(@class,'ab-value')]"));
+        assertThat(valueSpan.getText()).contains(expectedValue);
+    }
+
 }
