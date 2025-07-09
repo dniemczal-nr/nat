@@ -30,6 +30,16 @@ public class SvnStepDefs {
                 Config.getSvnRealTimeTestMessagesDirectory(), fileName
         );
         System.out.println("Prepared WLM TF Message: " + message);
+    }
+
+
+    @When("^I prepare a raw WLM TF messages from SVN file \"(.*)\"$")
+    public void iPrepareRawAWlmTfMessagesFromSvn(String fileName) {
+        // Fetch file content directly from SVN using the configured path
+        message = svnClient.getFileContentFromSvnRepository(
+                Config.getSvnRealTimeTestMessagesDirectory(), fileName
+        );
+        System.out.println("Prepared WLM TF Message: " + message);
 
         // Split into individual <Message> blocks
         java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("<Message>.*?</Message>", java.util.regex.Pattern.DOTALL | java.util.regex.Pattern.CASE_INSENSITIVE);
