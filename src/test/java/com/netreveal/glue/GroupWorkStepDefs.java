@@ -25,6 +25,7 @@ public class GroupWorkStepDefs {
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private AllScreeningBatchesPage allScreeningBatchesPagePage;
+    private AllDisclosuresPage allDisclosuresPage;
     private CaseDetailsPage caseDetailsPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
@@ -2513,5 +2514,31 @@ public class GroupWorkStepDefs {
         allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
         assertThat(allScreeningBatchesPagePage.checkBatchAlertDetailsFields(
                 simpleSupport.getBatchAlertDetails())).isTrue();
+    }
+
+    @When("^I am providing and submitting a search criteria on All Disclosures:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnAllDisclosures(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.fillAllDisclosureFields(list);
+        allDisclosuresPage.clickSearch();
+    }
+
+    @When("^I select the first available case on All Disclosures Page$")
+    public void iSelectTheFirstAvailableCaseOnAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.selectFirstAvailableCase();
+    }
+
+    @When("^I select the first available case to edit on All Disclosures Page$")
+    public void iSelectTheFirstAvailableCaseToEditOnAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.selectFirstAvailableCaseToEdit();
+    }
+
+    @When("^I select the first available case to view on All Disclosures Page$")
+    public void iSelectTheFirstAvailableCaseToViewOnAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.selectFirstAvailableCaseToView();
     }
 }

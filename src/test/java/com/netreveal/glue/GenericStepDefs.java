@@ -4007,4 +4007,65 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             toggle.click();
         }
     }
+
+    @When("I click first link that contains text {string}")
+    public void iClickFirstLinkThatContainsText(String linkText) {
+        By elementXpath = By.xpath("(//a[contains(normalize-space(text()), '" + linkText + "')])[1]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @Then("^I see only following values in dropdown field at \"([^\"]*)\"$")
+    public void iSeeOnlyFollowingValuesInDropdownFieldAt(String dropdownXpath, List<String> values) throws Throwable {
+        WebElement dropdownField = driver.findElement(By.xpath(dropdownXpath));
+        Select selectField = new Select(dropdownField);
+        List<WebElement> allOptions = selectField.getOptions();
+        List<String> actualValues = allOptions.stream()
+                .map(e -> e.getText().trim())
+                .filter(t -> !t.isEmpty())
+                .collect(Collectors.toList());
+        if (!(actualValues.containsAll(values) && values.containsAll(actualValues))) {
+            throw new AssertionError("All and only the expected values are not present in the dropdown.\nExpected: "
+                    + values + "\nActual: " + actualValues);
+        }
+    }
+
+    @Then("I check field format by xpath: {string} with expected format: {string}")
+    public void checkFieldFormatByXpath(String xpath, String expectedFormat) {
+        waits.waitForElementVisibility(By.xpath(xpath));
+        WebElement field = driver.findElement(By.xpath(xpath));
+        String fieldValue;
+
+        // If the element is an input, get the value attribute.
+        if (field.getTagName().equalsIgnoreCase("input")
+                || field.getTagName().equalsIgnoreCase("textarea")
+                || field.getTagName().equalsIgnoreCase("select")) {
+            fieldValue = field.getAttribute("value");
+        } else {
+            // For other types (e.g. <span>), get the text content
+            fieldValue = field.getText();
+        }
+        boolean isFormatCorrect = false;
+
+        switch (expectedFormat.toLowerCase()) {
+            case "date":
+            case "date format":
+                // Checks for formats like DD/MM/YYYY or YYYY-MM-DD
+                isFormatCorrect = fieldValue != null && (
+                        fieldValue.matches("\\d{2}/\\d{2}/\\d{4}")
+                                || fieldValue.matches("\\d{4}-\\d{2}-\\d{2}")
+                        );
+                break;
+            case "number":
+            case "numeric":
+                isFormatCorrect = fieldValue != null && fieldValue.matches("\\d+");
+                break;
+            case "text":
+            default:
+                // For text fields, simply check it's not null or empty (update as needed)
+                isFormatCorrect = fieldValue != null && !fieldValue.isEmpty();
+                break;
+        }
+
+        assertTrue("Field value does not match expected format (" + expectedFormat + "): " + fieldValue, isFormatCorrect);
+    }
 }
