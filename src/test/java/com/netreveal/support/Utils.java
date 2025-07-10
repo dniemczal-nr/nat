@@ -952,6 +952,7 @@ public class Utils extends BasePage<Utils> {
         Map<String, String> sectionMap = new HashMap<>();
         sectionMap.put("Alert Details", "SNB_EIM_HistWLMAlertDetails_BatchAlertDetails");
         sectionMap.put("Customer Details", "SNB_EIM_WLM_CustomerDetails_Generic");
+        sectionMap.put("Case Details", "SNB_EIM_HistoricalCaseDetails_Details");
         // Add more: sectionMap.put("Other Section Name", "sectionDivIdHere");
         String sectionId = sectionMap.get(sectionName);
         if (sectionId == null) {

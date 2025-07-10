@@ -28,6 +28,7 @@ import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
+import static org.testng.AssertJUnit.assertTrue;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
@@ -1606,6 +1607,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I see column: \"([^\"]*)\" in table in section: \"([^\"]*)\"$")
+    public void iSeeColumnNamedInTableInSection(String columnName, String sectionId) {
+        WebElement section = driver.findElement(By.id(sectionId));
+        WebElement table = section.findElement(By.xpath(".//table"));
+        List<WebElement> ths = table.findElements(By.xpath(".//thead/tr[not(contains(@class,'filterRow'))]/th"));
+        boolean found = ths.stream().anyMatch(th -> th.getText().trim().equalsIgnoreCase(columnName));
+        assertTrue("Table does not have visible column header: " + columnName, found);
+    }
+
     @When("^I maximise section: \"([^\"]*)\"$")
     public void iMaximiseSection(String sectionName) throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
@@ -1736,7 +1746,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 String xpath = String.format(utils.getLocatorPropValue("XPATH_SECTION"));
                 waits.waitForElementVisibility(By.xpath(xpath));
                 iWaitForProcessingEnd();
-
                 iClickOnTabWithLabel(valueRow.get("SECTION NAME"));
                 iSeeValueInFieldWithLabelInSection(valueRow.get("VALUE"), valueRow.get("FIELD NAME"),
                         valueRow.get("SECTION NAME"));
