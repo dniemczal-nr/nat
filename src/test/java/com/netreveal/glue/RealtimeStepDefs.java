@@ -248,6 +248,9 @@ public class RealtimeStepDefs {
         mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
         try {
             response = mqHandler.getLastMessageAndClearPrevious(outputQueue);
+            if (response == null) {
+                throw new AssertionError("Response from queue " + outputQueue + " is null.");
+            }
         } catch (JMSException e) {
             throw new AssertionError("Failed to get the last message from the queue: " + outputQueue);
         }
