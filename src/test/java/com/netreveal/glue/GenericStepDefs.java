@@ -1236,6 +1236,32 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
+    @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in table id: \"([^\"]*)\"$")
+    public void iSeeValueInColumnInRowInTable(String expectedValue, String headerName, String rowNumber, String tableId) throws Throwable {
+        WebElement table = driver.findElement(By.id(tableId));
+        waits.waitForElementVisibility(table);
+        List<WebElement> headers = table.findElements(By.xpath(".//th"));
+        int columnIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            WebElement headerCell = headers.get(i);
+            String cellText = headerCell.getText().trim();
+            if (cellText.equals(headerName.trim())) {
+                columnIndex = i + 1;
+                break;
+            }
+        }
+        if (columnIndex == -1) {
+            throw new AssertionError("Header not found: " + headerName);
+        }
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]"));
+        int finalRowNumber = utils.getRowNumber(rowNumber);
+        assertThat(rows.size()).isAtLeast(finalRowNumber);
+        WebElement row = rows.get(finalRowNumber - 1);
+        WebElement cell = row.findElement(By.xpath("./td[" + columnIndex + "]"));
+        String actualValue = cell.getText();
+        assertThat(actualValue).contains(utils.getOrConvertValue(expectedValue));
+    }
+
     @Then("^I do not see any value in section id: \"([^\"]*)\"$")
     public void iDoNotSeeValueInSectionId(String sectionName) throws Throwable {
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
@@ -1680,28 +1706,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    private WebElement getSectionByNameUseMap(String sectionName) {
-        Map<String, String> sectionMap = new HashMap<>();
-        sectionMap.put("Alert Details", "SNB_EIM_HistWLMAlertDetails_BatchAlertDetails");
-        // Add more: sectionMap.put("Other Section Name", "sectionDivIdHere");
-        String sectionId = sectionMap.get(sectionName);
-        if (sectionId == null) {
-            return null;
-        }
-        try {
-            return driver.findElement(By.id(sectionId));
-        } catch (NoSuchElementException ex) {
-            return null;
-        }
-    }
-
     @Then("^I see following values in fields in section with name$")
     public void iSeeFollowingValuesInFieldInSectionWithGivenName(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> row : valueList) {
             String sectionName = row.get("SECTION NAME");
             String fieldName = row.get("FIELD NAME");
             String expectedValue = row.get("VALUE");
-            WebElement section = getSectionByNameUseMap(sectionName);
+            WebElement section = utils.getSectionByNameUseMap(sectionName);
             if (section == null) {
                 throw new AssertionError("Section '" + sectionName + "' not found!");
             }

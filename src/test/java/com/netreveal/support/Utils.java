@@ -948,4 +948,20 @@ public class Utils extends BasePage<Utils> {
         assertThat(valueSpan.getText()).contains(expectedValue);
     }
 
+    public WebElement getSectionByNameUseMap(String sectionName) {
+        Map<String, String> sectionMap = new HashMap<>();
+        sectionMap.put("Alert Details", "SNB_EIM_HistWLMAlertDetails_BatchAlertDetails");
+        sectionMap.put("Customer Details", "SNB_EIM_WLM_CustomerDetails_Generic");
+        // Add more: sectionMap.put("Other Section Name", "sectionDivIdHere");
+        String sectionId = sectionMap.get(sectionName);
+        if (sectionId == null) {
+            return null;
+        }
+        try {
+            return driver.findElement(By.id(sectionId));
+        } catch (NoSuchElementException ex) {
+            return null;
+        }
+    }
+
 }
