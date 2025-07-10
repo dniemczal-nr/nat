@@ -23,6 +23,7 @@ Feature: Project Specific - 393 - EDD - Request EDD
       | Type/Sub-Type   | CDD - ODD    |
       | Status          | EDD Required |
     And I select the first not locked alert on All Alerts Page
+    And I wait here for: "1" seconds
     And I click on tab with label: "EDD Management"
     And I click element by text: "Request EDD Documentation"
     And I select first Customer checkbox on Customers Page
