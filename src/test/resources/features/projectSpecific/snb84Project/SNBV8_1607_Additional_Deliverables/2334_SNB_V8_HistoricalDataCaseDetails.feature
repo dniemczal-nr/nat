@@ -3,7 +3,7 @@
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8-2334_SNB_V8_HistoicalDataCaseDetails
 
-Feature: Historical Data on Case Details screen
+Feature: SNBV8-2282 - Historical Data on Case Details screen
 
   Background:
     Given I open NetReveal Environment

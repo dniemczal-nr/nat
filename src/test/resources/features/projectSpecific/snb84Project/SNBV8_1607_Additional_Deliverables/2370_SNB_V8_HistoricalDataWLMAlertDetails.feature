@@ -3,7 +3,7 @@
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8-2370_SNB_V8_HistoicalDataWLMAlertDetails
 
-Feature: Historical Data on WLM Alert Details screen
+Feature: SNBV8-2282 - Historical Data on WLM Alert Details screen
 
   Background:
     Given I open NetReveal Environment
