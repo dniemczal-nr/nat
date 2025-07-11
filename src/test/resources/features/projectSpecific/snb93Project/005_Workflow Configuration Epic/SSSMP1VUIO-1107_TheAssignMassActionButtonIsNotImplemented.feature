@@ -107,15 +107,15 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
 
     Examples:
-      | users                    | Action               | Comment          | AuditFromStatus1 | AuditToStatus1      | Reason                    | domain             | Group                                 |
-      | compliance_investigator  | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Investigator Group         |
-      | compliance_supervisor    | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Supervisor Group           |
-      | aml_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | AML                | AML Investigator Group                |
-      | aml_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | AML                | AML Supervisor Group                  |
-      | payment_ops_investigator | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Investigator Group |
-      | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Supervisor Group   |
-      | ssu_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | SSU                | SSU Investigator Group                |
-      | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | SSU                | SSU Supervisor Group                  |
+      | users                    | Action               | Comment          | AuditFromStatus1 | AuditToStatus1      | Reason                           | domain             | Group                                 |
+      | compliance_investigator  | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Compliance         | Compliance Investigator Group         |
+      | compliance_supervisor    | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Compliance         | Compliance Supervisor Group           |
+      | aml_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | AML                | AML Investigator Group                |
+      | aml_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | AML                | AML Supervisor Group                  |
+      | payment_ops_investigator | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Payment Operations | Payment Operations Investigator Group |
+      | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Payment Operations | Payment Operations Supervisor Group   |
+      | ssu_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Investigator Group                |
+      | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Supervisor Group                  |
 
   Scenario Outline: Verify if multiple Alerts with the same domain can be actioned as a part of Mass Assign Action from All Alerts screen.
     When I log into NetReveal as "<users>"
@@ -219,6 +219,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | users                   | Group                         | RealtimeMsgID           | Status | Status2             | User                      |
       | compliance_investigator | Compliance Investigator Group | BEAST_REST_TEST_DOMINIK | New    | Under Investigation | %compliance_investigator% |
       | compliance_supervisor   | Compliance Supervisor Group   | BEAST_REST_TEST_DOMINIK | New    | Under Investigation | %compliance_supervisor%   |
+
 
   Scenario Outline: Verify if My Active Alerts can be actioned as a part of Mass Assign Action from My Active Alerts screen
     When I log into NetReveal as "<users>"
