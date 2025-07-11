@@ -4052,8 +4052,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 // Checks for formats like DD/MM/YYYY or YYYY-MM-DD
                 isFormatCorrect = fieldValue != null && (
                         fieldValue.matches("\\d{2}/\\d{2}/\\d{4}")
-                                || fieldValue.matches("\\d{4}-\\d{2}-\\d{2}")
-                );
+                                || fieldValue.matches("\\d{4}-\\d{2}-\\d{2}"));
                 break;
             case "number":
             case "numeric":
