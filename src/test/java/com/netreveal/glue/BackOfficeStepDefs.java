@@ -43,6 +43,13 @@ public class BackOfficeStepDefs {
         customersPage.findCustomerById(customerId);
     }
 
+    @When("I am searching for customer with id {string} and increment number from file {string} on Customers Page")
+    public void iAmSearchingForCustomerWithIdAndIncrementNumberFromFileOnCustomersPage(String customerId, String fileName) throws IOException {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerById(customerId + "-" + testDataHandler
+                .getIterationNumberFromCustomerFile(testDataHandler.getCustomerIdFromMessageData(fileName)));
+    }
+
     @When("I am searching for customer from message {string} with incremented number on Customers Page")
     public void iAmSearchingForCustomerFromMessageWithIncrementedNumberOnCustomersPage(String fileName)
             throws IOException {

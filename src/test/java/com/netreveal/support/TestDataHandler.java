@@ -725,7 +725,7 @@ public class TestDataHandler {
         }
     }
 
-    public String getIterationNumberFromCustomerIdFromBatchFile(String customerId) {
+    public String getIterationNumberFromCustomerFile(String customerId) {
         int idx = customerId.lastIndexOf('-');
         if (idx != -1 && idx + 1 < customerId.length()) {
             return customerId.substring(idx + 1);

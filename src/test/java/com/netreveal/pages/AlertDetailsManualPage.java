@@ -2459,50 +2459,50 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectCddAlertKeyAction(String action) {
         Actions actionLinkNewCase = new Actions(driver);
         actionLinkNewCase.moveToElement(anyCddAlertKeyActionButton).perform();
-        switch (action) {
-            case "Assign":
+        switch (action.toLowerCase()) {
+            case "assign":
                 keyAction(assignCddActionButton);
                 break;
-            case "Assign to Me":
+            case "assign to me":
                 keyAction(assignCddToMeAction);
                 break;
-            case "Recommend to Reject":
+            case "recommend to reject":
                 keyAction(recommendToRejectCddActionButton);
                 break;
-            case "Recommend to Accept":
+            case "recommend to accept":
                 keyAction(recommendToAcceptCddActionButton);
                 break;
-            case "Close Reject":
+            case "close reject":
                 keyAction(closeRejectCddKeyActionButton);
                 break;
-            case "Close Accept":
+            case "close accept":
                 keyAction(closeAcceptCddKeyActionButton);
                 break;
-            case "Reopen":
+            case "reopen":
                 keyAction(reopenKeyActionButton);
                 break;
-            case "Unlink":
+            case "unlink":
                 keyAction(unlinkKeyActionButton);
                 break;
-            case "Link to Current Case":
+            case "link to current case":
                 keyAction(linkToCurrentCaseKeyActionButton);
                 break;
-            case "Link to Existing Case":
+            case "link to existing case":
                 keyAction(linkToExistingCaseKeyActionButton);
                 break;
-            case "Link to New Case":
+            case "link to new case":
                 keyAction(linkToNewCaseKeyActionButton);
                 break;
-            case "Close as Suspicious":
+            case "close as suspicious":
                 keyAction(closeAsSuspiciousKeyActionButton);
                 break;
-            case "Close as Non Suspicious":
+            case "close as non suspicious":
                 keyAction(closeAsNonSuspiciousKeyActionButton);
                 break;
-            case "Match":
+            case "match":
                 keyAction(matchKeyActionButton);
                 break;
-            case "Rework":
+            case "rework":
                 keyAction(reworkCddKeyActionButton);
                 break;
             default:
