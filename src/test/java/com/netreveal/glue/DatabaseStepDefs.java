@@ -285,6 +285,14 @@ public class DatabaseStepDefs {
         logger.info("Customer ID: " + customerId);
     }
 
+    @Then("^I execute the following query and get a account id$")
+    public void getAccountIdWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String accountId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "account_source_ref_id");
+        CommonDataHolder.getInstance().setAccountId(accountId);
+        logger.info("Account ID: " + accountId);
+    }
+
     @When("^I execute the following query and get list of Alert Type Codes$")
     public void getAlertTypeCodeListWithQuery(String query) {
         databaseDataHandler = DatabaseDataHandler.getInstance();
