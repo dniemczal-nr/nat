@@ -4246,4 +4246,54 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
     }
+
+    private static final Map<String, String> rememberedValues = new HashMap<>();
+
+    @When("I remember the text at element with xpath {string} as {string}")
+    public void rememberTextAtElementWithXpathAs(String xpath, String variableName) {
+        WebElement el = driver.findElement(By.xpath(xpath));
+        rememberedValues.put(variableName, el.getText().trim());
+    }
+
+    @Then("^I compare the value in the column with header \"([^\"]*)\" in table with id containing \"([^\"]*)\" should be equal to remembered \"([^\"]*)\"$")
+    public void valueInColumnWithHeaderShouldBeEqualToRememberedInGivenTable(
+            String headerText, String tableIdSubstring, String rememberedKey) {
+
+        WebDriverWait wait = new WebDriverWait(driver, 20);
+        WebElement table = wait.until(ExpectedConditions
+                .visibilityOfElementLocated(By.xpath("//table[contains(@id,'" + tableIdSubstring + "')]")));
+
+        // Find all visible headers
+        List<WebElement> headers = table.findElements(
+                By.xpath(".//th[not(@style) or not(contains(@style,'display: none'))]"));
+        int colIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            if (headers.get(i).getText().trim().equals(headerText)) {
+                colIndex = i + 1; // XPath is 1-based
+                break;
+            }
+        }
+        if (colIndex == -1) {
+            throw new NotFoundException("Header not found: " + headerText);
+        }
+
+        // All non-header rows (filter row is first, data row is second)
+        List<WebElement> rows = table.findElements(By.xpath(".//tr[not(th)]"));
+        if (rows.size() < 2) {
+            throw new NotFoundException("No data rows found in the table.");
+        }
+        WebElement dataRow = rows.get(1);
+
+        // Get the target cell in the data row
+        List<WebElement> rowCells = dataRow.findElements(By.tagName("td"));
+        WebElement cell = rowCells.get(colIndex - 1);
+        String actual = cell.getText().trim();
+        String expected = rememberedValues.get(rememberedKey);
+
+        Assert.assertEquals(
+                actual,
+                expected,
+                "Value mismatch in column '" + headerText + "'"
+        );
+    }
 }
