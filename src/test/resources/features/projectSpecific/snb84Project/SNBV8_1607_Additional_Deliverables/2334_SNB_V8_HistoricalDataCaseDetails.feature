@@ -68,7 +68,7 @@ Feature: Historical Data on Case Details screen
     Examples:
       | user  | cust_id    |
       | admin | 4554214578 |
-@MStag
+
   Scenario Outline: Check for Audit Log section on Historical Case Details screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -147,7 +147,7 @@ Feature: Historical Data on Case Details screen
     Examples:
       | user  | cust_id    |
       | admin | 4554214578 |
-@MStag
+
   Scenario Outline: Check for Narrative section on Historical Case Details screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -159,9 +159,6 @@ Feature: Historical Data on Case Details screen
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I click on tab with label: "Narrative"
     Then I see value: "Narrative" in text field: "Narrative"
-#    Then I see value: "A Test Narrative" in text field: "CASE_NARRATIVE"
-
- #   Then I see value: "Narrative" in text field with class: "pairLeft captionspan_SNB_EIM_HistCaseDetails_Narrative fieldspan_SNB_EIM_Cust_HistData_Header_DataFor"
     Then I see value: "A Test Narrative" in text field with class: "pairRight fieldspan_SNB_EIM_HistCaseDetails_Narrative "
 
     Examples:
