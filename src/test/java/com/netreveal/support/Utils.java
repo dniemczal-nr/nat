@@ -46,6 +46,7 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
+import static com.google.common.truth.Truth.assertThat;
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
@@ -938,4 +939,30 @@ public class Utils extends BasePage<Utils> {
         }
         return result;
     }
+
+    public static void assertVisibleFieldValueEquals(WebDriver driver, String fieldName, String expectedValue) {
+        String inputXpath = "//input[@name='" + fieldName + "']";
+        WebElement input = driver.findElement(By.xpath(inputXpath));
+        WebElement container = input.findElement(By.xpath("./ancestor::span[contains(@class, 'pairRight')]"));
+        WebElement valueSpan = container.findElement(By.xpath(".//span[contains(@class,'ab-value')]"));
+        assertThat(valueSpan.getText()).contains(expectedValue);
+    }
+
+    public WebElement getSectionByNameUseMap(String sectionName) {
+        Map<String, String> sectionMap = new HashMap<>();
+        sectionMap.put("Alert Details", "SNB_EIM_HistWLMAlertDetails_BatchAlertDetails");
+        sectionMap.put("Customer Details", "SNB_EIM_WLM_CustomerDetails_Generic");
+        sectionMap.put("Case Details", "SNB_EIM_HistoricalCaseDetails_Details");
+        // Add more: sectionMap.put("Other Section Name", "sectionDivIdHere");
+        String sectionId = sectionMap.get(sectionName);
+        if (sectionId == null) {
+            return null;
+        }
+        try {
+            return driver.findElement(By.id(sectionId));
+        } catch (NoSuchElementException ex) {
+            return null;
+        }
+    }
+
 }

@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.WLMAlertDetailsPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
@@ -22,6 +23,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
+    private WLMAlertDetailsPage alertDetailsWLMPage;
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
@@ -467,6 +469,12 @@ public class GroupWorkStepDefs {
     public void iAmOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.manualAlertDetailsClick();
+    }
+
+    @When("^I am on WLM Alert Details Page$")
+    public void iAmOnWLMAlertDetailsPage() {
+        alertDetailsWLMPage = WLMAlertDetailsPage.initWLMAlertDetailsPage();
+        alertDetailsWLMPage.alertManagementClick();
     }
 
     @When("I enter and remember comment on Action Comment Section on Alert Details Page")

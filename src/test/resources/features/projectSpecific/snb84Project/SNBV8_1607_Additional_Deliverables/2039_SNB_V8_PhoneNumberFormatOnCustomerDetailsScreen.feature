@@ -50,7 +50,7 @@ Feature: SNBV8-2039 - Phone number in Customer details screen has -- in prefix
     When I click element by id: "SNB_EIM_AssocInfo_TreeViewtab"
     And I click popup field by id: "popup_SNB_EIM_AssocInfo_PhoneNodebranch0__SNB_EIM_NODETITLE__EIM_EditAssociatedInformationCustomerPhones"
     Then I see value: "<phone_number>" in text field with class: "PHONENUMBER"
-    And I see value: "<country_code>" in text field with class: "COUNTRYCODE"
+    Then I see value: "<country_code>" in text field with class: "COUNTRYCODE"
     And I do not see any value in text field with class: "AREACODE"
 
     Examples:
@@ -68,8 +68,8 @@ Feature: SNBV8-2039 - Phone number in Customer details screen has -- in prefix
     When I click element by id: "SNB_EIM_AssocInfo_TreeViewtab"
     And I click popup field by id: "popup_SNB_EIM_AssocInfo_PhoneNodebranch0__SNB_EIM_NODETITLE__EIM_EditAssociatedInformationCustomerPhones"
     Then I see value: "<phone_number>" in text field with class: "PHONENUMBER"
-    And I see value: "<country_code>" in text field with class: "COUNTRYCODE"
-    And I see value: "<area_code>" in text field with class: "AREACODE"
+    Then I see value: "<country_code>" in text field with class: "COUNTRYCODE"
+    Then I see value: "<area_code>" in text field with class: "AREACODE"
 
     Examples:
       | user  | cust_id   | full_phone_number | country_code | area_code | phone_number |
@@ -86,7 +86,7 @@ Feature: SNBV8-2039 - Phone number in Customer details screen has -- in prefix
     When I click element by id: "SNB_EIM_AssocInfo_TreeViewtab"
     And I click popup field by id: "popup_SNB_EIM_AssocInfo_PhoneNodebranch0__SNB_EIM_NODETITLE__EIM_EditAssociatedInformationCustomerPhones"
     Then I see value: "<phone_number>" in text field with class: "PHONENUMBER"
-    And I see value: "<area_code>" in text field with class: "AREACODE"
+    Then I see value: "<area_code>" in text field with class: "AREACODE"
     And I do not see any value in text field with class: "COUNTRYCODE"
 
     Examples:

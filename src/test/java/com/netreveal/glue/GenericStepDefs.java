@@ -28,6 +28,7 @@ import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
+import static org.testng.AssertJUnit.assertTrue;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
@@ -1236,6 +1237,47 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
+    @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in table id: \"([^\"]*)\"$")
+    public void iSeeValueInColumnInRowInTable(String expectedValue, String headerName, String rowNumber, String tableId) throws Throwable {
+        WebElement table = driver.findElement(By.id(tableId));
+        waits.waitForElementVisibility(table);
+        List<WebElement> headers = table.findElements(By.xpath(".//th"));
+        int columnIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            WebElement headerCell = headers.get(i);
+            String cellText = headerCell.getText().trim();
+            if (cellText.equals(headerName.trim())) {
+                columnIndex = i + 1;
+                break;
+            }
+        }
+        if (columnIndex == -1) {
+            throw new AssertionError("Header not found: " + headerName);
+        }
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]"));
+        int finalRowNumber = utils.getRowNumber(rowNumber);
+        assertThat(rows.size()).isAtLeast(finalRowNumber);
+        WebElement row = rows.get(finalRowNumber - 1);
+        WebElement cell = row.findElement(By.xpath("./td[" + columnIndex + "]"));
+        String actualValue = cell.getText();
+        assertThat(actualValue).contains(utils.getOrConvertValue(expectedValue));
+    }
+
+    @Then("^I do not see any value in section id: \"([^\"]*)\"$")
+    public void iDoNotSeeValueInSectionId(String sectionName) throws Throwable {
+        String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
+                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName + "']"
+                + "//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//table//a[@id='"
+                + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | "
+                + ".//h3/a[text()='" + sectionName + "']/ancestor::div | .//div[@id='"
+                + sectionName + "'] | .//tr/td/form[@name='" + sectionName + "'] |  .//div[contains(@class,'"
+                + sectionName + "')]/table";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        String rowsXPath = "//table[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow')) and not(contains(@id,'Limiter'))]";
+        List<WebElement> rows = driver.findElements(By.xpath(rowsXPath));
+        Assert.assertTrue(rows.isEmpty(), "Section '" + sectionName + "' is not empty!");
+    }
+
     @Then("^I see status: \"([^\"]*)\"$")
     public void iSeeStatus(String statusName) {
         String currentStatus = "";
@@ -1565,6 +1607,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I see column: \"([^\"]*)\" in table in section: \"([^\"]*)\"$")
+    public void iSeeColumnNamedInTableInSection(String columnName, String sectionId) {
+        WebElement section = driver.findElement(By.id(sectionId));
+        WebElement table = section.findElement(By.xpath(".//table"));
+        List<WebElement> ths = table.findElements(By.xpath(".//thead/tr[not(contains(@class,'filterRow'))]/th"));
+        boolean found = ths.stream().anyMatch(th -> th.getText().trim().equalsIgnoreCase(columnName));
+        assertTrue("Table does not have visible column header: " + columnName, found);
+    }
+
     @When("^I maximise section: \"([^\"]*)\"$")
     public void iMaximiseSection(String sectionName) throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
@@ -1656,10 +1707,45 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I see following values in fields$")
+    public void iSeeFollowingValuesInFields(List<Map<String, String>> valueList) {
+        for (Map<String, String> valueRow : valueList) {
+            String fieldName = valueRow.get("FIELD NAME");
+            String expectedValue = valueRow.get("VALUE");
+            Utils.assertVisibleFieldValueEquals(driver, fieldName,expectedValue);
+        }
+    }
+
+    @Then("^I see following values in fields in section with name$")
+    public void iSeeFollowingValuesInFieldInSectionWithGivenName(List<Map<String, String>> valueList) throws Throwable {
+        for (Map<String, String> row : valueList) {
+            String sectionName = row.get("SECTION NAME");
+            String fieldName = row.get("FIELD NAME");
+            String expectedValue = row.get("VALUE");
+            WebElement section = utils.getSectionByNameUseMap(sectionName);
+            if (section == null) {
+                throw new AssertionError("Section '" + sectionName + "' not found!");
+            }
+            List<WebElement> inputs = section.findElements(By.xpath(".//input[@name='" + fieldName + "']"));
+            if (inputs.isEmpty()) {
+                throw new AssertionError("Field '" + fieldName + "' not found in section '" + sectionName + "'!");
+            }
+            String actualValue = inputs.get(0).getAttribute("value");
+            if (!expectedValue.equals(actualValue)) {
+                throw new AssertionError(
+                        "Expected value '" + expectedValue + "' for field '" + fieldName
+                                + "' in section '" + sectionName + "', but found '" + actualValue + "'.");
+            }
+        }
+    }
+
     @Then("^I see following values in field in section with given name$")
     public void iSeeFollowingValuesInFieldInSectioName(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
             try {
+                String xpath = String.format(utils.getLocatorPropValue("XPATH_SECTION"));
+                waits.waitForElementVisibility(By.xpath(xpath));
+                iWaitForProcessingEnd();
                 iClickOnTabWithLabel(valueRow.get("SECTION NAME"));
                 iSeeValueInFieldWithLabelInSection(valueRow.get("VALUE"), valueRow.get("FIELD NAME"),
                         valueRow.get("SECTION NAME"));
@@ -2167,6 +2253,35 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + tableHeaderClass.toLowerCase() + "')]/span)[1]");
         waits.waitForElementVisibility(elementXpath);
         waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("^I click table header with name \"([^\"]*)\" in section \"([^\"]*)\"$")
+    public void iClickTableHeaderWithNameInSection(String headerName, String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        String headerXpath = ".//th[div[normalize-space(text())='" + headerName + "'] or a[normalize-space(text())='" + headerName + "']]";
+        WebElement header = section.findElement(By.xpath(headerXpath));
+        waits.waitForElementVisibility(header);
+        try {
+            WebElement link = header.findElement(By.xpath(".//a[normalize-space(text())='" + headerName + "']"));
+            waits.waitForElementToBeClickableAndClick(link);
+        } catch (NoSuchElementException e) {
+            // Fallback: click the header directly
+            waits.waitForElementToBeClickableAndClick(header);
+        }
+        try {
+            waits.waitForSeconds("1");
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @When("^I click link table header with name \"([^\"]*)\" in table with id \"([^\"]*)\"$")
+    public void iClickLinkTableHeaderWithNameInTableWithId(String headerName, String tableId) throws InterruptedException {
+        WebElement table = driver.findElement(By.id(tableId));
+        WebElement headerLink = table.findElement(By.xpath(".//th/a[normalize-space(text())='" + headerName + "']"));
+        waits.waitForElementVisibility(headerLink);
+        waits.waitForElementToBeClickableAndClick(headerLink);
+        waits.waitForSeconds("1");
     }
 
     @When("I click first link on table with class: \"([^\"]*)\"$")
