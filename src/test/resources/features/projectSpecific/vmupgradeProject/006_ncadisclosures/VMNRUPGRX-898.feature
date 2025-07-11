@@ -4,7 +4,6 @@
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-898] - NCA Disclosure-DAML : Approved - Send File - Submitted
 
   Background:
