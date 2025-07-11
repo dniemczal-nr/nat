@@ -4052,7 +4052,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 // Checks for formats like DD/MM/YYYY or YYYY-MM-DD
                 isFormatCorrect = fieldValue != null && (
                         fieldValue.matches("\\d{2}/\\d{2}/\\d{4}")
-                                || fieldValue.matches("\\d{4}-\\d{2}-\\d{2}"));
+                                || fieldValue.matches("\\d{4}-\\d{2}-\\d{2}")
+                );
                 break;
             case "number":
             case "numeric":
@@ -4105,5 +4106,194 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String alertId = alertIdLink.getText();
         scenarioDataContainer.putValue("alertId", alertId);
         System.out.println("Remembered alertId: " + alertId);
+    }
+
+    public void ensureLockedEntitiesDirectoryExists() {
+        File dir = new File("target/lockedEntities_TestNG-PoolService-0");
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+    }
+
+    public static File findLatestDownloadedFile(String downloadDir, String baseName, String extension) {
+        File dir = new File(downloadDir);
+        File[] matchingFiles = dir.listFiles((dir1, name) -> {
+            // For case-insensitive, use regex with (?i)
+            String exactPattern = "(?i)^" + Pattern.quote(baseName + extension) + "$";
+            String numberedPattern = "(?i)^" + Pattern.quote(baseName) + " \\(\\d+\\)" + Pattern.quote(extension) + "$";
+            return Pattern.matches(exactPattern, name) || Pattern.matches(numberedPattern, name);
+        });
+        if (matchingFiles == null || matchingFiles.length == 0) {
+            return null;
+        }
+        File latestFile = matchingFiles[0];
+        for (File file : matchingFiles) {
+            if (file.lastModified() > latestFile.lastModified()) {
+                latestFile = file;
+            }
+        }
+        return latestFile;
+    }
+
+    @Then("^I assert the exported \"([^\"]+)\" file must contain headers$")
+    public void iAssertTheExportedFileMustContainHeaders(String csvFileName, DataTable dataTable) throws Exception {
+        String downloadDir = System.getProperty("user.home") + "/Downloads";
+        String rawName = csvFileName;
+
+        String baseName;
+        String extension;
+        int dotIdx = rawName.lastIndexOf('.');
+        if (dotIdx == -1) {
+            baseName = rawName;
+            extension = "";
+        } else {
+            baseName = rawName.substring(0, dotIdx);
+            extension = rawName.substring(dotIdx); // includes the "."
+        }
+
+        File csvFile = findLatestDownloadedFile(downloadDir, baseName, extension);
+
+        // Wait up to 10 seconds for file to appear
+        int attempts = 0;
+        while ((csvFile == null || !csvFile.exists()) && attempts < 10) {
+            Thread.sleep(1000);
+            csvFile = findLatestDownloadedFile(downloadDir, baseName, extension);
+            attempts++;
+        }
+        assertTrue(
+                "Exported CSV not found: " + rawName + " (in folder: " + downloadDir + ")",
+                csvFile != null && csvFile.exists()
+        );
+
+        // Read the header line
+        String headerLine = null;
+        try (BufferedReader reader = new BufferedReader(new FileReader(csvFile))) {
+            headerLine = reader.readLine();
+        }
+        assertNotNull("No header found in CSV: " + csvFile.getAbsolutePath(), headerLine);
+
+        // Detect delimiter (comma or semicolon)
+        String delimiter;
+        if (headerLine.contains(";")) {
+            delimiter = ";";
+        } else {
+            delimiter = ",";
+        }
+
+        List<String> actualHeaders = new ArrayList<>();
+        for (String h : headerLine.split(delimiter)) {
+            actualHeaders.add(h.trim());
+        }
+
+        List<String> expectedHeaders = dataTable.asList();
+        for (String expectedHeader : expectedHeaders) {
+            boolean found = false;
+            for (String h : actualHeaders) {
+                if (h.equalsIgnoreCase(expectedHeader.trim())) {
+                    found = true;
+                    break;
+                }
+            }
+            assertTrue(
+                    "Header missing in CSV: " + expectedHeader + " (headers found: " + actualHeaders + ")",
+                    found
+            );
+        }
+    }
+
+    @Given("^I verify the locked entities directory exists$")
+    public void theLockedEntitiesDirectoryExists() {
+        ensureLockedEntitiesDirectoryExists();
+    }
+
+    @When("I ensure the checkbox labeled {string} is selected via label")
+    public void ensureCheckboxSelectedByLabelClick(String label) {
+        String labelXpath = "//a[span[normalize-space(.)='" + label + "']]";
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+
+        int attempts = 0;
+        while (attempts < 2) { // Try up to 2 times in case of StaleElementReferenceException
+            try {
+                // Always re-find the label and checkbox elements
+                WebElement labelElement = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(labelXpath)));
+                WebElement checkbox = labelElement.findElement(By.xpath("./input[@type='checkbox']"));
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", labelElement);
+
+                if (!checkbox.isSelected()) {
+                    try {
+                        labelElement.click();
+                    } catch (WebDriverException e) {
+                        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", labelElement);
+                    }
+                }
+                // Assert the checkbox is selected
+                if (!checkbox.isSelected()) {
+                    throw new AssertionError("Checkbox labeled '" + label + "' could not be selected by label click.");
+                }
+                // If everything succeeded, exit method
+                return;
+            } catch (StaleElementReferenceException e) {
+                attempts++;
+                if (attempts >= 2) {
+                    throw e; // Give up after 2 attempts
+                }
+                // Optionally, sleep a bit before retrying
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+    }
+
+    private static final Map<String, String> rememberedValues = new HashMap<>();
+
+    @When("I remember the text at element with xpath {string} as {string}")
+    public void rememberTextAtElementWithXpathAs(String xpath, String variableName) {
+        WebElement el = driver.findElement(By.xpath(xpath));
+        rememberedValues.put(variableName, el.getText().trim());
+    }
+
+    @Then("^I compare the value in the column with header \"([^\"]*)\" in table with id containing \"([^\"]*)\" should be equal to remembered \"([^\"]*)\"$")
+    public void valueInColumnWithHeaderShouldBeEqualToRememberedInGivenTable(
+            String headerText, String tableIdSubstring, String rememberedKey) {
+
+        WebDriverWait wait = new WebDriverWait(driver, 20);
+        WebElement table = wait.until(ExpectedConditions
+                .visibilityOfElementLocated(By.xpath("//table[contains(@id,'" + tableIdSubstring + "')]")));
+
+        // Find all visible headers
+        List<WebElement> headers = table.findElements(
+                By.xpath(".//th[not(@style) or not(contains(@style,'display: none'))]"));
+        int colIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            if (headers.get(i).getText().trim().equals(headerText)) {
+                colIndex = i + 1; // XPath is 1-based
+                break;
+            }
+        }
+        if (colIndex == -1) {
+            throw new NotFoundException("Header not found: " + headerText);
+        }
+
+        // All non-header rows (filter row is first, data row is second)
+        List<WebElement> rows = table.findElements(By.xpath(".//tr[not(th)]"));
+        if (rows.size() < 2) {
+            throw new NotFoundException("No data rows found in the table.");
+        }
+        WebElement dataRow = rows.get(1);
+
+        // Get the target cell in the data row
+        List<WebElement> rowCells = dataRow.findElements(By.tagName("td"));
+        WebElement cell = rowCells.get(colIndex - 1);
+        String actual = cell.getText().trim();
+        String expected = rememberedValues.get(rememberedKey);
+
+        Assert.assertEquals(
+                actual,
+                expected,
+                "Value mismatch in column '" + headerText + "'"
+        );
     }
 }
