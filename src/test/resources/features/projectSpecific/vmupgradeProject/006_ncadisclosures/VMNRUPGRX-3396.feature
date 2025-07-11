@@ -4,7 +4,6 @@
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-3396] - Account Balance varies in two different screens and are displaying as expected in Disclosure screen
 
   Background:
