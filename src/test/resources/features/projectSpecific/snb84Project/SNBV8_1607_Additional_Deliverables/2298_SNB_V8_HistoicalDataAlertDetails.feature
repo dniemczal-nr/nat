@@ -2,7 +2,7 @@
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8-2298_SNB_V8_HistoicalDataAlertDetails
-@MStag
+
 Feature: SNBV8-2282 - Historical Data on Alert Details screen
 
   Background:
@@ -41,14 +41,14 @@ Feature: SNBV8-2282 - Historical Data on Alert Details screen
     And I enter text: "CDD20150903006020" in column named: "Alert ID" in section name: "Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Alerts"
     Then I see following values in fields
-      | VALUE                                                  | FIELD NAME       |
-      | CDD20150903006020                                      | ALERT_IDENTIFIER |
-      | New                                                    | ALERT_STATUS     |
-      | 03/09/2015                                             | CREATED_ON       |
-      | 13/01/2013                                             | ALERT_DATE       |
-      | Score: 28.0 Risk Level: High Previous Risk Level: High | ALERT_DESC       |
-      | 24/02/2016                                             | LAST_UPDATED_ON  |
-      | NCB ODD                                                | DOMAIN_NAME      |
+      | FIELD NAME       | VALUE                                                  |
+      | ALERT_IDENTIFIER | CDD20150903006020                                      |
+      | ALERT_STATUS     | New                                                    |
+      | CREATED_ON       | 03/09/2015                                             |
+      | ALERT_DATE       | 13/01/2013                                             |
+      | ALERT_DESC       | Score: 28.0 Risk Level: High Previous Risk Level: High |
+      | LAST_UPDATED_ON  | 24/02/2016                                             |
+      | DOMAIN_NAME      | NCB ODD                                                |
 
     Examples:
       | user  | cust_id    |
