@@ -64,38 +64,38 @@ Feature: [VMNRUPGRX-898] - NCA Disclosure-DAML : Approved - Send File - Submitte
       | test_lpe_risksysmgr |
       | test_lpe_risksysmgr |
 
-#  Scenario Outline: Verify NCA workflow Action on "Send File" WFA button of Disclosure
-#    When I log into NetReveal as "<user>"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Disclosures"
-#    And I am providing and submitting a search criteria on All Disclosures:
-#      | field             | value      |
-#      | Created Date From | 01/01/2015 |
-#      | Disclosure Status | Approved   |
-#    And I remember first disclosure on All Disclosures Page
-#    Then I assert that remembered disclosure has status "Approved"
-#    And I choose option Send File for remembered disclosure
-#    And I am providing and submitting a search criteria on All Disclosures:
-#      | field             | value      |
-#      | Created Date From | 01/01/2015 |
-#      | Disclosure Status | Submitted  |
-#    And I assert that remembered disclosure has status "Submitted"
-#    And I open audit log for remembered disclosure
-#    And I enter value: "01/01/2015" to text field with Id: "DISC_AuditLogSearch__DISC_AuditLogsSearch_PerformedBetween__FROM"
-#    And I click button with label: "Search"
-#    And I get table with name "DISC_AuditLogSearchResults_listTable" and store in TABLE_CONTENT
-#    And I extract and verify the presence of values in the table
-#      | field       | value                |
-#      | Action      | Send File            |
-#      | From Status | Approved             |
-#      | To Status   | Submitted            |
-#      | Reason      | Disclosure Submitted |
-#    And I logout
-#
-#    Examples:
-#      | user         |
-#      | test_lpe_inv |
-#      | test_lpe_risksysmgr |
-#      | test_lpe_snrinv     |
-#      | test_live_supr      |
-#      | test_live_mgr       |
+  Scenario Outline: Verify NCA workflow Action on "Send File" WFA button of Disclosure
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I am providing and submitting a search criteria on All Disclosures:
+      | field             | value      |
+      | Created Date From | 01/01/2015 |
+      | Disclosure Status | Approved   |
+    And I remember first disclosure on All Disclosures Page
+    Then I assert that remembered disclosure has status "Approved"
+    And I choose option Send File for remembered disclosure
+    And I am providing and submitting a search criteria on All Disclosures:
+      | field             | value      |
+      | Created Date From | 01/01/2015 |
+      | Disclosure Status | Submitted  |
+    And I assert that remembered disclosure has status "Submitted"
+    And I open audit log for remembered disclosure
+    And I enter value: "01/01/2015" to text field with Id: "DISC_AuditLogSearch__DISC_AuditLogsSearch_PerformedBetween__FROM"
+    And I click button with label: "Search"
+    And I get table with name "DISC_AuditLogSearchResults_listTable" and store in TABLE_CONTENT
+    And I extract and verify the presence of values in the table
+      | field       | value                |
+      | Action      | Send File            |
+      | From Status | Approved             |
+      | To Status   | Submitted            |
+      | Reason      | Disclosure Submitted |
+    And I logout
+
+    Examples:
+      | user         |
+      | test_lpe_inv |
+      | test_lpe_risksysmgr |
+      | test_lpe_snrinv     |
+      | test_live_supr      |
+      | test_live_mgr       |
