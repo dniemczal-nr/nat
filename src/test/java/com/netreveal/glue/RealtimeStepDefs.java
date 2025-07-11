@@ -242,8 +242,8 @@ public class RealtimeStepDefs {
         }
     }
 
-    @When("^I save the WLM TF response on queue \"(.*)\"$")
-    public void iSaveTheWlmTfResponseOnQueue(String arg0) {
+    @When("^I save response on queue \"(.*)\"$")
+    public void iSaveTheWlmResponseOnQueue(String arg0) {
         outputQueue = arg0;
         mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
         try {
@@ -251,6 +251,17 @@ public class RealtimeStepDefs {
             if (response == null) {
                 throw new AssertionError("Response from queue " + outputQueue + " is null.");
             }
+        } catch (JMSException e) {
+            throw new AssertionError("Failed to get the last message from the queue: " + outputQueue);
+        }
+    }
+
+    @When("^I save the WLM TF response on queue \"(.*)\"$")
+    public void iSaveTheWlmTfResponseOnQueue(String arg0) {
+        outputQueue = arg0;
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
+        try {
+            response = mqHandler.getLastMessageAndClearPrevious(outputQueue);
         } catch (JMSException e) {
             throw new AssertionError("Failed to get the last message from the queue: " + outputQueue);
         }
