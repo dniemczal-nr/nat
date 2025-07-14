@@ -3496,3 +3496,13 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3497;;;;pacs.004;;;;MX original debtor agent branch name check against the WC port and airport ISP Madrid;;;;;;;;
 3498;;;;pacs.004;;;;MX original debtor agent branch name check against the WC Sanctions ISP Madrid;;;;;;;;
 3499;;;;pacs.004;;;;MX original debtor agent branch name check against White list;;;;;;;;
+3500;;;;pacs.004;;;;MX debtor authorisation name check against Stop descriptor USD ISP;;;;;;;;
+3501;;;;pacs.004;;;;MX grouped BIC check against DowJones BIC codes;;;;;;;;
+3502;;;;pacs.004;;;;MX original creditor scheme contact details name check against Stop descriptor USD ISP;;;;;;;;
+3503;;;;pacs.004;;;;MX original debtor account name check against Stop descriptor USD ISP;;;;;;;;
+3504;;;;pacs.004;;;;MX original debtor agent acc name check against Stop descriptor USD ISP;;;;;;;;
+3505;;;;pacs.004;;;;MX original debtor agent name check against Stop descriptor USD ISP;;;;;;;;
+3506;;;;pacs.004;;;;MX original debtor contact details name check against Stop descriptor USD ISP;;;;;;;;
+3507;;;;pacs.004;;;;MX original debtor name check against Stop descriptor USD ISP;;;;;;;;
+3508;;;;pacs.004;;;;MX receiver branch name check against the Stop Descriptor Donbass Republic;;;;;;;;
+3509;;;;pacs.004;;;;MX ultimate creditor contact details name check against the Armament Control List;;;;;;;;

@@ -2,11 +2,14 @@ package com.netreveal.support;
 
 import com.ibm.mq.jms.MQConnectionFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.jms.*;
 import java.util.Enumeration;
 
 public class MqHandler {
+    private static final Logger logger = LoggerFactory.getLogger(MqHandler.class);
     private final int port;
     private final String hostname;
     private final String channel;
@@ -27,23 +30,41 @@ public class MqHandler {
     }
 
     public void send(String message) throws javax.jms.JMSException {
+        logger.info("Attempting to send message to queue: {}", queueName);
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
         connectionFactory.setHostName(hostname);
         connectionFactory.setPort(port);
         connectionFactory.setChannel(channel);
         connectionFactory.setQueueManager(queueManager);
         connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-        Connection connection = connectionFactory.createConnection(userId, userPwd);
-        Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
-        MessageProducer mProducer = session.createProducer(session.createQueue(queueName));
-        TextMessage textMessage = session.createTextMessage(message);
-        mProducer.send(textMessage);
-        mProducer.close();
-        session.close();
-        connection.close();
+        
+        Connection connection = null;
+        Session session = null;
+        MessageProducer mProducer = null;
+        
+        try {
+            connection = connectionFactory.createConnection(userId, userPwd);
+            logger.info("Connection established to MQ server: {}:{}", hostname, port);
+            
+            session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+            mProducer = session.createProducer(session.createQueue(queueName));
+            TextMessage textMessage = session.createTextMessage(message);
+            
+            mProducer.send(textMessage);
+            logger.info("Message successfully sent to queue: {}", queueName);
+            
+        } catch (JMSException e) {
+            logger.error("Failed to send message to queue: {}", queueName, e);
+            throw e;
+        } finally {
+            if (mProducer != null) try { mProducer.close(); } catch (JMSException e) { logger.warn("Failed to close producer", e); }
+            if (session != null) try { session.close(); } catch (JMSException e) { logger.warn("Failed to close session", e); }
+            if (connection != null) try { connection.close(); } catch (JMSException e) { logger.warn("Failed to close connection", e); }
+        }
     }
 
     public String getLatestMessageContaining(String queueName, String contained) throws JMSException {
+        logger.info("Searching for latest message containing '{}' in queue: {}", contained, queueName);
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
         connectionFactory.setHostName(hostname);
         connectionFactory.setPort(port);
@@ -84,24 +105,21 @@ public class MqHandler {
                 try {
                     browser.close();
                 } catch (JMSException e) {
-                    // Log error or handle exception
-                    e.printStackTrace();
+                    logger.error("Error closing browser", e);
                 }
             }
             if (session != null) {
                 try {
                     session.close();
                 } catch (JMSException e) {
-                    // Log error or handle exception
-                    e.printStackTrace();
+                    logger.error("Error closing session", e);
                 }
             }
             if (connection != null) {
                 try {
                     connection.close();
                 } catch (JMSException e) {
-                    // Log error or handle exception
-                    e.printStackTrace();
+                    logger.error("Error closing connection", e);
                 }
             }
         }
@@ -109,7 +127,7 @@ public class MqHandler {
     }
 
     public String getAlertId(String response) throws Exception {
-        System.out.println("Response: " + response);
+        logger.info("Processing response to extract alert ID: {}", response);
         int startIndex = response.indexOf("<identifier>");
         int endIndex = response.indexOf("</identifier>");
         if (startIndex == -1 || endIndex == -1) {
@@ -119,10 +137,12 @@ public class MqHandler {
     }
 
     public long getNewestMessageTimestamp() throws JMSException {
+        logger.info("Getting newest message timestamp from default queue: {}", queueName);
         return getNewestMessageTimestamp(queueName);
     }
 
     public long getNewestMessageTimestamp(String queueName) throws JMSException {
+        logger.info("Getting newest message timestamp from queue: {}", queueName);
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
         connectionFactory.setHostName(hostname);
         connectionFactory.setPort(port);
@@ -152,18 +172,19 @@ public class MqHandler {
                             newestTimestamp = timestamp;
                         }
                     } catch (JMSException e) {
-                        e.printStackTrace();
+                        logger.error("Error getting message timestamp", e);
                     }
                 }
             }
         } catch (JMSException e) {
-            e.printStackTrace();
+            logger.error("Error browsing queue: {}", queueName, e);
         }
 
         return newestTimestamp;
     }
 
     public void clearQueue(String queueName) throws JMSException {
+        logger.info("Attempting to clear queue: {}", queueName);
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
         connectionFactory.setHostName(hostname);
         connectionFactory.setPort(port);
@@ -178,9 +199,11 @@ public class MqHandler {
         MessageConsumer consumer = session.createConsumer(queue);
 
         // Consume all messages to clear the queue
+        int messageCount = 0;
         while (consumer.receiveNoWait() != null) {
-            // Do nothing, just consume to remove
+            messageCount++;
         }
+        logger.info("Cleared {} messages from queue: {}", messageCount, queueName);
 
         consumer.close();
         session.close();
@@ -192,6 +215,7 @@ public class MqHandler {
     }
 
     public String getLastMessageAndClearPrevious(String queueNm) throws JMSException {
+        logger.info("Getting last message and clearing previous from queue: {}", queueNm);
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
         connectionFactory.setHostName(hostname);
         connectionFactory.setPort(port);
@@ -240,6 +264,7 @@ public class MqHandler {
                     timeElapsed = System.currentTimeMillis() - startTime;
                 }
 
+                logger.info("Retrieved {} message from queue: {}", lastMessage != null ? "a" : "no", queueNm);
                 return lastMessage;  // Return the last message received or null
             }
         }

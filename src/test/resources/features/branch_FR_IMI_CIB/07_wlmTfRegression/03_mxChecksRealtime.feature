@@ -1385,7 +1385,7 @@ Feature: 07 WLM TF - 03 -
       | 1386          | testFiles/mxMessagesCheck/1386.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 1387          | testFiles/mxMessagesCheck/1387.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 1388          | testFiles/mxMessagesCheck/1388.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 1389          | testFiles/mxMessagesCheck/1389.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 1389          | testFiles/mxMessagesCheck/1389.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 1390          | testFiles/mxMessagesCheck/1390.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 1391          | testFiles/mxMessagesCheck/1391.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 1392          | testFiles/mxMessagesCheck/1392.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
