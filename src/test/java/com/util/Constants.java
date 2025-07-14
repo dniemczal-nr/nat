@@ -90,6 +90,8 @@ public class Constants {
             + "BatchBridge";
     public static final String sBatchwatchFolderOnBatchServerPath = "/opt/netreveal/batch/conf/wlm/batchwatch/"
             + "Subject@GSV";
+    public static final String sAmlAnalyticsFfGsvFolderOnBatchServerPath = "/opt/netreveal/batch/conf/wlm/batchwatch/"
+            + "AML Analytics FF@gsv";
     public static final String sSmbdConfigOnSmbdServerPath = "/opt/NetReveal_SMBD_1/conf/";
     public static final String sSmbdBinOnSmbdServerPath = "/opt/NetReveal_SMBD_1/bin/";
     public static final String sWatchlistFolderOnBatchServerPath = "/opt/netreveal/batch/conf/wlm/worldcheck";

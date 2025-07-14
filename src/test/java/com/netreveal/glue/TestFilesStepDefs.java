@@ -489,4 +489,13 @@ public class TestFilesStepDefs {
         File fileToRemove = new File(outputPath);
         fileToRemove.delete();
     }
+
+    @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" into directory")
+    public void iInsertFileFromIntoDirectory(String filename, String filepath) {
+        String outputPath = filepath + filename;
+        System.out.println(outputPath);
+        testDataHandler.copyExplicitFile(filepath + filename, outputPath);
+        remoteServerOperations.putFileInRemoteDirectory(outputPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+    }
 }

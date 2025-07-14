@@ -373,4 +373,81 @@ public class DatabaseStepDefs {
             throw new AssertionError("No data found in the database for the given query: " + query);
         }
     }
+
+    @Then("^The remembered customer has no open alert")
+    public void theRememberedCustomerHasNoOpenAlert() {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String customerId = CommonDataHolder.getInstance().getCustomerId();
+        String query = String.format("select count(1) as alertCount from alert_header where subject_id = '%s'", customerId);
+        String results = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "alertCount");
+        int alertCount = Integer.parseInt(results);
+        if (alertCount > 0) {
+            throw new AssertionError(String.format("Alerts exist for the customer %s", customerId));
+        }
+    }
+
+    @When("^I execute the following query and get a profile key$")
+    public void getProfilekeyWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String customerId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "PROFILEKEY");
+        if (customerId == null || customerId.isEmpty()) {
+            throw new AssertionError("No customer id found for the given query: " + query);
+        }
+        CommonDataHolder.getInstance().setCustomerId(customerId);
+        scenarioDataContainer.putValue("customerId", customerId); // Add this line
+        logger.info("Customer ID: " + customerId);
+    }
+
+    @When("^I execute the following query and get an alert id$")
+    public void getAlertIdWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String alertId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+                query, "ALERT_IDENTIFIER");
+        ScenarioDataContainer.getInstance().putValue("alertId", alertId);
+        logger.info("Alert ID: " + alertId);
+    }
+
+    private String replaceKnownVariables(String query) {
+        String[] keys = new String[] {"alertId", "transactionId", "customerId", "status"}; // Add as needed
+        for (String key : keys) {
+            String value = ScenarioDataContainer.getInstance().getValue(key);
+            if (value != null) {
+                query = query.replace("[" + key + "]", value);
+            }
+        }
+        return query;
+    }
+
+    @When("^I execute the following query and get a Transaction ID$")
+    public void getTransactionIdWithQuery(String query) {
+        // Replace [alertId], [userId], etc. if present
+        query = replaceKnownVariables(query);
+
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String transactionId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+                query, "SOURCE_TXN_NUM");
+        ScenarioDataContainer.getInstance().putValue("transactionId", transactionId);
+        logger.info("Transaction ID: " + transactionId);
+    }
+
+    @When("^I execute the following query and get a Transaction Description$")
+    public void getTransactionDescriptionWithQuery(io.cucumber.datatable.DataTable dataTable) {
+        // Get the query string from the DataTable
+        String query = dataTable.cell(0, 0);
+
+        // Replace [transactionId] with value from context or wherever you store it
+        String transactionId = (String) ScenarioDataContainer.getInstance().getValue("transactionId");
+        if (transactionId == null) {
+            throw new IllegalStateException("transactionId not found in context!");
+        }
+        query = query.replace("[transactionId]", transactionId);
+
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+
+        // Execute the query and fetch TRANS_REF_DESC column
+        String transactionDescription = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+                query, "TRANS_REF_DESC");
+        ScenarioDataContainer.getInstance().putValue("transactionDescription", transactionDescription);
+        logger.info("Transaction Description: " + transactionDescription);
+    }
 }
