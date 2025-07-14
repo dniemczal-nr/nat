@@ -282,6 +282,7 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String customerId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customer_source_ref_id");
         CommonDataHolder.getInstance().setCustomerId(customerId);
+        ScenarioDataContainer.getInstance().putValue("customerId", customerId);
         logger.info("Customer ID: " + customerId);
     }
 
@@ -400,6 +401,7 @@ public class DatabaseStepDefs {
 
     @When("^I execute the following query and get an alert id$")
     public void getAlertIdWithQuery(String query) {
+        query = replaceKnownVariables(query);
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String alertId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
                 query, "ALERT_IDENTIFIER");
@@ -408,12 +410,14 @@ public class DatabaseStepDefs {
     }
 
     private String replaceKnownVariables(String query) {
-        String[] keys = new String[] {"alertId", "transactionId", "customerId", "status"}; // Add as needed
-        for (String key : keys) {
+        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("\\[(\\w+)]").matcher(query);
+        while (matcher.find()) {
+            String key = matcher.group(1);
             String value = ScenarioDataContainer.getInstance().getValue(key);
-            if (value != null) {
-                query = query.replace("[" + key + "]", value);
+            if (value == null) {
+                throw new RuntimeException("ScenarioDataContainer is missing value for: [" + key + "]");
             }
+            query = query.replace("[" + key + "]", value);
         }
         return query;
     }
@@ -449,5 +453,14 @@ public class DatabaseStepDefs {
                 query, "TRANS_REF_DESC");
         ScenarioDataContainer.getInstance().putValue("transactionDescription", transactionDescription);
         logger.info("Transaction Description: " + transactionDescription);
+    }
+
+    @When("I remember variable {string} after executing the following query for column {string}:")
+    public void rememberVariableAfterExecutingQueryForColumn(String variableName, String columnName, DataTable dataTable) {
+        String query = dataTable.cell(0, 0);
+        query = replaceKnownVariables(query);
+        DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
+        String value = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, columnName);
+        ScenarioDataContainer.getInstance().putValue(variableName, value);
     }
 }

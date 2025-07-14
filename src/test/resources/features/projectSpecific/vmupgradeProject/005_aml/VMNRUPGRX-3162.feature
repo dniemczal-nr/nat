@@ -9,7 +9,7 @@ Feature: [VMNRUPGRX-3162] - Group Work-> Alerting subjects Primary Activity is n
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify existence of manual and automated alerts at Alerting Subjects screen
+  Scenario Outline: Verify Primary Activity/Occupation for corporate customers at Alerting Subjects screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I execute the following query and get a customer id
