@@ -3,12 +3,12 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-1107_X
+@SSSMP1VUIO-1107
 @snb_apps_93_1.1.0
 @snb_apps_93_005
 
 
-Feature: SSSMP1VUIO-1107- The Assign mass action button is not implemented
+Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
 
   Background:
     Given I open NetReveal Environment
@@ -107,15 +107,15 @@ Feature: SSSMP1VUIO-1107- The Assign mass action button is not implemented
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
 
     Examples:
-      | users                    | Action               | Comment          | AuditFromStatus1 | AuditToStatus1      | Reason                    | domain             | Group                                 |
-      | compliance_investigator  | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Investigator Group         |
-      | compliance_supervisor    | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Supervisor Group           |
-      | aml_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | AML                | AML Investigator Group                |
-      | aml_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | AML                | AML Supervisor Group                  |
-      | payment_ops_investigator | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Investigator Group |
-      | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Supervisor Group   |
-      | ssu_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | SSU                | SSU Investigator Group                |
-      | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Alert Ready For Treatment | SSU                | SSU Supervisor Group                  |
+      | users                    | Action               | Comment          | AuditFromStatus1 | AuditToStatus1      | Reason                           | domain             | Group                                 |
+      | compliance_investigator  | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Compliance         | Compliance Investigator Group         |
+      | compliance_supervisor    | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Compliance         | Compliance Supervisor Group           |
+      | aml_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | AML                | AML Investigator Group                |
+      | aml_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | AML                | AML Supervisor Group                  |
+      | payment_ops_investigator | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Payment Operations | Payment Operations Investigator Group |
+      | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Payment Operations | Payment Operations Supervisor Group   |
+      | ssu_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Investigator Group                |
+      | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Supervisor Group                  |
 
   Scenario Outline: Verify if multiple Alerts with the same domain can be actioned as a part of Mass Assign Action from All Alerts screen.
     When I log into NetReveal as "<users>"
@@ -220,6 +220,7 @@ Feature: SSSMP1VUIO-1107- The Assign mass action button is not implemented
       | compliance_investigator | Compliance Investigator Group | BEAST_REST_TEST_DOMINIK | New    | Under Investigation | %compliance_investigator% |
       | compliance_supervisor   | Compliance Supervisor Group   | BEAST_REST_TEST_DOMINIK | New    | Under Investigation | %compliance_supervisor%   |
 
+
   Scenario Outline: Verify if My Active Alerts can be actioned as a part of Mass Assign Action from My Active Alerts screen
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -273,3 +274,88 @@ Feature: SSSMP1VUIO-1107- The Assign mass action button is not implemented
       | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Supervisor Group   | Under Investigation |
       | ssu_investigator         | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Investigator Group                | Under Investigation |
       | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Supervisor Group                  | Under Investigation |
+
+
+  Scenario: Verify if Alerts with 2 different statuses will have different reasons
+    #Preparation of alert different then New status, that will be easily visible on Alert Search screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value  |
+      | Alert ID        | %W%    |
+      | Active/Inactive | Active |
+      | Status          | New    |
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I select key action type: "Assign"
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    And I select key action type: "Request Information"
+    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I assert that Alert status is "Information Requested"
+    And I click button with label: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
+    And I wait here for: "3" seconds
+    And And I select value: "Yes" from dropdown list name: "SNB_PRIORITY_FLAG" in the popup with id: "SNB_WLM_Priority_Popup"
+    And I click element by id: "SNB_WLM_Priority_PopupSNB_WLM_Priority_Popup_Save0"
+    #Preparation of alert in the New status, that will be easily visible on Alert Search screen
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value  |
+      | Alert ID        | %W%    |
+      | Active/Inactive | Active |
+      | Status          | New    |
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I click button with label: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
+    And I wait here for: "3" seconds
+    And And I select value: "Yes" from dropdown list name: "SNB_PRIORITY_FLAG" in the popup with id: "SNB_WLM_Priority_Popup"
+    And I click element by id: "SNB_WLM_Priority_PopupSNB_WLM_Priority_Popup_Save0"
+   #Searching, selecting those 2 alerts on Group Alerts search screen and performing Mass Assign action
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Active/Inactive | Active     |
+      | Priority?       | Yes        |
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
+      | Information Requested |
+      | New                   |
+    And I click button with label: "Assign"
+    And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I select value: "Reassign in absence" from dropdown list with name: "REASON_CODE"
+    And I enter value: "Mass_assign_test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
+    And I click button with label: "Save"
+    And I assert that Workflow completion success message is visible on Confirmation page
+    #Check audit log for Information Requested alert
+    And I search remembered Alert number 1 on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    When I go to the the Audit Log on Alert Details Page
+    Then I assert that following action: "Assign (Mass Action)" is present on Alert Audit Log page
+    Then I assert that following comment: "Mass_assign_test" is present on Alert Audit Log page
+    Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
+    Then I assert that following reason: "Reassign in absence" is present on Alert Audit Log page
+    And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    #Check audit log for New alert
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert number 2 on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    Then I go to the the Audit Log on Alert Details Page
+    Then I assert that following action: "Assign (Mass Action)" is present on Alert Audit Log page
+    Then I assert that following comment: "Mass_assign_test" is present on Alert Audit Log page
+    Then I assert that following from status: "New" is present on Alert Audit Log page
+    Then I assert that following to status: "Under Investigation" is present on Alert Audit Log page
+    Then I assert that following reason: "Investigation Initial Assignment" is present on Alert Audit Log page
+    And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+
