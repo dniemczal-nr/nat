@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@SNBV8-2334_SNB_V8_HistoicalDataCaseDetails" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
+@SNBV8_2282_SNB_V8_HistoricalWLMAlerts
 @SNBV8-2334_SNB_V8_HistoicalDataCaseDetails
 
 Feature: SNBV8-2282 - Historical Data on Case Details screen
