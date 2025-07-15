@@ -4,7 +4,7 @@
 @SNBV8_2282_SNB_V8_HistoricalWLMAlerts
 @SNBV8-2523_SNB_V8_HistoicalDataAlertsSearch
 
-Feature: Historical Data - Alert Search Screen
+Feature: SNBV8-2282 - Historical Data - Alert Search Screen
 
   Background:
     Given I open NetReveal Environment

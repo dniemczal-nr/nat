@@ -4,7 +4,7 @@
 @SNBV8_2282_SNB_V8_HistoricalWLMAlerts
 @2532_SNB_V8_HistoicalDataCaseSearch
 
-Feature: Historical Data - Cases Search Screen
+Feature: SNBV8-2282 - Historical Data - Cases Search Screen
 
   Background:
     Given I open NetReveal Environment
