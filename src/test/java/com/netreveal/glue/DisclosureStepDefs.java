@@ -69,4 +69,10 @@ public class DisclosureStepDefs {
         String disclosureId = String.valueOf(scenarioDataContainer.getValue("disclosureID"));
         allDisclosuresPage.openAuditLogForDisclosure(disclosureId);
     }
+
+    @Then("^I assert that I can click Edit option on All Disclosures page$")
+    public void iAssertThatICanClickEditOptionOnAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.assertEditOptionIsClickable();
+    }
 }

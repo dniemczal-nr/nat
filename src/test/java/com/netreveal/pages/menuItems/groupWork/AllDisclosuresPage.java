@@ -2,13 +2,16 @@ package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.AllDisclosuresDetails;
+import org.junit.Assert;
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> {
 
@@ -360,5 +363,23 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
                         + "//a[.//span[normalize-space(text())='Audit Log']]";
         WebElement auditLogLink = driver.findElement(By.xpath(xpath));
         waits.waitForElementToBeClickableAndClick(auditLogLink);
+    }
+
+    public void assertEditOptionIsClickable() {
+        try {
+            // Wait until the element is present and clickable
+            waits.waitForElementVisibility(firstAvailableDisclosureNameToEdit);
+            waits.waitForElementToBeClickable(firstAvailableDisclosureNameToEdit);
+
+            // Assert that it is displayed and enabled
+            Assert.assertTrue("Edit link is not displayed!", firstAvailableDisclosureNameToEdit.isDisplayed());
+            Assert.assertTrue("Edit link is not enabled!", firstAvailableDisclosureNameToEdit.isEnabled());
+
+            // Try clicking to confirm no exceptions
+            firstAvailableDisclosureNameToEdit.click();
+
+        } catch (NoSuchElementException | ElementNotInteractableException e) {
+            Assert.fail("Edit option is not clickable: " + e.getMessage());
+        }
     }
 }
