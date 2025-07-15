@@ -282,7 +282,33 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String customerId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customer_source_ref_id");
         CommonDataHolder.getInstance().setCustomerId(customerId);
+        ScenarioDataContainer.getInstance().putValue("customerId", customerId);
         logger.info("Customer ID: " + customerId);
+    }
+
+    @Then("^I get the customer's nationalities using the known customer id$")
+    public void getCustomerNationalitiesFromCustomerId() {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String customerId = CommonDataHolder.getInstance().getCustomerId();
+        String baseQuery = String.format(
+                "SELECT NATIONALITY_CODE, NCA_NATIONALITY_CODE2, NCA_NATIONALITY_CODE3 FROM customers WHERE CUSTOMER_SOURCE_REF_ID = '%s'",
+                customerId);
+
+        List<String> nationality1List = databaseDataHandler.executeSelectStatementAndGetColumnAsList(baseQuery, "NATIONALITY_CODE");
+        List<String> nationality2List = databaseDataHandler.executeSelectStatementAndGetColumnAsList(baseQuery, "NCA_NATIONALITY_CODE2");
+        List<String> nationality3List = databaseDataHandler.executeSelectStatementAndGetColumnAsList(baseQuery, "NCA_NATIONALITY_CODE3");
+
+        String nationality1 = (nationality1List != null && !nationality1List.isEmpty()) ? nationality1List.get(0) : "";
+        String nationality2 = (nationality2List != null && !nationality2List.isEmpty()) ? nationality2List.get(0) : "";
+        String nationality3 = (nationality3List != null && !nationality3List.isEmpty()) ? nationality3List.get(0) : "";
+
+        ScenarioDataContainer.getInstance().putValue("nationality1", nationality1);
+        ScenarioDataContainer.getInstance().putValue("nationality2", nationality2);
+        ScenarioDataContainer.getInstance().putValue("nationality3", nationality3);
+
+        logger.info("nationality1: " + nationality1);
+        logger.info("nationality2: " + nationality2);
+        logger.info("nationality3: " + nationality3);
     }
 
     @Then("^I execute the following query and get a account id$")
