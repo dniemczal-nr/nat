@@ -4106,4 +4106,58 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         scenarioDataContainer.putValue("alertId", alertId);
         System.out.println("Remembered alertId: " + alertId);
     }
+
+    @Then("^I assert that in field with xpath \"([^\"]*)\" I can see current timestamp day and month and year and hour$")
+    public void iAssertCurrentTimestampInFieldWithXpath(String fieldXpath) {
+        final java.util.Date now = new java.util.Date();
+        final java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy HH");
+        final String expectedCurrent = sdf.format(now);
+
+        // Also allow previous hour
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        cal.setTime(now);
+        cal.add(java.util.Calendar.HOUR_OF_DAY, -1);
+        final String expectedPrevious = sdf.format(cal.getTime());
+
+        waits.waitForElementVisibility(By.xpath(fieldXpath));
+        WebElement field = driver.findElement(By.xpath(fieldXpath));
+        String fieldValue = field.getAttribute("value");
+        if (fieldValue == null || fieldValue.isEmpty()) {
+            fieldValue = field.getText();
+        }
+
+        boolean matches = fieldValue.contains(expectedCurrent) || fieldValue.contains(expectedPrevious);
+        assertTrue(
+                "Field value does not contain current or previous date and hour. Expected to find: "
+                        + expectedCurrent + " or " + expectedPrevious + " in: " + fieldValue,
+                matches
+        );
+    }
+
+    @Then("^I assert that in field with xpath \"([^\"]*)\" I do not see current timestamp day and month and year and hour$")
+    public void iAssertCurrentTimestampNotInFieldWithXpath(String fieldXpath) {
+        final java.util.Date now = new java.util.Date();
+        final java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy HH");
+        final String expectedCurrent = sdf.format(now);
+
+        // Also check previous hour
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        cal.setTime(now);
+        cal.add(java.util.Calendar.HOUR_OF_DAY, -1);
+        final String expectedPrevious = sdf.format(cal.getTime());
+
+        waits.waitForElementVisibility(By.xpath(fieldXpath));
+        WebElement field = driver.findElement(By.xpath(fieldXpath));
+        String fieldValue = field.getAttribute("value");
+        if (fieldValue == null || fieldValue.isEmpty()) {
+            fieldValue = field.getText();
+        }
+
+        boolean matches = fieldValue.contains(expectedCurrent) || fieldValue.contains(expectedPrevious);
+        assertFalse(
+                "Field value should NOT contain current or previous date and hour. Found: "
+                        + expectedCurrent + " or " + expectedPrevious + " in: " + fieldValue,
+                matches
+        );
+    }
 }
