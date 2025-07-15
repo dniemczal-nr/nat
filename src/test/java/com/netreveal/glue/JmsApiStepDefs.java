@@ -36,6 +36,7 @@ public class JmsApiStepDefs {
             connectionFactory.setIntProperty(WMQConstants.WMQ_CONNECTION_MODE, WMQConstants.WMQ_CM_CLIENT);
             connectionFactory.setStringProperty(WMQConstants.WMQ_QUEUE_MANAGER, Config.getQManager());
 
+
             // Create a JMS context
             context = connectionFactory.createContext(JMSContext.AUTO_ACKNOWLEDGE);
 
