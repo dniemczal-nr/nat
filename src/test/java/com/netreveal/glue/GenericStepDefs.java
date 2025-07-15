@@ -3939,7 +3939,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @When("^I select date \"(\\d+)\" days from now for field: \"([^\"]*)\"$")
+    @When("^I select date \"(-?\\d+)\" days from now for field: \"([^\"]*)\"$")
     public void selectDateNDaysFromNowForField(int daysFromNow, String fieldId) throws Throwable {
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         LocalDate target = LocalDate.now().plusDays(daysFromNow);
@@ -4295,5 +4295,35 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 expected,
                 "Value mismatch in column '" + headerText + "'"
         );
+    }
+
+    @Then("I do not see any value in fields:")
+    public void iDoNotSeeAnyValueInFields(DataTable table) {
+        List<String> fieldNames = table.asList(String.class);
+        for (String fieldName : fieldNames) {
+            // Skip the header if asList gives it (sometimes the first row is the header)
+            if (fieldName.equalsIgnoreCase("field_name")) {
+                continue;
+            }
+            WebElement field;
+            try {
+                field = driver.findElement(By.name(fieldName));
+            } catch (NoSuchElementException e) {
+                throw new AssertionError("Field with name '" + fieldName + "' not found!", e);
+            }
+            String tag = field.getTagName().toLowerCase();
+            if (tag.equals("input") || tag.equals("textarea")) {
+                if (!field.getAttribute("value").isEmpty()) {
+                    throw new AssertionError("Expected field '" + fieldName + "' to be empty, but it was: " + field.getAttribute("value"));
+                }
+            } else if (tag.equals("select")) {
+                String selected = new Select(field).getFirstSelectedOption().getAttribute("value");
+                if (!selected.isEmpty()) {
+                    throw new AssertionError("Expected select '" + fieldName + "' to be empty, but selected value is: " + selected);
+                }
+            } else {
+                throw new RuntimeException("Unknown field type for: " + fieldName + ", tag: " + tag);
+            }
+        }
     }
 }
