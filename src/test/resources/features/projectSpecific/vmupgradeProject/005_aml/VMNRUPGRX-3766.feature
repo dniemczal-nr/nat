@@ -50,4 +50,3 @@ Feature: [VMNRUPGRX-3766] Refer to Senior Colleague
     Examples:
       | user  |
       | test_lpe_supr |
-
