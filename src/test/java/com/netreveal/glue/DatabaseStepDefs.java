@@ -311,7 +311,7 @@ public class DatabaseStepDefs {
         logger.info("nationality3: " + nationality3);
     }
 
-    @Then("^I execute the following query and get a account id$")
+    @When("^I execute the following query and get a account id$")
     public void getAccountIdWithQuery(String query) {
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String accountId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "account_source_ref_id");

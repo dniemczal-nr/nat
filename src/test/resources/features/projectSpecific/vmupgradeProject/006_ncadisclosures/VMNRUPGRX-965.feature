@@ -31,7 +31,7 @@ Feature: [VMNRUPGRX-965] - Case Details - Content - Disclosures
       | Assigned To       |
       | Filing Type       |
       | Disclosure Type   |
-      | View - Preview      |
+      | View - Preview    |
       | Action            |
     And I logout
 

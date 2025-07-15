@@ -3590,7 +3590,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         inputField.sendKeys(customerId);
     }
 
-    @Then("^I enter remembered account id value into field with id \"([^\"]*)\"$")
+    @When("^I enter remembered account id value into field with id \"([^\"]*)\"$")
     public void enterRememberedAccountIdValueIntoFieldWithId(String fieldId) {
         // Retrieve the accountId from CommonDataHolder (singleton)
         String accountId = CommonDataHolder.getInstance().getAccountId();
@@ -4120,7 +4120,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         System.out.println("Remembered alertId: " + alertId);
     }
 
-    @Then("I remember value at {string} and store it as {string}")
+    @When("I remember value at {string} and store it as {string}")
     public void iRememberValueAtAndStoreItAs(String xpath, String variableName) {
         WebElement element = driver.findElement(By.xpath(xpath));
         String value = element.getAttribute("value");
@@ -4131,7 +4131,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         System.out.println("Stored value from [" + xpath + "] as [" + variableName + "]: " + value);
     }
 
-    @Then("I put value from {string} into field at {string}")
+    @When("I put value from {string} into field at {string}")
     public void iPutValueFromVariableIntoFieldAtXpath(String variableName, String xpath) {
         String value = scenarioDataContainer.getValue(variableName);
         WebElement field = driver.findElement(By.xpath(xpath));
@@ -4140,21 +4140,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         System.out.println("Set field at [" + xpath + "] with value from [" + variableName + "]: " + value);
     }
 
-    @Then("I get balance value from {string} and store it as {string}")
+    @When("I get balance value from {string} and store it as {string}")
     public void iGetBalanceValueFromAndStoreItAs(String xpath, String variableName) {
         WebElement element = driver.findElement(By.xpath(xpath));
         String balanceText = element.getText();
         // Remove everything except digits, dot, minus (strip thousands separator)
         String numericValue = balanceText.replaceAll("[^0-9.-]", "");
         scenarioDataContainer.putValue(variableName, numericValue);
-        System.out.println("Stored integer BALANCE value from [" + xpath + "] as [" + variableName + "]: " + numericValue);
     }
 
     @Then("I assert that {string} equals {string}")
     public void iAssertThatEquals(String variableName1, String variableName2) {
         Object value1 = scenarioDataContainer.getValue(variableName1);
         Object value2 = scenarioDataContainer.getValue(variableName2);
-        System.out.println("Asserting: [" + variableName1 + "] = " + value1 + " vs [" + variableName2 + "] = " + value2);
         org.junit.Assert.assertEquals(
                 "Values for variables [" + variableName1 + "] and [" + variableName2 + "] do not match.",
                 value1, value2
