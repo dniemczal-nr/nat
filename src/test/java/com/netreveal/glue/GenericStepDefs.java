@@ -1400,10 +1400,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I see warning containing message: \"([^\"]*)\"$")
     public void iSeeWarningContainingMessage(String warningMessage) {
-        String xpath = ".//div[@class='warning'] | .//span[@class='validationError'] "
-                + "| .//p[contains(@id,'notification')]";
+        String xpath = "//div[@class='warning']"
+                + " | //span[@class='validationError']"
+                + " | //p[contains(@id,'notification')]"
+                + " | //div[contains(@class, 'ab-notification') and contains(@class, 'error')]"
+                + " | //div[contains(@class, 'ab-notification') and contains(@class, 'error')]//p"
+                + " | //p[@id='ab-notification-description']";
         waits.waitForElementVisibility(By.xpath(xpath));
-        assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(warningMessage);
+        String messageText = driver.findElement(By.xpath(xpath)).getText().replaceAll("\\s+", " ").trim();
+        assertThat(messageText).contains(warningMessage);
     }
 
     @Then("^I see success containing message: \"([^\"]*)\"$")
@@ -1640,6 +1645,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 iSeeColumnNamed(valueRow.get("COLUMN NAME"), valueRow.get("SECTION NAME"));
             } catch (StaleElementReferenceException ex) {
                 iSeeColumnNamed(valueRow.get("COLUMN NAME"), valueRow.get("SECTION NAME"));
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
+    @Then("^I see following fields in section$")
+    public void iSeeFollowingFieldsInSection(List<Map<String, String>> valueList) throws Throwable {
+        for (Map<String, String> valueRow : valueList) {
+            try {
+                utils.iSeeFieldLabeled(valueRow.get("FIELD LABEL"), valueRow.get("SECTION NAME"));
+            } catch (StaleElementReferenceException ex) {
+                utils.iSeeFieldLabeled(valueRow.get("FIELD LABEL"), valueRow.get("SECTION NAME"));
             }
         }
         iWaitForProcessingEnd();
@@ -2269,7 +2286,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             waits.waitForElementToBeClickableAndClick(header);
         }
         try {
-            waits.waitForSeconds("1");
+            waits.waitForSeconds("3");
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }

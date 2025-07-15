@@ -1,11 +1,13 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.HistoricalAlertDetailsPage;
 import com.netreveal.pages.WLMAlertDetailsPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
+import com.netreveal.pages.other.HistoricalCaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
@@ -24,6 +26,8 @@ import static com.google.common.truth.Truth.assertWithMessage;
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
     private WLMAlertDetailsPage alertDetailsWLMPage;
+    private HistoricalAlertDetailsPage alertDetailsHistoricalPage;
+    private HistoricalCaseDetailsPage caseDetailsHistoricalPage;
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
@@ -475,6 +479,18 @@ public class GroupWorkStepDefs {
     public void iAmOnWLMAlertDetailsPage() {
         alertDetailsWLMPage = WLMAlertDetailsPage.initWLMAlertDetailsPage();
         alertDetailsWLMPage.alertManagementClick();
+    }
+
+    @When("^I am on Historical Alert Details Page$")
+    public void iAmOnHistoricalAlertDetailsPage() {
+        alertDetailsHistoricalPage = HistoricalAlertDetailsPage.initHistoricalAlertDetailsPage();
+        alertDetailsHistoricalPage.alertAuditLogClick();
+    }
+
+    @When("^I am on Historical Case Details Page$")
+    public void iAmOnHistoricalCaseDetailsPage() {
+        caseDetailsHistoricalPage = HistoricalCaseDetailsPage.initHistoricalCaseDetailsPage();
+        caseDetailsHistoricalPage.caseAuditLogClick();
     }
 
     @When("I enter and remember comment on Action Comment Section on Alert Details Page")

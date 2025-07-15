@@ -1,13 +1,14 @@
 #mvn clean verify -Dcucumber.filter.tags="@SNBV8-2334_SNB_V8_HistoicalDataCaseDetails" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
+@SNBV8_2282_SNB_V8_HistoricalWLMAlerts
 @SNBV8-2334_SNB_V8_HistoicalDataCaseDetails
 
 Feature: Historical Data on Case Details screen
 
   Background:
     Given I open NetReveal Environment
-  
+
   Scenario Outline: Visual verification of Historical Case Details screen layout
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -17,7 +18,7 @@ Feature: Historical Data on Case Details screen
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Historical Data"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
-    Then I see element with id: "SNB_EIM_Cust_HistoricalData_HeaderV8"
+    Then I see element with id: "SNB_EIM_Cust_HistoricalData_Header"
     Then I see tab with label: "Case Details"
     Then I see tab with label: "Historical Case Audit Log"
     Then I see tab with label: "Related Subjects"
@@ -197,14 +198,14 @@ Feature: Historical Data on Case Details screen
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     And I click on tab with label: "Current Alerts List"
     Then I see column: "Alert ID" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    And I see column: "Type/Sub-Type" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    And I see column: "Alert Description" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    And I see column: "Age in Days" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    And I see column: "Assigned To" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    And I see column: "Priority" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    And I see column: "Alert Status" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    And I see column: "Score" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    And I see column: "Organization Unit" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
+    Then I see column: "Type/Sub-Type" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
+    Then I see column: "Alert Description" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
+    Then I see column: "Age in Days" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
+    Then I see column: "Assigned To" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
+    Then I see column: "Priority" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
+    Then I see column: "Alert Status" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
+    Then I see column: "Score" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
+    Then I see column: "Organization Unit" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
 
     Examples:
       | user  | cust_id    |
