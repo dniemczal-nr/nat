@@ -85,7 +85,7 @@ public class TestFilesStepDefs {
             throws IOException {
         //Iteration of id goes through every file and every row in the directory, so it's irrelevant from which file
         //iteration number is taken. In this case it's taken from CUSTOMERS file.
-        scenarioDataContainer.putValue("iterationNumber", testDataHandler.getIterationNumberFromCustomerIdFromBatchFile(
+        scenarioDataContainer.putValue("iterationNumber", testDataHandler.getIterationNumberFromCustomerFile(
                 testDataHandler.getCustomerIdFromBatchFileInRow(directoryName).get(1)));
     }
 

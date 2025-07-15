@@ -5,6 +5,9 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class RestApiStepDefs {
@@ -46,6 +49,24 @@ public class RestApiStepDefs {
                 && !(expectedResponse.equalsIgnoreCase(scenarioDataContainer.getList("code").get(0)))) {
             Assert.fail(String.format("Actual response is %s, but should be %s",
                     scenarioDataContainer.getList("hitOrNotList").get(0), expectedResponse));
+        }
+    }
+
+    @Then("I assert that expected responses are equal to responses from message after sending WLM Subject message")
+    public void iAssertThatExpectedResponsesAreEqualToResponsesFromMessageAfterSendingWlmSubjectMessage() {
+        testDataHandler.getAndStoreListOfHitOrNoHitFromResponseInfo();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> expectedResponses = scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile").values().stream().map(
+                dataMap -> dataMap.get("expected_response")).collect(Collectors.toList());
+        if (!(expectedResponses.equals(scenarioDataContainer.getList("hitOrNotList"))
+                && !(expectedResponses.equals(scenarioDataContainer.getList("code"))))) {
+            String expected = expectedResponses.stream().collect(Collectors.joining("\n"));
+            String actual = scenarioDataContainer.getList("hitOrNotList").stream().collect(Collectors
+                    .joining("\n"));
+            String message = "Expected list and Actual list DO NOT MATCH:\n"
+                    + "Expected:\n" + expected + "\n"
+                    + "Actual:\n" + actual;
+            Assert.fail(message);
         }
     }
 }

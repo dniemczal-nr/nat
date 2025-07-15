@@ -356,6 +356,16 @@ public class DatabaseStepDefs {
                 .isEqualTo("SUCCEEDED");
     }
 
+    @Then("I assert that entry with given custId {string} from file {string}, metroMessageId {string} "
+            + "and sentFlag {string} appeared in MetroCddAdjudication table")
+    public void iAssertThatEntryWithGivenCustIdFromFileMessageIdAndFlagSentAppearedInMetroCddAdjudicationTable(
+            String custId, String fileName, String metroMessageId, String sentFlag) throws IOException {
+        String fullCustId = custId + "-" + testDataHandler.getIterationNumberFromCustomerFile(testDataHandler
+                .getCustomerIdFromMessageData(fileName));
+        assertThat(databaseDataHandler.getNumberOfRowsFromMetroCddAdjudicationTableWithGivenData(fullCustId,
+                metroMessageId, sentFlag)).isEqualTo(1);
+    }
+
     @Then("I assert that AML Operations process with name {string} and notes {string} has finished "
             + "successfully")
     public void iAssertThatAmlOperationProcessWithNameAndNotesHasFinishedSuccessfully(String processName,

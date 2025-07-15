@@ -139,6 +139,17 @@ public class DatabaseDataHandler {
         return executeSelectStatementAndGetSpecificColumnFirstValue(query, "status");
     }
 
+    //CDD
+    public int getNumberOfRowsFromMetroCddAdjudicationTableWithGivenData(String custId, String metroMessageId,
+                                                                         String sentFlag) {
+        String sentOnCondition = sentFlag.equals("Y") ? "and to_char(sent_on, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '"
+                + getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries() + "'" : "and sent_on is null";
+        String condition = String.format("customer_id = '%s' and metro_message_id = '%s' "
+                + "and to_char(created_at, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s' and sent_flag = '%s'", custId,
+                metroMessageId, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(), sentFlag) + sentOnCondition;
+        return getNumberOfRowsInTable("metro_cdd_adjudication_message_log", condition);
+    }
+
     //AML
     public String getStatusOfProceededAmlOperationWithProcessNameDateAndNotesWithoutProcessingDate(String processName,
                                                                                                    String notes) {
