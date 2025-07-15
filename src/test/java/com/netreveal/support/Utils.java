@@ -965,4 +965,56 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void iSeeFieldLabeled(String fieldLabel, String sectionTitle) {
+        WebElement sectionDivider = driver.findElement(By.xpath(
+                "//span[contains(@class, 'SectionDivider') and normalize-space(text())='" + sectionTitle + "']"
+        ));
+        WebElement dividerDiv = sectionDivider.findElement(By.xpath("./ancestor::div[contains(@class,'SectionDivider')][1]"));
+        WebElement anchor = dividerDiv.findElement(By.xpath(".//a[contains(@data-section-divider, '')]"));
+        String sectionId = anchor.getAttribute("data-section-divider");
+        if (sectionId == null || sectionId.isEmpty()) {
+            sectionId = anchor.getAttribute("id");
+        }
+        WebElement sectionContent;
+        try {
+            sectionContent = driver.findElement(By.id(sectionId));
+        } catch (Exception e) {
+            String[] parts = sectionId.split("__");
+            String guessId = sectionId;
+            if (parts.length > 1) {
+                guessId = parts[parts.length - 1];
+            }
+            sectionContent = driver.findElement(By.id(guessId));
+        }
+        WebElement tdWithLabel = sectionContent.findElement(By.xpath(
+                ".//td[.//label[normalize-space(text())='" + fieldLabel + "']]"
+        ));
+        WebElement label = tdWithLabel.findElement(By.xpath(".//label[normalize-space(text())='" + fieldLabel + "']"));
+        Assert.assertTrue(label.isDisplayed(), "Field label '" + fieldLabel + "' not found in section '" + sectionTitle + "'");
+        String forAttr = label.getAttribute("for");
+        List<WebElement> inputs = tdWithLabel.findElements(By.xpath(".//input"));
+        boolean foundInput = false;
+        if (forAttr != null && !forAttr.isEmpty()) {
+            try {
+                WebElement input = tdWithLabel.findElement(By.id(forAttr));
+                foundInput = input.isDisplayed();
+            } catch (NoSuchElementException ex) {
+                for (WebElement input: inputs) {
+                    if (input.isDisplayed()) {
+                        foundInput = true;
+                        break;
+                    }
+                }
+            }
+        } else {
+            for (WebElement input: inputs) {
+                if (input.isDisplayed()) {
+                    foundInput = true;
+                    break;
+                }
+            }
+        }
+        Assert.assertTrue(foundInput, "Input for label '" + fieldLabel + "' not found in section '" + sectionTitle + "'");
+    }
+
 }
