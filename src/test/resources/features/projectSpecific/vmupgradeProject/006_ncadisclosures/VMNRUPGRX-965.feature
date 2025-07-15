@@ -1,11 +1,10 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-3166 -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-965 -Dheadless=false
 
-@VMNRUPGRX-3166
+@VMNRUPGRX-965
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
-Feature: [VMNRUPGRX-3166] - Case Details - Content - Disclosures
+Feature: [VMNRUPGRX-965] - Case Details - Content - Disclosures
 
   Background:
     Given I open NetReveal Environment
