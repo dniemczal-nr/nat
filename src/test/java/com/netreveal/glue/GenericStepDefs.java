@@ -4160,4 +4160,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 matches
         );
     }
+
+    @Then("I assert that I cannot see any element with the specific defined texts")
+    public void iAssertThatICannotSeeAnyElementWithSpecificDefinedText(DataTable dataTable) {
+        List<String> texts = dataTable.asList();
+        for (String text : texts) {
+            By xpath = By.xpath("//*[text()='" + text + "']");
+            assertThat(utils.isElementPresent(xpath)).isFalse();
+        }
+    }
 }
