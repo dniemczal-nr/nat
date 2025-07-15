@@ -867,18 +867,6 @@ public class TestDataHandler {
                             getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
                                             xmlLine, "//Message//Data"), "//txn//organization"));
-                    selectedData.put("subject_pep_screen",
-                            getElementTextFromXmlByXpath(
-                                    getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_pep_screen"));
-                    selectedData.put("subject_sanc_screen",
-                            getElementTextFromXmlByXpath(
-                                    getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_sanc_screen"));
-                    selectedData.put("subject_advm_screen",
-                            getElementTextFromXmlByXpath(
-                                    getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_advm_screen"));
                     selectedData.put("subject_id",
                             getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
@@ -891,39 +879,14 @@ public class TestDataHandler {
                             getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
                                             xmlLine, "//Message//Data"), "//txn//subject_dob"));
-                    selectedData.put("subject_nationality",
+                    selectedData.put("subject_country",
                             getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_nationality"));
-                    selectedData.put("subject_country_of_origin",
-                            getElementTextFromXmlByXpath(
-                                    getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_country_of_origin"));
-                    selectedData.put("subject_country_of_residence",
-                            getElementTextFromXmlByXpath(
-                                    getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_country_of_residence"));
-                    selectedData.put("subject_tax_number",
-                            getElementTextFromXmlByXpath(
-                                    getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_tax_number"));
-                    selectedData.put("subject_policy_role_type",
-                            getElementTextFromXmlByXpath(
-                                    getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_policy_role_type"));
+                                            xmlLine, "//Message//Data"), "//txn//subject_country"));
                     selectedData.put("expected_response",
                             getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
                                             xmlLine, "//Message//Data"), "//txn//expected_response"));
-                    selectedData.put("subject_national_id",
-                            getElementTextFromXmlByXpath(
-                                    getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_national_id"));
-                    selectedData.put("subject_passport_id",
-                            getElementTextFromXmlByXpath(
-                                    getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_passport_id"));
-
                     resultMap.put(
                             getElementTextFromXmlByXpath(xmlLine, "//Message/Id"), selectedData);
                 }
