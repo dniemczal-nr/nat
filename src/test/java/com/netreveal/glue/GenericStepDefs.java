@@ -4388,4 +4388,109 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
     }
+
+    @Then("^I enter the remembered accountId into the field with xpath \"([^\"]*)\"$")
+    public void enterRememberedAccountIdIntoFieldWithXpath(String xpath) {
+        String accountId = ScenarioDataContainer.getInstance().getValue("accountId");
+        if (accountId == null) {
+            throw new IllegalStateException("No accountId found in ScenarioDataContainer. Make sure it was set before this step.");
+        }
+        WebElement inputField = driver.findElement(By.xpath(xpath));
+        inputField.clear();
+        inputField.sendKeys(accountId);
+    }
+
+    @When("^I expand section with XPath: \"([^\"]*)\"$")
+    public void iExpandSectionWithXPath(String expandButtonXPath) {
+        WebElement toggle = driver.findElement(By.xpath(expandButtonXPath));
+        String classAttr = toggle.getAttribute("class");
+        if (classAttr != null && classAttr.contains("collapsed")) {
+            // Optionally scroll to the element
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", toggle);
+            // Optionally use JS click for robustness
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", toggle);
+            // Or just: toggle.click();
+        }
+    }
+
+    @When("I remember all values from column {string} in TABLE_CONTENT as {string}")
+    public void rememberAllValuesFromColumnInTableContent(String columnName, String variableName) {
+        if (tableContent == null || tableContent.trim().isEmpty()) {
+            throw new IllegalStateException("TABLE_CONTENT is empty or null!");
+        }
+
+        // Split lines and trim
+        String[] lines = tableContent.trim().split("\\R");
+        if (lines.length < 2) {
+            throw new AssertionError("TABLE_CONTENT does not contain data rows.");
+        }
+
+        // Split header row
+        String[] headers = lines[0].split("\\t", -1);
+        int colIdx = -1;
+        for (int i = 0; i < headers.length; i++) {
+            if (headers[i].trim().equalsIgnoreCase(columnName.trim())) {
+                colIdx = i;
+                break;
+            }
+        }
+        if (colIdx == -1) {
+            throw new AssertionError("No column named '" + columnName + "' found in TABLE_CONTENT. Headers: " + Arrays.toString(headers));
+        }
+
+        List<String> values = new ArrayList<>();
+        for (int i = 1; i < lines.length; i++) {
+            String[] row = lines[i].split("\\t", -1);
+            if (row.length > colIdx) {
+                String val = row[colIdx].trim();
+                if (!val.isEmpty() && !val.equals(columnName.trim())) { // skip header/empty
+                    values.add(val);
+                }
+            }
+        }
+
+        if (values.isEmpty()) {
+            throw new AssertionError("No non-empty values found in column '" + columnName + "'.");
+        }
+
+        // Store as pipe-joined string (works with legacy scenario variable containers)
+        String joinedValues = String.join("|", values);
+        ScenarioDataContainer.getInstance().putValue(variableName, joinedValues);
+
+        System.out.println("[DEBUG] Remembered values from column '" + columnName + "' as variable '" + variableName + "': " + values);
+    }
+
+    private List<String> toStringList(Object value) {
+        if (value instanceof List) {
+            return (List<String>) value;
+        } else if (value instanceof String) {
+            String str = ((String) value).trim();
+            if (str.contains("|")) {
+                return Arrays.asList(str.split("\\|"));
+            } else if (!str.isEmpty()) {
+                return Collections.singletonList(str);
+            }
+        }
+        return Collections.emptyList();
+    }
+
+    @Then("^I assert the list \"([^\"]*)\" matches the list \"([^\"]*)\"$")
+    public void iAssertTheListMatchesTheList(String var1, String var2) {
+        Object raw1 = ScenarioDataContainer.getInstance().getValue(var1);
+        Object raw2 = ScenarioDataContainer.getInstance().getValue(var2);
+
+        if (raw1 == null || raw2 == null) {
+            throw new AssertionError("One of the variables is null: " + var1 + " = " + raw1 + ", " + var2 + " = " + raw2);
+        }
+
+        List<String> list1 = toStringList(raw1);
+        List<String> list2 = toStringList(raw2);
+
+        System.out.println("[DEBUG] Comparing lists: " + var1 + "=" + list1 + " | " + var2 + "=" + list2);
+
+        // Use .equals for order-sensitive, or use Sets for order-insensitive
+        if (!list1.equals(list2)) {
+            throw new AssertionError("Lists do not match!\n" + var1 + ": " + list1 + "\n" + var2 + ": " + list2);
+        }
+    }
 }

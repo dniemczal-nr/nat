@@ -463,4 +463,16 @@ public class DatabaseStepDefs {
         String value = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, columnName);
         ScenarioDataContainer.getInstance().putValue(variableName, value);
     }
+
+    @When("^I execute the following query and get an account id$")
+    public void getAccountIdWithQuery(String query) {
+        // Replace [alertId], [userId], etc. if present
+        query = replaceKnownVariables(query);
+
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String accountId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+                query, "ACCOUNT_ID");
+        ScenarioDataContainer.getInstance().putValue("accountId", accountId);
+        logger.info("Account ID: " + accountId);
+    }
 }
