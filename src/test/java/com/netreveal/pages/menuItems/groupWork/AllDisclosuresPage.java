@@ -2,12 +2,16 @@ package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.AllDisclosuresDetails;
+import org.junit.Assert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> {
 
@@ -103,6 +107,17 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
     @FindBy(xpath = "(//td[contains(@class,'ViewPreview')][not(preceding-sibling::"
             + "td[contains(@class,' ROW_LOCK')]/img)]/a[text()='View'])[1]")
     private WebElement firstAvailableDisclosureNameToView;
+
+    @FindBy(xpath = "(//td[contains(@class,'Search_MatchingDISC_KEY')][not(preceding-sibling::"
+            + "td[contains(@class,'ROW_LOCK')]/img)]//span)[1]")
+    private WebElement firstAvailableDisclosureKeyValue;
+
+    @FindBy(xpath = "(//td[contains(@class,'cell_DISC_DisclosureID_')]//span)[1]")
+    private WebElement firstDisclosureIdValue;
+
+    @FindBy(xpath = "(//td[contains(@class,'ActionCode')][not(preceding-sibling::"
+            + "td[contains(@class,' ROW_LOCK')]/img)]/a[text()='Send File'])[1]")
+    private WebElement sendFileLink;
 
     public boolean checkDisclosureDetailsFields(AllDisclosuresDetails disclosureDetails) {
         boolean check = true;
@@ -310,5 +325,61 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
 
     public void selectFirstAvailableCaseToView() {
         waits.waitForElementToBeClickableAndClick(firstAvailableDisclosureNameToView);
+    }
+
+    public void selectSendFile() {
+        waits.waitForElementToBeClickableAndClick(sendFileLink);
+    }
+
+    public String getFirstDisclosureIDFromAllDisclosures() {
+        waits.waitForProcessingToFinish(processingTable);
+        return firstAvailableDisclosureKeyValue.getText();
+    }
+
+    public String getFirstDisclosureIDValue() {
+        waits.waitForProcessingToFinish(processingTable);
+        return firstDisclosureIdValue.getText();
+    }
+
+    public String getStatusForDisclosureId(String disclosureId) {
+        String xpath = "//td[contains(@class,'cell_DISC_Search_MatchingDISC_KEY') and .//span[normalize-space(text())='" + disclosureId + "']]/following-sibling::td[contains(@class,'cell_DISC_Search_MatchingSTATUS_NAME')]//span";
+        WebElement statusElement = driver.findElement(By.xpath(xpath));
+        return statusElement.getText();
+    }
+
+    public void chooseSendFileForDisclosure(String disclosureId) {
+        String xpath = "//td[contains(@class,'cell_DISC_Search_MatchingDISC_KEY') and .//span[normalize-space(text())='" + disclosureId + "']]"
+                + "/following-sibling::td"
+                + "[contains(@class,'Action') or contains(@class,'ActionCode')]"
+                + "//a[normalize-space()='Send File']";
+        WebElement sendFileLink = driver.findElement(By.xpath(xpath));
+        waits.waitForElementToBeClickableAndClick(sendFileLink);
+    }
+
+    public void openAuditLogForDisclosure(String disclosureId) {
+        String xpath =
+                "//td[contains(@class,'cell_DISC_Search_MatchingDISC_KEY') and .//span[normalize-space(text())='" + disclosureId + "']]"
+                        + "/following-sibling::td[contains(@class,'cell_DISC_Search_Matching_AuditView')]"
+                        + "//a[.//span[normalize-space(text())='Audit Log']]";
+        WebElement auditLogLink = driver.findElement(By.xpath(xpath));
+        waits.waitForElementToBeClickableAndClick(auditLogLink);
+    }
+
+    public void assertEditOptionIsClickable() {
+        try {
+            // Wait until the element is present and clickable
+            waits.waitForElementVisibility(firstAvailableDisclosureNameToEdit);
+            waits.waitForElementToBeClickable(firstAvailableDisclosureNameToEdit);
+
+            // Assert that it is displayed and enabled
+            Assert.assertTrue("Edit link is not displayed!", firstAvailableDisclosureNameToEdit.isDisplayed());
+            Assert.assertTrue("Edit link is not enabled!", firstAvailableDisclosureNameToEdit.isEnabled());
+
+            // Try clicking to confirm no exceptions
+            firstAvailableDisclosureNameToEdit.click();
+
+        } catch (NoSuchElementException | ElementNotInteractableException e) {
+            Assert.fail("Edit option is not clickable: " + e.getMessage());
+        }
     }
 }
