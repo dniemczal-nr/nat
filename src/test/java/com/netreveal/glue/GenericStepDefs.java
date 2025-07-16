@@ -4388,4 +4388,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
     }
+
+    @Then("I enter remembered case id into the field with id {string}")
+    public void enterRememberedCaseIdIntoFieldWithId(String fieldId) {
+        if (extractedData == null || extractedData.isEmpty()) {
+            throw new IllegalStateException("No remembered case id is available to enter.");
+        }
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        inputField.clear();
+        inputField.sendKeys(extractedData);
+    }
 }
