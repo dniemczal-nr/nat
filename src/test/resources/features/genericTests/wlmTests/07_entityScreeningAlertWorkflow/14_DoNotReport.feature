@@ -7,7 +7,6 @@
 @WlmEsAlerts
 @08_UndoFail
 #@QuickRegressionAlerts
-@WIP
 
 Feature: WLM - ES - 008 - Alert - Undo Fail key action
 

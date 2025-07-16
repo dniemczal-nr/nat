@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Message>
+    <Id>swift#0_MT_RBIV9UPGDR_1275</Id>
+    <Type>SWIFT</Type>
+    <Sequence>swift</Sequence>
+    <Data><![CDATA[{1:F01RZSTAT2GXXXX0000000000}{2:I103RZBAATWWXXXXN}{4:
+:20:1545029272000001
+:23B:CRED
+:32A:250604EUR271,56
+:50K:/AT593821000005037288
+AL MAZIDIH
+Sauerbrunnstrase 15 8510 Stainz
+:52A:RZSTAT2G210
+:57A:DAAEDEDDXXX
+:59:/DE51300606010051086715
+AL MAZIDIH
+:71A:SHA
+:72:Mitgliedsbeitrag 115700
+-}]]>
+    </Data>
+</Message>

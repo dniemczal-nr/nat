@@ -7,7 +7,6 @@
 @WlmEsAlerts
 @13_Report
 #@QuickRegressionAlerts
-@WIP
 
 Feature: WLM - ES - 013 - Alert - Report key action
 

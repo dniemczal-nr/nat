@@ -8,7 +8,6 @@
 @18_AddDocument
 @TESTAUTOAI-625
 #@QuickRegressionAlerts
-@WIP
 
 Feature: WLM - ES - 018 - Alert - Add Document
 

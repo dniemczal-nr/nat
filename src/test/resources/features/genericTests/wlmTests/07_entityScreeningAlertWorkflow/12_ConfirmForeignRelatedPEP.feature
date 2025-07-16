@@ -7,7 +7,6 @@
 @WlmEsAlerts
 @12_ConfirmForeignRelatedPEP
 #@QuickRegressionAlerts
-@WIP
 
 Feature: WLM - ES - 012 - Alert - Confirm Foreign Related PEP key action
 

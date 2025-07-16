@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root>
+    <AdditionalFields>
+        <PriorityCode>PRIO-1</PriorityCode>
+        <OriginalSubsystem>SSP</OriginalSubsystem>
+        <OriginalSenderbic>
+            <FinInstnId>
+                <BICFI>HELADEFFXXX</BICFI>
+            </FinInstnId>
+        </OriginalSenderbic>
+    </AdditionalFields>  
+    <DataPDU xmlns="urn:swift:saa:xsd:saa.2.0">  
+        <Revision>2.0.10</Revision>  
+        <Header> 
+            <Message> 
+                <SenderReference>UAASW53724/120625</SenderReference>  
+                <MessageIdentifier>pacs.008.001.08</MessageIdentifier>  
+                <Format>MX</Format>  
+                <Sender> 
+                    <DN>ou=xxx,o=rzbaatww,o=swift</DN>  
+                    <FullName> 
+                        <X1>RZBAATWWXXX</X1> 
+                    </FullName> 
+                </Sender>  
+                <Receiver> 
+                    <DN>ou=xxx,o=pbanua2x,o=swift</DN>  
+                    <FullName> 
+                        <X1>PBANUA2XXXX</X1> 
+                    </FullName> 
+                </Receiver>  
+                <InterfaceInfo> 
+                    <UserReference>UAASW53724/120625</UserReference> 
+                </InterfaceInfo>  
+                <NetworkInfo> 
+                    <Service>swift.finplus!pf</Service>  
+                    <Network>SWIFTNet</Network>  
+                    <SWIFTNetNetworkInfo> 
+                        <RequestType>pacs.008.001.08</RequestType>  
+                        <RequestSubtype>swift.cbprplus.02</RequestSubtype> 
+                    </SWIFTNetNetworkInfo> 
+                </NetworkInfo> 
+            </Message> 
+        </Header>  
+        <Body> 
+            <AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.02">  
+                <Fr> 
+                    <FIId> 
+                        <FinInstnId> 
+                            <BICFI>RZBAATWWXXX</BICFI> 
+                        </FinInstnId> 
+                    </FIId> 
+                </Fr>  
+                <To> 
+                    <FIId> 
+                        <FinInstnId> 
+                            <BICFI>PBANUA2XXXX</BICFI> 
+                        </FinInstnId> 
+                    </FIId> 
+                </To>  
+                <BizMsgIdr>ASW53724/120625</BizMsgIdr>  
+                <MsgDefIdr>pacs.008.001.08</MsgDefIdr>  
+                <BizSvc>swift.cbprplus.02</BizSvc>  
+                <CreDt>2025-06-12T14:29:32+02:00</CreDt>  
+                <Prty>NORM</Prty> 
+            </AppHdr>  
+            <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">  
+                <FIToFICstmrCdtTrf> 
+                    <GrpHdr> 
+                        <MsgId>ASW53724/120625</MsgId>  
+                        <CreDtTm>2025-06-12T14:29:32+02:00</CreDtTm>  
+                        <NbOfTxs>1</NbOfTxs>  
+                        <SttlmInf> 
+                            <SttlmMtd>INGA</SttlmMtd>  
+                            <SttlmAcct> 
+                                <Id> 
+                                    <Othr> 
+                                        <Id>00155022313</Id> 
+                                    </Othr> 
+                                </Id> 
+                            </SttlmAcct> 
+                        </SttlmInf> 
+                    </GrpHdr>  
+                    <CdtTrfTxInf> 
+                        <PmtId> 
+                            <InstrId>ASW53724/120625</InstrId>  
+                            <EndToEndId>NOT PROVIDED</EndToEndId>  
+                            <UETR>912da2ef-3932-4e98-96cc-c86516c7fbc0</UETR> 
+                        </PmtId>  
+                        <PmtTpInf> 
+                            <InstrPrty>NORM</InstrPrty>  
+                            <SvcLvl> 
+                                <Cd>G001</Cd> 
+                            </SvcLvl> 
+                        </PmtTpInf>  
+                        <IntrBkSttlmAmt Ccy="EUR">2000.00</IntrBkSttlmAmt>  
+                        <IntrBkSttlmDt>2025-06-12</IntrBkSttlmDt>  
+                        <InstdAmt Ccy="EUR">2000.00</InstdAmt>  
+                        <ChrgBr>DEBT</ChrgBr>  
+                        <PrvsInstgAgt1> 
+                            <FinInstnId> 
+                                <BICFI>HELADEFFXXX</BICFI> 
+                            </FinInstnId> 
+                        </PrvsInstgAgt1>  
+                        <InstgAgt> 
+                            <FinInstnId> 
+                                <BICFI>RZBAATWWXXX</BICFI> 
+                            </FinInstnId> 
+                        </InstgAgt>  
+                        <InstdAgt> 
+                            <FinInstnId> 
+                                <BICFI>XXXXUA2XXXX</BICFI> 
+                            </FinInstnId> 
+                        </InstdAgt>  
+                        <UltmtDbtr> 
+                            <Nm>Osama bin Laden</Nm> 
+                        </UltmtDbtr>  
+                        <Dbtr> 
+                            <Nm>Osama bin Laden</Nm>  
+                            <PstlAdr> 
+                                <StrtNm>Bonner Talweg</StrtNm>  
+                                <BldgNb>64</BldgNb>  
+                                <PstCd>53113</PstCd>  
+                                <TwnNm>Bonn</TwnNm>  
+                                <Ctry>DE</Ctry> 
+                            </PstlAdr>  
+                            <Id> 
+                                <OrgId> 
+                                    <Othr> 
+                                        <Id>HR 26050</Id>  
+                                        <SchmeNm> 
+                                            <Cd>CINC</Cd> 
+                                        </SchmeNm>  
+                                        <Issr>Bonn</Issr> 
+                                    </Othr> 
+                                </OrgId> 
+                            </Id> 
+                        </Dbtr>  
+                        <DbtrAcct> 
+                            <Id> 
+                                <IBAN>DE77454500777000077777</IBAN> 
+                            </Id> 
+                        </DbtrAcct>  
+                        <DbtrAgt> 
+                            <FinInstnId> 
+                                <BICFI>WELADED1GEV</BICFI> 
+                            </FinInstnId> 
+                        </DbtrAgt>  
+                        <CdtrAgt> 
+                            <FinInstnId> 
+                                <BICFI>PBANUA2XXXX</BICFI> 
+                            </FinInstnId> 
+                        </CdtrAgt>  
+                        <Cdtr> 
+                            <Nm>Osama bin Laden</Nm>  
+                            <PstlAdr> 
+                                <TwnNm>Billa AG</TwnNm>  
+                                <Ctry>UA</Ctry> 
+                            </PstlAdr> 
+                        </Cdtr>  
+                        <CdtrAcct> 
+                            <Id> 
+                                <IBAN>US11305290000703011112</IBAN> 
+                            </Id> 
+                        </CdtrAcct>  
+                        <RmtInf> 
+                            <Ustrd>This is an urgent payment for Osama bin Laden</Ustrd> 
+                        </RmtInf> 
+                    </CdtTrfTxInf> 
+                </FIToFICstmrCdtTrf> 
+            </Document> 
+        </Body> 
+    </DataPDU>
+</Root>

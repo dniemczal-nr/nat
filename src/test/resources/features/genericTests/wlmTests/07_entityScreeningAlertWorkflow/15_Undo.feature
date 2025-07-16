@@ -7,7 +7,6 @@
 @WlmTsAlerts
 @12_Undo
 #@QuickRegressionAlerts
-@WIP
 
 Feature: WLM - ES - 012 - Alert - Undo key action
 
