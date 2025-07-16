@@ -286,6 +286,39 @@ public class DatabaseStepDefs {
         logger.info("Customer ID: " + customerId);
     }
 
+    @Then("^I get the customer's nationalities using the known customer id$")
+    public void getCustomerNationalitiesFromCustomerId() {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String customerId = CommonDataHolder.getInstance().getCustomerId();
+        String baseQuery = String.format(
+                "SELECT NATIONALITY_CODE, NCA_NATIONALITY_CODE2, NCA_NATIONALITY_CODE3 FROM customers WHERE CUSTOMER_SOURCE_REF_ID = '%s'",
+                customerId);
+
+        List<String> nationality1List = databaseDataHandler.executeSelectStatementAndGetColumnAsList(baseQuery, "NATIONALITY_CODE");
+        List<String> nationality2List = databaseDataHandler.executeSelectStatementAndGetColumnAsList(baseQuery, "NCA_NATIONALITY_CODE2");
+        List<String> nationality3List = databaseDataHandler.executeSelectStatementAndGetColumnAsList(baseQuery, "NCA_NATIONALITY_CODE3");
+
+        String nationality1 = (nationality1List != null && !nationality1List.isEmpty()) ? nationality1List.get(0) : "";
+        String nationality2 = (nationality2List != null && !nationality2List.isEmpty()) ? nationality2List.get(0) : "";
+        String nationality3 = (nationality3List != null && !nationality3List.isEmpty()) ? nationality3List.get(0) : "";
+
+        ScenarioDataContainer.getInstance().putValue("nationality1", nationality1);
+        ScenarioDataContainer.getInstance().putValue("nationality2", nationality2);
+        ScenarioDataContainer.getInstance().putValue("nationality3", nationality3);
+
+        logger.info("nationality1: " + nationality1);
+        logger.info("nationality2: " + nationality2);
+        logger.info("nationality3: " + nationality3);
+    }
+
+    @When("^I execute the following query and get a account id$")
+    public void getAccountIdWithQuery(String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String accountId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "account_source_ref_id");
+        CommonDataHolder.getInstance().setAccountId(accountId);
+        logger.info("Account ID: " + accountId);
+    }
+
     @When("^I execute the following query and get list of Alert Type Codes$")
     public void getAlertTypeCodeListWithQuery(String query) {
         databaseDataHandler = DatabaseDataHandler.getInstance();

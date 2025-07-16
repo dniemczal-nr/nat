@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.menuItems.groupWork.AllDisclosuresPage;
 import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.myWork.myAlerts.MyAlertsPage;
 import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
@@ -38,6 +39,7 @@ public class MyWorkStepDefs {
     private SentItemsPage sentItemsPage;
     private SimpleSupport simpleSupport;
     private WeeklyViewPage weeklyViewPage;
+    private AllDisclosuresPage allDisclosuresPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @Then("^I see at least: \"(.*)\" rows in My Alerts section$")
@@ -672,4 +674,14 @@ public class MyWorkStepDefs {
         createCasePage = CreateCasePage.initCreateCasePage();
         createCasePage.linkToNewCaseCreateWLM(simpleSupport.getCreateCase());
     }
+
+    @When("^I create a new case for disclosure with the following details:$")
+    public void iCreateANewCaseForDisclosureWithTheFollowingDetails(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase());
+    }
+
 }
