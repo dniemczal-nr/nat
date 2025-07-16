@@ -4451,4 +4451,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         inputField.clear();
         inputField.sendKeys(extractedData);
     }
+
+    @When("^I generate random value with prefix: \"([^\"]*)\" and enter it to the field with id: \"([^\"]*)\" and store as variable: \"([^\"]*)\"$")
+    public void iGenerateRandomValueWithPrefixAndEnterToFieldById(String prefix, String fieldId, String variableName) throws Throwable {
+        int random = (int) (Math.random() * 100000 + 1);
+        String randomValue = prefix + random;
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement field = driver.findElement(By.id(fieldId));
+        field.clear();
+        field.sendKeys(randomValue);
+        utils.putVariable(variableName, randomValue);
+        iWaitForProcessingEnd();
+    }
 }
