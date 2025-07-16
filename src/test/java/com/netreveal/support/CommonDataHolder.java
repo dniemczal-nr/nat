@@ -130,6 +130,10 @@ public class CommonDataHolder {
         this.accountId = accountId;
     }
 
+    public String getAccountId() {
+        return this.accountId;
+    }
+
     public String getCusAccLink() {
         return this.cusAccLink;
     }
