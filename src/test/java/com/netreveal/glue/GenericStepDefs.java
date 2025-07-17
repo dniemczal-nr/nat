@@ -4440,4 +4440,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
     }
+
+    @When("^I enter value from variable: \"([^\"]*)\" to text field with Id: \"([^\"]*)\"$")
+    public void iEnterValueFromVariableToTextFieldWithId(String variableName, String fieldId) throws Throwable {
+        String value = scenarioDataContainer.getValue(variableName); // Fetch variable value
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement element = driver.findElement(By.id(fieldId));
+        element.clear();
+        element.sendKeys(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
+    }
 }
