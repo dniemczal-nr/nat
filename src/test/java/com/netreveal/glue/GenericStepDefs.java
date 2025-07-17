@@ -193,7 +193,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I enter value: \"([^\"]*)\" to filter field: \"([^\"]*)\"$")
     public void iEnterValueToFilterField(String value, String shortFieldName) throws Throwable {
-        String xpath = ".//input[contains(@title,'" + shortFieldName +  "')][contains(@class, 'ui-autocomplete-input')]";
+        String xpath = ".//input[contains(@title,'" + shortFieldName + "')][contains(@class, 'ui-autocomplete-input')]";
         WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
@@ -203,6 +203,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         WebElement textbox = driver.findElement(By.xpath(xpath));
         textbox.sendKeys(Keys.ENTER);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter value: \"([^\"]*)\" to filter field with title: \"([^\"]*)\"$")
+    public void iEnterValueToFilterFieldWithTitle(String value, String fieldName) throws Throwable {
+        String xpath = "//input[contains(@title, \"" + fieldName + "\")]";
+        WebElement input = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
+        input.clear();
+        input.sendKeys(utils.getOrConvertValue(value));
+        input.sendKeys(Keys.ENTER);
         iWaitForProcessingEnd();
     }
 
@@ -249,7 +259,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id(elementId)).click();
         iWaitForProcessingEnd();
     }
-
 
 
     @When("^I click on link with text: \"([^\"]*)\"$")
@@ -1729,7 +1738,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         for (Map<String, String> valueRow : valueList) {
             String fieldName = valueRow.get("FIELD NAME");
             String expectedValue = valueRow.get("VALUE");
-            Utils.assertVisibleFieldValueEquals(driver, fieldName,expectedValue);
+            Utils.assertVisibleFieldValueEquals(driver, fieldName, expectedValue);
         }
     }
 
@@ -2282,7 +2291,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             WebElement link = header.findElement(By.xpath(".//a[normalize-space(text())='" + headerName + "']"));
             waits.waitForElementToBeClickableAndClick(link);
         } catch (NoSuchElementException e) {
-            // Fallback: click the header directly
             waits.waitForElementToBeClickableAndClick(header);
         }
         try {
@@ -2300,6 +2308,28 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(headerLink);
         waits.waitForSeconds("1");
     }
+
+    @When("^I click table header with name \"([^\"]*)\" in table with id \"([^\"]*)\"$")
+    public void iClickTableHeaderWithNameInTableWithId(String headerName, String tableId) throws InterruptedException {
+        WebElement table = driver.findElement(By.id(tableId));
+        List<WebElement> headers = table.findElements(By.xpath(".//th/div[contains(@class, 'DataTables_sort_wrapper')]"));
+        boolean found = false;
+        for (WebElement div : headers) {
+            String text = div.getText().trim();
+            if (text.equalsIgnoreCase(headerName.trim())) {
+                waits.waitForElementVisibility(div);
+                waits.waitForElementToBeClickableAndClick(div);
+                waits.waitForSeconds("1");
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            throw new NoSuchElementException(
+                    "No table header named '" + headerName + "' found in table with id '" + tableId + "'");
+        }
+    }
+
 
     @When("I click first link on table with class: \"([^\"]*)\"$")
     public void iClickFirstLinkOnTableWithClass(String tableDivClass) {

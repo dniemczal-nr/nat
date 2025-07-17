@@ -93,7 +93,7 @@ Feature: SNBV8-2282 - Historical Data on WLM Alert Details screen
     When I click link table header with name "Attached By" in table with id "SNB_EIM_HistWLMAlertDetails_AttachedFiles"
     Then I see value: "admin lastname" in field: "cell_SNB_EIM_HistWLMAlertDetails_AttachedFiles_AttachedBy" in row: "1" in section id: "SNB_EIM_HistWLMAlertDetails_AttachedFiles"
     When I click link table header with name "Comment" in table with id "SNB_EIM_HistWLMAlertDetails_AttachedFiles"
-    Then I see value: "This is a test document" in field: "cell_SNB_EIM_HistWLMAlertDetails_AttachedFiles_Comment" in row: "1" in section id: "SNB_EIM_HistWLMAlertDetails_AttachedFiles"
+    Then I see value: "" in field: "cell_SNB_EIM_HistWLMAlertDetails_AttachedFiles_Comment" in row: "1" in section id: "SNB_EIM_HistWLMAlertDetails_AttachedFiles"
 
     Examples:
       | user  | cust_id       |

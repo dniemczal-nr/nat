@@ -2,7 +2,7 @@
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8_2282_SNB_V8_HistoricalWLMAlerts
-@2532_SNB_V8_HistoicalDataCaseSearch
+@SNBV8-2532_SNB_V8_HistoicalDataCaseSearch
 
 Feature: SNBV8-2282 - Historical Data - Cases Search Screen
 
