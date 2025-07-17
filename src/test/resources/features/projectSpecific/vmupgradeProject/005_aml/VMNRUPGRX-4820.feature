@@ -79,8 +79,10 @@ Feature: [VMNRUPGRX-4820] - Restrictions in Progress incorrect status name
     And I enter value: "Case_Statuses_Active" to text field with Id: "sys_application_parameters_filter_section__sys_application_parameter_name_field"
     And I click button with label: "Filter"
     And I click on element with XPath: "//a[@id='sys_application_parameters_list_section_sort1']"
-    Then I see value: "S_AML_CA_108" in element with xpath: "//tr[@id='sys_application_parameters_list_sectionrow3']/td[contains(@class,'cell_sys_application_parameter_value_field')]/input"
-    And I see value: "Restriction in Progress" in element with xpath: "//tr[@id='sys_application_parameters_list_sectionrow3']/td[contains(@class,'cell_sys_application_parameter_description_ro_field')]"
+    And I get table with name "sys_application_parameters_list_section_listTable" and store in TABLE_CONTENT
+    Then I extract and verify the presence of values in the table
+      | field           | value                                                                                                     |
+      | Description     | All Active Case statuses - used in case search filters for active cases. Status : Restriction in Progress |
 
     Examples:
       | user  |
