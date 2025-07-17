@@ -13,8 +13,8 @@ Feature: [VMNRUPGRX-2725] - Group Work-> All Alerts(Generic view)-> Alerted Acco
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Accounts"
-    And I execute the following query and get an account id
-      | SELECT DISTINCT v.ACCOUNT_SOURCE_REF_ID as ACCOUNT_ID FROM V_ACCOUNTS_SEARCH_RESULTS v LEFT OUTER JOIN ALERT_REASONS ar ON v.ACCOUNT_ID=ar.REASON_RAISED_ON_ID WHERE v.ORGUNIT_CODE IN ('VMAMLA','VMBENE','VMEMP','VMUK','GRO','SHA') AND ar.REASON_SOURCE_SYSTEM='SMBD' AND ar.REASON_RAISED_ON_NAME='Account' |
+    And I execute the following query and get a account id
+      | SELECT DISTINCT v.ACCOUNT_SOURCE_REF_ID FROM V_ACCOUNTS_SEARCH_RESULTS v LEFT OUTER JOIN ALERT_REASONS ar ON v.ACCOUNT_ID=ar.REASON_RAISED_ON_ID WHERE v.ORGUNIT_CODE IN ('VMAMLA','VMBENE','VMEMP','VMUK','GRO','SHA') AND ar.REASON_SOURCE_SYSTEM='SMBD' AND ar.REASON_RAISED_ON_NAME='Account' |
     And I enter the remembered accountId into the field with xpath "//input[@id='VMEIM_SearchAccount__VMEIM_SearchAccountSourceRefId']"
     And I click button with label: "Search"
     And I click on element with XPath: "(//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]//a)[1]"
