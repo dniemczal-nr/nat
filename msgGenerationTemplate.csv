@@ -3506,3 +3506,4 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3507;;;;pacs.004;;;;MX original debtor name check against Stop descriptor USD ISP;;;;;;;;
 3508;;;;pacs.004;;;;MX receiver branch name check against the Stop Descriptor Donbass Republic;;;;;;;;
 3509;;;;pacs.004;;;;MX ultimate creditor contact details name check against the Armament Control List;;;;;;;;
+3510;;;;pacs.004;;;;MX ultimate creditor contact details name check against the Armament Control List;;;;;;;;

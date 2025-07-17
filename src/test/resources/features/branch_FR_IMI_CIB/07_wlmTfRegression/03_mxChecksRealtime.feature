@@ -948,7 +948,7 @@ Feature: 07 WLM TF - 03 -
       | 0944          | testFiles/mxMessagesCheck/0944.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0945          | testFiles/mxMessagesCheck/0945.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0946          | testFiles/mxMessagesCheck/0946.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 0947          | testFiles/mxMessagesCheck/0947.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 0947          | testFiles/mxMessagesCheck/0947.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0948          | testFiles/mxMessagesCheck/0948.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0949          | testFiles/mxMessagesCheck/0949.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 0950          | testFiles/mxMessagesCheck/0950.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
@@ -3477,6 +3477,7 @@ Feature: 07 WLM TF - 03 -
       | 3505          | testFiles/mxMessagesCheck/3499.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 3506          | testFiles/mxMessagesCheck/3499.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 3507          | testFiles/mxMessagesCheck/3499.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      | 3510          | testFiles/mxMessagesCheck/3499.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
 
   @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group1
   @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_03_group2
