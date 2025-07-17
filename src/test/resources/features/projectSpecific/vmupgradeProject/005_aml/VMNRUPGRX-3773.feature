@@ -9,7 +9,7 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if 'Closed on' field is not updated in alert details screen - DAML Assumed option
+  Scenario Outline: Check if For Linked - Reported and Closed status Alert, 'Assigned By' is updated to system user
     When I log into NetReveal as "<user>"
     And I hove over element with title: "Create New Alert"
     And I click element by id: "EIM_buttonSection_14AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20"
