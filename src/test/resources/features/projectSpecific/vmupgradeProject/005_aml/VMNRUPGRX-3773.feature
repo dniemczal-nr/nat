@@ -56,16 +56,57 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
     And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
     And I click on element with XPath: "//a[normalize-space(text())='Reasons']"
     And I enter value: "202" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReason_Narrative"
-    And I enter value: "200" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_SummaryReasonForSuspicion"
-    And I enter value: "Success" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_TransactionSummary"
+    And I enter value: "400" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_SummaryReasonForSuspicion"
+    And I enter value: "test" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_TransactionSummary"
     And I click button with label: "Validate and Save"
     Then I click button with label: "Validate All"
-    And I click button with label: "Send for Approval"
+    When I click button with label: "Send for Approval"
     And I logout
     And I log into NetReveal as "<user2>"
-
-
-
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I enter value from variable: "caseName" into the field with id: "VMEIM_SearchCase__VMEIM_SearchCaseNameIncludes"
+    And I click button with label: "Search"
+    And I select the first available case on All Cases Page
+    And I hove over element with title: "Documentary evidence associated with the case: files, notes, emails, and so on."
+    And I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsDFRM_btnContent_DisclosuresEIM_btnContent0"
+    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    And I click button with label: "DISC_LeftHeaderDISC_ApproveDisclosure5"
+    And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
+    Then I extract and verify the presence of values in the table
+      | field           | value                            |
+      | Last Updated By | VM LPE Risk Systems Manager Test |
+      | Assigned To     | VM LPE Investigator Test         |
+    When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
+    Then I extract and verify the presence of values in the table
+      | field           | value                            |
+      | Last Updated By | VM LPE Risk Systems Manager Test |
+      | Assigned To     | VM LPE Investigator Test         |
+    When I wait here for: "60" seconds
+    And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    And I click button with label: "VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually2"
+    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSAR_ID_Manual__DISC_Acknowledge_SARID_1"
+    And I click button with label: "Save"
+    And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
+    Then I extract and verify the presence of values in the table
+      | field           | value                            |
+      | Last Updated By | VM LPE Risk Systems Manager Test |
+      | Assigned To     | VM LPE Investigator Test         |
+    When I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0"
+    And I click on element with XPath: "//*[@id='VMAML__CaseDetails_CaseManagement_RO_v32_SA']"
+    Then I see text: "VM LPE Investigator Test" in element with XPath: "//div[@id='VMAML_CaseDetails_SA__VMAML__CaseDetails_CaseManagement_RO_v32_SA']//label[text()='Assigned To']/ancestor::span/following-sibling::span//span[contains(@class,'ab-value')]"
+    And I see text: "VM LPE Investigator Test" in element with XPath: "//div[@id='VMAML_CaseDetails_SA__VMAML__CaseDetails_CaseManagement_RO_v32_SA']//label[text()='Assigned By']/ancestor::span/following-sibling::span//span[contains(@class, 'ab-value')]"
+    When I hove over element with title: "Alerts, Cases, Accounts and Transactions"
+    And I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnEntities_CurrentAlertsEIM_btnEntities10"
+    And I click on element with XPath: "//table//tr/td[3]/a"
+    And I click on element with XPath: "//*[@id='AML__PeopleAndDates_RO_v32']"
+    Then I see text: "VM LPE Investigator Test" in element with XPath: "//table//label[text()='Assigned To']/ancestor::span[contains(@class,'pairLeft')]/following-sibling::span[contains(@class,'pairRight')]//span[contains(@class,'ab-value')]"
+    And I see text: "VM LPE Risk Systems Manager Test" in element with XPath: "//table//label[text()='Last Updated By']/ancestor::span[contains(@class,'pairLeft')]/following-sibling::span[contains(@class,'pairRight')]//span[contains(@class,'ab-value')]"
+    And I see text: "VM LPE Investigator Test" in element with XPath: "//table//label[text()='Assigned By']/ancestor::span[contains(@class,'pairLeft')]/following-sibling::span[contains(@class,'pairRight')]//span[contains(@class,'ab-value')]"
+    And I logout
 
     Examples:
       | user         | user2               |

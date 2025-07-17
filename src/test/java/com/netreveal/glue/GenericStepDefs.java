@@ -4463,4 +4463,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.putVariable(variableName, randomValue);
         iWaitForProcessingEnd();
     }
+
+    @When("^I enter value from variable: \"([^\"]*)\" into the field with id: \"([^\"]*)\"$")
+    public void iEnterValueFromVariableIntoFieldById(String variableName, String fieldId) throws Throwable {
+        String value = utils.getVariable(variableName);
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement field = driver.findElement(By.id(fieldId));
+        field.clear();
+        field.sendKeys(value);
+        iWaitForProcessingEnd();
+    }
 }
