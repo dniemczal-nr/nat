@@ -158,6 +158,8 @@ Feature: Historical Data on Case Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Historical Data"
+    And I click element by id: "ToolTables_SNB_EIM_Cust_HistoricalData_CasesList_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_EIM_Cust_HistoricalData_CasesList_interactiveListTable_4"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I click on tab with label: "Narrative"
     Then I see value: "Narrative" in text field: "Narrative"
