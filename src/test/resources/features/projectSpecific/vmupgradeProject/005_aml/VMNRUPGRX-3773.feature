@@ -3,7 +3,6 @@
 @VMNRUPGRX-3773
 @aml_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Alert, 'Assigned By' is updated to system user
 
