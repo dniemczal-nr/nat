@@ -65,11 +65,12 @@ Feature: Historical Data - Alert Search Screen
     And I click button with label: "Clear"
     And I enter value: "%0%" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Submit"
-    And I click table header with name "Case Name" in section "Matching Alerts"
-    And I wait here for: "3" seconds
+    And I click element by id: "ToolTables_SNB_EIM_HistAlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_EIM_HistAlertsSearchResults_interactiveListTable_4"
+    And I enter value: "%0%" to filter field with title: "Case Name"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Alerts"
     Then I am on Historical Case Details Page
 
     Examples:
-      | user  |wrong_value|
-      | admin |Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis|
+      | user  | wrong_value                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+      | admin | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis |

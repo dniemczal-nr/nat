@@ -132,6 +132,7 @@ Feature: Historical Data on Case Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Historical Data"
+    And I enter text: "C160701068" in column named: "Case ID" in section name: "Cases"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I click on tab with label: "Attached Files"
     When I click link table header with name "Date" in table with id "SNB_EIM_HistoricalCaseDetails_AttachedFiles"
@@ -143,11 +144,11 @@ Feature: Historical Data on Case Details screen
     When I click link table header with name "Attached By" in table with id "SNB_EIM_HistoricalCaseDetails_AttachedFiles"
     Then I see value: "admin lastname" in column: "Attached By" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_AttachedFiles"
     When I click link table header with name "Comment" in table with id "SNB_EIM_HistoricalCaseDetails_AttachedFiles"
-    Then I see value: "TSETTESTTESTTESTSTTSET" in column: "Comment" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_AttachedFiles"
+    Then I see value: "" in column: "Comment" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_AttachedFiles"
 
     Examples:
       | user  | cust_id    |
-      | admin | 4554214578 |
+      | admin | CUSTA10246 |
 
   Scenario Outline: Check for Narrative section on Historical Case Details screen
     When I log into NetReveal as "<user>"
@@ -174,18 +175,19 @@ Feature: Historical Data on Case Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Historical Data"
+    And I enter text: "C160701068" in column named: "Case ID" in section name: "Cases"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I click on tab with label: "Notes"
     When I click link table header with name "Date" in table with id "SNB_EIM_HistoricalCaseDetails_Notes"
-    Then I see value: "09/06/2025" in column: "Date" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_Notes"
+    Then I see value: "30/12/2016" in column: "Date" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_Notes"
     When I click link table header with name "Author" in table with id "SNB_EIM_HistoricalCaseDetails_Notes"
     Then I see value: "admin lastname" in column: "Author" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_Notes"
     When I click link table header with name "Note" in table with id "SNB_EIM_HistoricalCaseDetails_Notes"
-    Then I see value: "This is a test note no 6, for the purposes of the ticket SNBV8-2283" in column: "Note" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_Notes"
+    Then I see value: "test note" in column: "Note" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_Notes"
 
     Examples:
       | user  | cust_id    |
-      | admin | 4554214578 |
+      | admin | CUSTA10246 |
 
   Scenario Outline: Check for Current Alerts List section on Historical Case Details screen
     When I log into NetReveal as "<user>"
@@ -195,18 +197,28 @@ Feature: Historical Data on Case Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Historical Data"
+    And I enter text: "C160701072" in column named: "Case ID" in section name: "Cases"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
-    And I click on tab with label: "Current Alerts List"
-    Then I see column: "Alert ID" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    Then I see column: "Type/Sub-Type" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    Then I see column: "Alert Description" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    Then I see column: "Age in Days" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    Then I see column: "Assigned To" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    Then I see column: "Priority" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    Then I see column: "Alert Status" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    Then I see column: "Score" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
-    Then I see column: "Organization Unit" in table in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList"
+    Then I click on tab with label: "Current Alerts List"
+    When I click table header with name "Alert ID" in table with id "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    Then I see value: "CDD20160309120800" in column: "Alert ID" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    When I click table header with name "Type/Sub-Type" in table with id "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    Then I see value: "NCB ODD" in column: "Type/Sub-Type" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    When I click table header with name "Alert Description" in table with id "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    Then I see value: "Score: 28.0 Risk Level: High Previous Risk Level: High" in column: "Alert Description" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    When I click table header with name "Age in Days" in table with id "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    Then I see any value in field: "AGE_IN_DAYS" in row: "1" in section: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    When I click table header with name "Assigned To" in table with id "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    Then I see value: "" in column: "Assigned To" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    When I click table header with name "Priority" in table with id "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    Then I see value: "High" in column: "Priority" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    When I click table header with name "Alert Status" in table with id "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    Then I see value: "New" in column: "Alert Status" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    When I click table header with name "Score" in table with id "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    Then I see value: "28" in column: "Score" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    When I click table header with name "Organization Unit" in table with id "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
+    Then I see value: "NCB" in column: "Organization Unit" in row: "1" in table id: "SNB_EIM_HistoricalCaseDetails_CurrentAlertsList_interactiveListTable"
 
     Examples:
       | user  | cust_id    |
-      | admin | 4554214578 |
+      | admin | CUSTA10246 |
