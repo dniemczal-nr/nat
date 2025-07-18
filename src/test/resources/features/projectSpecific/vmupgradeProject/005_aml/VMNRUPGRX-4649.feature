@@ -3,7 +3,6 @@
 @VMNRUPGRX-4649
 @aml_regression
 @full_regression
-@tz_testing
 
   #Before running this feature, ensure that the database contains accounts with the maximum length for ACCOUNT_SOURCE_REF_ID and ACCOUNT_SOURCE_UNIQUE_ID as per IFS specifications.
 
