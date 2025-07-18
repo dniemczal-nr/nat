@@ -4473,4 +4473,42 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         field.sendKeys(value);
         iWaitForProcessingEnd();
     }
+
+    @When("^I enter remembered ([^\\s]+) value into field with id \"([^\"]*)\"$")
+    public void enterRememberedColumnValueIntoFieldWithId(String columnName, String fieldId) {
+        String value = ScenarioDataContainer.getInstance().getValue(columnName);
+        if (value == null) {
+            throw new IllegalStateException("No value found in ScenarioDataContainer for key: " + columnName);
+        }
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
+        inputField.clear();
+        inputField.sendKeys(value);
+    }
+
+    @When("^I remember the date as \"([^\"]*)\"$")
+    public void iRememberTheDateAs(String variableName) {
+        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+        String formattedDate = sdf.format(new java.util.Date());
+        ScenarioDataContainer.getInstance().putValue(variableName, formattedDate);
+        System.out.println("Remembered " + variableName + " as: " + formattedDate);
+    }
+
+    @When("^I enter date value with offset ([-+]?\\d+) days to text field with id: \"([^\"]*)\" and remember it as \"([^\"]*)\"$")
+    public void iEnterDateValueWithOffsetToTextFieldWithIdAndRemember(int dayOffset, String fieldId, String variableName) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DAY_OF_MONTH, dayOffset);
+        String targetDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(calendar.getTime());
+
+        driver.findElement(By.id(fieldId)).sendKeys(targetDate);
+
+        // Remember the computed date
+        ScenarioDataContainer.getInstance().putValue(variableName, targetDate);
+
+        iWaitForProcessingEnd();
+        System.out.println("Remembered " + variableName + " as: " + targetDate);
+    }
 }
