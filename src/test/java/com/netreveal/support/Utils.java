@@ -966,55 +966,73 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void iSeeFieldLabeled(String fieldLabel, String sectionTitle) {
-        WebElement sectionDivider = driver.findElement(By.xpath(
-                "//span[contains(@class, 'SectionDivider') and normalize-space(text())='" + sectionTitle + "']"
-        ));
-        WebElement dividerDiv = sectionDivider.findElement(By.xpath("./ancestor::div[contains(@class,'SectionDivider')][1]"));
-        WebElement anchor = dividerDiv.findElement(By.xpath(".//a[contains(@data-section-divider, '')]"));
-        String sectionId = anchor.getAttribute("data-section-divider");
-        if (sectionId == null || sectionId.isEmpty()) {
-            sectionId = anchor.getAttribute("id");
-        }
-        WebElement sectionContent;
+        WebElement sectionContent = null;
         try {
-            sectionContent = driver.findElement(By.id(sectionId));
-        } catch (Exception e) {
-            String[] parts = sectionId.split("__");
-            String guessId = sectionId;
-            if (parts.length > 1) {
-                guessId = parts[parts.length - 1];
+            WebElement sectionDivider = driver.findElement(By.xpath(
+                    "//span[contains(@class, 'SectionDivider') and normalize-space(text())='" + sectionTitle + "']"
+            ));
+            WebElement dividerDiv = sectionDivider.findElement(By.xpath("./ancestor::div[contains(@class,'SectionDivider')][1]"));
+            WebElement anchor = dividerDiv.findElement(By.xpath(".//a[contains(@data-section-divider, '')]"));
+            String sectionId = anchor.getAttribute("data-section-divider");
+            if (sectionId == null || sectionId.isEmpty()) {
+                sectionId = anchor.getAttribute("id");
             }
-            sectionContent = driver.findElement(By.id(guessId));
+            try {
+                sectionContent = driver.findElement(By.id(sectionId));
+            } catch (NoSuchElementException e) {
+                String[] parts = sectionId.split("__");
+                String guessId = sectionId;
+                if (parts.length > 1) {
+                    guessId = parts[parts.length - 1];
+                }
+                sectionContent = driver.findElement(By.id(guessId));
+            }
+        } catch (NoSuchElementException notSectionDivider) {
+            try {
+                WebElement tabLink = driver.findElement(By.xpath(
+                        "//ul//a[normalize-space(.)='" + sectionTitle + "']"
+                ));
+                String tabId = tabLink.getAttribute("id");
+                String sectionDivId = tabId.endsWith("tab") ? tabId.substring(0, tabId.length() - 3) : tabId;
+                String outerSectionId = "outerSection" + sectionDivId;
+                try {
+                    WebElement outerSection = driver.findElement(By.id(outerSectionId));
+                    sectionContent = outerSection.findElement(By.id(sectionDivId));
+                } catch (NoSuchElementException e) {
+                    sectionContent = driver.findElement(By.id(sectionDivId));
+                }
+            } catch (NoSuchElementException tabNotFound) {
+                throw new AssertionError("Section '" + sectionTitle + "' not found by SectionDivider or tab");
+            }
         }
-        WebElement tdWithLabel = sectionContent.findElement(By.xpath(
-                ".//td[.//label[normalize-space(text())='" + fieldLabel + "']]"
-        ));
-        WebElement label = tdWithLabel.findElement(By.xpath(".//label[normalize-space(text())='" + fieldLabel + "']"));
-        Assert.assertTrue(label.isDisplayed(), "Field label '" + fieldLabel + "' not found in section '" + sectionTitle + "'");
-        String forAttr = label.getAttribute("for");
-        List<WebElement> inputs = tdWithLabel.findElements(By.xpath(".//input"));
-        boolean foundInput = false;
+        WebElement labelElem = null;
+        try {
+            labelElem = sectionContent.findElement(By.xpath(
+                    ".//label[normalize-space(text())='" + fieldLabel + "']"
+            ));
+            Assert.assertTrue(labelElem.isDisplayed(), "Label '" + fieldLabel + "' is not displayed in section '" + sectionTitle + "'");
+        } catch (NoSuchElementException ex) {
+            throw new AssertionError("Label '" + fieldLabel + "' not found in section '" + sectionTitle + "'");
+        }
+        boolean foundValueOrInput = false;
+        String forAttr = labelElem.getAttribute("for");
         if (forAttr != null && !forAttr.isEmpty()) {
             try {
-                WebElement input = tdWithLabel.findElement(By.id(forAttr));
-                foundInput = input.isDisplayed();
-            } catch (NoSuchElementException ex) {
-                for (WebElement input: inputs) {
-                    if (input.isDisplayed()) {
-                        foundInput = true;
-                        break;
-                    }
-                }
+                WebElement inputInSection = sectionContent.findElement(By.id(forAttr));
+                foundValueOrInput = inputInSection.isDisplayed();
+            } catch (NoSuchElementException e) {
             }
-        } else {
-            for (WebElement input: inputs) {
-                if (input.isDisplayed()) {
-                    foundInput = true;
-                    break;
+        }
+        if (!foundValueOrInput) {
+            WebElement td = labelElem.findElement(By.xpath("./ancestor::td[1]"));
+            List<WebElement> possibleSpansAndInputs = td.findElements(By.xpath(".//span[contains(@class,'pairRight') or contains(@class,'fieldspan') or contains(@class,'ab-value') or contains(@class, 'ab-read-only')]"));
+            possibleSpansAndInputs.addAll(td.findElements(By.xpath(".//input")));
+            for (WebElement elem : possibleSpansAndInputs) {
+                if (elem.isDisplayed()) {
+                    foundValueOrInput = true;
                 }
             }
         }
-        Assert.assertTrue(foundInput, "Input for label '" + fieldLabel + "' not found in section '" + sectionTitle + "'");
+        Assert.assertTrue(foundValueOrInput, "Field '" + fieldLabel + "' (visible value or input) not found in section '" + sectionTitle + "'");
     }
-
 }
