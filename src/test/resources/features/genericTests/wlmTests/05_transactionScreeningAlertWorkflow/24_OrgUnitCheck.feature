@@ -9,7 +9,6 @@
 @24_OrgUnitCheck
 @QuickRegressionAlerts
 @Regression
-  @WIP
 
 Feature: WLM - TS - 23 - Alert - Create alert and check OrgUnit
 
