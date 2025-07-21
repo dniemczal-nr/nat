@@ -1021,6 +1021,7 @@ public class Utils extends BasePage<Utils> {
                 WebElement inputInSection = sectionContent.findElement(By.id(forAttr));
                 foundValueOrInput = inputInSection.isDisplayed();
             } catch (NoSuchElementException e) {
+                // Input not found by 'for' attribute; will try to find value elsewhere.
             }
         }
         if (!foundValueOrInput) {
