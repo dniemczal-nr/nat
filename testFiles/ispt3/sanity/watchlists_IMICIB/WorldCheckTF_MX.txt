@@ -1083,3 +1083,5 @@ UID	LAST NAME	FIRST NAME	ALIASES	LOW QUALITY ALIASES	ALTERNATIVE SPELLING	CATEGO
 3240	related_party_debtor_acc_name					CRIME - TERROR													SYRIA						EC-PRT~UKHMT~CNMV~EU									Organized Crime
 3241		related_party_debtor_acc_name				CORPORATE													SYRIA						EC-PRT~UKHMT~CNMV~EU									Organized Crime
 3242	related_party_debtor_acc_name					INDIVIDUAL																			BYKGB~CANS~CES~CSSF~DBB~DFAT~DFAT-UN~DFAT-UNTB~EU~EU-LBY~EUTB-LBY~HKGAZ~HKMA~INTERPOL~IOMSO~IQAML~JERSANC~JMOF~KGFIU~KYSANC~LGB~MAS~MFSANC~MINEFI~NZ-MFAT~OFAC~OFAC-LIBYA2~PBC~PHSEC~SCFM~SECO~SECO-LBY~SECO-LBYTB~SICCFIN~TWBFT-SHTC~UE~UKHMT~UKSANC~UN~UN-LBY~UNSCPE-WC~UNTB-LBY~ZA-FICTFS									Sanctions Related
+3243	debtor_proxy_agent_account_name					CRIME - TERROR													SYRIA						EC-PRT~UKHMT~CNMV~EU									Organized Crime
+3244	original_creditor_schema_name					CORPORATE													SYRIA						EC-PRT~UKHMT~CNMV~EU									Organized Crime

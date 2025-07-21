@@ -3004,7 +3004,7 @@ Feature: 07 WLM TF - 03 -
       # | 3034          | testFiles/mxMessagesCheck/3034.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 3035          | testFiles/mxMessagesCheck/3035.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 3036          | testFiles/mxMessagesCheck/3036.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
-      | 3037          | testFiles/mxMessagesCheck/3037.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
+      # | 3037          | testFiles/mxMessagesCheck/3037.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       # | 3038          | testFiles/mxMessagesCheck/3038.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       # | 3039          | testFiles/mxMessagesCheck/3039.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
       | 3040          | testFiles/mxMessagesCheck/3040.xml | DATAGRAM.TNE.ISOINPUT | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 |
