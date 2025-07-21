@@ -121,6 +121,50 @@ public class RemoteServerOperations {
         return null;
     }
 
+    public void executeCommand(String command) throws JSchException {
+        setConnection(Config.getAppServerUserName(),
+                Config.getBatchServerHost(1), Integer.parseInt(Config.getAppServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(1));
+        try {
+            sftpChannel = (ChannelSftp) session.openChannel("sftp");
+            sftpChannel.connect();
+            logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+
+            // Open an exec channel
+            channelExec = (ChannelExec) session.openChannel("exec");
+
+            // Set the command to read the file
+            channelExec.setCommand(command);
+            channelExec.setErrStream(System.err);
+
+            // Get the input stream for the command output
+            InputStream in = channelExec.getInputStream();
+            channelExec.connect();
+
+            // Read the command output
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(in))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    System.out.println("RESULT :" + line);
+                }
+            }
+        } catch (JSchException | IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (channelExec != null) {
+                channelExec.disconnect();
+            }
+            if (sftpChannel != null) {
+                sftpChannel.disconnect();
+            }
+        }
+    }
+
     public StringBuilder readCertForPulsarConsumer() throws JSchException {
         setConnection(Config.getAppServerUserName(),
                 Config.getAppServerHost(), Integer.parseInt(Config.getAppServerPort()),

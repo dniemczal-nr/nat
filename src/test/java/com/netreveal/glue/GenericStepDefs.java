@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.jcraft.jsch.JSchException;
 import com.netreveal.pages.LoginPage;
 import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
 import com.netreveal.support.*;
@@ -22,6 +23,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.rmi.Remote;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
@@ -1207,7 +1209,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I attach batch file \"([^\"]*)\" on Batch Processing Page$")
-    public void iAttachBatchOnBatchProcessingPage(String fileName) throws IOException {
+    public void iAttachBatchOnBatchProcessingPage(String fileName) throws IOException, JSchException {
         fillRequiredToAttachFileFields(fileName);
     }
 
@@ -2768,10 +2770,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(nextButton);
     }
 
-    public void fillRequiredToAttachFileFields(String fileName) throws IOException {
+    public void fillRequiredToAttachFileFields(String fileName) throws IOException, JSchException {
         waits.waitForProcessingToFinish(processingTable);
         File file = new File("testFiles" + File.separator + "Batch" + File.separator + fileName);
         String absolutePath = file.getAbsolutePath();
+        System.out.println(absolutePath);
+        remoteServerOperations = new RemoteServerOperations();
+        remoteServerOperations.executeCommand("ls /var/jenkins_home/workspace/BEAST-SingleTest-OnDemand/CLIENT_SERVER_NAME/beast/testFiles/Batch/RBIV9UPGDR-1186.xm");
+
         System.out.println("testFiles" + File.separator + "Batch" + File.separator + fileName + "        " +  absolutePath);
         WebElement fileInput  = driver.findElement(By.xpath("//input[@id='sectionBatchProcessing_input__sys_wlm_field_entirefilepath']"));
         fileInput.sendKeys(absolutePath);
