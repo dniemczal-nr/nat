@@ -1,7 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@SmokeTest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SmokeTest
-  @WIP
 
 Feature: 003 - Smoke - Create one Alert each method
 

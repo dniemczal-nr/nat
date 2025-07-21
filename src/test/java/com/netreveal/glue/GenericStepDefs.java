@@ -13,6 +13,8 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
@@ -20,8 +22,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
 import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
@@ -2771,21 +2771,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void fillRequiredToAttachFileFields(String fileName) throws IOException, JSchException {
         waits.waitForProcessingToFinish(processingTable);
 
+        // Zakładamy, że plik jest już gotowy do uploadu
         File file = new File("./testFiles/Batch/" + fileName);
-
-        String xmlContent = new String(Files.readAllBytes(Paths.get(file.getPath())), java.nio.charset.StandardCharsets.UTF_8);
-
-        File fileTarget = new File("/var/tmp/", fileName);
-        try (FileWriter fw = new FileWriter(fileTarget)) {
-            fw.write(xmlContent);
+        if (!file.exists()) {
+            throw new FileNotFoundException("Plik nie istnieje: " + file.getAbsolutePath());
         }
 
+        // Jeśli driver to RemoteWebDriver (Selenium Grid), ustaw FileDetector
+        if (driver instanceof RemoteWebDriver) {
+            ((RemoteWebDriver) driver).setFileDetector(new LocalFileDetector());
+        }
 
-        System.out.println(fileTarget.getAbsoluteFile());
+        System.out.println("Ścieżka pliku do uploadu: " + file.getAbsolutePath());
 
         WebElement fileInput = driver.findElement(By.xpath("//input[@id='sectionBatchProcessing_input__sys_wlm_field_entirefilepath']"));
-        fileInput.sendKeys(fileTarget.getAbsolutePath());
-
-
+        fileInput.sendKeys(file.getAbsolutePath());
     }
 }
