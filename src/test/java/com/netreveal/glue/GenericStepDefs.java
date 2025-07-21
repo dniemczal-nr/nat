@@ -2775,7 +2775,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String absolutePath = file.getAbsolutePath();
         System.out.println(absolutePath);
         remoteServerOperations = new RemoteServerOperations();
-        remoteServerOperations.executeCommand("ls /var/jenkins_home/workspace/BEAST-SingleTest-OnDemand/CLIENT_SERVER_NAME/beast/testFiles/Batch");
+        remoteServerOperations.executeCommand("ls /var/jenkins_home/workspace/BEAST-SingleTest-OnDemand/CLIENT_SERVER_NAME");
 
         System.out.println("testFiles" + File.separator + "Batch" + File.separator + fileName + "        " +  absolutePath);
         WebElement fileInput  = driver.findElement(By.xpath("//input[@id='sectionBatchProcessing_input__sys_wlm_field_entirefilepath']"));
