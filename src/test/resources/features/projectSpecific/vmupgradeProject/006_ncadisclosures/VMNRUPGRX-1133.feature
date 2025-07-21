@@ -4,7 +4,6 @@
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-1133] - Null value appear at Alert Audit Log - when automatically status has been updated
 
   Background:
