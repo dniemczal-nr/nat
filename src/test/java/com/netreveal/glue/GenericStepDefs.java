@@ -2774,6 +2774,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         File file = new File("./testFiles/Batch/" + fileName);
         System.out.println("File exist:" + file.exists());
         WebElement fileInput  = driver.findElement(By.xpath("//input[@id='sectionBatchProcessing_input__sys_wlm_field_entirefilepath']"));
-        fileInput.sendKeys(file.getPath());
+        fileInput.sendKeys(file.getAbsolutePath());
     }
 }
