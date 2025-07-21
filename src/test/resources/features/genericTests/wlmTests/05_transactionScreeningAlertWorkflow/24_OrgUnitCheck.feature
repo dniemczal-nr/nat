@@ -23,6 +23,7 @@ Feature: WLM - TS - 23 - Alert - Create alert and check OrgUnit
     And I select values: "GenericTransaction" from multi-choice list with name: "DATA_SOURCE_NAME"
     And I select values: "SWIFT MX Transformer" from multi-choice list with name: "TRANSFORMER"
     And I click on checkbox with id: "checkbox_sectionBatchProcessing_input__field_BatchProcessing_EnrichmentRequired"
+    And I send ssh command: "ls /var/jenkins_home/workspace/BEAST-SingleTest-OnDemand/CLIENT_SERVER_NAME/beast/testFiles/Batch"
     And I attach batch file "RBIV9UPGDR-1186.xml" on Batch Processing Page
     And I click element by id: "Next"
     And I click element by id: "Process!"
