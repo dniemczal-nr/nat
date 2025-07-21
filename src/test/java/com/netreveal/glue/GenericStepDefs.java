@@ -19,10 +19,9 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
@@ -2771,10 +2770,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     public void fillRequiredToAttachFileFields(String fileName) throws IOException, JSchException {
         waits.waitForProcessingToFinish(processingTable);
+
+        File dir = new File("/var/temp");
+        if (!dir.exists()) dir.mkdirs();
         File file = new File("./testFiles/Batch/" + fileName);
-        System.out.println("File exist:" + file.exists());
+
+        String xmlContent = new String(Files.readAllBytes(Paths.get(file.getPath())), java.nio.charset.StandardCharsets.UTF_8);
+
+        File file2 = new File(dir, fileName);
+        try (FileWriter fw = new FileWriter(file)) {
+            fw.write(xmlContent);
+        }
+
         WebElement fileInput  = driver.findElement(By.xpath("//input[@id='sectionBatchProcessing_input__sys_wlm_field_entirefilepath']"));
-        System.out.println(file.getAbsolutePath());
-        fileInput.sendKeys(file.getAbsolutePath());
+        fileInput.sendKeys(file2.getAbsolutePath());
+
+
     }
 }
