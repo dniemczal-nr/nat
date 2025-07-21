@@ -2771,21 +2771,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void fillRequiredToAttachFileFields(String fileName) throws IOException, JSchException {
         waits.waitForProcessingToFinish(processingTable);
 
-        File dir = new File("/var/temp");
-        if (!dir.exists()) {
-            dir.mkdirs();
-        }
         File file = new File("./testFiles/Batch/" + fileName);
 
         String xmlContent = new String(Files.readAllBytes(Paths.get(file.getPath())), java.nio.charset.StandardCharsets.UTF_8);
 
-        File file2 = new File(dir, fileName);
-        try (FileWriter fw = new FileWriter(file)) {
+        File fileTarget = new File("/var/tmp/", fileName);
+        try (FileWriter fw = new FileWriter(fileTarget)) {
             fw.write(xmlContent);
         }
 
         WebElement fileInput  = driver.findElement(By.xpath("//input[@id='sectionBatchProcessing_input__sys_wlm_field_entirefilepath']"));
-        fileInput.sendKeys(file2.getAbsolutePath());
+        fileInput.sendKeys(fileTarget.getAbsolutePath());
 
 
     }
