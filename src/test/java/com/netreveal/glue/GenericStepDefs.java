@@ -2772,7 +2772,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForProcessingToFinish(processingTable);
 
         File dir = new File("/var/temp");
-        if (!dir.exists()) dir.mkdirs();
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
         File file = new File("./testFiles/Batch/" + fileName);
 
         String xmlContent = new String(Files.readAllBytes(Paths.get(file.getPath())), java.nio.charset.StandardCharsets.UTF_8);
