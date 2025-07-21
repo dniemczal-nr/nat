@@ -2781,9 +2781,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
 
 
-       System.out.println(fileTarget.getAbsoluteFile());
+        System.out.println(fileTarget.getAbsoluteFile());
 
-        WebElement fileInput  = driver.findElement(By.xpath("//input[@id='sectionBatchProcessing_input__sys_wlm_field_entirefilepath']"));
+        WebElement fileInput = driver.findElement(By.xpath("//input[@id='sectionBatchProcessing_input__sys_wlm_field_entirefilepath']"));
         fileInput.sendKeys(fileTarget.getAbsolutePath());
 
 
