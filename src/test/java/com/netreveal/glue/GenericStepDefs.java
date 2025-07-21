@@ -13,8 +13,6 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.remote.LocalFileDetector;
-import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
@@ -216,7 +214,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I enter value: \"([^\"]*)\" to filter field: \"([^\"]*)\"$")
     public void iEnterValueToFilterField(String value, String shortFieldName) throws Throwable {
-        String xpath = ".//input[contains(@title,'" + shortFieldName +  "')][contains(@class, 'ui-autocomplete-input')]";
+        String xpath = ".//input[contains(@title,'" + shortFieldName + "')][contains(@class, 'ui-autocomplete-input')]";
         WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
@@ -664,7 +662,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             String addRow = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), "Add Row");
             iWaitHereForSeconds("3");
             driver.findElement(By.xpath(addRow)).click();
-            driver.switchTo().frame( driver.findElement(By.xpath("//iframe")));
+            driver.switchTo().frame(driver.findElement(By.xpath("//iframe")));
             String entityId = "//span/input[ancestor::div/span/label/u[contains(text(),'ENTITY_ID')]]"
                     + "[not(contains(@class,'textbutton'))]";
             driver.findElement(By.xpath(entityId)).sendKeys("1001");
@@ -678,7 +676,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             String addRow = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), "Add Row");
             iWaitHereForSeconds("3");
             driver.findElement(By.xpath(addRow)).click();
-            driver.switchTo().frame( driver.findElement(By.xpath("//iframe")));
+            driver.switchTo().frame(driver.findElement(By.xpath("//iframe")));
             String entityId = "//span/input[ancestor::div/span/label/u[contains(text(),'ENTITY_ID')]]"
                     + "[not(contains(@class,'textbutton'))]";
             driver.findElement(By.xpath(entityId)).sendKeys("1002");
@@ -698,8 +696,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iTryLogIntoNetRevealAs(String userType) {
         simpleSupport = new SimpleSupport();
         loginPage = LoginPage.open(getLoginURL());
-        if (( !driver.findElements(By.xpath("//body[contains(@class,'loginPage')]//button")).isEmpty()))
-        {
+        if ((!driver.findElements(By.xpath("//body[contains(@class,'loginPage')]//button")).isEmpty())) {
             simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
         }
     }
@@ -716,13 +713,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iCheckAndCreateRbiAdmin() throws Throwable {
         if (driver.findElements(By.xpath("//a[@title='Login: rbi-admin']")).isEmpty()) {
             iClickElementById("base_userSearchResultsbase_UserCreate10_spanicon");
-            iEnterValueToTextFieldWithId("rbi-admin","base_UserCreateSection__base_Users_Login");
-            iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(),"base_UserCreateSection__base_Users_Password");
-            iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(),"base_UserCreateSection__base_Users_ConfirmPassword");
-            iEnterValueToTextFieldWithId("RbiSystem","base_UserCreateSection__base_Users_FirstName");
-            iEnterValueToTextFieldWithId("User","base_UserCreateSection__base_Users_LastName");
-            iEnterValueToTextFieldWithId("0","base_UserCreateSection__base_Users_PwdExpiryPeriod");
-            iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(),"base_UserCreateSection__base_Users_Memo");
+            iEnterValueToTextFieldWithId("rbi-admin", "base_UserCreateSection__base_Users_Login");
+            iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(), "base_UserCreateSection__base_Users_Password");
+            iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(), "base_UserCreateSection__base_Users_ConfirmPassword");
+            iEnterValueToTextFieldWithId("RbiSystem", "base_UserCreateSection__base_Users_FirstName");
+            iEnterValueToTextFieldWithId("User", "base_UserCreateSection__base_Users_LastName");
+            iEnterValueToTextFieldWithId("0", "base_UserCreateSection__base_Users_PwdExpiryPeriod");
+            iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(), "base_UserCreateSection__base_Users_Memo");
             iClickElementById("save");
 
         } else {
@@ -740,46 +737,46 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iClickElementById("Save_spanicon");
         iClickElementById("base_UserDetailRolestab");
 
-        if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='Administration Role']")).isEmpty() ) {
+        if (driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='Administration Role']")).isEmpty()) {
             iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
             iSelectValueFromDropdownListWithName("Administration Role", "ROLE_ID");
             iSelectValueFromDropdownListWithName("Top Level", "DOMAIN_ID");
             iSelectValueFromDropdownListWithName("Group", "ORGANIZATION_ID");
             iClickElementById("save");
         }
-        if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='WLMRB Entity Screens Role']")).isEmpty() ) {
+        if (driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='WLMRB Entity Screens Role']")).isEmpty()) {
             iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
-            iSelectValueFromDropdownListWithName("WLMRB Entity Screens Role","ROLE_ID");
-            iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
-            iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+            iSelectValueFromDropdownListWithName("WLMRB Entity Screens Role", "ROLE_ID");
+            iSelectValueFromDropdownListWithName("Top Level", "DOMAIN_ID");
+            iSelectValueFromDropdownListWithName("Group", "ORGANIZATION_ID");
             iClickElementById("save");
         }
-        if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='WLMRB Entity Workflows Role']")).isEmpty() ) {
+        if (driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='WLMRB Entity Workflows Role']")).isEmpty()) {
             iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
-            iSelectValueFromDropdownListWithName("WLMRB Entity Workflows Role","ROLE_ID");
-            iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
-            iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+            iSelectValueFromDropdownListWithName("WLMRB Entity Workflows Role", "ROLE_ID");
+            iSelectValueFromDropdownListWithName("Top Level", "DOMAIN_ID");
+            iSelectValueFromDropdownListWithName("Group", "ORGANIZATION_ID");
             iClickElementById("save");
         }
-        if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='WLMRB RT Transactions Screens Role']")).isEmpty() ) {
+        if (driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='WLMRB RT Transactions Screens Role']")).isEmpty()) {
             iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
-            iSelectValueFromDropdownListWithName("WLMRB RT Transactions Screens Role","ROLE_ID");
-            iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
-            iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+            iSelectValueFromDropdownListWithName("WLMRB RT Transactions Screens Role", "ROLE_ID");
+            iSelectValueFromDropdownListWithName("Top Level", "DOMAIN_ID");
+            iSelectValueFromDropdownListWithName("Group", "ORGANIZATION_ID");
             iClickElementById("save");
         }
-        if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='WLMRB RT Transactions Workflows Rol']")).isEmpty() ) {
+        if (driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='WLMRB RT Transactions Workflows Rol']")).isEmpty()) {
             iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
-            iSelectValueFromDropdownListWithName("WLMRB RT Transactions Workflows Role","ROLE_ID");
-            iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
-            iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+            iSelectValueFromDropdownListWithName("WLMRB RT Transactions Workflows Role", "ROLE_ID");
+            iSelectValueFromDropdownListWithName("Top Level", "DOMAIN_ID");
+            iSelectValueFromDropdownListWithName("Group", "ORGANIZATION_ID");
             iClickElementById("save");
         }
-        if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='ES_access']")).isEmpty() ) {
+        if (driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='ES_access']")).isEmpty()) {
             iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
-            iSelectValueFromDropdownListWithName("ES_access","ROLE_ID");
-            iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
-            iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+            iSelectValueFromDropdownListWithName("ES_access", "ROLE_ID");
+            iSelectValueFromDropdownListWithName("Top Level", "DOMAIN_ID");
+            iSelectValueFromDropdownListWithName("Group", "ORGANIZATION_ID");
             iClickElementById("save");
         }
     }
@@ -2541,7 +2538,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I see text in \"(.*)\" and \"(.*)\" on Alert Details Page$")
-    public void iSeeAnyStatusOnAlertDetailsPage(String sectionName,String secondSectionName) throws Throwable {
+    public void iSeeAnyStatusOnAlertDetailsPage(String sectionName, String secondSectionName) throws Throwable {
         String xpath = "//span[contains(@class,'" + sectionName + "')]"
                 + "/span[contains(@class,'" + secondSectionName + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
@@ -2771,20 +2768,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void fillRequiredToAttachFileFields(String fileName) throws IOException, JSchException {
         waits.waitForProcessingToFinish(processingTable);
 
-        // Zakładamy, że plik jest już gotowy do uploadu
         File file = new File("./testFiles/Batch/" + fileName);
         if (!file.exists()) {
-            throw new FileNotFoundException("Plik nie istnieje: " + file.getAbsolutePath());
+            throw new FileNotFoundException("File not found: " + file.getAbsolutePath());
         }
 
-        // Jeśli driver to RemoteWebDriver (Selenium Grid), ustaw FileDetector
-        if (driver instanceof RemoteWebDriver) {
-            ((RemoteWebDriver) driver).setFileDetector(new LocalFileDetector());
+        if (driver instanceof org.openqa.selenium.remote.RemoteWebDriver
+                && !(driver instanceof org.openqa.selenium.chrome.ChromeDriver)
+                && !(driver instanceof org.openqa.selenium.firefox.FirefoxDriver)
+                && !(driver instanceof org.openqa.selenium.edge.EdgeDriver)) {
+            ((org.openqa.selenium.remote.RemoteWebDriver) driver)
+                    .setFileDetector(new org.openqa.selenium.remote.LocalFileDetector());
         }
-
-        System.out.println("Ścieżka pliku do uploadu: " + file.getAbsolutePath());
 
         WebElement fileInput = driver.findElement(By.xpath("//input[@id='sectionBatchProcessing_input__sys_wlm_field_entirefilepath']"));
         fileInput.sendKeys(file.getAbsolutePath());
     }
 }
+
