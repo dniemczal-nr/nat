@@ -2771,14 +2771,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     public void fillRequiredToAttachFileFields(String fileName) throws IOException, JSchException {
         waits.waitForProcessingToFinish(processingTable);
-        File file = new File("testFiles" + File.separator + "Batch" + File.separator + fileName);
-        String absolutePath = file.getAbsolutePath();
-        System.out.println(absolutePath);
-        remoteServerOperations = new RemoteServerOperations();
-        remoteServerOperations.executeCommand("pwd");
 
-        System.out.println("testFiles" + File.separator + "Batch" + File.separator + fileName + "        " +  absolutePath);
+        System.out.println("testFiles" + File.separator + "Batch" + File.separator + fileName);
         WebElement fileInput  = driver.findElement(By.xpath("//input[@id='sectionBatchProcessing_input__sys_wlm_field_entirefilepath']"));
-        fileInput.sendKeys(absolutePath);
+        fileInput.sendKeys("testFiles" + File.separator + "Batch" + File.separator + fileName);
     }
 }
