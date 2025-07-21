@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@2532_SNB_V8_HistoicalDataCaseSearch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@2532_SNB_V8_HistoricalDataCaseSearch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8_2282_SNB_V8_HistoricalWLMAlerts
-@SNBV8-2532_SNB_V8_HistoicalDataCaseSearch
+@SNBV8-2532_SNB_V8_HistoricalDataCaseSearch
 
 Feature: SNBV8-2282 - Historical Data - Cases Search Screen
 

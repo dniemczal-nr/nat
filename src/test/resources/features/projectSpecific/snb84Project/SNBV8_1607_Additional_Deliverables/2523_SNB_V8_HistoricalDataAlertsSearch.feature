@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@SNBV8-2523_SNB_V8_HistoicalDataAlertsSearch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SNBV8-2523_SNB_V8_HistoricalDataAlertsSearch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8_2282_SNB_V8_HistoricalWLMAlerts
-@SNBV8-2523_SNB_V8_HistoicalDataAlertsSearch
+@SNBV8-2523_SNB_V8_HistoricalDataAlertsSearch
 
 Feature: SNBV8-2282 - Historical Data - Alert Search Screen
 

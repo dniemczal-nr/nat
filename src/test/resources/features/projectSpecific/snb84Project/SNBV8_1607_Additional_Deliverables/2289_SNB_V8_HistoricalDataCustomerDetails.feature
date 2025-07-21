@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@SNBV8-2289_SNB_V8_HistoicalDataCustomerDetails" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SNBV8-2289_SNB_V8_HistoricalDataCustomerDetails" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8_2282_SNB_V8_HistoricalWLMAlerts
-@SNBV8-2289_SNB_V8_HistoicalDataCustomerDetails
+@SNBV8-2289_SNB_V8_HistoricalDataCustomerDetails
 
 Feature: SNBV8-2282 - Historical Data on Customer Details screen
 
