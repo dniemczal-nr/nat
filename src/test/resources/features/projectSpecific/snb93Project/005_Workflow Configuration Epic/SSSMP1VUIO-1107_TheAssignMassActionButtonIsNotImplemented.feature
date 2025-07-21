@@ -79,7 +79,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | <domain> |
     And I click button with label: "Assign"
     And I select value: "<Group>" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+    And I search and select for "%<AssignTo>%" user in "<Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Workflow completion success message is visible on Confirmation page
     #And I am clearing search criteria on All Alerts Page
@@ -107,15 +107,15 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
 
     Examples:
-      | users                    | Action               | Comment          | AuditFromStatus1 | AuditToStatus1      | Reason                           | domain             | Group                                 |
-      | compliance_investigator  | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Compliance         | Compliance Investigator Group         |
-      | compliance_supervisor    | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Compliance         | Compliance Supervisor Group           |
-      | aml_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | AML                | AML Investigator Group                |
-      | aml_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | AML                | AML Supervisor Group                  |
-      | payment_ops_investigator | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Payment Operations | Payment Operations Investigator Group |
-      | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Payment Operations | Payment Operations Supervisor Group   |
-      | ssu_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Investigator Group                |
-      | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Supervisor Group                  |
+      | users                    | Action               | Comment          | AuditFromStatus1 | AuditToStatus1      | Reason                           | domain             | Group                                 | AssignTo |
+      | compliance_investigator  | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Compliance         | Compliance Investigator Group         | compliance_investigator |
+      | compliance_supervisor    | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Compliance         | Compliance Supervisor Group           | compliance_supervisor |
+      | aml_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | AML                | AML Investigator Group                | aml_investigator |
+      | aml_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | AML                | AML Supervisor Group                  | SNB aml_supervisor |
+      | payment_ops_investigator | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Payment Operations | Payment Operations Investigator Group | Operations Investigator |
+      | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Payment Operations | Payment Operations Supervisor Group   | Operations Supervisor   |
+      | ssu_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Investigator Group                | ssu_investigator        |
+      | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Supervisor Group                  | ssu_supervisor            |
 
   Scenario Outline: Verify if multiple Alerts with the same domain can be actioned as a part of Mass Assign Action from All Alerts screen.
     When I log into NetReveal as "<users>"
@@ -166,7 +166,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | payment_ops_investigator | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Investigator Group |
       | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Supervisor Group   |
       | ssu_investigator         | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Investigator Group                |
-      | ssu_investigator         | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Supervisor Group                  |
+      | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Supervisor Group                  |
 
   Scenario Outline: Verify if Alerts with different domains cannot be actioned as a part of Mass Assign Action from My Active Alerts screen
     When I log into NetReveal as "<users>"
