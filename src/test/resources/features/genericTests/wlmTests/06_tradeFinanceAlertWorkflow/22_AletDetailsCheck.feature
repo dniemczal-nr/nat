@@ -14,7 +14,7 @@ Feature: WLM - TF - 022 - Alert - Alert Details check
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can perform Request Customer Information action (key action)
+  Scenario Outline: Check Alert Details fields
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->Trade Finance Alerted Transactions"
