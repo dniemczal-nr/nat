@@ -25,6 +25,7 @@ Feature: WLM - TF - 019 - Alert - Remove Document Disabled
     And I click element by id: "WLMRB_TFBOLookupTransactionsWorklist_1__WLMRB_Work_AlertDateBetween_E_DATE_1__FROM"
     And I select today date for field: "WLMRB_TFBOLookupTransactionsWorklist_1__WLMRB_Work_AlertDateBetween_E_DATE_1__FROM"
     And I click element by id: "Search_spanicon"
+    And I wait for end of the processing
     And I click link with title: "Linked Alerts: ∇"
     And I wait for end of the processing
     And I select the first not locked alert on Trade Finance All Alerts Page
