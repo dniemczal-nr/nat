@@ -335,6 +335,11 @@
                         </TxDtls>
                     </NtryDtls>
                 </Ntry>
+                <Intrst>
+                    <Tax>
+                        <Amt Ccy="USD">100.11</Amt>
+                    </Tax>
+                </Intrst>
             </Ntfctn>
             <SplmtryData>
                 <Envlp>
