@@ -32,7 +32,7 @@ Feature: SSSMP1VUIO-797 SARIEMX pacs.008.001.09 Alert (status from New-to-Reject
       | Data Source     | SarieMX                                                    |
       | Type/Sub-Type   | Payment Operations                                         |
       | Detection Check | debtor_name against Worldcheck Sanctions SARIE List (Name) |
-    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO-797" value
+    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO-797%" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Check the Parsed Field section
     And I click element by id: "WLM_SwiftMessageInfo_EimInt_GTtab"
@@ -237,20 +237,43 @@ Feature: SSSMP1VUIO-797 SARIEMX pacs.008.001.09 Alert (status from New-to-Reject
       | settlement_account_account                   | SSSMP1VUIO-797-STTL-ACCT                            |
       | settlement_account_account                   | SSSMP1VUIO-797-STTL-PRXY                            |
       | settlement_account_iban                      | SA0380000000608010945001                            |
-    #Execute Assign action
+
+          #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
-    #Execute Request Reject action
-    And I select key action type: "Request Reject"
-    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    # Request Escalation action
+    And I hove over Key Actions button
+    And I select key action type: "Request Escalation"
+    And I select value: "Require Compliance Investigation" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
-    And I assert that Alert status is "Reject Requested"
+    And I assert that Alert status is "Escalation Requested"
+
+        # Escalate to Compliance action
+    And I hove over Key Actions button
+    And I select key action type: "Escalate to Compliance"
+    And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I assert that Alert status is "Compliance Confirmation"
+
+            # Compliance Request Release action
+    And I hove over Key Actions button
+    And I select key action type: "Compliance Request Release"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    And I assert that Alert status is "Release Requested"
+
      #Execute Reject action
     And I hove over Key Actions button
     And I select key action type: "Reject"
