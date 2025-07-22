@@ -4450,4 +4450,40 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         element.sendKeys(utils.getOrConvertValue(value));
         iWaitForProcessingEnd();
     }
+
+    @Then("^I click the column with class \"([^\"]*)\" in table \"([^\"]*)\" and ensure it is sorted in descending order$")
+    public void iClickColumnWithClassInTableAndEnsureDescendingOrder(String columnClass, String tableId) throws Throwable {
+        String thXpath = "//table[@id='" + tableId + "']//th[contains(@class, '" + columnClass + "')]";
+        int attempts = 0;
+        final int maxAttempts = 3;
+        boolean isDescending = false;
+
+        while (attempts < maxAttempts && !isDescending) {
+            // Always re-locate the thElement after any click or possible DOM update!
+            WebDriverWait wait = new WebDriverWait(driver,5);
+            WebElement thElement = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(thXpath)));
+            // Now click the inner div if it exists, else the th itself
+            WebElement clickable;
+            try {
+                clickable = thElement.findElement(By.xpath(".//div[contains(@class,'DataTables_sort_wrapper')]"));
+            } catch (NoSuchElementException e) {
+                clickable = thElement;
+            }
+            clickable.click();
+            iWaitForProcessingEnd();
+
+            // RE-LOCATE thElement after clicking, due to possible refresh/re-render!
+            thElement = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(thXpath)));
+            String sortOrder = thElement.getAttribute("aria-sort");
+            if ("descending".equalsIgnoreCase(sortOrder)) {
+                isDescending = true;
+            } else {
+                attempts++;
+            }
+        }
+
+        if (!isDescending) {
+            throw new Exception("Failed to sort the column with class \"" + columnClass + "\" in table \"" + tableId + "\" in descending order after " + maxAttempts + " attempts.");
+        }
+    }
 }
