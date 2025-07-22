@@ -179,3 +179,4 @@ ID	LIST NAME	ACTIVATION FLAG	LAST NAME	FIRST NAME	ACTIVATION FROM	ACTIVATION TO	
 278		Y		additional_remmitance_information																																	
 279		Y		related_party_debtor_acc_name																																	
 280		Y																																		instruction_information	
+281		Y					additional_remmitance_information																														
