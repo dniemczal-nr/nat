@@ -3,8 +3,6 @@
 @VMNRUPGRX-985
 @aml_regression
 @full_regression
-@tz_testing
-
 
 Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free text box as a Mandatory field.
 
