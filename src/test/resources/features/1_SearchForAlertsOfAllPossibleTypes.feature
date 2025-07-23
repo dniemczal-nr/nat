@@ -35,7 +35,7 @@ Feature: 1 Search for alerts of all possible types
       | AML - Suspicious Activity | SM           |
       | AML                       | MANUAL       |
       | AML                       | SM           |
-      #      | AML-Trade Finance         | EXTERNAL     |
-      #      | AML-Trade Finance         | MANUAL       |
-      #      | AML-Capital Markets       | EXTERNAL     |
-      #      | AML-Capital Markets       | MANUAL       |
+      | AML-Trade Finance         | EXTERNAL     |
+      | AML-Trade Finance         | MANUAL       |
+      | AML-Capital Markets       | EXTERNAL     |
+      | AML-Capital Markets       | MANUAL       |

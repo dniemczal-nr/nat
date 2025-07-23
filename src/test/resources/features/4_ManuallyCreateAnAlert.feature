@@ -18,14 +18,14 @@ Feature: 4 Manually create an alert
   @Positive
   @EBE000320-978
   @Sanity94
-  Scenario: 4-2 Verify possibility of manually creating an alert in EIM from My Alerts and linking it to an existing case
+  Scenario Outline: 4-2 Verify possibility of manually creating an alert in EIM from My Alerts and linking it to an existing case
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     When I provide and submit following values on Create Alert screen:
       | field             | value                     |
       | Description       | [AUTOTEST] Testing        |
-      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Type/Sub-Type          | <Type/Sub-Type> |
       | Organization Unit | DK       |
       | Alert Reason      | Money Laundering          |
       | Score             | 120                       |
@@ -41,3 +41,9 @@ Feature: 4 Manually create an alert
     And I assert that I see alert in status "Linked" on Alert Details screen
     And I am on Main Menu
     And I log out
+
+    Examples:
+      | Type/Sub-Type             |
+      | AML - Suspicious Activity |
+      | AML - Capital Markets |
+      | AML - Trade Finance |

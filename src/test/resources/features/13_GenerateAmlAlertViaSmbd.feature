@@ -19,6 +19,7 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
   @TimeBased
   @Functional
   @Positive
+  @Sanity94
   Scenario: 13-1 Generate a tagged AML Alert on time based scenario
     Given I have the information about a Transaction made on Account of a Customer in the DB
       | CUSTOMER_SOURCE_UNIQUE_ID | ACCOUNT_SOURCE_UNIQUE_ID |
@@ -57,6 +58,7 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
   @FETR
   @Functional
   @Positive
+  @Sanity94
   Scenario: 13-2 Generate a tagged AML Alert on FETR scenario
     Given I have the information about a Transaction made on Account of a Customer in the DB
       | CUSTOMER_SOURCE_UNIQUE_ID | ACCOUNT_SOURCE_UNIQUE_ID |
