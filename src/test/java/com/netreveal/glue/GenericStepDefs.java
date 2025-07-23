@@ -4591,4 +4591,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Lists do not match!\n" + var1 + ": " + list1 + "\n" + var2 + ": " + list2);
         }
     }
+
+    @Then("^I assert that button with label \"(.*)\" is not present on Common NetReveal screen$")
+    public void iAssertThatButtonWithLabelIsNotPresentOnCommonNetRevealScreen(String label) {
+        By xpath = By.xpath("//span[text()='" + label + "']");
+        assertThat(utils.isElementPresent(xpath)).isFalse();
+    }
+
+    @Then("^I assert that link with label \"(.*)\" is present$")
+    public void iAssertThatLinkWithLabelIsPresent(String label) {
+        By xpath = By.xpath("//a[normalize-space(text())='" + label + "']");
+        assertThat(utils.isElementPresent(xpath)).isTrue();
+    }
+
+    @Then("^I assert that link with label \"(.*)\" is not present$")
+    public void iAssertThatLinkWithLabelIsNotPresent(String label) {
+        By xpath = By.xpath("//a[normalize-space(text())='" + label + "']");
+        assertThat(utils.isElementPresent(xpath)).isFalse();
+    }
 }
