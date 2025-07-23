@@ -4598,15 +4598,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(utils.isElementPresent(xpath)).isFalse();
     }
 
-    @Then("^I assert that link with label \"(.*)\" is present$")
-    public void iAssertThatLinkWithLabelIsPresent(String label) {
-        By xpath = By.xpath("//a[normalize-space(text())='" + label + "']");
-        assertThat(utils.isElementPresent(xpath)).isTrue();
+    @Then("^I assert that link \"([^\"]*)\" is present$")
+    public void iAssertThatLinkIsPresent(String linkSelector) {
+        By by;
+        // Treat as XPath if it starts with '/' or '//', otherwise as label
+        if (linkSelector.trim().startsWith("/")) {
+            by = By.xpath(linkSelector.trim());
+        } else {
+            by = By.xpath("//a[normalize-space(text())='" + linkSelector.trim() + "']");
+        }
+        assertThat(utils.isElementPresent(by)).isTrue();
     }
 
-    @Then("^I assert that link with label \"(.*)\" is not present$")
-    public void iAssertThatLinkWithLabelIsNotPresent(String label) {
-        By xpath = By.xpath("//a[normalize-space(text())='" + label + "']");
-        assertThat(utils.isElementPresent(xpath)).isFalse();
+    @Then("^I assert that link \"([^\"]*)\" is not present$")
+    public void iAssertThatLinkIsNotPresent(String linkSelector) {
+        By by;
+        // Treat as XPath if it starts with '/' or '//', otherwise as label
+        if (linkSelector.trim().startsWith("/")) {
+            by = By.xpath(linkSelector.trim());
+        } else {
+            by = By.xpath("//a[normalize-space(text())='" + linkSelector.trim() + "']");
+        }
+        assertThat(utils.isElementPresent(by)).isFalse();
     }
 }

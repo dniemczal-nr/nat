@@ -4,7 +4,6 @@
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-3224] - Disable button Criminal Terrorist Property if Report Type has not been selected
 
   Background:
@@ -21,21 +20,24 @@ Feature: [VMNRUPGRX-3224] - Disable button Criminal Terrorist Property if Report
       | Type / Sub Type   | AML - Suspicious Activity |
       | Disclosure Status | Pending Approval          |
       | Org Unit          | Virgin Money UK           |
+      | Defence Requested | No                        |
     And I select the first available case to edit on All Disclosures Page
-    Then I assert that link with label "Add Criminal or Terrorist Property" is not present
+    Then I assert that link "//a[@class='node' and contains(text(),'Criminal or Terrorist Property') and contains(text(),'VALIDATE')]" is not present
     When I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
     And I click on element with XPath: "//a[contains(normalize-space(.),'Report Details')]"
     And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
     And I click on checkbox with id: "checkbox_DISC_Disc_ReportDetails__DISC_Disc_DefenceRequested"
     And I click button with label: "Validate and Save"
-    Then I assert that link with label "Add Criminal or Terrorist Property" is present
+    And I wait here for: "5" seconds
+    Then I assert that link "//a[@class='node' and contains(text(),'Criminal or Terrorist Property') and contains(text(),'VALIDATE')]" is present
     And I click on element with XPath: "//a[contains(normalize-space(.),'Report Details')]"
     And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
     And I click on checkbox with id: "checkbox_DISC_Disc_ReportDetails__DISC_Disc_DefenceRequested"
     And I click button with label: "Validate and Save"
-    Then I assert that link with label "Add Criminal or Terrorist Property" is not present
+    And I click button with label: "Confirm"
+    Then I assert that link "//a[@class='node' and contains(text(),'Criminal or Terrorist Property') and contains(text(),'VALIDATE')]" is not present
     And I logout
 
     Examples:
       | user         |
-      | test_lpe_inv |
+      | test_lpe_mgr |
