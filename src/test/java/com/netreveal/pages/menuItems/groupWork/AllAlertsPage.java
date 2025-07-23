@@ -303,6 +303,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             + "[not(preceding-sibling::td[@class=' ROW_LOCK']/img)]//a)[1]")
     private WebElement firstNotLockedAlert;
 
+    @FindBy(xpath = "//a[@data-cspid='refresh_link']")
+    private WebElement refreshButton;
+
     @FindBy(xpath = "(//td[contains(@class,'ASSIGNED_TO')])[1]")
     private WebElement assignment;
 
@@ -1568,6 +1571,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         while (!utils.isElementPresent(firstNotLockedAlert)) {
             waits.waitForElementToBeClickableAndClick(nextResultPage);
         }
+        clickRefreshButton();
         waits.waitForElementToBeClickable(firstNotLockedAlert);
         firstNotLockedAlert.click();
     }
