@@ -48,6 +48,12 @@ public class DisclosureStepDefs {
         allDisclosuresPage.selectFirstAvailableCaseToView();
     }
 
+    @When("^I select the first available case to see audit log on All Disclosures Page$")
+    public void iSelectTheFirstAvailableCaseToSeeAuditLogOnAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.selectFirstAvailableCaseToSeeAuditLog();
+    }
+
     @When("I remember first disclosure on All Disclosures Page")
     public void iRememberFirstDisclosureFromAllDisclosuresPage() {
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();

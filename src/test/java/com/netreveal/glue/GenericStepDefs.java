@@ -3014,11 +3014,29 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
 
         List<WebElement> headerCells = tableElement.findElements(By.xpath(".//thead/tr/th"));
-        List<String> actualHeaders = headerCells.stream().map(WebElement::getText).collect(Collectors.toList());
+        List<String> actualHeaders = new ArrayList<>();
+
+        for (WebElement th : headerCells) {
+            try {
+                // If there's an <a> in the th, extract its first text node only
+                WebElement aElement = th.findElement(By.tagName("a"));
+                String header = (String) ((JavascriptExecutor) ((WrapsDriver)th).getWrappedDriver())
+                        .executeScript("return arguments[0].childNodes[0].textContent.trim();", aElement);
+                header = header.trim().replaceAll("\\s+", " "); // normalize whitespace
+                actualHeaders.add(header);
+            } catch (NoSuchElementException e) {
+                // No <a> found, fallback to basic text
+                String header = th.getText().trim().replaceAll("\\s+", " ");
+                actualHeaders.add(header);
+            }
+        }
+
+        // DEBUG: See what you actually extracted
+        System.out.println("Headers found: " + actualHeaders);
 
         List<String> expectedColumns = columnsTable.asList(String.class);
         for (String expectedColumn : expectedColumns) {
-            if (!actualHeaders.contains(expectedColumn)) {
+            if (!actualHeaders.contains(expectedColumn.trim())) {
                 throw new AssertionError("Expected column not found in table headers: " + expectedColumn);
             }
         }

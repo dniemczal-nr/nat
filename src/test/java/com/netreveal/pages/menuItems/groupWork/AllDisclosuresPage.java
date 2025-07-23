@@ -112,6 +112,10 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
             + "td[contains(@class,' ROW_LOCK')]/img)]/a[text()='View'])[1]")
     private WebElement firstAvailableDisclosureNameToView;
 
+    @FindBy(xpath = "(//td[contains(@class,'AuditView')][not(preceding-sibling::"
+            + "td[contains(@class,' ROW_LOCK')]/img)]//span)[1]")
+    private WebElement firstAvailableDisclosureNameToSeeAuditLog;
+
     @FindBy(xpath = "(//td[contains(@class,'Search_MatchingDISC_KEY')][not(preceding-sibling::"
             + "td[contains(@class,'ROW_LOCK')]/img)]//span)[1]")
     private WebElement firstAvailableDisclosureKeyValue;
@@ -337,6 +341,10 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
 
     public void selectFirstAvailableCaseToView() {
         waits.waitForElementToBeClickableAndClick(firstAvailableDisclosureNameToView);
+    }
+
+    public void selectFirstAvailableCaseToSeeAuditLog() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableDisclosureNameToSeeAuditLog);
     }
 
     public void selectSendFile() {
