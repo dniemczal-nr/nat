@@ -38,7 +38,7 @@ Feature: Regression testing WLM
       | admin | Standard Lists | Blocked Payment List         | ID:1,DATA_SOURCE_NAME:SourceA,MESSAGE_ID:MSG12345,AMOUNT:1000,CURRENCY:USD,TRAN_REF:TR123456,RELATED_TRAN_REF:RT123456,ORDERING_ACCOUNT:ACC123456789,ORDERING_BIC:BICUS33XXX,ORDERING_CNTRY:US,ORDERING_NAME:John Doe,ORDERING_NA:NA1,BENEFICIARY_ACCOUNT:ACC987654321,BENEFICIARY_BIC:BICGB22XXX,BENEFICIARY_CNTRY:GB,BENEFICIARY_NA:NA1,BENEFICIARY_NAME:Jane Smith,BLOCK_ACTION_COMMENT:Comment 1,TRANSACTION_ID:TX12345,ORDERING_PID:PID123456,ORDERING_NA_L1:Jeremiah Doe 789 Oak Drive Dallas,BENEFICIARY_NA_L1:Jezebel Doe 5 High Street Edinburgh,ORDERING_NA_L2:L2 info,BENEFICIARY_NA_L2:L2 info |
       | admin | Standard Lists | Vessel Associated Words List | ENTRY_ID:0001,VESSEL_ASSOCIATED_WORD:Test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
       | admin | Standard Lists | SubjectInternalList          | ENTITY_NAME:Test Auto,ENTITY_DOBDOE:12/12/1998,ENTITY_PASSPORT_NUMBER:ABC123,LIST_NAME:Test,COMMENT:Test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-
+      | admin | Standard Lists | DisqualifiedPersonsList      | INTERNALAUTOID:TA0001,PID:0001,UID:0001,FIRST_NAME:TA,LAST_NAME:DisqPers,DATE_OF_BIRTH:03/10/1995,POSTCODES:24680,FULL_NAME:TA DisqPers,ADDRESS:UKRAINE                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
   @Metro_Background_QA
     @MetroWLM_RebuildingIndexes_QA
@@ -59,6 +59,7 @@ Feature: Regression testing WLM
       | admin | Standard Lists | SWIFT Country List            |
       | admin | Standard Lists | Blocked Payment List          |
       | admin | Standard Lists | Vessel Associated Words List  |
+      | admin | Standard Lists | DisqualifiedPersonsList       |
       | admin | Worldcheck     | WORLDCHECK                    |
       | admin | Worldcheck     | WC APPLICABLE SOCA GROUP      |
       | admin | Worldcheck     | WC APPLICABLE SANCTIONS GROUP |

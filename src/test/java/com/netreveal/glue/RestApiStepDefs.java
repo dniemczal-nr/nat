@@ -5,6 +5,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -13,6 +14,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 public class RestApiStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private TerminalCommandExecutor terminalCommandExecutor;
+    private SimpleSupport simpleSupport;
     DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
@@ -56,17 +58,36 @@ public class RestApiStepDefs {
     public void iAssertThatExpectedResponsesAreEqualToResponsesFromMessageAfterSendingWlmSubjectMessage() {
         testDataHandler.getAndStoreListOfHitOrNoHitFromResponseInfo();
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        List<String> expectedResponses = scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile").values().stream().map(
-                dataMap -> dataMap.get("expected_response")).collect(Collectors.toList());
-        if (!(expectedResponses.equals(scenarioDataContainer.getList("hitOrNotList"))
-                && !(expectedResponses.equals(scenarioDataContainer.getList("code"))))) {
-            String expected = expectedResponses.stream().collect(Collectors.joining("\n"));
-            String actual = scenarioDataContainer.getList("hitOrNotList").stream().collect(Collectors
-                    .joining("\n"));
-            String message = "Expected list and Actual list DO NOT MATCH:\n"
-                    + "Expected:\n" + expected + "\n"
-                    + "Actual:\n" + actual;
-            Assert.fail(message);
+        simpleSupport = new SimpleSupport();
+        List<String[]> errorMessages = new ArrayList<>();
+        List<String> expectedResponses = scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile").values()
+                .stream().map(dataMap -> dataMap.get("expected_response")).collect(Collectors.toList());
+        List<String> ids = scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile").values().stream().map(
+                dataMap -> dataMap.get("subject_id")).collect(Collectors.toList());
+        List<String> actualResponses = scenarioDataContainer.getList("hitOrNotList");
+
+        if ((expectedResponses.size() != actualResponses.size()) && (actualResponses.size() != ids.size())) {
+            Assert.fail("Sizes of lists are not equal: \n"
+                            + "Expected responses size: " + expectedResponses.size()
+                            + "\nActual responses size: " + actualResponses.size()
+                            + "\nIds size: " + ids.size() + "\n");
+        }
+
+        for (int i = 0; i < expectedResponses.size(); i++) {
+            String[] errorMessage = new String[] {
+                    ids.get(i),
+                    expectedResponses.get(i),
+                    actualResponses.get(i)
+            };
+            if (!(expectedResponses.get(i).equals(actualResponses.get(i)))) {
+                errorMessages.add(errorMessage);
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"id/subject_id", "expected response", "actual response"};
+            simpleSupport = new SimpleSupport();
+            Assert.fail("There is a mismatch between expected responses and actual ones: \n"
+                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }
     }
 }
