@@ -4545,4 +4545,127 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Lists do not match!\n" + var1 + ": " + list1 + "\n" + var2 + ": " + list2);
         }
     }
+
+    @Then("I enter remembered case id into the field with id {string}")
+    public void enterRememberedCaseIdIntoFieldWithId(String fieldId) {
+        if (extractedData == null || extractedData.isEmpty()) {
+            throw new IllegalStateException("No remembered case id is available to enter.");
+        }
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        inputField.clear();
+        inputField.sendKeys(extractedData);
+    }
+
+    @When("^I generate random value with prefix: \"([^\"]*)\" and enter it to the field with id: \"([^\"]*)\" and store as variable: \"([^\"]*)\"$")
+    public void iGenerateRandomValueWithPrefixAndEnterToFieldById(String prefix, String fieldId, String variableName) throws Throwable {
+        int random = (int) (Math.random() * 100000 + 1);
+        String randomValue = prefix + random;
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement field = driver.findElement(By.id(fieldId));
+        field.clear();
+        field.sendKeys(randomValue);
+        utils.putVariable(variableName, randomValue);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter value from variable: \"([^\"]*)\" into the field with id: \"([^\"]*)\"$")
+    public void iEnterValueFromVariableIntoFieldById(String variableName, String fieldId) throws Throwable {
+        String value = utils.getVariable(variableName);
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement field = driver.findElement(By.id(fieldId));
+        field.clear();
+        field.sendKeys(value);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter remembered ([^\\s]+) value into field with id \"([^\"]*)\"$")
+    public void enterRememberedColumnValueIntoFieldWithId(String columnName, String fieldId) {
+        String value = ScenarioDataContainer.getInstance().getValue(columnName);
+        if (value == null) {
+            throw new IllegalStateException("No value found in ScenarioDataContainer for key: " + columnName);
+        }
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
+        inputField.clear();
+        inputField.sendKeys(value);
+    }
+
+    @When("^I remember the date as \"([^\"]*)\"$")
+    public void iRememberTheDateAs(String variableName) {
+        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+        String formattedDate = sdf.format(new java.util.Date());
+        ScenarioDataContainer.getInstance().putValue(variableName, formattedDate);
+        System.out.println("Remembered " + variableName + " as: " + formattedDate);
+    }
+
+    @When("^I enter date value with offset ([-+]?\\d+) days to text field with id: \"([^\"]*)\" and remember it as \"([^\"]*)\"$")
+    public void iEnterDateValueWithOffsetToTextFieldWithIdAndRemember(int dayOffset, String fieldId, String variableName) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DAY_OF_MONTH, dayOffset);
+        String targetDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(calendar.getTime());
+
+        driver.findElement(By.id(fieldId)).sendKeys(targetDate);
+
+        // Remember the computed date
+        ScenarioDataContainer.getInstance().putValue(variableName, targetDate);
+
+        iWaitForProcessingEnd();
+        System.out.println("Remembered " + variableName + " as: " + targetDate);
+    }
+
+    @When("I click on the sort icon in the {string} column")
+    public void iClickOnSortIconInColumn(String columnName) {
+        String xpath = String.format(
+                "//thead//th[.//span[normalize-space(text())='%s']]//span[contains(@class,'cs-icon')]",
+                columnName.trim()
+        );
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
+        element.click();
+    }
+
+    @When("I select first checkbox in the table with class : {string}")
+    public void selectFirstCheckboxInTableWithClass(String tableClass) {
+        // XPath: find the first input checkbox in the first row of the table body, within the given table class
+        String xpath = String.format(
+                "//table[contains(@class, '%s')]//tbody//tr[1]//td[contains(@class,'cs-table-selection-column')]//label",
+                tableClass
+        );
+        WebElement checkbox = driver.findElement(By.xpath(xpath));
+        if (!checkbox.isSelected()) {
+            checkbox.click();
+        }
+    }
+
+    @Then("The list with selector {string} should not contain {string}")
+    public void theListShouldNotContain(String selector, String notExpectedText) {
+        List<WebElement> spans = driver.findElements(By.cssSelector(selector + " span.qb-value"));
+        List<String> texts = spans.stream().map(WebElement::getText).collect(Collectors.toList());
+
+        // Log the list contents in the console
+        System.out.println("Actual values present in list (" + selector + "): " + texts);
+
+        Assert.assertFalse(
+                texts.contains(notExpectedText),
+                "Did not expect to find: " + notExpectedText + " in list located by: " + selector + ". Found: " + texts
+        );
+    }
+
+    @When("^I enter hardcoded value to the field with xpath \"([^\"]*)\"$")
+    public void iEnterHardcodedValueToFieldWithXPath(String xpath) throws Throwable {
+        // Hardcoded value
+        String hardCodedValue = "Transaction.ProductSourceType =\"PS\" AND\nCONTAINS(Transaction.AccountID, FORMAT(\"NUMBER\",\"050005\"))";
+        WebElement textarea = driver.findElement(By.xpath(xpath));
+        ((JavascriptExecutor) driver).executeScript(
+                "var textarea = arguments[0];"
+                        + "var cmDiv = textarea.closest('.CodeMirror');"
+                        + "if (cmDiv && cmDiv.CodeMirror) cmDiv.CodeMirror.setValue(arguments[1]);",
+                textarea, hardCodedValue
+        );
+        iWaitForProcessingEnd();
+    }
 }
