@@ -3,7 +3,6 @@
 @VMNRUPGRX-4028
 @aml_regression
 @full_regression
-@tz_testing
 
 Feature: [NU-2623] AML rules validated but failed on Alerting.
 
@@ -15,11 +14,11 @@ Feature: [NU-2623] AML rules validated but failed on Alerting.
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I click on the sort icon in the "Status" column
-#    And I select first checkbox in the table with class : "sm-configurations-table"
-#    And I click on element with XPath: "//div[contains(@class,'panel')]//button[@title='Copy configuration']"
-#    And I click element by text: "Create copy"
-#    Then I assert that I can see any element with the following texts
-#      | Configuration Copied Successfully |
+    And I select first checkbox in the table with class : "sm-configurations-table"
+    And I click on element with XPath: "//div[contains(@class,'panel')]//button[@title='Copy configuration']"
+    And I click element by text: "Create copy"
+    Then I assert that I can see any element with the following texts
+      | Configuration Copied Successfully |
     When I click link with title: "Development"
     And I click first link that contains text "Configuration"
     And I click button with label: "Start Editing"
