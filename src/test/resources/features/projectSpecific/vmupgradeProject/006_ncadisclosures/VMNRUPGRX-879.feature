@@ -3,7 +3,6 @@
 @VMNRUPGRX-879
 @ncadisclosures_regression
 @full_regression
-@zn_testing
 
 Feature: [VMNRUPGRX-879] - Disclosures: Move Disclosure into Rework required status
 

@@ -3,7 +3,6 @@
 @VMNRUPGRX-3043
 @ncadisclosures_regression
 @full_regression
-@zn_testing
 
 Feature: [VMNRUPGRX-3043] - Update Moratorium Response - System not showing any validation error message for mandatory field i.e. Moratorium Response dropdown
 
