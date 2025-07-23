@@ -13,6 +13,68 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
   Background:
     Given I open NetReveal Environment
 
+  Scenario: Prepare Inactive Compliance alerts
+    When I log into NetReveal as "admin"
+    #1st alert
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I reset result view on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+    And I wait for end of the processing
+    And I filter results by "Type/Sub-Type" column with "Compliance" value
+    And I filter results by "Status" column with "New" value
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I select key action type: "Assign"
+    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    And I select key action type: "Request Release"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    And I assert that Alert status is "Release Requested"
+    And I hove over Key Actions button
+    And I select key action type: "Release"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I wait here for: "5" seconds
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Released"
+    #2nd alert
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I reset result view on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+    And I wait for end of the processing
+    And I filter results by "Type/Sub-Type" column with "Compliance" value
+    And I filter results by "Status" column with "New" value
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I select key action type: "Assign"
+    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    And I select key action type: "Request Release"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    And I assert that Alert status is "Release Requested"
+    And I hove over Key Actions button
+    And I select key action type: "Release"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I wait here for: "5" seconds
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Released"
 
   Scenario Outline: Verify if Inactive Alerts with different domains cannot be actioned as a part of Mass Assign Action
     When I log into NetReveal as "<users>"
