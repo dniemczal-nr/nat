@@ -5,7 +5,7 @@
 @full_regression
 
 @mk_testing
-Feature: [VMNRUPGRX-967] - Disable button Criminal Terrorist Property if Report Type has not been selected
+Feature: [VMNRUPGRX-967] - Account Balance varies in two different screens and not displaying as expected in Disclosure screen
 
   Background:
     Given I open NetReveal Environment
