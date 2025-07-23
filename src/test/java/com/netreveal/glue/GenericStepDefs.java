@@ -4511,4 +4511,56 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
         System.out.println("Remembered " + variableName + " as: " + targetDate);
     }
+
+    @When("I click on the sort icon in the {string} column")
+    public void iClickOnSortIconInColumn(String columnName) {
+        String xpath = String.format(
+                "//thead//th[.//span[normalize-space(text())='%s']]//span[contains(@class,'cs-icon')]",
+                columnName.trim()
+        );
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
+        element.click();
+    }
+
+    @When("I select first checkbox in the table with class : {string}")
+    public void selectFirstCheckboxInTableWithClass(String tableClass) {
+        // XPath: find the first input checkbox in the first row of the table body, within the given table class
+        String xpath = String.format(
+                "//table[contains(@class, '%s')]//tbody//tr[1]//td[contains(@class,'cs-table-selection-column')]//label",
+                tableClass
+        );
+        WebElement checkbox = driver.findElement(By.xpath(xpath));
+        if (!checkbox.isSelected()) {
+            checkbox.click();
+        }
+    }
+
+    @Then("The list with selector {string} should not contain {string}")
+    public void theListShouldNotContain(String selector, String notExpectedText) {
+        List<WebElement> spans = driver.findElements(By.cssSelector(selector + " span.qb-value"));
+        List<String> texts = spans.stream().map(WebElement::getText).collect(Collectors.toList());
+
+        // Log the list contents in the console
+        System.out.println("Actual values present in list (" + selector + "): " + texts);
+
+        Assert.assertFalse(
+                texts.contains(notExpectedText),
+                "Did not expect to find: " + notExpectedText + " in list located by: " + selector + ". Found: " + texts
+        );
+    }
+
+    @When("^I enter hardcoded value to the field with xpath \"([^\"]*)\"$")
+    public void iEnterHardcodedValueToFieldWithXPath(String xpath) throws Throwable {
+        // Hardcoded value
+        String hardCodedValue = "Transaction.ProductSourceType =\"PS\" AND\nCONTAINS(Transaction.AccountID, FORMAT(\"NUMBER\",\"050005\"))";
+        WebElement textarea = driver.findElement(By.xpath(xpath));
+        ((JavascriptExecutor) driver).executeScript(
+                "var textarea = arguments[0];"
+                        + "var cmDiv = textarea.closest('.CodeMirror');"
+                        + "if (cmDiv && cmDiv.CodeMirror) cmDiv.CodeMirror.setValue(arguments[1]);",
+                textarea, hardCodedValue
+        );
+        iWaitForProcessingEnd();
+    }
 }
