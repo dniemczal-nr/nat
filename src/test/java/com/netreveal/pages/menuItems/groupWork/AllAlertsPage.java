@@ -1566,12 +1566,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         driver.manage().timeouts().pageLoadTimeout(5, TimeUnit.SECONDS);
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
-
         waits.waitForElementToBeClickable(firstAlert);
         while (!utils.isElementPresent(firstNotLockedAlert)) {
             waits.waitForElementToBeClickableAndClick(nextResultPage);
         }
-        clickRefreshButton();
         waits.waitForElementToBeClickable(firstNotLockedAlert);
         firstNotLockedAlert.click();
     }
