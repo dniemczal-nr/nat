@@ -5,7 +5,7 @@
 @full_regression
 
 @mk_testing
-Feature: [VMNRUPGRX-889] - Disable button Criminal Terrorist Property if Report Type has not been selected
+Feature: [VMNRUPGRX-889] - Disclosure Audit Log
 
   Background:
     Given I open NetReveal Environment
