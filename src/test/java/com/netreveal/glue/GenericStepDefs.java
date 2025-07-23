@@ -4668,4 +4668,51 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         );
         iWaitForProcessingEnd();
     }
+
+    @Then("I assert that I can see any error span in the modal with the following texts")
+    public void iAssertThatICanSeeAnyErrorSpanInTheModalWithTexts(DataTable dataTable) {
+        List<String> texts = dataTable.asList();
+        for (String text : texts) {
+            By xpath = By.xpath("//div[@id='modal-configuration-error-details']//span[contains(normalize-space(.), '" + text + "')]");
+            assertThat(utils.isElementPresent(xpath)).isTrue();
+        }
+    }
+
+    @When("^I enter hardcoded detection scenario value to the field with xpath \"([^\"]*)\"$")
+    public void iEnterHardcodedDetScenarioValueToFieldWithXPath(String xpath) throws Throwable {
+        // Hardcoded value
+        String hardCodedValue = "Transaction.ProductSourceType = FORMAT(\"NUMBER\",\"050005\")";
+        WebElement textarea = driver.findElement(By.xpath(xpath));
+        ((JavascriptExecutor) driver).executeScript(
+                "var textarea = arguments[0];"
+                        + "var cmDiv = textarea.closest('.CodeMirror');"
+                        + "if (cmDiv && cmDiv.CodeMirror) cmDiv.CodeMirror.setValue(arguments[1]);",
+                textarea, hardCodedValue
+        );
+        iWaitForProcessingEnd();
+    }
+
+    @When("I enter value: {string} to text field with Xpath: {string}")
+    public void iEnterValueToTextFieldWithXpath(String value, String xpath) {
+        WebElement textarea = driver.findElement(By.xpath(xpath));
+        String js =
+                "var textarea = arguments[0];"
+                        + "var cmDiv = textarea.closest('.CodeMirror');"
+                        + "if (cmDiv && cmDiv.CodeMirror) {"
+                        + "  cmDiv.CodeMirror.setValue(arguments[1]);"
+                        + "} else {"
+                        + "  var editors = document.querySelectorAll('.CodeMirror');"
+                        + "  for (var i=0; i<editors.length; i++) {"
+                        + "    var ed = editors[i];"
+                        + "    if (ed.contains(textarea) && ed.CodeMirror) {"
+                        + "      ed.CodeMirror.setValue(arguments[1]);"
+                        + "      return;"
+                        + "    }"
+                        + "  }"
+                        + "  throw 'CodeMirror instance not found for textarea';"
+                        + "}";
+
+        ((JavascriptExecutor) driver).executeScript(js, textarea, value);
+    }
 }
+
