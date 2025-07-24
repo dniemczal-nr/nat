@@ -499,4 +499,13 @@ public class DatabaseStepDefs {
         String value = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, columnName);
         ScenarioDataContainer.getInstance().putValue(variableName, value);
     }
+
+    @Then("^I execute the following query and get a ([^\\s]+)$")
+    public void getValueWithQuery(String columnName, String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String value = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, columnName);
+        // Store the value using the provided column name as the key (or adapt as needed)
+        ScenarioDataContainer.getInstance().putValue(columnName, value);
+        logger.info(columnName + ": " + value);
+    }
 }
