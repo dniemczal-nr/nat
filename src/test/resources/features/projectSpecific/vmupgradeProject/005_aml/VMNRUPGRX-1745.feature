@@ -3,7 +3,6 @@
 @VMNRUPGRX-1745
 @aml_regression
 @full_regression
-  @tz_testing
 
 Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >> Reopen >> In Reason drop-down LOV’s are missing
 
