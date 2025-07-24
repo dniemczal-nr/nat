@@ -19,19 +19,19 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     @FindBy(id = "Continue_spanicon")
     private WebElement continueButton;
 
-    @FindBy(xpath = "//select[contains(@id,'AML__CreateAlertStep2_v32__AL_DOM_REP_REASON_CODE_PARENT')]")
+    @FindBy(xpath = "//select[contains(@id,'ANORDAML__CreateAlertStep2_v32__REASON_CODE_PARENT')]")
     private WebElement alertCategory;
 
     @FindBy(xpath = "//input[contains(@id, \"AML__CreateAlertStep2\")][contains(@id, \"AML__AlertScore_Edit\")]")
     private WebElement score;
 
-    @FindBy(xpath = "//select[contains(@id,'AML__CreateAlertStep2_v32__REASON_CODE')]")
+    @FindBy(xpath = "//select[contains(@id,'NORDAML__CreateAlertStep2_v32__REASON_CODE')]")
     private WebElement alertReason;
 
     @FindBy(xpath = "//input[contains(@id, \"AML__CreateAlertStep2\")][contains(@id, \"AML__AlertReportedBy_Edit\")]")
     private WebElement reportedBy;
 
-    @FindBy(xpath = "//select[@id='AML__CreateAlertStep2_v32__AL_DOM_REP_REASON_CODE']")
+    @FindBy(xpath = "//select[@id='NORDAML__CreateAlertStep2_v32__REASON_CODE']")
     private WebElement subAlertCategory;
 
     @FindBy(xpath = "//input[contains(@id, \"AML__CreateAlertStep2\")][contains(@id, \"AML__DueDate_Edit\")]")
