@@ -21,6 +21,7 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
     Then I see the following values in field-value pairs in Lists section
       | Expected Key                        | Expected Value |
       | AML Monitoring Exclusion List-SARIE | Generic List   |
+      | AML Monitoring Exclusion List-SWIFT | Generic List   |
       | AML Monitoring List - SARIE         | Generic List   |
       | AML Monitoring List - SWIFT         | Generic List   |
       | High Risk Countries List            | Generic List   |
@@ -31,6 +32,7 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
       | SNB Internal Exclusion List         | Generic List   |
       | SNB Internal list                   | Generic List   |
       | Worldcheck SARIE Exclusion List     | Generic List   |
+      | Worldcheck SWIFT Exclusion List     | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I filter results by "List Name" column with "WC_SANCTIONS" value
