@@ -55,8 +55,6 @@ Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >
     Then I should see message: "CFG-20009 - Workflow action completed."
     And I assert that Alert status is "Triage"
 
-
-
     Examples:
       | user  |
       | admin |
