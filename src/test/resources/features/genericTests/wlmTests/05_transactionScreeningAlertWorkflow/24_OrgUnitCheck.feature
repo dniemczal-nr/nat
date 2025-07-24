@@ -9,7 +9,6 @@
 @24_OrgUnitCheck
 @QuickRegressionAlerts
 @Regression
-  @WIP
 
 Feature: WLM - TS - 23 - Alert - Create alert and check OrgUnit
 
@@ -28,6 +27,7 @@ Feature: WLM - TS - 23 - Alert - Create alert and check OrgUnit
     And I click element by id: "Next"
     And I click element by id: "Process!"
     And I am on Main Menu
+    And I wait here for: "60" seconds
     And I open menu item: "WLM->Alerted RT Transactions"
     And I click element by id: "WLMRB_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM"
     And I select today date for field: "WLMRB_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM"
@@ -37,4 +37,4 @@ Feature: WLM - TS - 23 - Alert - Create alert and check OrgUnit
 
     Examples:
       | users     |
-      | admin     |
+      | rbi-admin |
