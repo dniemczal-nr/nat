@@ -84,9 +84,11 @@
 
 
    Scenario: Prepare test message
-     When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1061_Generate2Alerts.xml"
-     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#     When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1061_Generate2Alerts.xml"
+     When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-1061_Generate2Alerts.xml"
+     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+     And I save the response to file "testFiles/MxMessages/sanity/messages/mxMessage.xml.out"
 
    Scenario Outline: 2-Test transaction status on All alerts matching screen - Failed/Rejected status
      When I log into NetReveal as "<users>"

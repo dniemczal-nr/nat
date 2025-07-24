@@ -30,6 +30,8 @@ public class CommonDataHolder {
     private String mxResponse;
     private int setNumberOfSuccessfulBatches;
     private boolean skipOutcome;
+    private String wlmTfRawMessage;
+    private List<String> wlmTfMessages;
 
 
     private CommonDataHolder() {
@@ -241,6 +243,22 @@ public class CommonDataHolder {
 
     public String getFirstLevelResponseWlmOutputQueueHo() {
         return Config.getWlmHoOutputOneQueueName();
+    }
+
+    public void setWlmTfRawMessage(String message) {
+        this.wlmTfRawMessage = message;
+    }
+
+    public String getWlmTfRawMessage() {
+        return wlmTfRawMessage;
+    }
+
+    public void setWlmTfMessages(List<String> messages) {
+        this.wlmTfMessages = messages;
+    }
+
+    public List<String> getWlmTfMessages() {
+        return wlmTfMessages;
     }
 
 }

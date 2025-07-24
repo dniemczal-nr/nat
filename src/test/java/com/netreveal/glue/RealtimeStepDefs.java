@@ -219,6 +219,43 @@ public class RealtimeStepDefs {
         }
     }
 
+    @When("^I send the prepared WLM TF messages for IMI CIB on queue \"(.*)\"$")
+    public void iSendAllPreparedWlmTFMessagesForImicibOnQueue(String queue) {
+        // Fetch from CommonDataHolder if not set locally
+        if (message == null) {
+            message = CommonDataHolder.getInstance().getWlmTfRawMessage();
+        }
+        if (message == null) {
+            throw new IllegalStateException("No message prepared. Please prepare a WLM TF message before sending.");
+        }
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, queue, userId, userPwd);
+        java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("<Message>.*?</Message>", java.util.regex.Pattern.DOTALL);
+        java.util.regex.Matcher matcher = pattern.matcher(message);
+        java.util.List<String> messages = new java.util.ArrayList<>();
+        while (matcher.find()) {
+            messages.add(matcher.group());
+        }
+        try {
+            mqHandler.sendMessages(messages);
+        } catch (javax.jms.JMSException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @When("^I save response on queue \"(.*)\"$")
+    public void iSaveTheWlmResponseOnQueue(String arg0) {
+        outputQueue = arg0;
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
+        try {
+            response = mqHandler.getLastMessageAndClearPrevious(outputQueue);
+            if (response == null) {
+                throw new AssertionError("Response from queue " + outputQueue + " is null.");
+            }
+        } catch (JMSException e) {
+            throw new AssertionError("Failed to get the last message from the queue: " + outputQueue);
+        }
+    }
+
     @When("^I save the WLM TF response on queue \"(.*)\"$")
     public void iSaveTheWlmTfResponseOnQueue(String arg0) {
         outputQueue = arg0;
@@ -328,6 +365,30 @@ public class RealtimeStepDefs {
 
         if (!allCorrect) {
             throw new AssertionError("One or more <resultItem> blocks failed validation for APPROVED in the second <value> tag.");
+        }
+    }
+
+    @When("^I read the checks from the response file and confirm DISAPPROVED for second <value> tags \"(.*)\"$")
+    public void iReadTheChecksFromTheResponseFileAndConfirmDisapproved(String responseFile) {
+        String xmlContent = FileReaderSupport.read(responseFile);
+        Pattern resultItemPattern = Pattern.compile("<resultItem.*?>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>", Pattern.DOTALL);
+        Matcher matcher = resultItemPattern.matcher(xmlContent);
+        boolean allCorrect = true;
+
+        while (matcher.find()) {
+            String firstValueContent = matcher.group(1).trim();
+            String secondValueContent = matcher.group(2).trim();
+
+            if (!"DISAPPROVED".equals(secondValueContent)) {
+                allCorrect = false;
+                System.out.println("Validation failed: Second <value> tag does not contain [DISAPPROVED]. Found: " + secondValueContent);
+            } else {
+                System.out.println("Validation passed: Second <value> tag contains [DISAPPROVED].");
+            }
+        }
+
+        if (!allCorrect) {
+            throw new AssertionError("One or more <resultItem> blocks failed validation for DISAPPROVED in the second <value> tag.");
         }
     }
 

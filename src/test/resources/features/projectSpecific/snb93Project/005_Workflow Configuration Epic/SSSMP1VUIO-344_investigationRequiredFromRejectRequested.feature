@@ -60,8 +60,8 @@ Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject
     And I assert that following domain: "<Domain2>" is present on Alert Audit Log page
 
     Examples:
-      | alerts | users | Action | Reason                    | Comment          | AuditFromStatus | AuditToStatus       | Domain             | Action1        | Action2                | Reason2                          | AuditFromStatus2 | AuditToStatus2      | Domain2            |
-      | W%     | admin | Assign | Alert ready for treatment | Autotest Comment | New             | Under Investigation | Payment Operations | Request Reject | Investigation Required | Transaction Information Required | Reject Requested | Under Investigation | Payment Operations |
+      | alerts | users | Action | Reason                           | Comment          | AuditFromStatus | AuditToStatus       | Domain             | Action1        | Action2                | Reason2                          | AuditFromStatus2 | AuditToStatus2      | Domain2            |
+      | W%     | admin | Assign | Investigation Initial Assignment | Autotest Comment | New             | Under Investigation | Payment Operations | Request Reject | Investigation Required | Transaction Information Required | Reject Requested | Under Investigation | Payment Operations |
 
 
 
