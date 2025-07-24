@@ -3,6 +3,7 @@
 @VMNRUPGRX-830
 @aml_regression
 @full_regression
+  @zn_testing
 
 Feature: [VMNRUPGRX-830] NU-1184 For Manual AML Alert, Unable to change main customer
 
@@ -33,7 +34,8 @@ Feature: [VMNRUPGRX-830] NU-1184 For Manual AML Alert, Unable to change main cus
     And I enter value: "B%" to text field with Id: "VMEIM__SearchCustomer_Search__EIM_SearchCustomer_CustomerName"
     And I enter value: "BV%" to text field with Id: "EIM__SearchCustomer_SearchResult_interactiveListTable_EIM_SearchCustomerResult_SelectCustomer_filterCell_0"
     And I click element by id: "Search"
-    When I select first available Customer on Customer Details Page
+    And I select first available Customer on Customer Details Page
+    And I logout
     Examples:
       | user  |
       | admin |

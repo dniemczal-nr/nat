@@ -104,13 +104,25 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
             + "td[contains(@class,' ROW_LOCK')]/img)]/a[text()='Edit'])[1]")
     private WebElement firstAvailableDisclosureNameToEdit;
 
+    @FindBy(xpath = "(//td[contains(@class,'ActionCode')][not(preceding-sibling::"
+            + "td[contains(@class,' ROW_LOCK')]/img)]/a[text()='Enter Moratorium Period'])[1]")
+    private WebElement firstAvailableDisclosureNameToEditMoratorium;
+
     @FindBy(xpath = "(//td[contains(@class,'ViewPreview')][not(preceding-sibling::"
             + "td[contains(@class,' ROW_LOCK')]/img)]/a[text()='View'])[1]")
     private WebElement firstAvailableDisclosureNameToView;
 
+    @FindBy(xpath = "(//td[contains(@class,'AuditView')][not(preceding-sibling::"
+            + "td[contains(@class,' ROW_LOCK')]/img)]//span)[1]")
+    private WebElement firstAvailableDisclosureNameToSeeAuditLog;
+
     @FindBy(xpath = "(//td[contains(@class,'Search_MatchingDISC_KEY')][not(preceding-sibling::"
             + "td[contains(@class,'ROW_LOCK')]/img)]//span)[1]")
     private WebElement firstAvailableDisclosureKeyValue;
+
+    @FindBy(xpath = "(//td[contains(@class,'Search_MatchingCASE_KEY')][not(preceding-sibling::"
+            + "td[contains(@class,'ROW_LOCK')]/img)]//span)[1]")
+    private WebElement firstAvailableCaseKeyValue;
 
     @FindBy(xpath = "(//td[contains(@class,'cell_DISC_DisclosureID_')]//span)[1]")
     private WebElement firstDisclosureIdValue;
@@ -323,8 +335,16 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
         waits.waitForElementToBeClickableAndClick(firstAvailableDisclosureNameToEdit);
     }
 
+    public void selectFirstAvailableCaseToEditMoratorium() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableDisclosureNameToEditMoratorium);
+    }
+
     public void selectFirstAvailableCaseToView() {
         waits.waitForElementToBeClickableAndClick(firstAvailableDisclosureNameToView);
+    }
+
+    public void selectFirstAvailableCaseToSeeAuditLog() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableDisclosureNameToSeeAuditLog);
     }
 
     public void selectSendFile() {
@@ -334,6 +354,11 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
     public String getFirstDisclosureIDFromAllDisclosures() {
         waits.waitForProcessingToFinish(processingTable);
         return firstAvailableDisclosureKeyValue.getText();
+    }
+
+    public String getFirstCaseIDFromAllDisclosures() {
+        waits.waitForProcessingToFinish(processingTable);
+        return firstAvailableCaseKeyValue.getText();
     }
 
     public String getFirstDisclosureIDValue() {

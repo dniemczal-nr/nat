@@ -36,10 +36,22 @@ public class DisclosureStepDefs {
         allDisclosuresPage.selectFirstAvailableCaseToEdit();
     }
 
+    @When("^I select the first available case to enter moratorium on All Disclosures Page$")
+    public void iSelectTheFirstAvailableCaseToEditMoratoriumOnAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.selectFirstAvailableCaseToEditMoratorium();
+    }
+
     @When("^I select the first available case to view on All Disclosures Page$")
     public void iSelectTheFirstAvailableCaseToViewOnAllDisclosuresPage() {
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
         allDisclosuresPage.selectFirstAvailableCaseToView();
+    }
+
+    @When("^I select the first available case to see audit log on All Disclosures Page$")
+    public void iSelectTheFirstAvailableCaseToSeeAuditLogOnAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.selectFirstAvailableCaseToSeeAuditLog();
     }
 
     @When("I remember first disclosure on All Disclosures Page")
@@ -47,6 +59,13 @@ public class DisclosureStepDefs {
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
         scenarioDataContainer.putValue("disclosureID", allDisclosuresPage.getFirstDisclosureIDFromAllDisclosures());
         System.out.println(scenarioDataContainer.getValue("disclosureID"));
+    }
+
+    @When("I remember first case on All Disclosures Page")
+    public void iRememberFirstCaseFromAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        scenarioDataContainer.putValue("caseID", allDisclosuresPage.getFirstCaseIDFromAllDisclosures());
+        System.out.println(scenarioDataContainer.getValue("caseID"));
     }
 
     @Then("I assert that remembered disclosure has status {string}")
