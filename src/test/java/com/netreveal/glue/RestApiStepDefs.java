@@ -85,7 +85,6 @@ public class RestApiStepDefs {
         }
         if (!errorMessages.isEmpty()) {
             String[] headerColumns = {"id/subject_id", "expected response", "actual response"};
-            simpleSupport = new SimpleSupport();
             Assert.fail("There is a mismatch between expected responses and actual ones: \n"
                     + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }

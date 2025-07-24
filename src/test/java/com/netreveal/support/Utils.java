@@ -133,6 +133,10 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public String nullToString(String value) {
+        return value == null ? "null" : value;
+    }
+
     public void waitUntilTime(String targetTime) {
         LocalTime time = LocalTime.parse(targetTime, DateTimeFormatter.ofPattern("HH:mm"));
         LocalDateTime targetDatetime = LocalDateTime.now().with(time);

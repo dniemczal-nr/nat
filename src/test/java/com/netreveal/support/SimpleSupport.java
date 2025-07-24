@@ -254,8 +254,9 @@ public class SimpleSupport {
         // Calculate the maximum width needed for each column
         for (String[] row : data) {
             for (int i = 0; i < row.length; i++) {
-                if (row[i].length() > columnWidths[i]) {
-                    columnWidths[i] = row[i].length();
+                int cellLength = row[i] == null ? 4 : row[i].length(); // "null" is 4 chars
+                if (cellLength > columnWidths[i]) {
+                    columnWidths[i] = cellLength;
                 }
             }
         }
@@ -263,7 +264,6 @@ public class SimpleSupport {
         for (int i = 0; i < columnWidths.length; i++) {
             columnWidths[i] += 2; // Add some padding
         }
-
         return columnWidths;
     }
 
