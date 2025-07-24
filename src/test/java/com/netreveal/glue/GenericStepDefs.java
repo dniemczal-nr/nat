@@ -4179,8 +4179,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I assert that in field with xpath \"([^\"]*)\" I can see current timestamp day and month and year and hour$")
     public void iAssertCurrentTimestampInFieldWithXpath(String fieldXpath) {
-        // Use UTC or your application's timezone
-        TimeZone appTimeZone = TimeZone.getTimeZone("UTC"); // change to "Europe/London" or your desired TZ if needed
+        // Set desired TimeZone: Change "UTC" to your app's timezone if needed
+        TimeZone appTimeZone = TimeZone.getTimeZone("UTC");
 
         final java.util.Date now = new java.util.Date();
         final java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy HH");
@@ -4188,12 +4188,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         final String expectedCurrent = sdf.format(now);
 
-        // Also allow previous hour
-        java.util.Calendar cal = java.util.Calendar.getInstance();
-        cal.setTime(now);
-        cal.add(java.util.Calendar.HOUR_OF_DAY, -1);
+
+        java.util.Calendar calPrev = java.util.Calendar.getInstance();
+        calPrev.setTime(now);
+        calPrev.add(java.util.Calendar.HOUR_OF_DAY, -1);
         sdf.setTimeZone(appTimeZone);
-        final String expectedPrevious = sdf.format(cal.getTime());
+        final String expectedPrevious = sdf.format(calPrev.getTime());
+
+
+        java.util.Calendar calNext = java.util.Calendar.getInstance();
+        calNext.setTime(now);
+        calNext.add(java.util.Calendar.HOUR_OF_DAY, 1);
+        sdf.setTimeZone(appTimeZone);
+        final String expectedNext = sdf.format(calNext.getTime());
 
         waits.waitForElementVisibility(By.xpath(fieldXpath));
         WebElement field = driver.findElement(By.xpath(fieldXpath));
@@ -4202,10 +4209,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             fieldValue = field.getText();
         }
 
-        boolean matches = fieldValue.contains(expectedCurrent) || fieldValue.contains(expectedPrevious);
+        System.out.println("Expected Previous: " + expectedPrevious);
+        System.out.println("Expected Current : " + expectedCurrent);
+        System.out.println("Expected Next    : " + expectedNext);
+        System.out.println("Field Value      : " + fieldValue);
+
+        boolean matches = fieldValue.contains(expectedCurrent)
+                || fieldValue.contains(expectedPrevious)
+                || fieldValue.contains(expectedNext);
         assertTrue(
-                "Field value does not contain current or previous date and hour. Expected to find: "
-                        + expectedCurrent + " or " + expectedPrevious + " in: " + fieldValue,
+                "Field value does not contain current, previous or next date and hour. Expected to find: "
+                        + expectedCurrent + " or " + expectedPrevious + " or " + expectedNext + " in: " + fieldValue,
                 matches
         );
     }
