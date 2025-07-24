@@ -6,13 +6,14 @@
 
 Feature: SNBV8-1143 - Verifying Fields on All Alert Screen
 
-  Scenario: Verifying Fields on Screen
+  Background:
     Given I open NetReveal Environment
+
+  Scenario: Verifying Fields on Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     Then I see value: "Alert ID" in field: "pairLeft captionspan_WLM_AlertsSearch_AlertID"
     And I see value: "Assigned To" in field: "pairLeft captionspan_WLM_AlertsSearch_AssignedTo"
     And I see value: "Last Updated Between" in field: "pairLeft captionspan_WLM_AlertsSearch_LastUpdatedBetween"
@@ -86,36 +87,35 @@ Feature: SNBV8-1143 - Verifying Fields on All Alert Screen
       | Sanctions WLM  | DOMAIN_ID           |
     And I see value: "Score Between" in field: "pairLeft captionspan_WLM_AlertsSearch_ScoreBetween"
     And I see value: "Customer Segment" in field: "pairLeft captionspan_WLM_AlertsSearch_CustomerSegment"
+    And I scroll screen down
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I see value: "Alert Identifier" in field: "DataTables_sort_wrapper"
-    And I see value: "Type/Sub-Type" in field: "DataTables_sort_wrapper"
-    And I see value: "Description" in field: "DataTables_sort_wrapper"
-    And I see value: "Age in Days" in field: "DataTables_sort_wrapper"
-    And I see value: "Assigned To" in field: "DataTables_sort_wrapper"
-    And I see value: "Case Name" in field: "DataTables_sort_wrapper"
-    And I see value: "Priority" in field: "DataTables_sort_wrapper"
-    And I see value: "Status" in field: "DataTables_sort_wrapper"
-    And I see value: "Score" in field: "DataTables_sort_wrapper"
-    And I see value: "Organization Unit" in field: "DataTables_sort_wrapper"
-    And I see header with name: "Related Cases" in field: "RELATED_CASE ui-state-default sorting_disabled"
-    And I see header with name: "Other Details" in field: "OTHER_DETAILS ui-state-default sorting_disabled"
-    And I see value: "Source" in field: "DataTables_sort_wrapper"
-    And I see value: "Data source" in field: "DataTables_sort_wrapper"
-    And I see value: "Detection Check" in field: "DataTables_sort_wrapper"
-    And I see value: "Check Reason" in field: "DataTables_sort_wrapper"
-    And I see value: "Message ID" in field: "DataTables_sort_wrapper"
-    And I see header with name: "Input Data" in field: "INPUT_DATA ui-state-default sorting_disabled"
-    And I see value: "Number of Matches" in field: "DataTables_sort_wrapper"
-    And I see header with name: "Related Alerts" in field: "RELATED_ALERTS ui-state-default sorting_disabled"
-    When I click element with label: "Select to hide or show columns"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_38"
-    Then I see value: "Subject CIF" in field: "DataTables_sort_wrapper"
-    When I click element with label: "Select to hide or show columns"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_18"
-    Then I see value: "Customer CIF" in field: "DataTables_sort_wrapper"
-    And I see value: "Realtime Message ID" in field: "DataTables_sort_wrapper"
-    And I see value: "Model Name" in field: "DataTables_sort_wrapper"
+    And I see column: "Alert Identifier" in section: "Matching Alerts"
+    And I see column: "Type/Sub-Type" in section: "Matching Alerts"
+    And I see column: "Description" in section: "Matching Alerts"
+    And I see column: "Age in Days" in section: "Matching Alerts"
+    And I see column: "Assigned To" in section: "Matching Alerts"
+    And I see column: "Case Name" in section: "Matching Alerts"
+    And I see column: "Priority" in section: "Matching Alerts"
+    And I see column: "Status" in section: "Matching Alerts"
+    And I see column: "Score" in section: "Matching Alerts"
+    And I see column: "Organization Unit" in section: "Matching Alerts"
+    And I see column: "Related Cases" in section: "Matching Alerts"
+    And I see column: "Other Details" in section: "Matching Alerts"
+    And I see column: "Source" in section: "Matching Alerts"
+    And I see column: "Data source" in section: "Matching Alerts"
+    And I see column: "Detection Check" in section: "Matching Alerts"
+    And I see column: "Check Reason" in section: "Matching Alerts"
+    And I see column: "Message ID" in section: "Matching Alerts"
+    And I see column: "Input Data" in section: "Matching Alerts"
+    And I see column: "Number of Matches" in section: "Matching Alerts"
+    And I see column: "Related Alerts" in section: "Matching Alerts"
+    And I add the "Subject CIF" column to the result section on all alerts if not visible
+    And I see column: "Subject CIF" in section: "Matching Alerts"
+    And I add the "Customer CIF" column to the result section on all alerts if not visible
+    And I see column: "Customer CIF" in section: "Matching Alerts"
+    And I see column: "Realtime Message ID" in section: "Matching Alerts"
+    And I see column: "Model Name" in section: "Matching Alerts"
     And I assert that icon "Attach new Note to selected alert(s)" is displayed on All Alerts Page
     And I assert that icon "Send notification" is displayed on All Alerts Page
     And I assert that icon "Send Email" is displayed on All Alerts Page

@@ -150,10 +150,10 @@ public class GroupWorkStepDefs {
     }
 
     @Then("^I add the \"(.*)\" column to the result section on all alerts if not visible$")
-    public void iAddTheColumnToTheResultSectionOnAllAlertsIfNotVisible(String column) {
+    public void iAddTheColumnToTheResultSectionOnAllAlertsIfNotVisible(String column) throws InterruptedException {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         if (!allAlertsPage.isColumnVisible(column)) {
-            allAlertsPage.selectColumnToBeVisible(column);
+            allAlertsPage.selectColumnToBeVisibleScrollToView(column);
         }
         assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
     }

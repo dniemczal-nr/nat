@@ -1456,6 +1456,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I see substring: \"([^\"]*)\" in cell: \"([^\"]*)\" in row: \"([^\"]*)\" in section id: \"([^\"]*)\"$")
+    public void iSeeSubstringInCellInRowInSectionId(String expectedSubstring, String cellNumber,
+                                                    String rowNumber, String sectionId) throws Throwable {
+        int finalRowNumber = utils.getRowNumber(rowNumber);
+        WebElement section = utils.getSectionById(sectionId);
+        String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
+        waits.waitForElementVisibility(By.xpath(xpath));
+
+        assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
+        WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
+        String value = row.findElement(By.xpath(String.format(
+                utils.getLocatorPropValue("XPATH_COLUMN_WITH_POSITION"), cellNumber))).getText();
+        assertThat(value).contains(utils.getOrConvertValue(expectedSubstring));
+    }
+
     @When("^I click radio button with value : \"([^\"]*)\" on field name: \"([^\"]*)\"$")
     public void iClickRadioButtonWithValueOnFieldName(String value, String fieldName) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_RADIO_BUTTON_NAME"), fieldName);

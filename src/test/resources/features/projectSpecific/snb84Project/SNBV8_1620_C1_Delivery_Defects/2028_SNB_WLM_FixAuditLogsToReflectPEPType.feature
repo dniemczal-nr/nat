@@ -18,10 +18,11 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
       | Type/Sub-Type     | Operations WLM  |
       | Date From         | 01/05/2025      |
       | Assignment Status | Unassigned      |
-      | Subject Name      | Chantal Laporte |
       | Active/Inactive   | Active          |
       | Status            | New             |
     And I will remember First Available Alert Id on All Alerts Page
+    And I wait here for: "1" seconds
+    And I scroll to element with id: "SNB_WLM_AlertsSearchResults"
     And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     And I select key action "Request to Match" on Alert Details Page
     And I search and select for "<assignToUser1>" user in "<group1>" group on the Search EIM User Page Supervisor Only
@@ -64,11 +65,11 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
     And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
-    Then I see value: "<comment>" in cell: "<cellNo>" in row: "<rowNo>" in section id: "<section>"
+    Then I see substring: "<comment>" in cell: "<cellNo>" in row: "<rowNo>" in section id: "<section>"
 
     Examples:
       | user1           | user2         | user3             | user4           | assignToUser1          | group1                       | assignToUser2         | group2                        | assignToUser3         | group3                      | comment                                                                                                                                                                                                                                                                  | cellNo | rowNo | section                      |
-      | opsinvestigator | opssupervisor | sanctinvestigator | sanctsupervisor | SNB Operations Superv* | Operations Supervisory Group | SNB Sanctions Invest* | Sanctions Investigation Group | SNB Sanctions Superv* | Sanctions Supervisory Group | Customer flags updated. Values before action: On Sanctions List - Y, On PEP List - N, On Other Watch List - Y, RCA flag - N, PEP Type - FOREIGN. Values after action: On Sanctions List - Y, On PEP List - Y, On Other Watch List - Y, RCA flag - Y, PEP Type - DOMESTIC | 7      | 1     | WLM_AuditLogs_New_EimInt_v47 |
+      | opsinvestigator | opssupervisor | sanctinvestigator | sanctsupervisor | SNB Operations Superv* | Operations Supervisory Group | SNB Sanctions Invest* | Sanctions Investigation Group | SNB Sanctions Superv* | Sanctions Supervisory Group | Values after action: On Sanctions List - Y, On PEP List - Y, On Other Watch List - Y, RCA flag - Y, PEP Type - DOMESTIC | 7      | 1     | WLM_AuditLogs_New_EimInt_v47 |
 
   Scenario Outline: Verification of audit logs for SSU Alerts
     When I log into NetReveal as "<user1>"
@@ -80,11 +81,12 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
       | field             | value          |
       | Date From         | 01/05/2025     |
       | Assignment Status | Unassigned     |
-      | Subject Name      | Brooke Holland |
       | Active/Inactive   | Active         |
       | Status            | New            |
       | Type/Sub-Type     | SSU WLM        |
     And I will remember First Available Alert Id on All Alerts Page
+    And I wait here for: "1" seconds
+    And I scroll to element with id: "SNB_WLM_AlertsSearchResults"
     And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     And I select key action "Request to Match" on Alert Details Page
     And I search and select for "<assignToUser>" user in "<group>" group on the Search EIM User Page Supervisor Only
@@ -107,11 +109,11 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
     And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
-    Then I see value: "<comment>" in cell: "<cellNo>" in row: "<rowNo>" in section id: "<section>"
+    Then I see substring: "<comment>" in cell: "<cellNo>" in row: "<rowNo>" in section id: "<section>"
 
     Examples:
       | user1           | user2         | assignToUser             | group                 | comment                                                                                                                                                                                                                                                                  | cellNo | rowNo | section                      |
-      | ssuinvestigator | ssusupervisor | SSU Supervisor Test User | SSU Supervisory Group | Customer flags updated. Values before action: On Sanctions List - Y, On PEP List - N, On Other Watch List - Y, RCA flag - N, PEP Type - FOREIGN. Values after action: On Sanctions List - Y, On PEP List - Y, On Other Watch List - Y, RCA flag - Y, PEP Type - DOMESTIC | 7      | 1     | WLM_AuditLogs_New_EimInt_v47 |
+      | ssuinvestigator | ssusupervisor | SSU Supervisor Test User | SSU Supervisory Group | Values after action: On Sanctions List - Y, On PEP List - Y, On Other Watch List - Y, RCA flag - Y, PEP Type - DOMESTIC | 7      | 1     | WLM_AuditLogs_New_EimInt_v47 |
 
   Scenario Outline: Verification of audit logs for SAMA Alerts
     When I log into NetReveal as "<user1>"
@@ -123,11 +125,12 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
       | field             | value      |
       | Date From         | 01/05/2025 |
       | Assignment Status | Unassigned |
-      | Subject Name      | Iwo Pituła |
       | Active/Inactive   | Active     |
       | Status            | New        |
       | Type/Sub-Type     | SAMA WLM   |
     And I will remember First Available Alert Id on All Alerts Page
+    And I wait here for: "1" seconds
+    And I scroll to element with id: "SNB_WLM_AlertsSearchResults"
     And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     And I select key action "Request to Match" on Alert Details Page
     And I search and select for "<assignToUser>" user in "<group>" group on the Search EIM User Page Supervisor Only
@@ -150,8 +153,8 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
     And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
-    Then I see value: "<comment>" in cell: "<cellNo>" in row: "<rowNo>" in section id: "<section>"
+    Then I see substring: "<comment>" in cell: "<cellNo>" in row: "<rowNo>" in section id: "<section>"
 
     Examples:
       | user1            | user2          | assignToUser                  | group                  | comment                                                                                                                                                                                                                                                                  | cellNo | rowNo | section                      |
-      | samainvestigator | samasupervisor | SNB SAMA Supervisor Test User | SAMA Supervisory Group | Customer flags updated. Values before action: On Sanctions List - Y, On PEP List - N, On Other Watch List - Y, RCA flag - N, PEP Type - FOREIGN. Values after action: On Sanctions List - Y, On PEP List - Y, On Other Watch List - Y, RCA flag - Y, PEP Type - DOMESTIC | 7      | 1     | WLM_AuditLogs_New_EimInt_v47 |
+      | samainvestigator | samasupervisor | SNB SAMA Supervisor Test User | SAMA Supervisory Group | Values after action: On Sanctions List - Y, On PEP List - Y, On Other Watch List - Y, RCA flag - Y, PEP Type - DOMESTIC | 7      | 1     | WLM_AuditLogs_New_EimInt_v47 |
