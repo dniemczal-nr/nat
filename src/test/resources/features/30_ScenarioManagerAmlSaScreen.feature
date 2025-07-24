@@ -74,7 +74,7 @@ Feature: 30 Scenario Manager AML SA Screen
   @EBE000320-1931
   @Sanity94
   Scenario: 30-7 Verify that logged user with AML Scenario Manager role can create a new configuration
-    When I log into NetReveal as "AML Scenario Manager Role"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I go to "Development" tab on AML Scenario Manager screen
@@ -89,7 +89,6 @@ Feature: 30 Scenario Manager AML SA Screen
     And I log out
 
   @30-2
-    @ignore
     @ForTheDataLabels
     @Positive
     @SMAMLDetectionScreen

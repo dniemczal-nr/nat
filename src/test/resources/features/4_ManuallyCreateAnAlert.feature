@@ -26,7 +26,7 @@ Feature: 4 Manually create an alert
       | field             | value                     |
       | Description       | [AUTOTEST] Testing        |
       | Type/Sub-Type          | <Type/Sub-Type> |
-      | Organization Unit | DK       |
+      | Organization Unit | Nordea Bank Denmark       |
       | Alert Reason      | Money Laundering          |
       | Score             | 120                       |
     And I note down opened alertID on Alert Details screen
