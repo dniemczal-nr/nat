@@ -236,13 +236,17 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
       | settlement_account_account                   | SSSMP1VUIO-797-STTL-PRXY                            |
       | settlement_account_iban                      | SA0380000000608010945001                            |
 
-          #Execute Assign action
+
+    #Execute Assign action
+
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
-    # Request Escalation action
+
+     # Request Escalation action
+
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Request Escalation"
@@ -253,7 +257,8 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Escalation Requested"
 
-        # Escalate to Compliance action
+    # Compliance Confirmation action
+
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Escalate to Compliance"
@@ -264,18 +269,20 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
 
-            # Compliance Request Release action
+    # Compliance Request Reject action
+
     And I hove over Key Actions button
     And I wait here for: "2" seconds
-    And I select key action type: "Compliance Request Release"
+    And I select key action type: "Compliance Request Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
-    And I assert that Alert status is "Release Requested"
+    And I assert that Alert status is "Reject Requested"
 
-     #Execute Reject action
+    # Reject action
+
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Reject"
@@ -315,6 +322,7 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/797secondResponse.xml.out"
     And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/797secondResponse.xml.out"
+
     Examples:
       | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain             |
       | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | Payment Operations |

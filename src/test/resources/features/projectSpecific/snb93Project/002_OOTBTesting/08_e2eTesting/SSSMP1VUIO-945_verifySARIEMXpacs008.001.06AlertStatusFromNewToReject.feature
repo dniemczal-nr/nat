@@ -11,13 +11,12 @@
    Background:
      Given I open NetReveal Environment
 
-   Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
-     When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-945_pacs.008_testMessage.xml"
-     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-     And I wait here for: "5" seconds
+   Scenario: Prepare test message
+     When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-945_pacs.008_testMessage.xml"
+     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-     And I save the response to file "testFiles/MxMessages/mxMessage945.xml.out"
-     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/mxMessage945.xml.out"
+     And I save the response to file "testFiles/MxMessages/sanity/messages/mxMessage.xml.out"
+     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/mxMessage.xml.out"
 
 
    Scenario Outline: Test Alert from Hit New to Rejected
@@ -289,7 +288,7 @@
      And I wait here for: "5" seconds
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
      And I save the response to file "testFiles/MxMessages/945secondResponse.xml.out"
-     And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/secondResponse.xml.out"
+     And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/945secondResponse.xml.out"
      Examples:
        | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain |
        | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | AML    |

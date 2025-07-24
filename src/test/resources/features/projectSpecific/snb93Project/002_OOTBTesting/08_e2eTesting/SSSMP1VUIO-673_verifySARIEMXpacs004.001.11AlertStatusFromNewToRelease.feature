@@ -250,7 +250,9 @@ Feature: SSSMP1VUIO-673 SARIEMX pacs.004.001.11 Alert (status from New-to-Releas
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
+
     # Request Escalation action
+
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Request Escalation"
@@ -261,7 +263,8 @@ Feature: SSSMP1VUIO-673 SARIEMX pacs.004.001.11 Alert (status from New-to-Releas
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Escalation Requested"
 
-        # Escalate to Compliance action
+    # Escalate to Compliance action
+
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Escalate to Compliance"
@@ -272,7 +275,8 @@ Feature: SSSMP1VUIO-673 SARIEMX pacs.004.001.11 Alert (status from New-to-Releas
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
 
-            # Compliance Request Release action
+    # Compliance Request Release action
+
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Compliance Request Release"
@@ -283,7 +287,8 @@ Feature: SSSMP1VUIO-673 SARIEMX pacs.004.001.11 Alert (status from New-to-Releas
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
 
-    # Reject action
+    # Release action
+
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Release"
@@ -302,6 +307,7 @@ Feature: SSSMP1VUIO-673 SARIEMX pacs.004.001.11 Alert (status from New-to-Releas
     And I assert that Alert status is "Released"
 
     # Audit log verification
+
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following action: "<Action>" is present on Alert Audit Log page
     Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
@@ -310,7 +316,8 @@ Feature: SSSMP1VUIO-673 SARIEMX pacs.004.001.11 Alert (status from New-to-Releas
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
 
-    # Check second response after alert is Rejected
+    # Check second response after alert is Released
+
     And I wait here for: "5" seconds
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/673secondResponse.xml.out"

@@ -2,7 +2,7 @@
 
 @Background
 @snb_apps_93
-@snb_apps_93_1.2.0
+@snb_apps_93_1.8.0
 @SSSMP1VUIO-797
 @snb_apps_93_002
 
@@ -11,13 +11,12 @@ Feature: SSSMP1VUIO-797 SARIEMX pacs.008.001.09 Alert (status from New-to-Reject
   Background:
     Given I open NetReveal Environment
 
-  Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
-    When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-797_pacs.008_testMessage.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I wait here for: "5" seconds
+  Scenario: Prepare test message
+    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-797_pacs.008_testMessage.xml"
+    And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-    And I save the response to file "testFiles/MxMessages/mxMessage797.xml.out"
-    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/mxMessage797.xml.out"
+    And I save the response to file "testFiles/MxMessages/sanity/messages/mxMessage.xml.out"
+    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/mxMessage.xml.out"
 
 
   Scenario Outline: Test Alert from Hit New to Rejected
@@ -238,13 +237,16 @@ Feature: SSSMP1VUIO-797 SARIEMX pacs.008.001.09 Alert (status from New-to-Reject
       | settlement_account_account                   | SSSMP1VUIO-797-STTL-PRXY                            |
       | settlement_account_iban                      | SA0380000000608010945001                            |
 
-          #Execute Assign action
+    #Execute Assign action
+
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
+
     # Request Escalation action
+
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Request Escalation"
@@ -255,7 +257,8 @@ Feature: SSSMP1VUIO-797 SARIEMX pacs.008.001.09 Alert (status from New-to-Reject
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Escalation Requested"
 
-        # Escalate to Compliance action
+    # Escalate to Compliance action
+
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Escalate to Compliance"
@@ -266,18 +269,20 @@ Feature: SSSMP1VUIO-797 SARIEMX pacs.008.001.09 Alert (status from New-to-Reject
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
 
-            # Compliance Request Release action
+    # Compliance Request Reject action
+
     And I hove over Key Actions button
     And I wait here for: "2" seconds
-    And I select key action type: "Compliance Request Release"
+    And I select key action type: "Compliance Request Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
-    And I assert that Alert status is "Release Requested"
+    And I assert that Alert status is "Reject Requested"
 
-     #Execute Reject action
+    #Execute Reject action
+
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Reject"
@@ -304,7 +309,9 @@ Feature: SSSMP1VUIO-797 SARIEMX pacs.008.001.09 Alert (status from New-to-Reject
     And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
-       #Audit log verification
+
+    #Audit log verification
+
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following action: "<Action>" is present on Alert Audit Log page
     Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
@@ -312,7 +319,9 @@ Feature: SSSMP1VUIO-797 SARIEMX pacs.008.001.09 Alert (status from New-to-Reject
     Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
-     #Check second response after alert is Rejected
+
+    #Check second response after alert is Rejected
+
     And I wait here for: "5" seconds
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/797secondResponse.xml.out"
