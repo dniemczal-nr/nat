@@ -3014,11 +3014,29 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
 
         List<WebElement> headerCells = tableElement.findElements(By.xpath(".//thead/tr/th"));
-        List<String> actualHeaders = headerCells.stream().map(WebElement::getText).collect(Collectors.toList());
+        List<String> actualHeaders = new ArrayList<>();
+
+        for (WebElement th : headerCells) {
+            try {
+                // If there's an <a> in the th, extract its first text node only
+                WebElement aElement = th.findElement(By.tagName("a"));
+                String header = (String) ((JavascriptExecutor) ((WrapsDriver)th).getWrappedDriver())
+                        .executeScript("return arguments[0].childNodes[0].textContent.trim();", aElement);
+                header = header.trim().replaceAll("\\s+", " "); // normalize whitespace
+                actualHeaders.add(header);
+            } catch (NoSuchElementException e) {
+                // No <a> found, fallback to basic text
+                String header = th.getText().trim().replaceAll("\\s+", " ");
+                actualHeaders.add(header);
+            }
+        }
+
+        // DEBUG: See what you actually extracted
+        System.out.println("Headers found: " + actualHeaders);
 
         List<String> expectedColumns = columnsTable.asList(String.class);
         for (String expectedColumn : expectedColumns) {
-            if (!actualHeaders.contains(expectedColumn)) {
+            if (!actualHeaders.contains(expectedColumn.trim())) {
                 throw new AssertionError("Expected column not found in table headers: " + expectedColumn);
             }
         }
@@ -4441,6 +4459,52 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("^I enter value from variable: \"([^\"]*)\" to text field with Id: \"([^\"]*)\"$")
+    public void iEnterValueFromVariableToTextFieldWithId(String variableName, String fieldId) throws Throwable {
+        String value = scenarioDataContainer.getValue(variableName); // Fetch variable value
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement element = driver.findElement(By.id(fieldId));
+        element.clear();
+        element.sendKeys(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
+    }
+
+    @Then("^I click the column with class \"([^\"]*)\" in table \"([^\"]*)\" and ensure it is sorted in descending order$")
+    public void iClickColumnWithClassInTableAndEnsureDescendingOrder(String columnClass, String tableId) throws Throwable {
+        String thXpath = "//table[@id='" + tableId + "']//th[contains(@class, '" + columnClass + "')]";
+        int attempts = 0;
+        final int maxAttempts = 3;
+        boolean isDescending = false;
+
+        while (attempts < maxAttempts && !isDescending) {
+            // Always re-locate the thElement after any click or possible DOM update!
+            WebDriverWait wait = new WebDriverWait(driver,5);
+            WebElement thElement = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(thXpath)));
+            // Now click the inner div if it exists, else the th itself
+            WebElement clickable;
+            try {
+                clickable = thElement.findElement(By.xpath(".//div[contains(@class,'DataTables_sort_wrapper')]"));
+            } catch (NoSuchElementException e) {
+                clickable = thElement;
+            }
+            clickable.click();
+            iWaitForProcessingEnd();
+
+            // RE-LOCATE thElement after clicking, due to possible refresh/re-render!
+            thElement = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(thXpath)));
+            String sortOrder = thElement.getAttribute("aria-sort");
+            if ("descending".equalsIgnoreCase(sortOrder)) {
+                isDescending = true;
+            } else {
+                attempts++;
+            }
+        }
+
+        if (!isDescending) {
+            throw new Exception("Failed to sort the column with class \"" + columnClass + "\" in table \"" + tableId + "\" in descending order after " + maxAttempts + " attempts.");
+        }
+    }
+
     @Then("^I enter the remembered accountId into the field with xpath \"([^\"]*)\"$")
     public void enterRememberedAccountIdIntoFieldWithXpath(String xpath) {
         String accountId = ScenarioDataContainer.getInstance().getValue("accountId");
@@ -4544,6 +4608,36 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if (!list1.equals(list2)) {
             throw new AssertionError("Lists do not match!\n" + var1 + ": " + list1 + "\n" + var2 + ": " + list2);
         }
+    }
+
+    @Then("^I assert that button with label \"(.*)\" is not present on Common NetReveal screen$")
+    public void iAssertThatButtonWithLabelIsNotPresentOnCommonNetRevealScreen(String label) {
+        By xpath = By.xpath("//span[text()='" + label + "']");
+        assertThat(utils.isElementPresent(xpath)).isFalse();
+    }
+
+    @Then("^I assert that link \"([^\"]*)\" is present$")
+    public void iAssertThatLinkIsPresent(String linkSelector) {
+        By by;
+        // Treat as XPath if it starts with '/' or '//', otherwise as label
+        if (linkSelector.trim().startsWith("/")) {
+            by = By.xpath(linkSelector.trim());
+        } else {
+            by = By.xpath("//a[normalize-space(text())='" + linkSelector.trim() + "']");
+        }
+        assertThat(utils.isElementPresent(by)).isTrue();
+    }
+
+    @Then("^I assert that link \"([^\"]*)\" is not present$")
+    public void iAssertThatLinkIsNotPresent(String linkSelector) {
+        By by;
+        // Treat as XPath if it starts with '/' or '//', otherwise as label
+        if (linkSelector.trim().startsWith("/")) {
+            by = By.xpath(linkSelector.trim());
+        } else {
+            by = By.xpath("//a[normalize-space(text())='" + linkSelector.trim() + "']");
+        }
+        assertThat(utils.isElementPresent(by)).isFalse();
     }
 
     @Then("I enter remembered case id into the field with id {string}")
