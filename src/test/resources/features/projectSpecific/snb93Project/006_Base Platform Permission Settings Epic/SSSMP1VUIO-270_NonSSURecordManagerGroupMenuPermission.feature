@@ -5,7 +5,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-270
-@snb_apps_93_1.2.0
+@snb_apps_93_1.8.0
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user

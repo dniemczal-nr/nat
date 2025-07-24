@@ -5,7 +5,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-272
-@snb_apps_93_1.2.0
+@snb_apps_93_1.8.0
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-272-Verify IT Admin user

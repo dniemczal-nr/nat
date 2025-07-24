@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-266Menu
-@snb_apps_93_1.7.0
+@snb_apps_93_1.8.0
 @snb_apps_93_006
 @list_permission
 
@@ -78,6 +78,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
     Then I see the following values in field-value pairs in Lists section
       | Expected Key                                   | Expected Value          |
       | AML Monitoring Exclusion List-SARIE            |  Generic List           |
+      | AML Monitoring Exclusion List-SWIFT            |  Generic List           |
       | AML Monitoring List - SARIE                    |  Generic List           |
       | AML Monitoring List - SWIFT                    |  Generic List           |
       | High Risk Countries List                       |  Generic List           |
@@ -88,6 +89,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
       | SNB Internal Exclusion List                    |  Generic List           |
       | SNB Internal list                              |  Generic List           |
       | Worldcheck SARIE Exclusion List                |  Generic List           |
+      | Worldcheck SWIFT Exclusion List                |  Generic List           |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I see page with title: "Worldcheck List Manager"
