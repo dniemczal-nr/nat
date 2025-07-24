@@ -324,5 +324,5 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/797secondResponse.xml.out"
 
     Examples:
-      | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain             |
-      | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | Payment Operations |
+      | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain     |
+      | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | Compliance |

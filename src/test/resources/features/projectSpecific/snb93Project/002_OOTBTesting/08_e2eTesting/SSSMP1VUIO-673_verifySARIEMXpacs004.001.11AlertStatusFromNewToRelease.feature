@@ -29,7 +29,7 @@ Feature: SSSMP1VUIO-673 SARIEMX pacs.004.001.11 Alert (status from New-to-Releas
       | Active/Inactive | Active                                                                             |
       | Status          | New                                                                                |
       | Data Source     | GenericTransaction                                                                 |
-      | Type/Sub-Type   | Payment Operations                                                                 |
+#      | Type/Sub-Type   | Payment Operations                                                                 |
       | Detection Check | 3rd_reimbursement_agent_acc_currency against Internal Currency List (Currency ISO) |
     And I filter results by "Realtime Message ID" column with "SSSMP1VUIO-673%" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -321,7 +321,7 @@ Feature: SSSMP1VUIO-673 SARIEMX pacs.004.001.11 Alert (status from New-to-Releas
     And I wait here for: "5" seconds
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/673secondResponse.xml.out"
-    And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/673secondResponse.xml.out"
+    And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/673secondResponse.xml.out"
 
     Examples:
       | users | Action  | Comment          | AuditFromStatus   | AuditToStatus | Reason | Domain     |

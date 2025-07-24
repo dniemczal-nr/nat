@@ -368,6 +368,30 @@ public class RealtimeStepDefs {
         }
     }
 
+    @When("^I read the checks from the response file and confirm DISAPPROVED for second <value> tags \"(.*)\"$")
+    public void iReadTheChecksFromTheResponseFileAndConfirmDisapproved(String responseFile) {
+        String xmlContent = FileReaderSupport.read(responseFile);
+        Pattern resultItemPattern = Pattern.compile("<resultItem.*?>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>", Pattern.DOTALL);
+        Matcher matcher = resultItemPattern.matcher(xmlContent);
+        boolean allCorrect = true;
+
+        while (matcher.find()) {
+            String firstValueContent = matcher.group(1).trim();
+            String secondValueContent = matcher.group(2).trim();
+
+            if (!"DISAPPROVED".equals(secondValueContent)) {
+                allCorrect = false;
+                System.out.println("Validation failed: Second <value> tag does not contain [DISAPPROVED]. Found: " + secondValueContent);
+            } else {
+                System.out.println("Validation passed: Second <value> tag contains [DISAPPROVED].");
+            }
+        }
+
+        if (!allCorrect) {
+            throw new AssertionError("One or more <resultItem> blocks failed validation for DISAPPROVED in the second <value> tag.");
+        }
+    }
+
     @When("^I check the Id tag in the response file \"([^\"]*)\" should not be \"([^\"]*)\" for unexpected second response$")
     public void iCheckTheIdTagForUnexpectedSecondResponseNew(String responseFile, String forbiddenId) {
         String xmlContent = FileReaderSupport.read(responseFile);
