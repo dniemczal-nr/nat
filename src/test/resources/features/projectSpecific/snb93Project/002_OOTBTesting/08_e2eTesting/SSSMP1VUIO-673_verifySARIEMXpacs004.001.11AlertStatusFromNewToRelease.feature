@@ -2,7 +2,7 @@
 
 @Background
 @snb_apps_93
-@snb_apps_93_1.2.0
+@snb_apps_93_1.8.0
 @SSSMP1VUIO-673
 @snb_apps_93_002
 
@@ -11,13 +11,12 @@ Feature: SSSMP1VUIO-673 SARIEMX pacs.004.001.11 Alert (status from New-to-Releas
   Background:
     Given I open NetReveal Environment
 
-  Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
-    When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-673_pacs.004_testMessage.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I wait here for: "5" seconds
+  Scenario: Prepare test message
+    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-673_pacs.004_testMessage.xml"
+    And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-    And I save the response to file "testFiles/MxMessages/mxMessage673.xml.out"
-    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/mxMessage673.xml.out"
+    And I save the response to file "testFiles/MxMessages/sanity/messages/mxMessage.xml.out"
+    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/mxMessage.xml.out"
 
 
   Scenario Outline: Test Alert from Hit New to Released
@@ -38,7 +37,7 @@ Feature: SSSMP1VUIO-673 SARIEMX pacs.004.001.11 Alert (status from New-to-Releas
     Then I see the following values in field-value pairs in table with id "WLM_SwiftMessageInfo_EimInt_GT"
       | Expected Key                                 | Expected Value                           |
       | instructing_reimbursement_agent_acc_currency | SAR                                      |
-      | instructing_reimbursement_agent_account      | SAINSTG1234                              |
+      | instructing_reimbursement_agent_account      | SAINSTG12345                             |
       | instructing_reimbursement_agent_account      | INSTG-PRXY-001                           |
       | instructing_reimbursement_agent_account      | INSTGAGT-ACCTID                          |
       | instructing_reimbursement_agent_account      | INSTGAGT-PRXY                            |
@@ -295,7 +294,7 @@ Feature: SSSMP1VUIO-673 SARIEMX pacs.004.001.11 Alert (status from New-to-Releas
       | No sanctions concern                                    | REASON_CODE         |
       | Others                                                  | REASON_CODE         |
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
-    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
     And I wait here for: "5" seconds
