@@ -113,11 +113,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'SNB_WLM_AlertsSearch__AT_DATASOURCE_ID')]")
     private WebElement dataSourceDropDown;
 
+    @FindBy(xpath = "//select[contains(@id,'SNB_WLM_AlertsSearch__AT_TXN_DIRECTION')]")
+    private WebElement txnDirectionDropDown;
+
     @FindBy(xpath = "//select[contains(@id,'SNB_WLM_AlertsSearch__REASON_GROUP_DEF_ID')]")
     private WebElement detectionCheckDropDown;
 
     @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__SNB_WLM_Transaction_Reference_20')]")
     private WebElement transactionReference20;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_AlertsSearch__SNB_WLM_Transaction_Reference_21')]")
+    private WebElement transactionReference21;
 
     @FindBy(xpath = "//input[contains(@title,'Type/Sub')]")
     private WebElement typeSubTypeFilterInput;
@@ -378,8 +384,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Txn_Value_Date__FROM')]")
     private WebElement valueDate;
 
-    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__AT_TXN_CURRENCY')]")
+    @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_AlertsSearch__AT_TXN_CURRENCY')]")
     private WebElement currencyValue;
+
+    @FindBy(xpath = "//input[@id='SNB_WLM_AlertsSearch__SNB_WLM_Unique_Message_Reference']")
+    private WebElement uniqueMessageReferenceInput;
+
 
     @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Receiver_Account')]")
     private WebElement receiverAccountNumberIban;
@@ -503,8 +513,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         Map<String, WebElement> fieldToElement = new java.util.HashMap<>();
         fieldToElement.put("Alert ID", searchAlertId);
         fieldToElement.put("Message ID", messageId);
+        fieldToElement.put("Unique Message Reference", uniqueMessageReferenceInput);
+        fieldToElement.put("Transaction Reference 20", transactionReference20);
+        fieldToElement.put("Transaction Reference 21", transactionReference21);
         fieldToElement.put("Date From", dateFrom);
         fieldToElement.put("Date To", dateTo);
+        fieldToElement.put("Message Direction", txnDirectionDropDown);
         fieldToElement.put("Assigned To", assignedToField);
         fieldToElement.put("Assigned By", assignedByField);
         fieldToElement.put("Active/Inactive", activeFlag);
@@ -512,19 +526,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         fieldToElement.put("Type/Sub-Type", typeSubTypeDropDown);
         fieldToElement.put("Data Source", dataSourceDropDown);
         fieldToElement.put("Detection Check", detectionCheckDropDown);
-        fieldToElement.put("Transaction Reference 20", transactionReference20);
         fieldToElement.put("Amount Between", amountBetween);
+        fieldToElement.put("Currency", currencyValue);
         fieldToElement.put("Requester Account Number - IBAN", requesterAccountNumberIban);
+        fieldToElement.put("Receiver Account Number - IBAN", receiverAccountNumberIban);
         fieldToElement.put("Requester Name", requesterName);
+        fieldToElement.put("Receiver Name", receiverName);
         fieldToElement.put("Sender BIC", senderBic);
         fieldToElement.put("Third Party BIC", thirdpartyBic);
         fieldToElement.put("Information Requested?", informationRequested);
         fieldToElement.put("Follow-up", followUp);
         fieldToElement.put("Value Date", valueDate);
-        fieldToElement.put("Currency", currencyValue);
-        fieldToElement.put("Receiver Account Number - IBAN", receiverAccountNumberIban);
-        fieldToElement.put("Receiver Name", receiverName);
-        fieldToElement.put("Receiver BIC", receiverBic);
         fieldToElement.put("Priority?", priorityField);
 
         for (Map<String, String> aList : mapList) {
@@ -545,6 +557,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         messageId.clear();
                         messageId.sendKeys(value);
                         break;
+                    case "Unique Message Reference":
+                        waits.waitForElementVisibility(uniqueMessageReferenceInput);
+                        uniqueMessageReferenceInput.clear();
+                        uniqueMessageReferenceInput.sendKeys(value);
+                        break;
+                    case "Transaction Reference 20":
+                        waits.waitForElementVisibility(transactionReference20);
+                        transactionReference20.clear();
+                        transactionReference20.sendKeys(value);
+                        break;
+                    case "Transaction Reference 21":
+                        waits.waitForElementVisibility(transactionReference21);
+                        transactionReference21.clear();
+                        transactionReference21.sendKeys(value);
+                        break;
                     case "Date From":
                         if ("<today>".equalsIgnoreCase(value)) {
                             value = java.time.LocalDate.now()
@@ -562,6 +589,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(dateTo);
                         dateTo.clear();
                         dateTo.sendKeys(value);
+                        break;
+                    case "Message Direction":
+                        waits.waitForElementVisibility(txnDirectionDropDown);
+                        utils.chooseValueFromSelectDropdown(txnDirectionDropDown, value);
                         break;
                     case "Assigned To":
                         waits.waitForElementVisibility(assignedToField);
@@ -593,15 +624,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(detectionCheckDropDown);
                         utils.chooseValueFromSelectDropdown(detectionCheckDropDown, value);
                         break;
-                    case "Transaction Reference 20":
-                        waits.waitForElementVisibility(transactionReference20);
-                        transactionReference20.clear();
-                        transactionReference20.sendKeys(value);
-                        break;
                     case "Amount Between":
                         waits.waitForElementVisibility(amountBetween);
                         amountBetween.clear();
                         amountBetween.sendKeys(value);
+                        break;
+                    case "Currency":
+                        waits.waitForElementVisibility(currencyValue);
+                        utils.chooseValueFromSelectDropdown(currencyValue, value);
                         break;
                     case "Requester Account Number - IBAN":
                     case "Requester Account - IBAN":
@@ -609,10 +639,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         requesterAccountNumberIban.clear();
                         requesterAccountNumberIban.sendKeys(value);
                         break;
+                    case "Receiver Account Number - IBAN":
+                    case "Receiver Account - IBAN":
+                        waits.waitForElementVisibility(receiverAccountNumberIban);
+                        receiverAccountNumberIban.clear();
+                        receiverAccountNumberIban.sendKeys(value);
+                        break;
                     case "Requester Name":
                         waits.waitForElementVisibility(requesterName);
                         requesterName.clear();
                         requesterName.sendKeys(value);
+                        break;
+                    case "Receiver Name":
+                        waits.waitForElementVisibility(receiverName);
+                        receiverName.clear();
+                        receiverName.sendKeys(value);
                         break;
                     case "Sender BIC":
                         waits.waitForElementVisibility(senderBic);
@@ -636,26 +677,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(valueDate);
                         valueDate.clear();
                         valueDate.sendKeys(value);
-                        break;
-                    case "Currency":
-                        waits.waitForElementVisibility(currencyValue);
-                        utils.chooseValueFromSelectDropdown(currencyValue, value);
-                        break;
-                    case "Receiver Account Number - IBAN":
-                    case "Receiver Account - IBAN":
-                        waits.waitForElementVisibility(receiverAccountNumberIban);
-                        receiverAccountNumberIban.clear();
-                        receiverAccountNumberIban.sendKeys(value);
-                        break;
-                    case "Receiver Name":
-                        waits.waitForElementVisibility(receiverName);
-                        receiverName.clear();
-                        receiverName.sendKeys(value);
-                        break;
-                    case "Receiver BIC":
-                        waits.waitForElementVisibility(receiverBic);
-                        receiverBic.clear();
-                        receiverBic.sendKeys(value);
                         break;
                     case "Priority?":
                         waits.waitForElementVisibility(priorityField);
