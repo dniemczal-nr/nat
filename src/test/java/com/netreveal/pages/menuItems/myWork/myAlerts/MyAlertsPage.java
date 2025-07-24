@@ -5,7 +5,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.MyAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -70,6 +69,15 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_AlertID')]")
     private WebElement searchAlertId;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_MessageID')]")
+    private WebElement messageId;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__SNB_WLM_Unique_Message_Reference')]")
+    private WebElement uniqueMessageReferenceInput;
+
+
+
 
     @FindBy(xpath = "//input[contains(@name,'CREATION_TIMESTAMP_FROM')]")
     private WebElement createdBetweenFrom;
@@ -151,6 +159,12 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__SNB_WLM_Transaction_Reference_20')]")
     private WebElement transactionReference20;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__SNB_WLM_Transaction_Reference_21')]")
+    private WebElement transactionReference21;
+
+    @FindBy(xpath = "//select[contains(@id,'SNB_WLM_MyAlertsSearch__AT_TXN_DIRECTION')]")
+    private WebElement txnDirectionDropDown;
 
     @FindBy(id = "SNB_WLM_AlertsSearch__WLM_MyAlertsSearch_CreatedBetween__TO")
     private WebElement dateTo;
@@ -394,120 +408,81 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public void fillMyAlertsFields(Map<String, String> criteria) {
         Map<String, WebElement> fieldToElement = new HashMap<>();
         fieldToElement.put("Alert ID", searchAlertId);
+        fieldToElement.put("Message ID", messageId);
+        fieldToElement.put("Unique Message Reference", uniqueMessageReferenceInput);
+        fieldToElement.put("Transaction Reference 20", transactionReference20);
+        fieldToElement.put("Transaction Reference 21", transactionReference21);
         fieldToElement.put("Date From", dateFrom);
         fieldToElement.put("Date To", dateTo);
+        fieldToElement.put("Message Direction", txnDirectionDropDown);
         fieldToElement.put("Assigned To", assignedToField);
         fieldToElement.put("Assigned By", assignedByField);
+        fieldToElement.put("Active/Inactive", activeFlag);
         fieldToElement.put("Status", alertStatus);
         fieldToElement.put("Type/Sub-Type", typeSubTypeDropDown);
         fieldToElement.put("Data Source", dataSourceDropDown);
         fieldToElement.put("Detection Check", detectionCheckDropDown);
-        fieldToElement.put("Transaction Reference 20", transactionReference20);
         fieldToElement.put("Amount Between", amountBetween);
+        fieldToElement.put("Currency", currencyValue);
         fieldToElement.put("Requester Account Number - IBAN", requesterAccountNumberIban);
+        fieldToElement.put("Receiver Account Number - IBAN", receiverAccountNumberIban);
         fieldToElement.put("Requester Name", requesterName);
+        fieldToElement.put("Receiver Name", receiverName);
         fieldToElement.put("Sender BIC", senderBic);
         fieldToElement.put("Third Party BIC", thirdpartyBic);
         fieldToElement.put("Information Requested?", informationRequested);
         fieldToElement.put("Follow-up", followUp);
         fieldToElement.put("Value Date", valueDate);
-        fieldToElement.put("Currency", currencyValue);
-        fieldToElement.put("Receiver Account Number - IBAN", receiverAccountNumberIban);
-        fieldToElement.put("Receiver Name", receiverName);
-        fieldToElement.put("Receiver BIC", receiverBic);
         fieldToElement.put("Priority?", priorityField);
 
-        // Wait for all relevant elements to be visible
-        for (Map.Entry<String, String> entry : criteria.entrySet()) {
-            String field = entry.getKey();
-            if (fieldToElement.containsKey(field) && fieldToElement.get(field) != null) {
-                waits.waitForElementVisibility(fieldToElement.get(field));
-            }
-        }
-
-        // Process the fields as before, but without waiting
         for (Map.Entry<String, String> entry : criteria.entrySet()) {
             String field = entry.getKey();
             String value = entry.getValue();
-            if ("field".equalsIgnoreCase(field) || "value".equalsIgnoreCase(field)) {
-                continue;
-            }
-            System.out.println("Processing field: " + field + ", value: " + value);
-            if (value != null) {
+            if (fieldToElement.containsKey(field) && value != null) {
+                WebElement element = fieldToElement.get(field);
+                waits.waitForElementVisibility(element);
                 switch (field) {
                     case "Alert ID":
-                    case "ALert ID":
-                        value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
-                        searchAlertId.clear();
-                        searchAlertId.sendKeys(value);
+                        element.clear();
+                        element.sendKeys(value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value);
                         break;
                     case "Date From":
-                        if ("<today>".equalsIgnoreCase(value)) {
-                            value = java.time.LocalDate.now()
-                                    .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                        }
-                        dateFrom.clear();
-                        dateFrom.sendKeys(value);
-                        break;
                     case "Date To":
-                        if ("<today>".equalsIgnoreCase(value)) {
-                            value = java.time.LocalDate.now()
-                                    .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                        }
-                        dateTo.clear();
-                        dateTo.sendKeys(value);
+                        element.clear();
+                        element.sendKeys("<today>".equalsIgnoreCase(value)
+                                ? java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+                                : value);
                         break;
                     case "Assigned To":
-                        assignedToField.clear();
-                        assignedToField.sendKeys(value);
-                        break;
                     case "Assigned By":
-                        assignedByField.clear();
-                        assignedByField.sendKeys(value);
-                        break;
-                    case "Status":
-                        expandSearchMyAlertsSection();
-                        WebElement input = alertStatus.findElement(By.cssSelector(".chosen-choices input.chosen-search-input"));
-                        input.clear();
-                        input.click();
-                        input.sendKeys(value + Keys.ENTER);
+                    case "Transaction Reference 20":
+                    case "Transaction Reference 21":
+                    case "Amount Between":
+                    case "Requester Account Number - IBAN":
+                    case "Receiver Account Number - IBAN":
+                    case "Requester Name":
+                    case "Receiver Name":
+                    case "Sender BIC":
+                    case "Third Party BIC":
+                    case "Value Date":
+                    case "Unique Message Reference":
+                    case "Message ID":
+                        element.clear();
+                        element.sendKeys(value);
                         break;
                     case "Type/Sub-Type":
-                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
-                        break;
                     case "Data Source":
-                        utils.chooseValueFromSelectDropdown(dataSourceDropDown, value);
-                        break;
                     case "Detection Check":
-                        utils.chooseValueFromSelectDropdown(detectionCheckDropDown, value);
-                        break;
-                    case "Transaction Reference 20":
-                        transactionReference20.clear();
-                        transactionReference20.sendKeys(value);
-                        break;
-                    case "Amount Between":
-                        amountBetween.clear();
-                        amountBetween.sendKeys(value);
-                        break;
-                    case "Requester Account Number - IBAN":
-                    case "Requester Account - IBAN":
-                        requesterAccountNumberIban.clear();
-                        requesterAccountNumberIban.sendKeys(value);
-                        break;
-                    case "Requester Name":
-                        requesterName.clear();
-                        requesterName.sendKeys(value);
-                        break;
-                    case "Sender BIC":
-                        senderBic.clear();
-                        senderBic.sendKeys(value);
-                        break;
-                    case "Third Party BIC":
-                        thirdpartyBic.clear();
-                        thirdpartyBic.sendKeys(value);
+                    case "Currency":
+                    case "Priority?":
+                    case "Message Direction":
+                    case "Active/Inactive":
+                    case "Status":
+                    case "Follow-up":
+                        utils.chooseValueFromSelectDropdown(element, value);
                         break;
                     case "Information Requested?":
-                        Select infoRequestedSelect = new Select(informationRequested);
+                        Select infoRequestedSelect = new Select(element);
                         if ("Yes".equalsIgnoreCase(value)) {
                             infoRequestedSelect.selectByValue("Y");
                         } else if ("No".equalsIgnoreCase(value)) {
@@ -515,32 +490,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                         } else {
                             infoRequestedSelect.selectByValue("");
                         }
-                        break;
-                    case "Follow-up":
-                        utils.chooseValueFromSelectDropdown(followUp, value);
-                        break;
-                    case "Value Date":
-                        valueDate.clear();
-                        valueDate.sendKeys(value);
-                        break;
-                    case "Currency":
-                        utils.chooseValueFromSelectDropdown(currencyValue, value);
-                        break;
-                    case "Receiver Account Number - IBAN":
-                    case "Receiver Account - IBAN":
-                        receiverAccountNumberIban.clear();
-                        receiverAccountNumberIban.sendKeys(value);
-                        break;
-                    case "Receiver Name":
-                        receiverName.clear();
-                        receiverName.sendKeys(value);
-                        break;
-                    case "Receiver BIC":
-                        receiverBic.clear();
-                        receiverBic.sendKeys(value);
-                        break;
-                    case "Priority?":
-                        utils.chooseValueFromSelectDropdown(priorityField, value);
                         break;
                     default:
                         System.out.println("Unsupported field encountered: " + field);
