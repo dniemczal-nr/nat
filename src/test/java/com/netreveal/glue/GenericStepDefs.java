@@ -4179,14 +4179,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I assert that in field with xpath \"([^\"]*)\" I can see current timestamp day and month and year and hour$")
     public void iAssertCurrentTimestampInFieldWithXpath(String fieldXpath) {
+        // Use UTC or your application's timezone
+        TimeZone appTimeZone = TimeZone.getTimeZone("UTC"); // change to "Europe/London" or your desired TZ if needed
+
         final java.util.Date now = new java.util.Date();
         final java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy HH");
+        sdf.setTimeZone(appTimeZone);
+
         final String expectedCurrent = sdf.format(now);
 
         // Also allow previous hour
         java.util.Calendar cal = java.util.Calendar.getInstance();
         cal.setTime(now);
         cal.add(java.util.Calendar.HOUR_OF_DAY, -1);
+        sdf.setTimeZone(appTimeZone);
         final String expectedPrevious = sdf.format(cal.getTime());
 
         waits.waitForElementVisibility(By.xpath(fieldXpath));
