@@ -19,7 +19,7 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     @FindBy(id = "Continue_spanicon")
     private WebElement continueButton;
 
-    @FindBy(xpath = "//select[contains(@id,'ANORDAML__CreateAlertStep2_v32__REASON_CODE_PARENT')]")
+    @FindBy(xpath = "//select[contains(@id,'NORDAML__CreateAlertStep2_v32__REASON_CODE_PARENT')]")
     private WebElement alertCategory;
 
     @FindBy(xpath = "//input[contains(@id, \"AML__CreateAlertStep2\")][contains(@id, \"AML__AlertScore_Edit\")]")
