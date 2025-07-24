@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-264
-@snb_apps_93_1.7.0
+@snb_apps_93_1.8.0
 @snb_apps_93_006
 @list_permission
 
@@ -84,6 +84,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Menu permissions
     Then I see the following values in field-value pairs in Lists section
       | Expected Key                        | Expected Value |
       | AML Monitoring Exclusion List-SARIE | Generic List   |
+      | AML Monitoring Exclusion List-SWIFT | Generic List   |
       | AML Monitoring List - SARIE         | Generic List   |
       | AML Monitoring List - SWIFT         | Generic List   |
 #Check HomePage and Get Next TF Alert
