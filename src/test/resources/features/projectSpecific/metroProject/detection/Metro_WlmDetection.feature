@@ -4,9 +4,7 @@
 @GenAI_AssistantTests
 
 Feature: Create scenario based on passed documentation file
-
-
-  @test2
+  
   Scenario Outline: Create scenario based on passed documentation file
     When I send xml RT messages via REST API from file "REST_MSG_WLM_DELTA_CHECKS_NEW_ForTesting.txt" and store Response Info
     And I get and store RT messages data from file "REST_MSG_WLM_DELTA_CHECKS_NEW_ForTesting.txt"
