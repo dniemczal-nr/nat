@@ -4828,5 +4828,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         ((JavascriptExecutor) driver).executeScript(js, textarea, value);
     }
+
+    @Then("I ensure that element with Xpath: {string} is not present")
+    public void iEnsureElementWithXpathIsNotPresent(String xpath) {
+        List<WebElement> elements = driver.findElements(By.xpath(xpath));
+        if (!elements.isEmpty()) {
+            throw new AssertionError("Element with XPath \"" + xpath + "\" is present, but it should not be.");
+        }
+    }
 }
 
