@@ -3,7 +3,6 @@
 @VMNRUPGRX-4028
 @aml_regression
 @full_regression
-@tz_testing
 
 Feature: [NU-2623] AML rules validated but failed on Alerting.
 
@@ -15,11 +14,11 @@ Feature: [NU-2623] AML rules validated but failed on Alerting.
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I click on the sort icon in the "Status" column
-#    And I select first checkbox in the table with class : "sm-configurations-table"
-#    And I click on element with XPath: "//div[contains(@class,'panel')]//button[@title='Copy configuration']"
-#    And I click element by text: "Create copy"
-#    Then I assert that I can see any element with the following texts
-#      | Configuration Copied Successfully |
+    And I select first checkbox in the table with class : "sm-configurations-table"
+    And I click on element with XPath: "//div[contains(@class,'panel')]//button[@title='Copy configuration']"
+    And I click element by text: "Create copy"
+    Then I assert that I can see any element with the following texts
+      | Configuration Copied Successfully |
     When I click link with title: "Development"
     And I click first link that contains text "Configuration"
     And I click button with label: "Start Editing"
@@ -42,11 +41,36 @@ Feature: [NU-2623] AML rules validated but failed on Alerting.
     And I enter value: "test" to text field with Id: "description"
     And I enter hardcoded value to the field with xpath "//textarea[@id='definition']"
     And I click on element with XPath: "//button[contains(@class,'btn-success') and text()='Update']"
-    And I click on element with XPath: "//button[contains(@class,'btn btn-sm btn-default') and text()='Check Config']"
+    And I click on element with XPath: "//div[contains(@class, 'sm-view-edit-mode-toolbar')]//span[normalize-space(text())='Check Config']"
     And I click element by id: "review-errors"
-    Then I assert that I can see any element with the following texts
+    Then I assert that I can see any error span in the modal with the following texts
       | Unknown function: FORMAT |
-
+    When I click on element with XPath: "//*[@id='modal-configuration-error-details']/div[1]/button/span"
+    And I click on element with XPath: "//*[@id='collapse-Transaction-accordion-DataLabel']//button[normalize-space()='HighRisk']"
+    And I enter hardcoded value to the field with xpath "//textarea[@id='definition']"
+    And I click on element with XPath: "//button[contains(@class,'btn-success') and text()='Update']"
+    And I click element by id: "review-errors"
+    Then I assert that I can see any error span in the modal with the following texts
+      | Unknown function: FORMAT |
+    When I click on element with XPath: "//*[@id='modal-configuration-error-details']/div[1]/button/span"
+    And I click link with title: "Detection"
+    And I click button with label: "Add detection scenario"
+    And I enter value: "TestDetectionTz" to text field with Id: "modal-add-detection-name"
+    And I click element by text: "Add"
+    And I click on element with XPath: "//div[@id='collapse-Transaction-accordion-Detection']//button[normalize-space(text())='TestDetectionTz']"
+    And I enter value: "Cash" to text field with Xpath: "//textarea[@id='detection-high-risk-definition-form-data-labels']"
+    And I enter hardcoded detection scenario value to the field with xpath "//textarea[@id='detection-high-risk-definition-form-definition']"
+    And I wait here for: "3" seconds
+    And I click on element with XPath: "//*[@id='tabs-detection']/div/div/div[2]/div[2]/div[1]/button[2]"
+    And I click link with title: "Info and Weight"
+    And I enter value: "test" to text field with Xpath: "//textarea[@id='detection-high-risk-info-weight-form-info']"
+    And I enter value: "1" to text field with Xpath: "//textarea[@id='detection-high-risk-info-weight-weight']"
+    And I wait here for: "3" seconds
+    And I click on element with XPath: "//*[@id='tabs-detection']/div/div/div[2]/div[2]/div[1]/button[2]"
+    And I click element by id: "review-errors"
+    Then I assert that I can see any error span in the modal with the following texts
+      | Scenarios                |
+      | Unknown function: FORMAT |
 
     Examples:
       | user  |
