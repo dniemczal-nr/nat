@@ -4777,4 +4777,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
         System.out.println("No element with ID: \"" + elementId + "\" is present.");
     }
+
+    @Then("I assert that the text color of element with XPath {string} is {string}")
+    public void iAssertTextColorOfElementWithXPathIs(String xpath, String expectedColor) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String actualColor = element.getCssValue("color");
+        if (!actualColor.equals(expectedColor)) {
+            throw new AssertionError("Expected color: " + expectedColor + ", but was: " + actualColor);
+        }
+    }
 }
