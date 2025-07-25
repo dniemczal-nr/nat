@@ -172,15 +172,15 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
 
     Examples:
-      | users                    | Action               | Comment          | AuditFromStatus1 | AuditToStatus1      | Reason                           | domain             | Group                                 | RealtimeMsgID    |
-      | compliance_investigator  | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Compliance         | Compliance Investigator Group         | BEAST_DM_COMPL_2 |
-      | compliance_supervisor    | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Compliance         | Compliance Supervisor Group           | BEAST_DM_COMPL_2 |
-      | aml_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | AML                | AML Investigator Group                | BEAST_DM_AML_1   |
-      | aml_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | AML                | AML Supervisor Group                  | BEAST_DM_AML_1   |
-      | payment_ops_investigator | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Payment Operations | Payment Operations Investigator Group | BEAST_DM_PO_1    |
-      | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Payment Operations | Payment Operations Supervisor Group   | BEAST_DM_PO_1    |
-      | ssu_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Investigator Group                | BEAST_DM_SSU_1   |
-      | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Supervisor Group                  | BEAST_DM_SSU_1   |
+      | users                    | Action               | Comment          | AuditFromStatus1 | AuditToStatus1      | Reason                           | domain             | Group                                 | RealtimeMsgID        |
+      | compliance_investigator  | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Compliance         | Compliance Investigator Group         | BEAST_DM_COMPL_2_INV |
+      | compliance_supervisor    | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Compliance         | Compliance Supervisor Group           | BEAST_DM_COMPL_2_SUP |
+      | aml_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | AML                | AML Investigator Group                | BEAST_DM_AML_1_INV   |
+      | aml_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | AML                | AML Supervisor Group                  | BEAST_DM_AML_1_SUP   |
+      | payment_ops_investigator | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Payment Operations | Payment Operations Investigator Group | BEAST_DM_PO_1_INV    |
+      | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Payment Operations | Payment Operations Supervisor Group   | BEAST_DM_PO_1_SUP    |
+      | ssu_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Investigator Group                | BEAST_DM_SSU_1_INV   |
+      | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Supervisor Group                  | BEAST_DM_SSU_1_SUP   |
 
   Scenario Outline: Verify if multiple Alerts with the same domain can be actioned as a part of Mass Assign Action from All Alerts screen.
     When I log into NetReveal as "<users>"
@@ -224,15 +224,15 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
 
     Examples:
-      | users                    | Action               | Comment          | AuditFromStatus1    | AuditToStatus1      | Reason                    | domain             | Group                                 | AssignTo                | RealtimeMsgID    |
-      | compliance_investigator  | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Investigator Group         | compliance_investigator | BEAST_DM_COMPL_2 |
-      | compliance_supervisor    | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Supervisor Group           | compliance_supervisor   | BEAST_DM_COMPL_2 |
-      | aml_investigator         | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | AML                | AML Investigator Group                | aml_investigator        | BEAST_DM_AML_1   |
-      | aml_supervisor           | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | AML                | AML Supervisor Group                  | SNB aml_supervisor      | BEAST_DM_AML_1   |
-      | payment_ops_investigator | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Investigator Group | Operations Investigator | BEAST_DM_PO_1    |
-      | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Supervisor Group   | Operations Supervisor   | BEAST_DM_PO_1    |
-      | ssu_investigator         | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Investigator Group                | ssu_investigator        | BEAST_DM_SSU_1   |
-      | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Supervisor Group                  | ssu_supervisor          | BEAST_DM_SSU_1   |
+      | users                    | Action               | Comment          | AuditFromStatus1    | AuditToStatus1      | Reason                    | domain             | Group                                 | AssignTo                | RealtimeMsgID        |
+      | compliance_investigator  | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Investigator Group         | compliance_investigator | BEAST_DM_COMPL_2_INV |
+      | compliance_supervisor    | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Supervisor Group           | compliance_supervisor   | BEAST_DM_COMPL_2_SUP |
+      | aml_investigator         | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | AML                | AML Investigator Group                | aml_investigator        | BEAST_DM_AML_1_INV   |
+      | aml_supervisor           | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | AML                | AML Supervisor Group                  | SNB aml_supervisor      | BEAST_DM_AML_1_SUP   |
+      | payment_ops_investigator | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Investigator Group | Operations Investigator | BEAST_DM_PO_1_INV    |
+      | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Supervisor Group   | Operations Supervisor   | BEAST_DM_PO_1_SUP    |
+      | ssu_investigator         | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Investigator Group                | ssu_investigator        | BEAST_DM_SSU_1_INV   |
+      | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Supervisor Group                  | ssu_supervisor          | BEAST_DM_SSU_1_SUP   |
 
   Scenario Outline: Verify if Alerts with different domains cannot be actioned as a part of Mass Assign Action from My Active Alerts screen
     When I log into NetReveal as "<users>"
@@ -332,15 +332,15 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
 
 
     Examples:
-      | users                    | Action               | Comment          | AuditFromStatus1    | AuditToStatus1      | Reason                    | domain             | Group                                 | Status              | RealtimeMsgID    |
-      | compliance_investigator  | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Investigator Group         | Under Investigation | BEAST_DM_COMPL_2 |
-      | compliance_supervisor    | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Supervisor Group           | Under Investigation | BEAST_DM_COMPL_2 |
-      | aml_investigator         | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | AML                | AML Investigator Group                | Under Investigation | BEAST_DM_AML_1   |
-      | aml_supervisor           | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | AML                | AML Supervisor Group                  | Under Investigation | BEAST_DM_AML_1   |
-      | payment_ops_investigator | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Investigator Group | Under Investigation | BEAST_DM_PO_1    |
-      | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Supervisor Group   | Under Investigation | BEAST_DM_PO_1    |
-      | ssu_investigator         | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Investigator Group                | Under Investigation | BEAST_DM_SSU_1   |
-      | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Supervisor Group                  | Under Investigation | BEAST_DM_SSU_1   |
+      | users                    | Action               | Comment          | AuditFromStatus1    | AuditToStatus1      | Reason                    | domain             | Group                                 | Status              | RealtimeMsgID        |
+      | compliance_investigator  | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Investigator Group         | Under Investigation | BEAST_DM_COMPL_2_INV |
+      | compliance_supervisor    | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Supervisor Group           | Under Investigation | BEAST_DM_COMPL_2_SUP |
+      | aml_investigator         | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | AML                | AML Investigator Group                | Under Investigation | BEAST_DM_AML_1_INV   |
+      | aml_supervisor           | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | AML                | AML Supervisor Group                  | Under Investigation | BEAST_DM_AML_1_SUP   |
+      | payment_ops_investigator | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Investigator Group | Under Investigation | BEAST_DM_PO_1_INV    |
+      | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Supervisor Group   | Under Investigation | BEAST_DM_PO_1_SUP    |
+      | ssu_investigator         | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Investigator Group                | Under Investigation | BEAST_DM_SSU_1_INV   |
+      | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Supervisor Group                  | Under Investigation | BEAST_DM_SSU_1_SUP   |
 
 
   Scenario: Verify if Alerts with 2 different statuses will have different reasons
