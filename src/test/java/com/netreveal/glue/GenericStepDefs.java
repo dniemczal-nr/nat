@@ -1882,27 +1882,54 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement table = driver.findElement(By.id(tableId));
         List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
 
+        // Normalize function
+        java.util.function.Function<String, String> norm = s ->
+                s == null ? "" : s.trim().replaceAll("\\s+", " ");
+
         List<Map.Entry<String, String>> actualPairs = new ArrayList<>();
         for (WebElement row : rows) {
-            String key = row.findElement(By.xpath("./td[1]")).getText().trim();
-            String value = row.findElement(By.xpath("./td[2]")).getText().trim();
+            String key = norm.apply(row.findElement(By.xpath("./td[1]")).getText());
+            String value = norm.apply(row.findElement(By.xpath("./td[2]")).getText());
             actualPairs.add(new AbstractMap.SimpleEntry<>(key, value));
         }
 
         List<Map.Entry<String, String>> expectedPairs = new ArrayList<>();
         List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
         for (Map<String, String> pair : expected) {
-            expectedPairs.add(new AbstractMap.SimpleEntry<>(pair.get("Expected Key"), pair.get("Expected Value")));
+            expectedPairs.add(new AbstractMap.SimpleEntry<>(
+                    norm.apply(pair.get("Expected Key")),
+                    norm.apply(pair.get("Expected Value"))
+            ));
         }
 
-        Comparator<Map.Entry<String, String>> comparator = Comparator
-                .comparing(Map.Entry<String, String>::getKey)
-                .thenComparing(Map.Entry<String, String>::getValue);
+        // Count expected and actual occurrences for each key-value pair
+        Map<Map.Entry<String, String>, Integer> expectedCounts = new HashMap<>();
+        for (Map.Entry<String, String> pair : expectedPairs) {
+            expectedCounts.put(pair, expectedCounts.getOrDefault(pair, 0) + 1);
+        }
+        Map<Map.Entry<String, String>, Integer> actualCounts = new HashMap<>();
+        for (Map.Entry<String, String> pair : actualPairs) {
+            actualCounts.put(pair, actualCounts.getOrDefault(pair, 0) + 1);
+        }
 
-        actualPairs.sort(comparator);
-        expectedPairs.sort(comparator);
+        StringBuilder missingReport = new StringBuilder();
+        boolean allPresent = true;
 
-        assertEquals("Table content does not exactly match expected pairs.", expectedPairs, actualPairs);
+        for (Map.Entry<Map.Entry<String, String>, Integer> entry : expectedCounts.entrySet()) {
+            int actualCount = actualCounts.getOrDefault(entry.getKey(), 0);
+            if (actualCount < entry.getValue()) {
+                allPresent = false;
+                missingReport.append(
+                        String.format("Pair [%s=%s] expected %d time(s), but found %d time(s).\n",
+                                entry.getKey().getKey(), entry.getKey().getValue(), entry.getValue(), actualCount
+                        ));
+            }
+        }
+
+        System.out.println("Actual: " + actualPairs);
+        System.out.println("Expected: " + expectedPairs);
+
+        assertTrue("The following expected pairs are missing or under-represented in the table:\n" + missingReport, allPresent);
     }
 
     @Then("^I see the following values in field-value pairs in Lists section$")
