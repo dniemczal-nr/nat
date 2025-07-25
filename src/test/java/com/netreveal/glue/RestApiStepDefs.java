@@ -55,7 +55,7 @@ public class RestApiStepDefs {
     }
 
     @Then("I assert that expected responses are equal to responses from message after sending WLM Subject message")
-    public void iAssertThatExpectedResponsesAreEqualToResponsesFromMessageAfterSendingWlmSubjectMessage() {
+    public void iAssertThatExpectedResponsesAreEqualToResponsesFromMessageAfterSendingWlmSubjectMessage() throws Exception {
         testDataHandler.getAndStoreListOfHitOrNoHitFromResponseInfo();
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         simpleSupport = new SimpleSupport();
@@ -65,6 +65,7 @@ public class RestApiStepDefs {
         List<String> ids = scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile").values().stream().map(
                 dataMap -> dataMap.get("subject_id")).collect(Collectors.toList());
         List<String> actualResponses = scenarioDataContainer.getList("hitOrNotList");
+        String errorText = "";
 
         if ((expectedResponses.size() != actualResponses.size()) && (actualResponses.size() != ids.size())) {
             Assert.fail("Sizes of lists are not equal: \n"
@@ -74,17 +75,21 @@ public class RestApiStepDefs {
         }
 
         for (int i = 0; i < expectedResponses.size(); i++) {
-            String[] errorMessage = new String[] {
-                    ids.get(i),
-                    expectedResponses.get(i),
-                    actualResponses.get(i)
-            };
-            if (!(expectedResponses.get(i).equals(actualResponses.get(i)))) {
-                errorMessages.add(errorMessage);
+            if (expectedResponses.get(i).equals("NOHIT") && databaseDataHandler
+                    .isExpectedCheckHittedForAnAlert(ids.get(i))) {
+                errorText = "Desired check was hitted and it shouldn't be (NOHIT expected)";
+                errorMessages.add(new String[]{ids.get(i), expectedResponses.get(i), actualResponses.get(i),
+                        errorText});
+            }
+            if (expectedResponses.get(i).equals("HIT") && !(databaseDataHandler
+                    .isExpectedCheckHittedForAnAlert(ids.get(i)))) {
+                errorText = "Desired check was not hitted and it should be (HIT expected)";
+                errorMessages.add(new String[]{ids.get(i), expectedResponses.get(i), actualResponses.get(i),
+                        errorText});
             }
         }
         if (!errorMessages.isEmpty()) {
-            String[] headerColumns = {"id/subject_id", "expected response", "actual response"};
+            String[] headerColumns = {"message id/subject_id", "expected response", "actual response", "error message"};
             Assert.fail("There is a mismatch between expected responses and actual ones: \n"
                     + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }

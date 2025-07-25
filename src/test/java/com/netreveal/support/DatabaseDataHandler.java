@@ -18,6 +18,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class DatabaseDataHandler {
     private static final Logger logger = LogManager.getLogger();
@@ -1477,6 +1479,22 @@ public class DatabaseDataHandler {
             Assert.fail("No alerts found (ALERT_HEADER table): \n"
                     + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }
+    }
+
+    //WLM
+    public boolean isExpectedCheckHittedForAnAlert(String subjectId) throws Exception {
+        //get check id in db from subject id in WLM message
+        Pattern pattern = Pattern.compile("_(\\d+)-");
+        Matcher matcher = pattern.matcher(subjectId);
+        String checkId = matcher.find() ? matcher.group(1) : "-1";
+        if (checkId.equals("-1")) {
+            throw new Exception("Check ID not found in subject ID: " + subjectId);
+        }
+        String condition = String.format("reason_entity_id = '%s'\n"
+                + "and TO_CHAR(event_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                + "and reason_group_def_id = '%s'", subjectId, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(),
+                checkId);
+        return getNumberOfRowsInTable("ALERT_REASONS", condition) > 0;
     }
 
     //AML
