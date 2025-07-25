@@ -4,9 +4,9 @@
 
 @snb_apps_93
 @SSSMP1VUIO-229Menu
-@snb_apps_93_1.3.0
+@snb_apps_93_1.7.0
 @snb_apps_93_006
-
+@list_permission
 
 Feature: SSSMP1VUIO-229-SSU Supervisor Menu permissions
 
@@ -81,6 +81,10 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Menu permissions
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I see page with title: "Standard List Manager"
+    Then I see the following values in field-value pairs in Lists section
+      | Expected Key             | Expected Value |
+      | SSU Block Exclusion List | Generic List   |
+      | SSU Block List           | Generic List   |
 #Check HomePage and Get Next TF Alert
     And I am on Main Menu
     And I fetch and store all of the menu items available
