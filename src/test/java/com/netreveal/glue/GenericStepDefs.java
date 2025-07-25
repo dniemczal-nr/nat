@@ -4836,5 +4836,101 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Element with XPath \"" + xpath + "\" is present, but it should not be.");
         }
     }
+
+    @When("^I click on select link in row: \"(\\d+)\" in table id: \"([^\"]+)\"$")
+    public void iClickOnSelectLinkInRowWithPagination(int globalRowNumber, String tableId) {
+        By tableXpath = By.xpath("//table[@id='" + tableId + "']");
+        By paginatorLinks = By.xpath("//a[contains(@class,'fg-button') and contains(@aria-controls,'" + tableId + "') and not(contains(@class, 'ui-state-disabled'))]");
+        int currentRow = 0;
+        int currentPage = 1;
+        int lastVisitedPage = 1;
+
+        while (true) {
+            WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+            WebElement tbodyElement = tableElement.findElement(By.tagName("tbody"));
+            List<WebElement> rows = tbodyElement.findElements(By.tagName("tr"));
+            int rowsOnPage = rows.size();
+            System.out.println("On page " + currentPage + "; Rows on this page: " + rowsOnPage + ", currentRow: " + currentRow);
+
+            // If the desired row is within this page's rows
+            if (globalRowNumber <= currentRow + rowsOnPage) {
+                int rowIndexOnPage = globalRowNumber - currentRow - 1; // zero-based
+                if (rowIndexOnPage < 0 || rowIndexOnPage >= rowsOnPage) {
+                    throw new IllegalArgumentException("Row number " + globalRowNumber + " not found on any page.");
+                }
+                WebElement link = rows.get(rowIndexOnPage).findElement(By.xpath("./td[2]/a"));
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", link);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", link);
+                return;
+            }
+
+            currentRow += rowsOnPage;
+
+            // Find all clickable page links
+            List<WebElement> pageLinks = driver.findElements(paginatorLinks);
+
+            // Find the next page number greater than lastVisitedPage
+            boolean wentToNextPage = false;
+            for (WebElement pageLink : pageLinks) {
+                String pageNumText = pageLink.getText().trim();
+                try {
+                    int pageNum = Integer.parseInt(pageNumText);
+                    if (pageNum > lastVisitedPage) { // go to next available numeric page
+                        lastVisitedPage = pageNum;
+                        currentPage = pageNum;
+                        System.out.println("Clicking page: " + pageNum);
+
+                        // Get unique row id before paginating, assign to final variable for use in lambda
+                        List<WebElement> oldRows = tbodyElement.findElements(By.tagName("tr"));
+                        final String oldFirstRowId;
+                        if (!oldRows.isEmpty()) {
+                            oldFirstRowId = oldRows.get(0).getAttribute("id");
+                        } else {
+                            oldFirstRowId = "";
+                        }
+
+                        pageLink.click();
+
+                        // Wait for first row id to change
+                        wait.until(driver -> {
+                            WebElement freshTable = driver.findElement(tableXpath);
+                            WebElement freshTbody = freshTable.findElement(By.tagName("tbody"));
+                            List<WebElement> freshRows = freshTbody.findElements(By.tagName("tr"));
+                            if (freshRows.isEmpty()) {
+                                return false;
+                            }
+                            String newFirstRowId = freshRows.get(0).getAttribute("id");
+                            return !newFirstRowId.equals(oldFirstRowId);
+                        });
+
+                        wentToNextPage = true;
+                        break;
+                    }
+                } catch (NumberFormatException ignore) {
+                    // Not a page number, ignore
+                }
+            }
+            if (!wentToNextPage) {
+                throw new IllegalArgumentException(
+                        "Row number " + globalRowNumber + " not found in the table (not enough rows in all pages).");
+            }
+        }
+    }
+
+    @Then("I assert that TABLE_CONTENT contains {string} rows")
+    public void iAssertThatTableContentContainsRows(String expectedRowCountStr) {
+        int expectedRowCount = Integer.parseInt(expectedRowCountStr.trim());
+        // Split TABLE_CONTENT into lines
+        // Remove empty lines (in case there's a trailing newline)
+        String[] lines = tableContent.split("\\r?\\n");
+        int actualRowCount = lines.length - 1; // subtract 1 for the header
+
+        // Optionally print out what was found
+        System.out.println("Rows (excluding header): found=" + actualRowCount + ", expected=" + expectedRowCount);
+
+        if (actualRowCount != expectedRowCount) {
+            throw new AssertionError("Expected " + expectedRowCount + " rows, but found " + actualRowCount);
+        }
+    }
 }
 
