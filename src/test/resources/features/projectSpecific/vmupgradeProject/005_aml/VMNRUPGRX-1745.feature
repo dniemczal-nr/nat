@@ -13,6 +13,7 @@ Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                     |
       | Date From       | 01/01/2000                |
@@ -53,8 +54,6 @@ Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >
     And I click button with label: "Save"
     Then I should see message: "CFG-20009 - Workflow action completed."
     And I assert that Alert status is "Triage"
-
-
 
     Examples:
       | user  |
