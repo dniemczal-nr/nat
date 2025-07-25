@@ -42,16 +42,14 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
       | app_header_other_field_values   | head.001.001.02                                                                             |
       | app_header_other_field_values   | 2025-05-12T15:46:00Z                                                                        |
       | app_header_other_field_values   | IKSrKeywordYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY |
-      | message_creation_date_time      | 2025-05-12T15:46:00Z                                                                        |
-      | number_of_transactions          | 1                                                                                           |
-      | receiver_bic11                  | NCBKSAJEXXX                                                                                 |
-      | receiver_bic6                   | NCBKSA                                                                                      |
-      | receiver_bic8                   | NCBKSAJE                                                                                    |
-      | receiver_iso2                   | SA                                                                                          |
-      | sender_bic11                    | RJHISARIXXX                                                                                 |
-      | sender_bic6                     | RJHISA                                                                                      |
-      | sender_bic8                     | RJHISARI                                                                                    |
-      | sender_iso2                     | SA                                                                                          |
+      | receiver_bic11                 | NCBKSAJEXXX                                                                                 |
+      | receiver_bic6                  | NCBKSA                                                                                      |
+      | receiver_bic8                  | NCBKSAJE                                                                                    |
+      | receiver_iso2                  | SA                                                                                          |
+      | sender_bic11                   | RJHISARIXXX                                                                                 |
+      | sender_bic6                    | RJHISA                                                                                      |
+      | sender_bic8                    | RJHISARI                                                                                    |
+      | sender_iso2                    | SA                                                                                          |
 
     #Execute Assign action
 
