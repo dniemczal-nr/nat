@@ -2330,7 +2330,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-
     @When("I click first link on table with class: \"([^\"]*)\"$")
     public void iClickFirstLinkOnTableWithClass(String tableDivClass) {
         By elementXpath = By.xpath("(//div[contains(@class, '"
