@@ -45,9 +45,9 @@ Feature: SNBV8-2282 - Historical Data on Customer Details screen
     Then I see column: "Customer ID" in section: "Alerts"
     When I click element by id: "ToolTables_SNB_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_1"
     And I wait here for: "1" seconds
-    Then I click element by id: "ToolTables_SNB_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_4"
+    And I click element by id: "ToolTables_SNB_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_4"
     And I wait here for: "2" seconds
-    When I click table header with name "Alert ID" in section "Alerts"
+    And I click table header with name "Alert ID" in section "Alerts"
     And I wait here for: "2" seconds
     Then I see value: "CDD20150903006020" in field: "ALERT_IDENTIFIER" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_AlertsList"
     When I click table header with name "Type/Sub-Type" in section "Alerts"

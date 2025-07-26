@@ -13,7 +13,7 @@ Feature: SNBV8-2282 - Historical Data - Alert Search Screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->Historical Data->Search for Historical Alerts"
-    And I see section with name: "Search for Alerts"
+    Then I see section with name: "Search for Alerts"
     And I see section with name: "Matching Alerts"
     Then I see following fields in section
       | FIELD LABEL          | SECTION NAME    |

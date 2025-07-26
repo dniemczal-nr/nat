@@ -21,13 +21,13 @@ Feature: SNBV8-2282 - Historical WLM Watch Person and Customer Details
     And I click element by id: "ToolTables_SNB_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_4"
     And I enter value: "NWLM" to filter field with title: "Type/Sub-Type"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Alerts"
-    Then I click on link in row: "1" in field "MATCH_DETAILED_LINK" in section id: "SNB_EIM_HistWLMAlertDetails_Matches"
-    When I see section with name: "List Details"
+    And I click on link in row: "1" in field "MATCH_DETAILED_LINK" in section id: "SNB_EIM_HistWLMAlertDetails_Matches"
+    Then I see section with name: "List Details"
     Then I see following fields in section
       | FIELD LABEL      | SECTION NAME |
       | List Name        | List Details |
       | List Description | List Details |
-    When I see section with name: "Watchperson Details"
+    And I see section with name: "Watchperson Details"
     Then I see following fields in section
       | FIELD LABEL           | SECTION NAME        |
       | SAMA REFERENCE NUMBER | Watchperson Details |
@@ -43,13 +43,13 @@ Feature: SNBV8-2282 - Historical WLM Watch Person and Customer Details
       | TYPE OF BLOCK         | Watchperson Details |
       | AUDIT COMMENT         | Watchperson Details |
       | CORPORATE NAME        | Watchperson Details |
-    When I see tab with label: "Customers"
-    Then I click on tab with label: "Customers"
-    When I see tab with label: "Associated Information"
-    Then I click on tab with label: "Associated Information"
+    And I see tab with label: "Customers"
+    When I click on tab with label: "Customers"
+    Then I see tab with label: "Associated Information"
+    When I click on tab with label: "Associated Information"
     Then I see column: "Information Type" in table in section: "SNB_EIM_WLM_AssocInfo"
-    Then I see column: "Information Summary" in table in section: "SNB_EIM_WLM_AssocInfo"
-    When I see tab with label: "Customer Details"
+    When I see column: "Information Summary" in table in section: "SNB_EIM_WLM_AssocInfo"
+    And I see tab with label: "Customer Details"
     Then I click on tab with label: "Customer Details"
     Then I see following fields in section
       | FIELD LABEL                     | SECTION NAME     |
@@ -83,13 +83,13 @@ Feature: SNBV8-2282 - Historical WLM Watch Person and Customer Details
     And I click element by id: "ToolTables_SNB_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_4"
     And I enter value: "WORLDCHECK" to filter field with title: "Alert Description"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Alerts"
-    Then I click on link in row: "1" in field "MATCH_DETAILED_LINK" in section id: "SNB_EIM_HistWLMAlertDetails_Matches"
-    When I see section with name: "List Details"
+    And I click on link in row: "1" in field "MATCH_DETAILED_LINK" in section id: "SNB_EIM_HistWLMAlertDetails_Matches"
+    Then I see section with name: "List Details"
     Then I see following fields in section
       | FIELD LABEL      | SECTION NAME |
       | List Name        | List Details |
       | List Description | List Details |
-    When I see section with name: "Worldcheck"
+    And I see section with name: "Worldcheck"
     Then I see following fields in section
       | FIELD LABEL          | SECTION NAME |
       | UID                  | Worldcheck   |
@@ -120,14 +120,14 @@ Feature: SNBV8-2282 - Historical WLM Watch Person and Customer Details
       | Editor               | Worldcheck   |
       | Age Date(As of Date) | Worldcheck   |
       | Last Changed Date FP | Worldcheck   |
-    When I see tab with label: "Customers"
-    Then I click on tab with label: "Customers"
-    When I see tab with label: "Associated Information"
-    Then I click on tab with label: "Associated Information"
+    Then I see tab with label: "Customers"
+    When I click on tab with label: "Customers"
+    Then I see tab with label: "Associated Information"
+    When I click on tab with label: "Associated Information"
     Then I see column: "Information Type" in table in section: "SNB_EIM_WLM_AssocInfo"
     Then I see column: "Information Summary" in table in section: "SNB_EIM_WLM_AssocInfo"
-    When I see tab with label: "Customer Details"
-    Then I click on tab with label: "Customer Details"
+    And I see tab with label: "Customer Details"
+    When I click on tab with label: "Customer Details"
     Then I see following fields in section
       | FIELD LABEL                     | SECTION NAME     |
       | Customer Name/Name of Corporate | Customer Details |
