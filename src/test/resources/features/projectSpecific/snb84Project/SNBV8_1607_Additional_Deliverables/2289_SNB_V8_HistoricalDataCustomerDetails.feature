@@ -132,8 +132,6 @@ Feature: SNBV8-2282 - Historical Data on Customer Details screen
       | user  | cust_id    |
       | admin | CUSTA10123 |
 
-#Temporarly disabled due to lack of data on environment
-
   Scenario Outline: Check for Attached Files section on Historical Data screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
