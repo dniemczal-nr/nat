@@ -117,6 +117,7 @@ Feature: SNBV8-2282 - Historical Data on Customer Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Historical Data"
+    Then I see column: "Customer ID" in section: "Notes"
     Then I see column: "Author" in section: "Notes"
     Then I see column: "Date" in section: "Notes"
     Then I see column: "Note" in section: "Notes"
@@ -131,36 +132,36 @@ Feature: SNBV8-2282 - Historical Data on Customer Details screen
       | user  | cust_id    |
       | admin | CUSTA10123 |
 
-  #Temporarly disabled due to lack of data on environment
+#Temporarly disabled due to lack of data on environment
 
-#  Scenario Outline: Check for Attached Files section on Historical Data screen
-#    When I log into NetReveal as "<user>"
-#    And I am on Main Menu
-#    And I open menu item: "Back Office->Subjects->Customers"
-#    And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
-#    And I click button with label: "Search"
-#    And I select the first available Customer on Customers Page
-#    And I click on tab with label: "Historical Data"
-#    And I see column: "Customer ID" in section: "Attached Files"
-#    And I see column: "Date" in section: "Attached Files"
-#    And I see column: "Document Name" in section: "Attached Files"
-#    And I see column: "File Type" in section: "Attached Files"
-#    And I see column: "Attached By" in section: "Attached Files"
-#    And I see column: "Comment" in section: "Attached Files"
-#    When I click table header with name "Customer ID" in section "Attached Files"
-#    Then I see value: "TEST_JSAML_33" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_CustomerID" in section name: "Attached Files"
-#    When I click table header with name "Date" in section "Attached Files"
-#    Then I see value: "06/06/2025" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_Date" in section name: "Attached Files"
-#    When I click table header with name "Document Name" in section "Attached Files"
-#    Then I see value: "SNBV8-2283 TECHNICAL - Create a copy of the v6 DB schema.pdf" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_DocName" in section name: "Attached Files"
-#    When I click table header with name "File Type" in section "Attached Files"
-#    Then I see value: "application/pdf" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_FileType" in section name: "Attached Files"
-#    When I click table header with name "Attached By" in section "Attached Files"
-#    Then I see value: "admin lastname" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_AttachedBy" in section name: "Attached Files"
+  Scenario Outline: Check for Attached Files section on Historical Data screen
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I click button with label: "Search"
+    And I select the first available Customer on Customers Page
+    And I click on tab with label: "Historical Data"
+    And I see column: "Customer ID" in section: "Attached Files"
+    And I see column: "Date" in section: "Attached Files"
+    And I see column: "Document Name" in section: "Attached Files"
+    And I see column: "File Type" in section: "Attached Files"
+    And I see column: "Attached By" in section: "Attached Files"
+    And I see column: "Comment" in section: "Attached Files"
+    When I click table header with name "Customer ID" in section "Attached Files"
+    Then I see value: "TEST_JSAML_33" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_CustomerID" in section name: "Attached Files"
+    When I click table header with name "Date" in section "Attached Files"
+    Then I see value: "06/06/2025" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_Date" in section name: "Attached Files"
+    When I click table header with name "Document Name" in section "Attached Files"
+    Then I see value: "SNBV8-2297 QA Testing.txt" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_DocName" in section name: "Attached Files"
+    When I click table header with name "File Type" in section "Attached Files"
+    Then I see value: "text/plain" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_FileType" in section name: "Attached Files"
+    When I click table header with name "Attached By" in section "Attached Files"
+    Then I see value: "admin lastname" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_AttachedBy" in section name: "Attached Files"
 #    When I click table header with name "Comment" in section "Attached Files"
 #    Then I see value: "TESTTESTTEST" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_Comment" in section name: "Attached Files"
-#    Then I click on link in row: "1" in field "cell_SNB_EIM_Cust_HistoricalData_Attachments_DocName" in section id: "SNB_EIM_Cust_HistoricalData_Attachments"
-#
-#    Examples:
-#      | user  | cust_id       |
-#      | admin | TEST_JSAML_33 |
+    Then I click on link in row: "1" in field "cell_SNB_EIM_Cust_HistoricalData_Attachments_DocName" in section id: "SNB_EIM_Cust_HistoricalData_Attachments"
+
+    Examples:
+      | user  | cust_id       |
+      | admin | TEST_JSAML_33 |
