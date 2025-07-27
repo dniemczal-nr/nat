@@ -60,5 +60,5 @@ Feature: SNBV8-2282 - Historical Data - Cases Search Screen
     Then I am on Historical Case Details Page
 
     Examples:
-      | user  |wrong_value|
-      | admin |Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque|
+      | user  | wrong_value |
+      | admin | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque |
