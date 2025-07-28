@@ -432,9 +432,17 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
         }
     }
 
+    public void assertCaseNameLinkExists() {
+        try {
+            Assert.assertTrue("Case Name link does not exist!", firstAvailableDisclosureName.isDisplayed());
+        } catch (NoSuchElementException e) {
+            Assert.fail("Case Name link is not present in the DOM!");
+        }
+    }
+
     public void assertAllDisclosureLinksExist() {
+        assertCaseNameLinkExists();
         assertEditLinkExists();
-        assertViewLinkExists();
         assertAuditLogLinkExists();
     }
 }
