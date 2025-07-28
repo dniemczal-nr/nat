@@ -5,6 +5,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -13,6 +14,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 public class RestApiStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private TerminalCommandExecutor terminalCommandExecutor;
+    private SimpleSupport simpleSupport;
     DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
@@ -53,20 +55,43 @@ public class RestApiStepDefs {
     }
 
     @Then("I assert that expected responses are equal to responses from message after sending WLM Subject message")
-    public void iAssertThatExpectedResponsesAreEqualToResponsesFromMessageAfterSendingWlmSubjectMessage() {
+    public void iAssertThatExpectedResponsesAreEqualToResponsesFromMessageAfterSendingWlmSubjectMessage() throws Exception {
         testDataHandler.getAndStoreListOfHitOrNoHitFromResponseInfo();
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        List<String> expectedResponses = scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile").values().stream().map(
-                dataMap -> dataMap.get("expected_response")).collect(Collectors.toList());
-        if (!(expectedResponses.equals(scenarioDataContainer.getList("hitOrNotList"))
-                && !(expectedResponses.equals(scenarioDataContainer.getList("code"))))) {
-            String expected = expectedResponses.stream().collect(Collectors.joining("\n"));
-            String actual = scenarioDataContainer.getList("hitOrNotList").stream().collect(Collectors
-                    .joining("\n"));
-            String message = "Expected list and Actual list DO NOT MATCH:\n"
-                    + "Expected:\n" + expected + "\n"
-                    + "Actual:\n" + actual;
-            Assert.fail(message);
+        simpleSupport = new SimpleSupport();
+        List<String[]> errorMessages = new ArrayList<>();
+        List<String> expectedResponses = scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile").values()
+                .stream().map(dataMap -> dataMap.get("expected_response")).collect(Collectors.toList());
+        List<String> ids = scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile").values().stream().map(
+                dataMap -> dataMap.get("subject_id")).collect(Collectors.toList());
+        List<String> actualResponses = scenarioDataContainer.getList("hitOrNotList");
+        String errorText = "";
+
+        if ((expectedResponses.size() != actualResponses.size()) && (actualResponses.size() != ids.size())) {
+            Assert.fail("Sizes of lists are not equal: \n"
+                            + "Expected responses size: " + expectedResponses.size()
+                            + "\nActual responses size: " + actualResponses.size()
+                            + "\nIds size: " + ids.size() + "\n");
+        }
+
+        for (int i = 0; i < expectedResponses.size(); i++) {
+            if (expectedResponses.get(i).equals("NOHIT") && databaseDataHandler
+                    .isExpectedCheckHittedForAnAlert(ids.get(i))) {
+                errorText = "Desired check was hitted and it shouldn't be (NOHIT expected)";
+                errorMessages.add(new String[]{ids.get(i), expectedResponses.get(i), actualResponses.get(i),
+                        errorText});
+            }
+            if (expectedResponses.get(i).equals("HIT") && !(databaseDataHandler
+                    .isExpectedCheckHittedForAnAlert(ids.get(i)))) {
+                errorText = "Desired check was not hitted and it should be (HIT expected)";
+                errorMessages.add(new String[]{ids.get(i), expectedResponses.get(i), actualResponses.get(i),
+                        errorText});
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"message id/subject_id", "expected response", "actual response", "error message"};
+            Assert.fail("There is a mismatch between expected responses and actual ones: \n"
+                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }
     }
 }

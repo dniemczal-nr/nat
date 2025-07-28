@@ -9,10 +9,6 @@ import io.restassured.RestAssured;
 import io.restassured.response.Response;
 
 import java.io.*;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 
 import java.util.*;
 import java.util.regex.Matcher;
@@ -35,20 +31,23 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     }
 
     public String sendPostRequestToGetToken(String xmlMessage) {
+        String username = Config.getRestApiLoginName();
+        String password = Config.getRestApiPassword();
+        String url = Config.getRestApiUrlToGetToken(xmlMessage);
 
-        String keys = Config.getRestApiLoginName() + ":" + Config.getRestApiPassword();
+        Response response = RestAssured.given()
+                .auth().preemptive().basic(username, password)
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .post(url)
+                .andReturn();
 
-        String encodedKeys = Base64.getEncoder().encodeToString(keys.getBytes());
-        HttpClient httpClient = HttpClient.newHttpClient();
+        String responseString = response.getBody().asString();
 
-        HttpRequest request = HttpRequest.newBuilder().uri(URI.create(Config.getRestApiUrlToGetToken(xmlMessage)))
-                .headers("Content-Type", "application/x-www-form-urlencoded", "Authorization", "Basic " + encodedKeys)
-                .POST(HttpRequest.BodyPublishers.noBody()).build();
-        HttpResponse<?> response = null;
-        JsonNode root = null;
+        // Parse JSON and handle errors
+        ObjectMapper objectMapper = new ObjectMapper();
+        JsonNode root;
         try {
-            response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-            root = jsonMapper.readTree(response.body().toString());
+            root = objectMapper.readTree(responseString);
             if (root.has("error")) {
                 throw new RuntimeException("Response ERROR description:" + root.get("error_description").asText());
             }

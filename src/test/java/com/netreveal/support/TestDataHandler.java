@@ -856,37 +856,49 @@ public class TestDataHandler {
                 if (xmlLine != null && !xmlLine.equals("")) {
                     LinkedHashMap<String, String> selectedData = new LinkedHashMap<>();
                     selectedData.put("delta_record_flag",
-                            getElementTextFromXmlByXpath(
+                            utils.nullToString(getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//delta_record_flag"));
+                                            xmlLine, "//Message//Data"), "//txn//delta_record_flag")));
                     selectedData.put("subject_type",
-                            getElementTextFromXmlByXpath(
+                            utils.nullToString(getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_type"));
+                                            xmlLine, "//Message//Data"), "//txn//subject_type")));
                     selectedData.put("organization",
-                            getElementTextFromXmlByXpath(
+                            utils.nullToString(getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//organization"));
+                                            xmlLine, "//Message//Data"), "//txn//organization")));
                     selectedData.put("subject_id",
-                            getElementTextFromXmlByXpath(
+                            utils.nullToString(getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_id"));
+                                            xmlLine, "//Message//Data"), "//txn//subject_id")));
                     selectedData.put("subject_name",
-                            getElementTextFromXmlByXpath(
+                            utils.nullToString(getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_name"));
+                                            xmlLine, "//Message//Data"), "//txn//subject_name")));
                     selectedData.put("subject_dob",
-                            getElementTextFromXmlByXpath(
+                            utils.nullToString(getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_dob"));
+                                            xmlLine, "//Message//Data"), "//txn//subject_dob")));
                     selectedData.put("subject_country",
-                            getElementTextFromXmlByXpath(
+                            utils.nullToString(getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//subject_country"));
+                                            xmlLine, "//Message//Data"), "//txn//subject_country")));
+                    selectedData.put("subject_altname",
+                            utils.nullToString(getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_altname")));
+                    selectedData.put("subject_postal_code",
+                            utils.nullToString(getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_postal_code")));
+                    selectedData.put("subject_dpflag",
+                            utils.nullToString(getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_dpflag")));
                     selectedData.put("expected_response",
-                            getElementTextFromXmlByXpath(
+                            utils.nullToString(getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
-                                            xmlLine, "//Message//Data"), "//txn//expected_response"));
+                                            xmlLine, "//Message//Data"), "//txn//expected_response")));
                     resultMap.put(
                             getElementTextFromXmlByXpath(xmlLine, "//Message/Id"), selectedData);
                 }
