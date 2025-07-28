@@ -407,4 +407,34 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
             Assert.fail("Edit option is not clickable: " + e.getMessage());
         }
     }
+
+    public void assertEditLinkExists() {
+        try {
+            Assert.assertTrue("Edit link does not exist!", firstAvailableDisclosureNameToEdit.isDisplayed());
+        } catch (NoSuchElementException e) {
+            Assert.fail("Edit link is not present in the DOM!");
+        }
+    }
+
+    public void assertViewLinkExists() {
+        try {
+            Assert.assertTrue("View link does not exist!", firstAvailableDisclosureNameToView.isDisplayed());
+        } catch (NoSuchElementException e) {
+            Assert.fail("View link is not present in the DOM!");
+        }
+    }
+
+    public void assertAuditLogLinkExists() {
+        try {
+            Assert.assertTrue("Audit Log link does not exist!", firstAvailableDisclosureNameToSeeAuditLog.isDisplayed());
+        } catch (NoSuchElementException e) {
+            Assert.fail("Audit Log link is not present in the DOM!");
+        }
+    }
+
+    public void assertAllDisclosureLinksExist() {
+        assertEditLinkExists();
+        assertViewLinkExists();
+        assertAuditLogLinkExists();
+    }
 }

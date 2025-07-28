@@ -30,6 +30,7 @@ Feature: [VMNRUPGRX-894] - Group Work: Disclosures Home: My Disclosures Pending 
       | Filing Type       |
       | Disclosure Type   |
       | Case Type         |
+    And I select the first available case to edit on All Disclosures Page
     And I logout
 
     Examples:
