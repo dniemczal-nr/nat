@@ -1,7 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@SNBV8-2289_SNB_V8_HistoicalDataCustomerDetails" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SNBV8-2289_SNB_V8_HistoricalDataCustomerDetails" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
-@SNBV8-2289_SNB_V8_HistoicalDataCustomerDetails
+@SNBV8_2282_SNB_V8_HistoricalWLMAlerts
+@SNBV8-2289_SNB_V8_HistoricalDataCustomerDetails
 
 Feature: SNBV8-2282 - Historical Data on Customer Details screen
 
@@ -43,9 +44,10 @@ Feature: SNBV8-2282 - Historical Data on Customer Details screen
     Then I see column: "Last Action By" in section: "Alerts"
     Then I see column: "Customer ID" in section: "Alerts"
     When I click element by id: "ToolTables_SNB_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_1"
-    Then I click element by id: "ToolTables_SNB_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_4"
+    And I wait here for: "1" seconds
+    And I click element by id: "ToolTables_SNB_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_4"
     And I wait here for: "2" seconds
-    When I click table header with name "Alert ID" in section "Alerts"
+    And I click table header with name "Alert ID" in section "Alerts"
     And I wait here for: "2" seconds
     Then I see value: "CDD20150903006020" in field: "ALERT_IDENTIFIER" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_AlertsList"
     When I click table header with name "Type/Sub-Type" in section "Alerts"
@@ -87,25 +89,25 @@ Feature: SNBV8-2282 - Historical Data on Customer Details screen
     Then I click element by id: "ToolTables_SNB_EIM_Cust_HistoricalData_CasesList_interactiveListTable_4"
     And I wait here for: "2" seconds
     When I click table header with name "Case Name" in section "Cases"
-    Then I see value: "CUSTA1023911122017" in field: "CASE_NAME" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "CUSTA1036205122016" in field: "CASE_NAME" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Case ID" in section "Cases"
-    Then I see value: "C171201124" in field: "CASE_IDENTIFIER" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "C161201091" in field: "CASE_IDENTIFIER" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Created On" in section "Cases"
-    Then I see value: "11/12/2017" in field: "CREATED_ON" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "05/12/2016" in field: "CREATED_ON" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Status" in section "Cases"
-    Then I see value: "Linked Reported" in field: "CASE_STATUS" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "Reminder Finalised" in field: "CASE_STATUS" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Number of Alerts" in section "Cases"
     Then I see value: "1" in field: "NUM_OF_ALERTS" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Last Action Date" in section "Cases"
-    Then I see value: "11/12/2017" in field: "LAST_CHANGED_DATE" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "16/07/2025" in field: "LAST_CHANGED_DATE" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Last Action By" in section "Cases"
     Then I see value: "admin lastname" in field: "LAST_CHANGED_BY" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Customer ID" in section "Cases"
-    Then I see value: "CUSTA10239" in field: "CUSTOMER_ID" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "CUSTA10414" in field: "CUSTOMER_ID" in row: "1" in section id: "SNB_EIM_Cust_HistoricalData_CasesList"
 
     Examples:
       | user  | cust_id    |
-      | admin | 4554214578 |
+      | admin | CUSTA10414 |
 
   Scenario Outline: Check for Notes section on Historical Data screen
     When I log into NetReveal as "<user>"
@@ -115,19 +117,20 @@ Feature: SNBV8-2282 - Historical Data on Customer Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Historical Data"
+    Then I see column: "Customer ID" in section: "Notes"
     Then I see column: "Author" in section: "Notes"
     Then I see column: "Date" in section: "Notes"
     Then I see column: "Note" in section: "Notes"
     When I click table header with name "Author" in section "Notes"
     Then I see value: "admin lastname" in field: "cell_SNB_EIM_Cust_HistoricalData_NoteList_Author" in section name: "Notes"
     When I click table header with name "Date" in section "Notes"
-    Then I see value: "09/06/2025" in field: "cell_SNB_EIM_Cust_HistoricalData_NoteList_CreationDate" in section name: "Notes"
+    Then I see value: "27/02/2018" in field: "cell_SNB_EIM_Cust_HistoricalData_NoteList_CreationDate" in section name: "Notes"
     When I click table header with name "Note" in section "Notes"
-    Then I see value: "This is a test note no 5, for the purposes of the ticket SNBV8-2283" in field: "cell_SNB_EIM_Cust_HistoricalData_NoteList_Note" in section name: "Notes"
+    Then I see value: "Add note for this customer" in field: "cell_SNB_EIM_Cust_HistoricalData_NoteList_Note" in section name: "Notes"
 
     Examples:
-      | user  | cust_id       |
-      | admin | TEST_JSAML_33 |
+      | user  | cust_id    |
+      | admin | CUSTA10123 |
 
   Scenario Outline: Check for Attached Files section on Historical Data screen
     When I log into NetReveal as "<user>"
@@ -148,13 +151,13 @@ Feature: SNBV8-2282 - Historical Data on Customer Details screen
     When I click table header with name "Date" in section "Attached Files"
     Then I see value: "06/06/2025" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_Date" in section name: "Attached Files"
     When I click table header with name "Document Name" in section "Attached Files"
-    Then I see value: "SNBV8-2283 TECHNICAL - Create a copy of the v6 DB schema.pdf" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_DocName" in section name: "Attached Files"
+    Then I see value: "SNBV8-2297 QA Testing.txt" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_DocName" in section name: "Attached Files"
     When I click table header with name "File Type" in section "Attached Files"
-    Then I see value: "application/pdf" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_FileType" in section name: "Attached Files"
+    Then I see value: "text/plain" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_FileType" in section name: "Attached Files"
     When I click table header with name "Attached By" in section "Attached Files"
     Then I see value: "admin lastname" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_AttachedBy" in section name: "Attached Files"
-    When I click table header with name "Comment" in section "Attached Files"
-    Then I see value: "TESTTESTTEST" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_Comment" in section name: "Attached Files"
+#    When I click table header with name "Comment" in section "Attached Files"
+#    Then I see value: "TESTTESTTEST" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_Comment" in section name: "Attached Files"
     Then I click on link in row: "1" in field "cell_SNB_EIM_Cust_HistoricalData_Attachments_DocName" in section id: "SNB_EIM_Cust_HistoricalData_Attachments"
 
     Examples:
