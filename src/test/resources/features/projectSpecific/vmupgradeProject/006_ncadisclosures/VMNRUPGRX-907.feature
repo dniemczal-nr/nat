@@ -4,7 +4,6 @@
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-907] - ADD NEW ACTIVE WORKFLOW STATUS CODES
 
   Background:
