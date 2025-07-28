@@ -131,6 +131,9 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
             + "td[contains(@class,' ROW_LOCK')]/img)]/a[text()='Send File'])[1]")
     private WebElement sendFileLink;
 
+    @FindBy(xpath = "//span[contains(@id, 'UPDT_DATE')]")
+    private WebElement updtDateSpan;
+
     public boolean checkDisclosureDetailsFields(AllDisclosuresDetails disclosureDetails) {
         boolean check = true;
 

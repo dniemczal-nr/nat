@@ -4177,6 +4177,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         );
     }
 
+    @Then("I assert that {string} does not equal {string}")
+    public void iAssertThatNotEquals(String variableName1, String variableName2) {
+        Object value1 = scenarioDataContainer.getValue(variableName1);
+        Object value2 = scenarioDataContainer.getValue(variableName2);
+
+        org.junit.Assert.assertNotEquals(
+                "Values for variables [" + variableName1 + "] and [" + variableName2 + "] should NOT match.",
+                value1, value2
+        );
+    }
+
     @Then("^I assert that in field with xpath \"([^\"]*)\" I can see current timestamp day and month and year and hour$")
     public void iAssertCurrentTimestampInFieldWithXpath(String fieldXpath) {
         // Set desired TimeZone: Change "UTC" to your app's timezone if needed
