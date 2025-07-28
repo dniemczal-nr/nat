@@ -22,7 +22,7 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
       | Status          | Close Requested |
     And I select the first not locked alert on All Alerts Page
     And I select first matching Alert checkbox on Alert Details Page
-    And I click element by id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47WLM_OutcomeActionFromAllMatches15"
+    And I click element by id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47SNB_WLM_OutcomeActionFromAllMatches15"
     And I click radio button with label: "Stay on this alert"
     And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5_spanicon"
     And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
