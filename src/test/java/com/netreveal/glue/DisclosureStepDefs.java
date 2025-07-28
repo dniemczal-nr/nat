@@ -94,4 +94,9 @@ public class DisclosureStepDefs {
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
         allDisclosuresPage.assertEditOptionIsClickable();
     }
+
+    @Then("^I assert that all links for Pending Approval are on All Disclosures page$")
+    public void iAssertThatThereIsEditLink() {
+        allDisclosuresPage.assertAllDisclosureLinksExist();
+    }
 }

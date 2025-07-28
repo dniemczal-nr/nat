@@ -4177,6 +4177,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         );
     }
 
+    @Then("I assert that {string} does not equal {string}")
+    public void iAssertThatNotEquals(String variableName1, String variableName2) {
+        Object value1 = scenarioDataContainer.getValue(variableName1);
+        Object value2 = scenarioDataContainer.getValue(variableName2);
+
+        org.junit.Assert.assertNotEquals(
+                "Values for variables [" + variableName1 + "] and [" + variableName2 + "] should NOT match.",
+                value1, value2
+        );
+    }
+
     @Then("^I assert that in field with xpath \"([^\"]*)\" I can see current timestamp day and month and year and hour$")
     public void iAssertCurrentTimestampInFieldWithXpath(String fieldXpath) {
         // Set desired TimeZone: Change "UTC" to your app's timezone if needed
@@ -4491,14 +4502,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I click the column with class \"([^\"]*)\" in table \"([^\"]*)\" and ensure it is sorted in descending order$")
     public void iClickColumnWithClassInTableAndEnsureDescendingOrder(String columnClass, String tableId) throws Throwable {
+        try {
+            wait.until(ExpectedConditions.presenceOfElementLocated(By.id(tableId)));
+        } catch (TimeoutException e) {
+            throw new AssertionError("Table with id=\"" + tableId + "\" was not found on the page.", e);
+        }
+        System.out.println("Confirmed table with id=\"" + tableId + "\" is present.");
+
         String thXpath = "//table[@id='" + tableId + "']//th[contains(@class, '" + columnClass + "')]";
+        String processingId = tableId + "_processing";
         int attempts = 0;
         final int maxAttempts = 3;
         boolean isDescending = false;
 
         while (attempts < maxAttempts && !isDescending) {
-            // Always re-locate the thElement after any click or possible DOM update!
-            WebDriverWait wait = new WebDriverWait(driver,5);
+            iWaitForProcessingEnd();
             WebElement thElement = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(thXpath)));
             // Now click the inner div if it exists, else the th itself
             WebElement clickable;
@@ -4508,8 +4526,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 clickable = thElement;
             }
             clickable.click();
-            iWaitForProcessingEnd();
 
+            iWaitForProcessingEnd();
             // RE-LOCATE thElement after clicking, due to possible refresh/re-render!
             thElement = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(thXpath)));
             String sortOrder = thElement.getAttribute("aria-sort");
@@ -4829,6 +4847,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((JavascriptExecutor) driver).executeScript(js, textarea, value);
     }
 
+    @Then("I assert that no element with ID: {string} is present")
+    public void iAssertThatNoElementWithIDIsPresent(String elementId) {
+        if (!driver.findElements(By.id(elementId)).isEmpty()) {
+            throw new AssertionError("Element with ID \"" + elementId + "\" is present!");
+        }
+        System.out.println("No element with ID: \"" + elementId + "\" is present.");
+    }
+
     @Then("I ensure that element with Xpath: {string} is not present")
     public void iEnsureElementWithXpathIsNotPresent(String xpath) {
         List<WebElement> elements = driver.findElements(By.xpath(xpath));
@@ -4954,5 +4980,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             ((JavascriptExecutor)driver).executeScript("arguments[0].click();", checkbox);
         }
     }
+
+    @Then("I assert that the text color of element with XPath {string} is {string}")
+    public void iAssertTextColorOfElementWithXPathIs(String xpath, String expectedColor) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String actualColor = element.getCssValue("color");
+        if (!actualColor.equals(expectedColor)) {
+            throw new AssertionError("Expected color: " + expectedColor + ", but was: " + actualColor);
+        }
+    }
 }
+
+
 
