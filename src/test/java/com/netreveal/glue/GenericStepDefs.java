@@ -4932,5 +4932,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Expected " + expectedRowCount + " rows, but found " + actualRowCount);
         }
     }
+
+    @When("^I click on select checkbox on disclosure page in row: \"(.*)\" in table id: \"(.*)\"$")
+    public void iClickOnSelectCheckboxInRowInTableIdOnDisclosurePage(String rowNumber, String tableId) {
+        int oneBasedRow = Integer.parseInt(rowNumber);
+        String checkboxXpath = "//table[@id='" + tableId + "']/tbody/tr[" + oneBasedRow + "]/td[1]//input[@type='checkbox']";
+
+        // Wait for the checkbox to be present and visible
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement checkbox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(checkboxXpath)));
+
+        // Scroll it into view
+        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", checkbox);
+
+        // Sometimes a label is used for accessibility: try clicking the label if input is covered
+        try {
+            // Try normal click
+            checkbox.click();
+        } catch (ElementClickInterceptedException clickIntercepted) {
+            // Fallback to JavaScript click if intercepted
+            ((JavascriptExecutor)driver).executeScript("arguments[0].click();", checkbox);
+        }
+    }
 }
 
