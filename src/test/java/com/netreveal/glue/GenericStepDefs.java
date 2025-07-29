@@ -1889,11 +1889,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         List<Map.Entry<String, String>> actualPairs = new ArrayList<>();
         for (WebElement row : rows) {
             List<WebElement> cells = row.findElements(By.tagName("td"));
-            if (cells.size() < 2) continue; // skip header or malformed rows
+            if (cells.size() < 2) {
+                continue; // skip header or malformed rows
+            }
             String key = norm.apply(cells.get(0).getText());
             String value = norm.apply(cells.get(1).getText());
             // skip header row if present
-            if (key.equalsIgnoreCase("Name") && value.equalsIgnoreCase("Value")) continue;
+            if (key.equalsIgnoreCase("Name") && value.equalsIgnoreCase("Value")) {
+                continue;
+            }
             actualPairs.add(new AbstractMap.SimpleEntry<>(key, value));
         }
 
