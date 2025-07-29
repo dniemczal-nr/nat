@@ -14,6 +14,7 @@
    Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
      When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1253_testMessage.xml"
      And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+     And I wait here for: "5" seconds
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
      And I save the response to file "testFiles/MxMessages/sanity/messages/mxMessage.xml.out"
      And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/mxMessage.xml.out"
