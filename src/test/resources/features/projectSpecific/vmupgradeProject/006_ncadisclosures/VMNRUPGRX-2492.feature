@@ -1,16 +1,15 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-3224 -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-2492 -Dheadless=false
 
-@VMNRUPGRX-3224
+@VMNRUPGRX-2492
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
-Feature: [VMNRUPGRX-3224] - Disable button Criminal Terrorist Property if Report Type has not been selected
+Feature: [VMNRUPGRX-2492] - Group Work --> Disclosure Home: Pending Approval --> View --> Audit log --> Null is displayed instead of "Disclosure" in the header
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified elements are displayed and not displayed
+  Scenario Outline: Check if header in audit log contains "Disclosure" instead of "Null"
     When I log into NetReveal as "<user>"
     And I hover over element using xpath: "//*[@id='EIM_buttonSection_14EIM_Toolbar_Item_1684_button20']" and click element using xpath: "//*[@id='EIM_buttonSection_14VM_AML_CreateDAMLCaseOneClick_CA440EIM_Toolbar_Item_1684_button21_spanicon']"
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
@@ -44,7 +43,7 @@ Feature: [VMNRUPGRX-3224] - Disable button Criminal Terrorist Property if Report
     And I ensure checkbox id "checkbox_VMDISC_step5_Location__VMDISC_Loc_Description" is selected
     And I click button with label: "Validate and Save"
     And I click on element with XPath: "//a[contains(@class,'node') and contains(text(),'Description') and contains(text(),'VALIDATE')]"
-    And I enter value: "NAT - ZN" to text field with Id: "VMDISC_step5_LocationDescription__VMDISC_LocationDesc"
+    And I enter value: "NAT - MK" to text field with Id: "VMDISC_step5_LocationDescription__VMDISC_LocationDesc"
     And I click button with label: "Validate and Save"
     Then I click button with label: "Validate All"
     And I click button with label: "Send for Approval"

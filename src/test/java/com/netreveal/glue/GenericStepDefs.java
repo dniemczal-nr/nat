@@ -5039,6 +5039,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         );
     }
 
+    @Then("I assert that field {string} is expanded")
+    public void iAssertThatFieldIsExpanded(String fieldId) {
+        WebElement toggle = driver.findElement(By.id(fieldId));
+        String title = toggle.getAttribute("title");
+
+        if ("Expand".equals(title)) {
+            toggle.click();
+            new WebDriverWait(driver, 5).until(
+                    d -> "Collapse".equals(d.findElement(By.id(fieldId)).getAttribute("title"))
+            );
+            toggle = driver.findElement(By.id(fieldId));
+        }
+        Assert.assertEquals(
+                toggle.getAttribute("title"),
+                "Collapse",
+                "Field with id '" + fieldId + "' is not expanded after clicking."
+        );
+    }
+
 }
 
 
