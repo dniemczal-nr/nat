@@ -3,7 +3,6 @@
 @VMNRUPGRX-2499
 @ncadisclosures_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-2499] Disclosure - When trying to add email address / add Occupation, then its redirecting to Disclosure report home page
 
