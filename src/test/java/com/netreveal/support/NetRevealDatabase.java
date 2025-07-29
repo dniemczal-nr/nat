@@ -60,13 +60,17 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
 
     public void setConnection() {
         loadDbDriver();
-        if (connection == null) {
-            try {
-                connection = DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
-                        Config.getDBPassword());
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
+        try {
+            if (connection == null || connection.isClosed()) {
+                try {
+                    connection = DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
+                            Config.getDBPassword());
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
+                }
             }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
     }
 
