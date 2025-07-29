@@ -4989,6 +4989,36 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Expected color: " + expectedColor + ", but was: " + actualColor);
         }
     }
+
+    @Then("^I assert that all values in dropdown field \"([^\"]*)\" are among the following values$")
+    public void assertDropdownValuesAreWhitelisted(String field, List<String> allowedValues) {
+        WebElement dropdownElement = null;
+        try {
+            dropdownElement = driver.findElement(By.id(field));
+        } catch (NoSuchElementException e) {
+            try {
+                dropdownElement = driver.findElement(By.name(field));
+            } catch (NoSuchElementException ex) {
+                throw new AssertionError("Dropdown with id or name '" + field + "' not found.");
+            }
+        }
+        Select selectField = new Select(dropdownElement);
+        List<String> actualValues = selectField.getOptions().stream()
+                .map(e -> e.getText().trim())
+                .filter(t -> !t.isEmpty())
+                .collect(Collectors.toList());
+        for (String actual : actualValues) {
+            if (!allowedValues.contains(actual)) {
+                throw new AssertionError(
+                        "Dropdown contains value not in the allowed list: "
+                                + actual
+                                + "\nAllowed: " + allowedValues
+                                + "\nActual: " + actualValues
+                );
+            }
+        }
+    }
+
 }
 
 
