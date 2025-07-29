@@ -52,7 +52,9 @@ Feature: [VMNRUPGRX-3108] - Group Work >> All Disclosures >> Under View >> Click
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "60" seconds
+    And I wait here for: "120" seconds
+    And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "5" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually2"
@@ -117,7 +119,9 @@ Feature: [VMNRUPGRX-3108] - Group Work >> All Disclosures >> Under View >> Click
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "80" seconds
+    And I wait here for: "120" seconds
+    And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "5" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually2"
@@ -182,7 +186,9 @@ Feature: [VMNRUPGRX-3108] - Group Work >> All Disclosures >> Under View >> Click
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "80" seconds
+    And I wait here for: "120" seconds
+    And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "5" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually2"
