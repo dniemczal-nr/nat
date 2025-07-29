@@ -4,7 +4,6 @@
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-3702] - When disclosure was sent to NCA, 'Assigned to and Assigned By' fields were updating as 'System User' for Reported and closed case status
 
   Background:
