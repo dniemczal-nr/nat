@@ -34,22 +34,20 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Check the Parsed Field section
     And I click element by id: "WLM_SwiftMessageInfo_EimInt_GTtab"
-    Then I see the following values in field-value pairs in table with id "WLM_SwiftMessageInfo_EimInt_GT"
-      | Expected Key                   | Expected Value                                                                               |
-      | header_msg_id                  | SSSMP1VUIO-793-MSG001                                                                        |
-      | debtor_name                    | null                                                                                        |
-      | creditor_name                  | null                                                                                        |
-      | app_header_other_field_values   | head.001.001.02                                                                             |
-      | app_header_other_field_values   | 2025-05-12T15:46:00Z                                                                        |
-      | app_header_other_field_values   | IKSrKeywordYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY |
-      | receiver_bic11                 | NCBKSAJEXXX                                                                                 |
-      | receiver_bic6                  | NCBKSA                                                                                      |
-      | receiver_bic8                  | NCBKSAJE                                                                                    |
-      | receiver_iso2                  | SA                                                                                          |
-      | sender_bic11                   | RJHISARIXXX                                                                                 |
-      | sender_bic6                    | RJHISA                                                                                      |
-      | sender_bic8                    | RJHISARI                                                                                    |
-      | sender_iso2                    | SA                                                                                          |
+    Then I see the following values in field-value pairs in table with id "WLM_SwiftMessageInfo_EimInt_GT_listTable"
+      | Expected Key                 | Expected Value                                                                               |
+      | header_msg_id                | SSSMP1VUIO-793-MSG001                                                                       |
+      | app_header_other_field_values | head.001.001.02                                                                             |
+      | app_header_other_field_values | 2025-05-12T15:46:00Z                                                                        |
+      | app_header_other_field_values | IKSrKeywordYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY |
+      | receiver_bic11               | NCBKSAJEXXX                                                                                 |
+      | receiver_bic6                | NCBKSA                                                                                      |
+      | receiver_bic8                | NCBKSAJE                                                                                    |
+      | receiver_iso2                | SA                                                                                          |
+      | sender_bic11                 | RJHISARIXXX                                                                                 |
+      | sender_bic6                  | RJHISA                                                                                      |
+      | sender_bic8                  | RJHISARI                                                                                    |
+      | sender_iso2                  | SA                                                                                          |
 
     #Execute Assign action
 

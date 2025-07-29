@@ -269,6 +269,8 @@ public class RealtimeStepDefs {
 
     @When("^I save the response to file \"(.*)\"$")
     public void iSaveTheResponseToFile(String arg0) {
+        System.out.println("Saving response to file: " + arg0);
+        System.out.println("Response content:\n" + response);
         FileWriterSupport.write(arg0, response);
     }
 
