@@ -5019,6 +5019,26 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("I assert that {string} is in the screen name")
+    public void iAssertThatVariableIsInTheScreenName(String variableName) {
+        Object valueObject = scenarioDataContainer.getValue(variableName);
+        String variableValue = valueObject != null ? valueObject.toString() : null;
+
+        Assert.assertNotNull(
+                variableName + " not found in scenario data container",
+                variableValue
+        );
+
+        String headerXpath = "//h1";
+        WebElement header = driver.findElement(By.xpath(headerXpath));
+        String headerText = header.getText();
+
+        Assert.assertTrue(
+                headerText.contains(variableValue),
+                "Screen name does not contain value of variable '" + variableName + "': " + variableValue
+        );
+    }
+
 }
 
 

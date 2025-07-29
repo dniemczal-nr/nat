@@ -448,4 +448,9 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
         assertEditLinkExists();
         assertAuditLogLinkExists();
     }
+
+    public void enterDisclosureId(String disclosureId) {
+        disclosureIdField.clear();
+        disclosureIdField.sendKeys(disclosureId);
+    }
 }

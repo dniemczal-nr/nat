@@ -4,7 +4,6 @@
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-3109] - Group Work -> All Disclosures -> Under View -> Click on Audit log -> Able to see some backend options in Action LOV
 
   Background:
