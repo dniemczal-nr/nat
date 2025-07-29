@@ -3,7 +3,6 @@
 @VMNRUPGRX-3108
 @ncadisclosures_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-3108] - Group Work >> All Disclosures >> Under View >> Click on Audit log -> For DAML Declined, DAML Assumed, DAML Granted disclosure, Comment is not capturing
 
