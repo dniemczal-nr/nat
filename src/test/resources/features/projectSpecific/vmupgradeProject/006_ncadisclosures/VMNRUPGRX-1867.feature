@@ -4,7 +4,7 @@
 @ncadisclosures_regression
 @full_regression
 
-Feature: {VMNRUPGRX-1867] Disclosure account details validation error
+Feature: [VMNRUPGRX-1867] Disclosure account details validation error
 
   Background:
     Given I open NetReveal Environment
