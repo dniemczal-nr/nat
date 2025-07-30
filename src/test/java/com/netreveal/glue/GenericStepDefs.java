@@ -1888,17 +1888,28 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         List<Map.Entry<String, String>> actualPairs = new ArrayList<>();
         for (WebElement row : rows) {
-            String key = norm.apply(row.findElement(By.xpath("./td[1]")).getText());
-            String value = norm.apply(row.findElement(By.xpath("./td[2]")).getText());
+            List<WebElement> cells = row.findElements(By.tagName("td"));
+            if (cells.size() < 2) {
+                continue; // skip header or malformed rows
+            }
+            String key = norm.apply(cells.get(0).getText());
+            String value = norm.apply(cells.get(1).getText());
+            // skip header row if present
+            if (key.equalsIgnoreCase("Name") && value.equalsIgnoreCase("Value")) {
+                continue;
+            }
             actualPairs.add(new AbstractMap.SimpleEntry<>(key, value));
         }
 
         List<Map.Entry<String, String>> expectedPairs = new ArrayList<>();
         List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
         for (Map<String, String> pair : expected) {
+            // Accept both "Name"/"Value" and "Expected Key"/"Expected Value" as column headers
+            String key = pair.containsKey("Name") ? pair.get("Name") : pair.getOrDefault("Expected Key", "");
+            String value = pair.containsKey("Value") ? pair.get("Value") : pair.getOrDefault("Expected Value", "");
             expectedPairs.add(new AbstractMap.SimpleEntry<>(
-                    norm.apply(pair.get("Expected Key")),
-                    norm.apply(pair.get("Expected Value"))
+                    norm.apply(key),
+                    norm.apply(value)
             ));
         }
 

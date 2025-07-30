@@ -7,6 +7,7 @@
 @SSSMP1VUIO-272
 @snb_apps_93_1.8.0
 @snb_apps_93_006
+@list_permission_1
 
 Feature: SSSMP1VUIO-272-Verify IT Admin user
 
@@ -32,7 +33,7 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
       | SNB Internal Exclusion List         | Generic List   |
       | SNB Internal list                   | Generic List   |
       | Worldcheck SARIE Exclusion List     | Generic List   |
-      | Worldcheck SWIFT Exclusion List     | Generic List   |
+      | Worldcheck SWIFT Exclusion list     | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I filter results by "List Name" column with "WC_SANCTIONS" value
