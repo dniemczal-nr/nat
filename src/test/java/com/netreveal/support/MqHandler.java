@@ -232,7 +232,7 @@ public class MqHandler {
         String lastMessage = null;
 
         // Consume all messages and keep the last one
-        while ((message = consumer.receiveNoWait()) != null) {
+        while ((message = consumer.receive(500)) != null) { // waits up to 500ms for a message
             if (message instanceof TextMessage) {
                 lastMessage = ((TextMessage) message).getText();
             }
