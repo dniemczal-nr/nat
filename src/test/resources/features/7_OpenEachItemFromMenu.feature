@@ -42,15 +42,14 @@ Feature: 7 Open each item from menu
       | My Work->My Notifications->Inbox                                   | Notifications - Inbox                    |
       | My Work->My Notifications->Sent Items                              | Notifications - Sent Items               |
       | My Work->My Notifications->Deleted Items                           | Notifications - Deleted Items            |
-      | My Work->My Disclosures->Pending Review                            | Disclosures Home                         |
-      | My Work->My Disclosures->Pending Approval                          | Disclosures Home                         |
+      | My Work->My Disclosures->Pending                            | My Disclosures|
+      | My Work->My Disclosures->Previous                          | My Disclosures                        |
 
       | Group Work->All Alerts                                             | Search Alerts - Generic View             |
       | Group Work->Hibernated Alerts                                      | Hibernated Alerts                        |
       | Group Work->Alerting Subjects                                      | Alerting Subjects                        |
       | Group Work->All Cases                                              | Search All Cases                         |
       | Group Work->All Minor Groups                                       | Search Minor Groups                      |
-      | Group Work->Disclosures: Home                                      | Disclosures Home                         |
       | Group Work->All Disclosures                                        | Search Disclosures                       |
       | Group Work->All E-Files->FinCEN SAR                                | Search E-Files                           |
 
@@ -66,7 +65,6 @@ Feature: 7 Open each item from menu
       | Dashboards->Alerts Dashboard                                       | Alerts Dashboard                         |
       | Dashboards->Cases Dashboard                                        | Cases Dashboard                          |
       | Dashboards->ML Dashboard                                           | Model Results Comparison - Mode: PASSIVE |
-      | Dashboards->Detection Dashboard                                    | Detection Dashboard                      |
 
       | Administration->Authentication->Users                              | Users                                    |
       | Administration->Authentication->Create User                        | Create User                              |

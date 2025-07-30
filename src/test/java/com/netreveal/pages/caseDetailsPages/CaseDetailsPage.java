@@ -66,7 +66,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//textarea[contains(@id, 'Description')]")
     private WebElement description;
 
-    @FindBy(xpath = "//table[contains(@id, 'Disc')]//tbody")
+    @FindBy(xpath = "//table[contains(@id, 'Disc')]")
     private WebElement disclosuresTableBody;
 
     @FindBy(xpath = "//div[contains(@class, 'nodata')]")
@@ -117,19 +117,19 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         CaseDetailsPage caseDetailsPage;
         String header = commonNetRevealPage.getHeader().getText();
-        if (header.contains("EIM: AML Case")) {
+        if (header.contains("AML Case")) {
             caseDetailsPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
-        } else if (header.contains("EIM: AML - Suspicious Activity Case")) {
+        } else if (header.contains("AML - Suspicious Activity Case")) {
             caseDetailsPage = CaseDetailsAmlSaPage.initCaseDetailsAmlSaPage();
-        } else if (header.contains("EIM: AML-Correspondent Banking Case")) {
+        } else if (header.contains("AML-Correspondent Banking Case")) {
             caseDetailsPage = CaseDetailsCbPage.initCaseDetailsCbPage();
-        } else if (header.contains("EIM: CDD - ODD Case")) {
+        } else if (header.contains("CDD - ODD Case")) {
             caseDetailsPage = CaseDetailsCddPage.initCaseDetailsCddPage();
-        } else if (header.contains("EIM: Sanction & PEP screening Case")) {
+        } else if (header.contains("Sanction & PEP screening Case")) {
             caseDetailsPage = CaseDetailsSAPepPage.initCaseDetailsSAPepPage();
-        } else if (header.contains("EIM: Transaction Filtering Case")) {
+        } else if (header.contains("Transaction Filtering Case")) {
             caseDetailsPage = CaseDetailsTfPage.initCaseDetailsTfPage();
-        } else if (header.contains("EIM: WLM Case")) {
+        } else if (header.contains("WLM Case")) {
             caseDetailsPage = CaseDetailsWlmPage.initCaseDetailsWlmPage();
         } else {
             System.out.println("Can't find case details page implementation. Implementation found: "
@@ -163,7 +163,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     private void openCaseManagementSection() {
         utils.maximiseSection(caseDetailsSection);
         if (utils.isElementPresent(By.xpath("//a[contains(@id,'CaseDetails_CaseManagement')]"
-                + "//img[contains(@src, 'plus')]"))) {
+                + "[@class='ab-collapse collapsed']"))) {
             caseManagementSection.click();
         }
     }
@@ -203,7 +203,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     public void saveCaseIdentifier() {
         String[] splitter = getHeader().getText().split(":");
-        String caseId = splitter[2].trim();
+        String caseId = splitter[1].trim();
         ScenarioDataContainer
                 .getInstance()
                 .putValue(ScenarioDataContainer.Property.caseId, caseId);
