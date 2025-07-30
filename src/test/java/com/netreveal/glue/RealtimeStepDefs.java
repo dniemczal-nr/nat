@@ -211,9 +211,15 @@ public class RealtimeStepDefs {
 
     @When("^I send the prepared WLM TF message for IMI CIB on queue \"(.*)\"$")
     public void iSendThePreparedWlmTFMessageForImicibOnQueue(String arg0) {
+        // Retrieve from shared holder if local is null
+        if (message == null) {
+            message = CommonDataHolder.getInstance().getWlmTfRawMessage();
+        }
+        System.out.println("Sending message to queue [" + arg0 + "]:\n" + message);
         mqHandler = new MqHandler(hostname, port, channel, queueManager, arg0, userId, userPwd);
         try {
             mqHandler.send(message);
+            System.out.println("Message sent successfully.");
         } catch (JMSException e) {
             throw new RuntimeException(e);
         }
@@ -262,6 +268,7 @@ public class RealtimeStepDefs {
         mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
         try {
             response = mqHandler.getLastMessageAndClearPrevious(outputQueue);
+            System.out.println("Saved WLM TF response from queue [" + outputQueue + "]:\n" + response);
         } catch (JMSException e) {
             throw new AssertionError("Failed to get the last message from the queue: " + outputQueue);
         }

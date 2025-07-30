@@ -397,12 +397,15 @@ public class GroupWorkStepDefs {
 
     @When("^I filter results by following criteria$")
     public void iFilterResultsByFollowingCriteria(DataTable dataTable) {
-        List<Map<String, String>> filters = dataTable.asMaps(String.class, String.class);
+        List<Map<String, String>> criteria = dataTable.asMaps(String.class, String.class);
         Utils utils = new Utils();
-        for (Map<String, String> filter : filters) {
-            String column = filter.get("column");
-            String value = filter.get("value");
-            utils.filterResultsByColumnAndValue(column, value);
+        for (Map<String, String> row : criteria) {
+            String field = row.get("field");
+            String value = row.get("value");
+            if ("remembered".equalsIgnoreCase(value)) {
+                value = scenarioDataContainer.getValue(field);
+            }
+            utils.filterResultsByColumnAndValue(field, value);
         }
     }
 
