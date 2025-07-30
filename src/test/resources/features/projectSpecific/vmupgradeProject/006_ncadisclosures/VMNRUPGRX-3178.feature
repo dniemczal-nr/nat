@@ -21,10 +21,10 @@ Feature: [VMNRUPGRX-3178] - Reason column is not updated in doc and button names
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
     And I link Customer to current Case in Customers tab on Case Details Page
     And I hove over Key Actions button
-    Then I select key action type: "Create NCA Disclosure"
+    And I select key action type: "Create NCA Disclosure"
     And I select a random value from the dropdown with id "DISC_CreateDisclosure__MAIN_CUSTOMER_ID"
     And I click button with label: "Confirm"
-    When I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
+    And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
     And I click on element with XPath: "//a[contains(normalize-space(.),'Report Details')]"
     And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
     And I click button with label: "Validate and Save"
@@ -51,9 +51,9 @@ Feature: [VMNRUPGRX-3178] - Reason column is not updated in doc and button names
     And I click on element with XPath: "//a[@class='node' and contains(text(),'Description') and contains(text(),'VALIDATE')]"
     And I enter value: "NAT - MK" to text field with Id: "VMDISC_step5_LocationDescription__VMDISC_LocationDesc"
     And I click button with label: "Validate and Save"
-    Then I click button with label: "Validate All"
+    And I click button with label: "Validate All"
     And I click button with label: "Send for Approval"
-    When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     #Send file
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
@@ -64,7 +64,7 @@ Feature: [VMNRUPGRX-3178] - Reason column is not updated in doc and button names
     Then I assert that button with label "Re-Send File Manually" is present on Common NetReveal screen
     And I assert that button with label "Cancel" is present on Common NetReveal screen
     And I assert that button with label "Re-Send File" is present on Common NetReveal screen
-    And I click button with label: "Re-Send File Manually"
+    When I click button with label: "Re-Send File Manually"
     #Update SAR ID
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
@@ -77,6 +77,7 @@ Feature: [VMNRUPGRX-3178] - Reason column is not updated in doc and button names
       | field  | value                 |
       | Action | Re-Send File Manually |
     And I logout
+
     Examples:
       | user          |
       | test_lpe_supr |

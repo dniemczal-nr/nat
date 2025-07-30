@@ -21,15 +21,15 @@ Feature: [VMNRUPGRX-3702] - When disclosure was sent to NCA, 'Assigned to and As
     And I click radio button with label: "Go to case details"
     And I add and save comment on the Reason and Comment page
     Then I assert that field "VMAML__CaseDetails_CaseManagement_RO_v32_DAML" is expanded
-    And I remember value at "//*[@id='VMAML_CaseDetails_DAML__VMAML__CaseDetails_CaseManagement_RO_v32_DAML']/table/tbody/tr[1]/td[1]/span[2]/span" and store it as "assignedToCase1"
+    When I remember value at "//*[@id='VMAML_CaseDetails_DAML__VMAML__CaseDetails_CaseManagement_RO_v32_DAML']/table/tbody/tr[1]/td[1]/span[2]/span" and store it as "assignedToCase1"
     And I remember value at "//*[@id='VMAML_CaseDetails_DAML__VMAML__CaseDetails_CaseManagement_RO_v32_DAML']/table/tbody/tr[2]/td[1]/span[2]/span" and store it as "assignedByCase1"
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
     And I link Customer to current Case in Customers tab on Case Details Page
     And I hove over Key Actions button
-    Then I select key action type: "Create NCA Disclosure"
+    And I select key action type: "Create NCA Disclosure"
     And I select a random value from the dropdown with id "DISC_CreateDisclosure__MAIN_CUSTOMER_ID"
     And I click button with label: "Confirm"
-    When I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
+    And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
     And I click on element with XPath: "//a[contains(normalize-space(.),'Report Details')]"
     And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
     And I click button with label: "Validate and Save"
@@ -56,9 +56,9 @@ Feature: [VMNRUPGRX-3702] - When disclosure was sent to NCA, 'Assigned to and As
     And I click on element with XPath: "//a[@class='node' and contains(text(),'Description') and contains(text(),'VALIDATE')]"
     And I enter value: "NAT - MK" to text field with Id: "VMDISC_step5_LocationDescription__VMDISC_LocationDesc"
     And I click button with label: "Validate and Save"
-    Then I click button with label: "Validate All"
+    And I click button with label: "Validate All"
     And I click button with label: "Send for Approval"
-    When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     #Send file
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
@@ -73,22 +73,24 @@ Feature: [VMNRUPGRX-3702] - When disclosure was sent to NCA, 'Assigned to and As
     And I enter value: "20/12/2025" to text field with Id: "DISC_VM_UpdateSARID_DAML__DISC_DAMLExpectedDate"
     And I click button with label: "Save"
     And I remember value at "//*[@id='DISC_VM_CaseDiscContentrow0']/td[2]/span" and store it as "disclosureID"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I am searching for remembered disclosure on All Disclosures Page
     And I select the first available case on All Disclosures Page
     #Case Details Page
     Then I assert that field "VMAML__CaseDetails_CaseManagement_RO_v32_DAML" is expanded
-    And I remember value at "//*[@id='VMAML_CaseDetails_DAML__VMAML__CaseDetails_CaseManagement_RO_v32_DAML']/table/tbody/tr[1]/td[1]/span[2]/span" and store it as "assignedToCase2"
+    When I remember value at "//*[@id='VMAML_CaseDetails_DAML__VMAML__CaseDetails_CaseManagement_RO_v32_DAML']/table/tbody/tr[1]/td[1]/span[2]/span" and store it as "assignedToCase2"
     And I remember value at "//*[@id='VMAML_CaseDetails_DAML__VMAML__CaseDetails_CaseManagement_RO_v32_DAML']/table/tbody/tr[2]/td[1]/span[2]/span" and store it as "assignedByCase2"
     And I select the first available alert on Case Details Page
     Then I assert that field "AML__PeopleAndDates_RO_v32" is expanded
-    And I remember value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[2]/td[2]/span[2]/span" and store it as "assignedToAlert2"
+    When I remember value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[2]/td[2]/span[2]/span" and store it as "assignedToAlert2"
     And I remember value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[4]/td[2]/span[2]/span" and store it as "assignedByAlert2"
     Then I assert that "assignedToAlert1" equals "assignedToAlert2"
     And I assert that "assignedByAlert1" equals "assignedByAlert2"
     And I assert that "assignedToCase1" equals "assignedToCase2"
     And I assert that "assignedByCase1" equals "assignedByCase2"
+    And I logout
+
     Examples:
       | user                |
       | test_lpe_supr       |

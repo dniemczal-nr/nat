@@ -31,7 +31,7 @@ Feature: [VMNRUPGRX-3109] - Group Work -> All Disclosures -> Under View -> Click
       | Send for Approval       |
       | Update DAML Response    |
       | Update SAR Id           |
-    And I click element by id: "back"
+    When I click element by id: "back"
     #Looking for action Enter Moratorium Period
     And I am providing and submitting a search criteria on All Disclosures:
       | field             | value           |
@@ -50,7 +50,7 @@ Feature: [VMNRUPGRX-3109] - Group Work -> All Disclosures -> Under View -> Click
       | Send for Approval       |
       | Update DAML Response    |
       | Update SAR Id           |
-    And I click element by id: "back"
+    When I click element by id: "back"
     #Looking for action Update Moratorium Response
     And I am providing and submitting a search criteria on All Disclosures:
       | field             | value           |

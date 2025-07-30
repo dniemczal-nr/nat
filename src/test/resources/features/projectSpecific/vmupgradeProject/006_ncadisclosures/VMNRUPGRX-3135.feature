@@ -20,10 +20,10 @@ Feature: [VMNRUPGRX-3135] - When user reject Disclosure then Disclosure status i
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
     And I link Customer to current Case in Customers tab on Case Details Page
     And I hove over Key Actions button
-    Then I select key action type: "Create NCA Disclosure"
+    And I select key action type: "Create NCA Disclosure"
     And I select a random value from the dropdown with id "DISC_CreateDisclosure__MAIN_CUSTOMER_ID"
     And I click button with label: "Confirm"
-    When I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
+    And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
     And I click on element with XPath: "//a[contains(normalize-space(.),'Report Details')]"
     And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
     And I click button with label: "Validate and Save"
@@ -50,9 +50,9 @@ Feature: [VMNRUPGRX-3135] - When user reject Disclosure then Disclosure status i
     And I click on element with XPath: "//a[@class='node' and contains(text(),'Description') and contains(text(),'VALIDATE')]"
     And I enter value: "NAT - MK" to text field with Id: "VMDISC_step5_LocationDescription__VMDISC_LocationDesc"
     And I click button with label: "Validate and Save"
-    Then I click button with label: "Validate All"
+    And I click button with label: "Validate All"
     And I click button with label: "Send for Approval"
-    When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Reject"
     And I remember value at "//*[@id='DISC_VM_CaseDiscContentrow0']/td[2]/span" and store it as "disclosureID"
     And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseAuditLog_Update6"
@@ -62,6 +62,7 @@ Feature: [VMNRUPGRX-3135] - When user reject Disclosure then Disclosure status i
       | Action | Reject                           |
       | Reason | Disclosure Rejected - Overturned |
     And I logout
+
     Examples:
       | user          |
       | test_lpe_supr |
