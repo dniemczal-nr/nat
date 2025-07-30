@@ -4,7 +4,6 @@
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-3135] - When user reject Disclosure then Disclosure status is changed to Rejected - Overturned but in Audit log the logs were not upto Del-09
 
   Background:
