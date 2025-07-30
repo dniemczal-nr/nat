@@ -230,18 +230,27 @@ public class MqHandler {
 
         Message message;
         String lastMessage = null;
+        int messageCount = 0;
 
-        // Consume all messages and keep the last one
-        while ((message = consumer.receive(500)) != null) { // waits up to 500ms for a message
+        // Wait up to 5 seconds for the first message
+        while ((message = consumer.receive(5000)) != null) {
+            messageCount++;
             if (message instanceof TextMessage) {
                 lastMessage = ((TextMessage) message).getText();
             }
+            // After the first message, use a short timeout for the rest
+            message = consumer.receive(500);
+        }
+
+        System.out.println("Total messages consumed from queue [" + queueNm + "]: " + messageCount);
+        if (lastMessage == null) {
+            System.out.println("No messages found in queue [" + queueNm + "]");
         }
 
         consumer.close();
         session.close();
         connection.close();
 
-        return lastMessage;  // Last message read from the queue
+        return lastMessage;
     }
 }

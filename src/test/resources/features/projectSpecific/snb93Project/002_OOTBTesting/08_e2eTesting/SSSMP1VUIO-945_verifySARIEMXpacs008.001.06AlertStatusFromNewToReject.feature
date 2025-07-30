@@ -16,8 +16,8 @@
      When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-945_pacs.008_testMessage.xml"
      And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-     And I save the response to file "testFiles/MxMessages/sanity/messages/mxMessage.xml.out"
-     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/mxMessage.xml.out"
+     And I save the response to file "testFiles/MxMessages/sanity/messages/945mxMessage.xml.out"
+     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/945mxMessage.xml.out"
 
 
    Scenario Outline: Test Alert from Hit New to Rejected
