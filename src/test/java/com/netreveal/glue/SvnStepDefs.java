@@ -25,11 +25,11 @@ public class SvnStepDefs {
 
     @When("^I prepare a raw WLM TF message from SVN file \"(.*)\"$")
     public void iPrepareRawAWlmTfMessageFromSvn(String fileName) {
-        // Fetch file content directly from SVN using the configured path
         message = svnClient.getFileContentFromSvnRepository(
                 Config.getSvnRealTimeTestMessagesDirectory(), fileName
         );
         System.out.println("Prepared WLM TF Message: " + message);
+        CommonDataHolder.getInstance().setWlmTfRawMessage(message); // Store in shared holder
     }
 
 
