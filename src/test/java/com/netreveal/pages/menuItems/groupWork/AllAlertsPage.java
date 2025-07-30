@@ -532,6 +532,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         fieldToElement.put("Receiver Account Number - IBAN", receiverAccountNumberIban);
         fieldToElement.put("Requester Name", requesterName);
         fieldToElement.put("Receiver Name", receiverName);
+        fieldToElement.put("Receiver BIC", receiverBic);
         fieldToElement.put("Sender BIC", senderBic);
         fieldToElement.put("Third Party BIC", thirdpartyBic);
         fieldToElement.put("Information Requested?", informationRequested);
@@ -654,6 +655,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(receiverName);
                         receiverName.clear();
                         receiverName.sendKeys(value);
+                        break;
+                    case "Receiver BIC":
+                        waits.waitForElementVisibility(receiverBic);
+                        receiverBic.clear();
+                        receiverBic.sendKeys(value);
                         break;
                     case "Sender BIC":
                         waits.waitForElementVisibility(senderBic);
