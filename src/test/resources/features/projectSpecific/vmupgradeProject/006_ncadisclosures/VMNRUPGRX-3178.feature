@@ -4,7 +4,6 @@
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-3178] - Reason column is not updated in doc and button names were displayed different when compared with doc
 
   Background:
