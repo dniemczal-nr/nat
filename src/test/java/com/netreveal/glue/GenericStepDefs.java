@@ -4989,7 +4989,82 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Expected color: " + expectedColor + ", but was: " + actualColor);
         }
     }
+
+    @Then("^I assert that all values in dropdown field \"([^\"]*)\" are among the following values$")
+    public void assertDropdownValuesAreWhitelisted(String field, List<String> allowedValues) {
+        WebElement dropdownElement = null;
+        try {
+            dropdownElement = driver.findElement(By.id(field));
+        } catch (NoSuchElementException e) {
+            try {
+                dropdownElement = driver.findElement(By.name(field));
+            } catch (NoSuchElementException ex) {
+                throw new AssertionError("Dropdown with id or name '" + field + "' not found.");
+            }
+        }
+        Select selectField = new Select(dropdownElement);
+        List<String> actualValues = selectField.getOptions().stream()
+                .map(e -> e.getText().trim())
+                .filter(t -> !t.isEmpty())
+                .collect(Collectors.toList());
+        for (String actual : actualValues) {
+            if (!allowedValues.contains(actual)) {
+                throw new AssertionError(
+                        "Dropdown contains value not in the allowed list: "
+                                + actual
+                                + "\nAllowed: " + allowedValues
+                                + "\nActual: " + actualValues
+                );
+            }
+        }
+    }
+
+    @Then("I assert that {string} is in the screen name")
+    public void iAssertThatVariableIsInTheScreenName(String variableName) {
+        Object valueObject = scenarioDataContainer.getValue(variableName);
+        String variableValue = valueObject != null ? valueObject.toString() : null;
+
+        Assert.assertNotNull(
+                variableName + " not found in scenario data container",
+                variableValue
+        );
+
+        String headerXpath = "//h1";
+        WebElement header = driver.findElement(By.xpath(headerXpath));
+        String headerText = header.getText();
+
+        Assert.assertTrue(
+                headerText.contains(variableValue),
+                "Screen name does not contain value of variable '" + variableName + "': " + variableValue
+        );
+    }
+
+    @Then("I assert that field {string} is expanded")
+    public void iAssertThatFieldIsExpanded(String fieldId) {
+        WebElement toggle = driver.findElement(By.id(fieldId));
+        String title = toggle.getAttribute("title");
+
+        if ("Expand".equals(title)) {
+            toggle.click();
+            new WebDriverWait(driver, 5).until(
+                    d -> "Collapse".equals(d.findElement(By.id(fieldId)).getAttribute("title"))
+            );
+            toggle = driver.findElement(By.id(fieldId));
+        }
+        Assert.assertEquals(
+                toggle.getAttribute("title"),
+                "Collapse",
+                "Field with id '" + fieldId + "' is not expanded after clicking."
+        );
+    }
+
+    @When("^I enter random text with size (\\d+) to text field with Id: \"([^\"]*)\"$")
+    public void iEnterRandomTextWithSizeToTextFieldWithId(int size, String fieldId) throws Throwable {
+        // Generate random alphabetic string of specified size
+        String randomText = org.apache.commons.lang3.RandomStringUtils.randomAlphabetic(size);
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+        driver.findElement(By.id(fieldId)).sendKeys(randomText);
+        iWaitForProcessingEnd();
+    }
 }
-
-
-
