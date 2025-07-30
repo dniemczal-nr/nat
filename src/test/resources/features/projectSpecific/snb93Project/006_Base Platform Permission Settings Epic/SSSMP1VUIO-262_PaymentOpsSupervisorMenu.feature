@@ -90,7 +90,7 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
       | SNB Internal Exclusion List         | Generic List   |
       | SNB Internal list                   | Generic List   |
       | Worldcheck SARIE Exclusion List     | Generic List   |
-      | Worldcheck SARIE Exclusion list     | Generic List   |
+      | Worldcheck SWIFT Exclusion list     | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I see page with title: "Worldcheck List Manager"
