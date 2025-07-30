@@ -5058,4 +5058,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         );
     }
 
+    @When("^I enter random text with size (\\d+) to text field with Id: \"([^\"]*)\"$")
+    public void iEnterRandomTextWithSizeToTextFieldWithId(int size, String fieldId) throws Throwable {
+        // Generate random alphabetic string of specified size
+        String randomText = org.apache.commons.lang3.RandomStringUtils.randomAlphabetic(size);
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+        driver.findElement(By.id(fieldId)).sendKeys(randomText);
+        iWaitForProcessingEnd();
+    }
 }
