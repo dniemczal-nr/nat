@@ -688,20 +688,23 @@ public class TestDataHandler {
                     // Get the current number and increment it
                     int number = Integer.parseInt(numberMatcher.group(1));
                     int newNumber = number + 1;
-
                     // Construct the new string
-                    String newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
-
-                    // Stricts, because maximum customerId and accountId is 32 and transaction is 40 characters
-                    if ((newString.length() > 31 && !(newString.contains("TXN"))) || (newString.length() > 39
-                            && newString.contains("TXN"))) {
-                        newNumber = 0;
-                        newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
-                        logger.info("Due to exceeding of 32 characters for customer id or account id or 40 characters "
-                                + "for transaction id, incremented number has been reseted to 0. "
-                                + "Please clean database");
+                    // This customer is used for exclusion for Worldcheck, so it should be skipped in terms of
+                    //sending messages. In batch files should be normally incremented.
+                    if (!(path.toString().contains(Config.getRealTimeMessagesFolderPath()))
+                            && !(matchedString.equals("TA_AML_SS054_N2_CUST_1-11"))) {
+                        String newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
+                        // Stricts, because maximum customerId and accountId is 32 and transaction is 40 characters
+                        if ((newString.length() > 31 && !(newString.contains("TXN"))) || (newString.length() > 39
+                                && newString.contains("TXN"))) {
+                            newNumber = 0;
+                            newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
+                            logger.info("Due to exceeding of 32 characters for customer id or account id "
+                                    + "or 40 characters for transaction id, incremented number has been reseted to 0. "
+                                    + "Please clean database");
+                        }
+                        matcher.appendReplacement(updatedLine, newString);
                     }
-                    matcher.appendReplacement(updatedLine, newString);
                 }
             }
             matcher.appendTail(updatedLine);
