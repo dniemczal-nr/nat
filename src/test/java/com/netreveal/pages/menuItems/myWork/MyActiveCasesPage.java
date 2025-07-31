@@ -137,10 +137,6 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
     }
 
     public void locateOrgUnitDropdown() {
-        //workaround (minMaxButtons labels reverted):
-        //if (utils.isElementPresent(maximiseButton)) {
-        //    maximiseButton.click();
-        //}
         waits.waitForElementToBeClickable(orgUnitDropdown);
     }
 

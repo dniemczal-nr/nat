@@ -4,6 +4,7 @@ import com.netreveal.pages.menuItems.backOffice.CustomersPage;
 import org.apache.commons.lang.NotImplementedException;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -50,7 +51,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//tr[1]/td[contains(@class,'REASON_GROUP')]")
     private WebElement firstMatchingScenarioGroup;
 
-    @FindBy(xpath = "//table[contains(@id,'ContributingTransactions')]//td[contains(@class,'check')]/input")
+    @FindBy(xpath = "//table[contains(@id,'ContributingTransactions')]//td[contains(@class,'check')]/label")
     private WebElement firstMatchingContributingTransactionsCheckbox;
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,'TRANSACTIONS')]//a")
@@ -314,6 +315,8 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     public void clickFirstMatchingContributingTransactionsCheckbox() {
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].scrollIntoView();", firstMatchingContributingTransactionsCheckbox);
         waits.waitForElementToBeClickableAndClick(firstMatchingContributingTransactionsCheckbox);
     }
 

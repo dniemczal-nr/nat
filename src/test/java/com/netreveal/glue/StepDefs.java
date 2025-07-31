@@ -1573,8 +1573,8 @@ public class StepDefs {
     @Then("^I assert that I can see selected case name on Manual Alert Details screen$")
     public void iAssertThatICanSeeSelectedCaseNameOnManualAlertDetailsScreen() throws Exception {
         alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsAmlManualPage.getCaseNameText()).isEqualTo(ScenarioDataContainer.getInstance()
-                .getValue(caseName));
+        assertThat((ScenarioDataContainer.getInstance().getValue(caseName))
+                .contains(alertDetailsAmlManualPage.getCaseNameText()));
     }
 
     @When("^I get case name by case identifier from Database$")

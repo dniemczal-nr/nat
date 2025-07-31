@@ -18,6 +18,7 @@ Background:
         @ChangingStatus
         @Positive
         @Functional
+        @Sanity94
     Scenario Outline: 20-6 Verify that logged user with <User Role> role can <Action> <Status Before> AML Alert that changes its status to <Status After>
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
@@ -25,7 +26,7 @@ Background:
         And I provide and submit a search criteria on All Alerts screen:
             | field                  | value             |
             | Created Between (From) | 01/01/2000        |
-            | Type/Sub-Type          | AML               |
+            | Type/Sub-Type          | AML - Suspicious Activity               |
             | Active/Inactive        | <Active/Inactive> |
             | Status                 | <Status Before>   |
         And I open the first not locked alert from the search results list on All Alerts screen
