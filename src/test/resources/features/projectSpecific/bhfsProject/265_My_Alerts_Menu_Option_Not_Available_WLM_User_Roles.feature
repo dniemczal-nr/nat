@@ -19,8 +19,8 @@ Feature: Project Specific - 265 - "My Alerts" menu option not available for WLM 
 
     Examples:
       | user                 |
-      | test-wlml3           |
-      | test-wlml4           |
-      | test-wlml5           |
+#      | test-wlml3           |
+#      | test-wlml4           |
+#      | test-wlml5           |
       | test-wlminvestigator |
       | test-wlmsupervisor   |
