@@ -235,7 +235,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
                 .replace("RECORD", "")).trim();
         String fieldsXPath = String.format("//div[@id='collapse-%s-accordion-%s']//div//ul", panel, tab);
         waits.waitForElementVisibility(By.xpath(fieldsXPath));
-        WebElement field = driver.findElement(By.xpath(fieldsXPath + "//li//a[text()='" + fieldText + "']"));
+        WebElement field = driver.findElement(By.xpath(fieldsXPath + "//li//button[text()='" + fieldText + "']"));
         utils.moveToElement(field);
         field.click();
     }

@@ -91,6 +91,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void clickOnTheFirstAlert() {
+        waits.waitForElementVisibility(firstMatchingAlertIdentifier);
         waits.waitForElementToBeClickableAndClick(firstMatchingAlertIdentifier);
     }
 
@@ -103,7 +104,6 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         descriptionFilter.clear();
         descriptionFilter.sendKeys(description);
         descriptionFilter.sendKeys(Keys.ENTER);
-        waits.waitForElementInvisibility(allAlertsTableProcessing);
     }
 
     public void chooseElementFromOrgUnitDropdown(String value) {
