@@ -113,7 +113,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//input[contains(@id, 'AlertDetDetailsReasonGroup')]")
     private WebElement scenarioGroupFilter;
 
-    @FindBy(xpath = "//input[contains(@id, 'DetailsRaisedOnRefId')]")
+    @FindBy(xpath = "//input[contains(@id, 'AlertDetDetailsRecordID')]")
     private WebElement transactionIdFilter;
 
     @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1684_button20")
