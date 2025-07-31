@@ -3,7 +3,6 @@
     <Type>CDDSI_XMLObjectGraph</Type>
     <Sequence>CDDSI_ApplicationRequestProcessor</Sequence>
     <Data>
-        <![CDATA[
         <txn>
 <RunTimestamp>20250320110506</RunTimestamp>
 <SourceSystem>EXTERNAL_SYS</SourceSystem>
@@ -114,6 +113,6 @@ W10 6TZ</Address>
 <BusinessClassificationSystem>NAICS</BusinessClassificationSystem>
 <CustomerChannelRemoteFlag>N</CustomerChannelRemoteFlag>
 <AdverseMediaFlag>N</AdverseMediaFlag>
-</txn>]]>
+</txn>
 </Data>
 </Message>
