@@ -17,6 +17,7 @@ Feature: 26 Case Details Screen
   @EBE000320-1218
   @EBE000320-3402Regression
   @Sanity94
+  @Sanity95
   Scenario: 26-10 Verify that logged user can Create 'NORDEA' type disclousure action on AML case (Under Investigation -> Disclosure Determined)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -96,7 +97,7 @@ Feature: 26 Case Details Screen
   @Sanity
   @Sanity26-4
   @Sanity94
-  @Sanity94test
+  @Sanity95
   Scenario: 26-4 Verify possibility of manually creating a case in EIM from My Cases menu item and linking it to an alert
     When I log into NetReveal as "admin"
     And I am on Main Menu

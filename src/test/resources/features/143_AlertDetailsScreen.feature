@@ -19,6 +19,7 @@ Background:
         @Positive
         @Functional
         @Sanity94
+        @Sanity95
     Scenario Outline: 20-6 Verify that logged user with <User Role> role can <Action> <Status Before> AML Alert that changes its status to <Status After>
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu

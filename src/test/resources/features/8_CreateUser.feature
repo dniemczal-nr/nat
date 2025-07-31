@@ -51,6 +51,7 @@ Feature: 8 Create user
   @Sanity
   @Sanity8-2
   @Sanity94
+  @Sanity95
   Scenario: BasePlatform: create a user and change its password
     When I log into NetReveal as "admin"
     And I am on Main Menu

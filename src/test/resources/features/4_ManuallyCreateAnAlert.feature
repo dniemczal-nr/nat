@@ -18,6 +18,7 @@ Feature: 4 Manually create an alert
     @Positive
     @EBE000320-978
     @Sanity94
+    @Sanity95
   Scenario Outline: 4-2 Verify possibility of manually creating an alert in EIM from My Alerts and linking it to an existing case
     When I log into NetReveal as "admin"
     And I am on Main Menu

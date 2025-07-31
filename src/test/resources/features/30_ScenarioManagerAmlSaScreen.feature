@@ -73,6 +73,7 @@ Feature: 30 Scenario Manager AML SA Screen
   @Positive
   @EBE000320-1931
   @Sanity94
+  @Sanity95
   Scenario: 30-7 Verify that logged user with AML Scenario Manager role can create a new configuration
     When I log into NetReveal as "AML Scenario Manager Role"
     And I am on Main Menu
@@ -100,6 +101,7 @@ Feature: 30 Scenario Manager AML SA Screen
     @Sanity
     @Sanity30-2
     @Sanity94
+    @Sanity95
   Scenario Outline: Verify that in the <Scenario Field> scenario, data label condition value field is not truncated.
     When I log into NetReveal as "admin"
     And I am on Main Menu
