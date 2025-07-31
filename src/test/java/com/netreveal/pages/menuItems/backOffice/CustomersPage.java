@@ -34,7 +34,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "EIM_SubjectDetAlertsHeadAlertstab")
     private WebElement alertsTab;
 
-    @FindBy(id = "EIM_CustomerAlerts_AllAlerts_interactiveListTable_EIM_AlertShortDescription_filterCell_0")
+    @FindBy(id = "NORDEIM_CustomerAlerts_AllAlerts_interactiveListTable_EIM_AlertShortDescription_filterCell_0")
     private WebElement descriptionFilter;
 
     @FindBy(id = "EIM_CustomerAlerts_AllAlerts_interactiveListTable_processing")

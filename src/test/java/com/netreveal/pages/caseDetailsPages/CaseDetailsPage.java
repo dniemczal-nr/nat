@@ -203,7 +203,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     public void saveCaseIdentifier() {
         String[] splitter = getHeader().getText().split(":");
-        String caseId = splitter[1].trim();
+        String caseId = splitter[2].trim();
         ScenarioDataContainer
                 .getInstance()
                 .putValue(ScenarioDataContainer.Property.caseId, caseId);

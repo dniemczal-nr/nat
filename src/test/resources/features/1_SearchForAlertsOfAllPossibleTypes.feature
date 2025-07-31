@@ -25,7 +25,7 @@ Feature: 1 Search for alerts of all possible types
       | field                  | value           |
       | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Alert Source>  |
-      | Created Between (From) | 1/1/2018        |
+      | Created Between (From) | 1/1/2025        |
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out

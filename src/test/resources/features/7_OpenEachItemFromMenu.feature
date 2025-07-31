@@ -27,27 +27,26 @@ Feature: 7 Open each item from menu
 
     Examples:
       | Page                                                               | Title                                    |
-      | My Work->My Alerts->My Active Alerts                               | My Alerts - Generic View                 |
+      | My Work->My Alerts->My Active Alerts                               | EIM: My Alerts                 |
       | My Work->My Alerts->Create Alert                                   | Create Alert                             |
       | My Work->Get Next Alert                                            | Screen View                              |
       | My Work->My Cases->My Active Cases                                 | My Cases                                 |
       | My Work->My Cases->Create Case                                     | Create Case                              |
       | My Work->My Minor Groups->My Minor Groups                          | My Minor Groups                          |
       | My Work->My Minor Groups->Create Minor Group                       | Create Minor Group                       |
-      | My Work->My Tasks->Daily View                                      | My Tasks - Daily View                    |
-      | My Work->My Tasks->Weekly View                                     | My Tasks - Weekly View                   |
-      | My Work->My Tasks->Overdue                                         | My Tasks - Overdue View                  |
-      | My Work->My Delegated Tasks->Daily View                            | My Delegated Tasks - Daily View          |
-      | My Work->My Delegated Tasks->Weekly View                           | My Delegated Tasks - Weekly View         |
-      | My Work->My Delegated Tasks->Overdue                               | My Delegated Tasks - Overdue View        |
-      | My Work->My Notifications->Inbox                                   | Notifications - Inbox                    |
-      | My Work->My Notifications->Sent Items                              | Notifications - Sent Items               |
-      | My Work->My Notifications->Deleted Items                           | Notifications - Deleted Items            |
+      | My Work->My Tasks->Daily View                                      | EIM: My Tasks                    |
+      | My Work->My Tasks->Weekly View                                     | EIM: My Tasks                   |
+      | My Work->My Tasks->Overdue                                         | EIM: My Tasks                  |
+      | My Work->My Delegated Tasks->Daily View                            | EIM: My Delegated Tasks          |
+      | My Work->My Delegated Tasks->Weekly View                           | EIM: My Delegated Tasks         |
+      | My Work->My Delegated Tasks->Overdue                               | EIM: My Delegated Tasks        |
+      | My Work->My Notifications->Inbox                                   | EIM: Notifications                    |
+      | My Work->My Notifications->Sent Items                              | EIM: Notifications               |
+      | My Work->My Notifications->Deleted Items                           | EIM: Notifications            |
       | My Work->My Disclosures->Pending                            | My Disclosures|
       | My Work->My Disclosures->Previous                          | My Disclosures                        |
 
-      | Group Work->All Alerts                                             | Search Alerts - Generic View             |
-      | Group Work->Hibernated Alerts                                      | Hibernated Alerts                        |
+      | Group Work->All Alerts                                             | EIM: Search Alerts             |
       | Group Work->Alerting Subjects                                      | Alerting Subjects                        |
       | Group Work->All Cases                                              | Search All Cases                         |
       | Group Work->All Minor Groups                                       | Search Minor Groups                      |

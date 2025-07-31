@@ -108,7 +108,7 @@ Feature: 26 Case Details Screen
       | Description       | testest             |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Denmark |
-      | Due Date          | 01/01/2022          |
+      | Due Date          | 01/01/2025          |
     Then I assert that I see "CFG-20009 - Workflow action completed" success message
     And I assert that the title of the page contains: "AutoTestCase[26-4]"
     When I note case identifier on Case Details screen
