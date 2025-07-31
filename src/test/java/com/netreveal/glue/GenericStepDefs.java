@@ -5067,4 +5067,68 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id(fieldId)).sendKeys(randomText);
         iWaitForProcessingEnd();
     }
+
+    @Then("I assert that comment at {string} is different from comment at {string} in extracted table")
+    public void assertDifferentManualCommentsAtActions(String action1, String action2) {
+        // Split the tableContent into lines
+        String[] lines = tableContent.split("\n");
+
+        // Get header indexes for 'Action' and 'Comment'
+        String[] headers = lines[0].split("\t");
+        int actionIdx = -1;
+        int commentIdx = -1;
+        for (int i = 0; i < headers.length; i++) {
+            if (headers[i].equals("Action")) {
+                actionIdx = i;
+            }
+            if (headers[i].equals("Comment")) {
+                commentIdx = i;
+            }
+        }
+        if (actionIdx == -1 || commentIdx == -1) {
+            throw new AssertionError("Action or Comment column not found in table header.");
+        }
+
+        String manual1 = null;
+        String manual2 = null;
+
+        for (int i = 1; i < lines.length; i++) { // skip header
+            String[] parts = lines[i].split("\t", -1);
+            if (parts.length <= Math.max(actionIdx, commentIdx)) {
+                continue;
+            }
+            if (parts[actionIdx].equals(action1) && manual1 == null) {
+                // Inline extraction logic:
+                String comment = parts[commentIdx];
+                int lastDot = comment.lastIndexOf(". ");
+                if (lastDot == -1) {
+                    manual1 = comment.trim();
+                } else {
+                    manual1 = comment.substring(lastDot + 2).trim();
+                }
+            } else if (parts[actionIdx].equals(action2) && manual2 == null) {
+                String comment = parts[commentIdx];
+                int lastDot = comment.lastIndexOf(". ");
+                if (lastDot == -1) {
+                    manual2 = comment.trim();
+                } else {
+                    manual2 = comment.substring(lastDot + 2).trim();
+                }
+            }
+            if (manual1 != null && manual2 != null) {
+                break;
+            }
+        }
+
+        if (manual1 == null) {
+            throw new AssertionError("Could not find user comment for action: " + action1);
+        }
+        if (manual2 == null) {
+            throw new AssertionError("Could not find user comment for action: " + action2);
+        }
+        if (manual1.equals(manual2)) {
+            throw new AssertionError(String.format("User comments for actions '%s' and '%s' are the same: '%s'", action1, action2, manual1));
+        }
+        System.out.printf("User comments are different as expected:%n- %s: '%s'%n- %s: '%s'%n", action1, manual1, action2, manual2);
+    }
 }
