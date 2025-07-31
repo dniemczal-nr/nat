@@ -794,7 +794,8 @@ public class StepDefs {
     }
 
     @When("^I click on the Alert Identifier value with description \"(.*)\" to open alert displayed on the list$")
-    public void iClickOnTheAlertIdentifierValueWithDescriptionToOpenAlertDisplayedOnTheList(String description) {
+    public void iClickOnTheAlertIdentifierValueWithDescriptionToOpenAlertDisplayedOnTheList(String description)
+            throws InterruptedException {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.alertTabInsertFilterCriteria(description);
         customersPage.clickOnTheFirstAlert();

@@ -99,11 +99,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementToBeClickableAndClick(secondMatchingAlertIdentifier);
     }
 
-    public void alertTabInsertFilterCriteria(String description) {
+    public void alertTabInsertFilterCriteria(String description) throws InterruptedException {
         waits.waitForElementVisibility(descriptionFilter);
         descriptionFilter.clear();
         descriptionFilter.sendKeys(description);
         descriptionFilter.sendKeys(Keys.ENTER);
+        Thread.sleep(5000);
     }
 
     public void chooseElementFromOrgUnitDropdown(String value) {
