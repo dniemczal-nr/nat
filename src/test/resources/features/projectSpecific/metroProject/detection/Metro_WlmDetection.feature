@@ -13,7 +13,7 @@ Feature: Create scenario based on passed documentation file
 
   Scenario Outline: Create scenario based on passed documentation file
     When I am changing customer id in xml message for incrementing one in file "<fileName>"
-    When I send xml RT messages via REST API from file "<fileName>" and store Response Info
+    And I send xml RT messages via REST API from file "<fileName>" and store Response Info
     And I get and store RT messages data from file "<fileName>"
     Then I assert that expected responses are equal to responses from message after sending WLM Subject message
     #When I get and store all "delta" WLM AlertCheckEntry Check Definition Ids from DB

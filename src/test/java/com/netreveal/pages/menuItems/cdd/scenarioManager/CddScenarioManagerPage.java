@@ -13,7 +13,15 @@ public class CddScenarioManagerPage extends CommonNetRevealPage<CddScenarioManag
             + "preceding-sibling::td[1]//a")
     private WebElement configurationInProduction;
 
+    @FindBy(xpath = "//span[contains(text(),'Enter')]//ancestor::span//ancestor::td//"
+            + "preceding-sibling::td[1]//a")
+    private WebElement configurationEnteringProduction;
+
     public void clickConfigurationInProduction() {
         waits.waitForElementToBeClickableAndClick(configurationInProduction);
+    }
+
+    public boolean isConfigurationInStatusEnteringProductionPresent() {
+        return utils.isElementPresent(configurationEnteringProduction);
     }
 }

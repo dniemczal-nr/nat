@@ -20,11 +20,14 @@ Feature: Regression testing CDD
     Given I open NetReveal Environment
 
   @MetroBaseRegression_CDD_Action
+    @test2
   Scenario Outline: Confirmation that configuration is loaded correctly - Processing model
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Scenario Manager"
-    And I click on the Configuration in Production on CDD Scenario Manager Page
+    And I wait here for: "5" seconds
+    Then I assert that Configuration in Status Entering Production is not present on CDD Scenario Manager Page
+    When I click on the Configuration in Production on CDD Scenario Manager Page
     And I click on the "Overview" tab on CDD Configuration Page
     Then I assert that scenarios are on or off on CDD Configuration Page
       | field                       | value |

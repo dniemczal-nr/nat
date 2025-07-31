@@ -14,11 +14,19 @@ public class ScenarioManagerAmlSuspiciousActivityPage extends
             + "preceding-sibling::td[1]//a")
     private WebElement configurationInProduction;
 
+    @FindBy(xpath = "//span[contains(text(),'Enter')]//ancestor::span//ancestor::td//"
+            + "preceding-sibling::td[1]//a")
+    private WebElement configurationEnteringProduction;
+
     @FindBy(xpath = "//div[contains(@class, 'error')]")
     private WebElement errorMessage;
 
     public void clickConfigurationInProduction() {
         waits.waitForElementToBeClickableAndClick(configurationInProduction);
+    }
+
+    public boolean isConfigurationInStatusEnteringProductionPresent() {
+        return utils.isElementPresent(configurationEnteringProduction);
     }
 
     public boolean isErrorMessageDisplayed() {
