@@ -211,6 +211,7 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
       | Type/Sub Type   | Operations WLM |
       | Active/Inactive | Active         |
       | Status          | Reopened       |
+    And I wait here for: "1" seconds
     And I enter value: "<type>" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I navigate to Alert Management on Alert Details Page

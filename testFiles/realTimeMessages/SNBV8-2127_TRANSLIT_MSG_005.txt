@@ -3,7 +3,6 @@
     <Type>CDDSI_XMLObjectGraph</Type>
     <Sequence>CDDSI_ApplicationRequestProcessor</Sequence>
     <Data>
-        <![CDATA[
         <txn>
 <RunTimestamp>20250320110506</RunTimestamp>
 <SourceSystem>EXTERNAL_SYS</SourceSystem>
@@ -134,6 +133,6 @@ W10 6TZ</Address>
    <ToTimestamp></ToTimestamp>
  </ConnectedParty>
 </ConnectedParties>
-</txn>]]>
+</txn>
 </Data>
 </Message>

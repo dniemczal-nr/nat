@@ -2,7 +2,7 @@
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8_2282_SNB_V8_HistoricalWLMAlerts
-@SNBV8-2370_SNB_V8_HistoricalDataWLMAlertDetails
+@SNBV8-2370_SNB_V8_HistoricalDataWLMWatchPersonAndCustomerDetails
 
 Feature: SNBV8-2282 - Historical WLM Watch Person and Customer Details
 

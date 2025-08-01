@@ -25,7 +25,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'Unassigned')]")
+    @FindBy(xpath = "//label[normalize-space(text())='Unassigned']")
     private WebElement unassignedRadioButton;
 
     @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'Assigned')]")
@@ -559,7 +559,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
-        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+        String checkboxPath = "//a[.//span[normalize-space(.)=\"" + column + "\"]]//input[@type='checkbox']";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
@@ -588,12 +588,31 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectColumnToBeVisible(String column) {
         clickColumnIfNotSelectedOnPlusMinusDropdown(column);
-        String labelPath = "//div[text()=\"" + column + "\"]";
+        String labelPath = "//span[normalize-space(.)=\"" + column + "\"]";
         WebElement columnLabel = driver.findElement(By.xpath(labelPath));
         waits.waitForElementVisibility(columnLabel);
         if (utils.isElementPresent(processingField)) {
             waits.waitForElementInvisibility(processingField, 10);
         }
+    }
+
+    public void selectColumnToBeVisibleScrollToView(String column) throws InterruptedException {
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
+        waits.waitForSeconds("2");
+        String checkboxPath = "//a[.//span[normalize-space(.)=\"" + column + "\"]]";
+        WebElement columnOption = driver.findElement(By.xpath(checkboxPath));
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block:'center'});", columnOption);
+        WebElement checkbox = driver.findElement(By.xpath(checkboxPath));
+        waits.waitForElementVisibility(checkbox);
+        if (!checkbox.isSelected()) {
+            checkbox.click();
+        }
+        if (utils.isElementPresent(processingField)) {
+            waits.waitForElementInvisibility(processingField, 5);
+        }
+        WebElement background = driver.findElement(By.cssSelector(".DTTT_collection_background"));
+        background.click();
     }
 
     public void selectColumnToBeInvisible(String column) {
@@ -612,7 +631,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isColumnVisible(String column) {
-        String columnPath = "//div[text()=\"" + column + "\"]";
+        String columnPath = "//th[normalize-space(.)='" + column + "'] | //th/div[normalize-space(.)='" + column + "']";
         return utils.isElementPresent(By.xpath(columnPath));
     }
 

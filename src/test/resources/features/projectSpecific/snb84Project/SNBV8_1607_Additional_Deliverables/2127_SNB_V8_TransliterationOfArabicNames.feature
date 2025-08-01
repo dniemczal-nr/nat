@@ -22,6 +22,9 @@ Feature: SNBV8-2127 - Transliteration of all screening fields
       | admin | SNBV8-2127_TRANSLIT_MSG_004.txt |
       | admin | SNBV8-2127_TRANSLIT_MSG_005.txt |
       | admin | SNBV8-2127_TRANSLIT_MSG_006.txt |
+      | admin | SNBV8-2028_CUST_MSG_001.txt |
+      | admin | SNBV8-2028_CUST_MSG_002.txt |
+      | admin | SNBV8-2028_CUST_MSG_003.txt |
 
   Scenario Outline: Hit on Watchlist (Customer Name is on Watchlist, Arabic name is not on Watchlist)
     When I log into NetReveal as "<user>"

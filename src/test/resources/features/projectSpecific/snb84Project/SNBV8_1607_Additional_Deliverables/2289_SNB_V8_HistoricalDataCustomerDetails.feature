@@ -147,11 +147,11 @@ Feature: SNBV8-2282 - Historical Data on Customer Details screen
     And I see column: "Attached By" in section: "Attached Files"
     And I see column: "Comment" in section: "Attached Files"
     When I click table header with name "Customer ID" in section "Attached Files"
-    Then I see value: "TEST_JSAML_33" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_CustomerID" in section name: "Attached Files"
+    Then I see value: "<cust_id>" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_CustomerID" in section name: "Attached Files"
     When I click table header with name "Date" in section "Attached Files"
-    Then I see value: "06/06/2025" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_Date" in section name: "Attached Files"
+    Then I see value: "30/12/2016" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_Date" in section name: "Attached Files"
     When I click table header with name "Document Name" in section "Attached Files"
-    Then I see value: "SNBV8-2297 QA Testing.txt" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_DocName" in section name: "Attached Files"
+    Then I see value: "1.txt" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_DocName" in section name: "Attached Files"
     When I click table header with name "File Type" in section "Attached Files"
     Then I see value: "text/plain" in field: "cell_SNB_EIM_Cust_HistoricalData_Attachments_FileType" in section name: "Attached Files"
     When I click table header with name "Attached By" in section "Attached Files"
@@ -161,5 +161,5 @@ Feature: SNBV8-2282 - Historical Data on Customer Details screen
     Then I click on link in row: "1" in field "cell_SNB_EIM_Cust_HistoricalData_Attachments_DocName" in section id: "SNB_EIM_Cust_HistoricalData_Attachments"
 
     Examples:
-      | user  | cust_id       |
-      | admin | TEST_JSAML_33 |
+      | user  | cust_id    |
+      | admin | CUSTA10123 |
