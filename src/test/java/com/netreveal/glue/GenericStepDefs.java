@@ -5067,4 +5067,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id(fieldId)).sendKeys(randomText);
         iWaitForProcessingEnd();
     }
+
+    @Then("I assert that value in the element with id {string} equals: {string}")
+    public void assertValueInElementById(String id, String expectedValue) {
+        WebElement element = driver.findElement(By.id(id));
+        String actualValue = element.getAttribute("value");
+        assertEquals("Value in element with id '" + id + "' did not match expected.", expectedValue, actualValue);
+    }
 }
