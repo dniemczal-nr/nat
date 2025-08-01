@@ -258,6 +258,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.id(elementId));
         driver.findElement(By.id(elementId)).click();
         iWaitForProcessingEnd();
+        iWaitHereForSeconds("1");
     }
 
 
@@ -1036,6 +1037,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I do not see field: \"([^\"]*)\"$")
     public void iDoNotSeeFieldWithGivenName(String fieldName) throws Throwable {
         iDoNotSeeFieldWithGivenName(fieldName, "");
+        iWaitHereForSeconds("2");
     }
 
     @Then("^I do not see field with label: \"([^\"]*)\" in section: \"([^\"]*)\"$")
@@ -1078,6 +1080,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeValueInTextFieldWithLabel(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_FIELD_WITH_VALUE"),
                 fieldName, utils.getOrConvertValue(value));
+        waits.waitForElementVisibility(By.xpath(xpath));
+        iWaitForProcessingEnd();
+    }
+
+    @Then("^I see value: \"([^\"]*)\" in field with id: \"([^\"]*)\"$")
+    public void iSeeValueInFieldWithID(String value, String fieldId) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_FIELD_WITH_ID"),
+                fieldId, utils.getOrConvertValue(value));
         waits.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }
@@ -2620,4 +2630,5 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
         assertThat(utils.isElementPresent(xpath)).isTrue();
     }
+
 }

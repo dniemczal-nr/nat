@@ -78,6 +78,9 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
 
+    @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
+    private WebElement systemSourceDropDown;
+
     @FindBy(xpath = "//a[contains(@id,'MyAlertsLinkedTo')]")
     private WebElement linkedToSection;
 
@@ -333,6 +336,10 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                     case "Type/Sub-Type":
                         waits.waitForElementVisibility(typeSubTypeDropDown);
                         utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
+                        break;
+                    case "Source":
+                        waits.waitForElementVisibility(systemSourceDropDown);
+                        utils.chooseValueFromSelectDropdown(systemSourceDropDown, value);
                         break;
                     case "Alert ID":
                         value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
