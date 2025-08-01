@@ -20,7 +20,6 @@ Feature: Regression testing CDD
     Given I open NetReveal Environment
 
   @MetroBaseRegression_CDD_Action
-    @test2
   Scenario Outline: Confirmation that configuration is loaded correctly - Processing model
     When I log into NetReveal as "<user>"
     And I am on Main Menu
