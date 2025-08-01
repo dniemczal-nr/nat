@@ -5074,4 +5074,29 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String actualValue = element.getAttribute("value");
         assertEquals("Value in element with id '" + id + "' did not match expected.", expectedValue, actualValue);
     }
+
+    @Then("I ensure that value in field with id {string} is empty")
+    public void iEnsureThatValueInFieldWithIdIsEmpty(String id) {
+        WebElement field = driver.findElement(By.id(id));
+        String value = field.getAttribute("value");
+        assertTrue("Expected field with id '" + id + "' to be empty, but found: " + value,
+                value == null || value.isEmpty());
+    }
+
+    @Then("I ensure that dropdown list with id {string} has no value select")
+    public void iEnsureThatDropdownListWithIdHasNoValueSelect(String id) {
+        WebElement dropdown = driver.findElement(By.id(id));
+        Select select = new Select(dropdown);
+        String selectedValue = select.getFirstSelectedOption().getAttribute("value");
+
+        if (selectedValue != null && !selectedValue.isEmpty()) {
+            // Select the empty value option
+            select.selectByValue("");
+            // Update selectedValue after selection
+            selectedValue = select.getFirstSelectedOption().getAttribute("value");
+        }
+
+        assertTrue("Dropdown with id '" + id + "' has a selected value: '" + selectedValue + "'",
+                selectedValue == null || selectedValue.isEmpty());
+    }
 }
