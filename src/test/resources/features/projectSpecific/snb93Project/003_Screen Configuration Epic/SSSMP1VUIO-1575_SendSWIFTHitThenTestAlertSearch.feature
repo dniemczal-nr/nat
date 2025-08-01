@@ -3,6 +3,10 @@
 @Background
 @SSSMP1VUIO-1575
 
+@snb_apps_93
+@snb_apps_93_1.9.0
+@snb_apps_93_003
+
  Feature: SSSMP1VUIO-1575 SWIFT Message then make a search first on All Alerts, then on My Alerts
 
     Background:
