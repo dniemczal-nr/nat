@@ -5099,4 +5099,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertTrue("Dropdown with id '" + id + "' has a selected value: '" + selectedValue + "'",
                 selectedValue == null || selectedValue.isEmpty());
     }
+
+    @Then("^I enter remembered disclosure id into field with id \"([^\"]*)\"$")
+    public void enterRememberedDisclosureIdIntoFieldWithId(String fieldId) {
+        String disclosureId = scenarioDataContainer.getValue("disclosureID");
+        if (disclosureId == null) {
+            throw new IllegalStateException("No disclosureID found in scenarioDataContainer. Make sure it was set before this step.");
+        }
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
+        inputField.clear();
+        inputField.sendKeys(disclosureId);
+    }
 }
