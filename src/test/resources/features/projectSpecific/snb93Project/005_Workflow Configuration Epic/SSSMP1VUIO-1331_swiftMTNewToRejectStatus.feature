@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1331 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev2.ui.1.fs.caws.local -Dapplication.port=9080 -Dapplication.environment=snb_dev293
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1331 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080 -Dapplication.environment=snb_dev293
 
 @Background
 @SSSMP1VUIO-1331
@@ -6,26 +6,22 @@
 @snb_apps_93_1.9.0
 @snb_apps_93_003
 
+
 Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Background:
     Given I open NetReveal Environment
-
+    # there are already alerts in the correct domains
 
   Scenario Outline: SNB 1: Workflow for AML/SSU/Compliance New > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_SWIFTMessage.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
 
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-    #  | Unique Message Reference | #12#2#3#4#1331 |
-      | Date From                | 02/10/2023     |
-      | Active/Inactive          | Active         |
+
     And I filter results by "Type/Sub-Type" column with "Compliance" value
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -76,24 +72,19 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
     Examples:
       | users     | username | comment              | name            |
-      | gmorelli  | %Giulia% | Test SSSMP1VUIO-1331 | Giulia Morelli  |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |
 
 
 
   Scenario Outline: SNB 2: Workflow for AML/SSU/Compliance New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_SWIFTMessage.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
 
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-    #  | Unique Message Reference | #12#2#3#4#1331 |
-      | Date From                | 02/10/2023     |
-      | Active/Inactive          | Active         |
+
     And I filter results by "Type/Sub-Type" column with "Compliance" value
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -177,24 +168,19 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
     Examples:
       | users     | username | comment              | name            |
-      | gmorelli  | %Giulia% | Test SSSMP1VUIO-1331 | Giulia Morelli  |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |
 
 
 
   Scenario Outline: SNB 3: Workflow for AML/SSU/Compliance New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_SWIFTMessage.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
 
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-    #  | Unique Message Reference | #12#2#3#4#1331 |
-      | Date From                | 02/10/2023     |
-      | Active/Inactive          | Active         |
+
     And I filter results by "Type/Sub-Type" column with "Compliance" value
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -279,23 +265,17 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
     Examples:
       | users     | username | comment              | name            |
-      | gmorelli  | %Giulia% | Test SSSMP1VUIO-1331 | Giulia Morelli  |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |
 
 
   Scenario Outline: SNB 4: Workflow for Payment Operations New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_SWIFTMessage.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
-
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-    #  | Unique Message Reference | #12#2#3#4#1331 |
-      | Date From                | 02/10/2023     |
-      | Active/Inactive          | Active         |
+
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -346,23 +326,19 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
     Examples:
       | users     | username | comment              | name            |
-      | gmorelli  | %Giulia% | Test SSSMP1VUIO-1331 | Giulia Morelli  |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |
 
 
   Scenario Outline: SNB 5: Workflow for Payment Operations New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_SWIFTMessage.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+
     And I am on Main Menu
 
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-    #  | Unique Message Reference | #12#2#3#4#1331 |
-      | Date From                | 02/10/2023     |
-      | Active/Inactive          | Active         |
+
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -446,23 +422,18 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
     Examples:
       | users     | username | comment              | name            |
-      | gmorelli  | %Giulia% | Test SSSMP1VUIO-1331 | Giulia Morelli  |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |
 
 
   Scenario Outline: SNB 6: Workflow for Payment Operations New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_SWIFTMessage.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
 
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-    #  | Unique Message Reference | #12#2#3#4#1331 |
-      | Date From                | 02/10/2023     |
-      | Active/Inactive          | Active         |
+
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -547,23 +518,21 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
     Examples:
       | users     | username | comment              | name            |
-      | gmorelli  | %Giulia% | Test SSSMP1VUIO-1331 | Giulia Morelli  |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |
 
 
 
 
   Scenario Outline: SNB 7: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Compliance Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_SWIFTMessage.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+
     And I am on Main Menu
 
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-      | Unique Message Reference | #1#2#3#4#1331 |
+
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -647,6 +616,261 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
     Examples:
       | users     | username | comment              | name            |
-      | gmorelli  | %Giulia% | Test SSSMP1VUIO-1331 | Giulia Morelli  |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |
 
 
+  Scenario Outline: SNB 8: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected
+    When I log into NetReveal as "<users>"
+
+    And I am on Main Menu
+
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                    | value          |
+      | Alert ID                 | %W%            |
+
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Status" column with "New" value
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    #Assigning the alert New -> Under Investigation
+    And I select key action type: "Assign"
+    And I see following values in dropdown field
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Payment Operations Investigator Group | GROUP_ID            |
+    And I search and select for "<username>" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Assign" is present on Alert Audit Log page
+    Then I assert that following from status: "New" is present on Alert Audit Log page
+    Then I assert that following to status: "Under Investigation" is present on Alert Audit Log page
+    And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+
+    #Execute Request Escalation
+    When I hove over Key Actions button
+    And I select key action type: "Request Escalation"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see only following values in dropdown field
+      | VALUE                               | DROPDOWN FIELD NAME |
+      | Payment Operations Supervisor Group | GROUP_ID            |
+    And I search and select for "<username>" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Escalation Requested"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Request Escalation" is present on Alert Audit Log page
+    Then I assert that following from status: "Under Investigation" is present on Alert Audit Log page
+    Then I assert that following to status: "Escalation Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+
+    #Execute Escalate to Compliance
+    When I hove over Key Actions button
+    And I select key action type: "Escalate to Compliance"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see following values in dropdown field
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group         | GROUP_ID            |
+    And I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Compliance Confirmation"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Escalate to Compliance" is present on Alert Audit Log page
+    Then I assert that following from status: "Escalation Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
+    And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+
+    #Execute Compliance Request Information
+    When I hove over Key Actions button
+    And I select key action type: "Compliance Request Information"
+    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see only following values in dropdown field
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
+    And I search and select for "<username>" user in "Query Team Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Information Requested"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Compliance Request Information" is present on Alert Audit Log page
+    Then I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
+    Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
+
+
+     #Execute Information Received
+    When I hove over Key Actions button
+    And I select key action type: "Compliance Information Received"
+    And I add and save comment on the Reason and Comment page
+    And I see following values in dropdown field
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group         | GROUP_ID            |
+    And I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Compliance Confirmation"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Information Received" is present on Alert Audit Log page
+    Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
+
+    #Execute Compliance Request Reject
+    When I hove over Key Actions button
+    And I select key action type: "Compliance Request Reject"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "<username>" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Reject Requested"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Compliance Request Reject" is present on Alert Audit Log page
+    Then I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
+    Then I assert that following to status: "Reject Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
+
+    #Execute Reject
+    When I hove over Key Actions button
+    And I select key action type: "Reject"
+    And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I click radio button with label: "Stay on this alert"
+    And I click button with label: "Save"
+    #And I wait here for: "1" seconds
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Rejected"
+    And I navigate to "Alert Details" tab on TF Alert Details Page
+    Then I see value: "<name>" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Reject" is present on Alert Audit Log page
+    Then I assert that following from status: "Reject Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Rejected" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
+
+    Examples:
+      | users     | username | comment              | name            |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |
+
+
+  Scenario Outline: SNB 8: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested >  Compliance Confirmation (via Compliance No Response) > Reject Requested > Rejected
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                    | value          |
+      | Alert ID                 | %W%            |
+
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Status" column with "New" value
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    #Assigning the alert New -> Under Investigation
+    And I select key action type: "Assign"
+    And I see following values in dropdown field
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Payment Operations Investigator Group | GROUP_ID            |
+    And I search and select for "<username>" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Assign" is present on Alert Audit Log page
+    Then I assert that following from status: "New" is present on Alert Audit Log page
+    Then I assert that following to status: "Under Investigation" is present on Alert Audit Log page
+    And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+
+    #Execute Request Escalation
+    When I hove over Key Actions button
+    And I select key action type: "Request Escalation"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see only following values in dropdown field
+      | VALUE                               | DROPDOWN FIELD NAME |
+      | Payment Operations Supervisor Group | GROUP_ID            |
+    And I search and select for "<username>" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Escalation Requested"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Request Escalation" is present on Alert Audit Log page
+    Then I assert that following from status: "Under Investigation" is present on Alert Audit Log page
+    Then I assert that following to status: "Escalation Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+
+    #Execute Escalate to Compliance
+    When I hove over Key Actions button
+    And I select key action type: "Escalate to Compliance"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see following values in dropdown field
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group         | GROUP_ID            |
+    And I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Compliance Confirmation"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Escalate to Compliance" is present on Alert Audit Log page
+    Then I assert that following from status: "Escalation Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
+    And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+
+    #Execute Compliance Request Information
+    When I hove over Key Actions button
+    And I select key action type: "Compliance Request Information"
+    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see only following values in dropdown field
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
+    And I search and select for "<username>" user in "Query Team Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Information Requested"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Compliance Request Information" is present on Alert Audit Log page
+    Then I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
+    Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
+
+     #Execute No Response
+    When I hove over Key Actions button
+    And I select key action type: "Compliance No Response"
+    And I add and save comment on the Reason and Comment page
+    And I see following values in dropdown field
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group         | GROUP_ID            |
+    And I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Compliance Confirmation"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Compliance No Response" is present on Alert Audit Log page
+    Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
+
+    #Execute Compliance Request Reject
+    When I hove over Key Actions button
+    And I select key action type: "Compliance Request Reject"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "<username>" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Reject Requested"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Compliance Request Reject" is present on Alert Audit Log page
+    Then I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
+    Then I assert that following to status: "Reject Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
+
+    #Execute Reject
+    When I hove over Key Actions button
+    And I select key action type: "Reject"
+    And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I click radio button with label: "Stay on this alert"
+    And I click button with label: "Save"
+    #And I wait here for: "1" seconds
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Rejected"
+    And I navigate to "Alert Details" tab on TF Alert Details Page
+    Then I see value: "<name>" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Reject" is present on Alert Audit Log page
+    Then I assert that following from status: "Reject Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Rejected" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
+
+
+    Examples:
+      | users     | username | comment              | name            |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |
