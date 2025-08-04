@@ -9,7 +9,7 @@ Feature: [VMNRUPGRX-901] NCA Disclosure-DAML : NCA Failure- Re-Send - Submitted
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if Name field is  editable in Report Details Section of NCA Disclosure - non DAML
+  Scenario Outline: Check NCA Disclosure - Re-Send - Submitted is working correctly
     #Creating case and linking customer and account
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -28,9 +28,9 @@ Feature: [VMNRUPGRX-901] NCA Disclosure-DAML : NCA Failure- Re-Send - Submitted
     And I assert that I can see any button with the following XPath "//*[@id='cancel']"
     And I assert that I can see any button with the following XPath "//*[@id='VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually2']"
     And I assert that I can see any button with the following XPath "//*[@id='VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosure0']"
-    #And I should see message: "CFG-20009 - Workflow action completed."
+    And I should see message: "CFG-20009 - Workflow action completed."
     When I click button with label: "VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosure0"
-    #Then I should see message: "CFG-20009 - Workflow action completed."
+    Then I should see message: "CFG-20009 - Workflow action completed."
     When I enter remembered disclosure id into field with id "DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1"
     And I ensure that dropdown list with id "DISC_VM_SearchDisclosuresSearchDisclosures_1__STATUS_ID" has no value select
     And I click button with label: "Search"
