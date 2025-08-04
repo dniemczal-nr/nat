@@ -13,26 +13,23 @@ Feature: SNBV8-380 - WLM S&P Screen Changes - Search criteria section / Result s
 
   @SNBV8_380a
   Scenario: Changing field text name - section 4.3 Listing All Alerts / Watch List Manager
-    When I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I open section with text: "Linked To" if it is not opened
+    Then I see following fields in section
+      | FIELD LABEL | SECTION NAME |
+      | Subject CIF | Linked To    |
+    But I do not see field: "Subject ID"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    Then I see value: "Subject CIF" in field: "pairLeft captionspan_WLM_AlertsSearch_SubjectID"
-    But I do not see field: "Subject ID"
-    When I click element with label: "Select to hide or show columns"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_19"
-    Then I see value: "Customer CIF" in field: "DataTables_sort_wrapper"
+    When I add the "Customer CIF" column to the result section on all alerts if not visible
+    Then I see column: "Customer CIF" in section: "Matching Alerts"
     But I do not see field: "Customer ID"
     When I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I click element with label: "Select to hide or show columns"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_39"
-    Then I see value: "Customer CIF" in field: "DataTables_sort_wrapper"
+    When I add the "Subject CIF" column to the result section on all alerts if not visible
+    Then I see column: "Subject CIF" in section: "Matching Alerts"
     But I do not see field: "Subject ID"
-    And I wait here for: "5" seconds
-    #When I hove over element with title: "Other Details"
     When I click element by id: "popup_SNB_WLM_AlertsSearchResultsrow0__EIM_AlertMoreDetails__EIM_AlertListOtherDetails"
     Then I see value: "Main Customer CIF" in field: "pairLeft captionspan_EIM_AlertListOtherDetails_MainCustId"
 
@@ -40,6 +37,6 @@ Feature: SNBV8-380 - WLM S&P Screen Changes - Search criteria section / Result s
   Scenario: Changing field text name - section 4.3 Listing All Alerts / Generic
     When I click button with label: "Select View"
     And I click on link with text: "Generic"
-    And I click element by id: "EIM_SearchLinkedTo"
+    And I open section with text: "Linked To" if it is not opened
     Then I see value: "Main Customer CIF" in field: "pairLeft captionspan_EIM_SearchCustomerId"
     And I do not see field: "Main Customer Id"
