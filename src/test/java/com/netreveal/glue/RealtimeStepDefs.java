@@ -333,6 +333,10 @@ public class RealtimeStepDefs {
     @When("^I read the checks from the response file and confirm HIT for first <value> tags \"(.*)\"$")
     public void iReadTheChecksFromTheResponseFileAndConfirmHIT(String responseFile) {
         String xmlContent = FileReaderSupport.read(responseFile);
+
+        // Debug: print the file content
+        System.out.println("DEBUG: Content of response file [" + responseFile + "]:\n" + xmlContent);
+
         Pattern resultItemPattern = Pattern.compile("<resultItem.*?>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>", Pattern.DOTALL);
         Matcher matcher = resultItemPattern.matcher(xmlContent);
         boolean allCorrect = true;
@@ -426,7 +430,7 @@ public class RealtimeStepDefs {
 
     @When("^I remember the transaction ID from the response file \"([^\"]*)\"$")
     public void rememberTransactionId(String responseFile) {
-        transactionWorklistPage.getTransactionIdFromSecondValueTag(responseFile);
+        transactionWorklistPage.rememberTrxIdFromResponseFile(responseFile);
     }
 
     @When("^I search for the remembered transaction ID in the Message Id field$")
