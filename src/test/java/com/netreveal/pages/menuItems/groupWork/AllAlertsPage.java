@@ -115,6 +115,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'PEP_FLAG')]")
     private WebElement customerPepStatusDropDown;
 
+    @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
+    private WebElement sourceSystemDropDown;
+
     @FindBy(xpath = "//input[contains(@title,'Status')]")
     private WebElement statusFilterInput;
 
@@ -425,6 +428,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(customerPepStatusDropDown);
                         utils.chooseValueFromSelectDropdown(customerPepStatusDropDown, value);
                         break;
+                    case "Source":
+                        waits.waitForElementVisibility(sourceSystemDropDown);
+                        utils.chooseValueFromSelectDropdown(sourceSystemDropDown, value);
+                        break;
                     case "Assignment Status":
                         if (value.equalsIgnoreCase("unassigned")) {
                             unassignedRadioButton.click();
@@ -536,6 +543,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } else {
             logger.error("FAIL  {}", "There is no such view to choose");
         }
+        waitForProcessingToFinish();
     }
 
     public void fillSearchAlertIdField(String id) {
@@ -598,7 +606,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectColumnToBeVisibleScrollToView(String column) throws InterruptedException {
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
-        waits.waitForSeconds("2");
+        waits.waitForSeconds("1");
         String checkboxPath = "//a[.//span[normalize-space(.)=\"" + column + "\"]]";
         WebElement columnOption = driver.findElement(By.xpath(checkboxPath));
         ((JavascriptExecutor) driver).executeScript(
@@ -611,8 +619,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (utils.isElementPresent(processingField)) {
             waits.waitForElementInvisibility(processingField, 5);
         }
-        WebElement background = driver.findElement(By.cssSelector(".DTTT_collection_background"));
-        background.click();
     }
 
     public void selectColumnToBeInvisible(String column) {

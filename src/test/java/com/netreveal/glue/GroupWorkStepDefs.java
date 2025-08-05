@@ -127,6 +127,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.resetResultView();
     }
 
+    @When("I reset results to default view")
+    public void iResetResultViewOnDefault() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.resetResultView();
+    }
+
     @When("I reset result view on Case Details Page")
     public void iResetResultViewOnCaseDetailsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -2423,7 +2429,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.searchForUserToAssignTo(user);
     }
 
-    @When("I search and select for {string} user in {string} group on the Search EIM User Page")
+    @When("I search and select for \"(.*)\" user in \"(.*)\" group on the Search EIM User Page$")
     public void iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(String user, String group) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchForUserAndGroupToAssignTo(user, group);

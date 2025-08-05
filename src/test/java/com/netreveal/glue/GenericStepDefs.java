@@ -166,7 +166,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(title);
     }
 
-
     @When("^I enter value: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
     public void iEnterValueToTextField(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
@@ -258,8 +257,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.id(elementId));
         driver.findElement(By.id(elementId)).click();
         iWaitForProcessingEnd();
+        iWaitHereForSeconds("1");
     }
-
 
     @When("^I click on link with text: \"([^\"]*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
@@ -1036,6 +1035,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I do not see field: \"([^\"]*)\"$")
     public void iDoNotSeeFieldWithGivenName(String fieldName) throws Throwable {
         iDoNotSeeFieldWithGivenName(fieldName, "");
+        iWaitHereForSeconds("2");
     }
 
     @Then("^I do not see field with label: \"([^\"]*)\" in section: \"([^\"]*)\"$")
@@ -1078,6 +1078,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeValueInTextFieldWithLabel(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_FIELD_WITH_VALUE"),
                 fieldName, utils.getOrConvertValue(value));
+        waits.waitForElementVisibility(By.xpath(xpath));
+        iWaitForProcessingEnd();
+    }
+
+    @Then("^I see value: \"([^\"]*)\" in field with id: \"([^\"]*)\"$")
+    public void iSeeValueInFieldWithID(String value, String fieldId) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_FIELD_WITH_ID"),
+                fieldId, utils.getOrConvertValue(value));
         waits.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }
@@ -1389,7 +1397,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         for (WebElement currentRow : column.findElements(By.xpath("./../following-sibling::tr"))) {
             String text = currentRow.findElement(By.xpath(".//td[" + columnNo + "]")).getText();
             assertThat(text.trim()).isEmpty();
-
         }
     }
 
@@ -1619,7 +1626,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iEnterValueToTextField(searchText, utils.getLocatorPropValue("STATIC_FTS_SEARCH_FIELD"));
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
-
     }
 
     @Then("^I see column: \"([^\"]*)\" in section: \"([^\"]*)\"$")
@@ -1705,7 +1711,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 iSeeValueInDropdownListWithName(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
             } catch (StaleElementReferenceException ex) {
                 iSeeValueInDropdownListWithName(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
-
             }
         }
     }
@@ -1732,7 +1737,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             } catch (StaleElementReferenceException ex) {
                 iSeeValueInFieldInRowInSection(valueRow.get("VALUE"), valueRow.get("FIELD NAME"),
                         valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
-
             }
         }
     }
