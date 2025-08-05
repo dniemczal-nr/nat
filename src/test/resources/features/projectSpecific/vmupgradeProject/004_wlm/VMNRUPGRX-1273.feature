@@ -52,7 +52,7 @@ Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Dispr
       | user  |
       |test_lpe_inv         |
       |test_lpe_mgr         |
-      |test_lpe_risksymgr   |
+      |test_lpe_risksysmgr   |
       |test_lpe_fraudtech   |
       |test_lpe_supr        |
       |test_lpe_snrinv      |
