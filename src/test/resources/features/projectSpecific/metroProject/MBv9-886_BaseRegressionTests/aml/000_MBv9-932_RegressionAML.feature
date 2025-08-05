@@ -20,7 +20,9 @@ Feature: Regression testing AML
     And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
-    And I click on the Configuration in Production on AML Scenario Manager Page
+    And I wait here for: "5" seconds
+    Then I assert that Configuration in Status Entering Production is not present on AML Scenario Manager Page
+    When I click on the Configuration in Production on AML Scenario Manager Page
     Then I assert that error message is not displayed on AML Scenario Manager Page
     And I see page with title: "Configuration"
     And I logout

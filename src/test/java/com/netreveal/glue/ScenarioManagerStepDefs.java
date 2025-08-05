@@ -35,6 +35,21 @@ public class ScenarioManagerStepDefs {
         scenarioManagerAmlSuspiciousActivityPage.clickConfigurationInProduction();
     }
 
+    @Then("^I assert that Configuration in Status Entering Production is not present on AML Scenario Manager Page$")
+    public void iAssertThatConfigurationInStatusEnteringProductionIsNotPresentOnAmlScenarioManagerPage() {
+        scenarioManagerAmlSuspiciousActivityPage = ScenarioManagerAmlSuspiciousActivityPage
+                .initScenarioManagerAmlSuspiciousActivityPage();
+        assertThat(scenarioManagerAmlSuspiciousActivityPage.isConfigurationInStatusEnteringProductionPresent())
+                .isFalse();
+    }
+
+    @Then("^I assert that Configuration in Status Entering Production is not present on CDD Scenario Manager Page$")
+    public void iAssertThatConfigurationInStatusEnteringProductionIsNotPresentOnCddScenarioManagerPage() {
+        cddScenarioManagerPage = CddScenarioManagerPage.initCddScenarioManagerPage();
+        assertThat(cddScenarioManagerPage.isConfigurationInStatusEnteringProductionPresent())
+                .isFalse();
+    }
+
     @Then("^I assert that error message is not displayed on AML Scenario Manager Page$")
     public void iAssertThatErrorMessageIsNotDisplayedOnAmlScenarioManagerPage() {
         scenarioManagerAmlSuspiciousActivityPage = ScenarioManagerAmlSuspiciousActivityPage
