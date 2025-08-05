@@ -3,7 +3,6 @@
 @VMNRUPGRX-2479
 @ncadisclosures_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-2479] NCA Disclosures Step 5: Able to Navigate to Defence screen with no Report Type
 
