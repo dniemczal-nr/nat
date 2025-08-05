@@ -4,7 +4,6 @@
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-3115] - When entered 4000 characters in comment field, error message is displayed and entered details got cleared out
 
   Background:
