@@ -3,7 +3,6 @@
 @VMNRUPGRX-961
 @ncadisclosures_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-961] 7.Disclosure Search->7.1 Search for Disclosures
 
