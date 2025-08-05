@@ -293,6 +293,27 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         throw new AssertionError("No transaction ID found in the second <value> tag of any <resultItem> block.");
     }
 
+    public void rememberTrxIdFromResponseFile(String responseFile) {
+        String xmlContent = FileReaderSupport.read(responseFile);
+
+        // Debug: print the file content
+        System.out.println("DEBUG: Content of response file [" + responseFile + "]:\n" + xmlContent);
+
+        Pattern pattern = Pattern.compile(
+                "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
+                Pattern.DOTALL
+        );
+        Matcher matcher = pattern.matcher(xmlContent);
+
+        if (matcher.find()) {
+            String trxId = matcher.group(1).trim();
+            scenarioDataContainer.putValue("transactionId", trxId);
+            System.out.println("Transaction ID remembered: " + trxId);
+        } else {
+            throw new AssertionError("No trxId found after <key><![CDATA[trxId]]></key> in response file.");
+        }
+    }
+
     public void insertRememberedTransactionIdIntoMessageId() {
         String txnId = scenarioDataContainer.getValue("transactionId");
         if (txnId == null || txnId.isEmpty()) {
