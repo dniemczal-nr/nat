@@ -3,7 +3,6 @@
 @VMNRUPGRX-2490
 @ncadisclosures_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-2490] Disclosure >> Reporting Details & Reason >> Report Details - When unchecking Defence requested Check-box then Confirmation pop-up is not showing
 
@@ -84,7 +83,6 @@ Feature: [VMNRUPGRX-2490] Disclosure >> Reporting Details & Reason >> Report Det
       | checkbox_DISC_DefencePoCA__DISC_FundsToFraudLedger |
       | checkbox_DISC_DefencePoCA__DISC_FundsToOverseas    |
       | checkbox_DISC_DefencePoCA__DISC_UKNexusActivity    |
-
 
     Examples:
       | user  |
