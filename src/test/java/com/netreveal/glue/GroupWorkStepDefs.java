@@ -1,10 +1,12 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.menuItems.groupWork.*;
+import com.netreveal.pages.HistoricalAlertDetailsPage;
+import com.netreveal.pages.HistoricalCaseDetailsPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
-import com.netreveal.pages.menuItems.groupWork.QueryTeamAlertsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
@@ -23,10 +25,14 @@ import static com.google.common.truth.Truth.assertWithMessage;
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
+    private HistoricalAlertDetailsPage alertDetailsHistoricalPage;
+    private HistoricalCaseDetailsPage caseDetailsHistoricalPage;
     private AllAlertsPage allAlertsPage;
     private QueryTeamAlertsPage queryTeamAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
+    private AllScreeningBatchesPage allScreeningBatchesPagePage;
+    private AllDisclosuresPage allDisclosuresPage;
     private CaseDetailsPage caseDetailsPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
@@ -479,6 +485,18 @@ public class GroupWorkStepDefs {
     public void iAmOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.manualAlertDetailsClick();
+    }
+
+    @When("^I am on Historical Alert Details Page$")
+    public void iAmOnHistoricalAlertDetailsPage() {
+        alertDetailsHistoricalPage = HistoricalAlertDetailsPage.initHistoricalAlertDetailsPage();
+        alertDetailsHistoricalPage.alertAuditLogClick();
+    }
+
+    @When("^I am on Historical Case Details Page$")
+    public void iAmOnHistoricalCaseDetailsPage() {
+        caseDetailsHistoricalPage = HistoricalCaseDetailsPage.initHistoricalCaseDetailsPage();
+        caseDetailsHistoricalPage.caseAuditLogClick();
     }
 
     @When("I enter and remember comment on Action Comment Section on Alert Details Page")
@@ -2435,11 +2453,11 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstNotLockedCddAlert();
     }
 
-    @When("I select the first not locked Wlm Alert on the All Alerts Page")
+    /*@When("I select the first not locked Wlm Alert on the All Alerts Page")
     public void iSelectTheFirstNotLockedWlmAlertOnTheAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectFirstNotLockedCddAlert();
-    }
+    }*/
 
     @Then("I assert that first alert status is {string} on the All Alerts Page")
     public void iAssertThatFirstAlertStatusIsOnTheAllAlertsPage(String status) {
@@ -2465,4 +2483,56 @@ public class GroupWorkStepDefs {
                 alertDetailsManualPage.isKeyActionAbsentOrNotClickable(keyAction)
         ).isTrue();
     }
+
+    @When("^I am providing a search criteria in WLM view on All Alerts:$")
+    public void iAmProvidingASearchCriteriaInWlmViewOnAllAlerts(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeSearchView("Watch List Manager");
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+    }
+
+    @When("I select the first not locked Wlm Alert on the All Alerts Page")
+    public void iSelectTheFirstNotLockedWlmAlertOnTheAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstNotLockedWlmAlert();
+    }
+
+    @When("I fulfill PEP Type with {string} and click Save on WLM Action Comment Page")
+    public void iFulfillPEPTypeAndClickSaveOnWlmActionCommentPage(String pepTypeValue) {
+        alertDetailsManualPage.selectPepType(pepTypeValue);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @Then("I verify Subject Name: {string} on Screening Batches Page")
+    public void iVerifySubjectNameOnScreeningBatchesPage(String name) {
+        allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
+        allScreeningBatchesPagePage.verifySubject(name);
+    }
+
+    @Then("I verify number of alerts: {string} on Screening Batches Page")
+    public void iVerifyNumberOfAlertsOnScreeningBatchesPage(String number) {
+        allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
+        allScreeningBatchesPagePage.verifyNumberOfAlerts(number);
+    }
+
+    @Then("I verify Detection Check: {string} on Screening Batches Page")
+    public void iVerifyDetectionCheckOnScreeningBatchesPage(String detection) {
+        allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
+        allScreeningBatchesPagePage.verifyDetection(detection);
+    }
+
+    @Then("I assert that Batch Alert details have following data:")
+    public void iAssertThatBatchAlertDetailsHaveFollowingData(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setBatchAlertDetailsList(list);
+        allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
+        assertThat(allScreeningBatchesPagePage.checkBatchAlertDetailsFields(
+                simpleSupport.getBatchAlertDetails())).isTrue();
+    }
+
 }

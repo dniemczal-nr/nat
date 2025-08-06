@@ -195,6 +195,21 @@ public class SimpleSupport {
         }
     }
 
+    private BatchAlertDetails batchAlertDetails;
+
+    public BatchAlertDetails getBatchAlertDetails() {
+        return batchAlertDetails;
+    }
+
+    public void setBatchAlertDetailsList(List<Map<String, String>> list) {
+        batchAlertDetails = new BatchAlertDetails();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            batchAlertDetails.setValues(field, value);
+        }
+    }
+
     private AlertCheckEntry phantomAlertCheckEntry;
 
     public void setPhantomAlert(List<Map<String, String>> listOfFieldMaps) {

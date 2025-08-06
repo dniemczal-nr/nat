@@ -30,6 +30,10 @@ public class Waits extends BasePage<Waits> {
                 .until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
+    public void waitForElementPresence(By locator) {
+        new WebDriverWait(driver, 30).until(ExpectedConditions.presenceOfElementLocated(locator));
+    }
+
     public void waitForElementInvisibility(WebElement locator) {
         new WebDriverWait(driver, 30)
                 .until(ExpectedConditions.invisibilityOf(locator));

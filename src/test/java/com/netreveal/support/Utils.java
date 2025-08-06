@@ -937,4 +937,94 @@ public class Utils extends BasePage<Utils> {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", element);
     }
+
+    public WebElement getSectionByNameUseMap(String sectionName) {
+        Map<String, String> sectionMap = new HashMap<>();
+        sectionMap.put("Alert Details", "SNB_EIM_HistWLMAlertDetails_BatchAlertDetails");
+        sectionMap.put("Customer Details", "SNB_EIM_WLM_CustomerDetails_Generic");
+        sectionMap.put("Case Details", "SNB_EIM_HistoricalCaseDetails_Details");
+        // Add more: sectionMap.put("Other Section Name", "sectionDivIdHere");
+        String sectionId = sectionMap.get(sectionName);
+
+        if (sectionId == null) {
+            return null;
+        }
+        try {
+            return driver.findElement(By.id(sectionId));
+        } catch (NoSuchElementException ex) {
+            return null;
+        }
+    }
+
+    public void iSeeFieldLabeled(String fieldLabel, String sectionTitle) {
+        WebElement sectionContent = null;
+        try {
+            WebElement sectionDivider = driver.findElement(By.xpath(
+                    "//span[contains(@class, 'SectionDivider') and normalize-space(text())='" + sectionTitle + "']"
+            ));
+            WebElement dividerDiv = sectionDivider.findElement(By.xpath("./ancestor::div[contains(@class,'SectionDivider')][1]"));
+            WebElement anchor = dividerDiv.findElement(By.xpath(".//a[contains(@data-section-divider, '')]"));
+            String sectionId = anchor.getAttribute("data-section-divider");
+            if (sectionId == null || sectionId.isEmpty()) {
+                sectionId = anchor.getAttribute("id");
+            }
+            try {
+                sectionContent = driver.findElement(By.id(sectionId));
+            } catch (NoSuchElementException e) {
+                String[] parts = sectionId.split("__");
+                String guessId = sectionId;
+                if (parts.length > 1) {
+                    guessId = parts[parts.length - 1];
+                }
+                sectionContent = driver.findElement(By.id(guessId));
+            }
+        } catch (NoSuchElementException notSectionDivider) {
+            try {
+                WebElement tabLink = driver.findElement(By.xpath(
+                        "//ul//a[normalize-space(.)='" + sectionTitle + "']"
+                ));
+                String tabId = tabLink.getAttribute("id");
+                String sectionDivId = tabId.endsWith("tab") ? tabId.substring(0, tabId.length() - 3) : tabId;
+                String outerSectionId = "outerSection" + sectionDivId;
+                try {
+                    WebElement outerSection = driver.findElement(By.id(outerSectionId));
+                    sectionContent = outerSection.findElement(By.id(sectionDivId));
+                } catch (NoSuchElementException e) {
+                    sectionContent = driver.findElement(By.id(sectionDivId));
+                }
+            } catch (NoSuchElementException tabNotFound) {
+                throw new AssertionError("Section '" + sectionTitle + "' not found by SectionDivider or tab");
+            }
+        }
+        WebElement labelElem = null;
+        try {
+            labelElem = sectionContent.findElement(By.xpath(
+                    ".//label[normalize-space(text())='" + fieldLabel + "']"
+            ));
+            Assert.assertTrue(labelElem.isDisplayed(), "Label '" + fieldLabel + "' is not displayed in section '" + sectionTitle + "'");
+        } catch (NoSuchElementException ex) {
+            throw new AssertionError("Label '" + fieldLabel + "' not found in section '" + sectionTitle + "'");
+        }
+        boolean foundValueOrInput = false;
+        String forAttr = labelElem.getAttribute("for");
+        if (forAttr != null && !forAttr.isEmpty()) {
+            try {
+                WebElement inputInSection = sectionContent.findElement(By.id(forAttr));
+                foundValueOrInput = inputInSection.isDisplayed();
+            } catch (NoSuchElementException e) {
+                // Input not found by 'for' attribute; will try to find value elsewhere.
+            }
+        }
+        if (!foundValueOrInput) {
+            WebElement td = labelElem.findElement(By.xpath("./ancestor::td[1]"));
+            List<WebElement> possibleSpansAndInputs = td.findElements(By.xpath(".//span[contains(@class,'pairRight') or contains(@class,'fieldspan') or contains(@class,'ab-value') or contains(@class, 'ab-read-only')]"));
+            possibleSpansAndInputs.addAll(td.findElements(By.xpath(".//input")));
+            for (WebElement elem : possibleSpansAndInputs) {
+                if (elem.isDisplayed()) {
+                    foundValueOrInput = true;
+                }
+            }
+        }
+        Assert.assertTrue(foundValueOrInput, "Field '" + fieldLabel + "' (visible value or input) not found in section '" + sectionTitle + "'");
+    }
 }

@@ -181,6 +181,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@name, 'SOURCE_REF_ID')]")
     private WebElement linkedSubjectRefIdInput;
 
+    @FindBy(xpath = "//select[contains(@name, 'QA_FLAG')]")
+    private WebElement qaFlag;
+
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
 
@@ -268,6 +271,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlert;
 
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a[starts-with(normalize-space(text()),'W')])[1]")
+    private WebElement firstAlertStartingWithW;
+
     @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')]"
             + "[not(preceding-sibling::td[@class=' ROW_LOCK']/img)]//a)[1]")
     private WebElement firstNotLockedAlert;
@@ -317,7 +323,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@title, 'Select Generic View')]")
     private WebElement switchToGenericView;
 
-    @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
+    @FindBy(xpath = "//input[contains(@title, 'Created Between From')]")
     private WebElement createdBetweenFromInput;
 
     @FindBy(xpath = "//a[contains(text(), 'Assign to me')][1]")
@@ -395,6 +401,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         linkedSubjectRefIdInput.clear();
                         linkedSubjectRefIdInput.sendKeys(value);
                         break;
+                    case "QA Flag":
+                        waits.waitForElementVisibility(qaFlag);
+                        utils.chooseValueFromSelectDropdown(qaFlag, value);
+                        break;
                     /*case "Assignment Status":
                         if (value.equalsIgnoreCase("unassigned")) {
                             unassignedRadioButton.click();
@@ -430,6 +440,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
+                        break;
+                    case "Created Between/From":
+                        waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
+                        createdBetweenFromInput.clear();
+                        createdBetweenFromInput.sendKeys(value);
+                        createdBetweenFromInput.sendKeys(Keys.TAB);
                         break;
                     case "Active/Inactive":
                         waits.waitForElementVisibility(activeFlag);
@@ -1192,6 +1208,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
         waits.waitForElementToBeClickable(firstNotLockedAlert);
         firstNotLockedAlert.click();
+    }
+
+    public void selectFirstNotLockedWlmAlert() {
+        // the issue is seems to be click in the alert id before table sorting result are presented to check
+        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        driver.manage().timeouts().pageLoadTimeout(2, TimeUnit.SECONDS);
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
+
+        waits.waitForElementToBeClickable(firstAlert);
+        while (!utils.isElementPresent(firstAlertStartingWithW)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+        waits.waitForElementToBeClickable(firstAlertStartingWithW);
+        firstAlertStartingWithW.click();
     }
 
     public boolean assertThatFirstAlertStatus(String status) {

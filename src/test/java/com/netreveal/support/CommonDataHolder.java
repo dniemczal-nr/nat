@@ -27,6 +27,7 @@ public class CommonDataHolder {
     private HashSet<Orgunit> orgunits;
     private HashMap<String, String> parsedFields;
     private String currentAlertId;
+    private List<String> alertTypeCodeList;
 
     private CommonDataHolder() {
         customerId = "";
@@ -68,6 +69,15 @@ public class CommonDataHolder {
         this.customerId = customerId;
     }
 
+
+    public void setAlertTypeCodeList(List<String> alertTypeCodeList) {
+        this.alertTypeCodeList = alertTypeCodeList;
+    }
+
+    public List<String> getAlertTypeCodeList() {
+        return alertTypeCodeList;
+    }
+
     public String getOrgUnit() {
         return orgUnit;
     }
@@ -100,7 +110,11 @@ public class CommonDataHolder {
     }
 
     public void appendToCustomers(String customerRow) {
-        this.customers += customerRow;
+        if (this.customers.isEmpty()) {
+            this.customers = customerRow;
+        } else {
+            this.customers += "\n" + customerRow;
+        }
     }
 
     public String getAccounts() {
@@ -114,6 +128,10 @@ public class CommonDataHolder {
 
     public void setAccountId(String accountId) {
         this.accountId = accountId;
+    }
+
+    public String getAccountId() {
+        return this.accountId;
     }
 
     public String getCusAccLink() {
