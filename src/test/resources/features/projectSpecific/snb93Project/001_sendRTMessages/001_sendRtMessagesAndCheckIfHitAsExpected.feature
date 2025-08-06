@@ -14,7 +14,7 @@ Feature: 001 Send test messages from test-message.xml and check if HIT as expect
     And I clear the message queue "SNB.FROM.NETREVEAL.1"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
-    And I save the response to file "testFiles/MxMessages/sanity/messages/001sanitymxMessage.xml.out"
+    And I save the responses to file "testFiles/MxMessages/sanity/messages/001sanitymxMessage.xml.out"
     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/001sanitymxMessage.xml.out"
 
 
