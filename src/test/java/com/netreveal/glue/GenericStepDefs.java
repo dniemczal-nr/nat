@@ -5175,4 +5175,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         inputField.clear();
         inputField.sendKeys(disclosureId);
     }
+
+    @Then("I assert that value at {string} equals {string}")
+    public void assertValueAtXpathEquals(String xpath, String expectedValue) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String actualValue = element.getText().replace("\u00a0", " ").trim(); // convert non-breaking spaces too!
+        System.out.println("DEBUG: Value found at xpath '" + xpath + "': '" + actualValue + "'");
+        Assert.assertEquals(actualValue, expectedValue,
+                "Value at xpath [" + xpath + "] was [" + actualValue + "], but expected [" + expectedValue + "]");
+    }
 }
