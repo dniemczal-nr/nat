@@ -27,6 +27,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
       | Status          | New        |
 
     And I filter results by "Type/Sub-Type" column with "Compliance" value
+    And I filter results by "Data source" column with "SWIFT" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "10" seconds
 
@@ -97,6 +98,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
 
     And I filter results by "Type/Sub-Type" column with "Compliance" value
+    And I filter results by "Data source" column with "SWIFT" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
 
@@ -198,6 +200,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
 
     And I filter results by "Type/Sub-Type" column with "Compliance" value
+    And I filter results by "Data source" column with "SWIFT" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
 
@@ -299,6 +302,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Data source" column with "SWIFT" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
 
@@ -368,6 +372,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Data source" column with "SWIFT" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
 
@@ -469,6 +474,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Data source" column with "SWIFT" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
 
@@ -570,6 +576,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Data source" column with "SWIFT" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
 
@@ -670,6 +677,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Data source" column with "SWIFT" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
 
@@ -805,6 +813,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Data source" column with "SWIFT" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
 
