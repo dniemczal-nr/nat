@@ -3,7 +3,6 @@
 @VMNRUPGRX-890
 @ncadisclosures_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-890] 2 New NCA Disclosure ->2.5.2 Destination/Location
 
