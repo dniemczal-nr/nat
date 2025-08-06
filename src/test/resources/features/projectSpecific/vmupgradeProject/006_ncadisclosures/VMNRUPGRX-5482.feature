@@ -3,6 +3,7 @@
 @VMNRUPGRX-5482
 @ncadisclosures_regression
 @full_regression
+  @tz_testing
 
 Feature: [VMNRUPGRX-5482] - Disclosures: Move Disclosure into Disclosure Deleted status
 
@@ -55,6 +56,25 @@ Feature: [VMNRUPGRX-5482] - Disclosures: Move Disclosure into Disclosure Deleted
       | Performed By | VM LPE Investigator Test |
       | From Status  | Disclosure in progress   |
       | To Status    | Under Investigation      |
+    When I hove over element with title: "Documentary evidence associated with the case: files, notes, emails, and so on."
+    And I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsDFRM_btnContent_DisclosuresEIM_btnContent0"
+    And I remember value at "//*[@id='DISC_VM_CaseDiscContentrow0']/td[2]/span" and store it as "disclosureID"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I am searching for remembered disclosure on All Disclosures Page
+    And I click on element with XPath: "//a[span[normalize-space(text())='Audit Log']]"
+    And I enter current date value to text field with id: "DISC_AuditLogSearch__DISC_AuditLogsSearch_PerformedBetween__FROM"
+    And I click button with label: "Search"
+    And I get table with name "DISC_AuditLogSearchResults_listTable" and store in TABLE_CONTENT
+    Then I extract and verify the presence of values in the table
+      | field        | value                    |
+      | Action       | Delete Disclosure        |
+      | Performed By | VM LPE Investigator Test |
+      | From Status  | New                      |
+      | To Status    | Disclosure Deleted       |
+      | Reason       | Disclosure not required  |
+
+
 
     Examples:
       | user         |
