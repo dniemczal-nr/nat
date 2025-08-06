@@ -10,10 +10,13 @@
 Feature: 001 Send test messages from test-message.xml and check if HIT as expected
 
   Scenario Outline: A test to check if RT messages sent from file: "<file>" are properly processed to generate alerts
-    When I get Real Time messages file "<file>" from SVN and put it locally
-    And I send xml RT messages via REST API from file "<file>" and store Response Info
-    And I get and store RT messages data from file "<file>"
-    Then I assert that response to RT messages sent is as expected
+    When I prepare a raw WLM TF messages from SVN file "test-message.xml"
+    And I clear the message queue "SNB.FROM.NETREVEAL.1"
+    And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+    And I save the response to file "testFiles/MxMessages/sanity/messages/001sanitymxMessage.xml.out"
+    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/001sanitymxMessage.xml.out"
+
 
     Examples:
       | file             |

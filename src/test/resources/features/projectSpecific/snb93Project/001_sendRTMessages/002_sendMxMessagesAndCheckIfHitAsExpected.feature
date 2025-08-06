@@ -10,7 +10,6 @@ Feature: 00 Sanity - 10 - Verification of MX message processing in real-time
     Given I open NetReveal Environment
 
   Scenario: Sending an MX message using MQ, and checking the WLM response
-#    When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-739_Pain001.xml"
     When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-739_Pain001.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
