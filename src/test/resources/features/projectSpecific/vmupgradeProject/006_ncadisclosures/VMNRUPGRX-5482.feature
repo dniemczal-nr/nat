@@ -3,7 +3,6 @@
 @VMNRUPGRX-5482
 @ncadisclosures_regression
 @full_regression
-  @tz_testing
 
 Feature: [VMNRUPGRX-5482] - Disclosures: Move Disclosure into Disclosure Deleted status
 
