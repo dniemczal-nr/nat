@@ -16,7 +16,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 1: Workflow for AML/SSU/Compliance New > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
@@ -83,7 +83,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 2: Workflow for AML/SSU/Compliance New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
 
@@ -183,7 +183,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 3: Workflow for AML/SSU/Compliance New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
 
@@ -282,7 +282,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 4: Workflow for Payment Operations New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
 
@@ -347,7 +347,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 5: Workflow for Payment Operations New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
 
@@ -445,7 +445,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 6: Workflow for Payment Operations New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
 
@@ -546,7 +546,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 7: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Compliance Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
 
@@ -644,7 +644,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 8: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
 
@@ -775,7 +775,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 9: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested >  Compliance Confirmation (via Compliance No Response) > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
 
