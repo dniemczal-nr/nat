@@ -359,6 +359,12 @@ public class GroupWorkStepDefs {
         allCasesPage.selectFirstAvailableCase();
     }
 
+    @When("^I select the first non closed available case on All Cases Page$")
+    public void iSelectTheFirstNonClosedAvailableCaseOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectFirstNonClosedAvailableCase();
+    }
+
     @When("I wait here for unlocking first case on All Cases Page")
     public void iWaitHereForUnlockingFirstCaseOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
