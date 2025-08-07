@@ -21,6 +21,7 @@ Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >
       | Type/Sub-Type   | AML - Suspicious Activity |
       | Status          | Closed Suspicious         |
       | Alert Source    | SM                        |
+    And I wait here for: "5" seconds
     Then I see at least: "1" rows in All Alerts section
     When I select the first available alert on All Alerts Page
     And I click button with label: "AML__uReopenAlert(ClosedSusp)_v32"
@@ -42,6 +43,7 @@ Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >
       | Type/Sub-Type   | AML - Suspicious Activity |
       | Status          | Closed Non Suspicious     |
       | Alert Source    | SM                        |
+    And I wait here for: "5" seconds
     Then I see at least: "1" rows in All Alerts section
     When I select the first available alert on All Alerts Page
     And I click button with label: "AML__uReopenAlert(ClosedNonSusp)_v32"
