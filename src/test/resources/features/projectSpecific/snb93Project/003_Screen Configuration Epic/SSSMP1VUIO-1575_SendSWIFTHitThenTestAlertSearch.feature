@@ -12,6 +12,9 @@
 
    Background:
         Given I open NetReveal Environment
+        When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1575_SWIFTMessage.xml"
+        And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+        And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
 
 #
    Scenario Outline: Verify I can login and access to all alerts page, make a search, assign an alert, then search for it on My Alerts
