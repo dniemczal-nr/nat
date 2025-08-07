@@ -11,7 +11,7 @@ Feature: SSSMP1VUIO-1820 Receive a SWIFT Message then make a search first on All
 
   Background:
     Given I open NetReveal Environment
-    When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1820_SWIFTMessage.xml"
+    When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1820_SWIFTMessage.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
 
