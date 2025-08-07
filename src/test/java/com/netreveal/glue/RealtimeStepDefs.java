@@ -14,6 +14,7 @@ import javax.jms.JMSException;
 import javax.xml.parsers.ParserConfigurationException;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -45,6 +46,7 @@ public class RealtimeStepDefs {
     private String expectedCheck;
     private String transactionId;
     private final TransactionWorklistPage transactionWorklistPage;
+    private final List<String> responses = new ArrayList<>();
 
     public RealtimeStepDefs(TransactionWorklistPage transactionWorklistPage) {
         this.transactionWorklistPage = transactionWorklistPage;
@@ -269,8 +271,25 @@ public class RealtimeStepDefs {
         try {
             response = mqHandler.getLastMessageAndClearPrevious(outputQueue);
             System.out.println("Saved WLM TF response from queue [" + outputQueue + "]:\n" + response);
+            responses.add(response); // collect all responses
         } catch (JMSException e) {
             throw new AssertionError("Failed to get the last message from the queue: " + outputQueue);
+        }
+    }
+
+    @When("^I save the WLM TF responses on queue \"(.*)\"$")
+    public void iSaveTheWlmTfResponsesOnQueue(String queueName) {
+        outputQueue = queueName;
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
+        try {
+            List<String> allResponses = mqHandler.getAllMessages(outputQueue);
+            System.out.println("Total messages browsed from queue [" + outputQueue + "]: " + allResponses.size());
+            for (String resp : allResponses) {
+                System.out.println("Browsed WLM TF response from queue [" + outputQueue + "]:\n" + resp);
+                responses.add(resp);
+            }
+        } catch (JMSException e) {
+            throw new AssertionError("Failed to browse messages from the queue: " + outputQueue);
         }
     }
 
@@ -278,7 +297,16 @@ public class RealtimeStepDefs {
     public void iSaveTheResponseToFile(String arg0) {
         System.out.println("Saving response to file: " + arg0);
         System.out.println("Response content:\n" + response);
-        FileWriterSupport.write(arg0, response);
+        FileWriterSupport.write(arg0, response, false); // overwrite
+    }
+
+    @When("^I save the responses to file \"(.*)\"$")
+    public void iSaveTheResponsesToFile(String arg0) {
+        System.out.println("Saving response to file: " + arg0);
+        for (String resp : responses) {
+            System.out.println("Response content:\n" + resp);
+            FileWriterSupport.write(arg0, resp);
+        }
     }
 
     @When("^I save the response which can be empty to file \"(.*)\"$")

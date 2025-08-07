@@ -13,6 +13,7 @@
 
    Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
      When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1253_testMessage.xml"
+     And I clear the message queue "SNB.FROM.NETREVEAL.1"
      And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
      And I wait here for: "5" seconds
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"

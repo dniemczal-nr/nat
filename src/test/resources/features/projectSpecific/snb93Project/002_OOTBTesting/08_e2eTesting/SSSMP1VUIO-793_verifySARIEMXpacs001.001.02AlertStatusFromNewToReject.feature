@@ -14,6 +14,7 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
 
   Scenario: Prepare test message
     When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-793_head.001_testMessage.xml"
+    And I clear the message queue "SNB.FROM.NETREVEAL.1"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/sanity/messages/mxMessage793.xml.out"
