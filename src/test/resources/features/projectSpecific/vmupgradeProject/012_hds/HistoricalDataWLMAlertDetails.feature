@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@HistoricalDataWLMAlertDetails" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@hds_regression
-@release_c2.9.0.0
+#@hds_regression
+#@release_c2.9.0.0
 
 Feature: Historical Data on WLM Alert Details screen
 

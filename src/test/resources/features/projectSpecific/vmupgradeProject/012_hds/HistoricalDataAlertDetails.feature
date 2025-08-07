@@ -16,9 +16,9 @@ Feature: Historical Data on Alert Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Historical Data"
-    And I enter text: "CDD20150903006020" in column named: "Alert ID" in section name: "Alerts"
+    And I enter text: "A191000049032" in column named: "Alert ID" in section name: "Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Alerts"
-    Then I see element with id: "SNB_EIM_Cust_HistoricalData_Header"
+    Then I see element with id: "VMRO_EIM_Cust_HistoricalData_Header"
     Then I see tab with label: "Alert Details"
     Then I see tab with label: "Historical Alert Audit Log"
     Then I see tab with label: "Related Subjects"
@@ -27,8 +27,8 @@ Feature: Historical Data on Alert Details screen
     Then I see tab with label: "Notes"
 
     Examples:
-      | user  | cust_id    |
-      | admin | 4554214578 |
+      | user  | cust_id                       |
+      | admin | CBREF-CBCUSTEST-LIST-259-0109 |
 
   Scenario Outline: Check for Alert Details section on Historical Alert Data screen
     When I log into NetReveal as "<user>"
@@ -38,11 +38,11 @@ Feature: Historical Data on Alert Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Historical Data"
-    And I enter text: "CDD20150903006020" in column named: "Alert ID" in section name: "Alerts"
+    And I enter text: "A191000049032" in column named: "Alert ID" in section name: "Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Alerts"
     Then I see following values in fields
       | FIELD NAME       | VALUE                                                  |
-      | ALERT_IDENTIFIER | CDD20150903006020                                      |
+      | ALERT_IDENTIFIER | A191000049032                                      |
       | ALERT_STATUS     | New                                                    |
       | CREATED_ON       | 03/09/2015                                             |
       | ALERT_DATE       | 13/01/2013                                             |
@@ -51,8 +51,8 @@ Feature: Historical Data on Alert Details screen
       | DOMAIN_NAME      | NCB ODD                                                |
 
     Examples:
-      | user  | cust_id    |
-      | admin | 4554214578 |
+      | user  | cust_id                       |
+      | admin | CBREF-CBCUSTEST-LIST-259-0109 |
 
   Scenario Outline: Check for Related Subjects section on Historical Alert Data screen
     When I log into NetReveal as "<user>"
@@ -62,25 +62,23 @@ Feature: Historical Data on Alert Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Historical Data"
-    And I enter text: "CDD20150903006020" in column named: "Alert ID" in section name: "Alerts"
+    And I enter text: "A191000049032" in column named: "Alert ID" in section name: "Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Alerts"
     When I click on tab with label: "Related Subjects"
-    When I click link table header with name "Subject CIF" in table with id "SNB_EIM_HistoricalAlertDetails_RelatedSubjects_listTable"
-    Then I see value: "CUSTA10239" in field: "cell_SNB_EIM_HistAlertDetails_RelatedSubjects_ID" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_RelatedSubjects_listTable"
-    When I click link table header with name "Subject Name" in table with id "SNB_EIM_HistoricalAlertDetails_RelatedSubjects_listTable"
-    Then I see value: "RAMAK" in field: "cell_SNB_EIM_HistAlertDetails_RelatedSubjects_Name" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_RelatedSubjects_listTable"
-    When I click link table header with name "Category" in table with id "SNB_EIM_HistoricalAlertDetails_RelatedSubjects_listTable"
-    Then I see value: "Bank" in field: "cell_SNB_EIM_HistAlertDetails_RelatedSubjects_Category" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_RelatedSubjects_listTable"
-    When I click link table header with name "Subject Type" in table with id "SNB_EIM_HistoricalAlertDetails_RelatedSubjects_listTable"
-    Then I see value: "Customer" in field: "cell_SNB_EIM_HistAlertDetails_RelatedSubjects_SubjectType" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_RelatedSubjects_listTable"
-    When I click link table header with name "Linked As" in table with id "SNB_EIM_HistoricalAlertDetails_RelatedSubjects_listTable"
-    Then I see value: "Automatic" in field: "cell_SNB_EIM_HistAlertDetails_RelatedSubjects_LinkMethod" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_RelatedSubjects_listTable"
+    When I click link table header with name "Subject ID" in table with id "VMRO_Related_Subjects_Alerts_listTable"
+    Then I see value: "CBCUSTEST-LIST-259-0109CB" in field: "cell_VMRO_EIM_AlertingSubjects_ID_2" in row: "1" in section id: "VMRO_Related_Subjects_Alerts_listTable"
+    When I click link table header with name "Subject Name" in table with id "VMRO_Related_Subjects_Alerts_listTable"
+    Then I see value: "FLORIBERT NGABU" in field: "cell_VMRO_EIM_AlertingSubjects_Name_2" in row: "1" in section id: "VMRO_Related_Subjects_Alerts_listTable"
+    When I click link table header with name "Category" in table with id "VMRO_Related_Subjects_Alerts_listTable"
+    Then I see value: "RETAIL" in field: "cell_VMRO_EIM_AlertingSubjects_Category_2" in row: "1" in section id: "VMRO_Related_Subjects_Alerts_listTable"
+    When I click link table header with name "Type Of Subject" in table with id "VMRO_Related_Subjects_Alerts_listTable"
+    Then I see value: "Customer" in field: "cell_VMRO_EIM_SubjectsSummary_SubjectType_2" in row: "1" in section id: "VMRO_Related_Subjects_Alerts_listTable"
+    When I click link table header with name "Linked As" in table with id "VMRO_Related_Subjects_Alerts_listTable"
+    Then I see value: "Automatic" in field: "cell_VMRO_EIM_CustomerAlerts_LinkMethod_2" in row: "1" in section id: "VMRO_Related_Subjects_Alerts_listTable"
 
     Examples:
-      | user  | cust_id    |
-      | admin | 4554214578 |
-
-#Temporarly disabled due to lack of data on environment
+      | user  | cust_id                       |
+      | admin | CBREF-CBCUSTEST-LIST-259-0109 |
 
   Scenario Outline: Check for Attached Files section on Historical Alert Data screen
     When I log into NetReveal as "<user>"
@@ -90,22 +88,22 @@ Feature: Historical Data on Alert Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Historical Data"
-    And I enter text: "CDD20150903006020" in column named: "Alert ID" in section name: "Alerts"
+    And I enter text: "A20150619002691" in column named: "Alert ID" in section name: "Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Alerts"
-    When I click link table header with name "Date" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-    Then I see value: "16/07/2025" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_Date" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-    When I click link table header with name "Document Name" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-    Then I see value: "Upgrading EAR.txt" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_DocName" in row: "2" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-    When I click link table header with name "File Type" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-    Then I see value: "text/plain" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_FileType" in row: "2" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-    When I click link table header with name "Attached By" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-    Then I see value: "admin lastname" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_AttachedBy" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-#    When I click link table header with name "Comment" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-#    Then I see value: "TSETTESTTESTTESTSTTSET" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_Comment" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
+    When I click link table header with name "Date" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    Then I see value: "06/02/2018 13:05:46" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_Date" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    When I click link table header with name "Document Name" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    Then I see value: "ThirdDocAttach" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_DocName" in row: "2" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    When I click link table header with name "File Type" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    Then I see value: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_FileType" in row: "2" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    When I click link table header with name "Attached By" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    Then I see value: "Jurgen Schweiss" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_AttachedBy" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    When I click link table header with name "Comment" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    Then I see value: "test" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_Comment" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
 
     Examples:
-      | user  | cust_id    |
-      | admin | 4554214578 |
+      | user  | cust_id       |
+      | admin | YBCUST-000094 |
 
   Scenario Outline: Check for Transaction List section on Historical Alert Data screen
     When I log into NetReveal as "<user>"
@@ -115,31 +113,45 @@ Feature: Historical Data on Alert Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Historical Data"
-    And I enter text: "A1802004261" in column named: "Alert ID" in section name: "Alerts"
+    And I enter text: "A20150619002471" in column named: "Alert ID" in section name: "Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Alerts"
     When I click on tab with label: "Transaction List"
-    When I click link table header with name "Transaction ID" in table with id "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    Then I see value: "DNR04" in field: "cell_SNB_EIM_HistAlertDetails_TransList_TransactionSourceID" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    When I click link table header with name "Transaction Date" in table with id "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    Then I see value: "15/04/2016" in field: "cell_SNB_EIM_HistAlertDetails_TransList_TransactionDate" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    When I click link table header with name "Account Number" in table with id "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    Then I see value: "" in field: "cell_SNB_EIM_HistAlertDetails_TransList_Account" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    When I click link table header with name "Transaction Amount" in table with id "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    Then I see value: "SAR 25,000.10" in field: "cell_SNB_EIM_HistAlertDetails_TransList_TxnAmount" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    When I click link table header with name "Transaction Type" in table with id "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    Then I see value: "Cash & Cheque / Check" in field: "cell_SNB_EIM_HistAlertDetails_TransList_TxnType" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    When I click link table header with name "Originating Customer" in table with id "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    Then I see value: "" in field: "cell_SNB_EIM_HistAlertDetails_TransList_OrigCust" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    When I click link table header with name "Originating Bank" in table with id "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    Then I see value: "" in field: "cell_SNB_EIM_HistAlertDetails_TransList_OrigBank" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    When I click link table header with name "Beneficiary Customer" in table with id "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    Then I see value: "Benificiary Name" in field: "cell_SNB_EIM_HistAlertDetails_TransList_BenefCust" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    When I click link table header with name "Beneficiary Bank" in table with id "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
-    Then I see value: "" in field: "cell_SNB_EIM_HistAlertDetails_TransList_BenefBank" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_TransactionList_listTable"
+    When I click link table header with name "Transaction Id" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "CBTXN-NUM-179-20090109" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_TxnID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Transaction Date" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "06/01/2009 00:00:00" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_PostingDate" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Account Id" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "CBREF-ACCTEST-254-20090109" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_AccountID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Debit/Credit" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "D" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_CreditDebit" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Original Currency" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "RWF" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_Currency" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Base Currency" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "EUR" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_USDCurrency" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Original Amount" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "3,063.17" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_TxnAmount" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Base Amount" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "2,583.09" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_CCYTxnAmt" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Transaction Type" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "Policy" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_TxnType" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Originating Customer" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "ORIGINATOR TEST NAME" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_OrigCust" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Originating Bank" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: " " in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_OrigBank" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Beneficiary Customer" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "BENEFICIARY TEST NAME" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_BenefCust" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Beneficiary Bank" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: " " in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_BenefBank" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Payment Details" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "Lorem ipsum dolor sit amet." in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_PaymentDetails" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Customer Name" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "FLORIBERT NGABU" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_CustName" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Customer ID" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "CBCUSTEST-LIST-259-0109CB" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_CustID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
 
     Examples:
-      | user  | cust_id     |
-      | admin | DNR04CUSREF |
+      | user  | cust_id                       |
+      | admin | CBREF-CBCUSTEST-LIST-259-0109 |
 
   Scenario Outline: Check for Notes section on Historical Alert Data screen
     When I log into NetReveal as "<user>"
@@ -152,13 +164,13 @@ Feature: Historical Data on Alert Details screen
     And I enter text: "A1505002206" in column named: "Alert ID" in section name: "Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Alerts"
     When I click on tab with label: "Notes"
-    When I click link table header with name "Author" in table with id "SNB_EIM_HistoricalAlertDetails_Notes_listTable"
-    Then I see value: "admin lastname" in field: "cell_SNB_EIM_HistAlertDetails_Notes_Author" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_Notes_listTable"
-    When I click link table header with name "Author" in table with id "SNB_EIM_HistoricalAlertDetails_Notes_listTable"
-    Then I see value: "16/02/2016" in field: "cell_SNB_EIM_HistAlertDetails_Notes_CreationDate" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_Notes_listTable"
-    When I click link table header with name "Author" in table with id "SNB_EIM_HistoricalAlertDetails_Notes_listTable"
-    Then I see value: "New test by SR" in field: "cell_SNB_EIM_HistAlertDetails_Notes_Note" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_Notes_listTable"
+    When I click link table header with name "Author" in table with id "VMRO_EIM_View_AlertContentNotes_1_listTable"
+    Then I see value: "admin lastname" in field: "cell_VMRO_EIM_AlertNoteAuthor_1" in row: "1" in section id: "VMRO_EIM_View_AlertContentNotes_1_listTable"
+    When I click link table header with name "Date" in table with id "VMRO_EIM_View_AlertContentNotes_1_listTable"
+    Then I see value: "01/06/2016" in field: "cell_VMRO_EIM_AlertNoteCreationDate_1" in row: "1" in section id: "VMRO_EIM_View_AlertContentNotes_1_listTable"
+    When I click link table header with name "Note" in table with id "VMRO_EIM_View_AlertContentNotes_1_listTable"
+    Then I see value: "Test Note" in field: "cell_VMRO_EIM_AlertNote_1" in row: "1" in section id: "VMRO_EIM_View_AlertContentNotes_1_listTable"
 
     Examples:
-      | user  | cust_id    |
-      | admin | DNR03CUSREF |
+      | user  | cust_id                       |
+      | admin | CBREF-CBCUSTEST-LIST-259-0109 |

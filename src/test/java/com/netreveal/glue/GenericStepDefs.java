@@ -5254,6 +5254,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForSeconds("1");
     }
 
+    @When("^I click table header with name \"([^\"]*)\" in table with id \"([^\"]*)\"$")
+    public void iClickTableHeaderWithNameInTableWithId(String headerName, String tableId) throws InterruptedException {
+        WebElement table = driver.findElement(By.id(tableId));
+        List<WebElement> headers = table.findElements(By.xpath(".//th/div[contains(@class, 'DataTables_sort_wrapper')]"));
+        boolean found = false;
+        for (WebElement div : headers) {
+            String text = div.getText().trim();
+            if (text.equalsIgnoreCase(headerName.trim())) {
+                waits.waitForElementVisibility(div);
+                waits.waitForElementToBeClickableAndClick(div);
+                waits.waitForSeconds("1");
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            throw new NoSuchElementException(
+                    "No table header named '" + headerName + "' found in table with id '" + tableId + "'");
+        }
+    }
+
     @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in table id: \"([^\"]*)\"$")
     public void iSeeValueInColumnInRowInTable(String expectedValue, String headerName, String rowNumber, String tableId) throws Throwable {
         WebElement table = driver.findElement(By.id(tableId));
@@ -5296,6 +5317,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             waits.waitForSeconds("3");
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    @Then("^I see following values in fields$")
+    public void iSeeFollowingValuesInFields(List<Map<String, String>> valueList) {
+        for (Map<String, String> valueRow : valueList) {
+            String fieldName = valueRow.get("FIELD NAME");
+            String expectedValue = valueRow.get("VALUE");
+            Utils.assertVisibleFieldValueEquals(driver, fieldName, expectedValue);
         }
     }
 }
