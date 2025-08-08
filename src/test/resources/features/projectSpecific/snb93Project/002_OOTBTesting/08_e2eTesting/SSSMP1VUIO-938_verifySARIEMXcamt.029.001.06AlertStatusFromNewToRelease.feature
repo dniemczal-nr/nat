@@ -207,8 +207,8 @@ Feature: SSSMP1VUIO-983 SARIEMX camt.029.001.06 Alert (status from New-to-Releas
 
     And I wait here for: "5" seconds
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-    And I save the response to file "testFiles/MxMessages/796secondResponse.xml.out"
-    And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/796secondResponse.xml.out"
+    And I save the response to file "testFiles/MxMessages/938secondResponse.xml.out"
+    And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/938secondResponse.xml.out"
     Examples:
       | users | Action  | Comment          | AuditFromStatus   | AuditToStatus | Reason | Domain     |
       | admin | Release | Autotest Comment | Release Requested | Released      | Others | Compliance |
