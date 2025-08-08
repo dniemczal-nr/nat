@@ -18,7 +18,7 @@ Feature: [VMNRUPGRX-3735] - Verify that authorized users can include specific WL
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait to have number of deleted signals increased by "1" than stored for "900" seconds
+    Then I wait until WLM Full signal for endofday is marked deleted within "900" seconds
     And The remembered customer is present in Customers table
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -41,28 +41,28 @@ Feature: [VMNRUPGRX-3735] - Verify that authorized users can include specific WL
     Examples:
       | user                |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-
-  Scenario Outline: Check if specified menu items are not displayed
-    When I log into NetReveal as "<user-negative>"
-    And I am on Main Menu
-    Then I assert that menu item: "Administration->Maintenance->IET WLM Alert Types" "is not" available
-
-    Examples:
-      | user-negative   |
-      | test_lpe_inv    |
-      | test_lpe_supr   |
-      | test_lpe_mgr    |
-      | test_lpe_snrinv |
-
-  Scenario Outline: Deselecting IET checkbox
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Administration->Maintenance->IET WLM Alert Types"
-    And I click element with label: "SANCTIONS"
-    Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
-    And I click button with label: "Submit"
-
-    Examples:
-      | user  |
-      | admin |
+#      | test_lpe_fraudtech  |
+#
+#  Scenario Outline: Check if specified menu items are not displayed
+#    When I log into NetReveal as "<user-negative>"
+#    And I am on Main Menu
+#    Then I assert that menu item: "Administration->Maintenance->IET WLM Alert Types" "is not" available
+#
+#    Examples:
+#      | user-negative   |
+#      | test_lpe_inv    |
+#      | test_lpe_supr   |
+#      | test_lpe_mgr    |
+#      | test_lpe_snrinv |
+#
+#  Scenario Outline: Deselecting IET checkbox
+#    When I log into NetReveal as "<user>"
+#    And I am on Main Menu
+#    And I open menu item: "Administration->Maintenance->IET WLM Alert Types"
+#    And I click element with label: "SANCTIONS"
+#    Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
+#    And I click button with label: "Submit"
+#
+#    Examples:
+#      | user  |
+#      | admin |

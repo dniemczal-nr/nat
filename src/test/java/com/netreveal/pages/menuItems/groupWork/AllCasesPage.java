@@ -241,11 +241,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         // This XPath finds the first <a> in a CASE_NAME cell where:
         // - The row does NOT have "Closed" in the STATUS_RESOURCE_KEY column.
         // - There is NO img in the ROW_LOCK column.
-        String xpath = "((//tr[td[contains(@class,'CASE_NAME')] " +
-                "and td[contains(@class,'STATUS_RESOURCE_KEY')] " +
-                "and not(td[contains(@class,'STATUS_RESOURCE_KEY') and normalize-space(text())='Closed'])] " +
-                "[not(td[contains(@class,'ROW_LOCK')]/img)]" +
-                "]/td[contains(@class,'CASE_NAME')]/a)[1]";
+        String xpath = "((//tr[td[contains(@class,'CASE_NAME')] "
+                + "and td[contains(@class,'STATUS_RESOURCE_KEY')] "
+                + "and not(td[contains(@class,'STATUS_RESOURCE_KEY') and normalize-space(text())='Closed'])] "
+                + "[not(td[contains(@class,'ROW_LOCK')]/img)]"
+                + "]/td[contains(@class,'CASE_NAME')]/a)[1]";
         WebElement nonClosedCaseLink = driver.findElement(By.xpath(xpath));
         waits.waitForElementToBeClickableAndClick(nonClosedCaseLink);
     }
