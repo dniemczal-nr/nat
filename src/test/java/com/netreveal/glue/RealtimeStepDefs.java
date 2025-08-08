@@ -300,12 +300,23 @@ public class RealtimeStepDefs {
         FileWriterSupport.write(arg0, response, false); // overwrite
     }
 
+    @When("^I confirm the second response is null$")
+    public void iConfirmTheSecondResponseIsNull() {
+        if (response == null) {
+            System.out.println("Test passed: Response is null as expected.");
+        } else {
+            throw new AssertionError("Response is not null. Test failed.");
+        }
+    }
+
     @When("^I save the responses to file \"(.*)\"$")
     public void iSaveTheResponsesToFile(String arg0) {
         System.out.println("Saving response to file: " + arg0);
+        boolean append = false;
         for (String resp : responses) {
             System.out.println("Response content:\n" + resp);
-            FileWriterSupport.write(arg0, resp);
+            FileWriterSupport.write(arg0, resp, append);
+            append = true;
         }
     }
 
