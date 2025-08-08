@@ -5138,4 +5138,50 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String actualValue = element.getAttribute("value");
         assertEquals("Value in element with id '" + id + "' did not match expected.", expectedValue, actualValue);
     }
+
+    @Then("I ensure that value in field with id {string} is empty")
+    public void iEnsureThatValueInFieldWithIdIsEmpty(String id) {
+        WebElement field = driver.findElement(By.id(id));
+        String value = field.getAttribute("value");
+        assertTrue("Expected field with id '" + id + "' to be empty, but found: " + value,
+                value == null || value.isEmpty());
+    }
+
+    @Then("I ensure that dropdown list with id {string} has no value select")
+    public void iEnsureThatDropdownListWithIdHasNoValueSelect(String id) {
+        WebElement dropdown = driver.findElement(By.id(id));
+        Select select = new Select(dropdown);
+        String selectedValue = select.getFirstSelectedOption().getAttribute("value");
+
+        if (selectedValue != null && !selectedValue.isEmpty()) {
+            // Select the empty value option
+            select.selectByValue("");
+            // Update selectedValue after selection
+            selectedValue = select.getFirstSelectedOption().getAttribute("value");
+        }
+
+        assertTrue("Dropdown with id '" + id + "' has a selected value: '" + selectedValue + "'",
+                selectedValue == null || selectedValue.isEmpty());
+    }
+
+    @Then("^I enter remembered disclosure id into field with id \"([^\"]*)\"$")
+    public void enterRememberedDisclosureIdIntoFieldWithId(String fieldId) {
+        String disclosureId = scenarioDataContainer.getValue("disclosureID");
+        if (disclosureId == null) {
+            throw new IllegalStateException("No disclosureID found in scenarioDataContainer. Make sure it was set before this step.");
+        }
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
+        inputField.clear();
+        inputField.sendKeys(disclosureId);
+    }
+
+    @Then("I assert that value at {string} equals {string}")
+    public void assertValueAtXpathEquals(String xpath, String expectedValue) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String actualValue = element.getText().replace("\u00a0", " ").trim(); // convert non-breaking spaces too!
+        System.out.println("DEBUG: Value found at xpath '" + xpath + "': '" + actualValue + "'");
+        Assert.assertEquals(actualValue, expectedValue,
+                "Value at xpath [" + xpath + "] was [" + actualValue + "], but expected [" + expectedValue + "]");
+    }
 }
