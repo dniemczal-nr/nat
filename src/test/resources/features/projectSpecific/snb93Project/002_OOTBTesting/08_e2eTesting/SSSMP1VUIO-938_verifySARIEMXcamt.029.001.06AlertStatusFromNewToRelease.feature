@@ -33,7 +33,7 @@ Feature: SSSMP1VUIO-938 SARIEMX camt.029.001.06 Alert (status from New-to-Releas
       | Data Source     | SarieMX                                                           |
       | Type/Sub-Type   | Payment Operations                                                |
       | Detection Check | other_field_values against Worldcheck Sanctions SARIE List (Name) |
-    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO-983%" value
+    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO-938%" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Check the Parsed Field section
     And I click element by id: "WLM_SwiftMessageInfo_EimInt_GTtab"
