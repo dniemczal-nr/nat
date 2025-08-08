@@ -2,7 +2,7 @@
 
  @Background
  @snb_apps_93
- @snb_apps_93_1.8.0
+ @snb_apps_93_1.9.0
  @SSSMP1VUIO-1405
  @snb_apps_93_005
 
@@ -25,7 +25,7 @@
      And I am on Main Menu
      And I open menu item: "Group Work->All Alerts"
      And I clear the message queue "SNB.FROM.NETREVEAL.1"
-#    And I change search view to "Watch List Manager" on All Alerts Page
+
      And I am providing and submitting a search criteria in WLM view on All Alerts:
        | field                    | value              |
        | Alert ID                 | W%                 |
@@ -70,7 +70,7 @@
      When I log into NetReveal as "<users>"
      And I am on Main Menu
      And I open menu item: "Group Work->All Alerts"
-#    And I change search view to "Watch List Manager" on All Alerts Page
+
      And I am providing and submitting a search criteria in WLM view on All Alerts:
        | field                    | value              |
        | Alert ID                 | W%                 |
