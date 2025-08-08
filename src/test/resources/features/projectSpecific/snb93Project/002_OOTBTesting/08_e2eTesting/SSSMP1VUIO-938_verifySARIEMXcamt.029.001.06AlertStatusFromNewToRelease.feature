@@ -7,18 +7,18 @@
 @snb_apps_93_002
 @snb_apps_93_mqe2e
 
-Feature: SSSMP1VUIO-983 SARIEMX camt.029.001.06 Alert (status from New-to-Release)
+Feature: SSSMP1VUIO-938 SARIEMX camt.029.001.06 Alert (status from New-to-Release)
 
   Background:
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
-    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-983_camt.029_testMessage.xml"
+    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-938_camt.029_testMessage.xml"
     And I clear the message queue "SNB.FROM.NETREVEAL.1"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-    And I save the response to file ""testFiles/MxMessages/sanity/messages/983mxMessage.xml.out"
-    And I read the checks from the response file and confirm HIT for first <value> tags ""testFiles/MxMessages/sanity/messages/983mxMessage.xml.out"
+    And I save the response to file ""testFiles/MxMessages/sanity/messages/938mxMessage.xml.out"
+    And I read the checks from the response file and confirm HIT for first <value> tags ""testFiles/MxMessages/sanity/messages/938mxMessage.xml.out"
 
 
   Scenario Outline: Test Alert from Hit New to Releaseed
