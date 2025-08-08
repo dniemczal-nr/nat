@@ -1631,4 +1631,10 @@ public class BackOfficeStepDefs {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         associatedPartiesPage.fillTheAssociatedPartyPopUp(type);
     }
+
+    @When("I select first available Customer on Customer Details Page")
+    public void iSelectFirstAvailableCustomerOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.selectFirstAvailableCustomer();
+    }
 }

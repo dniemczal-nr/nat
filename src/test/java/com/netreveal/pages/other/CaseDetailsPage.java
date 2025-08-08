@@ -963,6 +963,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getFirstAvailableCustomerName() {
+        waits.waitForElementVisibility(firstAvailableToSelectCustomerName,10);
         String firstCustomerName = firstAvailableToSelectCustomerName.getText();
         String customerName = firstCustomerName.substring(7);
         scenarioDataContainer.putValue("customerName", customerName);

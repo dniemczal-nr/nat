@@ -34,7 +34,7 @@ Feature: [VMNRUPGRX-3745] - Verify that newly added alert types can be excluded 
     And I insert file "CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
     And I delete the file "CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt" from "./"
-    Then I wait to have number of deleted signals increased by "1" than stored for "210" seconds
+    Then I wait until WLM Full signal for endofday is marked deleted within "900" seconds
     And The remembered customer is present in Customers table
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"

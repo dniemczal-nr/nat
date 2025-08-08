@@ -3,7 +3,6 @@
 @VMNRUPGRX-1745
 @aml_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >> Reopen >> In Reason drop-down LOV’s are missing
 
@@ -14,6 +13,7 @@ Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                     |
       | Date From       | 01/01/2000                |
@@ -21,6 +21,7 @@ Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >
       | Type/Sub-Type   | AML - Suspicious Activity |
       | Status          | Closed Suspicious         |
       | Alert Source    | SM                        |
+    And I wait here for: "5" seconds
     Then I see at least: "1" rows in All Alerts section
     When I select the first available alert on All Alerts Page
     And I click button with label: "AML__uReopenAlert(ClosedSusp)_v32"
@@ -42,6 +43,7 @@ Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >
       | Type/Sub-Type   | AML - Suspicious Activity |
       | Status          | Closed Non Suspicious     |
       | Alert Source    | SM                        |
+    And I wait here for: "5" seconds
     Then I see at least: "1" rows in All Alerts section
     When I select the first available alert on All Alerts Page
     And I click button with label: "AML__uReopenAlert(ClosedNonSusp)_v32"
@@ -54,8 +56,6 @@ Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >
     And I click button with label: "Save"
     Then I should see message: "CFG-20009 - Workflow action completed."
     And I assert that Alert status is "Triage"
-
-
 
     Examples:
       | user  |

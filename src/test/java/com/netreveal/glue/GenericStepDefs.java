@@ -3014,11 +3014,29 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
 
         List<WebElement> headerCells = tableElement.findElements(By.xpath(".//thead/tr/th"));
-        List<String> actualHeaders = headerCells.stream().map(WebElement::getText).collect(Collectors.toList());
+        List<String> actualHeaders = new ArrayList<>();
+
+        for (WebElement th : headerCells) {
+            try {
+                // If there's an <a> in the th, extract its first text node only
+                WebElement aElement = th.findElement(By.tagName("a"));
+                String header = (String) ((JavascriptExecutor) ((WrapsDriver)th).getWrappedDriver())
+                        .executeScript("return arguments[0].childNodes[0].textContent.trim();", aElement);
+                header = header.trim().replaceAll("\\s+", " "); // normalize whitespace
+                actualHeaders.add(header);
+            } catch (NoSuchElementException e) {
+                // No <a> found, fallback to basic text
+                String header = th.getText().trim().replaceAll("\\s+", " ");
+                actualHeaders.add(header);
+            }
+        }
+
+        // DEBUG: See what you actually extracted
+        System.out.println("Headers found: " + actualHeaders);
 
         List<String> expectedColumns = columnsTable.asList(String.class);
         for (String expectedColumn : expectedColumns) {
-            if (!actualHeaders.contains(expectedColumn)) {
+            if (!actualHeaders.contains(expectedColumn.trim())) {
                 throw new AssertionError("Expected column not found in table headers: " + expectedColumn);
             }
         }
@@ -3590,6 +3608,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         inputField.sendKeys(customerId);
     }
 
+    @When("^I enter remembered account id value into field with id \"([^\"]*)\"$")
+    public void enterRememberedAccountIdValueIntoFieldWithId(String fieldId) {
+        // Retrieve the accountId from CommonDataHolder (singleton)
+        String accountId = CommonDataHolder.getInstance().getAccountId();
+        if (accountId == null) {
+            throw new IllegalStateException("No accountId found in CommonDataHolder. Make sure it was set before this step.");
+        }
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
+        inputField.clear();
+        inputField.sendKeys(accountId);
+    }
+
     @When("^I enter date value with offset ([-+]?\\d+) days to text field with id: \"([^\"]*)\"$")
     public void iEnterDateValueWithOffsetToTextFieldWithId(int dayOffset, String fieldId) throws Throwable {
         waits.waitForElementVisibility(By.id(fieldId));
@@ -3939,7 +3970,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @When("^I select date \"(\\d+)\" days from now for field: \"([^\"]*)\"$")
+    @When("^I select date \"(-?\\d+)\" days from now for field: \"([^\"]*)\"$")
     public void selectDateNDaysFromNowForField(int daysFromNow, String fieldId) throws Throwable {
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         LocalDate target = LocalDate.now().plusDays(daysFromNow);
@@ -4105,5 +4136,1052 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String alertId = alertIdLink.getText();
         scenarioDataContainer.putValue("alertId", alertId);
         System.out.println("Remembered alertId: " + alertId);
+    }
+
+    @When("I remember value at {string} and store it as {string}")
+    public void iRememberValueAtAndStoreItAs(String xpath, String variableName) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String value = element.getAttribute("value");
+        if (value == null) {
+            value = element.getText();
+        }
+        scenarioDataContainer.putValue(variableName, value);
+        System.out.println("Stored value from [" + xpath + "] as [" + variableName + "]: " + value);
+    }
+
+    @When("I put value from {string} into field at {string}")
+    public void iPutValueFromVariableIntoFieldAtXpath(String variableName, String xpath) {
+        String value = scenarioDataContainer.getValue(variableName);
+        WebElement field = driver.findElement(By.xpath(xpath));
+        field.clear(); // Helps ensure old value is removed (optional, but good practice)
+        field.sendKeys(value);
+        System.out.println("Set field at [" + xpath + "] with value from [" + variableName + "]: " + value);
+    }
+
+    @When("I get balance value from {string} and store it as {string}")
+    public void iGetBalanceValueFromAndStoreItAs(String xpath, String variableName) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String balanceText = element.getText();
+        // Remove everything except digits, dot, minus (strip thousands separator)
+        String numericValue = balanceText.replaceAll("[^0-9.-]", "");
+        scenarioDataContainer.putValue(variableName, numericValue);
+    }
+
+    @Then("I assert that {string} equals {string}")
+    public void iAssertThatEquals(String variableName1, String variableName2) {
+        Object value1 = scenarioDataContainer.getValue(variableName1);
+        Object value2 = scenarioDataContainer.getValue(variableName2);
+        org.junit.Assert.assertEquals(
+                "Values for variables [" + variableName1 + "] and [" + variableName2 + "] do not match.",
+                value1, value2
+        );
+    }
+
+    @Then("I assert that {string} does not equal {string}")
+    public void iAssertThatNotEquals(String variableName1, String variableName2) {
+        Object value1 = scenarioDataContainer.getValue(variableName1);
+        Object value2 = scenarioDataContainer.getValue(variableName2);
+
+        org.junit.Assert.assertNotEquals(
+                "Values for variables [" + variableName1 + "] and [" + variableName2 + "] should NOT match.",
+                value1, value2
+        );
+    }
+
+    @Then("^I assert that in field with xpath \"([^\"]*)\" I can see current timestamp day and month and year and hour$")
+    public void iAssertCurrentTimestampInFieldWithXpath(String fieldXpath) {
+        // Set desired TimeZone: Change "UTC" to your app's timezone if needed
+        TimeZone appTimeZone = TimeZone.getTimeZone("UTC");
+
+        final java.util.Date now = new java.util.Date();
+        final java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy HH");
+        sdf.setTimeZone(appTimeZone);
+
+        final String expectedCurrent = sdf.format(now);
+
+
+        java.util.Calendar calPrev = java.util.Calendar.getInstance();
+        calPrev.setTime(now);
+        calPrev.add(java.util.Calendar.HOUR_OF_DAY, -1);
+        sdf.setTimeZone(appTimeZone);
+        final String expectedPrevious = sdf.format(calPrev.getTime());
+
+
+        java.util.Calendar calNext = java.util.Calendar.getInstance();
+        calNext.setTime(now);
+        calNext.add(java.util.Calendar.HOUR_OF_DAY, 1);
+        sdf.setTimeZone(appTimeZone);
+        final String expectedNext = sdf.format(calNext.getTime());
+
+        waits.waitForElementVisibility(By.xpath(fieldXpath));
+        WebElement field = driver.findElement(By.xpath(fieldXpath));
+        String fieldValue = field.getAttribute("value");
+        if (fieldValue == null || fieldValue.isEmpty()) {
+            fieldValue = field.getText();
+        }
+
+        System.out.println("Expected Previous: " + expectedPrevious);
+        System.out.println("Expected Current : " + expectedCurrent);
+        System.out.println("Expected Next    : " + expectedNext);
+        System.out.println("Field Value      : " + fieldValue);
+
+        boolean matches = fieldValue.contains(expectedCurrent)
+                || fieldValue.contains(expectedPrevious)
+                || fieldValue.contains(expectedNext);
+        assertTrue(
+                "Field value does not contain current, previous or next date and hour. Expected to find: "
+                        + expectedCurrent + " or " + expectedPrevious + " or " + expectedNext + " in: " + fieldValue,
+                matches
+        );
+    }
+
+    @Then("^I assert that in field with xpath \"([^\"]*)\" I do not see current timestamp day and month and year and hour$")
+    public void iAssertCurrentTimestampNotInFieldWithXpath(String fieldXpath) {
+        final java.util.Date now = new java.util.Date();
+        final java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy HH");
+        final String expectedCurrent = sdf.format(now);
+
+        // Also check previous hour
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        cal.setTime(now);
+        cal.add(java.util.Calendar.HOUR_OF_DAY, -1);
+        final String expectedPrevious = sdf.format(cal.getTime());
+
+        waits.waitForElementVisibility(By.xpath(fieldXpath));
+        WebElement field = driver.findElement(By.xpath(fieldXpath));
+        String fieldValue = field.getAttribute("value");
+        if (fieldValue == null || fieldValue.isEmpty()) {
+            fieldValue = field.getText();
+        }
+
+        boolean matches = fieldValue.contains(expectedCurrent) || fieldValue.contains(expectedPrevious);
+        assertFalse(
+                "Field value should NOT contain current or previous date and hour. Found: "
+                        + expectedCurrent + " or " + expectedPrevious + " in: " + fieldValue,
+                matches
+        );
+    }
+
+    @Then("I assert that I cannot see any element with the specific defined texts")
+    public void iAssertThatICannotSeeAnyElementWithSpecificDefinedText(DataTable dataTable) {
+        List<String> texts = dataTable.asList();
+        for (String text : texts) {
+            By xpath = By.xpath("//*[text()='" + text + "']");
+            assertThat(utils.isElementPresent(xpath)).isFalse();
+        }
+    }
+
+    public void ensureLockedEntitiesDirectoryExists() {
+        File dir = new File("target/lockedEntities_TestNG-PoolService-0");
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+    }
+
+    public static File findLatestDownloadedFile(String downloadDir, String baseName, String extension) {
+        File dir = new File(downloadDir);
+        File[] matchingFiles = dir.listFiles((dir1, name) -> {
+            // For case-insensitive, use regex with (?i)
+            String exactPattern = "(?i)^" + Pattern.quote(baseName + extension) + "$";
+            String numberedPattern = "(?i)^" + Pattern.quote(baseName) + " \\(\\d+\\)" + Pattern.quote(extension) + "$";
+            return Pattern.matches(exactPattern, name) || Pattern.matches(numberedPattern, name);
+        });
+        if (matchingFiles == null || matchingFiles.length == 0) {
+            return null;
+        }
+        File latestFile = matchingFiles[0];
+        for (File file : matchingFiles) {
+            if (file.lastModified() > latestFile.lastModified()) {
+                latestFile = file;
+            }
+        }
+        return latestFile;
+    }
+
+    @Then("^I assert the exported \"([^\"]+)\" file must contain headers$")
+    public void iAssertTheExportedFileMustContainHeaders(String csvFileName, DataTable dataTable) throws Exception {
+        String downloadDir = System.getProperty("user.home") + "/Downloads";
+        String rawName = csvFileName;
+
+        String baseName;
+        String extension;
+        int dotIdx = rawName.lastIndexOf('.');
+        if (dotIdx == -1) {
+            baseName = rawName;
+            extension = "";
+        } else {
+            baseName = rawName.substring(0, dotIdx);
+            extension = rawName.substring(dotIdx); // includes the "."
+        }
+
+        File csvFile = findLatestDownloadedFile(downloadDir, baseName, extension);
+
+        // Wait up to 10 seconds for file to appear
+        int attempts = 0;
+        while ((csvFile == null || !csvFile.exists()) && attempts < 10) {
+            Thread.sleep(1000);
+            csvFile = findLatestDownloadedFile(downloadDir, baseName, extension);
+            attempts++;
+        }
+        assertTrue(
+                "Exported CSV not found: " + rawName + " (in folder: " + downloadDir + ")",
+                csvFile != null && csvFile.exists()
+        );
+
+        // Read the header line
+        String headerLine = null;
+        try (BufferedReader reader = new BufferedReader(new FileReader(csvFile))) {
+            headerLine = reader.readLine();
+        }
+        assertNotNull("No header found in CSV: " + csvFile.getAbsolutePath(), headerLine);
+
+        // Detect delimiter (comma or semicolon)
+        String delimiter;
+        if (headerLine.contains(";")) {
+            delimiter = ";";
+        } else {
+            delimiter = ",";
+        }
+
+        List<String> actualHeaders = new ArrayList<>();
+        for (String h : headerLine.split(delimiter)) {
+            actualHeaders.add(h.trim());
+        }
+
+        List<String> expectedHeaders = dataTable.asList();
+        for (String expectedHeader : expectedHeaders) {
+            boolean found = false;
+            for (String h : actualHeaders) {
+                if (h.equalsIgnoreCase(expectedHeader.trim())) {
+                    found = true;
+                    break;
+                }
+            }
+            assertTrue(
+                    "Header missing in CSV: " + expectedHeader + " (headers found: " + actualHeaders + ")",
+                    found
+            );
+        }
+    }
+
+    @Given("^I verify the locked entities directory exists$")
+    public void theLockedEntitiesDirectoryExists() {
+        ensureLockedEntitiesDirectoryExists();
+    }
+
+    @When("I ensure the checkbox labeled {string} is selected via label")
+    public void ensureCheckboxSelectedByLabelClick(String label) {
+        String labelXpath = "//a[span[normalize-space(.)='" + label + "']]";
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+
+        int attempts = 0;
+        while (attempts < 2) { // Try up to 2 times in case of StaleElementReferenceException
+            try {
+                // Always re-find the label and checkbox elements
+                WebElement labelElement = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(labelXpath)));
+                WebElement checkbox = labelElement.findElement(By.xpath("./input[@type='checkbox']"));
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", labelElement);
+
+                if (!checkbox.isSelected()) {
+                    try {
+                        labelElement.click();
+                    } catch (WebDriverException e) {
+                        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", labelElement);
+                    }
+                }
+                // Assert the checkbox is selected
+                if (!checkbox.isSelected()) {
+                    throw new AssertionError("Checkbox labeled '" + label + "' could not be selected by label click.");
+                }
+                // If everything succeeded, exit method
+                return;
+            } catch (StaleElementReferenceException e) {
+                attempts++;
+                if (attempts >= 2) {
+                    throw e; // Give up after 2 attempts
+                }
+                // Optionally, sleep a bit before retrying
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+    }
+
+    private static final Map<String, String> rememberedValues = new HashMap<>();
+
+    @When("I remember the text at element with xpath {string} as {string}")
+    public void rememberTextAtElementWithXpathAs(String xpath, String variableName) {
+        WebElement el = driver.findElement(By.xpath(xpath));
+        rememberedValues.put(variableName, el.getText().trim());
+    }
+
+    @Then("^I compare the value in the column with header \"([^\"]*)\" in table with id containing \"([^\"]*)\" should be equal to remembered \"([^\"]*)\"$")
+    public void valueInColumnWithHeaderShouldBeEqualToRememberedInGivenTable(
+            String headerText, String tableIdSubstring, String rememberedKey) {
+
+        WebDriverWait wait = new WebDriverWait(driver, 20);
+        WebElement table = wait.until(ExpectedConditions
+                .visibilityOfElementLocated(By.xpath("//table[contains(@id,'" + tableIdSubstring + "')]")));
+
+        // Find all visible headers
+        List<WebElement> headers = table.findElements(
+                By.xpath(".//th[not(@style) or not(contains(@style,'display: none'))]"));
+        int colIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            if (headers.get(i).getText().trim().equals(headerText)) {
+                colIndex = i + 1; // XPath is 1-based
+                break;
+            }
+        }
+        if (colIndex == -1) {
+            throw new NotFoundException("Header not found: " + headerText);
+        }
+
+        // All non-header rows (filter row is first, data row is second)
+        List<WebElement> rows = table.findElements(By.xpath(".//tr[not(th)]"));
+        if (rows.size() < 2) {
+            throw new NotFoundException("No data rows found in the table.");
+        }
+        WebElement dataRow = rows.get(1);
+
+        // Get the target cell in the data row
+        List<WebElement> rowCells = dataRow.findElements(By.tagName("td"));
+        WebElement cell = rowCells.get(colIndex - 1);
+        String actual = cell.getText().trim();
+        String expected = rememberedValues.get(rememberedKey);
+
+        Assert.assertEquals(
+                actual,
+                expected,
+                "Value mismatch in column '" + headerText + "'"
+        );
+    }
+
+    @Then("I do not see any value in fields:")
+    public void iDoNotSeeAnyValueInFields(DataTable table) {
+        List<String> fieldNames = table.asList(String.class);
+        for (String fieldName : fieldNames) {
+            // Skip the header if asList gives it (sometimes the first row is the header)
+            if (fieldName.equalsIgnoreCase("field_name")) {
+                continue;
+            }
+            WebElement field;
+            try {
+                field = driver.findElement(By.name(fieldName));
+            } catch (NoSuchElementException e) {
+                throw new AssertionError("Field with name '" + fieldName + "' not found!", e);
+            }
+            String tag = field.getTagName().toLowerCase();
+            if (tag.equals("input") || tag.equals("textarea")) {
+                if (!field.getAttribute("value").isEmpty()) {
+                    throw new AssertionError("Expected field '" + fieldName + "' to be empty, but it was: " + field.getAttribute("value"));
+                }
+            } else if (tag.equals("select")) {
+                String selected = new Select(field).getFirstSelectedOption().getAttribute("value");
+                if (!selected.isEmpty()) {
+                    throw new AssertionError("Expected select '" + fieldName + "' to be empty, but selected value is: " + selected);
+                }
+            } else {
+                throw new RuntimeException("Unknown field type for: " + fieldName + ", tag: " + tag);
+            }
+        }
+    }
+
+    @When("^I enter value from variable: \"([^\"]*)\" to text field with Id: \"([^\"]*)\"$")
+    public void iEnterValueFromVariableToTextFieldWithId(String variableName, String fieldId) throws Throwable {
+        String value = scenarioDataContainer.getValue(variableName); // Fetch variable value
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement element = driver.findElement(By.id(fieldId));
+        element.clear();
+        element.sendKeys(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
+    }
+
+    @Then("^I click the column with class \"([^\"]*)\" in table \"([^\"]*)\" and ensure it is sorted in descending order$")
+    public void iClickColumnWithClassInTableAndEnsureDescendingOrder(String columnClass, String tableId) throws Throwable {
+        try {
+            wait.until(ExpectedConditions.presenceOfElementLocated(By.id(tableId)));
+        } catch (TimeoutException e) {
+            throw new AssertionError("Table with id=\"" + tableId + "\" was not found on the page.", e);
+        }
+        System.out.println("Confirmed table with id=\"" + tableId + "\" is present.");
+
+        String thXpath = "//table[@id='" + tableId + "']//th[contains(@class, '" + columnClass + "')]";
+        String processingId = tableId + "_processing";
+        int attempts = 0;
+        final int maxAttempts = 3;
+        boolean isDescending = false;
+
+        while (attempts < maxAttempts && !isDescending) {
+            iWaitForProcessingEnd();
+            WebElement thElement = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(thXpath)));
+            // Now click the inner div if it exists, else the th itself
+            WebElement clickable;
+            try {
+                clickable = thElement.findElement(By.xpath(".//div[contains(@class,'DataTables_sort_wrapper')]"));
+            } catch (NoSuchElementException e) {
+                clickable = thElement;
+            }
+            clickable.click();
+
+            iWaitForProcessingEnd();
+            // RE-LOCATE thElement after clicking, due to possible refresh/re-render!
+            thElement = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(thXpath)));
+            String sortOrder = thElement.getAttribute("aria-sort");
+            if ("descending".equalsIgnoreCase(sortOrder)) {
+                isDescending = true;
+            } else {
+                attempts++;
+            }
+        }
+
+        if (!isDescending) {
+            throw new Exception("Failed to sort the column with class \"" + columnClass + "\" in table \"" + tableId + "\" in descending order after " + maxAttempts + " attempts.");
+        }
+    }
+
+    @Then("^I enter the remembered accountId into the field with xpath \"([^\"]*)\"$")
+    public void enterRememberedAccountIdIntoFieldWithXpath(String xpath) {
+        String accountId = ScenarioDataContainer.getInstance().getValue("accountId");
+        if (accountId == null) {
+            throw new IllegalStateException("No accountId found in ScenarioDataContainer. Make sure it was set before this step.");
+        }
+        WebElement inputField = driver.findElement(By.xpath(xpath));
+        inputField.clear();
+        inputField.sendKeys(accountId);
+    }
+
+    @When("^I expand section with XPath: \"([^\"]*)\"$")
+    public void iExpandSectionWithXPath(String expandButtonXPath) {
+        WebElement toggle = driver.findElement(By.xpath(expandButtonXPath));
+        String classAttr = toggle.getAttribute("class");
+        if (classAttr != null && classAttr.contains("collapsed")) {
+            // Optionally scroll to the element
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", toggle);
+            // Optionally use JS click for robustness
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", toggle);
+            // Or just: toggle.click();
+        }
+    }
+
+    @When("I remember all values from column {string} in TABLE_CONTENT as {string}")
+    public void rememberAllValuesFromColumnInTableContent(String columnName, String variableName) {
+        if (tableContent == null || tableContent.trim().isEmpty()) {
+            throw new IllegalStateException("TABLE_CONTENT is empty or null!");
+        }
+
+        // Split lines and trim
+        String[] lines = tableContent.trim().split("\\R");
+        if (lines.length < 2) {
+            throw new AssertionError("TABLE_CONTENT does not contain data rows.");
+        }
+
+        // Split header row
+        String[] headers = lines[0].split("\\t", -1);
+        int colIdx = -1;
+        for (int i = 0; i < headers.length; i++) {
+            if (headers[i].trim().equalsIgnoreCase(columnName.trim())) {
+                colIdx = i;
+                break;
+            }
+        }
+        if (colIdx == -1) {
+            throw new AssertionError("No column named '" + columnName + "' found in TABLE_CONTENT. Headers: " + Arrays.toString(headers));
+        }
+
+        List<String> values = new ArrayList<>();
+        for (int i = 1; i < lines.length; i++) {
+            String[] row = lines[i].split("\\t", -1);
+            if (row.length > colIdx) {
+                String val = row[colIdx].trim();
+                if (!val.isEmpty() && !val.equals(columnName.trim())) { // skip header/empty
+                    values.add(val);
+                }
+            }
+        }
+
+        if (values.isEmpty()) {
+            throw new AssertionError("No non-empty values found in column '" + columnName + "'.");
+        }
+
+        // Store as pipe-joined string (works with legacy scenario variable containers)
+        String joinedValues = String.join("|", values);
+        ScenarioDataContainer.getInstance().putValue(variableName, joinedValues);
+
+        System.out.println("[DEBUG] Remembered values from column '" + columnName + "' as variable '" + variableName + "': " + values);
+    }
+
+    private List<String> toStringList(Object value) {
+        if (value instanceof List) {
+            return (List<String>) value;
+        } else if (value instanceof String) {
+            String str = ((String) value).trim();
+            if (str.contains("|")) {
+                return Arrays.asList(str.split("\\|"));
+            } else if (!str.isEmpty()) {
+                return Collections.singletonList(str);
+            }
+        }
+        return Collections.emptyList();
+    }
+
+    @Then("^I assert the list \"([^\"]*)\" matches the list \"([^\"]*)\"$")
+    public void iAssertTheListMatchesTheList(String var1, String var2) {
+        Object raw1 = ScenarioDataContainer.getInstance().getValue(var1);
+        Object raw2 = ScenarioDataContainer.getInstance().getValue(var2);
+
+        if (raw1 == null || raw2 == null) {
+            throw new AssertionError("One of the variables is null: " + var1 + " = " + raw1 + ", " + var2 + " = " + raw2);
+        }
+
+        List<String> list1 = toStringList(raw1);
+        List<String> list2 = toStringList(raw2);
+
+        System.out.println("[DEBUG] Comparing lists: " + var1 + "=" + list1 + " | " + var2 + "=" + list2);
+
+        // Use .equals for order-sensitive, or use Sets for order-insensitive
+        if (!list1.equals(list2)) {
+            throw new AssertionError("Lists do not match!\n" + var1 + ": " + list1 + "\n" + var2 + ": " + list2);
+        }
+    }
+
+    @Then("^I assert that button with label \"(.*)\" is not present on Common NetReveal screen$")
+    public void iAssertThatButtonWithLabelIsNotPresentOnCommonNetRevealScreen(String label) {
+        By xpath = By.xpath("//span[text()='" + label + "']");
+        assertThat(utils.isElementPresent(xpath)).isFalse();
+    }
+
+    @Then("^I assert that link \"([^\"]*)\" is present$")
+    public void iAssertThatLinkIsPresent(String linkSelector) {
+        By by;
+        // Treat as XPath if it starts with '/' or '//', otherwise as label
+        if (linkSelector.trim().startsWith("/")) {
+            by = By.xpath(linkSelector.trim());
+        } else {
+            by = By.xpath("//a[normalize-space(text())='" + linkSelector.trim() + "']");
+        }
+        assertThat(utils.isElementPresent(by)).isTrue();
+    }
+
+    @Then("^I assert that link \"([^\"]*)\" is not present$")
+    public void iAssertThatLinkIsNotPresent(String linkSelector) {
+        By by;
+        // Treat as XPath if it starts with '/' or '//', otherwise as label
+        if (linkSelector.trim().startsWith("/")) {
+            by = By.xpath(linkSelector.trim());
+        } else {
+            by = By.xpath("//a[normalize-space(text())='" + linkSelector.trim() + "']");
+        }
+        assertThat(utils.isElementPresent(by)).isFalse();
+    }
+
+    @Then("I enter remembered case id into the field with id {string}")
+    public void enterRememberedCaseIdIntoFieldWithId(String fieldId) {
+        if (extractedData == null || extractedData.isEmpty()) {
+            throw new IllegalStateException("No remembered case id is available to enter.");
+        }
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        inputField.clear();
+        inputField.sendKeys(extractedData);
+    }
+
+    @When("^I generate random value with prefix: \"([^\"]*)\" and enter it to the field with id: \"([^\"]*)\" and store as variable: \"([^\"]*)\"$")
+    public void iGenerateRandomValueWithPrefixAndEnterToFieldById(String prefix, String fieldId, String variableName) throws Throwable {
+        int random = (int) (Math.random() * 100000 + 1);
+        String randomValue = prefix + random;
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement field = driver.findElement(By.id(fieldId));
+        field.clear();
+        field.sendKeys(randomValue);
+        utils.putVariable(variableName, randomValue);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter value from variable: \"([^\"]*)\" into the field with id: \"([^\"]*)\"$")
+    public void iEnterValueFromVariableIntoFieldById(String variableName, String fieldId) throws Throwable {
+        String value = utils.getVariable(variableName);
+        waits.waitForElementVisibility(By.id(fieldId));
+        WebElement field = driver.findElement(By.id(fieldId));
+        field.clear();
+        field.sendKeys(value);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter remembered ([^\\s]+) value into field with id \"([^\"]*)\"$")
+    public void enterRememberedColumnValueIntoFieldWithId(String columnName, String fieldId) {
+        String value = ScenarioDataContainer.getInstance().getValue(columnName);
+        if (value == null) {
+            throw new IllegalStateException("No value found in ScenarioDataContainer for key: " + columnName);
+        }
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
+        inputField.clear();
+        inputField.sendKeys(value);
+    }
+
+    @When("^I remember the date as \"([^\"]*)\"$")
+    public void iRememberTheDateAs(String variableName) {
+        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+        String formattedDate = sdf.format(new java.util.Date());
+        ScenarioDataContainer.getInstance().putValue(variableName, formattedDate);
+        System.out.println("Remembered " + variableName + " as: " + formattedDate);
+    }
+
+    @When("^I enter date value with offset ([-+]?\\d+) days to text field with id: \"([^\"]*)\" and remember it as \"([^\"]*)\"$")
+    public void iEnterDateValueWithOffsetToTextFieldWithIdAndRemember(int dayOffset, String fieldId, String variableName) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DAY_OF_MONTH, dayOffset);
+        String targetDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(calendar.getTime());
+
+        driver.findElement(By.id(fieldId)).sendKeys(targetDate);
+
+        // Remember the computed date
+        ScenarioDataContainer.getInstance().putValue(variableName, targetDate);
+
+        iWaitForProcessingEnd();
+        System.out.println("Remembered " + variableName + " as: " + targetDate);
+    }
+
+    @When("I click on the sort icon in the {string} column")
+    public void iClickOnSortIconInColumn(String columnName) {
+        String xpath = String.format(
+                "//thead//th[.//span[normalize-space(text())='%s']]//span[contains(@class,'cs-icon')]",
+                columnName.trim()
+        );
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
+        element.click();
+    }
+
+    @When("I select first checkbox in the table with class : {string}")
+    public void selectFirstCheckboxInTableWithClass(String tableClass) {
+        // XPath: find the first input checkbox in the first row of the table body, within the given table class
+        String xpath = String.format(
+                "//table[contains(@class, '%s')]//tbody//tr[1]//td[contains(@class,'cs-table-selection-column')]//label",
+                tableClass
+        );
+        WebElement checkbox = driver.findElement(By.xpath(xpath));
+        if (!checkbox.isSelected()) {
+            checkbox.click();
+        }
+    }
+
+    @Then("The list with selector {string} should not contain {string}")
+    public void theListShouldNotContain(String selector, String notExpectedText) {
+        List<WebElement> spans = driver.findElements(By.cssSelector(selector + " span.qb-value"));
+        List<String> texts = spans.stream().map(WebElement::getText).collect(Collectors.toList());
+
+        // Log the list contents in the console
+        System.out.println("Actual values present in list (" + selector + "): " + texts);
+
+        Assert.assertFalse(
+                texts.contains(notExpectedText),
+                "Did not expect to find: " + notExpectedText + " in list located by: " + selector + ". Found: " + texts
+        );
+    }
+
+    @When("^I enter hardcoded value to the field with xpath \"([^\"]*)\"$")
+    public void iEnterHardcodedValueToFieldWithXPath(String xpath) throws Throwable {
+        // Hardcoded value
+        String hardCodedValue = "Transaction.ProductSourceType =\"PS\" AND\nCONTAINS(Transaction.AccountID, FORMAT(\"NUMBER\",\"050005\"))";
+        WebElement textarea = driver.findElement(By.xpath(xpath));
+        ((JavascriptExecutor) driver).executeScript(
+                "var textarea = arguments[0];"
+                        + "var cmDiv = textarea.closest('.CodeMirror');"
+                        + "if (cmDiv && cmDiv.CodeMirror) cmDiv.CodeMirror.setValue(arguments[1]);",
+                textarea, hardCodedValue
+        );
+        iWaitForProcessingEnd();
+    }
+
+    @Then("I assert that I can see any error span in the modal with the following texts")
+    public void iAssertThatICanSeeAnyErrorSpanInTheModalWithTexts(DataTable dataTable) {
+        List<String> texts = dataTable.asList();
+        for (String text : texts) {
+            By xpath = By.xpath("//div[@id='modal-configuration-error-details']//span[contains(normalize-space(.), '" + text + "')]");
+            assertThat(utils.isElementPresent(xpath)).isTrue();
+        }
+    }
+
+    @When("^I enter hardcoded detection scenario value to the field with xpath \"([^\"]*)\"$")
+    public void iEnterHardcodedDetScenarioValueToFieldWithXPath(String xpath) throws Throwable {
+        // Hardcoded value
+        String hardCodedValue = "Transaction.ProductSourceType = FORMAT(\"NUMBER\",\"050005\")";
+        WebElement textarea = driver.findElement(By.xpath(xpath));
+        ((JavascriptExecutor) driver).executeScript(
+                "var textarea = arguments[0];"
+                        + "var cmDiv = textarea.closest('.CodeMirror');"
+                        + "if (cmDiv && cmDiv.CodeMirror) cmDiv.CodeMirror.setValue(arguments[1]);",
+                textarea, hardCodedValue
+        );
+        iWaitForProcessingEnd();
+    }
+
+    @When("I enter value: {string} to text field with Xpath: {string}")
+    public void iEnterValueToTextFieldWithXpath(String value, String xpath) {
+        WebElement textarea = driver.findElement(By.xpath(xpath));
+        String js =
+                "var textarea = arguments[0];"
+                        + "var cmDiv = textarea.closest('.CodeMirror');"
+                        + "if (cmDiv && cmDiv.CodeMirror) {"
+                        + "  cmDiv.CodeMirror.setValue(arguments[1]);"
+                        + "} else {"
+                        + "  var editors = document.querySelectorAll('.CodeMirror');"
+                        + "  for (var i=0; i<editors.length; i++) {"
+                        + "    var ed = editors[i];"
+                        + "    if (ed.contains(textarea) && ed.CodeMirror) {"
+                        + "      ed.CodeMirror.setValue(arguments[1]);"
+                        + "      return;"
+                        + "    }"
+                        + "  }"
+                        + "  throw 'CodeMirror instance not found for textarea';"
+                        + "}";
+
+        ((JavascriptExecutor) driver).executeScript(js, textarea, value);
+    }
+
+    @Then("I assert that no element with ID: {string} is present")
+    public void iAssertThatNoElementWithIDIsPresent(String elementId) {
+        if (!driver.findElements(By.id(elementId)).isEmpty()) {
+            throw new AssertionError("Element with ID \"" + elementId + "\" is present!");
+        }
+        System.out.println("No element with ID: \"" + elementId + "\" is present.");
+    }
+
+    @Then("I ensure that element with Xpath: {string} is not present")
+    public void iEnsureElementWithXpathIsNotPresent(String xpath) {
+        List<WebElement> elements = driver.findElements(By.xpath(xpath));
+        if (!elements.isEmpty()) {
+            throw new AssertionError("Element with XPath \"" + xpath + "\" is present, but it should not be.");
+        }
+    }
+
+    @When("^I click on select link in row: \"(\\d+)\" in table id: \"([^\"]+)\"$")
+    public void iClickOnSelectLinkInRowWithPagination(int globalRowNumber, String tableId) {
+        By tableXpath = By.xpath("//table[@id='" + tableId + "']");
+        By paginatorLinks = By.xpath("//a[contains(@class,'fg-button') and contains(@aria-controls,'" + tableId + "') and not(contains(@class, 'ui-state-disabled'))]");
+        int currentRow = 0;
+        int currentPage = 1;
+        int lastVisitedPage = 1;
+
+        while (true) {
+            WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+            WebElement tbodyElement = tableElement.findElement(By.tagName("tbody"));
+            List<WebElement> rows = tbodyElement.findElements(By.tagName("tr"));
+            int rowsOnPage = rows.size();
+            System.out.println("On page " + currentPage + "; Rows on this page: " + rowsOnPage + ", currentRow: " + currentRow);
+
+            // If the desired row is within this page's rows
+            if (globalRowNumber <= currentRow + rowsOnPage) {
+                int rowIndexOnPage = globalRowNumber - currentRow - 1; // zero-based
+                if (rowIndexOnPage < 0 || rowIndexOnPage >= rowsOnPage) {
+                    throw new IllegalArgumentException("Row number " + globalRowNumber + " not found on any page.");
+                }
+                WebElement link = rows.get(rowIndexOnPage).findElement(By.xpath("./td[2]/a"));
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", link);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", link);
+                return;
+            }
+
+            currentRow += rowsOnPage;
+
+            // Find all clickable page links
+            List<WebElement> pageLinks = driver.findElements(paginatorLinks);
+
+            // Find the next page number greater than lastVisitedPage
+            boolean wentToNextPage = false;
+            for (WebElement pageLink : pageLinks) {
+                String pageNumText = pageLink.getText().trim();
+                try {
+                    int pageNum = Integer.parseInt(pageNumText);
+                    if (pageNum > lastVisitedPage) { // go to next available numeric page
+                        lastVisitedPage = pageNum;
+                        currentPage = pageNum;
+                        System.out.println("Clicking page: " + pageNum);
+
+                        // Get unique row id before paginating, assign to final variable for use in lambda
+                        List<WebElement> oldRows = tbodyElement.findElements(By.tagName("tr"));
+                        final String oldFirstRowId;
+                        if (!oldRows.isEmpty()) {
+                            oldFirstRowId = oldRows.get(0).getAttribute("id");
+                        } else {
+                            oldFirstRowId = "";
+                        }
+
+                        pageLink.click();
+
+                        // Wait for first row id to change
+                        wait.until(driver -> {
+                            WebElement freshTable = driver.findElement(tableXpath);
+                            WebElement freshTbody = freshTable.findElement(By.tagName("tbody"));
+                            List<WebElement> freshRows = freshTbody.findElements(By.tagName("tr"));
+                            if (freshRows.isEmpty()) {
+                                return false;
+                            }
+                            String newFirstRowId = freshRows.get(0).getAttribute("id");
+                            return !newFirstRowId.equals(oldFirstRowId);
+                        });
+
+                        wentToNextPage = true;
+                        break;
+                    }
+                } catch (NumberFormatException ignore) {
+                    // Not a page number, ignore
+                }
+            }
+            if (!wentToNextPage) {
+                throw new IllegalArgumentException(
+                        "Row number " + globalRowNumber + " not found in the table (not enough rows in all pages).");
+            }
+        }
+    }
+
+    @Then("I assert that TABLE_CONTENT contains {string} rows")
+    public void iAssertThatTableContentContainsRows(String expectedRowCountStr) {
+        int expectedRowCount = Integer.parseInt(expectedRowCountStr.trim());
+        // Split TABLE_CONTENT into lines
+        // Remove empty lines (in case there's a trailing newline)
+        String[] lines = tableContent.split("\\r?\\n");
+        int actualRowCount = lines.length - 1; // subtract 1 for the header
+
+        // Optionally print out what was found
+        System.out.println("Rows (excluding header): found=" + actualRowCount + ", expected=" + expectedRowCount);
+
+        if (actualRowCount != expectedRowCount) {
+            throw new AssertionError("Expected " + expectedRowCount + " rows, but found " + actualRowCount);
+        }
+    }
+
+    @When("^I click on select checkbox on disclosure page in row: \"(.*)\" in table id: \"(.*)\"$")
+    public void iClickOnSelectCheckboxInRowInTableIdOnDisclosurePage(String rowNumber, String tableId) {
+        int oneBasedRow = Integer.parseInt(rowNumber);
+        String checkboxXpath = "//table[@id='" + tableId + "']/tbody/tr[" + oneBasedRow + "]/td[1]//input[@type='checkbox']";
+
+        // Wait for the checkbox to be present and visible
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement checkbox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(checkboxXpath)));
+
+        // Scroll it into view
+        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", checkbox);
+
+        // Sometimes a label is used for accessibility: try clicking the label if input is covered
+        try {
+            // Try normal click
+            checkbox.click();
+        } catch (ElementClickInterceptedException clickIntercepted) {
+            // Fallback to JavaScript click if intercepted
+            ((JavascriptExecutor)driver).executeScript("arguments[0].click();", checkbox);
+        }
+    }
+
+    @Then("I assert that the text color of element with XPath {string} is {string}")
+    public void iAssertTextColorOfElementWithXPathIs(String xpath, String expectedColor) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String actualColor = element.getCssValue("color");
+        if (!actualColor.equals(expectedColor)) {
+            throw new AssertionError("Expected color: " + expectedColor + ", but was: " + actualColor);
+        }
+    }
+
+    @Then("^I assert that all values in dropdown field \"([^\"]*)\" are among the following values$")
+    public void assertDropdownValuesAreWhitelisted(String field, List<String> allowedValues) {
+        WebElement dropdownElement = null;
+        try {
+            dropdownElement = driver.findElement(By.id(field));
+        } catch (NoSuchElementException e) {
+            try {
+                dropdownElement = driver.findElement(By.name(field));
+            } catch (NoSuchElementException ex) {
+                throw new AssertionError("Dropdown with id or name '" + field + "' not found.");
+            }
+        }
+        Select selectField = new Select(dropdownElement);
+        List<String> actualValues = selectField.getOptions().stream()
+                .map(e -> e.getText().trim())
+                .filter(t -> !t.isEmpty())
+                .collect(Collectors.toList());
+        for (String actual : actualValues) {
+            if (!allowedValues.contains(actual)) {
+                throw new AssertionError(
+                        "Dropdown contains value not in the allowed list: "
+                                + actual
+                                + "\nAllowed: " + allowedValues
+                                + "\nActual: " + actualValues
+                );
+            }
+        }
+    }
+
+    @Then("I assert that {string} is in the screen name")
+    public void iAssertThatVariableIsInTheScreenName(String variableName) {
+        Object valueObject = scenarioDataContainer.getValue(variableName);
+        String variableValue = valueObject != null ? valueObject.toString() : null;
+
+        Assert.assertNotNull(
+                variableName + " not found in scenario data container",
+                variableValue
+        );
+
+        String headerXpath = "//h1";
+        WebElement header = driver.findElement(By.xpath(headerXpath));
+        String headerText = header.getText();
+
+        Assert.assertTrue(
+                headerText.contains(variableValue),
+                "Screen name does not contain value of variable '" + variableName + "': " + variableValue
+        );
+    }
+
+    @Then("I assert that field {string} is expanded")
+    public void iAssertThatFieldIsExpanded(String fieldId) {
+        WebElement toggle = driver.findElement(By.id(fieldId));
+        String title = toggle.getAttribute("title");
+
+        if ("Expand".equals(title)) {
+            toggle.click();
+            new WebDriverWait(driver, 5).until(
+                    d -> "Collapse".equals(d.findElement(By.id(fieldId)).getAttribute("title"))
+            );
+            toggle = driver.findElement(By.id(fieldId));
+        }
+        Assert.assertEquals(
+                toggle.getAttribute("title"),
+                "Collapse",
+                "Field with id '" + fieldId + "' is not expanded after clicking."
+        );
+    }
+
+    @When("^I enter random text with size (\\d+) to text field with Id: \"([^\"]*)\"$")
+    public void iEnterRandomTextWithSizeToTextFieldWithId(int size, String fieldId) throws Throwable {
+        // Generate random alphabetic string of specified size
+        String randomText = org.apache.commons.lang3.RandomStringUtils.randomAlphabetic(size);
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+        driver.findElement(By.id(fieldId)).sendKeys(randomText);
+        iWaitForProcessingEnd();
+    }
+
+    @Then("I assert that comment at {string} is different from comment at {string} in extracted table")
+    public void assertDifferentManualCommentsAtActions(String action1, String action2) {
+        // Split the tableContent into lines
+        String[] lines = tableContent.split("\n");
+
+        // Get header indexes for 'Action' and 'Comment'
+        String[] headers = lines[0].split("\t");
+        int actionIdx = -1;
+        int commentIdx = -1;
+        for (int i = 0; i < headers.length; i++) {
+            if (headers[i].equals("Action")) {
+                actionIdx = i;
+            }
+            if (headers[i].equals("Comment")) {
+                commentIdx = i;
+            }
+        }
+        if (actionIdx == -1 || commentIdx == -1) {
+            throw new AssertionError("Action or Comment column not found in table header.");
+        }
+
+        String manual1 = null;
+        String manual2 = null;
+
+        for (int i = 1; i < lines.length; i++) { // skip header
+            String[] parts = lines[i].split("\t", -1);
+            if (parts.length <= Math.max(actionIdx, commentIdx)) {
+                continue;
+            }
+            if (parts[actionIdx].equals(action1) && manual1 == null) {
+                // Inline extraction logic:
+                String comment = parts[commentIdx];
+                int lastDot = comment.lastIndexOf(". ");
+                if (lastDot == -1) {
+                    manual1 = comment.trim();
+                } else {
+                    manual1 = comment.substring(lastDot + 2).trim();
+                }
+            } else if (parts[actionIdx].equals(action2) && manual2 == null) {
+                String comment = parts[commentIdx];
+                int lastDot = comment.lastIndexOf(". ");
+                if (lastDot == -1) {
+                    manual2 = comment.trim();
+                } else {
+                    manual2 = comment.substring(lastDot + 2).trim();
+                }
+            }
+            if (manual1 != null && manual2 != null) {
+                break;
+            }
+        }
+
+        if (manual1 == null) {
+            throw new AssertionError("Could not find user comment for action: " + action1);
+        }
+        if (manual2 == null) {
+            throw new AssertionError("Could not find user comment for action: " + action2);
+        }
+        if (manual1.equals(manual2)) {
+            throw new AssertionError(String.format("User comments for actions '%s' and '%s' are the same: '%s'", action1, action2, manual1));
+        }
+        System.out.printf("User comments are different as expected:%n- %s: '%s'%n- %s: '%s'%n", action1, manual1, action2, manual2);
+    }
+
+    @Then("I assert that value in the element with id {string} equals: {string}")
+    public void assertValueInElementById(String id, String expectedValue) {
+        WebElement element = driver.findElement(By.id(id));
+        String actualValue = element.getAttribute("value");
+        assertEquals("Value in element with id '" + id + "' did not match expected.", expectedValue, actualValue);
+    }
+
+    @Then("I ensure that value in field with id {string} is empty")
+    public void iEnsureThatValueInFieldWithIdIsEmpty(String id) {
+        WebElement field = driver.findElement(By.id(id));
+        String value = field.getAttribute("value");
+        assertTrue("Expected field with id '" + id + "' to be empty, but found: " + value,
+                value == null || value.isEmpty());
+    }
+
+    @Then("I ensure that dropdown list with id {string} has no value select")
+    public void iEnsureThatDropdownListWithIdHasNoValueSelect(String id) {
+        WebElement dropdown = driver.findElement(By.id(id));
+        Select select = new Select(dropdown);
+        String selectedValue = select.getFirstSelectedOption().getAttribute("value");
+
+        if (selectedValue != null && !selectedValue.isEmpty()) {
+            // Select the empty value option
+            select.selectByValue("");
+            // Update selectedValue after selection
+            selectedValue = select.getFirstSelectedOption().getAttribute("value");
+        }
+
+        assertTrue("Dropdown with id '" + id + "' has a selected value: '" + selectedValue + "'",
+                selectedValue == null || selectedValue.isEmpty());
+    }
+
+    @Then("^I enter remembered disclosure id into field with id \"([^\"]*)\"$")
+    public void enterRememberedDisclosureIdIntoFieldWithId(String fieldId) {
+        String disclosureId = scenarioDataContainer.getValue("disclosureID");
+        if (disclosureId == null) {
+            throw new IllegalStateException("No disclosureID found in scenarioDataContainer. Make sure it was set before this step.");
+        }
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
+        inputField.clear();
+        inputField.sendKeys(disclosureId);
+    }
+
+    @Then("I assert that value at {string} equals {string}")
+    public void assertValueAtXpathEquals(String xpath, String expectedValue) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String actualValue = element.getText().replace("\u00a0", " ").trim(); // convert non-breaking spaces too!
+        System.out.println("DEBUG: Value found at xpath '" + xpath + "': '" + actualValue + "'");
+        Assert.assertEquals(actualValue, expectedValue,
+                "Value at xpath [" + xpath + "] was [" + actualValue + "], but expected [" + expectedValue + "]");
     }
 }

@@ -282,7 +282,44 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String customerId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customer_source_ref_id");
         CommonDataHolder.getInstance().setCustomerId(customerId);
+        ScenarioDataContainer.getInstance().putValue("customerId", customerId);
         logger.info("Customer ID: " + customerId);
+    }
+
+    @Then("^I get the customer's nationalities using the known customer id$")
+    public void getCustomerNationalitiesFromCustomerId() {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String customerId = CommonDataHolder.getInstance().getCustomerId();
+        String baseQuery = String.format(
+                "SELECT NATIONALITY_CODE, NCA_NATIONALITY_CODE2, NCA_NATIONALITY_CODE3 FROM customers WHERE CUSTOMER_SOURCE_REF_ID = '%s'",
+                customerId);
+
+        List<String> nationality1List = databaseDataHandler.executeSelectStatementAndGetColumnAsList(baseQuery, "NATIONALITY_CODE");
+        List<String> nationality2List = databaseDataHandler.executeSelectStatementAndGetColumnAsList(baseQuery, "NCA_NATIONALITY_CODE2");
+        List<String> nationality3List = databaseDataHandler.executeSelectStatementAndGetColumnAsList(baseQuery, "NCA_NATIONALITY_CODE3");
+
+        String nationality1 = (nationality1List != null && !nationality1List.isEmpty()) ? nationality1List.get(0) : "";
+        String nationality2 = (nationality2List != null && !nationality2List.isEmpty()) ? nationality2List.get(0) : "";
+        String nationality3 = (nationality3List != null && !nationality3List.isEmpty()) ? nationality3List.get(0) : "";
+
+        ScenarioDataContainer.getInstance().putValue("nationality1", nationality1);
+        ScenarioDataContainer.getInstance().putValue("nationality2", nationality2);
+        ScenarioDataContainer.getInstance().putValue("nationality3", nationality3);
+
+        logger.info("nationality1: " + nationality1);
+        logger.info("nationality2: " + nationality2);
+        logger.info("nationality3: " + nationality3);
+    }
+
+    @When("^I execute the following query and get a account id$")
+    public void getAccountIdWithQuery(String query) {
+        // Replace [alertId], [userId], etc. if present
+        query = replaceKnownVariables(query);
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String accountId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "account_source_ref_id");
+        ScenarioDataContainer.getInstance().putValue("accountId", accountId);
+        CommonDataHolder.getInstance().setAccountId(accountId);
+        logger.info("Account ID: " + accountId);
     }
 
     @When("^I execute the following query and get list of Alert Type Codes$")
@@ -400,6 +437,7 @@ public class DatabaseStepDefs {
 
     @When("^I execute the following query and get an alert id$")
     public void getAlertIdWithQuery(String query) {
+        query = replaceKnownVariables(query);
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String alertId = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
                 query, "ALERT_IDENTIFIER");
@@ -408,12 +446,14 @@ public class DatabaseStepDefs {
     }
 
     private String replaceKnownVariables(String query) {
-        String[] keys = new String[] {"alertId", "transactionId", "customerId", "status"}; // Add as needed
-        for (String key : keys) {
+        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("\\[(\\w+)]").matcher(query);
+        while (matcher.find()) {
+            String key = matcher.group(1);
             String value = ScenarioDataContainer.getInstance().getValue(key);
-            if (value != null) {
-                query = query.replace("[" + key + "]", value);
+            if (value == null) {
+                throw new RuntimeException("ScenarioDataContainer is missing value for: [" + key + "]");
             }
+            query = query.replace("[" + key + "]", value);
         }
         return query;
     }
@@ -449,5 +489,65 @@ public class DatabaseStepDefs {
                 query, "TRANS_REF_DESC");
         ScenarioDataContainer.getInstance().putValue("transactionDescription", transactionDescription);
         logger.info("Transaction Description: " + transactionDescription);
+    }
+
+    @When("I remember variable {string} after executing the following query for column {string}:")
+    public void rememberVariableAfterExecutingQueryForColumn(String variableName, String columnName, DataTable dataTable) {
+        String query = dataTable.cell(0, 0);
+        query = replaceKnownVariables(query);
+        DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
+        String value = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, columnName);
+        ScenarioDataContainer.getInstance().putValue(variableName, value);
+    }
+
+    @Then("^I execute the following query and get a ([^\\s]+)$")
+    public void getValueWithQuery(String columnName, String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String value = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, columnName);
+        // Store the value using the provided column name as the key (or adapt as needed)
+        ScenarioDataContainer.getInstance().putValue(columnName, value);
+        logger.info(columnName + ": " + value);
+    }
+
+    @Then("^I wait until WLM Full signal for endofday is marked deleted within \"([^\"]*)\" seconds$")
+    public void iWaitUntilWLMFullSignalForEndofdayIsMarkedDeletedWithinTimeout(String sSeconds) throws Exception {
+        Waits waits = new Waits();
+        final int seconds = Integer.parseInt(sSeconds);
+
+        String endOfday = scenarioDataContainer.getValue("endofday");
+        if (endOfday == null || endOfday.isEmpty()) {
+            throw new Exception("Endofday value not found in scenarioDataContainer!");
+        }
+
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        int waited = 0;
+        boolean isDeleted = false;
+
+        while (waited < seconds && !isDeleted) {
+            String checkQuery = "SELECT DELETED FROM calendar_signal "
+                    + "WHERE SIGNAL_GROUP_NAME = 'WLM Full' "
+                    + "AND BUSINESS_DAY = '" + endOfday + "'";
+
+            String deletedStatus = null;
+            try {
+                deletedStatus = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(checkQuery, "DELETED");
+            } catch (Exception e) {
+                // If no such signal exists yet, it will remain null.
+                deletedStatus = null;
+            }
+
+            isDeleted = "Y".equalsIgnoreCase(deletedStatus);
+
+            if (isDeleted) {
+                logger.info("WLM Full signal for endofday " + endOfday + " is marked as deleted.");
+                return;
+            }
+
+            waits.waitForSeconds("30");
+            waited += 30;
+        }
+
+        throw new Exception("WLM Full signal for endofday " + endOfday
+                + " was not marked as deleted within " + seconds + " seconds.");
     }
 }
