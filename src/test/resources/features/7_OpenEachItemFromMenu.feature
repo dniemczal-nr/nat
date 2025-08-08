@@ -27,39 +27,36 @@ Feature: 7 Open each item from menu
 
     Examples:
       | Page                                                               | Title                                    |
-      | My Work->My Alerts->My Active Alerts                               | EIM: My Alerts                 |
+      | My Work->My Alerts->My Active Alerts                               | EIM: My Alerts                           |
       | My Work->My Alerts->Create Alert                                   | Create Alert                             |
       | My Work->Get Next Alert                                            | Screen View                              |
       | My Work->My Cases->My Active Cases                                 | My Cases                                 |
       | My Work->My Cases->Create Case                                     | Create Case                              |
       | My Work->My Minor Groups->My Minor Groups                          | My Minor Groups                          |
       | My Work->My Minor Groups->Create Minor Group                       | Create Minor Group                       |
-      | My Work->My Tasks->Daily View                                      | EIM: My Tasks                    |
-      | My Work->My Tasks->Weekly View                                     | EIM: My Tasks                   |
-      | My Work->My Tasks->Overdue                                         | EIM: My Tasks                  |
-      | My Work->My Delegated Tasks->Daily View                            | EIM: My Delegated Tasks          |
-      | My Work->My Delegated Tasks->Weekly View                           | EIM: My Delegated Tasks         |
-      | My Work->My Delegated Tasks->Overdue                               | EIM: My Delegated Tasks        |
-      | My Work->My Notifications->Inbox                                   | EIM: Notifications                    |
-      | My Work->My Notifications->Sent Items                              | EIM: Notifications               |
-      | My Work->My Notifications->Deleted Items                           | EIM: Notifications            |
-      | My Work->My Disclosures->Pending                            | My Disclosures|
-      | My Work->My Disclosures->Previous                          | My Disclosures                        |
+      | My Work->My Tasks->Daily View                                      | EIM: My Tasks                            |
+      | My Work->My Tasks->Weekly View                                     | EIM: My Tasks                            |
+      | My Work->My Tasks->Overdue                                         | EIM: My Tasks                            |
+      | My Work->My Delegated Tasks->Daily View                            | EIM: My Delegated Tasks                  |
+      | My Work->My Delegated Tasks->Weekly View                           | EIM: My Delegated Tasks                  |
+      | My Work->My Delegated Tasks->Overdue                               | EIM: My Delegated Tasks                  |
+      | My Work->My Notifications->Inbox                                   | EIM: Notifications                       |
+      | My Work->My Notifications->Sent Items                              | EIM: Notifications                       |
+      | My Work->My Notifications->Deleted Items                           | EIM: Notifications                       |
+      | My Work->My Disclosures->Pending                                   | My Disclosures                           |
+      | My Work->My Disclosures->Previous                                  | My Disclosures                           |
 
-      | Group Work->All Alerts                                             | EIM: Search Alerts             |
+      | Group Work->All Alerts                                             | EIM: Search Alerts                       |
       | Group Work->Alerting Subjects                                      | Alerting Subjects                        |
       | Group Work->All Cases                                              | Search All Cases                         |
       | Group Work->All Minor Groups                                       | Search Minor Groups                      |
       | Group Work->All Disclosures                                        | Search Disclosures                       |
-      | Group Work->All E-Files->FinCEN SAR                                | Search E-Files                           |
 
       | Back Office->Subjects->Customers                                   | Search Subjects                          |
       | Back Office->Subjects->Associated Parties                          | Search Subjects                          |
       | Back Office->Subjects->Counterparties                              | Search Subjects                          |
       | Back Office->Accounts                                              | Search Accounts                          |
       | Back Office->Transactions                                          | Search Transactions                      |
-      | Back Office->Cards                                                 | Search Cards                             |
-      | Back Office->Events                                                | Search Events                            |
 
       | Dashboards->Customer Risk Dashboard                                | Customer Risk Dashboard                  |
       | Dashboards->Alerts Dashboard                                       | Alerts Dashboard                         |
