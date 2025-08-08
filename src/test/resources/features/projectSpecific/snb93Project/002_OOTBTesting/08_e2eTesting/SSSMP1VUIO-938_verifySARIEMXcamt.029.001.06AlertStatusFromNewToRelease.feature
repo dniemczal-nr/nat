@@ -18,7 +18,7 @@ Feature: SSSMP1VUIO-938 SARIEMX camt.029.001.06 Alert (status from New-to-Releas
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/sanity/messages/938mxMessage.xml.out"
-    And I read the checks from the response file and confirm HIT for first <value> tags ""testFiles/MxMessages/sanity/messages/938mxMessage.xml.out"
+    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/938mxMessage.xml.out"
 
 
   Scenario Outline: Test Alert from Hit New to Releaseed
