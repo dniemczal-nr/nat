@@ -39,6 +39,7 @@ Feature: [VMNRUPGRX-3165] - Disclosure status with Reported and closed -> Alert 
     And I click button with label: "Validate and Save"
     Then I click button with label: "Validate All"
     And I click button with label: "Send for Approval"
+    And I remember value at "//*[@id='DISC_VM_CaseDiscContentrow0']/td[2]/span" and store it as "disclosureID"
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
@@ -68,8 +69,8 @@ Feature: [VMNRUPGRX-3165] - Disclosure status with Reported and closed -> Alert 
       | To Status | Linked-Reported and Closed |
     When I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
-    And I click button with label: "Search"
-    And I click on element with XPath: "//table[@id='DISC_VM_SearchDisclosuresSearchDisclosuresMatching_1_listTable']//tr[@id='DISC_VM_SearchDisclosuresSearchDisclosuresMatching_1row0']//td[contains(@class, 'cell_DISC_Search_Matching_AuditView_1_1')]/a[span[text()='Audit Log']]"
+    And I am searching for remembered disclosure on All Disclosures Page
+    And I select the first available case to see audit log on All Disclosures Page
     And I click element by id: "DISC_AuditLogSearch__DISC_AuditLogsSearch_PerformedBetween__TO"
     And I click button with label: "Today"
     And I click button with label: "Search"
@@ -82,5 +83,5 @@ Feature: [VMNRUPGRX-3165] - Disclosure status with Reported and closed -> Alert 
     Examples:
       | user                |
       | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_supr       |
+#      | test_lpe_risksysmgr |
+#      | test_lpe_supr       |

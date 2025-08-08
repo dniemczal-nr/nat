@@ -17,7 +17,7 @@ Feature: [VMNRUPGRX-1308] - Changes required to Customer Segment mapping - Scena
       | field         | value             |
       | Date From     | 01/01/2015        |
       | Type/Sub-Type | AML - Legal Order |
-    And I select the first available case on All Cases Page
+    And I select the first non closed available case on All Cases Page
     And I select key action type: "Close"
     Then I see following values in dropdown field
       | VALUE                | DROPDOWN FIELD NAME |
@@ -32,7 +32,7 @@ Feature: [VMNRUPGRX-1308] - Changes required to Customer Segment mapping - Scena
       | field     | value                  |
       | Date From | 01/01/2015             |
       | Status    | Monitoring in Progress |
-    And I select the first available case on All Cases Page
+    And I select the first non closed available case on All Cases Page
     And I select key action type: "Close"
     Then I see following values in dropdown field
       | VALUE                | DROPDOWN FIELD NAME |
