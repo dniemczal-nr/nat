@@ -34,11 +34,10 @@ Feature: SSSMP1VUIO-1820 Receive a SWIFT Message then make a search first on All
       | Requester Name                  | Hamas                      |
       | Receiver Name                   | Robert Mugabe%             |
 
-
     And I filter results by "Realtime Message ID" column with "#13#2#3#4#1820" value
     #SNB Attributes CHECK
     #SNB Attributes in Matching Alerts section CHECK
-    And I see value: "SSSMP1VUIO-1820-20" in column: "Ref 20" in row: "1" in section name: "Matching Alerts"
+    Then I see value: "SSSMP1VUIO-1820-20" in column: "Ref 20" in row: "1" in section name: "Matching Alerts"
     And I see value: "SSSMP1VUIO-1820-21" in column: "Ref 21" in row: "1" in section name: "Matching Alerts"
     And I see value: "103" in column: "Message Type" in row: "1" in section name: "Matching Alerts"
     And I see value: "25/07/2025 GMT+0100" in column: "Value Date" in row: "1" in section name: "Matching Alerts"
@@ -52,10 +51,9 @@ Feature: SSSMP1VUIO-1820 Receive a SWIFT Message then make a search first on All
     And I see value: "Robert Mugabe" in column: "Beneficiary Name" in row: "1" in section name: "Matching Alerts"
     And I see value: "GB82WEST12345698765432" in column: "Beneficiary Account Number" in row: "1" in section name: "Matching Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
-    Then I select the first not locked Wlm Alert on the All Alerts Page
+    When I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "1" seconds
-
-        #Assigning an alert to be able to find it in My Active Alerts
+    #Assigning an alert to be able to find it in My Active Alerts
     And I select key action type: "Assign"
     And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
@@ -85,7 +83,7 @@ Feature: SSSMP1VUIO-1820 Receive a SWIFT Message then make a search first on All
       | Receiver Account Number - IBAN  | GB%                        |
       | Requester Name                  | Hamas                      |
       | Receiver Name                   | Robert Mugabe%             |
-    And I see value: "SSSMP1VUIO-1820-20" in column: "Ref 20" in row: "1" in section name: "My Alerts"
+    Then I see value: "SSSMP1VUIO-1820-20" in column: "Ref 20" in row: "1" in section name: "My Alerts"
     And I see value: "SSSMP1VUIO-1820-21" in column: "Ref 21" in row: "1" in section name: "My Alerts"
     And I see value: "103" in column: "Message Type" in row: "1" in section name: "My Alerts"
     And I see value: "25/07/2025 GMT+0100" in column: "Value Date" in row: "1" in section name: "My Alerts"

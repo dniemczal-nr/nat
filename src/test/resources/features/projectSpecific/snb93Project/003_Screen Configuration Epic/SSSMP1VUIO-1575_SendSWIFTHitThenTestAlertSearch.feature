@@ -14,13 +14,11 @@
         Given I open NetReveal Environment
 
 
-#
    Scenario Outline: Verify I can login and access to all alerts page, make a search, assign an alert, then search for it on My Alerts
 
      When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1575_SWIFTMessage.xml"
      And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-
      And I log into NetReveal as "<users>"
      And I am on Main Menu
      And I open menu item: "Group Work->All Alerts"
@@ -39,7 +37,7 @@
        | Requester Name                  | %Sadd%                     |
        | Receiver Name                   | Os%                        |
      And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-     Then I select the first not locked Wlm Alert on the All Alerts Page
+     And I select the first not locked Wlm Alert on the All Alerts Page
         #Assigning an alert to be able to find it in My Active Alerts
      And I select key action type: "Assign"
      And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
