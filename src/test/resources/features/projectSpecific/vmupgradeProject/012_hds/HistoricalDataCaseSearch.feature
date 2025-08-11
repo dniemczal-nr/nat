@@ -17,7 +17,7 @@ Feature: Historical Data - Cases Search Screen
     Then I see following fields in section
       | FIELD LABEL             | SECTION NAME    |
       | Case Identifier         | Core Attributes |
-      | Alternate Identifier    | Core Attributes |
+      | Alternative Identifier  | Core Attributes |
       | Case Name               | Core Attributes |
       | Assigned to             | Core Attributes |
       | Created Between         | Core Attributes |

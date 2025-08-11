@@ -49,11 +49,11 @@ Feature: Historical Data - Alert Search Screen
     And I open menu item: "Group Work->Historical Data->Search for Historical Alerts"
     And I click button with label: "Clear"
     And I click button with label: "Submit"
-    Then I see warning containing message: "CFG-10059 - There were validation errors, see below.  VMHISTWRN001 - At least one search criteria must be specified in either the 'CORE ATTRIBUTES' region of the screen."
+    Then I should see message: "CFG-10059 - There were validation errors, see below.  VMHISTWRN001 - At least one search criteria must be specified in either the 'CORE ATTRIBUTES' region of the screen."
     When I click button with label: "Clear"
     And I enter value: "<wrong_value>" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Submit"
-    Then I see warning containing message: "CFG-10059 - There were validation errors, see below. CFG-10027 - Alert ID exceeds maximum length of 64."
+    Then I should see message: "CFG-10059 - There were validation errors, see below. CFG-10027 - Alert ID exceeds maximum length of 64."
     When I enter value: "%0%" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Submit"
     And I select the first available alert on All Alerts Page
