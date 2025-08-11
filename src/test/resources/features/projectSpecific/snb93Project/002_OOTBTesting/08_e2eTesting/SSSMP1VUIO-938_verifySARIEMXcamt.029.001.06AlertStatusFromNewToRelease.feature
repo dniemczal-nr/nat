@@ -38,7 +38,7 @@ Feature: SSSMP1VUIO-938 SARIEMX camt.029.001.06 Alert (status from New-to-Releas
     #Check the Parsed Field section
     And I click element by id: "WLM_SwiftMessageInfo_EimInt_GTtab"
     Then I see following values in table
-      | Name                                         | Value                            |
+      | Expected Key                                 | Expected Value                   |
       | instructing_reimbursement_agent_address_ctry | DE                               |
       | instructing_reimbursement_agent_bic11        | INSTGREIMB3                      |
       | instructing_reimbursement_agent_bic6         | INSTGR                           |
