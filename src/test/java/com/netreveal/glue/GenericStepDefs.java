@@ -5139,20 +5139,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertEquals("Value in element with id '" + id + "' did not match expected.", expectedValue, actualValue);
     }
 
-//    @Then("^I see column: \"([^\"]*)\" in section: \"([^\"]*)\"$")
-//    public void iSeeColumnNamed(String columnName, String sectionName) {
-//        WebElement section = utils.getSectionByName(sectionName);
-//        try {
-//            section.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_NAME"),
-//                    columnName)));
-//        } catch (NoSuchElementException ex) {
-//            String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), columnName);
-//            WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
-//            JavascriptExecutor executor = (JavascriptExecutor) driver;
-//            executor.executeScript("arguments[0].click();", element);
-//        }
-//    }
-
     @When("^I enter value: \"([^\"]*)\" to filter field with title: \"([^\"]*)\"$")
     public void iEnterValueToFilterFieldWithTitle(String value, String fieldName) throws Throwable {
         String xpath = "//input[contains(@title, \"" + fieldName + "\")]";
