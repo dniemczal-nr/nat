@@ -3,7 +3,6 @@
 @VMNRUPGRX-3774
 @ncadisclosures_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-3774] [NU-2563] 'Assigned To' field behavior is different across various statuses in disclosures screens.
 
@@ -12,6 +11,7 @@ Feature: [VMNRUPGRX-3774] [NU-2563] 'Assigned To' field behavior is different ac
 
   Scenario Outline: Check 'Assigned To' field behavior  across various statuses in disclosures screens - Review NCA Errors case
     When I log into NetReveal as "<user1>"
+    And I wait here for: "3" seconds
     And I hove over element with title: "Create New Alert"
     And I click button with label: "EIM_buttonSection_14AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20"
     And I remember value at "//*[@id='sectionContent-section3883']/form/table/tbody/tr[1]/td[1]/span[2]/span" and store it as "alertID"
@@ -34,6 +34,7 @@ Feature: [VMNRUPGRX-3774] [NU-2563] 'Assigned To' field behavior is different ac
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[2]/td[2]/span[2]/span" equals "VM LPE Investigator Test"
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[3]/td[2]/span[2]/span" equals "VM LPE Supervisor Test"
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[4]/td[2]/span[2]/span" equals "VM LPE Supervisor Test"
+    And I wait here for: "2" seconds
     And I logout
       #3
     When I log into NetReveal as "<user2>"
@@ -96,9 +97,11 @@ Feature: [VMNRUPGRX-3774] [NU-2563] 'Assigned To' field behavior is different ac
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[2]/td[2]/span[2]/span" equals "VM LPE Investigator Test"
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[3]/td[2]/span[2]/span" equals "VM LPE Investigator Test"
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[4]/td[2]/span[2]/span" equals "VM LPE Supervisor Test"
+    And I wait here for: "2" seconds
     And I logout
       #6
     When I log into NetReveal as "<user1>"
+    And I wait here for: "3" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I put value from "DisclosureID" into field at "//*[@id='DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1']"
@@ -119,9 +122,11 @@ Feature: [VMNRUPGRX-3774] [NU-2563] 'Assigned To' field behavior is different ac
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[2]/td[2]/span[2]/span" equals "VM LPE Investigator Test"
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[3]/td[2]/span[2]/span" equals "VM LPE Investigator Test"
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[4]/td[2]/span[2]/span" equals "VM LPE Supervisor Test"
+    And I wait here for: "2" seconds
     And I logout
       #7
     When I log into NetReveal as "<user2>"
+    And I wait here for: "3" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I put value from "DisclosureID" into field at "//*[@id='DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1']"
@@ -189,8 +194,9 @@ Feature: [VMNRUPGRX-3774] [NU-2563] 'Assigned To' field behavior is different ac
       | user1         | user2        |
       | test_lpe_supr | test_lpe_inv |
 
-  Scenario Outline: Check 'Assigned To' field behavior  across various statuses in disclosures screens - Success API resonse case
+  Scenario Outline: Check 'Assigned To' field behavior  across various statuses in disclosures screens - Success API response case
     When I log into NetReveal as "<user1>"
+    And I wait here for: "3" seconds
     And I hove over element with title: "Create New Alert"
     And I click button with label: "EIM_buttonSection_14AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20"
     And I remember value at "//*[@id='sectionContent-section3883']/form/table/tbody/tr[1]/td[1]/span[2]/span" and store it as "alertID"
@@ -216,6 +222,7 @@ Feature: [VMNRUPGRX-3774] [NU-2563] 'Assigned To' field behavior is different ac
     And I logout
       #3
     When I log into NetReveal as "<user2>"
+    And I wait here for: "3" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I put value from "alertID" into field at "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
@@ -276,9 +283,11 @@ Feature: [VMNRUPGRX-3774] [NU-2563] 'Assigned To' field behavior is different ac
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[2]/td[2]/span[2]/span" equals "VM LPE Investigator Test"
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[3]/td[2]/span[2]/span" equals "VM LPE Investigator Test"
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[4]/td[2]/span[2]/span" equals "VM LPE Supervisor Test"
+    And I wait here for: "2" seconds
     And I logout
       #6
     When I log into NetReveal as "<user1>"
+    And I wait here for: "3" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I put value from "DisclosureID" into field at "//*[@id='DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1']"
@@ -299,9 +308,11 @@ Feature: [VMNRUPGRX-3774] [NU-2563] 'Assigned To' field behavior is different ac
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[2]/td[2]/span[2]/span" equals "VM LPE Investigator Test"
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[3]/td[2]/span[2]/span" equals "VM LPE Investigator Test"
     And I assert that value at "//*[@id='VMAML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32']/table/tbody/tr[4]/td[2]/span[2]/span" equals "VM LPE Supervisor Test"
+    And I wait here for: "2" seconds
     And I logout
       #7
     When I log into NetReveal as "<user2>"
+    And I wait here for: "3" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I put value from "DisclosureID" into field at "//*[@id='DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1']"
