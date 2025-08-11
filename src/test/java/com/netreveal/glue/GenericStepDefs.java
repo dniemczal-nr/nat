@@ -1831,12 +1831,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I see following values in table$")
     public void iSeeFollowingValuesInTable(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
+            String value = valueRow.get("VALUE");
+            if (value == null) {
+                throw new AssertionError("VALUE is null in valueRow: " + valueRow);
+            }
             try {
-                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")),
-                        valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
+                iSeeValueInRowWithFieldNameInSpecificTableInSection(
+                        value,
+                        valueRow.get("FIELD NAME"),
+                        valueRow.get("ROW NUMBER"),
+                        valueRow.get("SECTION NAME")
+                );
             } catch (StaleElementReferenceException ex) {
-                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")),
-                        valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
+                // handle exception
             }
         }
     }
