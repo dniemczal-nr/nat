@@ -56,7 +56,7 @@ Feature: Historical Data - Cases Search Screen
     And I click button with label: "Submit"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     Then I should see message: "CFG-10027 - Case Identifier exceeds maximum length of 32."
-    When I enter value: "%0%" to text field: "CASE_IDENTIFIER"
+    When I enter value: "%1033%" to text field: "CASE_IDENTIFIER"
     And I click button with label: "Submit"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
     Then I am on Historical Case Details Page
