@@ -5184,4 +5184,38 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         Assert.assertEquals(actualValue, expectedValue,
                 "Value at xpath [" + xpath + "] was [" + actualValue + "], but expected [" + expectedValue + "]");
     }
+
+    @Then("I assert that field with xpath: {string} is not editable")
+    public void assertThatFieldWithXpathIsNotEditable(String xpath) {
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
+
+        // Check if the element is a span with non-interactive content or has a read-only class
+        boolean isNotEditable = element.getAttribute("class").contains("ab-read-only")
+                || !"text".equals(element.getTagName())
+                        && !"textarea".equals(element.getTagName())
+                        && !"select".equals(element.getTagName());
+
+        assertTrue("The element with xpath " + xpath + " should not be editable", isNotEditable);
+    }
+
+    @Then("I assert that field with xpath: {string} is editable")
+    public void assertThatFieldWithXpathIsEditable(String xpath) {
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
+
+        // Check if the element is an input, textarea, or select and is enabled
+        boolean isEditable = element.isEnabled()
+                && (element.getTagName().equalsIgnoreCase("input")
+                        || element.getTagName().equalsIgnoreCase("textarea")
+                        || element.getTagName().equalsIgnoreCase("select"));
+
+        assertTrue("The element with xpath " + xpath + " should be editable", isEditable);
+    }
+
+    @Then("I assert that field with id {string} is mandatory")
+    public void assertThatFieldWithIdIsMandatory(String id) {
+        WebElement element = driver.findElement(By.id(id));
+        String classAttr = element.getAttribute("class");
+        boolean isMandatory = classAttr.contains("ab-mandatory") || classAttr.contains("mandatoryFieldBkgColour");
+        assertTrue("Field with id " + id + " is not mandatory.", isMandatory);
+    }
 }
