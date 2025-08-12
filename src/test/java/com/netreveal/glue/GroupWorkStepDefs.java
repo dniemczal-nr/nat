@@ -1203,6 +1203,7 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.resetResultView();
         allAlertsPage.searchRememberedAlert();
+        allAlertsPage.fillDateFromField("01/01/2015");
         allAlertsPage.clickSearch();
     }
 
