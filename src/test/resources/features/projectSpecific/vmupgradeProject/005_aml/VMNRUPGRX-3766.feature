@@ -3,7 +3,7 @@
 @VMNRUPGRX-3766
 @aml_regression
 @full_regression
-@zn_testing
+
 Feature: [VMNRUPGRX-3766] Refer to Senior Colleague
 
   Background:

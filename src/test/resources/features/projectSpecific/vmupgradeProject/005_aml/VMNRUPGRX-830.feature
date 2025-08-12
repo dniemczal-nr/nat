@@ -3,7 +3,6 @@
 @VMNRUPGRX-830
 @aml_regression
 @full_regression
-  @zn_testing
 
 Feature: [VMNRUPGRX-830] NU-1184 For Manual AML Alert, Unable to change main customer
 
