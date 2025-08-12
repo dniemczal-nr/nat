@@ -949,9 +949,9 @@ public class Utils extends BasePage<Utils> {
 
     public WebElement getSectionByNameUseMap(String sectionName) {
         Map<String, String> sectionMap = new HashMap<>();
-        sectionMap.put("Alert Details", "SNB_EIM_HistWLMAlertDetails_BatchAlertDetails");
-        sectionMap.put("Customer Details", "SNB_EIM_WLM_CustomerDetails_Generic");
-        sectionMap.put("Case Details", "SNB_EIM_HistoricalCaseDetails_Details");
+        sectionMap.put("Alert Details", "VMRO_EIM_Customer_HistoricalAlertDetails");
+        //sectionMap.put("Customer Details", "SNB_EIM_WLM_CustomerDetails_Generic");
+        sectionMap.put("Case Details", "VMRO_EIM_Customer_HistoricalCaseDetails");
         // Add more: sectionMap.put("Other Section Name", "sectionDivIdHere");
         String sectionId = sectionMap.get(sectionName);
 
