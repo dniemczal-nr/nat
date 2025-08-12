@@ -1645,7 +1645,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I maximise SEARCH MY ALERTS section$")
     public void iMaximiseSection2() throws Throwable {
-        String xpath = "//*[@id=\"outerSectionSNB_WLM_MyAlertsSearch\"]/div[1]/span";
+        String xpath = "//*[@id=\"outerSectionVMRO_EIM_HistAlertsSearch\"]/div[1]/span";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();

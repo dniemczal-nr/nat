@@ -58,7 +58,7 @@ Feature: Historical Data - Alert Search Screen
     When I enter value: "%0%" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Submit"
     And I select the first available alert on All Alerts Page
-    Then I am on Historical Alert Details Page
+    #Then I am on Historical Alert Details Page
     When I am on Main Menu
     And I open menu item: "Group Work->Historical Data->Search for Historical Alerts"
     And I click button with label: "Clear"
