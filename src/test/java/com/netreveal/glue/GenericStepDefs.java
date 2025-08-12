@@ -876,8 +876,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpathRows));
         assertThat(section.findElements(By.xpath(xpathRows)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpathRows)).get(finalRowNumber - 1);
-        row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"),
-                field))).click();
+        String cellLinkXpath = String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"), field);
+        waits.waitForElementVisibility(row.findElement(By.xpath(cellLinkXpath)));
+        row.findElement(By.xpath(cellLinkXpath)).click();
         iWaitForProcessingEnd();
     }
 
