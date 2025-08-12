@@ -30,14 +30,14 @@ Feature: Historical Data - Alert Search Screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->Historical Data->Search for Historical Alerts"
-    Then I see column: "Alert ID" in table in section: "VMHIST_HistAlertsSearchResults"
-    Then I see column: "Alert Type/Sub-Type" in table in section: "VMHIST_HistAlertsSearchResults"
-    Then I see column: "Alert Description" in table in section: "VMHIST_HistAlertsSearchResults"
-    Then I see column: "Case Name" in table in section: "VMHIST_HistAlertsSearchResults"
-    Then I see column: "Alert Status" in table in section: "VMHIST_HistAlertsSearchResults"
-    Then I see column: "Last Action Date" in table in section: "VMHIST_HistAlertsSearchResults"
-    Then I see column: "Last Change By" in table in section: "VMHIST_HistAlertsSearchResults"
-    Then I see column: "Customer ID" in table in section: "VMHIST_HistAlertsSearchResults"
+    Then I see column: "Alert ID" in table in section: "VMRO_EIM_HistAlertsSearchResults"
+    Then I see column: "Alert Type/Sub-Type" in table in section: "VMRO_EIM_HistAlertsSearchResults"
+    Then I see column: "Alert Description" in table in section: "VMRO_EIM_HistAlertsSearchResults"
+    Then I see column: "Case Name" in table in section: "VMRO_EIM_HistAlertsSearchResults"
+    Then I see column: "Alert Status" in table in section: "VMRO_EIM_HistAlertsSearchResults"
+    Then I see column: "Last Action Date" in table in section: "VMRO_EIM_HistAlertsSearchResults"
+    Then I see column: "Last Change By" in table in section: "VMRO_EIM_HistAlertsSearchResults"
+    Then I see column: "Customer ID" in table in section: "VMRO_EIM_HistAlertsSearchResults"
 
     Examples:
       | user  |

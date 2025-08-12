@@ -15,7 +15,7 @@ Feature: Historical Data on Customer Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    And I click on tab with label: "Historical Data for"
     Then I see element with id: "VMRO_EIM_Cust_HistoricalData_Header"
     Then I see section with name: "All Alerts"
     Then I see section with name: "Cases"
@@ -33,7 +33,7 @@ Feature: Historical Data on Customer Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    And I click on tab with label: "Historical Data for"
     Then I see column: "Alert ID" in section: "All Alerts"
     Then I see column: "Alert Type/Sub-Type" in section: "All Alerts"
     Then I see column: "Alert Description" in section: "All Alerts"
@@ -75,7 +75,7 @@ Feature: Historical Data on Customer Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    And I click on tab with label: "Historical Data for"
     Then I see column: "Case Name" in section: "Cases"
     Then I see column: "Case ID" in section: "Cases"
     Then I see column: "Created On" in section: "Cases"
@@ -115,7 +115,7 @@ Feature: Historical Data on Customer Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    And I click on tab with label: "Historical Data for"
     Then I see column: "Customer ID" in section: "Notes"
     Then I see column: "Author" in section: "Notes"
     Then I see column: "Date" in section: "Notes"
@@ -140,7 +140,7 @@ Feature: Historical Data on Customer Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    And I click on tab with label: "Historical Data for"
     And I see column: "Customer ID" in section: "Attached Files"
     And I see column: "Date" in section: "Attached Files"
     And I see column: "Document Name" in section: "Attached Files"
