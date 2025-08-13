@@ -35,6 +35,7 @@ Feature: SSSMP1VUIO-1820 Receive a SWIFT Message then make a search first on All
       | Receiver Name                   | Robert Mugabe%             |
 
     And I filter results by "Realtime Message ID" column with "#13#2#3#4#1820" value
+    And I filter results by "Type/Sub-Type" column with "Compliance" value
     #SNB Attributes CHECK
     #SNB Attributes in Matching Alerts section CHECK
     Then I see value: "SSSMP1VUIO-1820-20" in column: "Ref 20" in row: "1" in section name: "Matching Alerts"
@@ -55,7 +56,7 @@ Feature: SSSMP1VUIO-1820 Receive a SWIFT Message then make a search first on All
     And I wait here for: "1" seconds
     #Assigning an alert to be able to find it in My Active Alerts
     And I select key action type: "Assign"
-    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I wait here for: "1" seconds
 
@@ -98,8 +99,8 @@ Feature: SSSMP1VUIO-1820 Receive a SWIFT Message then make a search first on All
     And I see value: "GB82WEST12345698765432" in column: "Beneficiary Account Number" in row: "1" in section name: "My Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "My Alerts"
     Then I wait here for: "1" seconds
-#
-#
+
+
     Examples:
       | users  |
       | admin  |
