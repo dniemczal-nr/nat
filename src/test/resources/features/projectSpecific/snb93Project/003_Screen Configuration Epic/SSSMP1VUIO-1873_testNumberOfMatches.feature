@@ -7,7 +7,7 @@
 @snb_apps_93_1.9.0
 @snb_apps_93_003
 
-Feature: SSSMP1VUIO-1873 Receive a SWIFT Message then make a search first on All Alerts, then on My Alerts, confirm the content of the fields
+Feature: SSSMP1VUIO-1873 Receive a SWIFT Message then make a search first on All Alerts, then on Alert Details and confirm the content of the new field
 
   Background:
     Given I open NetReveal Environment
