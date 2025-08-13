@@ -112,4 +112,5 @@ Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visibl
 
     Examples:
       | user  | domain         | select_user | group                        | group2                        | group3                      | sanct_user      | domain2       |
-      | admin | Operations WLM | System User | Operations Supervisory Group | Sanctions Investigation Group | Sanctions Supervisory Group | sanctsupervisor | Sanctions WLM |
+      #| admin | Operations WLM | System User | Operations Supervisory Group | Sanctions Investigation Group | Sanctions Supervisory Group | sanctsupervisor | Sanctions WLM |
+      | opsinvestigator | Operations WLM | System User | Operations Supervisory Group | Sanctions Investigation Group | Sanctions Supervisory Group | sanctsupervisor | Sanctions WLM |

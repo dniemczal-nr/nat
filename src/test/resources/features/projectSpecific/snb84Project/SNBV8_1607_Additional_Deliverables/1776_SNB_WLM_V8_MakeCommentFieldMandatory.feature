@@ -138,7 +138,8 @@ Feature: SNBV8-1776 - Make comment field mandatory
 
     Examples:
       | user  | username_sup          | group_sup                    |
-      | admin | SNB Operations Super* | Operations Supervisory Group |
+      #| admin | SNB Operations Super* | Operations Supervisory Group |
+      | opsinvestigator | SNB Operations Super* | Operations Supervisory Group |
 
 
   Scenario Outline: Mandatory comment field test for workflow actions from alert status 'Match Requested'
