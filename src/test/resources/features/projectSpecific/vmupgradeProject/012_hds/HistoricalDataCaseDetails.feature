@@ -15,7 +15,8 @@ Feature: Historical Data on Case Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    #And I click on tab with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I see element with id: "VMRO_EIM_Cust_HistoricalData_Header"
     Then I see tab with label: "Case Details"
@@ -39,7 +40,8 @@ Feature: Historical Data on Case Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    #And I click on tab with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I see value: "Personal Customer: VEDA KINDRED: YBCUST-000094" in text field with class: "pairLeft captionspan_VMRO_EIM_Cust_HistData_Header_DataFor"
     Then I see value: "RETAIL" in text field with class: "pairLeft captionspan_VMRO_EIM_Cust_HistData_Header_CustCategory"
@@ -55,7 +57,8 @@ Feature: Historical Data on Case Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    #And I click on tab with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I see following values in fields in section with name
       | SECTION NAME | FIELD NAME           | VALUE                          |
@@ -81,7 +84,8 @@ Feature: Historical Data on Case Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    #And I click on tab with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I click on tab with label: "Historical Case Audit Log"
     When I click link table header with name "Date" in table with id "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
@@ -110,7 +114,8 @@ Feature: Historical Data on Case Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    #And I click on tab with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I click on tab with label: "Related Subjects"
     When I click link table header with name "Subject ID" in table with id "VMRO_Related_Subjects_Cases_listTable"
@@ -135,7 +140,8 @@ Feature: Historical Data on Case Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    #And I click on tab with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "C160701068" in column named: "Case ID" in section name: "Cases"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I click on tab with label: "Attachments"
@@ -161,7 +167,8 @@ Feature: Historical Data on Case Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    #And I click on tab with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_CasesList_interactiveListTable_1"
     And I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_CasesList_interactiveListTable_8"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
@@ -180,7 +187,8 @@ Feature: Historical Data on Case Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    #And I click on tab with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "C160701068" in column named: "Case ID" in section name: "Cases"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I click on tab with label: "Notes"
@@ -202,7 +210,8 @@ Feature: Historical Data on Case Details screen
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click on tab with label: "Historical Data"
+    #And I click on tab with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "C160701072" in column named: "Case ID" in section name: "Cases"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I click on tab with label: "Current Alerts List"

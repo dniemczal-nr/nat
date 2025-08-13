@@ -6,7 +6,8 @@ import org.openqa.selenium.support.FindBy;
 
 public class HistoricalCaseDetailsPage extends CommonNetRevealPage<HistoricalCaseDetailsPage> {
 
-    @FindBy(xpath = "//a[contains(@id, 'VMRO_EIM_Customer_HistoricalCaseDetails') and contains(normalize-space(.), 'Historical Case Audit Log')]")
+    //@FindBy(xpath = "//a[contains(@id, 'VMRO_EIM_Customer_HistoricalCaseDetails') and contains(normalize-space(.), 'Historical Case Audit Log')]")
+    @FindBy(xpath = "//a[contains(@id, 'outerSectionVMRO_EIM_Customer_HistoricalCaseDetails') and contains(normalize-space(.), 'Historical Case Audit Log')]")
     private WebElement caseAuditLog;
 
     public static HistoricalCaseDetailsPage initHistoricalCaseDetailsPage() {

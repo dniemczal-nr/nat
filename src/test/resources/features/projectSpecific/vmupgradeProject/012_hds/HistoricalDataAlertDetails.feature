@@ -40,7 +40,8 @@ Feature: Historical Data on Alert Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
-    And I click element with label: "Historical Data"
+    #And I click element with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A191000049032" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     Then I see following values in fields
@@ -65,7 +66,8 @@ Feature: Historical Data on Alert Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
-    And I click element with label: "Historical Data"
+    #And I click element with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A191000049032" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     When I click on tab with label: "Related Subjects"
@@ -92,7 +94,8 @@ Feature: Historical Data on Alert Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
-    And I click element with label: "Historical Data"
+    #And I click element with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A20150619002691" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     When I click link table header with name "Date" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
@@ -118,7 +121,8 @@ Feature: Historical Data on Alert Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
-    And I click element with label: "Historical Data"
+    #And I click element with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A20150619002471" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     When I click on tab with label: "Transaction List"
@@ -167,7 +171,8 @@ Feature: Historical Data on Alert Details screen
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
-    And I click element with label: "Historical Data"
+    #And I click element with label: "Historical Data"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A1505002206" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     When I click on tab with label: "Notes"
