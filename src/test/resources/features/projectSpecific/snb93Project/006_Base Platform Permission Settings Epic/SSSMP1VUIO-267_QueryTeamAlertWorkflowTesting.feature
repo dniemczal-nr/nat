@@ -13,13 +13,13 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     Given I open NetReveal Environment
 
   Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
-    When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-267_Pain001.xml"
+    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-267_Pain001New.xml"
     And I clear the message queue "SNB.FROM.NETREVEAL.1"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-    And I save the response to file "testFiles/MxMessages/sanity/messages/267mxMessage.xml.out"
+    And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+    And I save the responses to file "testFiles/MxMessages/sanity/messages/267mxMessage.xml.out"
     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/267mxMessage.xml.out"
-    And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/267mxMessage.xml.out"
+    And I remember the transactions IDs from the response file "testFiles/MxMessages/sanity/messages/267mxMessage.xml.out"
 
   Scenario Outline: Compliance Alert - Test Compliance No Response from Information Requested
     When I log into NetReveal as "admin"
@@ -30,7 +30,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Date From       | 01/05/2009            |
       | Active/Inactive | Active                |
       | Status          | New                   |
-    And I search for the remembered transaction ID in the Message Id field
+    And I search for the remembered transaction ID number 1 in the Message Id field
     Then I select the first not locked alert on All Alerts Page
     And I wait here for: "5" seconds
     #Assign
@@ -92,6 +92,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Date From       | 01/05/2009            |
       | Active/Inactive | Active                |
       | Status          | New                   |
+      And I search for the remembered transaction ID number 2 in the Message Id field
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -155,6 +156,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Date From       | 01/05/2009            |
       | Active/Inactive | Active                |
       | Status          | New                   |
+    And I search for the remembered transaction ID number 3 in the Message Id field
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -212,6 +214,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Date From       | 01/05/2009            |
       | Active/Inactive | Active                |
       | Status          | New                   |
+    And I search for the remembered transaction ID number 4 in the Message Id field
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
