@@ -9,6 +9,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -312,6 +313,42 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         } else {
             throw new AssertionError("No trxId found after <key><![CDATA[trxId]]></key> in response file.");
         }
+    }
+
+    public void rememberAllTrxIdsFromResponseFile(String responseFile) {
+        String xmlContent = FileReaderSupport.read(responseFile);
+        Pattern pattern = Pattern.compile(
+                "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
+                Pattern.DOTALL
+        );
+        Matcher matcher = pattern.matcher(xmlContent);
+        List<String> trxIds = new ArrayList<>();
+        while (matcher.find()) {
+            trxIds.add(matcher.group(1).trim());
+        }
+        if (trxIds.isEmpty()) {
+            throw new AssertionError("No trxId found in response file.");
+        }
+        scenarioDataContainer.putValue("transactionIds", String.valueOf(trxIds));
+        System.out.println("Transaction IDs remembered: " + trxIds);
+    }
+
+    public void insertTransactionIdByIndexIntoMessageId(int index) {
+        String trxIdsStr = scenarioDataContainer.getValue("transactionIds");
+        if (trxIdsStr == null || trxIdsStr.isEmpty()) {
+            throw new AssertionError("No remembered transaction IDs found.");
+        }
+        List<String> trxIds = List.of(trxIdsStr.replaceAll("[\\[\\]\\s]", "").split(","));
+        if (index < 1 || index > trxIds.size()) {
+            throw new AssertionError("Index out of bounds for transaction IDs list.");
+        }
+        final String txnId = trxIds.get(index - 1); // Declare right before use and make final
+        waits.waitForProcessingToFinish(processingTable);
+        WebElement messageIdField = driver.findElement(By.xpath("//input[contains(@title,'Message Id') or contains(@title,'Message ID')]"));
+        waits.waitForElementVisibility(messageIdField);
+        messageIdField.clear();
+        messageIdField.sendKeys(txnId);
+        System.out.println("Inserted Message ID: " + txnId);
     }
 
     public void insertRememberedTransactionIdIntoMessageId() {

@@ -472,9 +472,19 @@ public class RealtimeStepDefs {
         transactionWorklistPage.rememberTrxIdFromResponseFile(responseFile);
     }
 
+    @When("^I remember the transactions IDs from the response file \"([^\"]*)\"$")
+    public void rememberAllTransactionsId(String responseFile) {
+        transactionWorklistPage.rememberAllTrxIdsFromResponseFile(responseFile);
+    }
+
     @When("^I search for the remembered transaction ID in the Message Id field$")
     public void searchForRememberedTransactionIdInMessageId() {
         transactionWorklistPage.insertRememberedTransactionIdIntoMessageId();
+    }
+
+    @When("^I search for the remembered transaction ID number (\\d+) in the Message Id field$")
+    public void searchForRememberedTransactionIdByIndex(int index) {
+        transactionWorklistPage.insertTransactionIdByIndexIntoMessageId(index);
     }
 
     @Then("^I compare the expected checks with the actual checks$")
