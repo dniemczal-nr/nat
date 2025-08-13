@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@350_WLM_Get_Next_Alert_Audit_Displays_Incorrect_Username " rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @350_WLM_Get_Next_Alert_Audit_Displays_Incorrect_Username
