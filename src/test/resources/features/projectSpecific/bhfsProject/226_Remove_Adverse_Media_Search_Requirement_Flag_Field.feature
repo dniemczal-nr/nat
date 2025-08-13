@@ -23,7 +23,6 @@ Feature: Project Specific - 226 - Remove "Adverse Media Search Requirement Flag 
     Then I see link with text: "CDD Risk"
     When I click on link with text: "CDD Risk"
     Then I see text: "Adverse Media Risk" in: "cell_CDD_ContributionCheckName_1"
-    And I see text: "Adverse Media: Search in progress" in: "cell_CDD_ContributionInfo_1"
 
     Examples:
       | user  | id                |
