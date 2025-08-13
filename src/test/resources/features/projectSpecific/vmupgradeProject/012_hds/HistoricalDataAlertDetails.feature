@@ -43,17 +43,21 @@ Feature: Historical Data on Alert Details screen
     #And I click on tab with label: "Historical Data"
     #And I click element with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
-    And I enter text: "A191000049032" in column named: "Alert ID" in section name: "All Alerts"
-    Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
+    And I enter text: "A20150619002471" in column named: "Alert ID" in section name: "All Alerts"
+    Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "VMRO_EIM_Cust_HistoricalData_AlertsList"
     Then I see following values in fields
-      | FIELD NAME       | VALUE                                                  |
-      | ALERT_IDENTIFIER | A191000049032                                          |
-      | ALERT_STATUS     | New                                                    |
-      | CREATED_ON       | 03/09/2015                                             |
-      | ALERT_DATE       | 13/01/2013                                             |
-      | ALERT_DESC       | Score: 28.0 Risk Level: High Previous Risk Level: High |
-      | LAST_UPDATED_ON  | 16/07/2025                                             |
-      | DOMAIN_NAME      | NCB ODD                                                |
+      | FIELD NAME                | VALUE                                             |
+      | ALERT_IDENTIFIER          | A20150619002471                                   |
+      | ALERT_DATE                | 09/01/2009 23:59:59                               |
+      | ALERT_STATUS              | New                                               |
+      | ALERT_DESC                | DS37 : The total amount of outgoing international payments today is 236650.17 stg and exceeds the threshold 20000 stg and exceeds 200 percentage of the average credit turnover during the previous three months: last month's turnover: 0 euro; month-2: 0 stg; month-3: 0 stg. |
+      | CASE_IDENTIFIER           |                                                                                                                                                                                                                                                                                  |
+      | PRIMARY_RM                |                                                   |
+      | CREATED_ON                | 19/01/2016 14:36:14                               |
+      | LAST_UPDATED_ON           | 19/06/2015 10:33:23                               |
+      | CLOSED_ON                 |                                                   |
+      | DOMAIN_NAME               | AML - Suspicious Activity                         |
+      | ASSIGNED_TO               |                                                   |
 
     Examples:
       | user  | cust_id                       |
@@ -129,7 +133,7 @@ Feature: Historical Data on Alert Details screen
     When I click on tab with label: "Transaction List"
     When I click link table header with name "Transaction Id" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
     Then I see value: "CBTXN-NUM-179-20090109" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_TxnID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
-    When I click link table header with name "Transaction Date" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    When I click link table header with name "Transaction date" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
     Then I see value: "06/01/2009 00:00:00" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_PostingDate" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
     When I click link table header with name "Account Id" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
     Then I see value: "CBREF-ACCTEST-254-20090109" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_AccountID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
