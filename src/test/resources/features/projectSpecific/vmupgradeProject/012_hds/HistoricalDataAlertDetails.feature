@@ -104,7 +104,7 @@ Feature: Historical Data on Alert Details screen
     When I click link table header with name "Document Name" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     Then I see value: "ThirdDocAttach" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_DocName" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     When I click link table header with name "File Type" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
-    Then I see value: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_FileType" in row: "2" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    Then I see value: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_FileType" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     When I click link table header with name "Attached By" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     Then I see value: "Jurgen Schweiss" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_AttachedBy" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     When I click link table header with name "Comment" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
