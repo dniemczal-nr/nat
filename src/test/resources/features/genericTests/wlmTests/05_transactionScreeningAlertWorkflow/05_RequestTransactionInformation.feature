@@ -27,6 +27,8 @@ Feature: WLM - TS - 005 - Alert - Request Transaction Information action
     And I select the first not locked Transaction on Alerted RT Transactions
     And I select the first not locked "<status>" alert on Alerted RT Transactions
     And I select key action "Request Transaction Information" and reason "Not mentioned" on RBI Alert Details Page
+    And I click element by text: "Customer"
+    And I click save on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is exactly "Pending" on Alert Details Page
 
