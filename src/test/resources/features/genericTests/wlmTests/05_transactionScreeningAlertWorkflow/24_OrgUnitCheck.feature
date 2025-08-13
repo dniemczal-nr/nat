@@ -10,7 +10,7 @@
 @QuickRegressionAlerts
 @Regression
 
-Feature: WLM - TS - 23 - Alert - Create alert and check OrgUnit
+Feature: WLM - TS - 024 - Alert - Create alert and check OrgUnit
 
   Background:
     Given I open NetReveal Environment

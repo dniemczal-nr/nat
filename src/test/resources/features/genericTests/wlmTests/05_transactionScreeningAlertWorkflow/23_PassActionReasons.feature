@@ -10,7 +10,7 @@
 @QuickRegressionAlerts
 @Regression
 
-Feature: WLM - TS - 23 - Alert - Check Pass key action reasons
+Feature: WLM - TS - 023 - Alert - Check Pass key action reasons
 
   Background:
     Given I open NetReveal Environment

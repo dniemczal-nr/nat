@@ -10,7 +10,7 @@
 @QuickRegressionAlerts
 @Regression
 
-Feature: WLM - TS - 25 - Alert - Alerted Rt Transaction Details
+Feature: WLM - TS - 025 - Alert - Alerted Rt Transaction Details
 
   Background:
     Given I open NetReveal Environment

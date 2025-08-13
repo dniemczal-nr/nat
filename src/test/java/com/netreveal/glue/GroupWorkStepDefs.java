@@ -1552,9 +1552,10 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I attach document on Alert Details Page$")
-    public void iAttachDocumentOnAlertDetailsPage() {
+    public void iAttachDocumentOnAlertDetailsPage() throws InterruptedException {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.fillRequiredToAttachFileFields();
+        wait(100);
         alertDetailsManualPage.clickSave();
     }
 
