@@ -66,9 +66,9 @@ Feature: Historical Data - Alert Search Screen
     And I click button with label: "Submit"
     And I click element by id: "ToolTables_VMRO_EIM_HistAlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_VMRO_EIM_HistAlertsSearchResults_interactiveListTable_4"
-    And I enter value: "%0%" to filter field with title: "Case Name"
-    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Alerts"
-    Then I am on Historical Case Details Page
+    And I enter value: "%0%" to filter field with title: "Alert ID"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    Then I am on Historical Alert Details Page
 
     Examples:
       | user  | wrong_value |
