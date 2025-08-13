@@ -47,7 +47,7 @@ Feature: Historical Data on Alert Details screen
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     Then I see following values in fields
       | FIELD NAME       | VALUE                                                  |
-      | ALERT_IDENTIFIER | A191000049032                                      |
+      | ALERT_IDENTIFIER | A191000049032                                          |
       | ALERT_STATUS     | New                                                    |
       | CREATED_ON       | 03/09/2015                                             |
       | ALERT_DATE       | 13/01/2013                                             |
@@ -102,7 +102,7 @@ Feature: Historical Data on Alert Details screen
     When I click link table header with name "Date" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     Then I see value: "06/02/2018 13:05:46" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_Date" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     When I click link table header with name "Document Name" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
-    Then I see value: "ThirdDocAttach" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_DocName" in row: "2" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    Then I see value: "ThirdDocAttach" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_DocName" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     When I click link table header with name "File Type" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     Then I see value: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_FileType" in row: "2" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     When I click link table header with name "Attached By" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"

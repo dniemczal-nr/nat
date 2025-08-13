@@ -67,9 +67,9 @@ Feature: Historical Data - Alert Search Screen
     And I click element by id: "ToolTables_VMRO_EIM_HistAlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_VMRO_EIM_HistAlertsSearchResults_interactiveListTable_4"
     And I enter value: "%A20150618001415%" to filter field with title: "Alert ID"
-    #And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    #And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "VMRO_EIM_HistAlertsSearchResults"
-    And I click first link on table with id: "VMRO_EIM_HistAlertsSearchResults_interactiveListTable"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    #And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "VMRO_EIM_HistAlertsSearchResults_interactiveListTable_wrapper"
+    #And I click first link on table with id: "VMRO_EIM_HistAlertsSearchResults_interactiveListTable"
     Then I am on Historical Alert Details Page
 
     Examples:
