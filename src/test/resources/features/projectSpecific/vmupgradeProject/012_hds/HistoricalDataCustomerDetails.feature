@@ -42,7 +42,7 @@ Feature: Historical Data on Customer Details screen
     Then I see column: "Case Name" in section: "All Alerts"
     Then I see column: "Alert Status" in section: "All Alerts"
     Then I see column: "Last Action Date" in section: "All Alerts"
-    Then I see column: "Last Action By" in section: "All Alerts"
+    Then I see column: "Last Change By" in section: "All Alerts"
     Then I see column: "Customer ID" in section: "All Alerts"
     When I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_1"
     And I wait here for: "1" seconds
@@ -81,11 +81,11 @@ Feature: Historical Data on Customer Details screen
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     Then I see column: "Case Name" in section: "Cases"
     Then I see column: "Case ID" in section: "Cases"
-    Then I see column: "Created On" in section: "Cases"
+    Then I see column: "Case Date" in section: "Cases"
     Then I see column: "Status" in section: "Cases"
     Then I see column: "Number of Alerts" in section: "Cases"
-    Then I see column: "Last Action Date" in section: "Cases"
-    Then I see column: "Last Action By" in section: "Cases"
+    Then I see column: "Last Change Date" in section: "Cases"
+    Then I see column: "Last Change By" in section: "Cases"
     Then I see column: "Customer ID" in section: "Cases"
     When I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_CasesList_interactiveListTable_1"
     And I wait here for: "1" seconds
