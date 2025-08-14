@@ -5312,6 +5312,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         for (Map<String, String> valueRow : valueList) {
             String fieldName = valueRow.get("FIELD NAME");
             String expectedValue = valueRow.get("VALUE");
+            if (expectedValue == null) {
+                expectedValue = "";
+            }
             Utils.assertVisibleFieldValueEquals(driver, fieldName, expectedValue);
         }
     }

@@ -51,13 +51,13 @@ Feature: Historical Data on Alert Details screen
       | ALERT_DATE                | 09/01/2009 23:59:59                               |
       | ALERT_STATUS              | New                                               |
       | ALERT_DESC                | DS37 : The total amount of outgoing international payments today is 236650.17 stg and exceeds the threshold 20000 stg and exceeds 200 percentage of the average credit turnover during the previous three months: last month's turnover: 0 euro; month-2: 0 stg; month-3: 0 stg. |
-      | CASE_IDENTIFIER           |                                                   |
-      | PRIMARY_RM                |                                                   |
+      | CASE_IDENTIFIER           | ""                                                |
+      | PRIMARY_RM                | ""                                                |
       | CREATED_ON                | 19/01/2016 14:36:14                               |
       | LAST_UPDATED_ON           | 19/06/2015 10:33:23                               |
-      | CLOSED_ON                 |                                                   |
+      | CLOSED_ON                 | ""                                                |
       | DOMAIN_NAME               | AML - Suspicious Activity                         |
-      | ASSIGNED_TO               |                                                   |
+      | ASSIGNED_TO               | ""                                                |
 
     Examples:
       | user  | cust_id                       |
