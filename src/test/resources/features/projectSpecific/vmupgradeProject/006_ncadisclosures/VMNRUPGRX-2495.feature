@@ -3,7 +3,6 @@
 @VMNRUPGRX-2495
 @ncadisclosures_regression
 @full_regression
-  @zn_testing
 
 Feature: [VMNRUPGRX-2495] - Group Work -> All Disclosure -> Enter the Subject I'd of the customer -> Click on search button -> Error message is displayed
 
