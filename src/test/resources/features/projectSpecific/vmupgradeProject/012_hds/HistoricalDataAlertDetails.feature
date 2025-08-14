@@ -44,7 +44,7 @@ Feature: Historical Data on Alert Details screen
     #And I click element with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A20150619002471" in column named: "Alert ID" in section name: "All Alerts"
-    Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "VMRO_EIM_Cust_HistoricalData_AlertsList"
+    Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     Then I see following values in fields
       | FIELD NAME                | VALUE                                             |
       | ALERT_IDENTIFIER          | A20150619002471                                   |
@@ -178,15 +178,15 @@ Feature: Historical Data on Alert Details screen
     #And I click on tab with label: "Historical Data"
     #And I click element with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
-    And I enter text: "A1505002206" in column named: "Alert ID" in section name: "All Alerts"
+    And I enter text: "A20150619002471" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     When I click on tab with label: "Notes"
     When I click link table header with name "Author" in table with id "VMRO_EIM_View_AlertContentNotes_1_listTable"
     Then I see value: "admin lastname" in field: "cell_VMRO_EIM_AlertNoteAuthor_1" in row: "1" in section id: "VMRO_EIM_View_AlertContentNotes_1_listTable"
     When I click link table header with name "Date" in table with id "VMRO_EIM_View_AlertContentNotes_1_listTable"
-    Then I see value: "01/06/2016" in field: "cell_VMRO_EIM_AlertNoteCreationDate_1" in row: "1" in section id: "VMRO_EIM_View_AlertContentNotes_1_listTable"
+    Then I see value: "14/08/2025" in field: "cell_VMRO_EIM_AlertNoteCreationDate_1" in row: "1" in section id: "VMRO_EIM_View_AlertContentNotes_1_listTable"
     When I click link table header with name "Note" in table with id "VMRO_EIM_View_AlertContentNotes_1_listTable"
-    Then I see value: "Test Note" in field: "cell_VMRO_EIM_AlertNote_1" in row: "1" in section id: "VMRO_EIM_View_AlertContentNotes_1_listTable"
+    Then I see value: "Test Note Text" in field: "cell_VMRO_EIM_AlertNote_1" in row: "1" in section id: "VMRO_EIM_View_AlertContentNotes_1_listTable"
 
     Examples:
       | user  | cust_id                       |

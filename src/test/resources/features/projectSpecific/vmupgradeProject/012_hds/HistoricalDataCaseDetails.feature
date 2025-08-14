@@ -66,7 +66,7 @@ Feature: Historical Data on Case Details screen
       | Case Details | CASE_NAME            | CYBG1Case15                    |
       | Case Details | CASE_DESCRIPTION     | test                           |
       | Case Details | CASE_STATUS          | Under Investigation            |
-      | Case Details | CLOSED_ON            |                                |
+      | Case Details | CLOSED_ON            | ""                             |
       | Case Details | CASE_REASON          | Further Investigation on Case  |
       | Case Details | CREATED_ON           | 09/08/2016 07:37:35            |
       | Case Details | CASE_CLOSURE_REASON  | Further Investigation Required |
@@ -170,7 +170,7 @@ Feature: Historical Data on Case Details screen
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_CasesList_interactiveListTable_1"
-    And I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_CasesList_interactiveListTable_8"
+    And I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_CasesList_interactiveListTable_4"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I click on tab with label: "Narrative"
     Then I see value: "Narrative" in text field: "Narrative"
