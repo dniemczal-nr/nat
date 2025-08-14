@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@SNBV8-2370_SNB_V8_HistoricalDataWLMAlertDetails" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SNBV8-2370_SNB_V8_HistoricalDataWLMWatchPersonAndCustomerDetails" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8_2282_SNB_V8_HistoricalWLMAlerts

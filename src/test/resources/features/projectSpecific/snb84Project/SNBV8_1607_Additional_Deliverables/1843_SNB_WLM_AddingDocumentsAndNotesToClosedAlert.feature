@@ -2,6 +2,7 @@
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBv8_1843_SNB_WLM_AddingDocumentsAndNotesToClosedAlert
+
 Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visible to Ops Investigator
 
   Background:
