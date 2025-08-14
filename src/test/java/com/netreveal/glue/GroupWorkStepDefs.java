@@ -2523,4 +2523,10 @@ public class GroupWorkStepDefs {
                 simpleSupport.getBatchAlertDetails())).isTrue();
     }
 
+    @Then("^I assert that Case status is assigned by \"([^\"]*)\" on Case Details Page$")
+    public void iAssertThatCaseStatusIsAssignedByOnCaseDetailsPage(String user) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCaseAssignByUser(user)).isTrue();
+    }
+
 }
