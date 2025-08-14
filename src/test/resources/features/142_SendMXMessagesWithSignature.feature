@@ -13,7 +13,7 @@ Feature: 142 Send MX Messages With Signature
   @Positive
   @MQ
   @SWIFT
-  @SWIFTMX
+  @SWIFT_MX
   @REFMTMT760#I#1
 
   Scenario: Proper alert is generated
