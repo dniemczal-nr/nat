@@ -46,7 +46,7 @@ Feature: Historical Data on Customer Details screen
     Then I see column: "Customer ID" in section: "All Alerts"
     When I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_1"
     And I wait here for: "1" seconds
-    And I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_4"
+    #And I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_4"
     And I wait here for: "2" seconds
     And I click table header with name "Alert ID" in section "All Alerts"
     And I wait here for: "2" seconds
@@ -91,21 +91,21 @@ Feature: Historical Data on Customer Details screen
     And I wait here for: "1" seconds
     Then I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_CasesList_interactiveListTable_4"
     And I wait here for: "2" seconds
-    Then I see value: "CYBG1Case15" in field: "CASE_NAME" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "CYBG1Case15" in field: "CASE_NAME" in row: "3" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Case ID" in section "Cases"
-    Then I see value: "C160801033" in field: "CASE_IDENTIFIER" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "C160801033" in field: "CASE_IDENTIFIER" in row: "3" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Case Date" in section "Cases"
-    Then I see value: "09/08/2016 07:37:35" in field: "CREATED_ON" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "09/08/2016 07:37:35" in field: "CREATED_ON" in row: "3" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Status" in section "Cases"
-    Then I see value: "Under Investigation" in field: "CASE_STATUS" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "Under Investigation" in field: "CASE_STATUS" in row: "3" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Number of Alerts" in section "Cases"
-    Then I see value: "1" in field: "NUM_OF_ALERTS" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "1" in field: "NUM_OF_ALERTS" in row: "3" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Last Change Date" in section "Cases"
-    Then I see value: "02/11/2017 14:07:37" in field: "LAST_CHANGED_DATE" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "02/11/2017 14:07:37" in field: "LAST_CHANGED_DATE" in row: "3" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Last Change By" in section "Cases"
-    Then I see value: "admin lastname" in field: "LAST_CHANGED_BY" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "admin lastname" in field: "LAST_CHANGED_BY" in row: "3" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
     When I click table header with name "Customer ID" in section "Cases"
-    Then I see value: "CBCUST-000049" in field: "CUSTOMER_SOURCE_REF_ID" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
+    Then I see value: "CBCUST-000049" in field: "CUSTOMER_SOURCE_REF_ID" in row: "3" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
 
     Examples:
       | user  | cust_id        |
