@@ -13,7 +13,8 @@ Feature: Historical Data on Alert Details screen
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
-    And I click button with label: "Search"
+    And I click button with label:
+    And I wait here for: "5" seconds
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     #And I click element with label: "Historical Data"
@@ -39,6 +40,7 @@ Feature: Historical Data on Alert Details screen
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
+    And I wait here for: "5" seconds
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     #And I click element with label: "Historical Data"
@@ -69,6 +71,7 @@ Feature: Historical Data on Alert Details screen
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
+    And I wait here for: "5" seconds
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     #And I click element with label: "Historical Data"
@@ -97,6 +100,7 @@ Feature: Historical Data on Alert Details screen
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
+    And I wait here for: "5" seconds
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     #And I click element with label: "Historical Data"
@@ -123,7 +127,8 @@ Feature: Historical Data on Alert Details screen
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
-    And I click button with label: "Search"
+    And I click button with label:
+    And I wait here for: "5" seconds
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     #And I click element with label: "Historical Data"
@@ -174,6 +179,7 @@ Feature: Historical Data on Alert Details screen
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
+    And I wait here for: "5" seconds
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     #And I click element with label: "Historical Data"
