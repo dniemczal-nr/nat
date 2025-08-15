@@ -45,7 +45,6 @@ Feature: Historical Data on Alert Details screen
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A20150619002471" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
-    Then I see following values in fields
     Then I see following values in field in section with given name
       | SECTION NAME | FIELD NAME                | VALUE                                             |
       |	All Alerts	 | ALERT_IDENTIFIER          | A20150619002471                                   |
