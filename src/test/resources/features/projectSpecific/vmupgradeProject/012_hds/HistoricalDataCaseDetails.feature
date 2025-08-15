@@ -67,7 +67,7 @@ Feature: Historical Data on Case Details screen
       | Case Details | CASE_NAME            | CYBG1Case15                    |
       | Case Details | CASE_DESCRIPTION     | test                           |
       | Case Details | CASE_STATUS          | Under Investigation            |
-      | Case Details | CLOSED_ON            | ""                             |
+      | Case Details | CLOSED_ON            |                                |
       | Case Details | CASE_REASON          | Further Investigation on Case  |
       | Case Details | CREATED_ON           | 09/08/2016 07:37:35            |
       | Case Details | CASE_CLOSURE_REASON  | Further Investigation Required |
@@ -91,19 +91,19 @@ Feature: Historical Data on Case Details screen
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I click on tab with label: "Historical Case Audit Log"
     When I click link table header with name "Date" in table with id "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
-    Then I see value: "06/09/2016 14:01:14" in column: "Date" in row: "13" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
+    Then I see value: "06/09/2016 14:01:14" in column: "Date" in row: "12" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
     When I click link table header with name "Performed By" in table with id "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
-    Then I see value: "admin lastname" in column: "Performed By" in row: "13" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
+    Then I see value: "admin lastname" in column: "Performed By" in row: "12" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
     When I click link table header with name "Action" in table with id "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
-    Then I see value: "Change Case Type/Sub-Type" in column: "Action" in row: "13" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
+    Then I see value: "Change Case Type/Sub-Type" in column: "Action" in row: "12" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
     When I click link table header with name "From Status" in table with id "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
-    Then I see value: "Under Investigation" in column: "From Status" in row: "13" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
+    Then I see value: "Under Investigation" in column: "From Status" in row: "12" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
     When I click link table header with name "To Status" in table with id "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
-    Then I see value: "Under Investigation" in column: "To Status" in row: "13" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
+    Then I see value: "Under Investigation" in column: "To Status" in row: "12" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
     When I click link table header with name "Reason" in table with id "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
-    Then I see value: "Change in Case Type" in column: "Reason" in row: "13" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
+    Then I see value: "Change in Case Type" in column: "Reason" in row: "12" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
     When I click link table header with name "Comment" in table with id "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
-    Then I see value: "Change Case Type" in column: "Comment" in row: "13" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
+    Then I see value: "Change Case Type" in column: "Comment" in row: "12" in table id: "VMRO_EIM_Customer_HistoricalCase_AuditLog_listTable"
 
     Examples:
       | user  | cust_id       |
@@ -192,15 +192,15 @@ Feature: Historical Data on Case Details screen
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
-    And I enter text: "C160701068" in column named: "Case ID" in section name: "Cases"
+    And I enter text: "C160801033" in column named: "Case ID" in section name: "Cases"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I click on tab with label: "Notes"
     When I click link table header with name "Date" in table with id "VMRO_EIM_View_CaseContentNotes_1_listTable"
-    Then I see value: "30/12/2016" in column: "Date" in row: "1" in table id: "VMRO_EIM_View_CaseContentNotes_1_listTable"
+    Then I see value: "07/08/2025" in column: "Date" in row: "1" in table id: "VMRO_EIM_View_CaseContentNotes_1_listTable"
     When I click link table header with name "Author" in table with id "VMRO_EIM_View_CaseContentNotes_1_listTable"
-    Then I see value: "admin lastname" in column: "Author" in row: "1" in table id: "VMRO_EIM_View_CaseContentNotes_1_listTable"
+    Then I see value: "Jurgen Schweiss" in column: "Author" in row: "1" in table id: "VMRO_EIM_View_CaseContentNotes_1_listTable"
     When I click link table header with name "Note" in table with id "VMRO_EIM_View_CaseContentNotes_1_listTable"
-    Then I see value: "test note" in column: "Note" in row: "1" in table id: "VMRO_EIM_View_CaseContentNotes_1_listTable"
+    Then I see value: "Test Note Text" in column: "Note" in row: "1" in table id: "VMRO_EIM_View_CaseContentNotes_1_listTable"
 
     Examples:
       | user  | cust_id       |
@@ -220,8 +220,8 @@ Feature: Historical Data on Case Details screen
     Then I click on tab with label: "Current Alerts List"
     When I click table header with name "Alert ID" in table with id "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
     Then I see value: "A20150618001365" in column: "Alert ID" in row: "1" in table id: "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
-    When I click table header with name "Type/Sub-Type" in table with id "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
-    Then I see value: "AML - Suspicious Activity" in column: "Type/Sub-Type" in row: "1" in table id: "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
+    When I click table header with name "Type/Sub Type" in table with id "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
+    Then I see value: "AML - Suspicious Activity" in column: "Type/Sub Type" in row: "1" in table id: "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
     When I click table header with name "Alert Description" in table with id "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
     Then I see value: "SDS03 : Client cash deposit of 20197.76 stg exceeds the threshold 15000 stg. This is the 1 calendar month the client is known in the system. His maximum cash deposit amounts during the previous 3 months are: Last month: - stg, month-2: -stg and month-3: - stg.core: 28.0 Risk Level: High Previous Risk Level: High" in column: "Alert Description" in row: "1" in table id: "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
     When I click table header with name "Age in Days" in table with id "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
