@@ -21,8 +21,10 @@ Feature: Historical Data on Customer Details screen
     Then I see element with id: "VMRO_EIM_Cust_HistoricalData_Header"
     Then I see section with name: "All Alerts"
     Then I see section with name: "Cases"
-    Then I see section with name: "Notes"
-    Then I see section with name: "Attached Files"
+    #Then I see section with name: "Notes"
+    Then I see element with id: "VMRO_EIM_Cust_HistoricalData_NoteListtab"
+    #Then I see section with name: "Attached Files"
+    Then I see element with id: "VMRO_EIM_Cust_HistoricalData_Attachmentstab"
 
     Examples:
       | user  | cust_id       |
@@ -52,9 +54,11 @@ Feature: Historical Data on Customer Details screen
     And I wait here for: "2" seconds
     And I click table header with name "Alert ID" in section "All Alerts"
     And I wait here for: "2" seconds
-    Then I see value: "A20150618001412" in field: "ALERT_IDENTIFIER" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
+    #Then I see value: "A20150618001412" in field: "ALERT_IDENTIFIER" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
+    Then I see value: "A20150618001412" in column: "Alert ID" in row: "1" in table id: "VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable"
     When I click table header with name "Alert Type/Sub-Type" in section "All Alerts"
-    Then I see value: "AML - Suspicious Activity" in field: "DOMAIN_CODE" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
+    #Then I see value: "AML - Suspicious Activity" in field: "DOMAIN_CODE" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
+    Then I see value: "AML - Suspicious Activity" in column: "Alert Type/Sub-Type" in row: "1" in table id: "VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable"
     When I click table header with name "Alert Description" in section "All Alerts"
     Then I see value: "DS30 : Credit FPS transaction of 18766.19 stg exceeds the threshold 5000  stg." in field: "ALERT_SHORT_DESC" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
     When I click table header with name "Case Name" in section "All Alerts"
