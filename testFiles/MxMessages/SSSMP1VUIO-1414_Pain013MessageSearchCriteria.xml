@@ -1,5 +1,5 @@
 <Message>
-	<Id>PAIN013_MAP_00111</Id>
+	<Id>PAIN013_MAP_00112</Id>
 	<Type>SWIFT-MX</Type>
 	<Sequence>SARIE-MX-SNB</Sequence>
 	<Data><![CDATA[
@@ -34,6 +34,9 @@
                     </Id>
                 </DbtrAcct>
                 <CdtTrfTx>
+                	<PmtId>
+                		<InstrId>PAIN01311</InstrId>
+                	</PmtId>
                     <Cdtr>
                         <Nm>AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN</Nm>
                         <Id>

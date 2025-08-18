@@ -1829,15 +1829,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I see following values in table$")
-    public void iSeeFollowingValuesInTable(List<Map<String, String>> valueList) throws Throwable {
-        for (Map<String, String> valueRow : valueList) {
-            try {
-                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")),
-                        valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
-            } catch (StaleElementReferenceException ex) {
-                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")),
-                        valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
+    public void iSeeFollowingValuesInTable(List<Map<String, String>> valueList) {
+        // Build a map of key -> list of values from the table
+        Map<String, List<String>> tableMap = new HashMap<>();
+        List<WebElement> rows = driver.findElements(By.xpath("//table//tr"));
+        for (WebElement row : rows) {
+            List<WebElement> cells = row.findElements(By.tagName("td"));
+            if (cells.size() >= 2) {
+                String key = cells.get(0).getText().trim();
+                String value = cells.get(1).getText().trim();
+                tableMap.computeIfAbsent(key, k -> new ArrayList<>()).add(value);
             }
+        }
+        // Check each expected key-value pair
+        for (Map<String, String> valueRow : valueList) {
+            String expectedKey = valueRow.get("Expected Key");
+            String expectedValue = valueRow.get("Expected Value");
+            List<String> values = tableMap.get(expectedKey);
+            Assert.assertTrue(
+                    values != null && values.contains(expectedValue),
+                    "Pair not found: " + expectedKey + " = " + expectedValue
+            );
         }
     }
 

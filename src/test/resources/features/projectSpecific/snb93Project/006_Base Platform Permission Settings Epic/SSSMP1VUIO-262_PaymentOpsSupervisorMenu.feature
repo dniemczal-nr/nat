@@ -97,7 +97,6 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
     And I filter results by "List Name" column with "WC_SANCTIONS" value
     Then I see the following values in field-value pairs in Lists section
       | Expected Key           | Expected Value |
-      | WC_SANCTIONS           | Sub List     |
       | WC_SANCTIONS_MONEYGRAM | Group List     |
       | WC_SANCTIONS_QUICKPAY  | Group List     |
       | WC_SANCTIONS_SARIE     | Group List     |

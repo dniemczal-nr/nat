@@ -253,4 +253,45 @@ public class MqHandler {
 
         return lastMessage;
     }
+
+    public java.util.List<String> getAllMessages(String queueNm) throws JMSException {
+        MQConnectionFactory connectionFactory = new MQConnectionFactory();
+        connectionFactory.setHostName(hostname);
+        connectionFactory.setPort(port);
+        connectionFactory.setChannel(channel);
+        connectionFactory.setQueueManager(queueManager);
+        connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+
+        java.util.List<String> messages = new java.util.ArrayList<>();
+        Connection connection = null;
+        Session session = null;
+        QueueBrowser browser = null;
+
+        try {
+            connection = connectionFactory.createConnection(userId, userPwd);
+            connection.start();
+            session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+            Queue queue = session.createQueue(queueNm);
+            browser = session.createBrowser(queue);
+
+            java.util.Enumeration<?> enumeration = browser.getEnumeration();
+            while (enumeration.hasMoreElements()) {
+                Message message = (Message) enumeration.nextElement();
+                if (message instanceof TextMessage) {
+                    messages.add(((TextMessage) message).getText());
+                }
+            }
+        } finally {
+            if (browser != null) {
+                browser.close();
+            }
+            if (session != null) {
+                session.close();
+            }
+            if (connection != null) {
+                connection.close();
+            }
+        }
+        return messages;
+    }
 }

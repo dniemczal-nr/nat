@@ -400,7 +400,7 @@ public class GroupWorkStepDefs {
         List<Map<String, String>> criteria = dataTable.asMaps(String.class, String.class);
         Utils utils = new Utils();
         for (Map<String, String> row : criteria) {
-            String field = row.get("field");
+            String field = row.get("column");
             String value = row.get("value");
             if ("remembered".equalsIgnoreCase(value)) {
                 value = scenarioDataContainer.getValue(field);
