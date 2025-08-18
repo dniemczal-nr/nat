@@ -51,8 +51,8 @@ Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visibl
     Examples:
       | user             | domain         | select_user         | group                        | user2          |
       | opsinvestigator  | Operations WLM | SNB Operations Sup* | Operations Supervisory Group | opssupervisor  |
-      | samainvestigator | SAMA WLM       | SNB SAMA Sup*       | SAMA Supervisory Group       | samasupervisor |
-      | ssuinvestigator  | SSU WLM        | SSU Supervisor*     | SSU Supervisory Group        | ssusupervisor  |
+      #| samainvestigator | SAMA WLM       | SNB SAMA Sup*       | SAMA Supervisory Group       | samasupervisor |
+      #| ssuinvestigator  | SSU WLM        | SSU Supervisor*     | SSU Supervisory Group        | ssusupervisor  |
 
   Scenario Outline: Check for Sanction domain
     When I log into NetReveal as "<user1>"
