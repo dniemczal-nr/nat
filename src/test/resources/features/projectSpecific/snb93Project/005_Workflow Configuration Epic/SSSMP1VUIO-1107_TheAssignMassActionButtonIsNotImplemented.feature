@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-1107
-@snb_apps_93_1.1.0
+@snb_apps_93_1.9.0
 @snb_apps_93_005
 
 
@@ -349,10 +349,11 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value  |
-      | Alert ID        | %W%    |
-      | Active/Inactive | Active |
-      | Status          | New    |
+      | field           | value   |
+      | Alert ID        | %W%     |
+      | Active/Inactive | Active  |
+      | Status          | New     |
+      | Data Source     | SarieMX |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
@@ -373,10 +374,11 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value  |
-      | Alert ID        | %W%    |
-      | Active/Inactive | Active |
-      | Status          | New    |
+      | field           | value   |
+      | Alert ID        | %W%     |
+      | Active/Inactive | Active  |
+      | Status          | New     |
+      | Data Source     | SarieMX |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I click button with label: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"

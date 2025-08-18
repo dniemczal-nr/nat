@@ -14,6 +14,7 @@ import javax.jms.JMSException;
 import javax.xml.parsers.ParserConfigurationException;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -45,6 +46,7 @@ public class RealtimeStepDefs {
     private String expectedCheck;
     private String transactionId;
     private final TransactionWorklistPage transactionWorklistPage;
+    private final List<String> responses = new ArrayList<>();
 
     public RealtimeStepDefs(TransactionWorklistPage transactionWorklistPage) {
         this.transactionWorklistPage = transactionWorklistPage;
@@ -269,8 +271,25 @@ public class RealtimeStepDefs {
         try {
             response = mqHandler.getLastMessageAndClearPrevious(outputQueue);
             System.out.println("Saved WLM TF response from queue [" + outputQueue + "]:\n" + response);
+            responses.add(response); // collect all responses
         } catch (JMSException e) {
             throw new AssertionError("Failed to get the last message from the queue: " + outputQueue);
+        }
+    }
+
+    @When("^I save the WLM TF responses on queue \"(.*)\"$")
+    public void iSaveTheWlmTfResponsesOnQueue(String queueName) {
+        outputQueue = queueName;
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
+        try {
+            List<String> allResponses = mqHandler.getAllMessages(outputQueue);
+            System.out.println("Total messages browsed from queue [" + outputQueue + "]: " + allResponses.size());
+            for (String resp : allResponses) {
+                System.out.println("Browsed WLM TF response from queue [" + outputQueue + "]:\n" + resp);
+                responses.add(resp);
+            }
+        } catch (JMSException e) {
+            throw new AssertionError("Failed to browse messages from the queue: " + outputQueue);
         }
     }
 
@@ -278,7 +297,27 @@ public class RealtimeStepDefs {
     public void iSaveTheResponseToFile(String arg0) {
         System.out.println("Saving response to file: " + arg0);
         System.out.println("Response content:\n" + response);
-        FileWriterSupport.write(arg0, response);
+        FileWriterSupport.write(arg0, response, false); // overwrite
+    }
+
+    @When("^I confirm the second response is null$")
+    public void iConfirmTheSecondResponseIsNull() {
+        if (response == null) {
+            System.out.println("Test passed: Response is null as expected.");
+        } else {
+            throw new AssertionError("Response is not null. Test failed.");
+        }
+    }
+
+    @When("^I save the responses to file \"(.*)\"$")
+    public void iSaveTheResponsesToFile(String arg0) {
+        System.out.println("Saving response to file: " + arg0);
+        boolean append = false;
+        for (String resp : responses) {
+            System.out.println("Response content:\n" + resp);
+            FileWriterSupport.write(arg0, resp, append);
+            append = true;
+        }
     }
 
     @When("^I save the response which can be empty to file \"(.*)\"$")
@@ -333,6 +372,10 @@ public class RealtimeStepDefs {
     @When("^I read the checks from the response file and confirm HIT for first <value> tags \"(.*)\"$")
     public void iReadTheChecksFromTheResponseFileAndConfirmHIT(String responseFile) {
         String xmlContent = FileReaderSupport.read(responseFile);
+
+        // Debug: print the file content
+        System.out.println("DEBUG: Content of response file [" + responseFile + "]:\n" + xmlContent);
+
         Pattern resultItemPattern = Pattern.compile("<resultItem.*?>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>", Pattern.DOTALL);
         Matcher matcher = resultItemPattern.matcher(xmlContent);
         boolean allCorrect = true;
@@ -426,12 +469,22 @@ public class RealtimeStepDefs {
 
     @When("^I remember the transaction ID from the response file \"([^\"]*)\"$")
     public void rememberTransactionId(String responseFile) {
-        transactionWorklistPage.getTransactionIdFromSecondValueTag(responseFile);
+        transactionWorklistPage.rememberTrxIdFromResponseFile(responseFile);
+    }
+
+    @When("^I remember the transactions IDs from the response file \"([^\"]*)\"$")
+    public void rememberAllTransactionsId(String responseFile) {
+        transactionWorklistPage.rememberAllTrxIdsFromResponseFile(responseFile);
     }
 
     @When("^I search for the remembered transaction ID in the Message Id field$")
     public void searchForRememberedTransactionIdInMessageId() {
         transactionWorklistPage.insertRememberedTransactionIdIntoMessageId();
+    }
+
+    @When("^I search for the remembered transaction ID number (\\d+) in the Message Id field$")
+    public void searchForRememberedTransactionIdByIndex(int index) {
+        transactionWorklistPage.insertTransactionIdByIndexIntoMessageId(index);
     }
 
     @Then("^I compare the expected checks with the actual checks$")

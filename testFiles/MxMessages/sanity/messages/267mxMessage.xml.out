@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<Message>
+<Id>BEAST_REST_TEST_01</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[2973523745286652161]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+<?xml version="1.0"?>
+<Message>
+<Id>BEAST_REST_TEST_02</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[2973523746377171201]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+<?xml version="1.0"?>
+<Message>
+<Id>BEAST_REST_TEST_04</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[2973523748457545985]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+<?xml version="1.0"?>
+<Message>
+<Id>BEAST_REST_TEST_03</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[2973523747383804161]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+<?xml version="1.0"?>
+<Message>
+<Id>BEAST_REST_TEST_05</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[2973523749447401729]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+<?xml version="1.0"?>
+<Message>
+<Id>BEAST_REST_TEST_06</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[2973523750521143553]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
