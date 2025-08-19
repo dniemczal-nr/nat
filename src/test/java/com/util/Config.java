@@ -329,6 +329,12 @@ public class Config {
         return getProperty(sCusCibOneQueueName, false);
     }
 
+    public static String getCusMainOneQueueName() {
+        return getProperty(sCusMainOneQueueName, false);
+    }
+
+
+
     public static String getMqUserId() {
         return getProperty(sMqUserId, false);
     }

@@ -53,12 +53,10 @@ public class CommonDataHolder {
     public String getFirstLevelResponseOutputQueueOne() {
         logger.info("Fetching queue for orugnit : " + orgUnit);
         return switch (orgUnit) {
-            case "80007" -> Config.getCusRomOneQueueName();
-            case "80031" -> Config.getCusCibOneQueueName();
-            case "00038" -> Config.getCusBibOneQueueName();
-            case "00037" -> Config.getCusPbzOneQueueName();
-            case "80030" -> Config.getCusBihOneQueueName();
-            default -> Config.getCusSloOneQueueName();
+            case "ALEXBANKCB" -> Config.getCusMainOneQueueName();
+            case "ALEXBANKEM" -> Config.getCusMainOneQueueName();
+            case "ALEXBANKMT" -> Config.getCusMainOneQueueName();
+            default -> Config.getCusMainOneQueueName();
         };
     }
 

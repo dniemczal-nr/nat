@@ -71,6 +71,7 @@ public class Constants {
     public static final String sCusSloOneQueueName = "cusSloOneQueueName";
     public static final String sCustomerTemplateBatch = "20250116000000|AB_TEST_CUST_P01|GRO|AB_TEST_CUST_P01_REF||||||AB_TEST_CUST_P01_NAME||||||||||||||||IT|IT|IT||||||||||||P|ACTIVE|||||||||||||||||||||||||||||||||||||||||RETAIL|||||||||||||||||||||||\n";
     public static final String sAccountTemplateBatch = "_ACC|_ACC|_ACC||ACTIVE|D|EUR|20200531||1666.65||||000003|EMPLOYEE_ID||||||||||||||||||||||||||||||||||||||||||||||||||||||||||20200830||\n";
+    public static final String sCusMainOneQueueName = "cusMainOneQueueName";
     public static final String sCusRomOneQueueName = "cusRomOneQueueName";
     public static final String sCusBibOneQueueName = "cusBibOneQueueName";
     public static final String sCusCibOneQueueName = "cusCibOneQueueName";
