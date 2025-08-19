@@ -52,7 +52,7 @@ Feature: Historical Data on Customer Details screen
     And I wait here for: "1" seconds
     #And I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_4"
     And I wait here for: "2" seconds
-    And I click table header with name "Alert ID" in section "All Alerts"
+    ##And I click table header with name "Alert ID" in section "All Alerts"
     And I wait here for: "2" seconds
     #Then I see value: "A20150618001412" in field: "ALERT_IDENTIFIER" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
     Then I see value: "A20150618001412" in column: "Alert ID" in row: "1" in table id: "VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable"

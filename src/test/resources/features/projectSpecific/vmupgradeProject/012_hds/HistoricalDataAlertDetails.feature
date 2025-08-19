@@ -49,8 +49,8 @@ Feature: Historical Data on Alert Details screen
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     #Then I see following values in field in section with given name
     #Then I see following values in fields in section with name
-    Then I see value: "A20150619002471" in field: "ALERT_IDENTIFIER"
-    Then I see value: "A20150619002471" in field: "ALERT_IDENTIFIER" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
+    Then I see value: "A20150619002471" in field: "Alert ID"
+    Then I see value: "A20150619002471" in field: "Alert ID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
       #| SECTION NAME | FIELD NAME                | VALUE                                             |
       #|	All Alerts	 | ALERT_IDENTIFIER          | A20150619002471                                   |
       #|	All Alerts	 | ALERT_DATE                | 09/01/2009 23:59:59                               |

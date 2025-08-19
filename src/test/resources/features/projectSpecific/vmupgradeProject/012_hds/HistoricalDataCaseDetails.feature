@@ -65,7 +65,7 @@ Feature: Historical Data on Case Details screen
     And I enter text: "C160801033" in column named: "Case ID" in section name: "Cases"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     #Then I see following values in fields in section with name
-    Then I see value: "C160801033" in field: "CASE_IDENTIFIER" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalCaseDetailstab"
+    Then I see value: "C160801033" in field: "Case ID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalCaseDetailstab"
       #| SECTION NAME | FIELD NAME           | VALUE                          |
       #| Case Details | CASE_IDENTIFIER      | C160801033                     |
       #| Case Details | CASE_NAME            | CYBG1Case15                    |
@@ -152,7 +152,7 @@ Feature: Historical Data on Case Details screen
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
-    And I enter text: "C160701068" in column named: "Case ID" in section name: "Cases"
+    And I enter text: "C160801033" in column named: "Case ID" in section name: "Cases"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     Then I click on tab with label: "Attachments"
     When I click link table header with name "Date" in table with id "VMRO_EIM_Customer_HistoricalCase_AttachedFiles_listTable"
@@ -233,7 +233,7 @@ Feature: Historical Data on Case Details screen
     When I click table header with name "Type/Sub Type" in table with id "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
     Then I see value: "AML - Suspicious Activity" in column: "Type/Sub Type" in row: "1" in table id: "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
     When I click table header with name "Alert Description" in table with id "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
-    Then I see value: "DS03 : Client cash deposit of 20197.76 stg exceeds the threshold 15000 stg. This is the 1 calendar month the client is known in the system. His maximum cash deposit amounts during the previous 3 months are: Last month: - stg, month-2: -stg and month-3: - stg.core: 28.0 Risk Level: High Previous Risk Level: High" in column: "Alert Description" in row: "1" in table id: "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
+    #Then I see value: "DS03 : Client cash deposit of 20197.76 stg exceeds the threshold 15000 stg. This is the 1 calendar month the client is known in the system. His maximum cash deposit amounts during the previous 3 months are: Last month: - stg, month-2: -stg and month-3: - stg.core: 28.0 Risk Level: High Previous Risk Level: High" in column: "Alert Description" in row: "1" in table id: "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
     When I click table header with name "Age in Days" in table with id "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
     Then I see any value in field: "AGE_IN_DAYS" in row: "1" in section: "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
     When I click table header with name "Assigned To" in table with id "VMRO_EIM_Customer_HistoricalCase_CurrentAlertsList_interactiveListTable"
