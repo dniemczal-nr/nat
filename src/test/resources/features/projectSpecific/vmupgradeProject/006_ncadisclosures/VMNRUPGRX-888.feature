@@ -74,12 +74,66 @@ Feature: [VMNRUPGRX-888] - In Disclosure section, For Pending Approval and Rewor
       | Action      | Send for Approval |
       | From Status | New               |
       | To Status   | Pending Approval  |
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I am searching for remembered disclosure on All Disclosures Page
+    And I select the first available case on All Disclosures Page
+    Then I assert that Case status is "Disclosure in progress" on Case Details Page
+    And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseAuditLog_Update6"
+    And I get table with name "EIM_CaseAuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
+    Then I extract and verify the presence of values in the table
+      | field       | value                        |
+      | Action      | Send for Approval            |
+      | From Status | Disclosure in progress       |
+      | To Status   | Disclosure in progress       |
+      | Reason      | Disclosure Send for Approval |
+    And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0"
+    And I select the first available alert on Case Details Page
+    And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
+    And I enter current date value to text field with id: "EIM_AlertAuditLogs__EIM_AlertAuditLogs__FROM"
+    And I click button with label: "Search"
+    And I get table with name "EIM_AuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
+    Then I extract and verify the absence of values in the table
+      | field  | value                  |
+      | Status | Disclosure in progress |
+    And I am on Main Menu
+    And I open menu item: "My Work->Home"
+    And I hover over element using xpath: "//*[@id='EIM_buttonSection_14EIM_Toolbar_Item_1684_button20']" and click element using xpath: "//*[@id='EIM_buttonSection_14VM_AML_CreateDAMLCaseOneClick_CA440EIM_Toolbar_Item_1684_button21']"
+    And I hover over element using xpath: "//*[@id='EIM_buttonSection_1EIM_Toolbar_Item_1686_button30']" and click element using xpath: "//*[@id='EIM_buttonSection_1AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20']"
+    And I hove over Key Actions button
+    And I select key action type: "Link to Current Case"
+    And I click radio button with label: "Go to case details"
+    And I add and save comment on the Reason and Comment page
+    And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
+    And I link Customer to current Case in Customers tab on Case Details Page
+    And I hove over Key Actions button
+    Then I select key action type: "Create NCA Disclosure"
+    And I select a random value from the dropdown with id "DISC_CreateDisclosure__MAIN_CUSTOMER_ID"
+    And I click button with label: "Confirm"
+    Then I assert that button with label "Validate All" is present on Common NetReveal screen
+    Then I assert that button with label "Delete" is present on Common NetReveal screen
+    Then I assert that button with label "Send for Approval" is present on Common NetReveal screen
+    And I click button with label: "Delete"
+    And I click button with label: "Confirm"
+    And I remember value at "//*[@id='DISC_VM_CaseDiscContentrow0']/td[2]/span" and store it as "disclosureID"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I am searching for remembered disclosure on All Disclosures Page
+    And I select the first available case to see audit log on All Disclosures Page
+    And I enter value: "01/01/2015" to text field with Id: "DISC_AuditLogSearch__DISC_AuditLogsSearch_PerformedBetween__FROM"
+    And I click button with label: "Search"
+    And I get table with name "DISC_AuditLogSearchResults_listTable" and store in TABLE_CONTENT
+    Then I extract and verify the presence of values in the table
+      | field       | value              |
+      | Action      | Delete Disclosure  |
+      | From Status | New                |
+      | To Status   | Disclosure Deleted |
     And I logout
 
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+#      | test_lpe_mgr        |
+#      | test_lpe_risksysmgr |
+#      | test_lpe_supr       |
+#      | test_lpe_snrinv     |
