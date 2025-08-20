@@ -3,7 +3,6 @@
 @VMNRUPGRX-3136
 @aml_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-3136] When performing the disclosure after Update DAML Response, alert status is also updated but the alert audit log is not updating with the comment entered
 
