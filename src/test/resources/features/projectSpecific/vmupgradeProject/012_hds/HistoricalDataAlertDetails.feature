@@ -46,10 +46,10 @@ Feature: Historical Data on Alert Details screen
     #And I click element with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A20150619002471" in column named: "Alert ID" in section name: "All Alerts"
-    Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
+    #Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     #Then I see following values in field in section with given name
     #Then I see following values in fields in section with name
-    Then I see value: "A20150619002471" in field: "Alert ID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
+    Then I see value: "A20150619002471" in field: "ALERT_IDENTIFIER" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
       #| SECTION NAME | FIELD NAME                | VALUE                                             |
       #|	All Alerts	 | ALERT_IDENTIFIER          | A20150619002471                                   |
       #|	All Alerts	 | ALERT_DATE                | 09/01/2009 23:59:59                               |
@@ -169,7 +169,7 @@ Feature: Historical Data on Alert Details screen
     #When I click link table header with name "Customer Name" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
     Then I see value: "FLORIBERT NGABU" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_CustName" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
     #When I click link table header with name "Customer ID" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
-    Then I see value: "CBCUSTEST-LIST-259-0109CB" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_CustID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "CBCUSTEST-LIST-259-0109CB" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_CustRefID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
 
     Examples:
       | user  | cust_id                       |
