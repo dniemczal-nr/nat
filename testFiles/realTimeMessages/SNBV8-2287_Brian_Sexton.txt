@@ -3,7 +3,6 @@
     <Type>CDDSI_XMLObjectGraph</Type>
     <Sequence>CDDSI_ApplicationRequestProcessor</Sequence>
     <Data>
-        <![CDATA[
         <txn>
 <RunTimestamp>20241105035618</RunTimestamp>
             <RequestType>ODD</RequestType>
@@ -110,6 +109,6 @@
             <BusinessClassificationSystem/>
             <CustomerChannelRemoteFlag/>
             <AdverseMediaFlag/>
-</txn>]]>
+</txn>
 </Data>
 </Message>
