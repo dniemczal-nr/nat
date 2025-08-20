@@ -32,7 +32,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Active/Inactive | Active                |
       | Status          | New                   |
     And I search for the remembered transaction ID number 1 in the Message Id field
-    Then I select the first not locked alert on All Alerts Page
+    Then I select the first Wlm Alert on the Query Alerts Search Page
     And I wait here for: "5" seconds
     #Assign
     And I select key action type: "Assign"
@@ -65,7 +65,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"
     And I search remembered Alert on All Alerts Page
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I select the first Wlm Alert on the Query Alerts Search Page
     And I wait here for: "5" seconds
     #Perform Compliance No Response from Information Requested
     And I select key action type: "Compliance No Response"
@@ -93,9 +93,10 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Date From       | 01/05/2009            |
       | Active/Inactive | Active                |
       | Status          | New                   |
-      And I search for the remembered transaction ID number 2 in the Message Id field
+
+    And I search for the remembered transaction ID number 2 in the Message Id field
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I select the first Wlm Alert on the Query Alerts Search Page
     And I wait here for: "5" seconds
     #Assign
     And I select key action type: "Assign"
@@ -129,7 +130,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I open menu item: "Group Work->Query Team Alert Search"
     And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I select the first Wlm Alert on the Query Alerts Search Page
     And I wait here for: "5" seconds
     And I select key action type: "Compliance Information Received"
     And I add and save comment on the Reason and Comment page
@@ -159,7 +160,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Status          | New                   |
     And I search for the remembered transaction ID number 3 in the Message Id field
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I select the first Wlm Alert on the Query Alerts Search Page
     And I wait here for: "5" seconds
     #Assign
     And I select key action type: "Assign"
@@ -186,7 +187,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I open menu item: "Group Work->Query Team Alert Search"
     And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I select the first Wlm Alert on the Query Alerts Search Page
     And I wait here for: "5" seconds
     #Execute No Response Action
     And I hove over Key Actions button
@@ -217,7 +218,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Status          | New                   |
     And I search for the remembered transaction ID number 4 in the Message Id field
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I select the first Wlm Alert on the Query Alerts Search Page
     And I wait here for: "5" seconds
     #Assign
     And I select key action type: "Assign"
@@ -244,7 +245,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I open menu item: "Group Work->Query Team Alert Search"
     And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I select the first Wlm Alert on the Query Alerts Search Page
     And I wait here for: "5" seconds
     #Execute Information Received
     And I select key action type: "Information Received"
