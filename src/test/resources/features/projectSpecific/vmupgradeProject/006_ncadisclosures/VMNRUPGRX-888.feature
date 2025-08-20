@@ -133,7 +133,7 @@ Feature: [VMNRUPGRX-888] - In Disclosure section, For Pending Approval and Rewor
     Examples:
       | user                |
       | test_lpe_inv        |
-#      | test_lpe_mgr        |
-#      | test_lpe_risksysmgr |
-#      | test_lpe_supr       |
-#      | test_lpe_snrinv     |
+      | test_lpe_mgr        |
+      | test_lpe_risksysmgr |
+      | test_lpe_supr       |
+      | test_lpe_snrinv     |
