@@ -5184,4 +5184,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         Assert.assertEquals(actualValue, expectedValue,
                 "Value at xpath [" + xpath + "] was [" + actualValue + "], but expected [" + expectedValue + "]");
     }
+
+    @When("I click the customer node for role {string}")
+    public void iClickCustomerNodeForRole(String role) {
+        By partyNode = By.xpath("//a[contains(@class,'node') and contains(text(),': " + role + "')]");
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement node = wait.until(ExpectedConditions.elementToBeClickable(partyNode));
+        node.click();
+    }
 }
