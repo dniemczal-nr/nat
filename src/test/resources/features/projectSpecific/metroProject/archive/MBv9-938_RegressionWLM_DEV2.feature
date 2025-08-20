@@ -13,6 +13,8 @@
   # Zephyr
 @MBV9-1364
 
+   # Removed to archive due to WORLDCHECK unification
+
 Feature: Regression testing WLM
 
   Background:

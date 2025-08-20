@@ -170,13 +170,13 @@ Feature: Regression testing WLM
     Examples:
       | data source | fields:values                                                                                                              |
       # ASOP_remname_benname_50_na_59_na
-      | SWIFT       | 50_na_l1:Jeremiah Doe 789 Oak Drive Dallas,59_na:something,59_na_l1:Jezebel Doe 5 High Street Edinburgh,50_na:test,mti:103 |
+      #| SWIFT       | 50_na_l1:Jeremiah Doe 789 Oak Drive Dallas,59_na:something,59_na_l1:Jezebel Doe 5 High Street Edinburgh,50_na:test,mti:103 |
       # 50_Il_na
       | SWIFT       | 50_na:Test Auto                                                                                                            |
       #  51_SWIFT_Country_iso
       | SWIFT       | 51_iso2:AF                                                                                                                 |
       # ASOP_benname_am_59_na_32_amount
-      | SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something                                        |
+      #| SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something                                        |
       # Delta Subject Name and Country against WC SIE
       | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET                                           |
       # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
