@@ -3,10 +3,7 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
-import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.StaleElementReferenceException;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -24,6 +21,9 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
+
+    @FindBy(xpath = "//td[contains(@class, 'ALERT_IDENTIFIER')]/a")
+    private WebElement firstAlert;
 
     @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'All')]")
     private WebElement allRadioButton;
@@ -167,9 +167,6 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
 
     @FindBy(xpath = "//span[contains(@id,'clear')]")
     private WebElement clearButton;
-
-    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
-    private WebElement firstAlert;
 
     @FindBy(xpath = "(//td[contains(@class,'ASSIGNED_TO')])[1]")
     private WebElement assignment;
@@ -568,6 +565,19 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
     public boolean isAlertIdentifierClickable() {
         waits.waitForElementVisibility(getHeader());
         return utils.isElementPresent(firstAlert);
+    }
+
+    public void selectAlert() {
+        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        driver.manage().timeouts().pageLoadTimeout(5, TimeUnit.SECONDS);
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
+
+        By processingOverlay = By.id("SNB_WLM_Query_AlertsSearchResults_interactiveListTable_processing");
+        waits.waitForElementInvisibility(processingOverlay);
+
+        waits.waitForElementToBeClickable(firstAlert);
+        firstAlert.click();
     }
 
     public void fillSearchAssignedToField(String assignment) {

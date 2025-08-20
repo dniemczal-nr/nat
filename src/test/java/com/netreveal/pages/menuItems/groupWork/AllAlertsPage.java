@@ -1601,6 +1601,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         firstNotLockedAlert.click();
     }
 
+
+
     public boolean assertThatFirstAlertStatus(String status) {
         waits.waitForProcessingToFinish(processingTable);
         driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
