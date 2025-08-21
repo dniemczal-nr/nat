@@ -18,10 +18,10 @@ Feature: SNBV8-2287 - Historical Customer data acquisition
     Examples:
       | user  | message                                 |
       | admin | SNBV8-2287_AL_ASSAD.txt                 |
-      | admin | SNBV8-2287_BANIAS REFINERY COMPANY1.txt |
-      | admin | SNBV8-2287_BANIAS REFINERY COMPANY2.txt |
-      | admin | SNBV8-2287_Billy Bob.txt                |
+      | admin | SNBV8-2287_BANIAS_REFINERY_COMPANY1.txt |
+      | admin | SNBV8-2287_BANIAS_REFINERY_COMPANY2.txt |
+      | admin | SNBV8-2287_Billy_Bob.txt                |
       | admin | SNBV8-2287_Brian_Sexton.txt             |
-      | admin | SNBV8-2287_Ezedin Abdel Aziz KHALIL.txt |
-      | admin | SNBV8-2287_Jorge _Test.txt              |
+      | admin | SNBV8-2287_Ezedin_Abdel_Aziz_KHALIL.txt |
+      | admin | SNBV8-2287_Jorge_Test.txt               |
 
