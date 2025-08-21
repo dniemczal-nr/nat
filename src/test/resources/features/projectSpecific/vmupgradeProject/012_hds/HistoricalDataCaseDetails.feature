@@ -65,7 +65,8 @@ Feature: Historical Data on Case Details screen
     And I enter text: "C160801033" in column named: "Case ID" in section name: "Cases"
     And I click on link in row: "1" in field "CASE_IDENTIFIER" in section name: "Cases"
     #Then I see following values in fields in section with name
-    Then I see value: "C160801033" in field: "Case ID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalCaseDetailstab"
+    #Then I see value: "C160801033" in field: "Case ID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalCaseDetailstab"
+    Then I see value: "C160801033" in text field with class: "pairLeft captionspan_VMRO_EIM_Cust_HistCaseDetails_CaseID"
       #| SECTION NAME | FIELD NAME           | VALUE                          |
       #| Case Details | CASE_IDENTIFIER      | C160801033                     |
       #| Case Details | CASE_NAME            | CYBG1Case15                    |

@@ -49,27 +49,25 @@ Feature: Historical Data on Customer Details screen
     Then I see column: "Last Change By" in section: "All Alerts"
     Then I see column: "Customer ID" in section: "All Alerts"
     When I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_1"
-    And I wait here for: "1" seconds
     #And I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_4"
     And I wait here for: "2" seconds
     ##And I click table header with name "Alert ID" in section "All Alerts"
-    And I wait here for: "2" seconds
     #Then I see value: "A20150618001412" in field: "ALERT_IDENTIFIER" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
     Then I see value: "A20150618001412" in column: "Alert ID" in row: "1" in table id: "VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable"
-    When I click table header with name "Alert Type/Sub-Type" in section "All Alerts"
+    #When I click table header with name "Alert Type/Sub-Type" in section "All Alerts"
     #Then I see value: "AML - Suspicious Activity" in field: "DOMAIN_CODE" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
     Then I see value: "AML - Suspicious Activity" in column: "Alert Type/Sub-Type" in row: "1" in table id: "VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable"
-    When I click table header with name "Alert Description" in section "All Alerts"
+    #When I click table header with name "Alert Description" in section "All Alerts"
     Then I see value: "DS30 : Credit FPS transaction of 18766.19 stg exceeds the threshold 5000  stg." in field: "ALERT_SHORT_DESC" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
-    When I click table header with name "Case Name" in section "All Alerts"
+    #When I click table header with name "Case Name" in section "All Alerts"
     Then I see value: "" in field: "CASE_NAME" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
-    When I click table header with name "Alert Status" in section "All Alerts"
+    #When I click table header with name "Alert Status" in section "All Alerts"
     Then I see value: "New" in field: "ALERT_STATUS" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
-    When I click table header with name "Last Action Date" in section "All Alerts"
+    #When I click table header with name "Last Action Date" in section "All Alerts"
     Then I see value: "18/06/2015 17:30:08" in field: "LAST_UPDATED_ON" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
-    When I click table header with name "Last Change By" in section "All Alerts"
+    #When I click table header with name "Last Change By" in section "All Alerts"
     Then I see value: "admin lastname" in field: "LAST_UPDATED_BY" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
-    When I click table header with name "Customer ID" in section "All Alerts"
+    #When I click table header with name "Customer ID" in section "All Alerts"
     Then I see value: "CBCUST-000049" in field: "CUSTOMER_SOURCE_REF_ID" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
 
     Examples:
@@ -128,6 +126,8 @@ Feature: Historical Data on Customer Details screen
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
+    Then I see element with id: "VMRO_EIM_Cust_HistoricalData_NoteListtab"
+    Then I see column: "Customer ID" in table in section: "VMRO_EIM_Cust_HistoricalData_NoteListtab"
     Then I see column: "Customer ID" in section: "Notes"
     Then I see column: "Author" in section: "Notes"
     Then I see column: "Date" in section: "Notes"
