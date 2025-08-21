@@ -4,8 +4,7 @@
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
-Feature: [VMNRUPGRX-888] - In Disclosure section, For Pending Approval and Rework Required under ‘Assigned To’ column, is updated based on user who sent the disclosure for approval
+Feature: [VMNRUPGRX-888] - Completing a Disclosure
 
   Background:
     Given I open NetReveal Environment
