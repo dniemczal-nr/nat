@@ -33,7 +33,7 @@ Feature: [VMNRUPGRX-2478] - NCA Disclosures: Multiple Transactions with same Cou
     And I wait for end of the processing
     And I click on element with XPath: "//label[@for='allboxId_DISC_Add_Transaction']"
     Then I click button with label: "Select Checked Transactions"
-    And I click icon button with hint: "Add Transactions"
+    When I click icon button with hint: "Add Transactions"
     And I wait for end of the processing
     And I click on element with XPath: "//label[@for='allboxId_DISC_Add_Transaction']"
     Then I click button with label: "Select Checked Transactions"
