@@ -126,8 +126,8 @@ Feature: Historical Data on Customer Details screen
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
-    Then I see element with id: "VMRO_EIM_Cust_HistoricalData_NoteListtab"
-    Then I see column: "Customer ID" in table in section: "VMRO_EIM_Cust_HistoricalData_NoteListtab"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_NoteListtab"
+    Then I see column: "Customer ID" in table in section: "Notes"
     Then I see column: "Customer ID" in section: "Notes"
     Then I see column: "Author" in section: "Notes"
     Then I see column: "Date" in section: "Notes"
@@ -156,6 +156,7 @@ Feature: Historical Data on Customer Details screen
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     #And I see column: "Customer ID" in section: "Attached Files"
+    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Attachments"
     Then I see element with id: "cell_VMRO_EIM_Cust_HistoricalData_CustDoc_CustomerID"
     #And I see column: "Date" in section: "Attached Files"
     Then I see element with id: "cell_VMRO_EIM_Cust_HistoricalData_CustDoc_Date"
