@@ -123,7 +123,9 @@ Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visibl
     And I wait here for: "1" seconds
     And I filter results by "Type/Sub-Type" column with "<domain2>" value
     And I scroll screen down
-    And I select the first not locked alert on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    #And I select the first not locked alert on All Alerts Page
     And I click element by id: "WLM_ArchivedDocuments_New_EimInt_v47tab"
     And I click button with label: "Add Document"
     And I attach document with name "test.doc" on Alert Details Page
