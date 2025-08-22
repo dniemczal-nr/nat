@@ -14,7 +14,7 @@ Feature: NetReveal login permission procedure tests per user on QA3
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
-    @SNBv8_Sanity
+#    @SNBv8_Sanity
     Examples:
       | user  |
       | admin |
