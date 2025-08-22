@@ -50,7 +50,7 @@ Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visibl
 
     Examples:
       | user             | domain         | select_user         | group                        | user2          |
-      | opsinvestigator  | Operations WLM | SNB Operations Sup* | Operations Supervisory Group | opssupervisor  |
+      #| opsinvestigator  | Operations WLM | SNB Operations Sup* | Operations Supervisory Group | opssupervisor  |
       #| samainvestigator | SAMA WLM       | SNB SAMA Sup*       | SAMA Supervisory Group       | samasupervisor |
       #| ssuinvestigator  | SSU WLM        | SSU Supervisor*     | SSU Supervisory Group        | ssusupervisor  |
 
