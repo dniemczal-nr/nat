@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.\tags="@VMNRUPGRX-977" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @VMNRUPGRX-977
-@aml_regression
+@ncadisclosures_regression
 @full_regression
 
 Feature: [VMNRUPGRX-977] 12.AML Suspicious Activity Investigations->12.6 Creating AML Manual SAR Cases

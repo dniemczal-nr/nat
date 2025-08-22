@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.\tags="@VMNRUPGRX-3136" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @VMNRUPGRX-3136
-@aml_regression
+@ncadisclosures_regression
 @full_regression
 
 Feature: [VMNRUPGRX-3136] When performing the disclosure after Update DAML Response, alert status is also updated but the alert audit log is not updating with the comment entered

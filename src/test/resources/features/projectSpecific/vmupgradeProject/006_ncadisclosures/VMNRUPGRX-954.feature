@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.\tags="@VMNRUPGRX-954" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @VMNRUPGRX-954
-@aml_regression
+@ncadisclosures_regression
 @full_regression
 
 Feature: [VMNRUPGRX-954] 2 New NCA Disclosure ->2.5.6 Criminal or Terrorist Property
