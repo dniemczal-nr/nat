@@ -3,7 +3,7 @@
 @VMNRUPGRX-2477
 @ncadisclosures_regression
 @full_regression
-@zn_testing
+
 Feature: [VMNRUPGRX-2477] - Disclosure-> Subjects-> Addresses-> when selected all the addresses checkbox , unable to see all of them under adresses section
 
   Background:
