@@ -10,7 +10,6 @@ Feature: Loading test data for AML detection
 
   # TODO: Fails on putting CUSTOMERS on batch due to java.lang.RuntimeException: No such file
 
-  @test2
   Scenario Outline: Loading AML test data
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
@@ -33,3 +32,4 @@ Feature: Loading test data for AML detection
     Examples:
       | directory     |
       | detection/aml |
+

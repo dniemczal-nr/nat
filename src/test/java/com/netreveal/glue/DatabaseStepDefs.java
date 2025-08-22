@@ -159,6 +159,17 @@ public class DatabaseStepDefs {
         databaseDataHandler.compareActualAlertTextWithAlertTextFromAmlDetectionPositiveFile();
     }
 
+    @When("I run smbd using database with start timestamp {string} and end timestamp {string} and processName {string}")
+    public void iRunSmbdUsingDatabaseWithStartTimestampAndEndTimestampAndProcessName(String startTimestamp, String endTimestamp, String processName) {
+        databaseDataHandler.runSmbdUsingDatabaseProvidingStartTimestampEndTimestampAndProcessName(startTimestamp,
+                endTimestamp, processName);
+    }
+
+    @Then("I assert that smbd run without any errors")
+    public void iAssertThatSmbdRunWithoutAnyErrors() {
+        assertThat(databaseDataHandler.getNotSuccessfulSmbdRecords()).isEqualTo(0);
+    }
+
     @Given("I assert that WORLDCHECK WATCHLIST has already been imported after the last QA build")
     public void iAssertThatWorldcheckWatchlistHasAlreadyBeenImportedAfterTheLastQaBuild() {
         String qaBuildDate = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
