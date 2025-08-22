@@ -3,6 +3,7 @@
 @VMNRUPGRX-1091
 @ncadisclosures_regression
 @full_regression
+  @zn_testing
 
 Feature: [VMNRUPGRX-1091] - Addresses are not mandatory for a Main Party or other party
 
@@ -108,6 +109,4 @@ Feature: [VMNRUPGRX-1091] - Addresses are not mandatory for a Main Party or othe
     And I logout
     Examples:
       | user  |
-      #| test_lpe_risksysmgr |
       | test_live_supr      |
-      #| test_live_mgr       |

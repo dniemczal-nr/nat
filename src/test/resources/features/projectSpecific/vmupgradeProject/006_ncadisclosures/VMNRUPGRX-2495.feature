@@ -53,7 +53,6 @@ Feature: [VMNRUPGRX-2495] - Group Work -> All Disclosure -> Enter the Subject I'
     And I click button with label: "Validate and Save"
     Then I click button with label: "Validate All"
     And I click button with label: "Send for Approval"
-    #And I remember value at "//*[@id='DISC_VM_CaseDiscContentrow0']/td[2]/span" and store it as "disclosureID"
     And I click on element with XPath: "//*[normalize-space(text())='Edit']"
     And I click button with label: "Approve"
     And I click on element with XPath: "//*[normalize-space(text())='Send File']"
