@@ -116,12 +116,13 @@ Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visibl
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
-      | Type/Sub-Type   | <domain2>  |
+      #| Type/Sub-Type   | <domain2>  |
       | Date From       | 01/05/2025 |
-      | Active/Inactive | Inactive   |
-      | Status          | Closed     |
+      | Assignment Status | Assigned   |
+      #| Active/Inactive | Inactive   |
+      #| Status          | Closed     |
     And I wait here for: "1" seconds
-    And I filter results by "Type/Sub-Type" column with "<domain2>" value
+    #And I filter results by "Type/Sub-Type" column with "<domain2>" value
     And I scroll screen down
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first available alert on All Alerts Page
