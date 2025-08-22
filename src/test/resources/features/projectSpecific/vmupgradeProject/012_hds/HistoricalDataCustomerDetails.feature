@@ -127,7 +127,7 @@ Feature: Historical Data on Customer Details screen
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_NoteListtab"
-    Then I see column: "Customer ID" in table in section: "Notes"
+    Then I see column: "Customer ID" in table in section: "VMRO_EIM_Cust_HistoricalData_NoteListtab"
     Then I see column: "Customer ID" in section: "Notes"
     Then I see column: "Author" in section: "Notes"
     Then I see column: "Date" in section: "Notes"

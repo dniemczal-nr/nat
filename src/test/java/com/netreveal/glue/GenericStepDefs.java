@@ -1286,7 +1286,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
-        String value = row.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')]")).getText();
+        //String value = row.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')]")).getText();
+
+        List<WebElement> inputs = row.findElements(By.xpath(".//input[@name='" + fieldName + "']"));
+        String value;
+        if (!inputs.isEmpty()) {
+            value = inputs.get(0).getAttribute("value");
+        } else {
+            // fallback: look for td class containing fieldName
+            value = row.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')]")).getText();
+        }
+
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
