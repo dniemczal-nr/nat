@@ -39,8 +39,8 @@ Feature: SNBV8-2127 - Transliteration of all screening fields
     Then I am on WLM Alert Details Page
 
     Examples:
-      | user  | cust_id                   | cust_name    |
-      | admin | TRANSLIT-MAIN-CUST-MS-001 | Salma Rami   |
+      | user  | cust_id                   | cust_name  |
+      | admin | TRANSLIT-MAIN-CUST-MS-001 | Salma Rami |
 
   Scenario Outline: Hit on Watchlist (Customer Name is blank, Arabic name is on Watchlist)
     When I log into NetReveal as "<user>"
@@ -85,8 +85,8 @@ Feature: SNBV8-2127 - Transliteration of all screening fields
     Then I do not see any value in section id: "EIM_CustomerAlerts_AllAlerts"
 
     Examples:
-      | user  | cust_id                   | cust_name        |
-      | admin | TRANSLIT-MAIN-CUST-MS-004 | Test name        |
+      | user  | cust_id                   | cust_name |
+      | admin | TRANSLIT-MAIN-CUST-MS-004 | Test name |
 
   Scenario Outline: Connected Party with no hit on Watchlist (Connected party name is not on Watchlist, Arabic name is on Watchlist)
     When I log into NetReveal as "<user>"
@@ -100,8 +100,8 @@ Feature: SNBV8-2127 - Transliteration of all screening fields
     Then I do not see any value in section id: "EIM_CustomerAlerts_AllAlerts"
 
     Examples:
-      | user  | cust_id                   | cust_name        |
-      | admin | CONNECTED-CUST-MS-001     | CONNECTED-001    |
+      | user  | cust_id               | cust_name     |
+      | admin | CONNECTED-CUST-MS-001 | CONNECTED-001 |
 
   Scenario Outline: Connected Party with Wathchlist hit (Connected party name is blank, Arabic name is on Watchlist)
     When I log into NetReveal as "<user>"

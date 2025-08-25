@@ -161,5 +161,5 @@ Feature: SNBV8-2282 - Historical Data on Alert Details screen
     Then I see value: "New test by SR" in field: "cell_SNB_EIM_HistAlertDetails_Notes_Note" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_Notes_listTable"
 
     Examples:
-      | user  | cust_id    |
+      | user  | cust_id     |
       | admin | DNR03CUSREF |
