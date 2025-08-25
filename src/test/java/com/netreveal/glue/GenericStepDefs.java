@@ -4762,7 +4762,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         );
         iWaitForProcessingEnd();
     }
-
     @Then("^I see at most one data row in section name: \"([^\"]*)\"$")
     public void iSeeAtMostOneDataRowInSection(String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);

@@ -53,6 +53,7 @@ Feature: [VMNRUPGRX-3285] - When added More accounts(More than 1) to a disclosur
     And I click button with label: "Search"
     Then I see at most one data row in section name: "Matching Disclosures"
     And I logout
+
     Examples:
       | user  |
       | test_live_supr      |
