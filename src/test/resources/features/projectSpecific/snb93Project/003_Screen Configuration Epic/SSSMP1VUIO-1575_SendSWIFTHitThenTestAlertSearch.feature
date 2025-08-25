@@ -36,11 +36,11 @@
        | Receiver Account Number - IBAN  | GB%                        |
        | Requester Name                  | %Sadd%                     |
        | Receiver Name                   | Os%                        |
-     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+     And I filter results by "Type/Sub-Type" column with "Compliance" value
      And I select the first not locked Wlm Alert on the All Alerts Page
         #Assigning an alert to be able to find it in My Active Alerts
      And I select key action type: "Assign"
-     And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
      And I add and save comment on the Reason and Comment page
      And I wait here for: "1" seconds
      And I am on Main Menu
