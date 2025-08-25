@@ -91,7 +91,7 @@ Feature: [VMNRUPGRX-931] 2 New NCA Disclosure ->2.5.7 Location
     Examples:
       | user         |
       | test_lpe_inv |
-#      | test_lpe_mgr       |
-#      | test_lpe_risksymgr |
-#      | test_lpe_supr      |
-#      | test_lpe_snrinv    |
+      | test_lpe_mgr       |
+      | test_lpe_risksymgr |
+      | test_lpe_supr      |
+      | test_lpe_snrinv    |
