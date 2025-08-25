@@ -4762,4 +4762,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         );
         iWaitForProcessingEnd();
     }
+
+    @Then("^I see at most one data row in section name: \"([^\"]*)\"$")
+    public void iSeeAtMostOneDataRowInSection(String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        List<WebElement> dataRows = section.findElements(By.cssSelector("tr.even, tr.odd"));
+        if (dataRows.size() > 1) {
+            throw new AssertionError("Section '" + sectionName + "' contains more than one data row! (" + dataRows.size() + ")");
+        }
+    }
 }
