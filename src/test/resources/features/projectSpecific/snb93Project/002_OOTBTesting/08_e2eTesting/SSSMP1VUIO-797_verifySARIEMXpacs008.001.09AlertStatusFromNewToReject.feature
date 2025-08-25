@@ -13,13 +13,12 @@ Feature: SSSMP1VUIO-797 SARIEMX pacs.008.001.09 Alert (status from New-to-Reject
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
-    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-797_pacs.008_testMessage.xml"
-    And I clear the message queue "SNB.FROM.NETREVEAL.1"
+    When I clear the message queue "SNB.FROM.NETREVEAL.1"
+    And I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-797_pacs.008_testMessage.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/sanity/messages/797mxMessage.xml.out"
-    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/797messages/mxMessage.xml.out"
-
+    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/797mxMessage.xml.out"
 
   Scenario Outline: Test Alert from Hit New to Rejected
     When I log into NetReveal as "<users>"
