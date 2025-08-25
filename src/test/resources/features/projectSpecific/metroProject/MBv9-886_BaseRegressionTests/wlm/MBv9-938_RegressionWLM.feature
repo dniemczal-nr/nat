@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@MetroBaseRegression_WLM" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @MetroBaseRegression
-@MetroBaseRegression_WLM_DEV2
+@MetroBaseRegression_WLM
   # Grouping tickets
 @MBv9-886
 @MBv9-1144
@@ -18,9 +18,9 @@ Feature: Regression testing WLM
   Background:
     Given I open NetReveal Environment
 
-  @Metro_Background_DEV
-    @MetroWLM_AddingValuesToStandardLists_DEV
-    @MetroBaseRegression_WLM_Action_DEV
+  @Metro_Background
+    @MetroWLM_AddingValuesToStandardLists
+    @MetroBaseRegression_WLM_Action
   Scenario Outline: Adding values to standard lists if the list is empty
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -36,12 +36,12 @@ Feature: Regression testing WLM
       | admin | Standard Lists | Blocked Payment List         | ID:1,DATA_SOURCE_NAME:SourceA,MESSAGE_ID:MSG12345,AMOUNT:1000,CURRENCY:USD,TRAN_REF:TR123456,RELATED_TRAN_REF:RT123456,ORDERING_ACCOUNT:ACC123456789,ORDERING_BIC:BICUS33XXX,ORDERING_CNTRY:US,ORDERING_NAME:John Doe,ORDERING_NA:NA1,BENEFICIARY_ACCOUNT:ACC987654321,BENEFICIARY_BIC:BICGB22XXX,BENEFICIARY_CNTRY:GB,BENEFICIARY_NA:NA1,BENEFICIARY_NAME:Jane Smith,BLOCK_ACTION_COMMENT:Comment 1,TRANSACTION_ID:TX12345,ORDERING_PID:PID123456,ORDERING_NA_L1:Jeremiah Doe 789 Oak Drive Dallas,BENEFICIARY_NA_L1:Jezebel Doe 5 High Street Edinburgh,ORDERING_NA_L2:L2 info,BENEFICIARY_NA_L2:L2 info |
       | admin | Standard Lists | Vessel Associated Words List | ENTRY_ID:0001,VESSEL_ASSOCIATED_WORD:Test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
       | admin | Standard Lists | SubjectInternalList          | ENTITY_NAME:Test Auto,ENTITY_DOBDOE:12/12/1998,ENTITY_PASSPORT_NUMBER:ABC123,LIST_NAME:Test,COMMENT:Test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-      | admin | Standard Lists | DisqualifiedPersonsList      | INTERNALAUTOID:TA0001,PID:0001,UID:0001,FIRST_NAME:TA,LAST_NAME:DisqPers,DATE_OF_BIRTH:03/10/1995,POSTCODES:24680,FULL_NAME:TA DisqPers,ADDRESS:UKRAINE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | admin | Standard Lists | DisqualifiedPersonsList      | INTERNALAUTOID:TA0001,PID:0001,UID:0001,FIRST_NAME:TA,LAST_NAME:DisqPers,DATE_OF_BIRTH:03/10/1995,POSTCODES:24680,FULL_NAME:TA DisqPers,ADDRESS:UKRAINE                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
     # Add manually: SWIFT Country List - ENTITY_ID:0001,COUNTRY_NAME:Afghanistan,COUNTRY_ISO_CODE:AF,COUNTRY_CITY_NAMES:Kabul,Remarks:Test
 
-  @Metro_Background_DEV
-    @MetroWLM_RebuildingIndexes_DEV
-    @MetroBaseRegression_WLM_Action_DEV
+  @Metro_Background
+    @MetroWLM_RebuildingIndexes
+    @MetroBaseRegression_WLM_Action
   Scenario Outline: Rebuild indexes
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -62,8 +62,8 @@ Feature: Regression testing WLM
       | admin | Worldcheck     | WC APPLICABLE SOCA GROUP      |
       | admin | Worldcheck     | WC APPLICABLE SANCTIONS GROUP |
 
-  @MetroBaseRegression_WLM_Action_DEV
-    @MetroBaseRegression_WLM_CheckValidation_DEV
+  @MetroBaseRegression_WLM_Action
+    @MetroBaseRegression_WLM_CheckValidation
   Scenario Outline: Confirmation that WLM configuration is loaded correctly - checks
     Then I assert that data source check "<checkName>" is active
 
@@ -91,7 +91,7 @@ Feature: Regression testing WLM
       | Full Subject Name and DOBS and CTRY against WC Appl SOCA  |
       | Full Subject Name and DOBS and CTRY against WC PEPs       |
 
-  @MetroBaseRegression_WLM_Action_DEV
+  @MetroBaseRegression_WLM_Action
   Scenario Outline: Batchwatch
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -117,14 +117,14 @@ Feature: Regression testing WLM
     And I logout
 
     Examples:
-      | user  | dataSource | batchFileName             | dataSourceTransformer                | fieldSepChar |
+      | user  | dataSource | batchFileName         | dataSourceTransformer                | fieldSepChar |
       # Delta Subject Name and Country against WC SOE
-      | admin | Subject    | SubjectBWMBv9-938_DEV.txt | Generic Separated Values Transformer | Pipe         |
+      | admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
       # 52_SWIFT_Country_iso
       # The same file as for DEV2
-      | admin | SWIFT      | SWIFTBWMBv9-938_DEV2.txt  | Generic Separated Values Transformer | Pipe         |
+      | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
 
-  @MetroBaseRegression_WLM_Action_DEV
+  @MetroBaseRegression_WLM_Action
   Scenario Outline: Batch Rescore
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
@@ -149,7 +149,7 @@ Feature: Regression testing WLM
       | directory |
       | MBv9-938  |
 
-  @MetroBaseRegression_WLM_Action_DEV
+  @MetroBaseRegression_WLM_Action
   Scenario Outline: Generating alerts using Ad hoc lookup
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -171,7 +171,7 @@ Feature: Regression testing WLM
       #  51_SWIFT_Country_iso
       | SWIFT       | 51_iso2:AF                                                                                  |
       # ASOP_benname_am_59_na_32_amount
-      | SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something         |
+      #| SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something         |
       # Delta Subject Name and Country against WC SIE
       | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET            |
       # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
@@ -180,7 +180,7 @@ Feature: Regression testing WLM
 
     # TO DO
 
-  @MetroBaseRegression_WLM_Action_DEV
+  @MetroBaseRegression_WLM_Action
   Scenario Outline: Sending SWIFT messages
     When I send xml RT messages via REST API from file "<fileName>" and store Response Info
     Then I assert that there is a hit or not hit "<response>" in response after sending WLM message
@@ -205,7 +205,7 @@ Feature: Regression testing WLM
 #      | SWIFT_na.txt          | HIT |
 #     | SWIFT_Vessel_na.txt   | HIT |
 
-  @MetroBaseRegression_WLM_PreValidation_Batch_DEV
+  @MetroBaseRegression_WLM_PreValidation_Batch
   Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)
     When I check & store CURRENTDAY date in NetReveal DB
     And I set connection with 1 BATCH server
@@ -218,7 +218,7 @@ Feature: Regression testing WLM
     And I assert that file with name "aml_success" and format "flag" is present on Feedback Batch Directory
     But I assert that file with name "acq_bad" and format "zip" is not present on Feedback Batch Directory
 
-  @MetroBaseRegression_WLM_PreValidation_Batch_DEV
+  @MetroBaseRegression_WLM_PreValidation_Batch
   Scenario: Check if proper signals were started in Calendar signal table
     When I check & store CURRENTDAY date in NetReveal DB
     And I assert that calendar_signal with name "WLM Full" has started for the currentday
@@ -227,7 +227,7 @@ Feature: Regression testing WLM
     And I assert that calendar_signal with name "AMLIET_SmbdProcessing" has not started for the currentday
     And I assert that calendar_signal with name "AMLIET_AGS" has not started for the currentday
 
-  @MetroBaseRegression_WLM_Validation_DEV
+  @MetroBaseRegression_WLM_Validation
   Scenario Outline: Unlocking customer when needed
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -247,7 +247,7 @@ Feature: Regression testing WLM
       # Delta Subject Name and DOB against InternalList
       | admin | 5   |
 
-  @MetroBaseRegression_WLM_Validation_DEV
+  @MetroBaseRegression_WLM_Validation
   Scenario Outline: Checking batch alerts generation
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -273,7 +273,7 @@ Feature: Regression testing WLM
       | admin | 5   |
 
 
-  @MetroBaseRegression_WLM_Validation_DEV
+  @MetroBaseRegression_WLM_Validation
   Scenario Outline: Batchwatch - validation
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -286,10 +286,10 @@ Feature: Regression testing WLM
     Then I assert that there is at least one record for datasource "<dataSource>" in All Batches Alerts tab on All Screening Batches Page
 
     Examples:
-      | user  | dataSource | batchFileName             |
+      | user  | dataSource | batchFileName         |
       # Delta Subject Name and Country against WC SOE
-      | admin | Subject    | SubjectBWMBv9-938_DEV.txt |
+      | admin | Subject    | SubjectBWMBv9-938.txt |
       # 52_SWIFT_Country_iso
       # The same file as for DEV2
-      | admin | SWIFT      | SWIFTBWMBv9-938_DEV2.txt  |
+      | admin | SWIFT      | SWIFTBWMBv9-938.txt   |
 

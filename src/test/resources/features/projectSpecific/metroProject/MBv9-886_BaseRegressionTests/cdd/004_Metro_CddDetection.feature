@@ -9,6 +9,9 @@ Feature: Test for CDD detection
   # TODO:
   # Test data:
   # - GenAI -  analyse risk model and configuration
+  # - Correct validation for checks info text - trimming is not readable and still throws error even if expected and
+  # actual texts are the same
+  # - do a mechanism for checking alerts if there are already created - lists throw null pointer
 
   # RT Message
 
