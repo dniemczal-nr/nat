@@ -105,6 +105,10 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
     private WebElement firstAvailableDisclosureNameToEdit;
 
     @FindBy(xpath = "(//td[contains(@class,'ActionCode')][not(preceding-sibling::"
+            + "td[contains(@class,' ROW_LOCK')]/img)]/a[text()='Review NCA Errors'])[1]")
+    private WebElement firstAvailableDisclosureNameToReviewNCAErrors;
+
+    @FindBy(xpath = "(//td[contains(@class,'ActionCode')][not(preceding-sibling::"
             + "td[contains(@class,' ROW_LOCK')]/img)]/a[text()='Enter Moratorium Period'])[1]")
     private WebElement firstAvailableDisclosureNameToEditMoratorium;
 
@@ -336,6 +340,10 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
 
     public void selectFirstAvailableCaseToEdit() {
         waits.waitForElementToBeClickableAndClick(firstAvailableDisclosureNameToEdit);
+    }
+
+    public void selectFirstAvailableCaseToReviewNCAErrors() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableDisclosureNameToReviewNCAErrors);
     }
 
     public void selectFirstAvailableCaseToEditMoratorium() {

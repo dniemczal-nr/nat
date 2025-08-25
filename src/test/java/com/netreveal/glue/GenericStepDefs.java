@@ -5184,4 +5184,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         Assert.assertEquals(actualValue, expectedValue,
                 "Value at xpath [" + xpath + "] was [" + actualValue + "], but expected [" + expectedValue + "]");
     }
+
+    @Then("^I see field: \"([^\"]*)\"$")
+    public void iSeeFieldWithGivenName(String fieldName) throws Throwable {
+        iSeeFieldWithGivenName(fieldName, "");
+    }
+
+    @Then("^I see field with label: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    public void iSeeFieldWithGivenName(String fieldName, String sectionName) {
+        By xpath = By.xpath(String.format(".//label[normalize-space(text())='%1$s']", fieldName));
+        List<WebElement> fields;
+        if (sectionName.isEmpty()) {
+            fields = driver.findElements(xpath);
+            if (fields.isEmpty()) {
+                Assert.fail("Field with label '" + fieldName + "' was NOT found.");
+            }
+        } else {
+            WebElement section = utils.getSectionByName(sectionName);
+            fields = section.findElements(xpath);
+            if (fields.isEmpty()) {
+                Assert.fail("Field with label '" + fieldName + "' was NOT found in section '" + sectionName + "'.");
+            }
+        }
+    }
 }

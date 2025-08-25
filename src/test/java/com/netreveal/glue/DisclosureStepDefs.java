@@ -36,6 +36,12 @@ public class DisclosureStepDefs {
         allDisclosuresPage.selectFirstAvailableCaseToEdit();
     }
 
+    @When("^I select the first available case to review NCA Errors on All Disclosures Page$")
+    public void iSelectTheFirstAvailableCaseToReviewNCAErrorsOnAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.selectFirstAvailableCaseToReviewNCAErrors();
+    }
+
     @When("^I select the first available case to enter moratorium on All Disclosures Page$")
     public void iSelectTheFirstAvailableCaseToEditMoratoriumOnAllDisclosuresPage() {
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
@@ -102,6 +108,7 @@ public class DisclosureStepDefs {
 
     @When("I am searching for remembered disclosure on All Disclosures Page")
     public void iAmSearchingForRememberedDisclosureOnAllDisclosuresPage() {
+
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
         String disclosureId = String.valueOf(scenarioDataContainer.getValue("disclosureID"));
         allDisclosuresPage.enterDisclosureId(disclosureId);
