@@ -4,13 +4,11 @@
 @ncadisclosures_regression
 @full_regression
 
-
 Feature: [VMNRUPGRX-1091] - Addresses are not mandatory for a Main Party or other party
 
   Background:
     Given I open NetReveal Environment
-
-  Scenario Outline: Create Disclosure on DAML Case
+    Scenario Outline: Create Disclosure on DAML Case
     When I log into NetReveal as "<user>"
     And I hover over element using xpath: "//*[@id='EIM_buttonSection_14EIM_Toolbar_Item_1684_button20']" and click element using xpath: "//*[@id='EIM_buttonSection_14VM_AML_CreateDAMLCaseOneClick_CA440EIM_Toolbar_Item_1684_button21_spanicon']"
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
