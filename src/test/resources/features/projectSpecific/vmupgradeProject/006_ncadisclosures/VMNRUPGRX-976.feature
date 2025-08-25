@@ -4,7 +4,6 @@
 @ncadisclosures_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-976] - 5.Acknowledgements->5.2.NCA Submission Fails
 
   Background:
@@ -150,9 +149,9 @@ Feature: [VMNRUPGRX-976] - 5.Acknowledgements->5.2.NCA Submission Fails
     And I logout
 
     Examples:
-      | user         |
-      | test_lpe_inv |
-#      | test_lpe_mgr        |
-#      | test_lpe_risksysmgr |
-#      | test_lpe_supr       |
-#      | test_lpe_snrinv     |
+      | user                |
+      | test_lpe_inv        |
+      | test_lpe_mgr        |
+      | test_lpe_risksysmgr |
+      | test_lpe_supr       |
+      | test_lpe_snrinv     |
