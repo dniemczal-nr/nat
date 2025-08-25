@@ -109,8 +109,17 @@ public class RemoteServerStepDefs {
     }
 
     @When("I put test file from directory {string} into a waiting folder")
-    public void iPutTestFileFromDirectoryIntoWaitingFolder(String fileName) throws SftpException {
-        String testFileLocalPath = testDataHandler.getBatchTestFile(fileName).getPath();
+    public void iPutTestFileFromDirectoryIntoWaitingFolder(String directoryName) throws SftpException {
+        String testFileLocalPath = testDataHandler.getBatchTestFile(directoryName).getPath();
+        remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionWaitingFolderOnBatchServerPath(),
+                directoryName, 3);
+    }
+
+    @When("I put test file {string} from directory {string} into a waiting folder")
+    public void iPutTestFileFromDirectoryIntoWaitingFolder(String fileName, String directoryName) throws SftpException {
+        String testFileLocalPath = testDataHandler.getBatchTestFile(directoryName, fileName).getPath();
         remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
         remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionWaitingFolderOnBatchServerPath(),

@@ -97,9 +97,9 @@ public class TestFilesStepDefs {
         testDataHandler.incrementCustomerIdCddDetectionFile(inputType);
     }
 
-    @When("I change timestamp in CUSTOMER file in {string} local batch directory for endofday plus one")
-    public void iChangeTimestampInCustomerFileInLocalBatchDirectoryForEndofdayPlusOne(String directoryName) {
-        testDataHandler.changeTimestampInCustomerFile(directoryName);
+    @When("I change timestamp in {string} file in {string} local batch directory for endofday plus one")
+    public void iChangeTimestampInFileInLocalBatchDirectoryForEndofdayPlusOne(String fileName, String directoryName) {
+        testDataHandler.changeTimestampInFile(fileName, directoryName);
     }
 
     @When("I change all RunTimestamp column values using stored endofday in remembered EntityType {} file")
