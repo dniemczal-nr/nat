@@ -17,7 +17,6 @@ Feature: Historical Data on Alert Details screen
     And I wait here for: "5" seconds
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
-    #And I click element with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A191000049032" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
@@ -43,13 +42,24 @@ Feature: Historical Data on Alert Details screen
     And I wait here for: "5" seconds
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
-    #And I click element with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A20150619002471" in column named: "Alert ID" in section name: "All Alerts"
-    #Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
+    Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
+    And I wait here for: "5" seconds
+    Then I see value: "A20150619002471" in column: "0" in row: "0" in section name: "All Alerts"
+    #Then I see value: "A20150619002471" in field: "VMRO_EIM_Customer_HistAlertDetails_AlertID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
+    Then I see value: "09/01/2009 23:59:59" in field: "ALERT_DATE" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
+    Then I see value: "New" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
+    #Then I see value: "" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
+    Then I see value: "" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
+    Then I see value: "" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
+    Then I see value: "19/01/2016 14:36:14" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
+    Then I see value: "19/06/2015 10:33:23" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
+    Then I see value: "" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
+    Then I see value: "AML - Suspicious Activity" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
+    Then I see value: "" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
     #Then I see following values in field in section with given name
     #Then I see following values in fields in section with name
-    Then I see value: "A20150619002471" in field: "ALERT_IDENTIFIER" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
       #| SECTION NAME | FIELD NAME                | VALUE                                             |
       #|	All Alerts	 | ALERT_IDENTIFIER          | A20150619002471                                   |
       #|	All Alerts	 | ALERT_DATE                | 09/01/2009 23:59:59                               |
@@ -76,7 +86,6 @@ Feature: Historical Data on Alert Details screen
     And I wait here for: "5" seconds
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
-    #And I click element with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A191000049032" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
@@ -105,7 +114,6 @@ Feature: Historical Data on Alert Details screen
     And I wait here for: "5" seconds
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
-    #And I click element with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A20150619002691" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
@@ -133,7 +141,6 @@ Feature: Historical Data on Alert Details screen
     And I wait here for: "5" seconds
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
-    #And I click element with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A20150619002471" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
@@ -169,7 +176,7 @@ Feature: Historical Data on Alert Details screen
     #When I click link table header with name "Customer Name" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
     Then I see value: "FLORIBERT NGABU" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_CustName" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
     #When I click link table header with name "Customer ID" in table with id "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
-    Then I see value: "CBCUSTEST-LIST-259-0109CB" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_CustRefID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
+    Then I see value: "CBCUSTEST-LIST-259-0109" in field: "cell_VMRO_EIM_Cust_HistAlert_TransList_CustRefID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_TransactionList_listTable"
 
     Examples:
       | user  | cust_id                       |

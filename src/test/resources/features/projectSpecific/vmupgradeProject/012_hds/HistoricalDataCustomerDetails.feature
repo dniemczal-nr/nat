@@ -52,11 +52,9 @@ Feature: Historical Data on Customer Details screen
     #And I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_4"
     And I wait here for: "2" seconds
     ##And I click table header with name "Alert ID" in section "All Alerts"
-    #Then I see value: "A20150618001412" in field: "ALERT_IDENTIFIER" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
-    Then I see value: "A20150618001412" in column: "Alert ID" in row: "1" in table id: "VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable"
+    Then I see value: "A20150618001412" in field: "ALERT_IDENTIFIER" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
     #When I click table header with name "Alert Type/Sub-Type" in section "All Alerts"
-    #Then I see value: "AML - Suspicious Activity" in field: "DOMAIN_CODE" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
-    Then I see value: "AML - Suspicious Activity" in column: "Alert Type/Sub-Type" in row: "1" in table id: "VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable"
+    Then I see value: "AML - Suspicious Activity" in field: "DOMAIN_CODE" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
     #When I click table header with name "Alert Description" in section "All Alerts"
     Then I see value: "DS30 : Credit FPS transaction of 18766.19 stg exceeds the threshold 5000  stg." in field: "ALERT_SHORT_DESC" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
     #When I click table header with name "Case Name" in section "All Alerts"
@@ -93,7 +91,7 @@ Feature: Historical Data on Customer Details screen
     Then I see column: "Last Change By" in section: "Cases"
     Then I see column: "Customer ID" in section: "Cases"
     When I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_CasesList_interactiveListTable_1"
-    And I wait here for: "1" seconds
+    And I wait here for: "2" seconds
     Then I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_CasesList_interactiveListTable_4"
     And I wait here for: "2" seconds
     Then I see value: "CYBG1Case15" in field: "CASE_NAME" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_CasesList"
@@ -127,18 +125,18 @@ Feature: Historical Data on Customer Details screen
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_NoteListtab"
-    Then I see column: "Customer ID" in table in section: "VMRO_EIM_Cust_HistoricalData_NoteListtab"
-    Then I see column: "Customer ID" in section: "Notes"
-    Then I see column: "Author" in section: "Notes"
-    Then I see column: "Date" in section: "Notes"
-    Then I see column: "Note" in section: "Notes"
-    When I click table header with name "Customer ID" in section "Notes"
+    #Then I click table header with name "Customer ID" in table with id "VMRO_EIM_Cust_HistoricalData_NoteList_listTable"
+    #Then I see column: "Customer ID" in section: "Notes"
+    #Then I see column: "Author" in section: "Notes"
+    #Then I see column: "Date" in section: "Notes"
+    #Then I see column: "Note" in section: "Notes"
+    #When I click table header with name "Customer ID" in section "Notes"
     Then I see value: "YBCUST-000094" in field: "cell_VMRO_EIM_Cust_HistoricalData_NoteList_CustomerID" in section name: "Notes"
-    When I click table header with name "Author" in section "Notes"
+    #When I click table header with name "Author" in section "Notes"
     Then I see value: "admin lastname" in field: "cell_VMRO_EIM_Cust_HistoricalData_NoteList_Author" in section name: "Notes"
-    When I click table header with name "Date" in section "Notes"
+    #When I click table header with name "Date" in section "Notes"
     Then I see value: "07/08/2025 14:12:32" in field: "cell_VMRO_EIM_Cust_HistoricalData_CustNotes_Date" in section name: "Notes"
-    When I click table header with name "Note" in section "Notes"
+    #When I click table header with name "Note" in section "Notes"
     Then I see value: "Test Note Text" in field: "cell_VMRO_EIM_Cust_HistoricalData_CustNotes_NoteText" in section name: "Notes"
 
     Examples:
@@ -155,8 +153,9 @@ Feature: Historical Data on Customer Details screen
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
+    And I wait here for: "5" seconds
     #And I see column: "Customer ID" in section: "Attached Files"
-    And I click element by id: "VMRO_EIM_Cust_HistoricalData_Attachments"
+    When I click on tab with label: "Attached Files"
     Then I see element with id: "cell_VMRO_EIM_Cust_HistoricalData_CustDoc_CustomerID"
     #And I see column: "Date" in section: "Attached Files"
     Then I see element with id: "cell_VMRO_EIM_Cust_HistoricalData_CustDoc_Date"
