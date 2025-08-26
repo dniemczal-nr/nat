@@ -14,15 +14,14 @@ Feature: Historical Data on Alert Details screen
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
-    #And I wait here for: "5" seconds
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
+    #And I wait for end of the processing
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A191000049032" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     Then I see element with id: "VMRO_EIM_Cust_HistoricalData_Header"
-    #Then I see section with name: "Alert Details"
     Then I see tab with label: "Alert Details"
     Then I see tab with label: "Historical Alert Audit Log"
     Then I see tab with label: "Related Subjects"
@@ -40,15 +39,15 @@ Feature: Historical Data on Alert Details screen
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
-    #And I wait here for: "5" seconds
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
+    #And I wait for end of the processing
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A20150619002471" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
-    #And I wait here for: "5" seconds
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
+    #And I wait for end of the processing
     Then I see value: "A20150619002471" in column: "Alert ID" in row: "0" in section name: "All Alerts"
     #Then I see value: "A20150619002471" in field: "VMRO_EIM_Customer_HistAlertDetails_AlertID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
     Then I see value: "09/01/2009 23:59:59" in field: "ALERT_DATE" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
@@ -86,8 +85,8 @@ Feature: Historical Data on Alert Details screen
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
-    #And I wait here for: "5" seconds
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
+    #And I wait for end of the processing
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
@@ -115,8 +114,8 @@ Feature: Historical Data on Alert Details screen
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
-    #And I wait here for: "5" seconds
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
+    #And I wait for end of the processing
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
@@ -143,8 +142,8 @@ Feature: Historical Data on Alert Details screen
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
-    #And I wait here for: "5" seconds
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
+    #And I wait for end of the processing
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
@@ -194,8 +193,8 @@ Feature: Historical Data on Alert Details screen
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
-    # I wait here for: "5" seconds
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
+    #And I wait for end of the processing
     And I select the first available Customer on Customers Page
     #And I click on tab with label: "Historical Data"
     #And I click element with label: "Historical Data"
