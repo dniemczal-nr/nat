@@ -595,6 +595,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click button with label: \"([^\"]*)\" in popup$")
+    public void iClickButtonWithLabelInPopup(String label) throws Throwable {
+        String popupButtonXpath = "//div[@id='screenPopupContainer']//a[span[text()='" + label + "'] or @title='" + label + "']";
+        waits.waitForElementVisibility(By.xpath(popupButtonXpath));
+        driver.findElement(By.xpath(popupButtonXpath)).click();
+        iWaitForProcessingEnd();
+    }
+
     @When("^I do not see button with label: \"([^\"]*)\"$")
     public void iDoNotSeeButtonWithLabel(String label) throws Throwable {
         String xpath = ".//input[@value='" + label + "'] | .//button[text()='" + label + "'] | .//a[@title='"
