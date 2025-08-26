@@ -26,6 +26,7 @@ Feature: [VMNRUPGRX-2477] - Disclosure-> Subjects-> Addresses-> when selected al
     And I click element by text: "Select Checked Address"
     Then I should see message: "CFG-20009 - Workflow action completed."
     And I logout
+
     Examples:
-      | user  |
-      | test_live_supr      |
+      | user           |
+      | test_live_supr |

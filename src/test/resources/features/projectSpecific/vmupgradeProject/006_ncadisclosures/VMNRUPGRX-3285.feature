@@ -55,5 +55,5 @@ Feature: [VMNRUPGRX-3285] - When added More accounts(More than 1) to a disclosur
     And I logout
 
     Examples:
-      | user  |
-      | test_live_supr      |
+      | user           |
+      | test_live_supr |

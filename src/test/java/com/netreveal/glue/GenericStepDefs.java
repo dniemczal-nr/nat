@@ -667,7 +667,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         File file = detector.getLocalFile(path);
 
         WebElement element = driver.findElement(By.id(id));
-        ((RemoteWebElement)element).setFileDetector(detector);
+        ((RemoteWebElement) element).setFileDetector(detector);
         element.sendKeys(file.getAbsolutePath());
     }
 
@@ -3020,7 +3020,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             try {
                 // If there's an <a> in the th, extract its first text node only
                 WebElement aElement = th.findElement(By.tagName("a"));
-                String header = (String) ((JavascriptExecutor) ((WrapsDriver)th).getWrappedDriver())
+                String header = (String) ((JavascriptExecutor) ((WrapsDriver) th).getWrappedDriver())
                         .executeScript("return arguments[0].childNodes[0].textContent.trim();", aElement);
                 header = header.trim().replaceAll("\\s+", " "); // normalize whitespace
                 actualHeaders.add(header);
@@ -3394,7 +3394,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             try {
                 checkbox.click();
             } catch (ElementClickInterceptedException e) {
-                ((JavascriptExecutor)driver).executeScript("arguments[0].click();", checkbox);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
             }
         }
     }
@@ -4478,7 +4478,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         while (attempts < maxAttempts && !isDescending) {
             // Always re-locate the thElement after any click or possible DOM update!
-            WebDriverWait wait = new WebDriverWait(driver,5);
+            WebDriverWait wait = new WebDriverWait(driver, 5);
             WebElement thElement = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(thXpath)));
             // Now click the inner div if it exists, else the th itself
             WebElement clickable;
