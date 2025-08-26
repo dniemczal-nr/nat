@@ -206,3 +206,21 @@ ID|S-NDG|CLONE|NDG|INTESTAZIONE PF|DENOMINAZIONE PG|INDIRIZZO|CAP|CITTA|PROVINCI
 305|||||debtor_proxy_agent_account_name|||||||||||
 306|||||related_party_debtor_acc_name|||||||||||
 307||||||||||||||||IR00000000000000000000
+308||||||||||||||||REIMBANKBICXXX
+309|||||%74_text%|||||||||||
+310|||||%75_text%|||||||||||
+311||||||||||||||||53_bic
+312||||||||||||||||87_bic
+400|||||Jan Kowalski|||||||||||
+401|||||Witold Nowak|||||||||||
+402|||||Bartosz Wojcik|||||||||||
+403|||||Andrzej Kwiatkowski|||||||||||
+404|||||payment1|||||||||||
+405||||||||||||||||BH02CITI00001077181611
+406||||||||||||||||HR1723600001101234565
+500|||||Yuki Tanaka|||||||||||
+501|||||Sophie Dupont|||||||||||
+502|||||James O’Connor|||||||||||
+503|||||Dr. Rajiv Kumar|||||||||||
+504||||||||||||||||ES9121000418450200051332
+505||||||||||||||||IT60X0542811101000000123456

@@ -11,6 +11,7 @@ Feature: 00 A WLM Import Internal lists
 
     Examples:
       | ListFile                                              | RemoteDirectory                                           |
+      | 847 Expressions list.txt                              | 847 Expressions list@default                             |
       | ArmementConstrolList.txt                              | Armament Control list@default                             |
       | Bad_Guys_Amsterdam.txt                                | Bad_Guys_Amsterdam@default                                |
       | Bad_Guys_Dublin.txt                                   | Bad_Guys_Dublin@default                                   |
@@ -23,6 +24,7 @@ Feature: 00 A WLM Import Internal lists
       | Bad_Guys_all_Intesasanpaolo.txt                       | Bad_Guys_all_IntesaSanpaolo@default                       |
       | Bad_Guys_custom_IntesaSanPaolo.txt                    | Bad_Guys_custom_IntesaSanPaolo@default                    |
       | Cuba non USD Intesasanpaolo.txt                       | Cuba non USD Intesasanpaolo@default                       |
+      | EEA Country.txt                                         | EEA Country@default                                         |
       | EU_Frozen.txt                                         | EU_Frozen@default                                         |
       | ISF_BL_Intesa_Sanpaolo_Paris.txt                      | ISF_BL_Intesa_Sanpaolo_Paris@default                      |
       | ISO EUEMBARGO Countries.txt                           | ISO EUEMBARGO COUNTRIES@default                           |
@@ -30,6 +32,7 @@ Feature: 00 A WLM Import Internal lists
       | ISP NY MSD.txt                                        | ISP NY MSD@default                                        |
       | ISP WC sanctions keywords list-W1W2NY.txt             | ISP WC sanctions keywords list@default                    |
       | ISP org unit codes.txt                                | ISP org unit codes@default                                |
+      | ISP Specific Words.txt                                | ISP org unit codes@default                                |
       | Internal List CFT.txt                                 | Internal List CFT@default                                 |
       | Lettres de la CSSF.txt                                | Lettres de la CSSF@default                                |
       | List_of_subjetcs_with_note18.txt                      | List_of_subjects_with_Note_18@default                     |
@@ -60,6 +63,7 @@ Feature: 00 A WLM Import Internal lists
       | White List.txt                                        | White List Madrid@default                                 |
       | dowjones.txt                                          | DowJones_NR@default                                       |
       # | NBU National Bank Ukraine.txt                         | NBU National Bank Ukraine@default                         |
+      # | Stop descriptor Transnistria IntesaSanpolo.txt        | Stop descriptor Transnistria IntesaSanpaolo@default       |
 #      | DowJones TF MT.txt                                    |   White List@default                                                       |
   #OLD
 #      | orgunits.txt                              | ISP org unit codes@default             |
@@ -113,6 +117,6 @@ Feature: 00 A WLM Import Internal lists
     Given I set connection with BATCH server
     And I check the number of full screening signals today and store it
     When I set SFTP Channel connection with BATCH server
-    And I copy file "./testFiles/ispt3/sanity/watchlists_HO/WorldCheckTF_MX.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
+    And I copy file "./testFiles/ispt3/sanity/watchlists_HO/newWC.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
     And I copy file "./testFiles/ispt3/sanity/watchlists_HO/flag.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
     Then I wait to have increased number of deleted full screening signals than stored for "1800" seconds
