@@ -5274,9 +5274,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in table id: \"([^\"]*)\"$")
     public void iSeeValueInColumnInRowInTable(String expectedValue, String headerName, String rowNumber, String tableId) throws Throwable {
-        // Switch to the iframe first
-        WebElement iframe = driver.findElement(By.cssSelector("iframe[src*='exportData.do']"));
-        driver.switchTo().frame(iframe);
         WebElement table = wait.until(ExpectedConditions
                 .visibilityOfElementLocated(By.xpath("//table[contains(@id,'" + tableId + "')]")));
         //WebElement table = driver.findElement(By.id(tableId));
