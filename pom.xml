@@ -198,6 +198,11 @@
                         <artifactId>checkstyle</artifactId>
                         <version>10.3.1</version>
                     </dependency>
+                    <dependency>
+                        <groupId>javax.xml.soap</groupId>
+                        <artifactId>javax.xml.soap-api</artifactId>
+                        <version>1.4.0</version>
+                    </dependency>
                 </dependencies>
             </plugin>
             <!--SPOTBUG - plugin for code analyze-->
