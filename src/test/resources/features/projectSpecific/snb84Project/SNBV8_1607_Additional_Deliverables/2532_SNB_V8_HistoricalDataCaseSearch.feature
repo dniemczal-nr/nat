@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@2532_SNB_V8_HistoicalDataCaseSearch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@2532_SNB_V8_HistoricalDataCaseSearch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8_2282_SNB_V8_HistoricalWLMAlerts
-@SNBV8-2532_SNB_V8_HistoicalDataCaseSearch
+@SNBV8-2532_SNB_V8_HistoricalDataCaseSearch
 
-Feature: Historical Data - Cases Search Screen
+Feature: SNBV8-2282 - Historical Data - Cases Search Screen
 
   Background:
     Given I open NetReveal Environment
@@ -13,7 +13,7 @@ Feature: Historical Data - Cases Search Screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->Historical Data->Search for Historical Cases"
-    And I see section with name: "Search for Cases"
+    Then I see section with name: "Search for Cases"
     And I see section with name: "Matching Cases"
     Then I see following fields in section
       | FIELD LABEL     | SECTION NAME    |
@@ -60,5 +60,5 @@ Feature: Historical Data - Cases Search Screen
     Then I am on Historical Case Details Page
 
     Examples:
-      | user  |wrong_value|
-      | admin |Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque|
+      | user  | wrong_value |
+      | admin | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque |

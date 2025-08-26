@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@SNBV8-2298_SNB_V8_HistoicalDataAlertDetails" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SNBV8-2298_SNB_V8_HistoricalDataAlertDetails" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8_2282_SNB_V8_HistoricalWLMAlerts
-@SNBV8-2298_SNB_V8_HistoicalDataAlertDetails
+@SNBV8-2298_SNB_V8_HistoricalDataAlertDetails
 
-Feature: Historical Data on Alert Details screen
+Feature: SNBV8-2282 - Historical Data on Alert Details screen
 
   Background:
     Given I open NetReveal Environment
@@ -81,32 +81,32 @@ Feature: Historical Data on Alert Details screen
       | user  | cust_id    |
       | admin | 4554214578 |
 
-      #Temporarly disabled due to lack of data on environment
+#Temporarly disabled due to lack of data on environment
 
-#  Scenario Outline: Check for Attached Files section on Historical Alert Data screen
-#    When I log into NetReveal as "<user>"
-#    And I am on Main Menu
-#    And I open menu item: "Back Office->Subjects->Customers"
-#    And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
-#    And I click button with label: "Search"
-#    And I select the first available Customer on Customers Page
-#    And I click on tab with label: "Historical Data"
-#    And I enter text: "CDD20150903006020" in column named: "Alert ID" in section name: "Alerts"
-#    Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Alerts"
-#    When I click link table header with name "Date" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-#    Then I see value: "30/12/2016" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_Date" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-#    When I click link table header with name "Document Name" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-#    Then I see value: "1.txt" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_DocName" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-#    When I click link table header with name "File Type" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-#    Then I see value: "text/plain" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_FileType" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-#    When I click link table header with name "Attached By" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-#    Then I see value: "admin lastname" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_AttachedBy" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
+  Scenario Outline: Check for Attached Files section on Historical Alert Data screen
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I click button with label: "Search"
+    And I select the first available Customer on Customers Page
+    And I click on tab with label: "Historical Data"
+    And I enter text: "CDD20150903006020" in column named: "Alert ID" in section name: "Alerts"
+    Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Alerts"
+    When I click link table header with name "Date" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
+    Then I see value: "16/07/2025" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_Date" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
+    When I click link table header with name "Document Name" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
+    Then I see value: "Upgrading EAR.txt" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_DocName" in row: "2" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
+    When I click link table header with name "File Type" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
+    Then I see value: "text/plain" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_FileType" in row: "2" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
+    When I click link table header with name "Attached By" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
+    Then I see value: "admin lastname" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_AttachedBy" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
 #    When I click link table header with name "Comment" in table with id "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
 #    Then I see value: "TSETTESTTESTTESTSTTSET" in field: "cell_SNB_EIM_HistAlertDetails_AttachedFiles_Comment" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_AttachedFiles_listTable"
-#
-#    Examples:
-#      | user  | cust_id    |
-#      | admin | 4554214578 |
+
+    Examples:
+      | user  | cust_id    |
+      | admin | 4554214578 |
 
   Scenario Outline: Check for Transaction List section on Historical Alert Data screen
     When I log into NetReveal as "<user>"
@@ -161,5 +161,5 @@ Feature: Historical Data on Alert Details screen
     Then I see value: "New test by SR" in field: "cell_SNB_EIM_HistAlertDetails_Notes_Note" in row: "1" in section id: "SNB_EIM_HistoricalAlertDetails_Notes_listTable"
 
     Examples:
-      | user  | cust_id    |
+      | user  | cust_id     |
       | admin | DNR03CUSREF |

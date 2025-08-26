@@ -133,7 +133,6 @@ public class GroupWorkStepDefs {
         allAlertsPage.resetResultView();
     }
 
-
     @When("I reset result view on Case Details Page")
     public void iResetResultViewOnCaseDetailsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();

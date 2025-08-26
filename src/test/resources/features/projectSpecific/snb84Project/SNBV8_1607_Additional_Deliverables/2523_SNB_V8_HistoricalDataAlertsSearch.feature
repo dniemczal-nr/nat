@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@SNBV8-2523_SNB_V8_HistoicalDataAlertsSearch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SNBV8-2523_SNB_V8_HistoricalDataAlertsSearch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8_2282_SNB_V8_HistoricalWLMAlerts
-@SNBV8-2523_SNB_V8_HistoicalDataAlertsSearch
+@SNBV8-2523_SNB_V8_HistoricalDataAlertsSearch
 
-Feature: Historical Data - Alert Search Screen
+Feature: SNBV8-2282 - Historical Data - Alert Search Screen
 
   Background:
     Given I open NetReveal Environment
@@ -13,7 +13,7 @@ Feature: Historical Data - Alert Search Screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->Historical Data->Search for Historical Alerts"
-    And I see section with name: "Search for Alerts"
+    Then I see section with name: "Search for Alerts"
     And I see section with name: "Matching Alerts"
     Then I see following fields in section
       | FIELD LABEL          | SECTION NAME    |
@@ -72,5 +72,5 @@ Feature: Historical Data - Alert Search Screen
     Then I am on Historical Case Details Page
 
     Examples:
-      | user  | wrong_value                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+      | user  | wrong_value |
       | admin | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis |

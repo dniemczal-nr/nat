@@ -12,7 +12,7 @@ Feature: SNBV8-1965 - Fix description for SNBAMLMAIN Organisational Unit
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Authorisation->Organizational Units"
-    And I see value: "SNB AML Main – Main Branch Level for SNB AML" in text field with class: "ab-value ab-control ab-text-field"
+    Then I see value: "SNB AML Main – Main Branch Level for SNB AML" in text field with class: "ab-value ab-control ab-text-field"
     And I logout
 
     Examples:
