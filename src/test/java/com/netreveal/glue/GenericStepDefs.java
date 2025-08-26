@@ -5192,8 +5192,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         // Check if the element is a span with non-interactive content or has a read-only class
         boolean isNotEditable = element.getAttribute("class").contains("ab-read-only")
                 || !"text".equals(element.getTagName())
-                        && !"textarea".equals(element.getTagName())
-                        && !"select".equals(element.getTagName());
+                && !"textarea".equals(element.getTagName())
+                && !"select".equals(element.getTagName());
 
         assertTrue("The element with xpath " + xpath + " should not be editable", isNotEditable);
     }
@@ -5205,8 +5205,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         // Check if the element is an input, textarea, or select and is enabled
         boolean isEditable = element.isEnabled()
                 && (element.getTagName().equalsIgnoreCase("input")
-                        || element.getTagName().equalsIgnoreCase("textarea")
-                        || element.getTagName().equalsIgnoreCase("select"));
+                || element.getTagName().equalsIgnoreCase("textarea")
+                || element.getTagName().equalsIgnoreCase("select"));
 
         assertTrue("The element with xpath " + xpath + " should be editable", isEditable);
     }
@@ -5217,5 +5217,55 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String classAttr = element.getAttribute("class");
         boolean isMandatory = classAttr.contains("ab-mandatory") || classAttr.contains("mandatoryFieldBkgColour");
         assertTrue("Field with id " + id + " is not mandatory.", isMandatory);
+    }
+
+    @When("I click the customer node for role {string}")
+    public void iClickCustomerNodeForRole(String role) {
+        By partyNode = By.xpath("//a[contains(@class,'node') and contains(text(),': " + role + "')]");
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement node = wait.until(ExpectedConditions.elementToBeClickable(partyNode));
+        node.click();
+    }
+
+    @When("^I enter the remembered transactionId into the field with xpath \"([^\"]*)\"$")
+    public void enterRememberedTransactionIdIntoField(String xpath) {
+        String transactionId = ScenarioDataContainer.getInstance().getValue("transactionId");
+        if (transactionId == null || transactionId.trim().isEmpty()) {
+            throw new IllegalStateException("No transactionId found in ScenarioDataContainer. Make sure it was set before this step.");
+        }
+        logger.info("Entering remembered transactionId: " + transactionId + " into field with xpath: " + xpath);
+        WebElement inputField = driver.findElement(By.xpath(xpath));
+        inputField.clear();
+        inputField.sendKeys(transactionId);
+    }
+
+    @Then("I assert that field {string} has valid date time format")
+    public void assertFieldHasValidDateTimeFormat(String fieldName) {
+        String pattern = "^\\d{2}/\\d{2}/\\d{4} \\d{2}:\\d{2}:\\d{2}$";
+        WebElement element = locateFieldByLabelOrId(fieldName); // See your helper above!
+        String value = element.getAttribute("value");
+        if (value == null || value.isEmpty()) {
+            value = element.getText();
+        }
+        if (value == null) {
+            value = "";
+        } else {
+            value = value.trim();
+        }
+        if (!Pattern.matches(pattern, value)) {
+            throw new AssertionError("Field " + fieldName + " with value '" + value + "' does not match pattern DD/MM/YYYY HH:MM:SS");
+        }
+    }
+
+    @When("I click the node for remembered {word} in the tree")
+    public void clickNodeForRememberedVariable(String variableName) {
+        String value = ScenarioDataContainer.getInstance().getValue(variableName);
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalStateException("No value found for " + variableName + " in ScenarioDataContainer.");
+        }
+        String xpath = "//div[contains(@class,'nodelist')]//a[contains(@class,'node') and contains(normalize-space(text()),'" + value + "')]";
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement link = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
+        link.click();
     }
 }
