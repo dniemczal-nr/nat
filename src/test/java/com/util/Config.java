@@ -475,4 +475,10 @@ public class Config {
         return sMxMessageEnvelope;
     }
 
+    public static String getSoapUsername() { return getProperty(sSoapUsername, false);}
+
+    public static String getSoapPassword() { return getProperty(sSoapPassword, false);}
+
+    public static String getSoapServerHost() {return getProperty(sSoapServerHost, false);}
+
 }
