@@ -50,8 +50,9 @@ Feature: Historical Data on Customer Details screen
     Then I see column: "Last Change By" in section: "All Alerts"
     Then I see column: "Customer ID" in section: "All Alerts"
     When I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_1"
-    #And I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_4"
-    And I wait here for: "2" seconds
+    And I click element by id: "ToolTables_VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable_4"
+    And I wait here for: "5" seconds
+    And I enter text: "A20150618001412" in column named: "Alert ID" in section name: "All Alerts"
     ##And I click table header with name "Alert ID" in section "All Alerts"
     Then I see value: "A20150618001412" in field: "ALERT_IDENTIFIER" in row: "1" in section id: "VMRO_EIM_Cust_HistoricalData_AlertsList"
     #When I click table header with name "Alert Type/Sub-Type" in section "All Alerts"

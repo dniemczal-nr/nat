@@ -1122,22 +1122,55 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iSeeValueInFieldWithLabelInSection(String value, String fieldName, String sectionName)
-            throws Throwable {
-        WebElement section = utils.getSectionByName(sectionName);
-        String xpath = ".//input[@name='" + fieldName + "'] | .//td/textarea[@name='"
-                + fieldName + "'] | .//select[@name='" + fieldName + "'] | .//select[@id='"
-                + fieldName + "'] | .//span/input[@name='" + fieldName + "'] | .//span/label[text()='"
-                + fieldName + "'] | .//tbody//tr/td[@class='" + fieldName + "'] | .//span[@class='"
-                + fieldName + "' and text()='" + value + "'] | .//span/label[text()='"
-                + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
-                + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
-                + fieldName + "' and text()='" + value + "'] | .//div/a[@class='"
-                + fieldName + "']/span[text()='" + value + "']";
-        waits.waitForElementVisibility(By.xpath(xpath));
-        section.findElements(By.xpath(xpath));
-    }
+//    @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
+//    public void iSeeValueInFieldWithLabelInSection(String value, String fieldName, String sectionName)
+//            throws Throwable {
+//        WebElement section = utils.getSectionByName(sectionName);
+//        String xpath = ".//input[@name='" + fieldName + "'] | .//td/textarea[@name='"
+//                + fieldName + "'] | .//select[@name='" + fieldName + "'] | .//select[@id='"
+//                + fieldName + "'] | .//span/input[@name='" + fieldName + "'] | .//span/label[text()='"
+//                + fieldName + "'] | .//tbody//tr/td[@class='" + fieldName + "'] | .//span[@class='"
+//                + fieldName + "' and text()='" + value + "'] | .//span/label[text()='"
+//                + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
+//                + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
+//                + fieldName + "' and text()='" + value + "'] | .//div/a[@class='"
+//                + fieldName + "']/span[text()='" + value + "']";
+//        waits.waitForElementVisibility(By.xpath(xpath));
+//        section.findElements(By.xpath(xpath));
+//    }
+        @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
+        public void iSeeValueInFieldWithLabelInSection(String expectedValue, String fieldName, String sectionName) throws Throwable {
+
+            WebElement section = utils.getSectionByName(sectionName);
+
+            String xpath = ".//input[@name='" + fieldName + "']"
+                    + " | .//td/textarea[@name='" + fieldName + "']"
+                    + " | .//select[@name='" + fieldName + "']"
+                    + " | .//select[@id='" + fieldName + "']"
+                    + " | .//span/input[@name='" + fieldName + "']"
+                    + " | .//span[@class='" + fieldName + "']"
+                    + " | .//tbody//tr/td[@class='" + fieldName + "']"
+
+                    + " | .//div/a[@class='" + fieldName + "']";
+
+            WebDriverWait wait = new WebDriverWait(driver, 30);
+            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                    By.xpath(xpath)
+            ));
+
+            // Get actual value depending on element type
+            String actualValue;
+            if (element.getTagName().equals("input") || element.getTagName().equals("textarea")) {
+                actualValue = element.getAttribute("value");
+            } else if (element.getTagName().equals("select")) {
+                Select select = new Select(element);
+                actualValue = select.getFirstSelectedOption().getText();
+            } else {
+                actualValue = element.getText();
+            }
+
+            assertThat(actualValue).contains(expectedValue);
+        }
 
     @Then("^I see value: \"([^\"]*)\" in text field: \"([^\"]*)\"$")
     public void iSeeValueInTextFieldWithLabel(String value, String fieldName) throws Throwable {
