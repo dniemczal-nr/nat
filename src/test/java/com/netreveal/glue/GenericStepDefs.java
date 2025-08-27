@@ -5291,4 +5291,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement link = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
         link.click();
     }
+
+    @When("I remember value at {string} and store last {int} characters as {string}")
+    public void iRememberValueAtAndStoreLastNChars(String xpath, int numChars, String variableName) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String value = element.getAttribute("value");
+        if (value == null || value.isEmpty()) {
+            value = element.getText();
+        }
+        // Defensive: If text is shorter than numChars, take the whole string
+        String valueToStore = value.length() <= numChars ? value : value.substring(value.length() - numChars);
+        scenarioDataContainer.putValue(variableName, valueToStore);
+        System.out.println("Stored last " + numChars + " chars from [" + xpath + "] as [" + variableName + "]: " + valueToStore);
+    }
 }
