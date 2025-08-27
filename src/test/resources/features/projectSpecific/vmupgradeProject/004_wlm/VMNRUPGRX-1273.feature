@@ -20,7 +20,7 @@ Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Dispr
     | Active/Inactive      | Inactive   |
     | Status               | Closed     |
     Then I enter value: "100" to text field with Id: "WLM_AlertsSearchResults_interactiveListTable_EIM_InvestigatAlertsMyAlerts_AgeInDays_filterCell_1"
-    Then I select the first available alert on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
     Then I select key action type: "Reopen"
     Then I enter value: "BEAST test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
     Then I click button with label: "Save"
@@ -34,7 +34,7 @@ Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Dispr
       | Active/Inactive      | Active     |
       | Status               | Reopened   |
     Then I see at least: "1" rows in All Alerts section
-    Then I select the first available alert on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
     Then I select "1" checkbox in All Matches tab on Alert Details Page
     Then I perform an Outcome action in All Matches tab on Alert Details Page
     Then I select "False Match" as Outcome in Outcome Window on Alert Details Page
@@ -52,7 +52,7 @@ Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Dispr
       | user  |
       |test_lpe_inv         |
       |test_lpe_mgr         |
-      |test_lpe_risksymgr   |
+      |test_lpe_risksysmgr   |
       |test_lpe_fraudtech   |
       |test_lpe_supr        |
       |test_lpe_snrinv      |

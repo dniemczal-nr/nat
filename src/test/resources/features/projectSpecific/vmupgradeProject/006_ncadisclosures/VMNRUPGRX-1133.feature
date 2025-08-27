@@ -115,7 +115,7 @@ Feature: [VMNRUPGRX-1133] - Null value appear at Alert Audit Log - when automati
       | user2              |
       | test_lpe_inv       |
       | test_lpe_mgr       |
-      | test_lpe_risksymgr |
+      | test_lpe_risksysmgr |
       | test_lpe_fraudtech |
       | test_lpe_supr      |
       | test_lpe_snrinv    |

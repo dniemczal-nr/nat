@@ -131,6 +131,9 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
             + "td[contains(@class,' ROW_LOCK')]/img)]/a[text()='Send File'])[1]")
     private WebElement sendFileLink;
 
+    @FindBy(xpath = "//span[contains(@id, 'UPDT_DATE')]")
+    private WebElement updtDateSpan;
+
     public boolean checkDisclosureDetailsFields(AllDisclosuresDetails disclosureDetails) {
         boolean check = true;
 
@@ -406,5 +409,48 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
         } catch (NoSuchElementException | ElementNotInteractableException e) {
             Assert.fail("Edit option is not clickable: " + e.getMessage());
         }
+    }
+
+    public void assertEditLinkExists() {
+        try {
+            Assert.assertTrue("Edit link does not exist!", firstAvailableDisclosureNameToEdit.isDisplayed());
+        } catch (NoSuchElementException e) {
+            Assert.fail("Edit link is not present in the DOM!");
+        }
+    }
+
+    public void assertViewLinkExists() {
+        try {
+            Assert.assertTrue("View link does not exist!", firstAvailableDisclosureNameToView.isDisplayed());
+        } catch (NoSuchElementException e) {
+            Assert.fail("View link is not present in the DOM!");
+        }
+    }
+
+    public void assertAuditLogLinkExists() {
+        try {
+            Assert.assertTrue("Audit Log link does not exist!", firstAvailableDisclosureNameToSeeAuditLog.isDisplayed());
+        } catch (NoSuchElementException e) {
+            Assert.fail("Audit Log link is not present in the DOM!");
+        }
+    }
+
+    public void assertCaseNameLinkExists() {
+        try {
+            Assert.assertTrue("Case Name link does not exist!", firstAvailableDisclosureName.isDisplayed());
+        } catch (NoSuchElementException e) {
+            Assert.fail("Case Name link is not present in the DOM!");
+        }
+    }
+
+    public void assertAllDisclosureLinksExist() {
+        assertCaseNameLinkExists();
+        assertEditLinkExists();
+        assertAuditLogLinkExists();
+    }
+
+    public void enterDisclosureId(String disclosureId) {
+        disclosureIdField.clear();
+        disclosureIdField.sendKeys(disclosureId);
     }
 }

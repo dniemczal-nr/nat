@@ -18,7 +18,7 @@ Feature: [VMNRUPGRX-1426] - WLM Alert in New Status, does update the flags in Al
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait to have number of deleted signals increased by "1" than stored for "210" seconds
+    Then I wait until WLM Full signal for endofday is marked deleted within "900" seconds
     And The remembered customer is present in Customers table
     And The remembered customer has an open alert
     When I log into NetReveal as "<user>"

@@ -359,6 +359,12 @@ public class GroupWorkStepDefs {
         allCasesPage.selectFirstAvailableCase();
     }
 
+    @When("^I select the first non closed available case on All Cases Page$")
+    public void iSelectTheFirstNonClosedAvailableCaseOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectFirstNonClosedAvailableCase();
+    }
+
     @When("I wait here for unlocking first case on All Cases Page")
     public void iWaitHereForUnlockingFirstCaseOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -1197,6 +1203,7 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.resetResultView();
         allAlertsPage.searchRememberedAlert();
+        allAlertsPage.fillDateFromField("01/01/2015");
         allAlertsPage.clickSearch();
     }
 
@@ -2514,6 +2521,12 @@ public class GroupWorkStepDefs {
         allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
         assertThat(allScreeningBatchesPagePage.checkBatchAlertDetailsFields(
                 simpleSupport.getBatchAlertDetails())).isTrue();
+    }
+
+    @Then("^I assert that Case status is assigned by \"([^\"]*)\" on Case Details Page$")
+    public void iAssertThatCaseStatusIsAssignedByOnCaseDetailsPage(String user) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCaseAssignByUser(user)).isTrue();
     }
 
 }

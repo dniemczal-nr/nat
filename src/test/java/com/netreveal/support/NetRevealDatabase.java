@@ -102,6 +102,24 @@ public class NetRevealDatabase {
             }
         } catch (Exception e) {
             ErrHandler.handleErr(e);
+        } finally {
+            // Close ResultSet
+            if (resultSet != null) {
+                try {
+                    resultSet.close();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+            // Close Connection
+            if (connection != null) {
+                try {
+                    connection.close();
+                    System.out.println("Database connection has been closed."); // <-- Added line
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
         }
         return resultList;
     }

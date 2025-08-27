@@ -13,6 +13,7 @@ Feature: [VMNRUPGRX-2416] Alert Type changes from an automated scenario manager 
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value                     |
       | Created Between/From | 01/01/2015                |
@@ -51,6 +52,7 @@ Feature: [VMNRUPGRX-2416] Alert Type changes from an automated scenario manager 
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value                     |
       | Created Between/From | 01/01/2015                |

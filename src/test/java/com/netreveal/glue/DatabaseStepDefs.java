@@ -246,8 +246,8 @@ public class DatabaseStepDefs {
         int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
         ));
         boolean isFinished = signals == previousSignals + signalsIncrement;
-        for (int i = 0; i < seconds && !isFinished; i += 10) {
-            waits.waitForSeconds("10");
+        for (int i = 0; i < seconds && !isFinished; i += 60) {
+            waits.waitForSeconds("60");
             signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
             ));
             //System.out.println("previousSignals: " + previousSignals + ", signals: " + signals);
@@ -507,5 +507,47 @@ public class DatabaseStepDefs {
         // Store the value using the provided column name as the key (or adapt as needed)
         ScenarioDataContainer.getInstance().putValue(columnName, value);
         logger.info(columnName + ": " + value);
+    }
+
+    @Then("^I wait until WLM Full signal for endofday is marked deleted within \"([^\"]*)\" seconds$")
+    public void iWaitUntilWLMFullSignalForEndofdayIsMarkedDeletedWithinTimeout(String sSeconds) throws Exception {
+        Waits waits = new Waits();
+        final int seconds = Integer.parseInt(sSeconds);
+
+        String endOfday = scenarioDataContainer.getValue("endofday");
+        if (endOfday == null || endOfday.isEmpty()) {
+            throw new Exception("Endofday value not found in scenarioDataContainer!");
+        }
+
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        int waited = 0;
+        boolean isDeleted = false;
+
+        while (waited < seconds && !isDeleted) {
+            String checkQuery = "SELECT DELETED FROM calendar_signal "
+                    + "WHERE SIGNAL_GROUP_NAME = 'WLM Full' "
+                    + "AND BUSINESS_DAY = '" + endOfday + "'";
+
+            String deletedStatus = null;
+            try {
+                deletedStatus = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(checkQuery, "DELETED");
+            } catch (Exception e) {
+                // If no such signal exists yet, it will remain null.
+                deletedStatus = null;
+            }
+
+            isDeleted = "Y".equalsIgnoreCase(deletedStatus);
+
+            if (isDeleted) {
+                logger.info("WLM Full signal for endofday " + endOfday + " is marked as deleted.");
+                return;
+            }
+
+            waits.waitForSeconds("30");
+            waited += 30;
+        }
+
+        throw new Exception("WLM Full signal for endofday " + endOfday
+                + " was not marked as deleted within " + seconds + " seconds.");
     }
 }

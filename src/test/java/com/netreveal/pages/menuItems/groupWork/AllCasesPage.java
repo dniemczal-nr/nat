@@ -237,6 +237,16 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(firstAvailableCaseName);
     }
 
+    public void selectFirstNonClosedAvailableCase() {
+        String xpath = "(//tr[td[contains(@class,'CASE_NAME')]"
+                + " and td[contains(@class,'STATUS_RESOURCE_KEY')]"
+                + " and not(td[contains(@class,'STATUS_RESOURCE_KEY') and normalize-space(text())='Closed'])"
+                + " and not(td[contains(@class,'ROW_LOCK')]/img)]"
+                + "/td[contains(@class,'CASE_NAME')]/a)[1]";
+        WebElement nonClosedCaseLink = driver.findElement(By.xpath(xpath));
+        waits.waitForElementToBeClickableAndClick(nonClosedCaseLink);
+    }
+
     public void waitForFirstCaseToBeUnlocked() {
         try {
             for (int i = 0; i <= 5; i++) {

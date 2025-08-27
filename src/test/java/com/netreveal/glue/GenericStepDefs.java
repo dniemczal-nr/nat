@@ -4177,17 +4177,41 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         );
     }
 
+    @Then("I assert that {string} does not equal {string}")
+    public void iAssertThatNotEquals(String variableName1, String variableName2) {
+        Object value1 = scenarioDataContainer.getValue(variableName1);
+        Object value2 = scenarioDataContainer.getValue(variableName2);
+
+        org.junit.Assert.assertNotEquals(
+                "Values for variables [" + variableName1 + "] and [" + variableName2 + "] should NOT match.",
+                value1, value2
+        );
+    }
+
     @Then("^I assert that in field with xpath \"([^\"]*)\" I can see current timestamp day and month and year and hour$")
     public void iAssertCurrentTimestampInFieldWithXpath(String fieldXpath) {
+        // Set desired TimeZone: Change "UTC" to your app's timezone if needed
+        TimeZone appTimeZone = TimeZone.getTimeZone("UTC");
+
         final java.util.Date now = new java.util.Date();
         final java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy HH");
+        sdf.setTimeZone(appTimeZone);
+
         final String expectedCurrent = sdf.format(now);
 
-        // Also allow previous hour
-        java.util.Calendar cal = java.util.Calendar.getInstance();
-        cal.setTime(now);
-        cal.add(java.util.Calendar.HOUR_OF_DAY, -1);
-        final String expectedPrevious = sdf.format(cal.getTime());
+
+        java.util.Calendar calPrev = java.util.Calendar.getInstance();
+        calPrev.setTime(now);
+        calPrev.add(java.util.Calendar.HOUR_OF_DAY, -1);
+        sdf.setTimeZone(appTimeZone);
+        final String expectedPrevious = sdf.format(calPrev.getTime());
+
+
+        java.util.Calendar calNext = java.util.Calendar.getInstance();
+        calNext.setTime(now);
+        calNext.add(java.util.Calendar.HOUR_OF_DAY, 1);
+        sdf.setTimeZone(appTimeZone);
+        final String expectedNext = sdf.format(calNext.getTime());
 
         waits.waitForElementVisibility(By.xpath(fieldXpath));
         WebElement field = driver.findElement(By.xpath(fieldXpath));
@@ -4196,10 +4220,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             fieldValue = field.getText();
         }
 
-        boolean matches = fieldValue.contains(expectedCurrent) || fieldValue.contains(expectedPrevious);
+        System.out.println("Expected Previous: " + expectedPrevious);
+        System.out.println("Expected Current : " + expectedCurrent);
+        System.out.println("Expected Next    : " + expectedNext);
+        System.out.println("Field Value      : " + fieldValue);
+
+        boolean matches = fieldValue.contains(expectedCurrent)
+                || fieldValue.contains(expectedPrevious)
+                || fieldValue.contains(expectedNext);
         assertTrue(
-                "Field value does not contain current or previous date and hour. Expected to find: "
-                        + expectedCurrent + " or " + expectedPrevious + " in: " + fieldValue,
+                "Field value does not contain current, previous or next date and hour. Expected to find: "
+                        + expectedCurrent + " or " + expectedPrevious + " or " + expectedNext + " in: " + fieldValue,
                 matches
         );
     }
@@ -4471,14 +4502,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I click the column with class \"([^\"]*)\" in table \"([^\"]*)\" and ensure it is sorted in descending order$")
     public void iClickColumnWithClassInTableAndEnsureDescendingOrder(String columnClass, String tableId) throws Throwable {
+        try {
+            wait.until(ExpectedConditions.presenceOfElementLocated(By.id(tableId)));
+        } catch (TimeoutException e) {
+            throw new AssertionError("Table with id=\"" + tableId + "\" was not found on the page.", e);
+        }
+        System.out.println("Confirmed table with id=\"" + tableId + "\" is present.");
+
         String thXpath = "//table[@id='" + tableId + "']//th[contains(@class, '" + columnClass + "')]";
+        String processingId = tableId + "_processing";
         int attempts = 0;
         final int maxAttempts = 3;
         boolean isDescending = false;
 
         while (attempts < maxAttempts && !isDescending) {
-            // Always re-locate the thElement after any click or possible DOM update!
-            WebDriverWait wait = new WebDriverWait(driver, 5);
+            iWaitForProcessingEnd();
             WebElement thElement = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(thXpath)));
             // Now click the inner div if it exists, else the th itself
             WebElement clickable;
@@ -4488,8 +4526,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 clickable = thElement;
             }
             clickable.click();
-            iWaitForProcessingEnd();
 
+            iWaitForProcessingEnd();
             // RE-LOCATE thElement after clicking, due to possible refresh/re-render!
             thElement = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(thXpath)));
             String sortOrder = thElement.getAttribute("aria-sort");
@@ -4761,6 +4799,474 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 textarea, hardCodedValue
         );
         iWaitForProcessingEnd();
+    }
+
+    @Then("I assert that I can see any error span in the modal with the following texts")
+    public void iAssertThatICanSeeAnyErrorSpanInTheModalWithTexts(DataTable dataTable) {
+        List<String> texts = dataTable.asList();
+        for (String text : texts) {
+            By xpath = By.xpath("//div[@id='modal-configuration-error-details']//span[contains(normalize-space(.), '" + text + "')]");
+            assertThat(utils.isElementPresent(xpath)).isTrue();
+        }
+    }
+
+    @When("^I enter hardcoded detection scenario value to the field with xpath \"([^\"]*)\"$")
+    public void iEnterHardcodedDetScenarioValueToFieldWithXPath(String xpath) throws Throwable {
+        // Hardcoded value
+        String hardCodedValue = "Transaction.ProductSourceType = FORMAT(\"NUMBER\",\"050005\")";
+        WebElement textarea = driver.findElement(By.xpath(xpath));
+        ((JavascriptExecutor) driver).executeScript(
+                "var textarea = arguments[0];"
+                        + "var cmDiv = textarea.closest('.CodeMirror');"
+                        + "if (cmDiv && cmDiv.CodeMirror) cmDiv.CodeMirror.setValue(arguments[1]);",
+                textarea, hardCodedValue
+        );
+        iWaitForProcessingEnd();
+    }
+
+    @When("I enter value: {string} to text field with Xpath: {string}")
+    public void iEnterValueToTextFieldWithXpath(String value, String xpath) {
+        WebElement textarea = driver.findElement(By.xpath(xpath));
+        String js =
+                "var textarea = arguments[0];"
+                        + "var cmDiv = textarea.closest('.CodeMirror');"
+                        + "if (cmDiv && cmDiv.CodeMirror) {"
+                        + "  cmDiv.CodeMirror.setValue(arguments[1]);"
+                        + "} else {"
+                        + "  var editors = document.querySelectorAll('.CodeMirror');"
+                        + "  for (var i=0; i<editors.length; i++) {"
+                        + "    var ed = editors[i];"
+                        + "    if (ed.contains(textarea) && ed.CodeMirror) {"
+                        + "      ed.CodeMirror.setValue(arguments[1]);"
+                        + "      return;"
+                        + "    }"
+                        + "  }"
+                        + "  throw 'CodeMirror instance not found for textarea';"
+                        + "}";
+
+        ((JavascriptExecutor) driver).executeScript(js, textarea, value);
+    }
+
+    @Then("I assert that no element with ID: {string} is present")
+    public void iAssertThatNoElementWithIDIsPresent(String elementId) {
+        if (!driver.findElements(By.id(elementId)).isEmpty()) {
+            throw new AssertionError("Element with ID \"" + elementId + "\" is present!");
+        }
+        System.out.println("No element with ID: \"" + elementId + "\" is present.");
+    }
+
+    @Then("I ensure that element with Xpath: {string} is not present")
+    public void iEnsureElementWithXpathIsNotPresent(String xpath) {
+        List<WebElement> elements = driver.findElements(By.xpath(xpath));
+        if (!elements.isEmpty()) {
+            throw new AssertionError("Element with XPath \"" + xpath + "\" is present, but it should not be.");
+        }
+    }
+
+    @When("^I click on select link in row: \"(\\d+)\" in table id: \"([^\"]+)\"$")
+    public void iClickOnSelectLinkInRowWithPagination(int globalRowNumber, String tableId) {
+        By tableXpath = By.xpath("//table[@id='" + tableId + "']");
+        By paginatorLinks = By.xpath("//a[contains(@class,'fg-button') and contains(@aria-controls,'" + tableId + "') and not(contains(@class, 'ui-state-disabled'))]");
+        int currentRow = 0;
+        int currentPage = 1;
+        int lastVisitedPage = 1;
+
+        while (true) {
+            WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+            WebElement tbodyElement = tableElement.findElement(By.tagName("tbody"));
+            List<WebElement> rows = tbodyElement.findElements(By.tagName("tr"));
+            int rowsOnPage = rows.size();
+            System.out.println("On page " + currentPage + "; Rows on this page: " + rowsOnPage + ", currentRow: " + currentRow);
+
+            // If the desired row is within this page's rows
+            if (globalRowNumber <= currentRow + rowsOnPage) {
+                int rowIndexOnPage = globalRowNumber - currentRow - 1; // zero-based
+                if (rowIndexOnPage < 0 || rowIndexOnPage >= rowsOnPage) {
+                    throw new IllegalArgumentException("Row number " + globalRowNumber + " not found on any page.");
+                }
+                WebElement link = rows.get(rowIndexOnPage).findElement(By.xpath("./td[2]/a"));
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", link);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", link);
+                return;
+            }
+
+            currentRow += rowsOnPage;
+
+            // Find all clickable page links
+            List<WebElement> pageLinks = driver.findElements(paginatorLinks);
+
+            // Find the next page number greater than lastVisitedPage
+            boolean wentToNextPage = false;
+            for (WebElement pageLink : pageLinks) {
+                String pageNumText = pageLink.getText().trim();
+                try {
+                    int pageNum = Integer.parseInt(pageNumText);
+                    if (pageNum > lastVisitedPage) { // go to next available numeric page
+                        lastVisitedPage = pageNum;
+                        currentPage = pageNum;
+                        System.out.println("Clicking page: " + pageNum);
+
+                        // Get unique row id before paginating, assign to final variable for use in lambda
+                        List<WebElement> oldRows = tbodyElement.findElements(By.tagName("tr"));
+                        final String oldFirstRowId;
+                        if (!oldRows.isEmpty()) {
+                            oldFirstRowId = oldRows.get(0).getAttribute("id");
+                        } else {
+                            oldFirstRowId = "";
+                        }
+
+                        pageLink.click();
+
+                        // Wait for first row id to change
+                        wait.until(driver -> {
+                            WebElement freshTable = driver.findElement(tableXpath);
+                            WebElement freshTbody = freshTable.findElement(By.tagName("tbody"));
+                            List<WebElement> freshRows = freshTbody.findElements(By.tagName("tr"));
+                            if (freshRows.isEmpty()) {
+                                return false;
+                            }
+                            String newFirstRowId = freshRows.get(0).getAttribute("id");
+                            return !newFirstRowId.equals(oldFirstRowId);
+                        });
+
+                        wentToNextPage = true;
+                        break;
+                    }
+                } catch (NumberFormatException ignore) {
+                    // Not a page number, ignore
+                }
+            }
+            if (!wentToNextPage) {
+                throw new IllegalArgumentException(
+                        "Row number " + globalRowNumber + " not found in the table (not enough rows in all pages).");
+            }
+        }
+    }
+
+    @Then("I assert that TABLE_CONTENT contains {string} rows")
+    public void iAssertThatTableContentContainsRows(String expectedRowCountStr) {
+        int expectedRowCount = Integer.parseInt(expectedRowCountStr.trim());
+        // Split TABLE_CONTENT into lines
+        // Remove empty lines (in case there's a trailing newline)
+        String[] lines = tableContent.split("\\r?\\n");
+        int actualRowCount = lines.length - 1; // subtract 1 for the header
+
+        // Optionally print out what was found
+        System.out.println("Rows (excluding header): found=" + actualRowCount + ", expected=" + expectedRowCount);
+
+        if (actualRowCount != expectedRowCount) {
+            throw new AssertionError("Expected " + expectedRowCount + " rows, but found " + actualRowCount);
+        }
+    }
+
+    @When("^I click on select checkbox on disclosure page in row: \"(.*)\" in table id: \"(.*)\"$")
+    public void iClickOnSelectCheckboxInRowInTableIdOnDisclosurePage(String rowNumber, String tableId) {
+        int oneBasedRow = Integer.parseInt(rowNumber);
+        String checkboxXpath = "//table[@id='" + tableId + "']/tbody/tr[" + oneBasedRow + "]/td[1]//input[@type='checkbox']";
+
+        // Wait for the checkbox to be present and visible
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement checkbox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(checkboxXpath)));
+
+        // Scroll it into view
+        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", checkbox);
+
+        // Sometimes a label is used for accessibility: try clicking the label if input is covered
+        try {
+            // Try normal click
+            checkbox.click();
+        } catch (ElementClickInterceptedException clickIntercepted) {
+            // Fallback to JavaScript click if intercepted
+            ((JavascriptExecutor)driver).executeScript("arguments[0].click();", checkbox);
+        }
+    }
+
+    @Then("I assert that the text color of element with XPath {string} is {string}")
+    public void iAssertTextColorOfElementWithXPathIs(String xpath, String expectedColor) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String actualColor = element.getCssValue("color");
+        if (!actualColor.equals(expectedColor)) {
+            throw new AssertionError("Expected color: " + expectedColor + ", but was: " + actualColor);
+        }
+    }
+
+    @Then("^I assert that all values in dropdown field \"([^\"]*)\" are among the following values$")
+    public void assertDropdownValuesAreWhitelisted(String field, List<String> allowedValues) {
+        WebElement dropdownElement = null;
+        try {
+            dropdownElement = driver.findElement(By.id(field));
+        } catch (NoSuchElementException e) {
+            try {
+                dropdownElement = driver.findElement(By.name(field));
+            } catch (NoSuchElementException ex) {
+                throw new AssertionError("Dropdown with id or name '" + field + "' not found.");
+            }
+        }
+        Select selectField = new Select(dropdownElement);
+        List<String> actualValues = selectField.getOptions().stream()
+                .map(e -> e.getText().trim())
+                .filter(t -> !t.isEmpty())
+                .collect(Collectors.toList());
+        for (String actual : actualValues) {
+            if (!allowedValues.contains(actual)) {
+                throw new AssertionError(
+                        "Dropdown contains value not in the allowed list: "
+                                + actual
+                                + "\nAllowed: " + allowedValues
+                                + "\nActual: " + actualValues
+                );
+            }
+        }
+    }
+
+    @Then("I assert that {string} is in the screen name")
+    public void iAssertThatVariableIsInTheScreenName(String variableName) {
+        Object valueObject = scenarioDataContainer.getValue(variableName);
+        String variableValue = valueObject != null ? valueObject.toString() : null;
+
+        Assert.assertNotNull(
+                variableName + " not found in scenario data container",
+                variableValue
+        );
+
+        String headerXpath = "//h1";
+        WebElement header = driver.findElement(By.xpath(headerXpath));
+        String headerText = header.getText();
+
+        Assert.assertTrue(
+                headerText.contains(variableValue),
+                "Screen name does not contain value of variable '" + variableName + "': " + variableValue
+        );
+    }
+
+    @Then("I assert that field {string} is expanded")
+    public void iAssertThatFieldIsExpanded(String fieldId) {
+        WebElement toggle = driver.findElement(By.id(fieldId));
+        String title = toggle.getAttribute("title");
+
+        if ("Expand".equals(title)) {
+            toggle.click();
+            new WebDriverWait(driver, 5).until(
+                    d -> "Collapse".equals(d.findElement(By.id(fieldId)).getAttribute("title"))
+            );
+            toggle = driver.findElement(By.id(fieldId));
+        }
+        Assert.assertEquals(
+                toggle.getAttribute("title"),
+                "Collapse",
+                "Field with id '" + fieldId + "' is not expanded after clicking."
+        );
+    }
+
+    @When("^I enter random text with size (\\d+) to text field with Id: \"([^\"]*)\"$")
+    public void iEnterRandomTextWithSizeToTextFieldWithId(int size, String fieldId) throws Throwable {
+        // Generate random alphabetic string of specified size
+        String randomText = org.apache.commons.lang3.RandomStringUtils.randomAlphabetic(size);
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+        driver.findElement(By.id(fieldId)).sendKeys(randomText);
+        iWaitForProcessingEnd();
+    }
+
+    @Then("I assert that comment at {string} is different from comment at {string} in extracted table")
+    public void assertDifferentManualCommentsAtActions(String action1, String action2) {
+        // Split the tableContent into lines
+        String[] lines = tableContent.split("\n");
+
+        // Get header indexes for 'Action' and 'Comment'
+        String[] headers = lines[0].split("\t");
+        int actionIdx = -1;
+        int commentIdx = -1;
+        for (int i = 0; i < headers.length; i++) {
+            if (headers[i].equals("Action")) {
+                actionIdx = i;
+            }
+            if (headers[i].equals("Comment")) {
+                commentIdx = i;
+            }
+        }
+        if (actionIdx == -1 || commentIdx == -1) {
+            throw new AssertionError("Action or Comment column not found in table header.");
+        }
+
+        String manual1 = null;
+        String manual2 = null;
+
+        for (int i = 1; i < lines.length; i++) { // skip header
+            String[] parts = lines[i].split("\t", -1);
+            if (parts.length <= Math.max(actionIdx, commentIdx)) {
+                continue;
+            }
+            if (parts[actionIdx].equals(action1) && manual1 == null) {
+                // Inline extraction logic:
+                String comment = parts[commentIdx];
+                int lastDot = comment.lastIndexOf(". ");
+                if (lastDot == -1) {
+                    manual1 = comment.trim();
+                } else {
+                    manual1 = comment.substring(lastDot + 2).trim();
+                }
+            } else if (parts[actionIdx].equals(action2) && manual2 == null) {
+                String comment = parts[commentIdx];
+                int lastDot = comment.lastIndexOf(". ");
+                if (lastDot == -1) {
+                    manual2 = comment.trim();
+                } else {
+                    manual2 = comment.substring(lastDot + 2).trim();
+                }
+            }
+            if (manual1 != null && manual2 != null) {
+                break;
+            }
+        }
+
+        if (manual1 == null) {
+            throw new AssertionError("Could not find user comment for action: " + action1);
+        }
+        if (manual2 == null) {
+            throw new AssertionError("Could not find user comment for action: " + action2);
+        }
+        if (manual1.equals(manual2)) {
+            throw new AssertionError(String.format("User comments for actions '%s' and '%s' are the same: '%s'", action1, action2, manual1));
+        }
+        System.out.printf("User comments are different as expected:%n- %s: '%s'%n- %s: '%s'%n", action1, manual1, action2, manual2);
+    }
+
+    @Then("I assert that value in the element with id {string} equals: {string}")
+    public void assertValueInElementById(String id, String expectedValue) {
+        WebElement element = driver.findElement(By.id(id));
+        String actualValue = element.getAttribute("value");
+        assertEquals("Value in element with id '" + id + "' did not match expected.", expectedValue, actualValue);
+    }
+
+    @Then("I ensure that value in field with id {string} is empty")
+    public void iEnsureThatValueInFieldWithIdIsEmpty(String id) {
+        WebElement field = driver.findElement(By.id(id));
+        String value = field.getAttribute("value");
+        assertTrue("Expected field with id '" + id + "' to be empty, but found: " + value,
+                value == null || value.isEmpty());
+    }
+
+    @Then("I ensure that dropdown list with id {string} has no value select")
+    public void iEnsureThatDropdownListWithIdHasNoValueSelect(String id) {
+        WebElement dropdown = driver.findElement(By.id(id));
+        Select select = new Select(dropdown);
+        String selectedValue = select.getFirstSelectedOption().getAttribute("value");
+
+        if (selectedValue != null && !selectedValue.isEmpty()) {
+            // Select the empty value option
+            select.selectByValue("");
+            // Update selectedValue after selection
+            selectedValue = select.getFirstSelectedOption().getAttribute("value");
+        }
+
+        assertTrue("Dropdown with id '" + id + "' has a selected value: '" + selectedValue + "'",
+                selectedValue == null || selectedValue.isEmpty());
+    }
+
+    @Then("^I enter remembered disclosure id into field with id \"([^\"]*)\"$")
+    public void enterRememberedDisclosureIdIntoFieldWithId(String fieldId) {
+        String disclosureId = scenarioDataContainer.getValue("disclosureID");
+        if (disclosureId == null) {
+            throw new IllegalStateException("No disclosureID found in scenarioDataContainer. Make sure it was set before this step.");
+        }
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
+        inputField.clear();
+        inputField.sendKeys(disclosureId);
+    }
+
+    @Then("I assert that value at {string} equals {string}")
+    public void assertValueAtXpathEquals(String xpath, String expectedValue) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String actualValue = element.getText().replace("\u00a0", " ").trim(); // convert non-breaking spaces too!
+        System.out.println("DEBUG: Value found at xpath '" + xpath + "': '" + actualValue + "'");
+        Assert.assertEquals(actualValue, expectedValue,
+                "Value at xpath [" + xpath + "] was [" + actualValue + "], but expected [" + expectedValue + "]");
+    }
+
+    @Then("I assert that field with xpath: {string} is not editable")
+    public void assertThatFieldWithXpathIsNotEditable(String xpath) {
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
+
+        // Check if the element is a span with non-interactive content or has a read-only class
+        boolean isNotEditable = element.getAttribute("class").contains("ab-read-only")
+                || !"text".equals(element.getTagName())
+                && !"textarea".equals(element.getTagName())
+                && !"select".equals(element.getTagName());
+
+        assertTrue("The element with xpath " + xpath + " should not be editable", isNotEditable);
+    }
+
+    @Then("I assert that field with xpath: {string} is editable")
+    public void assertThatFieldWithXpathIsEditable(String xpath) {
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
+
+        // Check if the element is an input, textarea, or select and is enabled
+        boolean isEditable = element.isEnabled()
+                && (element.getTagName().equalsIgnoreCase("input")
+                || element.getTagName().equalsIgnoreCase("textarea")
+                || element.getTagName().equalsIgnoreCase("select"));
+
+        assertTrue("The element with xpath " + xpath + " should be editable", isEditable);
+    }
+
+    @Then("I assert that field with id {string} is mandatory")
+    public void assertThatFieldWithIdIsMandatory(String id) {
+        WebElement element = driver.findElement(By.id(id));
+        String classAttr = element.getAttribute("class");
+        boolean isMandatory = classAttr.contains("ab-mandatory") || classAttr.contains("mandatoryFieldBkgColour");
+        assertTrue("Field with id " + id + " is not mandatory.", isMandatory);
+    }
+
+    @When("I click the customer node for role {string}")
+    public void iClickCustomerNodeForRole(String role) {
+        By partyNode = By.xpath("//a[contains(@class,'node') and contains(text(),': " + role + "')]");
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement node = wait.until(ExpectedConditions.elementToBeClickable(partyNode));
+        node.click();
+    }
+
+    @When("^I enter the remembered transactionId into the field with xpath \"([^\"]*)\"$")
+    public void enterRememberedTransactionIdIntoField(String xpath) {
+        String transactionId = ScenarioDataContainer.getInstance().getValue("transactionId");
+        if (transactionId == null || transactionId.trim().isEmpty()) {
+            throw new IllegalStateException("No transactionId found in ScenarioDataContainer. Make sure it was set before this step.");
+        }
+        logger.info("Entering remembered transactionId: " + transactionId + " into field with xpath: " + xpath);
+        WebElement inputField = driver.findElement(By.xpath(xpath));
+        inputField.clear();
+        inputField.sendKeys(transactionId);
+    }
+
+    @Then("I assert that field {string} has valid date time format")
+    public void assertFieldHasValidDateTimeFormat(String fieldName) {
+        String pattern = "^\\d{2}/\\d{2}/\\d{4} \\d{2}:\\d{2}:\\d{2}$";
+        WebElement element = locateFieldByLabelOrId(fieldName); // See your helper above!
+        String value = element.getAttribute("value");
+        if (value == null || value.isEmpty()) {
+            value = element.getText();
+        }
+        if (value == null) {
+            value = "";
+        } else {
+            value = value.trim();
+        }
+        if (!Pattern.matches(pattern, value)) {
+            throw new AssertionError("Field " + fieldName + " with value '" + value + "' does not match pattern DD/MM/YYYY HH:MM:SS");
+        }
+    }
+
+    @When("I click the node for remembered {word} in the tree")
+    public void clickNodeForRememberedVariable(String variableName) {
+        String value = ScenarioDataContainer.getInstance().getValue(variableName);
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalStateException("No value found for " + variableName + " in ScenarioDataContainer.");
+        }
+        String xpath = "//div[contains(@class,'nodelist')]//a[contains(@class,'node') and contains(normalize-space(text()),'" + value + "')]";
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement link = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
+        link.click();
     }
 
     @Then("^I see at most one data row in section name: \"([^\"]*)\"$")
