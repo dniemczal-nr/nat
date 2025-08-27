@@ -6,6 +6,7 @@
 @390_RecommendEDD
 @BHFS-5676
 @screenshot
+@dn_tests
 
 Feature: Project Specific - 390 - EDD - Recommend EDD
 
@@ -30,10 +31,10 @@ Feature: Project Specific - 390 - EDD - Recommend EDD
     Examples:
       | user  |
       | admin |
-#      | admin |
-#      | admin |
-#      | admin |
-#      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
 
   Scenario Outline: CDD - 390 - Customer - Recommend EDD
     When I log into NetReveal as "<user>"
