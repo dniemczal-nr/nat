@@ -365,6 +365,20 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         System.out.println("Remembered Message ID: " + txnId);
     }
 
+    public List<String> extractTrxIdsFromResponseFile(String responseFile) {
+        String xmlContent = FileReaderSupport.read(responseFile);
+        Pattern pattern = Pattern.compile(
+                "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
+                Pattern.DOTALL
+        );
+        Matcher matcher = pattern.matcher(xmlContent);
+        List<String> trxIds = new ArrayList<>();
+        while (matcher.find()) {
+            trxIds.add(matcher.group(1).trim());
+        }
+        return trxIds;
+    }
+
     public void openTransactionNew() {
         String path = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[1]";
         By linkBy = By.xpath(path);

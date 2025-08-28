@@ -52,14 +52,22 @@ public class Config {
         return appTestEnvironment;
     }
 
-    private static String getProperty(String s) {
+    public static String getProperty(String s) {
+        return getProperty(s, false);
+    }
+
+    private static String getProperty(String s, boolean withAppHostNamePrefix) {
         String value;
         if (bundle == null) {
             bundle = getResourceBundle();
         }
-
-        value = bundle.getString(s);
-        System.out.println("Property Loaded: '" + s + "=" + value + "'");
+        if (withAppHostNamePrefix) {
+            value = bundle.getString(getAppHostName() + "." + s);
+            System.out.println("Property Loaded: '" + getAppHostName() + "." + s + "=" + value + "'");
+        } else {
+            value = bundle.getString(s);
+            System.out.println("Property Loaded: '" + s + "=" + value + "'");
+        }
         return value;
     }
 
@@ -475,10 +483,16 @@ public class Config {
         return sMxMessageEnvelope;
     }
 
-    public static String getSoapUsername() { return getProperty(sSoapUsername, false);}
+    public static String getSoapUsername() {
+        return getProperty(sSoapUsername, false);
+    }
 
-    public static String getSoapPassword() { return getProperty(sSoapPassword, false);}
+    public static String getSoapPassword() {
+        return getProperty(sSoapPassword, false);
+    }
 
-    public static String getSoapServerHost() {return getProperty(sSoapServerHost, false);}
+    public static String getSoapServerHost() {
+        return getProperty(sSoapServerHost, false);
+    }
 
 }
