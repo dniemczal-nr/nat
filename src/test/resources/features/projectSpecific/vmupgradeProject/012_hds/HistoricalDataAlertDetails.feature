@@ -50,7 +50,7 @@ Feature: Historical Data on Alert Details screen
     #And I wait for end of the processing
     #Then I see value: "A20150619002471" in column: "Alert ID" in row: "0" in section name: "All Alerts"
     #Then I see value: "A20150619002471" in column: "Alert ID" in row: "0" in table id: "VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable"
-    Then I see value: "A20150619002471" in field: "Alert ID"
+    Then I see value: "A20150619002471" in field: "ALERT_IDENTIFIER"
     #Then I see value: "A20150619002471" in field: "VMRO_EIM_Customer_HistAlertDetails_AlertID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
     Then I see value: "09/01/2009 23:59:59" in field: "ALERT_DATE" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
     Then I see value: "New" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
