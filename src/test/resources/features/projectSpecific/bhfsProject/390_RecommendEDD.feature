@@ -64,7 +64,7 @@ Feature: Project Specific - 390 - EDD - Recommend EDD
     Examples:
       | user  |
       | admin |
-#      | admin |
-#      | admin |
-#      | admin |
-#      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
