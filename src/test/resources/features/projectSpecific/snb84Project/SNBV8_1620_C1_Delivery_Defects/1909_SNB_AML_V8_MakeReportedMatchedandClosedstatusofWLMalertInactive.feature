@@ -8,17 +8,18 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
   Background:
     Given I open NetReveal Environment
 
-   Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive for "<type>"
+  Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive for "<type>"
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value          |
-      | Date From       | 01/05/2025     |
-      | Type/Sub Type   | Operations WLM |
-      | Active/Inactive | Active         |
-      | Status          | New            |
+      | field             | value          |
+      | Date From         | 01/05/2025     |
+      | Type/Sub Type     | Operations WLM |
+      | Assignment Status | Unassigned     |
+      | Active/Inactive   | Active         |
+      | Status            | New            |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page
     And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page
@@ -45,6 +46,7 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     Then I assert that Alert is assigned to user "<assignedToUser2>" on Alert Details Page
     When I am getting Alert ID from main content on Alert Details Page
     When I select key action "Close without Exclusion" on Alert Details Page
+    And I click button with label: "Confirm"
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Closed" on Alert Details Page
     And I logout
@@ -91,6 +93,7 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     Then I assert that Alert is assigned to user "<assignedToUser2>" on Alert Details Page
     When I am getting Alert ID from main content on Alert Details Page
     And I select key action "Match" on Alert Details Page
+    And I click button with label: "Confirm"
     And I click radio button with label: "Stay on this alert"
     And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
     Then I assert that Alert status is "Matched" on Alert Details Page
@@ -101,7 +104,7 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
       | ssuinvestigator | ssusupervisor | SNB SSU Investigator* | SSU Supervisor* | SSU Supervisor Test User | SSU Investigation Group | SSU Supervisory Group | SSU WLM |
 
   @SNBv8_1900_MakeReportedMatchedAndClosedStatusOfWLMAlertInactiveReported
-    Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive for "<type>"
+  Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive for "<type>"
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -138,6 +141,7 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     Then I assert that Alert is assigned to user "<assignedToUser2>" on Alert Details Page
     When I am getting Alert ID from main content on Alert Details Page
     And I select key action "Report" on Alert Details Page
+    And I click button with label: "Confirm"
     And I click radio button with label: "Stay on this alert"
     And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
     Then I assert that Alert status is "Reported" on Alert Details Page
