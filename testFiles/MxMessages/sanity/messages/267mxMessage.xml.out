@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Message>
-<Id>BEAST_REST_TEST_01</Id>
+<Id>267_TEST_01</Id>
 <Result><![CDATA[<results>
 	<result recordNumber="0">
 		<function name="WLM-PROCESS" order="10">
@@ -12,7 +12,7 @@
 				</property>
 				<property>
 					<key><![CDATA[trxId]]></key>
-					<value><![CDATA[2973523745286652161]]></value>
+					<value><![CDATA[2991107595940398337]]></value>
 				</property>
 			</resultItem>
 		</function>
@@ -21,7 +21,7 @@
 </Message>
 <?xml version="1.0"?>
 <Message>
-<Id>BEAST_REST_TEST_02</Id>
+<Id>267_TEST_02</Id>
 <Result><![CDATA[<results>
 	<result recordNumber="0">
 		<function name="WLM-PROCESS" order="10">
@@ -33,7 +33,7 @@
 				</property>
 				<property>
 					<key><![CDATA[trxId]]></key>
-					<value><![CDATA[2973523746377171201]]></value>
+					<value><![CDATA[2991107597030917377]]></value>
 				</property>
 			</resultItem>
 		</function>
@@ -42,7 +42,7 @@
 </Message>
 <?xml version="1.0"?>
 <Message>
-<Id>BEAST_REST_TEST_04</Id>
+<Id>267_TEST_03</Id>
 <Result><![CDATA[<results>
 	<result recordNumber="0">
 		<function name="WLM-PROCESS" order="10">
@@ -54,7 +54,7 @@
 				</property>
 				<property>
 					<key><![CDATA[trxId]]></key>
-					<value><![CDATA[2973523748457545985]]></value>
+					<value><![CDATA[2991107598087881985]]></value>
 				</property>
 			</resultItem>
 		</function>
@@ -63,7 +63,7 @@
 </Message>
 <?xml version="1.0"?>
 <Message>
-<Id>BEAST_REST_TEST_03</Id>
+<Id>267_TEST_05</Id>
 <Result><![CDATA[<results>
 	<result recordNumber="0">
 		<function name="WLM-PROCESS" order="10">
@@ -75,7 +75,7 @@
 				</property>
 				<property>
 					<key><![CDATA[trxId]]></key>
-					<value><![CDATA[2973523747383804161]]></value>
+					<value><![CDATA[2991107600134702337]]></value>
 				</property>
 			</resultItem>
 		</function>
@@ -84,7 +84,7 @@
 </Message>
 <?xml version="1.0"?>
 <Message>
-<Id>BEAST_REST_TEST_05</Id>
+<Id>267_TEST_04</Id>
 <Result><![CDATA[<results>
 	<result recordNumber="0">
 		<function name="WLM-PROCESS" order="10">
@@ -96,7 +96,7 @@
 				</property>
 				<property>
 					<key><![CDATA[trxId]]></key>
-					<value><![CDATA[2973523749447401729]]></value>
+					<value><![CDATA[2991107599111292161]]></value>
 				</property>
 			</resultItem>
 		</function>
@@ -105,7 +105,7 @@
 </Message>
 <?xml version="1.0"?>
 <Message>
-<Id>BEAST_REST_TEST_06</Id>
+<Id>267_TEST_06</Id>
 <Result><![CDATA[<results>
 	<result recordNumber="0">
 		<function name="WLM-PROCESS" order="10">
@@ -117,7 +117,7 @@
 				</property>
 				<property>
 					<key><![CDATA[trxId]]></key>
-					<value><![CDATA[2973523750521143553]]></value>
+					<value><![CDATA[2991107601158112513]]></value>
 				</property>
 			</resultItem>
 		</function>
