@@ -167,6 +167,7 @@ Feature: SNBV8-1776 - Make comment field mandatory
     And I wait here for: "1" seconds
     And I select the first not locked alert on All Alerts Page without reset results
     And I select key action type: "Escalate To Sanctions"
+    And I click button with label: "Confirm"
     And I search and select for "<username_sanc>" user in "<group_sanc>" group on the Search EIM User Page
     And I click button with label: "Save"
     Then I see warning containing message: "SNBMSG003 - A comment must be provided for Operations users"
@@ -210,6 +211,7 @@ Feature: SNBV8-1776 - Make comment field mandatory
     And I wait here for: "1" seconds
     And I select the first not locked alert on All Alerts Page without reset results
     And I select key action type: "Escalate To Sanctions"
+    And I click button with label: "Confirm"
     And I search and select for "<username_sanc>" user in "<group_sanc>" group on the Search EIM User Page
     And I click button with label: "Save"
     Then I see warning containing message: "SNBMSG003 - A comment must be provided for Operations users"
@@ -217,6 +219,7 @@ Feature: SNBV8-1776 - Make comment field mandatory
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I select the first not locked alert on All Alerts Page without reset results
     And I select key action type: "Close Without Exclusion"
+    And I click button with label: "Confirm"
     And I click button with label: "Save"
     Then I see warning containing message: "SNBMSG003 - A comment must be provided for Operations users"
     When I add and save comment on the Reason and Comment page

@@ -42,6 +42,7 @@ Feature: SNBV8-1637 - Check if Operation Supervisor is able to perform workflow 
     And I wait for end of the processing
     And I select the first available alert on All Alerts Page
     And I select key action "Close Without Exclusion" on Alert Details Page
+    And I click button with label: "Confirm"
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
