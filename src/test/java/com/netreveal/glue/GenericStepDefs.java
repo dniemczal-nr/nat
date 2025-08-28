@@ -667,7 +667,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         File file = detector.getLocalFile(path);
 
         WebElement element = driver.findElement(By.id(id));
-        ((RemoteWebElement)element).setFileDetector(detector);
+        ((RemoteWebElement) element).setFileDetector(detector);
         element.sendKeys(file.getAbsolutePath());
     }
 
@@ -3020,7 +3020,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             try {
                 // If there's an <a> in the th, extract its first text node only
                 WebElement aElement = th.findElement(By.tagName("a"));
-                String header = (String) ((JavascriptExecutor) ((WrapsDriver)th).getWrappedDriver())
+                String header = (String) ((JavascriptExecutor) ((WrapsDriver) th).getWrappedDriver())
                         .executeScript("return arguments[0].childNodes[0].textContent.trim();", aElement);
                 header = header.trim().replaceAll("\\s+", " "); // normalize whitespace
                 actualHeaders.add(header);
@@ -3394,7 +3394,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             try {
                 checkbox.click();
             } catch (ElementClickInterceptedException e) {
-                ((JavascriptExecutor)driver).executeScript("arguments[0].click();", checkbox);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
             }
         }
     }
@@ -5267,5 +5267,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebDriverWait wait = new WebDriverWait(driver, 10);
         WebElement link = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
         link.click();
+    }
+
+    @Then("^I see at most one data row in section name: \"([^\"]*)\"$")
+    public void iSeeAtMostOneDataRowInSection(String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        List<WebElement> dataRows = section.findElements(By.cssSelector("tr.even, tr.odd"));
+        if (dataRows.size() > 1) {
+            throw new AssertionError("Section '" + sectionName + "' contains more than one data row! (" + dataRows.size() + ")");
+        }
     }
 }
