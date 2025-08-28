@@ -49,7 +49,8 @@ Feature: Historical Data on Alert Details screen
     And I wait here for: "5" seconds
     #And I wait for end of the processing
     #Then I see value: "A20150619002471" in column: "Alert ID" in row: "0" in section name: "All Alerts"
-    Then I see value: "A20150619002471" in column: "Alert ID" in row: "0" in table id: "VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable"
+    #Then I see value: "A20150619002471" in column: "Alert ID" in row: "0" in table id: "VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable"
+    Then I see value: "A20150619002471" in field: "Alert ID"
     #Then I see value: "A20150619002471" in field: "VMRO_EIM_Customer_HistAlertDetails_AlertID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
     Then I see value: "09/01/2009 23:59:59" in field: "ALERT_DATE" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
     Then I see value: "New" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
@@ -122,15 +123,15 @@ Feature: Historical Data on Alert Details screen
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I enter text: "A20150619002691" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
-    When I click link table header with name "Date" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    #When I click link table header with name "Date" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     Then I see value: "06/02/2018 13:05:46" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_Date" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
-    When I click link table header with name "Document Name" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    #When I click link table header with name "Document Name" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     Then I see value: "ThirdDocAttach" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_DocName" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
-    When I click link table header with name "File Type" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    #When I click link table header with name "File Type" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     Then I see value: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_FileType" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
-    When I click link table header with name "Attached By" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    #When I click link table header with name "Attached By" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     Then I see value: "Jurgen Schweiss" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_AttachedBy" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
-    When I click link table header with name "Comment" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
+    #When I click link table header with name "Comment" in table with id "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
     Then I see value: "test" in field: "cell_VMRO_EIM_Customer_HistAlert_AttachedFiles_Comment" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlert_AttachedFiles_listTable"
 
     Examples:

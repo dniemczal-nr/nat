@@ -134,13 +134,13 @@ Feature: Historical Data on Customer Details screen
     #Then I see column: "Date" in section: "Notes"
     #Then I see column: "Note" in section: "Notes"
     #When I click table header with name "Customer ID" in section "Notes"
-    Then I see value: "YBCUST-000094" in field: "cell_VMRO_EIM_Cust_HistoricalData_NoteList_CustomerID" in section name: "Notes"
+    Then I see value: "YBCUST-000094" in field: "cell_VMRO_EIM_Cust_HistoricalData_NoteList_CustomerID" in section name: "Customer Notes"
     #When I click table header with name "Author" in section "Notes"
-    Then I see value: "admin lastname" in field: "cell_VMRO_EIM_Cust_HistoricalData_NoteList_Author" in section name: "Notes"
+    Then I see value: "admin lastname" in field: "cell_VMRO_EIM_Cust_HistoricalData_NoteList_Author" in section name: "Customer Notes"
     #When I click table header with name "Date" in section "Notes"
-    Then I see value: "07/08/2025 14:12:32" in field: "cell_VMRO_EIM_Cust_HistoricalData_CustNotes_Date" in section name: "Notes"
+    Then I see value: "07/08/2025 14:12:32" in field: "cell_VMRO_EIM_Cust_HistoricalData_CustNotes_Date" in section name: "Customer Notes"
     #When I click table header with name "Note" in section "Notes"
-    Then I see value: "Test Note Text" in field: "cell_VMRO_EIM_Cust_HistoricalData_CustNotes_NoteText" in section name: "Notes"
+    Then I see value: "Test Note Text" in field: "cell_VMRO_EIM_Cust_HistoricalData_CustNotes_NoteText" in section name: "Customer Notes"
 
     Examples:
       | user  | cust_id       |
@@ -158,7 +158,7 @@ Feature: Historical Data on Customer Details screen
     And I click element by id: "VMRO_EIM_Cust_HistoricalData_Headertab"
     And I wait here for: "10" seconds
     #And I see column: "Customer ID" in section: "Attached Files"
-    When I click on tab with label: "Attached Files"
+    When I click on tab with label: "Customer Attachments"
     Then I see element with id: "cell_VMRO_EIM_Cust_HistoricalData_CustDoc_CustomerID"
     #And I see column: "Date" in section: "Attached Files"
     Then I see element with id: "cell_VMRO_EIM_Cust_HistoricalData_CustDoc_Date"
