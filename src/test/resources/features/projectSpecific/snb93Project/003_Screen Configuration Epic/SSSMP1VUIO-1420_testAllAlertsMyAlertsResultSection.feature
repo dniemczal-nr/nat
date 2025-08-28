@@ -1,13 +1,13 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1820 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa.ui.1.fs.caws.local -Dapplication.port=9080 -Dapplication.environment=snb_qa93
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1420 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa.ui.1.fs.caws.local -Dapplication.port=9080 -Dapplication.environment=snb_qa93
 
 @Background
-@SSSMP1VUIO-1820
+@SSSMP1VUIO-1420
 
 @snb_apps_93
 @snb_apps_93_1.9.0
 @snb_apps_93_003
 
-Feature: SSSMP1VUIO-1820 Receive a SWIFT Message then make a search first on All Alerts, then on My Alerts, confirm the content of the fields
+Feature: SSSMP1VUIO-1420 Receive a SWIFT Message then make a search first on All Alerts, then on My Alerts, confirm the content of the fields
 
   Background:
     Given I open NetReveal Environment
