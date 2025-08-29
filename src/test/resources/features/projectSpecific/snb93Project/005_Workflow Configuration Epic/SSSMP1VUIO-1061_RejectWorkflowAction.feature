@@ -82,14 +82,10 @@
 #       | users | Action         | Comment          | AuditFromStatus     | AuditToStatus    | Reason | Domain             |
 #       | admin | Reject         | Autotest Comment | Reject Requested    | Rejected         | Others | Payment Operations |
 
-
    Scenario: Prepare test message
-#     When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1061_Generate2Alerts.xml"
-     When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-1061_Generate2Alerts.xml"
-     And I clear the message queue "SNB.FROM.NETREVEAL.1"
-     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-     And I save the response to file "testFiles/MxMessages/sanity/messages/1061mxMessage.xml.out"
+     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+       | SSSMP1VUIO-1061_SOAP1.xml |
+       | SSSMP1VUIO-1061_SOAP2.xml |
 
    Scenario Outline: 2-Test transaction status on All alerts matching screen - Failed/Rejected status
      When I log into NetReveal as "<users>"
