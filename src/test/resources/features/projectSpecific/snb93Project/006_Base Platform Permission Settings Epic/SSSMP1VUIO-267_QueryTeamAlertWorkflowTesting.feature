@@ -4,7 +4,6 @@
 
 @snb_apps_93
 @SSSMP1VUIO-267
-@snb_apps_93_1.3.0
 @snb_apps_93_1.9.0
 @snb_apps_93_006
 
@@ -13,7 +12,6 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
   Background:
     Given I open NetReveal Environment
 
-  Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
 #SARIE alerts test
 
   Scenario: A test to check if RT messages sent from file are properly processed to generate alerts - SARIE
@@ -88,7 +86,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | query_user |
 
 
-  Scenario Outline: Compliance Alert - Test Compliance Information Received from Information Requested - SARIE
+    Scenario Outline: Compliance Alert - Test Compliance Information Received from Information Requested - SARIE
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"
@@ -211,7 +209,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | users      |
       | query_user |
 
-  Scenario Outline: Non-compliance Alert - Test Information Received from Information Requested as Query Team - SARIE
+    Scenario Outline: Non-compliance Alert - Test Information Received from Information Requested as Query Team - SARIE
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"
@@ -268,6 +266,10 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     Examples:
       | users      |
       | query_user |
+
+
+
+
 
 #SWIFT alerts test
 
@@ -342,6 +344,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | users      |
       | query_user |
 
+
   Scenario Outline: Compliance Alert - Test Compliance Information Received from Information Requested - SWIFT
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -407,7 +410,6 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | query_user |
 
 
-  Scenario Outline: Non-compliance Alert - Test No Response from Information Requested as Query Team
   Scenario Outline: Non-compliance Alert - Test No Response from Information Requested as Query Team - SWIFT
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -523,5 +525,3 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     Examples:
       | users      |
       | query_user |
-
-
