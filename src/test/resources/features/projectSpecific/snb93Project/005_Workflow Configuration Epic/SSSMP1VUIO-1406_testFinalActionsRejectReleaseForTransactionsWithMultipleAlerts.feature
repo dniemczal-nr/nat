@@ -11,22 +11,27 @@
    Background:
      Given I open NetReveal Environment
 
-   Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
-     When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1406_testMessage.xml"
-     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-     And I wait here for: "5" seconds
-     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-     And I save the response to file "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
-     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
-     And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
+#   Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
+#     When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1406_testMessage.xml"
+#     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#     And I wait here for: "5" seconds
+#     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+#     And I save the response to file "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
+#     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
+#     And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
+
+   Scenario: Prepare test message
+     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+       | SSSMP1VUIO-1406_testMessage_SOAP.xml |
 
    Scenario Outline: Move First Alert To Rejected And Check No Second Response Is Sent
      When I log into NetReveal as "<users>"
+     And I clear the message queue "SNB.FROM.NETREVEAL.1"
      And I am on Main Menu
      And I open menu item: "Group Work->Transaction Worklist"
      And I wait here for: "5" seconds
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-     And I search for the remembered transaction ID in the Message Id field
+     And I search for the remembered transaction ID number 1 in the Message Id field
      And I wait here for: "15" seconds
      And I open first Active Transaction on Transaction Worklist Page
      And I open Alert number "1" on Transaction Worklist Page
@@ -83,7 +88,7 @@
      And I open menu item: "Group Work->Transaction Worklist"
      And I wait here for: "5" seconds
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-     And I search for the remembered transaction ID in the Message Id field
+     And I search for the remembered transaction ID number 1 in the Message Id field
      And I should see "Open" in the "Response" column
      #Check no second response after alert is Rejected
      And I wait here for: "5" seconds
@@ -98,11 +103,12 @@
 
    Scenario Outline: Move Second Alert To Released Status, Check Transaction Updated And Check Second Response Sent
      When I log into NetReveal as "<users>"
+     And I clear the message queue "SNB.FROM.NETREVEAL.1"
      And I am on Main Menu
      And I open menu item: "Group Work->Transaction Worklist"
      And I wait here for: "5" seconds
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-     And I search for the remembered transaction ID in the Message Id field
+     And I search for the remembered transaction ID number 1 in the Message Id field
      And I wait here for: "5" seconds
      And I open first Active Transaction on Transaction Worklist Page
      And I open Alert number "2" on Transaction Worklist Page
@@ -149,7 +155,7 @@
      And I open menu item: "Group Work->Transaction Worklist"
      And I wait here for: "5" seconds
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-     And I search for the remembered transaction ID in the Message Id field
+     And I search for the remembered transaction ID number 1 in the Message Id field
      And I should see "Failed" in the "Response" column
      #Check second response after alert is Released
      And I wait here for: "5" seconds
