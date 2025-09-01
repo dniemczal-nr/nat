@@ -47,35 +47,17 @@ Feature: Historical Data on Alert Details screen
     And I enter text: "A20150619002471" in column named: "Alert ID" in section name: "All Alerts"
     Then I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     And I wait here for: "5" seconds
-    #And I wait for end of the processing
-    #Then I see value: "A20150619002471" in column: "Alert ID" in row: "0" in section name: "All Alerts"
-    #Then I see value: "A20150619002471" in column: "Alert ID" in row: "0" in table id: "VMRO_EIM_Cust_HistoricalData_AlertsList_interactiveListTable"
     Then I see value: "A20150619002471" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_AlertID"
-    #Then I see value: "A20150619002471" in field: "VMRO_EIM_Customer_HistAlertDetails_AlertID" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
-    Then I see value: "09/01/2009 23:59:59" in field: "ALERT_DATE" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
-    Then I see value: "New" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
-    #Then I see value: "" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
-    Then I see value: "" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
-    Then I see value: "" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
-    Then I see value: "19/01/2016 14:36:14" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
-    Then I see value: "19/06/2015 10:33:23" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
-    Then I see value: "" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
-    Then I see value: "AML - Suspicious Activity" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
-    Then I see value: "" in field: "" in row: "1" in section id: "VMRO_EIM_Customer_HistoricalAlertDetailstab"
-    #Then I see following values in field in section with given name
-    #Then I see following values in fields in section with name
-      #| SECTION NAME | FIELD NAME                | VALUE                                             |
-      #|	All Alerts	 | ALERT_IDENTIFIER          | A20150619002471                                   |
-      #|	All Alerts	 | ALERT_DATE                | 09/01/2009 23:59:59                               |
-      #|	All Alerts	 | ALERT_STATUS              | New                                               |
-      #|	All Alerts	 | ALERT_DESC                | DS37 : The total amount of outgoing international payments today is 236650.17 stg and exceeds the threshold 20000 stg and exceeds 200 percentage of the average credit turnover during the previous three months: last month's turnover: 0 euro; month-2: 0 stg; month-3: 0 stg. |
-      #|	All Alerts	 | CASE_IDENTIFIER           |                                                   |
-      #|	All Alerts	 | PRIMARY_RM                |                                                   |
-      #|	All Alerts	 | CREATED_ON                | 19/01/2016 14:36:14                               |
-      #|	All Alerts	 | LAST_UPDATED_ON           | 19/06/2015 10:33:23                               |
-      #|	All Alerts	 | CLOSED_ON                 |                                                   |
-      #|	All Alerts	 | DOMAIN_NAME               | AML - Suspicious Activity                         |
-      #|	All Alerts	 | ASSIGNED_TO               |                                                   |
+    Then I see value: "New" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_AlertStatus"
+    Then I see value: "" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_CaseID"
+    Then I see value: "19/01/2016 14:36:14" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_CreationDate"
+    Then I see value: "" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_ClosedOn"
+    Then I see value: "" in text field with class: "pairLeft captionspan_VMRO_EIM__AssignedTo_RO_v32_2"
+    Then I see value: "09/01/2009 23:59:59" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_AlertDate"
+    Then I see value: "DS37 : The total amount of outgoing international payments today is 236650.17 stg and exceeds the threshold 20000 stg and exceeds 200 percentage of the average credit turnover during the previous three months: last month's turnover: 0 euro; month-2: 0 stg; month-3: 0 stg." in text field with class: "pairLeft pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_AlertReasonDesc"
+    Then I see value: "" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_PrimaryRM"
+    Then I see value: "19/06/2015 10:33:23" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_LastUpdatedOn"
+    Then I see value: "AML - Suspicious Activity" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_TypeSubType"
 
     Examples:
       | user  | cust_id                       |
