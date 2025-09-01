@@ -137,11 +137,17 @@ public class Waits extends BasePage<Waits> {
         }
     }
 
-    public void waitForMilliseconds(int i) {
+    public void waitForMilliseconds(long millis) {
+        if (millis <= 0) {
+            return;
+        }
         try {
-            new WebDriverWait(driver, 60).wait(i);
+            Thread.sleep(millis);
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            Thread.currentThread().interrupt(); // preserve interrupt status
+            throw new RuntimeException("Interrupted while waiting " + millis + " ms", e);
         }
     }
+
+
 }
