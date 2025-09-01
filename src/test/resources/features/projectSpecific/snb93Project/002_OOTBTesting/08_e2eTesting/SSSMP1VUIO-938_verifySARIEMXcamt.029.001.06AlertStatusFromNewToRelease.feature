@@ -13,13 +13,8 @@ Feature: SSSMP1VUIO-938 SARIEMX camt.029.001.06 Alert (status from New-to-Releas
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
-    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-938_camt.029_testMessage.xml"
-    And I clear the message queue "SNB.FROM.NETREVEAL.1"
-    And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-    And I save the response to file "testFiles/MxMessages/sanity/messages/938mxMessage.xml.out"
-    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/938mxMessage.xml.out"
-
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-938_camt.029_testMessage_SOAP.xml |
 
   Scenario Outline: Test Alert from Hit New to Releaseed
     When I log into NetReveal as "<users>"
