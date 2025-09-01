@@ -106,8 +106,7 @@ Feature: [VMNRUPGRX-1091] - Addresses are not mandatory for a Main Party or othe
     And I select value: "DAML Assumed" from dropdown list with name: "DAML_RESPONSE"
     And I click button with label: "Save"
     And I logout
+
     Examples:
-      | user  |
-      #| test_lpe_risksysmgr |
-      | test_live_supr      |
-      #| test_live_mgr       |
+      | user           |
+      | test_live_supr |
