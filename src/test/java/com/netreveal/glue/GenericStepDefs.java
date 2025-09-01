@@ -1,5 +1,7 @@
 package com.netreveal.glue;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
@@ -5276,5 +5278,26 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if (dataRows.size() > 1) {
             throw new AssertionError("Section '" + sectionName + "' contains more than one data row! (" + dataRows.size() + ")");
         }
+    }
+
+    @Then("^I execute SQL with variables and store result in \"([^\"]+)\"$")
+    public void executeSQLWithVariablesAndStoreResult(String columnName, DataTable dataTable) {
+        String query = dataTable.cell(0, 0);
+        Pattern pattern = Pattern.compile("\\{([^}]+)\\}");
+        Matcher matcher = pattern.matcher(query);
+        StringBuilder resolvedQuery = new StringBuilder();
+        while (matcher.find()) {
+            String variableName = matcher.group(1);
+            String variableValue = ScenarioDataContainer.getInstance().getValue(variableName);
+            if (variableValue == null) {
+                variableValue = "";
+            }
+            matcher.appendReplacement(resolvedQuery, Matcher.quoteReplacement(variableValue));
+        }
+        matcher.appendTail(resolvedQuery);
+        DatabaseDataHandler dbHandler = DatabaseDataHandler.getInstance();
+        String value = dbHandler.executeSelectStatementAndGetSpecificColumn(resolvedQuery.toString(), columnName);
+        ScenarioDataContainer.getInstance().putValue(columnName, value);
+        System.out.println(columnName + ": " + value);
     }
 }
