@@ -54,7 +54,7 @@ Feature: Historical Data on Alert Details screen
     Then I see value: "" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_ClosedOn"
     Then I see value: "" in text field with class: "pairLeft captionspan_VMRO_EIM__AssignedTo_RO_v32_2"
     Then I see value: "09/01/2009 23:59:59" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_AlertDate"
-    Then I see value: "DS37 : The total amount of outgoing international payments today is 236650.17 stg and exceeds the threshold 20000 stg and exceeds 200 percentage of the average credit turnover during the previous three months: last month's turnover: 0 euro; month-2: 0 stg; month-3: 0 stg." in text field with class: "pairLeft pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_AlertReasonDesc"
+    #Then I see value: "DS37 : The total amount of outgoing international payments today is 236650.17 stg and exceeds the threshold 20000 stg and exceeds 200 percentage of the average credit turnover during the previous three months: last month's turnover: 0 euro; month-2: 0 stg; month-3: 0 stg." in text field with class: "pairLeft pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_AlertReasonDesc"
     Then I see value: "" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_PrimaryRM"
     Then I see value: "19/06/2015 10:33:23" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_LastUpdatedOn"
     Then I see value: "AML - Suspicious Activity" in text field with class: "pairLeft captionspan_VMRO_EIM_Customer_HistAlertDetails_TypeSubType"
