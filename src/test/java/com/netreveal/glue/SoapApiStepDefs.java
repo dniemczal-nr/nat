@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.menuItems.groupWork.TransactionWorklistPage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SvnClient;
 import com.util.Config;
 import io.cucumber.java.en.When;
@@ -125,6 +126,7 @@ public class SoapApiStepDefs {
 
     @When("I send messages via SOAP API from files and return with {string} and remember transaction IDs")
     public void iSendMessagesViaSOAPApiFromFilesAndRememberTrxIds(String HitNoHit, io.cucumber.datatable.DataTable dataTable) throws Exception {
+        ScenarioDataContainer.getInstance().putValue("transactionIds", "");
         List<String> files = dataTable.asList();
         TransactionWorklistPage transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         String existingIdsStr = transactionWorklistPage.scenarioDataContainer.getValue("transactionIds");

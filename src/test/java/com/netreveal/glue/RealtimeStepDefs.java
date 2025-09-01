@@ -265,32 +265,90 @@ public class RealtimeStepDefs {
     }
 
     @When("^I save the WLM TF response on queue \"(.*)\"$")
-    public void iSaveTheWlmTfResponseOnQueue(String arg0) {
-        outputQueue = arg0;
+    public void iSaveTheWlmTfResponseOnQueue(String queueName) {
+        outputQueue = queueName;
         mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
-        try {
-            response = mqHandler.getLastMessageAndClearPrevious(outputQueue);
-            System.out.println("Saved WLM TF response from queue [" + outputQueue + "]:\n" + response);
-            responses.add(response); // collect all responses
-        } catch (JMSException e) {
-            throw new AssertionError("Failed to get the last message from the queue: " + outputQueue);
+
+        JMSException lastException = null;
+        int maxAttempts = 10;
+
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+                List<String> all = mqHandler.getAllMessages(outputQueue);
+
+                if (all != null && !all.isEmpty()) {
+                    String latest = all.get(all.size() - 1);
+                    boolean alreadyCaptured = !responses.isEmpty() && responses.get(responses.size() - 1).equals(latest);
+
+                    if (!alreadyCaptured && latest != null && !latest.isBlank()) {
+                        response = latest;
+                        responses.add(response);
+                        System.out.printf("Saved latest WLM TF response (message #%d) from queue [%s] on attempt %d.%n",
+                                all.size(), outputQueue, attempt);
+                        return;
+                    } else {
+                        System.out.printf("Attempt %d: latest message is not new (still outdated). Waiting...%n", attempt);
+                    }
+                } else {
+                    System.out.printf("Attempt %d: queue [%s] is empty.%n", attempt, outputQueue);
+                }
+            } catch (JMSException e) {
+                lastException = e;
+                System.out.printf("Attempt %d failed with JMSException: %s%n", attempt, e.getMessage());
+            }
+
+            if (attempt < maxAttempts) {
+                waits.waitForMilliseconds(1000);
+            }
         }
+
+        if (lastException != null) {
+            throw new AssertionError(
+                    "Failed to obtain a fresh message from queue: %s after %d attempts."
+                            .formatted(outputQueue, maxAttempts),
+                    lastException);
+        }
+        throw new AssertionError(
+                "No new (fresh) message found on queue %s after %d attempts."
+                        .formatted(outputQueue, maxAttempts));
     }
 
     @When("^I save the WLM TF responses on queue \"(.*)\"$")
     public void iSaveTheWlmTfResponsesOnQueue(String queueName) {
         outputQueue = queueName;
         mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
-        try {
-            List<String> allResponses = mqHandler.getAllMessages(outputQueue);
-            System.out.println("Total messages browsed from queue [" + outputQueue + "]: " + allResponses.size());
-            for (String resp : allResponses) {
-                System.out.println("Browsed WLM TF response from queue [" + outputQueue + "]:\n" + resp);
-                responses.add(resp);
+
+        List<String> retrievedResponses = null;
+        JMSException lastException = null;
+        int maxAttempts = 10;
+
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+                retrievedResponses = mqHandler.getAllMessages(outputQueue);
+                if (retrievedResponses != null && !retrievedResponses.isEmpty()) {
+                    System.out.println("Total messages browsed from queue [" + outputQueue + "] (attempt " + attempt + "): " + retrievedResponses.size());
+                    for (String resp : retrievedResponses) {
+                        System.out.println("Browsed WLM TF response from queue [" + outputQueue + "]:\n" + resp);
+                        responses.add(resp);
+                    }
+                    return;
+                } else {
+                    System.out.println("Attempt " + attempt + ": no messages yet on queue [" + outputQueue + "].");
+                }
+            } catch (JMSException e) {
+                lastException = e;
+                System.out.println("Attempt " + attempt + " failed with JMSException: " + e.getMessage());
             }
-        } catch (JMSException e) {
-            throw new AssertionError("Failed to browse messages from the queue: " + outputQueue);
+
+            if (attempt < maxAttempts) {
+                waits.waitForMilliseconds(1000);
+            }
         }
+
+        if (lastException != null) {
+            throw new AssertionError("Failed to browse messages from the queue: " + outputQueue + " after " + maxAttempts + " attempts.", lastException);
+        }
+        throw new AssertionError("No messages found on queue " + outputQueue + " after " + maxAttempts + " attempts.");
     }
 
     @When("^I save the response to file \"(.*)\"$")
