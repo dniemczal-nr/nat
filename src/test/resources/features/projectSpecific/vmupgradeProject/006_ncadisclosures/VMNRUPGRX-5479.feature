@@ -52,7 +52,7 @@ Feature: [VMNRUPGRX-5479] Disclosures: Move Disclosure into Reported and Closed 
     Then I assert that field "VMAML__CaseDetails_CaseManagement_RO_v32_SA" is expanded
     And I assert that value at "//*[@id='VMAML_CaseDetails_SA__VMAML__CaseDetails_CaseManagement_RO_v32_SA']/table/tbody/tr[1]/td[1]/span[2]/span" equals "VM LPE Investigator Test"
     And I assert that value at "//*[@id='VMAML_CaseDetails_SA__VMAML__CaseDetails_CaseManagement_RO_v32_SA']/table/tbody/tr[2]/td[1]/span[2]/span" equals "VM LPE Investigator Test"
-####
+    #Creating NCA Disclosure
     And I hove over Key Actions button
     Then I select key action type: "Create NCA Disclosure"
     And I select a random value from the dropdown with id "DISC_CreateDisclosure__MAIN_CUSTOMER_ID"
