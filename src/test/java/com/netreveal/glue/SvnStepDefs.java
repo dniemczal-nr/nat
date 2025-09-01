@@ -165,8 +165,8 @@ public class SvnStepDefs {
             svnClient.createDirectoryOnSvnRepository(destinationSvnDirectory, folderName,
                     "Directory created by AutoTestFramework");
         } else {
-            logger.info("Directory '" + folderName + "' already exists in destination SVN directory. "
-                    + "New folder have not been created. ");
+            logger.info("Directory '" + folderName + "' already exists in destination SVN directory."
+                    + " New folder have not been created. ");
         }
     }
 
