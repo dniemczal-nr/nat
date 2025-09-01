@@ -11,7 +11,7 @@ Feature: 00 A WLM Import Internal lists
 
     Examples:
       | ListFile                                              | RemoteDirectory                                           |
-      | 847 Expressions list.txt                              | 847 Expressions list@default                             |
+      | 847 Expressions list.txt                              | 847 Expressions list@default                              |
       | ArmementConstrolList.txt                              | Armament Control list@default                             |
       | Bad_Guys_Amsterdam.txt                                | Bad_Guys_Amsterdam@default                                |
       | Bad_Guys_Dublin.txt                                   | Bad_Guys_Dublin@default                                   |
@@ -24,7 +24,7 @@ Feature: 00 A WLM Import Internal lists
       | Bad_Guys_all_Intesasanpaolo.txt                       | Bad_Guys_all_IntesaSanpaolo@default                       |
       | Bad_Guys_custom_IntesaSanPaolo.txt                    | Bad_Guys_custom_IntesaSanPaolo@default                    |
       | Cuba non USD Intesasanpaolo.txt                       | Cuba non USD Intesasanpaolo@default                       |
-      | EEA Country.txt                                         | EEA Country@default                                         |
+      | EEA Country.txt                                       | EEA Country@default                                       |
       | EU_Frozen.txt                                         | EU_Frozen@default                                         |
       | ISF_BL_Intesa_Sanpaolo_Paris.txt                      | ISF_BL_Intesa_Sanpaolo_Paris@default                      |
       | ISO EUEMBARGO Countries.txt                           | ISO EUEMBARGO COUNTRIES@default                           |
@@ -32,7 +32,7 @@ Feature: 00 A WLM Import Internal lists
       | ISP NY MSD.txt                                        | ISP NY MSD@default                                        |
       | ISP WC sanctions keywords list-W1W2NY.txt             | ISP WC sanctions keywords list@default                    |
       | ISP org unit codes.txt                                | ISP org unit codes@default                                |
-      | ISP Specific Words.txt                                | ISP org unit codes@default                                |
+      | ISP Specific Words.txt                                | ISP Specific Words list@default                           |
       | Internal List CFT.txt                                 | Internal List CFT@default                                 |
       | Lettres de la CSSF.txt                                | Lettres de la CSSF@default                                |
       | List_of_subjetcs_with_note18.txt                      | List_of_subjects_with_Note_18@default                     |
