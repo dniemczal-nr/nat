@@ -1730,11 +1730,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         };
         for (String panelId : panelIds) {
             By expandButton = By.id(panelId);
-            waits.waitForElementVisibility(expandButton);
-            WebElement button = driver.findElement(expandButton);
-            if (button.getAttribute("class").contains("collapsed")) {
-                button.click();
-                iWaitForProcessingEnd();
+            int attempts = 0;
+            while (attempts < 3) {
+                try {
+                    waits.waitForElementVisibility(expandButton);
+                    WebElement button = driver.findElement(expandButton);
+                    if (button.getAttribute("class").contains("collapsed")) {
+                        button.click();
+                        iWaitForProcessingEnd();
+                    }
+                    break; // success
+                } catch (org.openqa.selenium.TimeoutException e) {
+                    attempts++;
+                    Thread.sleep(1000); // wait before retry
+                    // Optionally, re-expand parent section if needed
+                    driver.findElement(By.xpath(xpath)).click();
+                    iWaitForProcessingEnd();
+                }
             }
         }
     }

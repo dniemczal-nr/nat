@@ -111,6 +111,9 @@ public class Constants {
     public static final String sTestDataFolderPath = "./testFiles";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
     public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";
+    public static final String sSoapUsername = "soapUsername";
+    public static final String sSoapPassword = "soapPassword";
+    public static final String sSoapServerHost = "soapServerHost";
 
     //CROSS ENVIRONMENT DATA
     public static final String sGroupsTestFilesFolderPath = sTestDataFolderPath + "/userGroups";
