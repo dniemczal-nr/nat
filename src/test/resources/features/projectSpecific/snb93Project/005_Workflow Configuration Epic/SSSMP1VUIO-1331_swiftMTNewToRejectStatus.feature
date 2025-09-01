@@ -3,9 +3,9 @@
 
 @Background
 @SSSMP1VUIO-1331
-@snb_apps_93
+#@snb_apps_93 - disabling to not not run this with overnight jobs
 @snb_apps_93_1.9.0
-@snb_apps_93_003
+#@snb_apps_93_003 - disabling to not not run this with overnight jobs
 
 
 Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
