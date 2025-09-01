@@ -36,6 +36,7 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
     And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Escalate To Sanctions"
+    And I click button with label: "Confirm"
     And I search and select for "<assignToUser2>" user in "<group2>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I logout
@@ -56,6 +57,7 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
     And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Report" on Alert Details Page
+    And I click button with label: "Confirm"
     And I select value: "Domestic" from dropdown list with name: "PEP_TYPE"
     And I click on checkbox with Id: "checkbox_WLM__ReasonCommentFlags__WLM__Sanctioned"
     And I click on checkbox with Id: "checkbox_WLM__ReasonCommentFlags__WLM__PEP"
@@ -100,6 +102,7 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
     And I search remembered Alert on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I select key action "Match" on Alert Details Page
+    And I click button with label: "Confirm"
     And I select value: "Domestic" from dropdown list with name: "PEP_TYPE"
     And I click on checkbox with Id: "checkbox_WLM__ReasonCommentFlags__WLM__Sanctioned"
     And I click on checkbox with Id: "checkbox_WLM__ReasonCommentFlags__WLM__PEP"
@@ -144,6 +147,7 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
     And I search remembered Alert on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I select key action "Match" on Alert Details Page
+    And I click button with label: "Confirm"
     And I select value: "Domestic" from dropdown list with name: "PEP_TYPE"
     And I click on checkbox with Id: "checkbox_WLM__ReasonCommentFlags__WLM__Sanctioned"
     And I click on checkbox with Id: "checkbox_WLM__ReasonCommentFlags__WLM__PEP"

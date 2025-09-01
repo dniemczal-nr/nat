@@ -41,6 +41,7 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Match" on Alert Details Page
+    And I click button with label: "Confirm"
     And I click radio button with label: "Stay on this alert"
     And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
     Then I assert that Alert status is "Matched" on Alert Details Page
@@ -137,6 +138,7 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Match" on Alert Details Page
+    And I click button with label: "Confirm"
     And I click radio button with label: "Stay on this alert"
     And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
     Then I assert that Alert status is "Matched" on Alert Details Page

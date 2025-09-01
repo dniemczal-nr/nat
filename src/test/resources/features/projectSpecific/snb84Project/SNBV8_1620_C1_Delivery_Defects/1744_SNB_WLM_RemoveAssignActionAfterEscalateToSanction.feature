@@ -30,16 +30,13 @@ Feature: SNBV8-1744 - Remove Assign action after Escalate to Sanction is perform
     And I click on link in row: "1" in field "SNB_EIM_AlertUserNameResults" in section id: "SNB_EIM_MatchingUserResults_2"
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Match Requested" on Alert Details Page
-    When I select key action "Assign" on Alert Details Page
-    And I search and select for "<assignedToUserToSearch>" user in "Operations Supervisory Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
     And I navigate to Alert Management on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
     And I logout
 
     Examples:
-      | user            | assignedToUserToSearch     | assignedToUser                      | assignToUser | group                        |
-      | opsinvestigator | SNB Operations Supervisor* | SNB Operations Supervisor Test User | System User  | Operations Supervisory Group |
+      | user            |     assignedToUser                      | assignToUser               | group                        |
+      | opsinvestigator |  SNB Operations Supervisor Test User | SNB Operations Supervisor* | Operations Supervisory Group |
 
 
   Scenario Outline: Escalating to sanctions
@@ -50,6 +47,7 @@ Feature: SNBV8-1744 - Remove Assign action after Escalate to Sanction is perform
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Escalate To Sanctions" on Alert Details Page
+    And I click button with label: "Confirm"
     And I search and select for "SNB Sanctions Investigator*" user in "Sanctions Investigation Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
@@ -75,4 +73,3 @@ Feature: SNBV8-1744 - Remove Assign action after Escalate to Sanction is perform
     Examples:
       | user              |
       | sanctinvestigator |
-
