@@ -77,7 +77,7 @@
      And I should see "Open" in the "Response" column
      #Check no second response after alert is Released
      And I wait here for: "5" seconds
-     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+     And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
      And I save the response which can be empty to file "testFiles/MxMessages/1404noSecondResponse.xml.out"
      And I check the Id tag in the response file "testFiles/MxMessages/1404noSecondResponse.xml.out" should not be "SSSMP1VUIO-1404_tstmsg001" for unexpected second response
 

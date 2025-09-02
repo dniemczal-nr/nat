@@ -313,6 +313,60 @@ public class RealtimeStepDefs {
                         .formatted(outputQueue, maxAttempts));
     }
 
+    @When("^I confirm there is no second response on queue \"(.*)\"$")
+    public void iConfirmThereIsNoSecondResponse(String queueName) {
+        outputQueue = queueName;
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
+
+        JMSException lastException = null;
+        int maxAttempts = 10;
+
+        String previouslyCaptured = responses.isEmpty() ? null : responses.get(responses.size() - 1);
+
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+                List<String> all = mqHandler.getAllMessages(outputQueue);
+
+                if (all != null && !all.isEmpty()) {
+                    String latest = all.get(all.size() - 1);
+
+                    // Any message when none was previously captured => new -> fail negative test
+                    if (previouslyCaptured == null && latest != null && !latest.isBlank()) {
+                        throw new AssertionError(
+                                "Unexpected message found on queue %s (negative test). Message size=%d.".formatted(outputQueue, all.size()));
+                    }
+
+                    // If latest differs from last captured -> new -> fail
+                    if (previouslyCaptured != null && !previouslyCaptured.equals(latest) && latest != null && !latest.isBlank()) {
+                        throw new AssertionError(
+                                "New message appeared on queue %s (negative test). Previously captured hash=%d, new hash=%d."
+                                        .formatted(outputQueue, previouslyCaptured.hashCode(), latest.hashCode()));
+                    }
+
+                    System.out.printf("Attempt %d: queue [%s] has messages but no new one detected.%n", attempt, outputQueue);
+                } else {
+                    System.out.printf("Attempt %d: queue [%s] empty.%n", attempt, outputQueue);
+                }
+            } catch (JMSException e) {
+                lastException = e;
+                System.out.printf("Attempt %d failed with JMSException: %s%n", attempt, e.getMessage());
+            }
+
+            if (attempt < maxAttempts) {
+                waits.waitForMilliseconds(1000);
+            }
+        }
+
+        if (lastException != null) {
+            throw new AssertionError(
+                    "JMS errors occurred while verifying absence of new message on queue: " + outputQueue, lastException);
+        }
+
+        // Success path for negative test
+        response = null;
+        System.out.println("Negative test passed: No new WLM TF response appeared on queue " + outputQueue + " after " + maxAttempts + " attempts.");
+    }
+
     @When("^I save the WLM TF responses on queue \"(.*)\"$")
     public void iSaveTheWlmTfResponsesOnQueue(String queueName) {
         outputQueue = queueName;
