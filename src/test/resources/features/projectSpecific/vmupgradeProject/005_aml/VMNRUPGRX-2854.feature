@@ -11,6 +11,7 @@ Feature: [VMNRUPGRX-2854] AML Alerts displays QA Flag value as blank inside the 
 
   Scenario Outline: AML Alerts displays QA Flag value as blank inside the alert details screen.
     When I log into NetReveal as "<user>"
+    And I hover over element using xpath: "//*[@id='EIM_buttonSection_14EIM_Toolbar_Item_1686_button30']" and click element using xpath: "//*[@id='EIM_buttonSection_14AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20']"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -20,7 +21,7 @@ Feature: [VMNRUPGRX-2854] AML Alerts displays QA Flag value as blank inside the 
       | Type/Sub-Type   | AML - Suspicious Activity |
       | Status          | New                       |
       | QA Flag         | No                        |
-    And I select the first not locked alert on All Alerts Page
+    And I select the first available alert on All Alerts Page
     And I click element by id: "VMAML__SMAlertManagement_v32tab"
     And I see text: "N" in : "QA_FLAG"
 

@@ -20,6 +20,7 @@ Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Dispr
     | Active/Inactive      | Inactive   |
     | Status               | Closed     |
     Then I enter value: "100" to text field with Id: "WLM_AlertsSearchResults_interactiveListTable_EIM_InvestigatAlertsMyAlerts_AgeInDays_filterCell_1"
+    And I wait for end of the processing
     Then I select the first not locked Wlm Alert on the All Alerts Page
     Then I select key action type: "Reopen"
     Then I enter value: "BEAST test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
