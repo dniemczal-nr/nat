@@ -6,6 +6,7 @@
  @SSSMP1VUIO-1405
  @snb_apps_93_005
 
+
  Feature: SSSMP1VUIO-1405 Second Response From New to Released on two alerts from the same transaction
 
    Background:
@@ -59,8 +60,9 @@
      And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
      And I wait here for: "5" seconds
-     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-     And I confirm the second response is null
+     And I confirm there is no second response on queue "SNB.FROM.NETREVEAL.1"
+#     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+#     And I confirm the second response is null
 
      Examples:
        | users |
