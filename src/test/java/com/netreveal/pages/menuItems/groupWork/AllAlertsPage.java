@@ -79,7 +79,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@class,'change-view')]")
     private WebElement changeOrResetViewDropdown;
 
-    @FindBy(xpath = "//span[contains(text(), 'Reset to Default View')]")
+    @FindBy(xpath = "(//a[contains(@class,'reset') and contains(@class,'button')])[1]")
     private WebElement resetResultViewButton;
 
     @FindBy(xpath = "//a[contains(@id,'back')]/img")
