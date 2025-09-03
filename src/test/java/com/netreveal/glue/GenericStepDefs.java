@@ -5185,6 +5185,29 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 "Value at xpath [" + xpath + "] was [" + actualValue + "], but expected [" + expectedValue + "]");
     }
 
+    @Then("^I see field: \"([^\"]*)\"$")
+    public void iSeeFieldWithGivenName(String fieldName) throws Throwable {
+        iSeeFieldWithGivenNameInSection(fieldName, "");
+    }
+
+    @Then("^I see field with label: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    public void iSeeFieldWithGivenNameInSection(String fieldName, String sectionName) {
+        By xpath = By.xpath(String.format(".//label[normalize-space(text())='%1$s']", fieldName));
+        List<WebElement> fields;
+        if (sectionName.isEmpty()) {
+            fields = driver.findElements(xpath);
+            if (fields.isEmpty()) {
+                Assert.fail("Field with label '" + fieldName + "' was NOT found.");
+            }
+        } else {
+            WebElement section = utils.getSectionByName(sectionName);
+            fields = section.findElements(xpath);
+            if (fields.isEmpty()) {
+                Assert.fail("Field with label '" + fieldName + "' was NOT found in section '" + sectionName + "'.");
+            }
+        }
+    }
+
     @Then("I assert that field with xpath: {string} is not editable")
     public void assertThatFieldWithXpathIsNotEditable(String xpath) {
         WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
@@ -5269,6 +5292,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         link.click();
     }
 
+    @When("I remember value at {string} and store last {int} characters as {string}")
+    public void iRememberValueAtAndStoreLastNChars(String xpath, int numChars, String variableName) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String value = element.getAttribute("value");
+        if (value == null || value.isEmpty()) {
+            value = element.getText();
+        }
+        // Defensive: If text is shorter than numChars, take the whole string
+        String valueToStore = value.length() <= numChars ? value : value.substring(value.length() - numChars);
+        scenarioDataContainer.putValue(variableName, valueToStore);
+        System.out.println("Stored last " + numChars + " chars from [" + xpath + "] as [" + variableName + "]: " + valueToStore);
+    }
+
     @Then("^I see at most one data row in section name: \"([^\"]*)\"$")
     public void iSeeAtMostOneDataRowInSection(String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
@@ -5276,5 +5312,51 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if (dataRows.size() > 1) {
             throw new AssertionError("Section '" + sectionName + "' contains more than one data row! (" + dataRows.size() + ")");
         }
+    }
+
+    @When("I remember value from drop-down field with id {string} and store it as {string}")
+    public void rememberValueFromDropDownFieldWithIdAndStoreItAs(String dropdownId, String variableName) {
+        WebElement dropdown = driver.findElement(By.id(dropdownId));
+        Select select = new Select(dropdown);
+        String selectedText = select.getFirstSelectedOption().getText().trim();
+
+        // Store in scenario or global variable container
+        ScenarioDataContainer.getInstance().putValue(variableName, selectedText);
+        System.out.println("Remembered value from dropdown [" + dropdownId + "]: '" + selectedText + "' as '" + variableName + "'");
+    }
+
+    @Then("I assert the following fields by id have any value")
+    public void assertFollowingFieldsHaveAnyValue(List<String> fieldIds) {
+        for (String fieldId : fieldIds) {
+            assertFieldWithIdHasAnyValue(fieldId);
+        }
+    }
+
+    @Then("I assert that field with id {string} has any value")
+    public void assertFieldWithIdHasAnyValue(String fieldId) {
+        WebElement field = driver.findElement(By.id(fieldId));
+        String value;
+        // For dropdowns use selected text
+        if ("select".equalsIgnoreCase(field.getTagName())) {
+            Select select = new Select(field);
+            value = select.getFirstSelectedOption().getText();
+        } else {
+            value = field.getAttribute("value");
+            if (value == null) {
+                value = field.getText();
+            }
+        }
+        org.junit.Assert.assertTrue(
+                "Field with id [" + fieldId + "] is empty or null!",
+                value != null && !value.trim().isEmpty()
+        );
+    }
+
+    @When("^I select first value from dropdown list with id: \"([^\"]*)\"$")
+    public void iSelectFirstValueFromDropdownListWithId(String dropdownId) throws Throwable {
+        waits.waitForElementVisibility(By.id(dropdownId));
+        Select select = new Select(driver.findElement(By.id(dropdownId)));
+        select.selectByIndex(0);
+        iWaitForProcessingEnd();
     }
 }
