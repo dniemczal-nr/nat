@@ -27,10 +27,10 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.stream.Collectors;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -5364,8 +5364,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeColumnHasAllThoseValues(String columnName, DataTable dataTable) {
         List<Map<String, String>> fieldValues = dataTable.asMaps(String.class, String.class);
         String[] lines = tableContent.split("\n");
-        boolean successfullyParsed = lines.length > 0;
-
+        // Parse headers to find column index
         String[] headerParts = lines[0].split("\t");
         int columnIndex = -1;
         for (int i = 0; i < headerParts.length; i++) {
@@ -5382,7 +5381,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         for (Map<String, String> fieldValue : fieldValues) {
             String rawValue = fieldValue.get("value");
             String value = substituteVariables(rawValue, scenarioDataContainer);
-
             boolean found = false;
             // Start with line 1 (skip headers)
             for (int row = 1; row < lines.length; row++) {
@@ -5396,7 +5394,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 throw new AssertionError("Value not found in column '" + columnName + "': " + value);
             }
         }
-        if (!successfullyParsed) {
+        if (lines.length <= 0) {
             throw new AssertionError("Failed to parse table content correctly.");
         }
 
