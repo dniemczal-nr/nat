@@ -5313,4 +5313,50 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new AssertionError("Section '" + sectionName + "' contains more than one data row! (" + dataRows.size() + ")");
         }
     }
+
+    @When("I remember value from drop-down field with id {string} and store it as {string}")
+    public void rememberValueFromDropDownFieldWithIdAndStoreItAs(String dropdownId, String variableName) {
+        WebElement dropdown = driver.findElement(By.id(dropdownId));
+        Select select = new Select(dropdown);
+        String selectedText = select.getFirstSelectedOption().getText().trim();
+
+        // Store in scenario or global variable container
+        ScenarioDataContainer.getInstance().putValue(variableName, selectedText);
+        System.out.println("Remembered value from dropdown [" + dropdownId + "]: '" + selectedText + "' as '" + variableName + "'");
+    }
+
+    @Then("I assert the following fields by id have any value")
+    public void assertFollowingFieldsHaveAnyValue(List<String> fieldIds) {
+        for (String fieldId : fieldIds) {
+            assertFieldWithIdHasAnyValue(fieldId);
+        }
+    }
+
+    @Then("I assert that field with id {string} has any value")
+    public void assertFieldWithIdHasAnyValue(String fieldId) {
+        WebElement field = driver.findElement(By.id(fieldId));
+        String value;
+        // For dropdowns use selected text
+        if ("select".equalsIgnoreCase(field.getTagName())) {
+            Select select = new Select(field);
+            value = select.getFirstSelectedOption().getText();
+        } else {
+            value = field.getAttribute("value");
+            if (value == null) {
+                value = field.getText();
+            }
+        }
+        org.junit.Assert.assertTrue(
+                "Field with id [" + fieldId + "] is empty or null!",
+                value != null && !value.trim().isEmpty()
+        );
+    }
+
+    @When("^I select first value from dropdown list with id: \"([^\"]*)\"$")
+    public void iSelectFirstValueFromDropdownListWithId(String dropdownId) throws Throwable {
+        waits.waitForElementVisibility(By.id(dropdownId));
+        Select select = new Select(driver.findElement(By.id(dropdownId)));
+        select.selectByIndex(0);
+        iWaitForProcessingEnd();
+    }
 }
