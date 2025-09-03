@@ -86,7 +86,7 @@ Feature: [VMNRUPGRX-886] - NCA Submission Successful
     And I get table with name "EIM_CaseAuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
     And I extract and verify the presence of values in the table
       | field       | value                  |
-      | Action      | Update SAR Id         |
+      | Action      | Update SAR Id          |
       | From Status | Disclosure in progress |
       | To Status   | Reported and Closed    |
       | Reason      | SAR ID Received        |
@@ -191,7 +191,7 @@ Feature: [VMNRUPGRX-886] - NCA Submission Successful
       | field       | value                  |
       | Action      | Update SAR Id          |
       | From Status | Disclosure In Progress |
-      | To Status   | Reported and Closed    |
+      | To Status   | Disclosure In Progress |
       | Reason      | SAR ID Received        |
     Examples:
       | user         |

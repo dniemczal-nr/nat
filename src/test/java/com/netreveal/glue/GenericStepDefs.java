@@ -5185,6 +5185,29 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 "Value at xpath [" + xpath + "] was [" + actualValue + "], but expected [" + expectedValue + "]");
     }
 
+    @Then("^I see field: \"([^\"]*)\"$")
+    public void iSeeFieldWithGivenName(String fieldName) throws Throwable {
+        iSeeFieldWithGivenNameInSection(fieldName, "");
+    }
+
+    @Then("^I see field with label: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    public void iSeeFieldWithGivenNameInSection(String fieldName, String sectionName) {
+        By xpath = By.xpath(String.format(".//label[normalize-space(text())='%1$s']", fieldName));
+        List<WebElement> fields;
+        if (sectionName.isEmpty()) {
+            fields = driver.findElements(xpath);
+            if (fields.isEmpty()) {
+                Assert.fail("Field with label '" + fieldName + "' was NOT found.");
+            }
+        } else {
+            WebElement section = utils.getSectionByName(sectionName);
+            fields = section.findElements(xpath);
+            if (fields.isEmpty()) {
+                Assert.fail("Field with label '" + fieldName + "' was NOT found in section '" + sectionName + "'.");
+            }
+        }
+    }
+
     @Then("I assert that field with xpath: {string} is not editable")
     public void assertThatFieldWithXpathIsNotEditable(String xpath) {
         WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
@@ -5267,6 +5290,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebDriverWait wait = new WebDriverWait(driver, 10);
         WebElement link = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
         link.click();
+    }
+
+    @When("I remember value at {string} and store last {int} characters as {string}")
+    public void iRememberValueAtAndStoreLastNChars(String xpath, int numChars, String variableName) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String value = element.getAttribute("value");
+        if (value == null || value.isEmpty()) {
+            value = element.getText();
+        }
+        // Defensive: If text is shorter than numChars, take the whole string
+        String valueToStore = value.length() <= numChars ? value : value.substring(value.length() - numChars);
+        scenarioDataContainer.putValue(variableName, valueToStore);
+        System.out.println("Stored last " + numChars + " chars from [" + xpath + "] as [" + variableName + "]: " + valueToStore);
     }
 
     @Then("^I see at most one data row in section name: \"([^\"]*)\"$")
