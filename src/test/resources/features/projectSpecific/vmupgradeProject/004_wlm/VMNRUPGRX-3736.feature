@@ -24,7 +24,7 @@ Feature: [VMNRUPGRX-3736] - Verify that authorized users can exclude specific WL
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait until WLM Full signal for endofday is marked deleted within "900" seconds
+    Then I wait until WLM Full signal for endofday is marked deleted
     And The remembered customer is present in Customers table
     When I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"

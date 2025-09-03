@@ -51,7 +51,7 @@ Feature: [VMNRUPGRX-3894] - Verify the system's behaviour when all WLM alert typ
     And I insert file "CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
     And I delete the file "CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt" from "./"
-    Then I wait until WLM Full signal for endofday is marked deleted within "900" seconds
+    Then I wait until WLM Full signal for endofday is marked deleted
     And The remembered customer is present in Customers table
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"

@@ -15,36 +15,36 @@ Feature: [VMNRUPGRX-3275] - Additional AML and WLM datasets - WLM data source
     And I open menu item: "Watchlist Manager->Administration->Data Source Manager"
     And I click element with label: "AML Analytics FF"
     And I get table with name "sys_wlm_section_DS_Fields_not_editable_listTable" and store in TABLE_CONTENT
-    Then I extract and verify the presence of values in the table
-      | field      | value                     |
-      | Field Name | subject_company_name      |
-      | Field Name | subject_cor_code          |
-      | Field Name | subject_type_code         |
-      | Field Name | subject_residence_country |
+    Then I see column "Field Name" has all those values
+      | value                     |
+      | subject_company_name      |
+      | subject_cor_code          |
+      | subject_type_code         |
+      | subject_residence_country |
     And I click element with label: "Subjects VM"
     And I get table with name "sys_wlm_section_DS_Fields_not_editable_listTable" and store in TABLE_CONTENT
-    Then I extract and verify the presence of values in the table
-      | field      | value                     |
-      | Field Name | subject_company_name      |
-      | Field Name | subject_cor_code          |
-      | Field Name | subject_type_code         |
-      | Field Name | subject_residence_country |
+    Then I see column "Field Name" has all those values
+      | value                     |
+      | subject_company_name      |
+      | subject_cor_code          |
+      | subject_type_code         |
+      | subject_residence_country |
     When I click element with label: "Subjects VM FF"
     And I get table with name "sys_wlm_section_DS_Fields_not_editable_listTable" and store in TABLE_CONTENT
-    Then I extract and verify the presence of values in the table
-      | field      | value                     |
-      | Field Name | subject_company_name      |
-      | Field Name | subject_cor_code          |
-      | Field Name | subject_type_code         |
-      | Field Name | subject_residence_country |
+    Then I see column "Field Name" has all those values
+      | value                     |
+      | subject_company_name      |
+      | subject_cor_code          |
+      | subject_type_code         |
+      | subject_residence_country |
     When I click element with label: "Employees VM FF"
     And I get table with name "sys_wlm_section_DS_Fields_not_editable_listTable" and store in TABLE_CONTENT
-    Then I extract and verify the absence of values in the table
-      | field      | value                     |
-      | Field Name | subject_company_name      |
-      | Field Name | subject_cor_code          |
-      | Field Name | subject_type_code         |
-      | Field Name | subject_residence_country |
+    Then I do not see column "Field Name" with any of those values
+      | value                     |
+      | subject_company_name      |
+      | subject_cor_code          |
+      | subject_type_code         |
+      | subject_residence_country |
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I enter value: "Subjects_DS" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
