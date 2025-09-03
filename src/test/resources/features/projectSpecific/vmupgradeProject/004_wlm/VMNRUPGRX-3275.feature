@@ -4,7 +4,6 @@
 @wlm_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-3275] - Additional AML and WLM datasets - WLM data source
 
   Background:
