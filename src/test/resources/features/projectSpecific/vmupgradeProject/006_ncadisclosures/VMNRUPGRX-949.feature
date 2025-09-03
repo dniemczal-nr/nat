@@ -3,7 +3,6 @@
 @VMNRUPGRX-949
 @ncadisclosures_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-949] 2 New NCA Disclosure ->2.4.1 Reporting Details Section
 
