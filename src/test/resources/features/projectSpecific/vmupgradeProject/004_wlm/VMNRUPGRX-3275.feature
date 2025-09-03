@@ -40,7 +40,7 @@ Feature: [VMNRUPGRX-3275] - Additional AML and WLM datasets - WLM data source
       | subject_residence_country |
     When I click element with label: "Employees VM FF"
     And I get table with name "sys_wlm_section_DS_Fields_not_editable_listTable" and store in TABLE_CONTENT
-    Then I see column "Field Name" has all those values
+    Then I do not see column "Field Name" with any of those values
       | value                     |
       | subject_company_name      |
       | subject_cor_code          |

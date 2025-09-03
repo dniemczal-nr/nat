@@ -5400,4 +5400,37 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         System.out.println("All provided values were found in column '" + columnName + "'.");
     }
+
+    @Then("I do not see column {string} with any of those values")
+    public void iDoNotSeeColumnWithAnyOfThoseValues(String columnName, DataTable dataTable) {
+        List<Map<String, String>> fieldValues = dataTable.asMaps(String.class, String.class);
+        String[] lines = tableContent.split("\n");
+        String[] headerParts = lines[0].split("\t");
+        int columnIndex = -1;
+        for (int i = 0; i < headerParts.length; i++) {
+            if (headerParts[i].trim().equals(columnName)) {
+                columnIndex = i;
+                break;
+            }
+        }
+        if (columnIndex == -1) {
+            throw new AssertionError("Column '" + columnName + "' not found in table headers.");
+        }
+
+        for (Map<String, String> fieldValue : fieldValues) {
+            String rawValue = fieldValue.get("value");
+            String value = substituteVariables(rawValue, scenarioDataContainer);
+            for (int row = 1; row < lines.length; row++) {
+                String[] parts = lines[row].split("\t");
+                if (parts.length > columnIndex && parts[columnIndex].trim().equals(value)) {
+                    throw new AssertionError("Unexpected value found in column '" + columnName + "': " + value);
+                }
+            }
+        }
+        if (lines.length <= 0) {
+            throw new AssertionError("Failed to parse table content correctly.");
+        }
+
+        System.out.println("None of the provided values were found in column '" + columnName + "'.");
+    }
 }
