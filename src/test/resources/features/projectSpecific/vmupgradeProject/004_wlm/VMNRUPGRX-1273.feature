@@ -21,11 +21,10 @@ Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Dispr
     | Status               | Closed     |
     Then I enter value: "100" to text field with Id: "WLM_AlertsSearchResults_interactiveListTable_EIM_InvestigatAlertsMyAlerts_AgeInDays_filterCell_1"
     And I wait for end of the processing
-    Then I select the first not locked Wlm Alert on the All Alerts Page
-    Then I select key action type: "Reopen"
-    Then I enter value: "BEAST test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
-    Then I click button with label: "Save"
-
+    When I select the first not locked Wlm Alert on the All Alerts Page
+    And I select key action type: "Reopen"
+    And I enter value: "BEAST test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
+    And I click button with label: "Save"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page

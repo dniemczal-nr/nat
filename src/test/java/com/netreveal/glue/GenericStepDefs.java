@@ -5187,11 +5187,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I see field: \"([^\"]*)\"$")
     public void iSeeFieldWithGivenName(String fieldName) throws Throwable {
-        iSeeFieldWithGivenName(fieldName, "");
+        iSeeFieldWithGivenNameInSection(fieldName, "");
     }
 
     @Then("^I see field with label: \"([^\"]*)\" in section: \"([^\"]*)\"$")
-    public void iSeeFieldWithGivenName(String fieldName, String sectionName) {
+    public void iSeeFieldWithGivenNameInSection(String fieldName, String sectionName) {
         By xpath = By.xpath(String.format(".//label[normalize-space(text())='%1$s']", fieldName));
         List<WebElement> fields;
         if (sectionName.isEmpty()) {

@@ -23,7 +23,7 @@ Feature: [VMNRUPGRX-2854] AML Alerts displays QA Flag value as blank inside the 
       | QA Flag         | No                        |
     And I select the first available alert on All Alerts Page
     And I click element by id: "VMAML__SMAlertManagement_v32tab"
-    And I see text: "N" in : "QA_FLAG"
+    Then I see text: "N" in : "QA_FLAG"
 
     Examples:
       | user  |

@@ -108,7 +108,6 @@ public class DisclosureStepDefs {
 
     @When("I am searching for remembered disclosure on All Disclosures Page")
     public void iAmSearchingForRememberedDisclosureOnAllDisclosuresPage() {
-
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
         String disclosureId = String.valueOf(scenarioDataContainer.getValue("disclosureID"));
         allDisclosuresPage.enterDisclosureId(disclosureId);
