@@ -3,7 +3,6 @@
 @VMNRUPGRX-5477
 @ncadisclosures_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-5477] Disclosures: Move Disclosure into DAML Assumed status
 
