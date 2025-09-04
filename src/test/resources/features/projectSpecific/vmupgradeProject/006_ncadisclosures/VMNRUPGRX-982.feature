@@ -213,6 +213,6 @@ Feature: [VMNRUPGRX-982] - Disclosure-> Subjects-> Addresses-> when selected all
       | user           |
       |test_lpe_inv    |
       |test_lpe_mgr    |
-      |test_lpe_risksymgr    |
+      |test_lpe_risksysmgr    |
       | test_live_supr |
       | test_lpe_snrinv |
