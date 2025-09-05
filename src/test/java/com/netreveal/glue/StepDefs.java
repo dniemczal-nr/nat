@@ -3488,6 +3488,7 @@ public class StepDefs {
     public void iSeeAMatchInAllMatchesSectionWithCheckNameThatMatchDataColumnContainsOnAlertDetailsScreen(
             String checkName, String match) {
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetails.maximizeSection("all matches section");
         List<Map<String, String>> data = new Utils().getMapsFromTable(alertDetails.getAllMatchesTable(),
                 alertDetails.getAllMatchesTableHead());
         boolean anyMatch = data.stream().anyMatch(row -> row.get("Match Data").contains(match)
@@ -3503,6 +3504,32 @@ public class StepDefs {
         List<Map<String, String>> data = new Utils().getMapsFromTable(alertDetails.getAllMatchesTable(),
                 alertDetails.getAllMatchesTableHead());
         boolean anyMatch = data.stream().anyMatch(row -> row.get("Match Exclusions").equals(matchExclusion)
+                && row.get("Check Name").equals(checkName));
+        assertThat(anyMatch).isTrue();
+    }
+
+
+    @Then("^I see a match in All Matches section with Check Name \"([^\"]*)\" that Score column equals \"([^\"]*)\""
+            + " on Alert Details screen$")
+    public void iSeeAMatchInAllMatchesSectionWithCheckNameThatScoreColumnEqualsOnAlertDetailsScreen(
+            String checkName, String score) {
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> data = new Utils().getMapsFromTable(alertDetails.getAllMatchesTable(),
+                alertDetails.getAllMatchesTableHead());
+        boolean anyMatch = data.stream().anyMatch(row -> row.get("Score").equals(score)
+                && row.get("Check Name").equals(checkName));
+        assertThat(anyMatch).isTrue();
+    }
+
+
+    @Then("^I see a match in All Matches section with Check Name \"([^\"]*)\" that Match Reason column "
+            + "equals \"([^\"]*)\" on Alert Details screen$")
+    public void iSeeAMatchInAllMatchesSectionWithCheckNameThatMatchReasonColumnEqualsOnAlertDetailsScreen(
+            String checkName, String matchReason) {
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> data = new Utils().getMapsFromTable(alertDetails.getAllMatchesTable(),
+                alertDetails.getAllMatchesTableHead());
+        boolean anyMatch = data.stream().anyMatch(row -> row.get("Match Reason").equals(matchReason)
                 && row.get("Check Name").equals(checkName));
         assertThat(anyMatch).isTrue();
     }

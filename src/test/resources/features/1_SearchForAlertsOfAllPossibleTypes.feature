@@ -68,6 +68,30 @@ Feature: 1 Search for alerts of all possible types
     And I log out
 
     Examples:
-      | Type/Sub-Type             | Alert Source  |
-      | ISIN/Securities           | Batch         |
-      | ISIN/Securities           | Single Lookup |
+      | Type/Sub-Type   | Alert Source  |
+      | ISIN/Securities | Batch         |
+      | ISIN/Securities | Single Lookup |
+
+  @1-3
+    @Sanity1-3
+    @WLM
+    @Alerts
+    @Positive
+  Scenario Outline: 1-1 Search for alert of type: <Type/Sub-Type>, <Alert Source> on All Alerts screen
+    When I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Type/Sub-Type          | <Type/Sub-Type> |
+      | Data Source            | <Data Source>   |
+      | Alert Source           | Batch           |
+      | Created Between (From) | 01/01/2023      |
+      | Active/Inactive        | Inactive        |
+      | Status                 | Auto Cancelled  |
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Type/Sub-Type | Data Source   |
+      | WLM           | CreditCardP2P |

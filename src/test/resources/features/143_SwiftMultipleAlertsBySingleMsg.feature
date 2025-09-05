@@ -2,7 +2,7 @@
 
 @143
 @NetReveal
-@SWIFTMX
+@SWIFT_MX
 @WLM
 
 Feature: 143 Generation of multiple Alerts by single SWIFT message
@@ -14,7 +14,7 @@ Feature: 143 Generation of multiple Alerts by single SWIFT message
   @143-1
   @Positive
   @MQ
-  @SWIFTMX
+  @SWIFT_MX
   @REFMTMT6426
   Scenario: Swift MX message generates two WLM Alerts with one message
     Given I have a real time SWIFT message named "SWIFT_MX_mltpl_alert_msg_i#" with IDs:
