@@ -107,6 +107,7 @@ Feature: [VMNRUPGRX-958] - 2 New NCA Disclosure ->2.2.8.6.Supervisory Body
     And I check that text field with Id: "DISC_Disc_EditSupervisoryBody__DISC_Disc_SupervisoryBody" has "100" characters
     Then I ensure that element with Xpath: "//a[@class='node' and contains(text(),'Supervisory Body') and contains(text(),'VALIDATE')]" is not present
     And I assert that I can see any element with text "Supervisory Body:" at XPath "//a[@class='node selected' and contains(text(),'Supervisory Body')]"
+    And I logout
 
     Examples:
       | user                |
