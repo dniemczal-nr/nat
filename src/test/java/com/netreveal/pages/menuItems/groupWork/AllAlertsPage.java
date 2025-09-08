@@ -118,6 +118,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
     private WebElement sourceSystemDropDown;
 
+    @FindBy(xpath = "//select[contains(@id,'AT_DATASOURCE_ID')]")
+    private WebElement dataSourceDropDown;
+
+    @FindBy(xpath = "//select[contains(@id,'REASON_GROUP_DEF_ID')]")
+    private WebElement detectionCheckDropDown;
+
     @FindBy(xpath = "//input[contains(@title,'Status')]")
     private WebElement statusFilterInput;
 
@@ -150,6 +156,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//input[contains(@id,'WLM_AlertsSearch_AssignedTo')]")
     private WebElement assignedToField;
+
+    @FindBy(xpath = "//input[contains(@id,'WLM_AlertsSearch_AssignedBy')]")
+    private WebElement assignedByField;
 
     @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
     private WebElement searchAlertId;
@@ -409,8 +418,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(alertStatus);
                         utils.chooseValueFromSelectDropdown(alertStatus, value);
                         break;
-                    case "Assigned to":
+                    case "Assigned To":
                         waits.waitForElementVisibility(assignedToField);
+                        assignedToField.clear();
+                        assignedToField.sendKeys(value);
+                        break;
+                    case "Assigned By":
+                        waits.waitForElementVisibility(assignedByField);
                         assignedToField.clear();
                         assignedToField.sendKeys(value);
                         break;
@@ -431,6 +445,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "Source":
                         waits.waitForElementVisibility(sourceSystemDropDown);
                         utils.chooseValueFromSelectDropdown(sourceSystemDropDown, value);
+                        break;
+                    case "Data Source":
+                        waits.waitForElementVisibility(dataSourceDropDown);
+                        utils.chooseValueFromSelectDropdown(dataSourceDropDown, value);
+                        break;
+                    case "Detection Check":
+                        waits.waitForElementVisibility(detectionCheckDropDown);
+                        utils.chooseValueFromSelectDropdown(detectionCheckDropDown, value);
                         break;
                     case "Assignment Status":
                         if (value.equalsIgnoreCase("unassigned")) {

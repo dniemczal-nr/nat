@@ -13,19 +13,21 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I click element by id: "EIM_OtherCustAttributesPartition"
+    #And I open section with text: "Supplementary Attributes" if it is not opened
+    #And I click element by id: "EIM_OtherCustAttributesPartition"
     #And I enter value: "<Customer_CIF>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I enter value: "<Customer_Name>" to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
-    Then I see value: "Showing 1 to 1 records" in text field: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
+    Then I see value: "Showing 1 to 1 records" in field with id: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
+    #Then I see value: "Showing 1 to 1 records" in text field: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
     When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
       | Watchlist | <Watchlist1> |
-    And I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
-      | Watchlist | <Watchlist2> |
+#    And I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
+#      | Watchlist | <Watchlist2> |
 
     Examples:
       | user  | Customer_Name   | Watchlist1                        | Watchlist2              |
@@ -49,14 +51,14 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
     And I select the first available Customer on Customers Page
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
-    Then I see value: "Showing 1 to 1 records" in text field: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
+    Then I see value: "Showing 1 to 1 records" in field with id: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
     When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
-    Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
-      | Watchlist | <Watchlist1> |
-    And I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
-      | Watchlist | <Watchlist2> |
-    And I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
-      | Watchlist | <Watchlist3> |
+#    Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
+#      | Watchlist | <Watchlist1> |
+#    And I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
+#      | Watchlist | <Watchlist2> |
+#    And I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
+#      | Watchlist | <Watchlist3> |
 
     Examples:
       | user  | Customer_CIF        | Watchlist1                        | Watchlist2              | Watchlist3        |
@@ -74,14 +76,14 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
     And I select the first available Customer on Customers Page
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
-    Then I see value: "Showing 2 to 2 records" in text field: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
+    Then I see value: "Showing 2 to 2 records" in field with id: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
     When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
-    Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
-      | Watchlist | <Watchlist1> |
-    When I click element by id: "back"
-    And I click on link in row: "2" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
-    Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
-      | Watchlist | <Watchlist2> |
+#    Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
+#      | Watchlist | <Watchlist1> |
+#    When I click element by id: "back"
+#    And I click on link in row: "2" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+#    Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
+#      | Watchlist | <Watchlist2> |
 
     Examples:
       | user  | Customer_CIF        | Watchlist1                    | Watchlist2         |

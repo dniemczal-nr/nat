@@ -1121,7 +1121,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I see value: \"([^\"]*)\" in dropdown field: \"([^\"]*)\"$")
     public void iSeeValueInDropdownFieldWithLabel(String value, String fieldName) throws Throwable {
-        String xpath = utils.getLocatorPropValue("XPATH_DROPDOWN_FIELD");
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_DROPDOWN_FIELD"), fieldName);
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
@@ -1130,6 +1130,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue);
             }
         }
+        iWaitForProcessingEnd();
+    }
+
+    @Then("^I do not see value: \"([^\"]*)\" in dropdown field: \"([^\"]*)\"$")
+    public void iDoNotSeeValueInDropdownFieldWithLabel(String value, String fieldName) throws Throwable {
+        String selectXpath = String.format(".//select[@name='%s'] | .//select[@id='%s']", fieldName, fieldName);
+        waits.waitForElementVisibility(By.xpath(selectXpath));
+        String convertedValue = utils.getOrConvertValue(value);
+
+        List<WebElement> options = driver.findElement(By.xpath(selectXpath)).findElements(By.tagName("option"));
+        boolean isValuePresent = options.stream()
+                .anyMatch(opt -> opt.getText().trim().equals(convertedValue.trim()));
+
+        assertThat(isValuePresent).isFalse();
         iWaitForProcessingEnd();
     }
 
