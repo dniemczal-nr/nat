@@ -19,71 +19,32 @@ Feature: [VMNRUPGRX-933] - Viewing AML Suspicious Activity Case Details
       | Case Type   | AML Suspicious Activity |
     And I select the first available case on All Cases Page
     Then I assert that I can see any element with text "Name"
-    
-# Due date
-# Case Reason
-# Closure Code
-# KYC Refresh
-# Glossary Code (read only)
-# Code C Applied
-# Next Task Due (read only)
-# Priority (read only)
-# Case Age (read only)
-    * Case Management (section)
-# Assigned To (read only)
-# Created On (read only)
-# Assigned By (read only)
-# Closed On (read only)
-# QA Flag (read only)
-# QA Outcome (read only)
-# No of Customers (read only)
-# No of Alerts (read only)
-# Linked to Minor Group (read only)
-
-  *Buttons:*
-# Cancel
-# Change Case Type
-# Update Case Details
     And I assert that I can see any element with text "Alternative Identifier"
     And I assert that I can see any element with text "Description"
     And I assert that I can see any element with text "Type/Sub-Type"
     And I assert that I can see any element with text "Organization Unit"
     And I assert that I can see any element with text "Risk"
-
-    And I assert that I can see any element with text "Disclosure Status"
-    And I assert that I can see any element with text "Type /SubType"
-    And I assert that I can see any element with text "Org Unit"
-    And I assert that I can see any element with text "Subject Name"
-    And I assert that I can see any element with text "Subject ID"
-    And I assert that I can see any element with text "Subject Tax Number"
-    And I assert that I can see any element with text "Account ID"
-    And I assert that I can see any element with text "SAR ID"
-    And I assert that I can see any element with text "Filed Between"
-    And I assert that I can see any element with text "Created By"
-    And I assert that I can see any element with text "Last Updated by"
-    And I assert that I can see any element with text "Assigned to"
+    And I assert that I can see any element with text "Due date"
+    And I assert that I can see any element with text "Case Reason"
+    And I assert that I can see any element with text "Closure Code"
+    And I assert that I can see any element with text "KYC Refresh"
     And I assert that I can see any element with text "Glossary Code"
-    And I assert that I can see any element with text "Defence Requested"
-    When I click button with label: "Search"
-    Then I assert that I can see any element with text "Disclosure ID"
-    And I assert that I can see any element with text "Date Created"
-    And I assert that I can see any element with text "Created By"
-    And I assert that I can see any element with text "Date Last Updated"
-    And I assert that I can see any element with text "Case ID"
-    And I assert that I can see any element with text "Case Name"
-    And I assert that I can see any element with text "Disclosure Status"
-    And I assert that I can see any element with text "SAR ID"
+    And I assert that I can see any element with text "Code C Applied"
+    And I assert that I can see any element with text "Next Task Due"
+    And I assert that I can see any element with text "Priority"
+    And I assert that I can see any element with text "Case Age"
     And I assert that I can see any element with text "Assigned To"
-    And I assert that I can see any element with text "Filing Type"
-    And I assert that I can see any element with text "Disclosure Type"
-    And I assert that I can see any element with text "Action"
-    And I assert that I can see any element with text "View"
-    And I assert that I can see any element with text "Defence Due Date"
-    And I assert that I can see any element with text "DAML Response"
-    And I assert that I can see any element with text "DAML Received Date"
-    And I assert that I can see any element with text "Moratorium Due Date"
-    And I assert that I can see any element with text "Moratorium Response"
-    And I assert that I can see any element with text "Moratorium Received Date"
+    And I assert that I can see any element with text "Created On"
+    And I assert that I can see any element with text "Assigned By"
+    And I assert that I can see any element with text "Closed On"
+    And I assert that I can see any element with text "QA Flag"
+    And I assert that I can see any element with text "QA Outcome"
+    And I assert that I can see any element with text "No of Customers"
+    And I assert that I can see any element with text "No of Alerts"
+    And I assert that I can see any element with text "Linked to Minor Group"
+    And I assert that I can see any element with text "Cancel"
+    And I assert that I can see any element with text "Change Case Type"
+    And I assert that I can see any element with text "Update Case Details"
     And I logout
 
     Examples:
