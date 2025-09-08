@@ -15,6 +15,8 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.*;
 
@@ -246,8 +248,8 @@ public class DatabaseStepDefs {
         int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
         ));
         boolean isFinished = signals == previousSignals + signalsIncrement;
-        for (int i = 0; i < seconds && !isFinished; i += 10) {
-            waits.waitForSeconds("10");
+        for (int i = 0; i < seconds && !isFinished; i += 60) {
+            waits.waitForSeconds("60");
             signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
             ));
             //System.out.println("previousSignals: " + previousSignals + ", signals: " + signals);
@@ -549,5 +551,72 @@ public class DatabaseStepDefs {
 
         throw new Exception("WLM Full signal for endofday " + endOfday
                 + " was not marked as deleted within " + seconds + " seconds.");
+    }
+
+    @Then("^I execute SQL with variables and store result in \"([^\"]+)\"$")
+    public void executeSQLWithVariablesAndStoreResult(String columnName, DataTable dataTable) {
+        String query = dataTable.cell(0, 0);
+
+        Pattern pattern = Pattern.compile("\\{([^}]+)\\}");
+        Matcher matcher = pattern.matcher(query);
+        StringBuilder resolvedQuery = new StringBuilder();
+        while (matcher.find()) {
+            String variableName = matcher.group(1);
+            String variableValue = ScenarioDataContainer.getInstance().getValue(variableName);
+            if (variableValue == null) {
+                variableValue = "";
+            }
+            matcher.appendReplacement(resolvedQuery, Matcher.quoteReplacement(variableValue));
+        }
+        matcher.appendTail(resolvedQuery);
+
+        DatabaseDataHandler dbHandler = DatabaseDataHandler.getInstance();
+        String value = dbHandler.executeSelectStatementAndGetSpecificColumn(resolvedQuery.toString(), columnName);
+
+        ScenarioDataContainer.getInstance().putValue(columnName, value);
+        System.out.println(columnName + ": " + value);
+    }
+
+    @Then("^I wait until WLM Full signal for endofday is marked deleted$")
+    public void iWaitUntilWLMFullSignalForEndofdayIsMarkedDeleted() throws Exception {
+        Waits waits = new Waits();
+        final int maxWaitSeconds = 1800; // 30 minutes
+        final int intervalSeconds = 60;  // check every 1 minute
+
+        String endOfday = scenarioDataContainer.getValue("endofday");
+        if (endOfday == null || endOfday.isEmpty()) {
+            throw new Exception("Endofday value not found in scenarioDataContainer!");
+        }
+
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        int waited = 0;
+        boolean isDeleted = false;
+
+        while (waited < maxWaitSeconds && !isDeleted) {
+            String checkQuery = "SELECT DELETED FROM calendar_signal "
+                    + "WHERE SIGNAL_GROUP_NAME = 'WLM Full' "
+                    + "AND BUSINESS_DAY = '" + endOfday + "'";
+
+            String deletedStatus = null;
+            try {
+                deletedStatus = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(checkQuery, "DELETED");
+            } catch (Exception e) {
+                // If no such signal exists yet, it will remain null.
+                deletedStatus = null;
+            }
+
+            isDeleted = "Y".equalsIgnoreCase(deletedStatus);
+
+            if (isDeleted) {
+                logger.info("WLM Full signal for endofday " + endOfday + " is marked as deleted.");
+                return;
+            }
+
+            waits.waitForSeconds(String.valueOf(intervalSeconds));
+            waited += intervalSeconds;
+        }
+
+        throw new Exception("WLM Full signal for endofday " + endOfday
+                + " was not marked as deleted within 30 minutes.");
     }
 }

@@ -801,6 +801,18 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return utils.isElementPresent(By.xpath(path));
     }
 
+    public boolean isCaseAssignByUser(String user) {
+        if (!utils.isElementPresent(assignment)) {
+            waits.waitForElementToBeClickableAndClick(caseManagementLabel);
+        }
+        if (user.equals("admin")) {
+            user = "admin lastname";
+        }
+        String path = "//span[label[contains(text(),'Assigned By')]]"
+                + "/following-sibling::span/span[contains(text(),'" + user + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
     public void navigateToSpecifiedTabInContentTab(String tabName) {
         String partOfName = tabName.substring(0, 3);
         String path = "//a[contains(@id,'" + partOfName + "')][contains(text(),'" + tabName + "')]";
