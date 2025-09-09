@@ -71,6 +71,11 @@ Feature: [NU-2623] AML rules validated but failed on Alerting.
     Then I assert that I can see any error span in the modal with the following texts
       | Scenarios                |
       | Unknown function: FORMAT |
+    And I click on element with XPath: "//*[@id='modal-configuration-error-details']/div[1]/button/span"
+    And I click button with label: "Finish Editing"
+    And I click button with label: "Discard"
+    And I click button with label: "Discard"
+    And I logout
 
     Examples:
       | user  |

@@ -14,6 +14,7 @@ Feature: [VMNRUPGRX-924] - Disclosures in Customer Details screen->8.2 Content: 
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers on Customers Page
+    And I wait for end of the processing
     And I click the column with class "NUM_CASES" in table "VMEIM_ListCustomersMatching_interactiveListTable" and ensure it is sorted in descending order
     And I select the first available Customer on Customers Page
     And I click element by id: "DISC__CustomerDisclosurestab"
