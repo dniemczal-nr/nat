@@ -1664,6 +1664,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I see column: \"([^\"]*)\" on dashboard screen: \"([^\"]*)\"$")
+    public void iSeeColumnNamedOnDashbord(String columnName, String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        // You may need to adapt the 'getSectionByName' to identify the section that contains the data table
+        try {
+            // Find the header cell (th) with exact text matching columnName
+            section.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_DASHBOARD_COLUMN_LABEL"),
+                    columnName)));
+            // If not found, NoSuchElementException will be thrown
+        } catch (NoSuchElementException ex) {
+            throw new AssertionError("Column '" + columnName + "' not visible in section '" + sectionName + "'");
+        }
+    }
+
     @Then("^I see column: \"([^\"]*)\" in table in section: \"([^\"]*)\"$")
     public void iSeeColumnNamedInTableInSection(String columnName, String sectionId) {
         WebElement section = driver.findElement(By.id(sectionId));
