@@ -1250,7 +1250,7 @@ public class BackOfficeStepDefs {
         transactionDetailsPage.clickMainActionButtonWithOption("Link entity to current case");
     }
 
-    @When("^I link Transaction to existing Case on Transactions Page \\(Mass Action\\)$")
+    @When("^I link Transaction to existing Case on Transactions Page (Mass Action)$")
     public void iLinkTransactionToExistingCaseOnTransactionsPageMassAction() {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.clickLinkTransactionToExistingCaseIcon();

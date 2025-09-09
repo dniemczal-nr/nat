@@ -76,6 +76,13 @@ public class GroupWorkStepDefs {
         assertThat(disclosureDetailsPage.getErrorTextFromField(fieldName).equalsIgnoreCase(errorMessage)).isTrue();
     }
 
+
+    @Then("I assert that section {string} is empty on Disclosure Details Page")
+    public void iAssertThatSectionStrValidationsIsEmptyOnDisclosureDetailsPage(String tabName) throws InterruptedException {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        assertThat(disclosureDetailsPage.isNoRowsFoundTextInTabWithNamePresent(tabName)).isTrue();
+    }
+
     @When("^I click on first edit completing action for transaction on Disclosure Details Page$")
     public void iClickOnFirstEditCompletingActionForTransactionOnDisclosureDetailsPage() {
         disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();

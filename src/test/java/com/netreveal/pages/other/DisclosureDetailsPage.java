@@ -54,6 +54,13 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
         waits.waitForElementToBeClickableAndClick(editFirstStartingActionButton);
     }
 
+    public boolean isNoRowsFoundTextInTabWithNamePresent(String tabName) throws InterruptedException {
+        waits.waitForSeconds("5");
+        String xpath = String.format("//div[contains(text(), 'no rows found')]//ancestor::div//preceding-sibling::div"
+                + "//span[contains(text(), '%s')]", tabName);
+        return utils.isElementPresent(driver.findElement(By.xpath(xpath)));
+    }
+
     public String getErrorTextFromField(String fieldName) {
         // has to be '=', because it returns few xpaths with use of 'Currency' fieldName
         String xpath = String.format("//label[text()= \"%s\"]//ancestor::span//following-sibling::span//span",

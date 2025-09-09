@@ -15,7 +15,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "strinvestigator"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     # Searching Disclosure
     And I open menu item: "Group Work->FINTRAC STR Home"
@@ -25,7 +25,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     # Transaction Information
     And I click on link with text: "Transaction Information"
     # Edit Transaction
-    And I click on link in row: "1" in field "cell_DSTR_Edit_linked_Transaction" in section name: "List of Linked Transactions"
+    And I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
     And I click on tab with label: "Starting Action"
     # Edit Starting Action
     And I click on first edit starting action for transaction on Disclosure Details Page
