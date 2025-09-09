@@ -5316,27 +5316,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @Then("^I execute SQL with variables and store result in \"([^\"]+)\"$")
-    public void executeSQLWithVariablesAndStoreResult(String columnName, DataTable dataTable) {
-        String query = dataTable.cell(0, 0);
-        Pattern pattern = Pattern.compile("\\{([^}]+)\\}");
-        Matcher matcher = pattern.matcher(query);
-        StringBuilder resolvedQuery = new StringBuilder();
-        while (matcher.find()) {
-            String variableName = matcher.group(1);
-            String variableValue = ScenarioDataContainer.getInstance().getValue(variableName);
-            if (variableValue == null) {
-                variableValue = "";
-            }
-            matcher.appendReplacement(resolvedQuery, Matcher.quoteReplacement(variableValue));
-        }
-        matcher.appendTail(resolvedQuery);
-        DatabaseDataHandler dbHandler = DatabaseDataHandler.getInstance();
-        String value = dbHandler.executeSelectStatementAndGetSpecificColumn(resolvedQuery.toString(), columnName);
-        ScenarioDataContainer.getInstance().putValue(columnName, value);
-        System.out.println(columnName + ": " + value);
-    }
-
     @When("I remember value from drop-down field with id {string} and store it as {string}")
     public void rememberValueFromDropDownFieldWithIdAndStoreItAs(String dropdownId, String variableName) {
         WebElement dropdown = driver.findElement(By.id(dropdownId));
