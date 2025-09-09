@@ -52,6 +52,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private String extractedData;
     private List<String> extractedList;
     private String extractedRow;
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -5432,5 +5433,42 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
 
         System.out.println("None of the provided values were found in column '" + columnName + "'.");
+    }
+
+    @Then("I assert dropdown {string} matches country names from the DB reference view")
+    public void dropdownMatchesDbReferenceView(String dropdownId) {
+        // Query DB country names
+        String query = "SELECT country_name FROM v_nca_country WHERE vm_nca = 'Y' ORDER BY country_name";
+        List<String> dbCountries = databaseDataHandler.executeSelectStatementAndGetColumnAsList(query, "country_name");
+
+        // Read dropdown country names from the UI (by id)
+        WebElement dropdown = driver.findElement(By.id(dropdownId));
+        Select select = new Select(dropdown);
+        List<String> uiCountries = select.getOptions().stream()
+                .map(WebElement::getText)
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.toList());
+
+        // Compare as sets, disregard order
+        HashSet<String> dbSet = new HashSet<>(dbCountries);
+        HashSet<String> uiSet = new HashSet<>(uiCountries);
+
+        // If mismatch, report missing/extra
+        if (!dbSet.equals(uiSet)) {
+            HashSet<String> missingInUi = new HashSet<>(dbSet);
+            missingInUi.removeAll(uiSet);
+            HashSet<String> extraInUi = new HashSet<>(uiSet);
+            extraInUi.removeAll(dbSet);
+
+            throw new AssertionError(
+                    "Dropdown with id '" + dropdownId + "' does not match DB countries.\n"
+                            +
+                            "Missing in UI: " + missingInUi + "\n"
+                            +
+                            "Extra in UI: " + extraInUi
+            );
+        }
+        // Success
     }
 }
