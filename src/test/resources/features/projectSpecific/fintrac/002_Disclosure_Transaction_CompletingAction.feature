@@ -39,7 +39,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     # Not applicable
     #And I store value selected in dropdown with name: "SOURCE_INFO_OBTAINED" in scenarioContainer on Disclosure Details Page
       # Second column
-    And I store value selected in dropdown with name: "DIRECTION" in scenarioContainer on Disclosure Details Page
+    And I store value selected in dropdown with name: "DISPOSITION_DETAILS" in scenarioContainer on Disclosure Details Page
     And I store value in text field with name: "TYPE_OF_FUNDS_OTHER" in scenarioContainer on Disclosure Details Page
     And I store value selected in dropdown with name: "ACCOUNT_CURRENCY" in scenarioContainer on Disclosure Details Page
     And I store value in text field with name: "REF_NUMBER_OTHER" in scenarioContainer on Disclosure Details Page
@@ -58,7 +58,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I store value in text field with name: "RECEIVING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
     And I store value selected in dropdown with name: "HAS_BENEFICIARY" in scenarioContainer on Disclosure Details Page
       # Selecting testing data
-    And I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+    And I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
     And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
@@ -71,7 +71,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
 
   Scenario Outline: Testcases, which require only Source Info Obtained value set to 'No' to be successful
     # Action
-    When I select value: "<dropdownValue>" from dropdown list with name: "DIRECTION"
+    When I select value: "<dropdownValue>" from dropdown list with name: "DISPOSITION_DETAILS"
     # Not applicable
     #And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I click button with label: "Validate and Save"
@@ -85,7 +85,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous values
     # Except Source info obtained - here we change it separately through scenario
-    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
     # Not applicable
@@ -119,7 +119,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
 
   Scenario Outline: Additional fields have to be populated for Disposition Details - Deposit to account, Payment to account
     # Action
-    When I select value: "<dropdownValue>" from dropdown list with name: "DIRECTION"
+    When I select value: "<dropdownValue>" from dropdown list with name: "DISPOSITION_DETAILS"
     And I enter value: "ACC-ATTEST-9998-01" to text field: "ACT_ACCOUNT_NUM" if it is empty
     # Not applicable
     #And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
@@ -136,7 +136,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous values
     # Except Source info obtained - here we change it separately through scenario
-    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
     # Not applicable
@@ -155,7 +155,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     # Selecting given value from type of funds dropdown
     # Not applicable
     #When I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I select value: "<dropdownValue>" from dropdown list with name: "DIRECTION"
+    And I select value: "<dropdownValue>" from dropdown list with name: "DISPOSITION_DETAILS"
     And I click button with label: "Validate and Save"
     # Error validation
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
@@ -172,7 +172,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous values to return to previous state
-    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
     # Not applicable
@@ -199,7 +199,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     # Selecting given value from type of funds dropdown
     # Not applicable
     #And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I select value: "<dropdownValue>" from dropdown list with name: "DIRECTION"
+    And I select value: "<dropdownValue>" from dropdown list with name: "DISPOSITION_DETAILS"
     And I select first value from dropdown list with name: "ACCOUNT_STATUS"
     And I enter value: "ACC-ATTEST-9998-01" to text field: "ACT_ACCOUNT_NUM" if it is empty
     And I click button with label: "Validate and Save"
@@ -224,7 +224,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous values to return to previous state
-    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
     # Not applicable
@@ -249,7 +249,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     # Selecting given value from type of funds dropdown
     # Not applicable
     #When I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I select value: "<dropdownValue>" from dropdown list with name: "DIRECTION"
+    And I select value: "<dropdownValue>" from dropdown list with name: "DISPOSITION_DETAILS"
     And I click button with label: "Validate and Save"
     # Error validation
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
@@ -262,7 +262,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous values to return to previous state
-    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DIRECTION"
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
     # Not applicable
@@ -289,7 +289,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     # Not applicable
     #And I set previous stored value from scenarioContainer in dropdown with name: "SOURCE_INFO_OBTAINED" on Disclosure Details Page
     # Second column
-    And I set previous stored value from scenarioContainer in dropdown with name: "DIRECTION" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in dropdown with name: "DISPOSITION_DETAILS" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in textfield with name: "TYPE_OF_FUNDS_OTHER" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_CURRENCY" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in textfield with name: "REF_NUMBER_OTHER" on Disclosure Details Page

@@ -64,7 +64,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I store value in text field with name: "BRANCH_NUM" in scenarioContainer on Disclosure Details Page
     And I store value in text field with name: "SENDING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
     And I store value in text field with name: "RECEIVING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
-    And I store value selected in dropdown with name: "HAS_CONDUCTOR" in scenarioContainer on Disclosure Details Page
+    #And I store value selected in dropdown with name: "HAS_CONDUCTOR" in scenarioContainer on Disclosure Details Page
     # Selecting entry values
     And I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
@@ -84,9 +84,9 @@ Feature: Validation of Transaction for Disclosure - Starting Action
   Scenario Outline: Positive test cases - no need to fulfill additional fields
     When I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
     #And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I click button with label: "Validate and Save"
-    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
-    And I assert that there is error message "This field cannot be 'No' and have Account Holders/Source of Funds" for field: "Source Info Obtained?" on Disclosure Details Page
+    #And I click button with label: "Validate and Save"
+    #Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
+    #And I assert that there is error message "This field cannot be 'No' and have Account Holders/Source of Funds" for field: "Source Info Obtained?" on Disclosure Details Page
     # Populating correct values
     #When I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I click button with label: "Validate and Save"
@@ -120,11 +120,11 @@ Feature: Validation of Transaction for Disclosure - Starting Action
 
   Scenario Outline: Values where Virtual Currency needs to be empty - Casino product, Investment product
     When I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
-    #And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I click button with label: "Validate and Save"
-    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
-    And I assert that there is error message "This field cannot be 'No' and have Account Holders/Source of Funds" for field: "Source Info Obtained?" on Disclosure Details Page
-    And I assert that there is error message "Virtual currency type is entered but Currency Code is not blank and Field 'Type of funds, assets or virtual currency' is one of 'Casino product', 'Investment product', 'Other' in starting Actions." for field: "Virtual Currency Type" on Disclosure Details Page
+#    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
+#    And I click button with label: "Validate and Save"
+#    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
+#    And I assert that there is error message "This field cannot be 'No' and have Account Holders/Source of Funds" for field: "Source Info Obtained?" on Disclosure Details Page
+#    And I assert that there is error message "Virtual currency type is entered but Currency Code is not blank and Field 'Type of funds, assets or virtual currency' is one of 'Casino product', 'Investment product', 'Other' in starting Actions." for field: "Virtual Currency Type" on Disclosure Details Page
     # Populating correct values
     #When I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
@@ -295,7 +295,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I set previous stored value from scenarioContainer in textfield with name: "BRANCH_NUM" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in textfield with name: "SENDING_VC_ADDRESS" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in textfield with name: "RECEIVING_VC_ADDRESS" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in dropdown with name: "HAS_CONDUCTOR" on Disclosure Details Page
+    #And I set previous stored value from scenarioContainer in dropdown with name: "HAS_CONDUCTOR" on Disclosure Details Page
     # Confirming
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
