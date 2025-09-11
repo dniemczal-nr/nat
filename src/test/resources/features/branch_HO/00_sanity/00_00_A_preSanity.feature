@@ -32,7 +32,7 @@ Feature: 00 A WLM Import Internal lists
       | ISP NY MSD.txt                                        | ISP NY MSD@default                                        |
       | ISP WC sanctions keywords list-W1W2NY.txt             | ISP WC sanctions keywords list@default                    |
       | ISP org unit codes.txt                                | ISP org unit codes@default                                |
-      | ISP Specific Words.txt                                | ISP org unit codes@default                                |
+      | ISP Specific Words.txt                                | ISP Specific Words list@default                           |
       | Internal List CFT.txt                                 | Internal List CFT@default                                 |
       | Lettres de la CSSF.txt                                | Lettres de la CSSF@default                                |
       | List_of_subjetcs_with_note18.txt                      | List_of_subjects_with_Note_18@default                     |
@@ -117,6 +117,7 @@ Feature: 00 A WLM Import Internal lists
     Given I set connection with BATCH server
     And I check the number of full screening signals today and store it
     When I set SFTP Channel connection with BATCH server
-    And I copy file "./testFiles/ispt3/sanity/watchlists_HO/newWC.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
-    And I copy file "./testFiles/ispt3/sanity/watchlists_HO/flag.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
+#    And I copy file "./testFiles/ispt3/sanity/watchlists_IMICIB/newWC" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
+    And I copy file "./testFiles/ispt3/sanity/watchlists_IMICIB/WorldCheckTF_MX.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
+    And I copy file "./testFiles/ispt3/sanity/watchlists_IMICIB/flag.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
     Then I wait to have increased number of deleted full screening signals than stored for "1800" seconds
