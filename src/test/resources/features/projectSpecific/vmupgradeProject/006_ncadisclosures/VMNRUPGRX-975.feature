@@ -1125,14 +1125,14 @@ Feature: [VMNRUPGRX-975] - Subject Section -> 2.2.7 Edit Address details
     And I execute SQL with variables and store result in "CUSTOMER_ADDRESSES_IFS_2"
       | SELECT CUSTOMER_ID  CUSTOMER_ADDRESSES_IFS_2, ADDRESS_ID, ADDRESS, ZONE, POSTAL_CODE, CITY, COUNTRY_CODE, TIME_AT_ADDRESS, VALID_FROM, VALID_TO,  ADDRESS_TYPE, POSTAL_CODE_LONG, NCA_BUILDINGNUMBERNAME, NCA_STREET, NCA_TOWNCITY, NCA_DISTRICT, NCA_COUNTY, NCA_ADDRESSCOUNTRYCODE, NCA_ADDRESSTYPE FROM CUSTOMER_ADDRESSES ORDER BY 1 FETCH FIRST ROW ONLY |
     Then I assert that "CUSTOMER_ADDRESSES_IFS_1" equals "CUSTOMER_ADDRESSES_IFS_2"
-    And I execute SQL with variables and store result in "ASSOC_INFO_ADDRESSES"
-      | DELETE FROM ASSOC_INFO_ADDRESSES WHERE ADDRESS_LINE1 = 'VMNRUPGRX-975' |
+    #And I execute SQL with variables and store result in "ASSOC_INFO_ADDRESSES"
+     # | DELETE FROM ASSOC_INFO_ADDRESSES WHERE ADDRESS_LINE1 = 'VMNRUPGRX-975' |
     And I logout
 
     Examples:
       | user         |
       | test_lpe_inv |
-      #|test_lpe_mgr    |
-      #|test_lpe_risksysmgr    |
-      #| test_lpe_supr |
-      #| test_lpe_snrinv |
+      |test_lpe_mgr    |
+      |test_lpe_risksysmgr    |
+      | test_lpe_supr |
+      | test_lpe_snrinv |
