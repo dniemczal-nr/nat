@@ -5471,4 +5471,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
         // Success
     }
+
+    @When("I click on node XPath {string}")
+    public void iClickOnNodeXPath(String xpath) throws Throwable {
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement node = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", node);
+        node.click();
+        iWaitForProcessingEnd();
+    }
 }
