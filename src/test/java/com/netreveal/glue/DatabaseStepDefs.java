@@ -619,33 +619,4 @@ public class DatabaseStepDefs {
         throw new Exception("WLM Full signal for endofday " + endOfday
                 + " was not marked as deleted within 30 minutes.");
     }
-
-    @Then("^I execute SQL with variables and store affected row count in \"([^\"]+)\"$")
-    public void executeSQLWithVariablesAndStoreResult(String key, DataTable dataTable) {
-        String query = dataTable.cell(0, 0);
-
-        // podstawianie zmiennych {variableName}
-        Pattern pattern = Pattern.compile("\\{([^}]+)\\}");
-        Matcher matcher = pattern.matcher(query);
-        StringBuilder resolvedQuery = new StringBuilder();
-        while (matcher.find()) {
-            String variableName = matcher.group(1);
-            String variableValue = ScenarioDataContainer.getInstance().getValue(variableName);
-            if (variableValue == null) variableValue = "";
-            matcher.appendReplacement(resolvedQuery, Matcher.quoteReplacement(variableValue));
-        }
-        matcher.appendTail(resolvedQuery);
-
-        int affectedRows;
-        try (Connection conn = DatabaseDataHandler.getInstance().getConnection();
-             Statement stmt = conn.createStatement()) {
-            affectedRows = stmt.executeUpdate(resolvedQuery.toString()); // wykonanie DML
-        } catch (SQLException e) {
-            throw new RuntimeException("SQL execution failed", e);
-        }
-
-        // zapisanie wyniku w kontenerze scenariusza
-        ScenarioDataContainer.getInstance().putValue(key, String.valueOf(affectedRows));
-    }
-
 }
