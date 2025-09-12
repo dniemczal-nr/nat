@@ -1,3 +1,16 @@
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -34,7 +47,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:00500000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -71,7 +99,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08000000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -108,7 +151,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09200000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -145,7 +203,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:04600000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -182,7 +255,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07100000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -219,7 +307,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09100000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -256,7 +359,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09500000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -293,7 +411,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08500000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -330,7 +463,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:04700000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -367,7 +515,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:10300000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -404,7 +567,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07200000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -441,7 +619,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:10200000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -478,7 +671,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:03200000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -515,7 +723,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07000000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -552,7 +775,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09400000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -589,7 +827,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:04300000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -626,7 +879,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:10100000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -663,7 +931,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:05400000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -700,7 +983,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07700000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -737,7 +1035,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:03600000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -774,7 +1087,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09300000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -811,7 +1139,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:00200000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -848,7 +1191,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:00400000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -885,7 +1243,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08400000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -922,7 +1295,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:03000000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -959,7 +1347,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09000000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -996,7 +1399,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:03100000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1033,7 +1451,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09600000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1070,7 +1503,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08300000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1107,7 +1555,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08100000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1144,7 +1607,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08600000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1181,7 +1659,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09900000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1218,7 +1711,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08700000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1255,7 +1763,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09800000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1292,7 +1815,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07300000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1329,7 +1867,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07900000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1366,7 +1919,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:10000000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1403,7 +1971,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:03300000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1440,7 +2023,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07500000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1477,7 +2075,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:03500000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1514,7 +2127,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:04400000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1551,7 +2179,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07800000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1588,7 +2231,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08200000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1625,7 +2283,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:05100000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1662,7 +2335,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:04100000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1699,7 +2387,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:04200000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1736,7 +2439,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:04800000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1773,7 +2491,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08800000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1810,7 +2543,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07600000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1847,7 +2595,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:03400000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1884,7 +2647,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:04300000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1921,7 +2699,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07400000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1958,7 +2751,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09700000XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -1995,7 +2803,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:00500001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2032,7 +2855,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08000001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2069,7 +2907,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09200001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2106,7 +2959,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:04600001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2143,7 +3011,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07100001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2180,7 +3063,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09100001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2217,7 +3115,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09500001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2254,7 +3167,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08500001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2291,7 +3219,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:04700001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2328,7 +3271,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:10300001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2365,7 +3323,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07200001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2402,7 +3375,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:10200001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2439,7 +3427,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:03200001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2476,7 +3479,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07000001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2513,7 +3531,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09400001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2550,7 +3583,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:04300001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2587,7 +3635,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:10100001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2624,7 +3687,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:05400001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2661,7 +3739,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07700001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2698,7 +3791,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:03600001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2735,7 +3843,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09300001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2772,7 +3895,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:00200001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2809,7 +3947,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:00400001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2846,7 +3999,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08400001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2883,7 +4051,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:03000001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2920,7 +4103,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09000001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2957,7 +4155,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:03100001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -2994,7 +4207,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09600001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3031,7 +4259,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08300001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3068,7 +4311,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08100001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3105,7 +4363,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08600001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3142,7 +4415,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09900001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3179,7 +4467,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:08700001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3216,7 +4519,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:09800001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3253,7 +4571,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07300001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3290,7 +4623,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07900001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3327,7 +4675,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:10000001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3364,7 +4727,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:03300001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3401,7 +4779,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07500001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3438,7 +4831,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:03500001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3475,7 +4883,22 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:04400001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
+<Body>
+<EimHdr xmlns="urn:norkom:xsd:EimHdr">
+<CustomeValues>
+<AssignedUnit>0306900871</AssignedUnit>
+<CutOff>27/03/2025 14:25:25</CutOff>
+<PaymentUniqueID>22381</PaymentUniqueID>
+</CustomeValues>
+<MessageValues>
+<Direction>O</Direction>
+</MessageValues>
+</EimHdr>
+<MTHdr xmlns="urn:norkom:xsd:MTHdr">
+<Content><![CDATA[
 {1:F01BCITESMMXXXX0000000000}{2:O7001234567890BCITESMMXXXX00000000001234567890N}{4:
 :27:1/1
 :40A:IRREVOCABLE
@@ -3512,4 +4935,6 @@ JOINT STOCK COMPANY ALFA-BANK
 :53A:REIMBANKBICXXX
 :57A:07800001XXXX
 :72:/BENEFRES/BENEFICIARY REQUESTS ADVISE WHEN SHIPMENT IS MADE
--}
+-}        ]]></Content>
+</MTHdr>
+</Body>
