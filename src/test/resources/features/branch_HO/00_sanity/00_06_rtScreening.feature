@@ -14,4 +14,4 @@ Feature: 00 Sanity - 06 - Realtime screening
     And I send the prepared WLM Screening message for HO
     And I save the WLM response on queue "HO" for saved customer
     And I assert that the WLM response contains "WLM-PROCESS"
-    And I assert that the WLM response contains ">HIT<"
+    And I assert that the WLM response contains "<value><![CDATA[HIT]]></value>"

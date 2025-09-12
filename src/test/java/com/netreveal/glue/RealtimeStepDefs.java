@@ -198,6 +198,7 @@ public class RealtimeStepDefs {
     @When("^I send the prepared WLM TF message for IMI CIB on queue \"(.*)\"$")
     public void iSendThePreparedWlmTFMessageForImicibOnQueue(String arg0) {
         mqHandler = new MqHandler(hostname, port, channel, queueManager, arg0, userId, userPwd);
+        message = message.replace("idplaceholder", "id" + System.currentTimeMillis());
         try {
             mqHandler.send(message);
         } catch (JMSException e) {
@@ -297,9 +298,9 @@ public class RealtimeStepDefs {
 
     @Then("^I assert the actual checks contain \"([^\"]*)\"$")
     public void iAssertTheActualChecksContain(String check) {
-        if (!checkContentActual.contains(check)) {
-            String message = "Expected check: %s\nActual check: %s\nAlert identifiers: %s".formatted(check,
-                    checkContentActual, String.join(", ", alertIdentifiers));
+        if (!checkList.contains(check)) {
+            String message = "Expected check: %s\nActual checks: %s\nAlert identifiers: %s".formatted(check,
+                    checkList, String.join(", ", alertIdentifiers));
             throw new AssertionError(message);
         }
     }
