@@ -3,7 +3,7 @@
 @VMNRUPGRX-975
 @ncadisclosures_regression
 @full_regression
-@zn_testing
+
 
 Feature: [VMNRUPGRX-975] - Subject Section -> 2.2.7 Edit Address details
 
