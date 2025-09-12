@@ -9,6 +9,16 @@ Feature: SNBV8-1731 - Display nationality of the customer in the subject details
   Background:
     Given I open NetReveal Environment
 
+  Scenario Outline: Send test messages
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Services Manager->Send Test Message"
+    Then I send "1" number of messages with name: "<message>"
+
+    Examples:
+      | user  | message                 |
+      | admin | SNBV8-1844_Customer.txt |
+
   Scenario Outline: Fields display check on GUI
     When I log into NetReveal as "<user>"
     When I am on Main Menu

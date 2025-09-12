@@ -425,8 +425,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         break;
                     case "Assigned By":
                         waits.waitForElementVisibility(assignedByField);
-                        assignedToField.clear();
-                        assignedToField.sendKeys(value);
+                        assignedByField.clear();
+                        assignedByField.sendKeys(value);
                         break;
                     case "Main Customer Id":
                         waits.waitForElementVisibility(linkedSubjectRefIdInput);

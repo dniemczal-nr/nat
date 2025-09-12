@@ -35,6 +35,7 @@ Feature: SNBV8-1716 - Display exclusion details for a user when closing and addi
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Clear"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I scroll to element with id: "outerSectionSNB_WLM_AlertsSearchResults"
     And I select the first available alert on All Alerts Page
@@ -53,6 +54,7 @@ Feature: SNBV8-1716 - Display exclusion details for a user when closing and addi
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Clear"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I scroll to element with id: "outerSectionSNB_WLM_AlertsSearchResults"
     And I select the first available alert on All Alerts Page
@@ -67,6 +69,7 @@ Feature: SNBV8-1716 - Display exclusion details for a user when closing and addi
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Clear"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I scroll to element with id: "outerSectionSNB_WLM_AlertsSearchResults"
     And I select the first available alert on All Alerts Page
@@ -113,6 +116,7 @@ Feature: SNBV8-1716 - Display exclusion details for a user when closing and addi
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Clear"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I scroll to element with id: "outerSectionSNB_WLM_AlertsSearchResults"
     And I select the first available alert on All Alerts Page
@@ -131,6 +135,7 @@ Feature: SNBV8-1716 - Display exclusion details for a user when closing and addi
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Clear"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I scroll to element with id: "outerSectionSNB_WLM_AlertsSearchResults"
     And I select the first available alert on All Alerts Page
@@ -145,6 +150,7 @@ Feature: SNBV8-1716 - Display exclusion details for a user when closing and addi
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Clear"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I scroll to element with id: "outerSectionSNB_WLM_AlertsSearchResults"
     And I select the first available alert on All Alerts Page
