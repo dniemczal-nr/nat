@@ -347,12 +347,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I hove over Key Actions button$")
-    public void iClickKeyActionsButton() {
+    public void iClickKeyActionsButton() throws Throwable {
         String xpath = utils.getLocatorPropValue("XPATH_KEY_ACTION_BUTTON");
         waits.waitForElementVisibility(By.xpath(xpath));
         WebElement element = driver.findElement(By.xpath(xpath));
         Actions action = new Actions(driver);
         action.moveToElement(element).pause(3000).perform();
+        iWaitHereForSeconds("1");
     }
 
     @When("^I run action: \"([^\"]*)\"$")

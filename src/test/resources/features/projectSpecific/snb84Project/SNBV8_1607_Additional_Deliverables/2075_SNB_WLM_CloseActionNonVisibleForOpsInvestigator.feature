@@ -98,11 +98,12 @@ Feature: SNBV8-2075 - Non-accessible Close workflow actions should not be visibl
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Clear"
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                 |
       | Type/Sub-Type   | <domain>              |
       | Date From       | 01/05/2025            |
-      | Assigned to     | SNB Sanctions Invest* |
+      | Assigned To     | SNB Sanctions Invest% |
       | Active/Inactive | Active                |
       | Status          | New                   |
     And I wait here for: "1" seconds
