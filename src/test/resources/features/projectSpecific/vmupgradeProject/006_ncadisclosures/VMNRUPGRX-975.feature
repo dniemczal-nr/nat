@@ -437,7 +437,7 @@ Feature: [VMNRUPGRX-975] - Subject Section -> 2.2.7 Edit Address details
     Then I should see message: "CFG-10059 - There were validation errors, see below. CFG-10021 - Building Number or Name is mandatory. CFG-10021 - Street is mandatory. CFG-10021 - Post Code is mandatory."
     And I click button with label: "Cancel"
     Then I click on element with XPath: "//a[normalize-space()='Addresses ***VALIDATE***']"
-    And I click on element with XPath: "//a[normalize-space()='VMNRUPGRX-975 AF ***VALIDATE***']"
+    And I click on element with XPath: "//a[normalize-space()='VMNRUPGRX-975 New York pAF ***VALIDATE***']"
     And I click element by id: "DISC_step2_EditAddressDetails__CURRENT_ADDRESS"
     And I see following values in dropdown field
       | VALUE | DROPDOWN FIELD NAME |
