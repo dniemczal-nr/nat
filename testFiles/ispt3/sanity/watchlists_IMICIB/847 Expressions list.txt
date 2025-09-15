@@ -22,3 +22,4 @@ ID|NAME|DESCRIPTION
 21|creditor_LEI847|
 22|ultimatedebtor_LEI847|
 23|ultimatecreditor_LEI847|
+24|Min3 Char847|
