@@ -40,9 +40,26 @@ public class FintracStrHomePage extends CommonNetRevealPage<FintracStrHomePage> 
         }
     }
 
-    public void clickEditDisclosureButtonRelatedToCaseId(String caseId) {
+    public boolean clickEditDisclosureButtonRelatedToCaseId(String caseId) throws InterruptedException {
         String xpath = String.format("//span[contains(text(), '%s')]//ancestor::td[contains(@class, 'CaseId')]"
                 + "//following-sibling::td[contains(@class, 'EditAction')]//a", caseId);
-        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
+        //waits.waitForElementVisibility(endOfAssoPartyTable);
+
+        boolean isNextPagePresent = utils.isElementPresent(
+                driver.findElement(By.xpath("//a[@title='Go To Next Page']")));
+        while (isNextPagePresent) {
+            if (utils.isElementPresent(By.xpath(xpath))) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
+                return true;
+            }
+            driver.findElement(By.xpath("//a[@title='Go To Next Page']")).click();
+            waits.waitForSeconds("2");
+
+            isNextPagePresent = utils.isElementPresent(
+                    driver.findElement(By.xpath("//a[@title='Go To Next Page']")));
+        }
+
+        return utils.isElementPresent(By.xpath(xpath));
+        //waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
     }
 }

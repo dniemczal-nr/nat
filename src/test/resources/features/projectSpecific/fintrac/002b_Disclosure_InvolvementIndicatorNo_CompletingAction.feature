@@ -2,6 +2,7 @@
 
 @FintracDisclosure
 @Disclosure_Transaction_CompletingAction
+@Disclosure_Transaction_No
 
 Feature: Validation of Transaction for Disclosure - Completing Action
 
@@ -18,6 +19,7 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     # Searching Disclosure
     And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
+    #C2508543940
     And I click on edit disclosure action button related to case id: "C250701949" on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
@@ -52,19 +54,38 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I store value in text field with name: "VC_CURRENCY_TXN_ID" in scenarioContainer on Disclosure Details Page
     And I store value selected in dropdown with name: "ACCOUNT_STATUS" in scenarioContainer on Disclosure Details Page
     And I store value in text field with name: "BRANCH_NUM" in scenarioContainer on Disclosure Details Page
-    And I store value in text field with name: "SENDING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
-    And I store value in text field with name: "RECEIVING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
-      # Selecting testing data
-    And I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
+       # TODO: No value, check after it's populated
+    #And I store value in text field with name: "SENDING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
+    #And I store value in text field with name: "RECEIVING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "DSTRWRN1080 - To validate the action, all Involvement/Account Holder must be validated"
+     # Adding Involvement/Account Holder
+    When I click button with label: "Add New Involvement/Account"
+      # Source of Funds popup
+        # First column
+    And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
+    And I enter value: "Test" to text field: "SRC_GIVEN_NAME"
+    And I enter value: "12345" to text field: "ACCOUNT_NUM"
+       # Second column
+    And I select value: "Business" from dropdown list with name: "ACCOUNT_TYPE"
+    And I enter value: "Auto" to text field: "SURNAME"
+    And I enter value: "12345" to text field: "IDENTITY_NUM"
+      # Third column
+    And I enter value: "12345" to text field: "POLICY_NUM"
+    And I click button with label: "Save"
+    # Validation if source of funds were added correctly
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I see value: "Account Holder" in field: "cell_DSTR_Account_Holder_CompleteAct"
+       # Selecting testing data
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
     And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
     And I click button with label: "Validate and Save"
+    # TODO: To ask Fintrac: Shouldn't be Workflow completed message here?
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout
-
 
   Scenario Outline: Testcases, which require only Source Info Obtained value set to 'No' to be successful
     # Action
@@ -267,9 +288,12 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I set previous stored value from scenarioContainer in textfield with name: "VC_CURRENCY_TXN_ID" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_STATUS" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in textfield with name: "BRANCH_NUM" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in textfield with name: "SENDING_VC_ADDRESS" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in textfield with name: "RECEIVING_VC_ADDRESS" on Disclosure Details Page
-    # Confirming
-    And I click button with label: "Validate and Save"
+     # TODO: No value, check after it's populated
+    #And I set previous stored value from scenarioContainer in textfield with name: "SENDING_VC_ADDRESS" on Disclosure Details Page
+    #And I set previous stored value from scenarioContainer in textfield with name: "RECEIVING_VC_ADDRESS" on Disclosure Details Page
+    # Removing Involvements/Account Holders
+    When I click delete first account holder icon button on Disclosure Details Page
+    And I click button with label: "YES" in popup section
     Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I assert that section "Involvement/Account Holder" is empty on Disclosure Details Page
     And I logout

@@ -2,6 +2,7 @@
 
 @FintracDisclosure
 @Disclosure_Transaction_CompletingAction
+@Disclosure_Transaction_Yes
 
 Feature: Validation of Transaction for Disclosure - Completing Action
 
@@ -18,7 +19,8 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     # Searching Disclosure
     And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to case id: "C250863939" on Fintrac STR Home Page
+    #C250863939
+    And I click on edit disclosure action button related to case id: "C2509903943" on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
     # Edit Transaction
@@ -52,13 +54,13 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I store value in text field with name: "VC_CURRENCY_TXN_ID" in scenarioContainer on Disclosure Details Page
     And I store value selected in dropdown with name: "ACCOUNT_STATUS" in scenarioContainer on Disclosure Details Page
     And I store value in text field with name: "BRANCH_NUM" in scenarioContainer on Disclosure Details Page
-    And I store value in text field with name: "SENDING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
-    And I store value in text field with name: "RECEIVING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
+      # TODO: No value, check after it's populated
+    #And I store value in text field with name: "SENDING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
+    #And I store value in text field with name: "RECEIVING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
       # Selecting testing data
     And I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
     And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
     And I click button with label: "Validate and Save"
@@ -268,8 +270,9 @@ Feature: Validation of Transaction for Disclosure - Completing Action
     And I set previous stored value from scenarioContainer in textfield with name: "VC_CURRENCY_TXN_ID" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_STATUS" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in textfield with name: "BRANCH_NUM" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in textfield with name: "SENDING_VC_ADDRESS" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in textfield with name: "RECEIVING_VC_ADDRESS" on Disclosure Details Page
+      # TODO: No value, check after it's populated
+    #And I set previous stored value from scenarioContainer in textfield with name: "SENDING_VC_ADDRESS" on Disclosure Details Page
+    #And I set previous stored value from scenarioContainer in textfield with name: "RECEIVING_VC_ADDRESS" on Disclosure Details Page
     # Confirming
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
