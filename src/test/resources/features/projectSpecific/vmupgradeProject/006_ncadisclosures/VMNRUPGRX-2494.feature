@@ -32,7 +32,7 @@ Feature: [VMNRUPGRX-2494] - Group Work -> All Disclosure -> Enter the Subject I'
     And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnEntities3"
     And I click element by id: "EIM_CaseEntitiesAccountstab"
     And I click button with label: "Link an account to the Case"
-    And I enter value: "CUST_20170306_001_REF" to text field with Id: "VMEIM__SearchAccount_Search__VMEIM__SearchAccount_CustomerId"
+    And I enter value: "ACC_20170306_001_NAME" to text field with Id: "VMEIM__SearchAccount_Search__VMEIM__SearchAccount_AccountName"
     And I click button with label: "Search"
     And I click button with label: "Select Account: Select:ACC_20170306_001_REF"
     And I click element by id: "EIM_EntityCaseTransactionstab"
