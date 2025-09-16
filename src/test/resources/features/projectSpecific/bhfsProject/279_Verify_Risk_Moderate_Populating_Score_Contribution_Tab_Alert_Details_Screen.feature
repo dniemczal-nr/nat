@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_279_Verify_Risk_Moderate_Populating_Score_Contribution_Tab_Alert_Details_Screen"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @PRO_279_Verify_Risk_Moderate_Populating_Score_Contribution_Tab_Alert_Details_Screen
