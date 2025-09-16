@@ -1,5 +1,7 @@
 package com.netreveal.glue;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
