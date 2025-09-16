@@ -23,7 +23,6 @@ Feature: SSSMP1VUIO-1963-Testing junction routing for GT Message and SWIFT MT me
       | Date From       | 01/05/2009          |
       | Alert ID        | %W%                 |
       | Data Source     | GenericTransaction  |
-
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "1" seconds
@@ -51,10 +50,8 @@ Feature: SSSMP1VUIO-1963-Testing junction routing for GT Message and SWIFT MT me
       | Parsed Fields:              |
 
     Examples:
-
       | users | TypeSubType        |
       | admin | AML                |
-
 
   Scenario Outline: SNB 2: Ensure that CompleteGTMessage and Parsed Fields sections are visible for a GenericTransaction alert (default route)
     When I log into NetReveal as "<users>"
@@ -66,7 +63,6 @@ Feature: SSSMP1VUIO-1963-Testing junction routing for GT Message and SWIFT MT me
       | Date From       | 01/05/2009          |
       | Alert ID        | %W%                 |
       | Data Source     | SWIFT               |
-
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "1" seconds
@@ -94,6 +90,5 @@ Feature: SSSMP1VUIO-1963-Testing junction routing for GT Message and SWIFT MT me
       | Parsed Fields:              |
 
     Examples:
-
       | users | TypeSubType        |
       | admin | AML                |
