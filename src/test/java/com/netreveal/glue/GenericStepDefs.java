@@ -260,6 +260,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitHereForSeconds("1");
     }
 
+    @When("^I click element by partial id: \"([^\"]*)\"$")
+    public void iClickElementByPartialId(String partialId) throws Throwable {
+        By selector = By.cssSelector("[id*='" + partialId + "']");
+        waits.waitForElementVisibility(selector);
+        driver.findElement(selector).click();
+        iWaitForProcessingEnd();
+        iWaitHereForSeconds("1");
+    }
+
     @When("^I click on link with text: \"([^\"]*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
         waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
