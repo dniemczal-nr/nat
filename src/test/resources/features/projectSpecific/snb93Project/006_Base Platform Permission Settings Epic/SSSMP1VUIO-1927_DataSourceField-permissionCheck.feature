@@ -46,7 +46,7 @@ Scenario Outline: Test for AML, PO, SSU and Compliance users
     | Alert ID    | <alerts>     |
     | Data Source | <DataSource> |
   And I filter results by "Data source" column with "<DataSource>" value
-  And I see any value in field: "AT_DATASOURCE_ID" in row: "1" in section: "SNB_WLM_MyAlertsSearchResults_interactiveListTable"
+  Then I see any value in field: "AT_DATASOURCE_ID" in row: "1" in section: "SNB_WLM_MyAlertsSearchResults_interactiveListTable"
 
   Examples:
     | alerts | users                    | DataSource | Group                                 | AssignTo                |
@@ -58,8 +58,6 @@ Scenario Outline: Test for AML, PO, SSU and Compliance users
     | W%     | ssu_supervisor           | SarieMX    | SSU Supervisor Group                  | ssu_supervisor          |
     | W%     | compliance_investigator  | SarieMX    | Compliance Investigator Group         | compliance_investigator |
     | W%     | compliance_supervisor    | SarieMX    | Compliance Supervisor Group           | compliance_supervisor   |
-
-
 
 
   Scenario: Test for Query Team User
@@ -77,4 +75,4 @@ Scenario Outline: Test for AML, PO, SSU and Compliance users
       | Data Source     | SarieMX      |
 #Steps below are checking if Interactive Filtering works for this field and if there is a value visible
     And I filter results by "Data source" column with "SarieMX" value
-    And I see any value in field: "AT_DATASOURCE_ID" in row: "1" in section: "SNB_WLM_Query_AlertsSearchResults_interactiveListTable_wrapper"
+    Then I see any value in field: "AT_DATASOURCE_ID" in row: "1" in section: "SNB_WLM_Query_AlertsSearchResults_interactiveListTable_wrapper"
