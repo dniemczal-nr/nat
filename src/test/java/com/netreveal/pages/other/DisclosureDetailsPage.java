@@ -48,6 +48,9 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     @FindBy(xpath = "(//td[contains(@class, 'Start_action_Delete')]//a)[1]")
     private WebElement deleteAccountHolderIconBtn;
 
+    @FindBy(xpath = "(//td[contains(@class, 'Edit_StartAction')]//a)[1]")
+    private WebElement editAccountHolderIconBtn;
+
     public void getDisclosureId() {
         String disclosureIdStr = disclosureId.getText().split(": ")[1];
         scenarioDataContainer.putValue("disclosureId", disclosureIdStr);
@@ -59,6 +62,10 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
 
     public void clickDeleteAccountHolderIconBtn() {
         waits.waitForElementToBeClickableAndClick(deleteAccountHolderIconBtn);
+    }
+
+    public void clickEditAccountHolderIconBtn() {
+        waits.waitForElementToBeClickableAndClick(editAccountHolderIconBtn);
     }
 
     public boolean isNoRowsFoundTextInTabWithNamePresent(String tabName) throws InterruptedException {

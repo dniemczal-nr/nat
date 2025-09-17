@@ -10,6 +10,7 @@ Feature: Checking AutoPopulate Button
     Given I open NetReveal Environment
 
   @Prerequirement_CreateDisclosureWithTransactions
+    @test2
   Scenario Outline: Create case for NCA Disclosures and linking customer
     When I log into NetReveal as "<user>"
     And I am on Main Menu

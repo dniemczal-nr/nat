@@ -65,6 +65,13 @@ public class GroupWorkStepDefs {
         fintracStrHomePage.clickEditDisclosureButtonRelatedToCaseId(caseId);
     }
 
+    @When("I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page")
+    public void iClickOnEditDisclosureActionButtonRelatedToRememberedCaseIdOnFintracStrHomePage()
+            throws InterruptedException {
+        fintracStrHomePage = FintracStrHomePage.initFintracStrHomePage();
+        fintracStrHomePage.clickEditDisclosureButtonRelatedToRememberedCaseId();
+    }
+
     @When("^I click on first edit starting action for transaction on Disclosure Details Page$")
     public void iClickOnFirstEditStartingActionForTransactionOnDisclosureDetailsPage() {
         disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
@@ -75,6 +82,12 @@ public class GroupWorkStepDefs {
     public void iClickDeleteFirstAccountHolderIconButtonOnDisclosureDetailsPage() {
         disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
         disclosureDetailsPage.clickDeleteAccountHolderIconBtn();
+    }
+
+    @When("^I click edit first account holder icon button on Disclosure Details Page$")
+    public void iClickEditFirstAccountHolderIconButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickEditAccountHolderIconBtn();
     }
 
     @Then("I assert that there is error message {string} for field: {string} on Disclosure Details Page")
