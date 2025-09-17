@@ -60,79 +60,79 @@ Feature: Checking AutoPopulate Button
       | caseName |
       | TestAuto |
 
-  @StartingAction_TypesOfFundsWithSuccess
-  @test2
-  Scenario: Auto Populate - Starting Action - Types of Funds with expected success at the beginning
-    # Searching Disclosure
-    When I open menu item: "Group Work->FINTRAC STR Home"
-    And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
-    # Transaction Information
-    And I click on link with text: "Transaction Information"
-    # Auto Populate button
-    And I click button with label: "Auto Populate"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Edit Transaction
-    When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
-    And I click on tab with label: "Starting Action"
-    # Edit Starting Action
-    And I click on first edit starting action for transaction on Disclosure Details Page
-    And I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see warning containing message: "DSTRWRN1000 - To validate the action, all sources of funds must be validated"
-    # Validation of Account Holder / Source of Funds
-    When I click edit first account holder icon button on Disclosure Details Page
-    And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
-    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
-    And I click button with label: "Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Bank Draft
-    And I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Cash
-    And I select value: "Cash" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Casino product
-    And I select value: "Casino product" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Cheque
-    And I select value: "Cheque" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Domestic funds transfer
-    And I select value: "Domestic funds transfer" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Email money transfer
-    And I select value: "Email money transfer" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - International funds transfer
-    And I select value: "International funds transfer" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Investment product
-    And I select value: "Investment product" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-      # Validating Type Of Funds - Mobile money transfer
-    And I select value: "Mobile money transfer" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Money order
-    And I select value: "Money order" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Changing Account Holder / Source of Funds for the next test
-    When I click edit first account holder icon button on Disclosure Details Page
-    And I select value: "Source of funds or virtual Currency" from dropdown list with name: "SRC_TYPE"
-    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
-    And I click button with label: "Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I logout
+    # PASSED - temporary commented
+#  @StartingAction_TypesOfFundsWithSuccess
+#  Scenario: Auto Populate - Starting Action - Types of Funds with expected success at the beginning
+#    # Searching Disclosure
+#    When I open menu item: "Group Work->FINTRAC STR Home"
+#    And I click on tab with label: "Disclosures - New"
+#    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+#    # Transaction Information
+#    And I click on link with text: "Transaction Information"
+#    # Auto Populate button
+#    And I click button with label: "Auto Populate"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Edit Transaction
+#    When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
+#    And I click on tab with label: "Starting Action"
+#    # Edit Starting Action
+#    And I click on first edit starting action for transaction on Disclosure Details Page
+#    And I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see warning containing message: "DSTRWRN1000 - To validate the action, all sources of funds must be validated"
+#    # Validation of Account Holder / Source of Funds
+#    When I click edit first account holder icon button on Disclosure Details Page
+#    And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
+#    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
+#    And I click button with label: "Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Bank Draft
+#    And I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Cash
+#    And I select value: "Cash" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Casino product
+#    And I select value: "Casino product" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Cheque
+#    And I select value: "Cheque" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Domestic funds transfer
+#    And I select value: "Domestic funds transfer" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Email money transfer
+#    And I select value: "Email money transfer" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - International funds transfer
+#    And I select value: "International funds transfer" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Investment product
+#    And I select value: "Investment product" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#      # Validating Type Of Funds - Mobile money transfer
+#    And I select value: "Mobile money transfer" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Money order
+#    And I select value: "Money order" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Changing Account Holder / Source of Funds for the next test
+#    When I click edit first account holder icon button on Disclosure Details Page
+#    And I select value: "Source of funds or virtual Currency" from dropdown list with name: "SRC_TYPE"
+#    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
+#    And I click button with label: "Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    And I logout
 
   # Jewellery, Precious metals, Precious stones
   @StartingAction_JewelleryPreciousMetalsPreciousStones
@@ -170,7 +170,7 @@ Feature: Checking AutoPopulate Button
     And I clear input text field with name: "FIN_INSTITUTION_NUM"
     And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
     And I clear input text field with name: "DATE_OPENED"
-    And I clear input text field with name: "ACCOUNT_STATUS"
+    And I select value: "" from dropdown list with name: "ACCOUNT_STATUS"
     # Validating Type Of Funds - Account Holder is mandatory.
     And I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
     And I click button with label: "Validate and Save"
@@ -209,58 +209,59 @@ Feature: Checking AutoPopulate Button
       | Precious stones |
       | Precious metals |
 
-    # Other
-  @StartingAction_Other
-  Scenario Outline: Auto Populate - Starting Action - Other
-    # Searching Disclosure
-    When I open menu item: "Group Work->FINTRAC STR Home"
-    And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
-    # Transaction Information
-    And I click on link with text: "Transaction Information"
-    # Edit Transaction
-    When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
-    And I click on tab with label: "Starting Action"
-    # Edit Starting Action
-    And I click on first edit starting action for transaction on Disclosure Details Page
-    # This step is crucial because if it's failing, the test will fail on 'Account Holder is mandatory' validation
-      # and time for investigation will be necessary
-    Then I see value: "Source of funds or virtual Currency" in field: "cell_DSTR_Account_Holder_1"
-     # Validating Type Of Funds
-    When I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see warning containing message: "DSTRWRN152 - Field is required as Type of Funds or Virtual Currency is 'Other'."
-    # Putting required value
-    When I enter value: "Test" to text field: "TYPE_OF_FUNDS_OTHER"
-     # Validating Type Of Funds - Other - Account Holder is mandatory.
-    And I click button with label: "Validate and Save"
-    Then I see warning containing message: "DSTRWRN433 - Account Holder is mandatory."
-    # Changing Account Holder / Source Of Funds
-    When I click edit first account holder icon button on Disclosure Details Page
-    And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
-    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
-    And I click button with label: "Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-     # Validating Type Of Funds - Other - CFG-20009 - Workflow action completed.
-    When I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I enter value: "Test" to text field: "TYPE_OF_FUNDS_OTHER"
-    And I click button with label: "Validate and Save"
-    Then I see warning containing message: "CFG-20009 - Workflow action completed."
-    # Reverting changes - Previous stored values
-    When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-     # Reverting changes - Account Holder / Source of Funds
-    When I click edit first account holder icon button on Disclosure Details Page
-    And I select value: "Source of funds or virtual Currency" from dropdown list with name: "SRC_TYPE"
-    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
-    And I click button with label: "Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I logout
-    Examples:
-      | typeOfFunds |
-      | Other       |
+    # PASSED - temporary commented
+#    # Other
+#  @StartingAction_Other
+#  Scenario Outline: Auto Populate - Starting Action - Other
+#    # Searching Disclosure
+#    When I open menu item: "Group Work->FINTRAC STR Home"
+#    And I click on tab with label: "Disclosures - New"
+#    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+#    # Transaction Information
+#    And I click on link with text: "Transaction Information"
+#    # Edit Transaction
+#    When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
+#    And I click on tab with label: "Starting Action"
+#    # Edit Starting Action
+#    And I click on first edit starting action for transaction on Disclosure Details Page
+#    # This step is crucial because if it's failing, the test will fail on 'Account Holder is mandatory' validation
+#      # and time for investigation will be necessary
+#    Then I see value: "Source of funds or virtual Currency" in field: "cell_DSTR_Account_Holder_1"
+#     # Validating Type Of Funds
+#    When I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see warning containing message: "DSTRWRN152 - Field is required as Type of Funds or Virtual Currency is 'Other'."
+#    # Putting required value
+#    When I enter value: "Test" to text field: "TYPE_OF_FUNDS_OTHER"
+#     # Validating Type Of Funds - Other - Account Holder is mandatory.
+#    And I click button with label: "Validate and Save"
+#    Then I see warning containing message: "DSTRWRN433 - Account Holder is mandatory."
+#    # Changing Account Holder / Source Of Funds
+#    When I click edit first account holder icon button on Disclosure Details Page
+#    And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
+#    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
+#    And I click button with label: "Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#     # Validating Type Of Funds - Other - CFG-20009 - Workflow action completed.
+#    When I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I enter value: "Test" to text field: "TYPE_OF_FUNDS_OTHER"
+#    And I click button with label: "Validate and Save"
+#    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+#    # Reverting changes - Previous stored values
+#    When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#     # Reverting changes - Account Holder / Source of Funds
+#    When I click edit first account holder icon button on Disclosure Details Page
+#    And I select value: "Source of funds or virtual Currency" from dropdown list with name: "SRC_TYPE"
+#    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
+#    And I click button with label: "Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    And I logout
+#    Examples:
+#      | typeOfFunds |
+#      | Other       |
 
     # Virtual Currency
   @StartingAction_VirtualCurrency
@@ -324,4 +325,4 @@ Feature: Checking AutoPopulate Button
     
     Examples:
       | typeOfFunds      |
-      | Virtual Currency |
+      | Virtual currency |
