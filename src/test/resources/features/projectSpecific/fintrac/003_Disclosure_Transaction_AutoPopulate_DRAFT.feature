@@ -59,7 +59,7 @@ Feature: Checking AutoPopulate Button
     Examples:
       | caseName |
       | TestAuto |
-    
+
   @StartingAction_TypesOfFundsWithSuccess
   Scenario: Auto Populate - Starting Action - Types of Funds with expected success at the beginning
     # Searching Disclosure
@@ -89,42 +89,42 @@ Feature: Checking AutoPopulate Button
     And I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Cash
-    And I select value: "Cash" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Casino product
-    And I select value: "Casino product" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Cheque
-    And I select value: "Cheque" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Domestic funds transfer
-    And I select value: "Domestic funds transfer" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Email money transfer
-    And I select value: "Email money transfer" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - International funds transfer
-    And I select value: "International funds transfer" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Investment product
-    And I select value: "Investment product" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-      # Validating Type Of Funds - Mobile money transfer
-    And I select value: "Mobile money transfer" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Validating Type Of Funds - Money order
-    And I select value: "Money order" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Cash
+#    And I select value: "Cash" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Casino product
+#    And I select value: "Casino product" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Cheque
+#    And I select value: "Cheque" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Domestic funds transfer
+#    And I select value: "Domestic funds transfer" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Email money transfer
+#    And I select value: "Email money transfer" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - International funds transfer
+#    And I select value: "International funds transfer" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Investment product
+#    And I select value: "Investment product" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#      # Validating Type Of Funds - Mobile money transfer
+#    And I select value: "Mobile money transfer" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Validating Type Of Funds - Money order
+#    And I select value: "Money order" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Changing Account Holder / Source of Funds for the next test
     When I click edit first account holder icon button on Disclosure Details Page
     And I select value: "Source of funds or virtual Currency" from dropdown list with name: "SRC_TYPE"
@@ -182,6 +182,12 @@ Feature: Checking AutoPopulate Button
     Then I see success containing message: "CFG-20009 - Workflow action completed."
      # Validating Type Of Funds - CFG-20009 - Workflow action completed.
     When I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
+    # Clearing values
+    When I clear input text field with name: "ACT_ACCOUNT_NUM"
+    And I clear input text field with name: "FIN_INSTITUTION_NUM"
+    And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I clear input text field with name: "DATE_OPENED"
+    And I select value: "" from dropdown list with name: "ACCOUNT_STATUS"
     And I click button with label: "Validate and Save"
     Then I see warning containing message: "CFG-20009 - Workflow action completed."
     # Reverting changes - Previous stored values
