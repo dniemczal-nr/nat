@@ -67,19 +67,21 @@ public class FintracStrHomePage extends CommonNetRevealPage<FintracStrHomePage> 
                 + "//following-sibling::td[contains(@class, 'EditAction')]//a", scenarioDataContainer
                 .getValue("caseId"));
 
-        boolean isNextPagePresent = utils.isElementPresent(
-                driver.findElement(By.xpath("//a[@title='Go To Next Page']")));
-        while (isNextPagePresent) {
+        By nextPageButton = By.xpath("//a[@title='Go To Next Page']");
+
+        while (utils.isElementPresent(nextPageButton)) {
             if (utils.isElementPresent(By.xpath(xpath))) {
                 waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
                 return true;
             }
             driver.findElement(By.xpath("//a[@title='Go To Next Page']")).click();
             waits.waitForSeconds("2");
-
-            isNextPagePresent = utils.isElementPresent(
-                    driver.findElement(By.xpath("//a[@title='Go To Next Page']")));
         }
-        return utils.isElementPresent(By.xpath(xpath));
+        // Check last page (after "next" button is gone)
+        if (utils.isElementPresent(By.xpath(xpath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
+            return true;
+        }
+        return false; // Not found anywhere
     }
 }

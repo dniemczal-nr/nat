@@ -12,6 +12,7 @@ Feature: Checking AutoPopulate Button
     And I am on Main Menu
 
   @Prerequirement_CreateDisclosureWithTransactions
+    @test2
   Scenario Outline: Create case and disclosure with linked transaction
     # Creating case
     When I open menu item: "My Work->My Cases->Create Case"
@@ -60,6 +61,7 @@ Feature: Checking AutoPopulate Button
       | TestAuto |
 
   @StartingAction_TypesOfFundsWithSuccess
+  @test2
   Scenario: Auto Populate - Starting Action - Types of Funds with expected success at the beginning
     # Searching Disclosure
     When I open menu item: "Group Work->FINTRAC STR Home"
