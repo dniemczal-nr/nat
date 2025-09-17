@@ -81,6 +81,7 @@ Feature: Checking AutoPopulate Button
     Then I see warning containing message: "DSTRWRN1000 - To validate the action, all sources of funds must be validated"
     # Validation of Account Holder / Source of Funds
     When I click edit first account holder icon button on Disclosure Details Page
+    And I wait here for: "2" seconds
     And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
     And I select first value from dropdown list with name: "ACCOUNT_TYPE"
     And I click button with label: "Save"
@@ -127,6 +128,7 @@ Feature: Checking AutoPopulate Button
 #    Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Changing Account Holder / Source of Funds for the next test
     When I click edit first account holder icon button on Disclosure Details Page
+    And I wait here for: "2" seconds
     And I select value: "Source of funds or virtual Currency" from dropdown list with name: "SRC_TYPE"
     And I select first value from dropdown list with name: "ACCOUNT_TYPE"
     And I click button with label: "Save"
@@ -176,6 +178,7 @@ Feature: Checking AutoPopulate Button
     Then I see warning containing message: "DSTRWRN433 - Account Holder is mandatory."
     # Changing Account Holder / Source Of Funds
     When I click edit first account holder icon button on Disclosure Details Page
+    And I wait here for: "2" seconds
     And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
     And I select first value from dropdown list with name: "ACCOUNT_TYPE"
     And I click button with label: "Save"
@@ -202,6 +205,7 @@ Feature: Checking AutoPopulate Button
      # Reverting changes - Account Holder / Source of Funds
     When I click edit first account holder icon button on Disclosure Details Page
     And I select value: "Source of funds or virtual Currency" from dropdown list with name: "SRC_TYPE"
+    And I wait here for: "2" seconds
     And I select first value from dropdown list with name: "ACCOUNT_TYPE"
     And I click button with label: "Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
@@ -307,6 +311,7 @@ Feature: Checking AutoPopulate Button
     Then I see warning containing message: "DSTRWRN433 - Account Holder is mandatory."
     # Changing Account Holder / Source Of Funds
     When I click edit first account holder icon button on Disclosure Details Page
+    And I wait here for: "2" seconds
     And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
     And I select first value from dropdown list with name: "ACCOUNT_TYPE"
     And I click button with label: "Save"
@@ -322,6 +327,7 @@ Feature: Checking AutoPopulate Button
     Then I see success containing message: "CFG-20009 - Workflow action completed."
      # Reverting changes - Account Holder / Source of Funds
     When I click edit first account holder icon button on Disclosure Details Page
+    And I wait here for: "2" seconds
     And I select value: "Source of funds or virtual Currency" from dropdown list with name: "SRC_TYPE"
     And I select first value from dropdown list with name: "ACCOUNT_TYPE"
     And I click button with label: "Save"
