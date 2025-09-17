@@ -1139,6 +1139,7 @@ public class GroupWorkStepDefs {
 
     @When("^I am searching for an alert with a remembered id on All Alerts Page$")
     public void iAmSearchingForAnAlertWithARememberedIdOnAllAlertsPage() {
+        allAlertsPage.clickClearButtonToClearSearchCriteria();
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillAlertIdFieldWithRememberedValue();
         allAlertsPage.clickSearch();
