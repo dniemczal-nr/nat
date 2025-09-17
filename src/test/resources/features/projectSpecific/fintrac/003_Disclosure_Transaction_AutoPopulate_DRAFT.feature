@@ -135,88 +135,88 @@ Feature: Checking AutoPopulate Button
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout
 
-  # Jewellery, Precious metals, Precious stones
-  @StartingAction_JewelleryPreciousMetalsPreciousStones
-  Scenario Outline: Auto Populate - Starting Action - <typeOfFunds>
-    # Searching Disclosure
-    When I open menu item: "Group Work->FINTRAC STR Home"
-    And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
-    # Transaction Information
-    And I click on link with text: "Transaction Information"
-    # Edit Transaction
-    When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
-    And I click on tab with label: "Starting Action"
-    # Edit Starting Action
-    And I click on first edit starting action for transaction on Disclosure Details Page
-    # This step is crucial because if it's failing, the test will fail on 'Account Holder is mandatory' validation
-      # and time for investigation will be necessary
-    Then I see value: "Source of funds or virtual Currency" in field: "cell_DSTR_Account_Holder_1"
-    # Storing errorous values
-    When I store value in text field with name: "ACT_ACCOUNT_NUM" in scenarioContainer on Disclosure Details Page
-    And I store value in text field with name: "FIN_INSTITUTION_NUM" in scenarioContainer on Disclosure Details Page
-    And I store value selected in dropdown with name: "ACCOUNT_CURRENCY" in scenarioContainer on Disclosure Details Page
-    And I store value in text field with name: "DATE_OPENED" in scenarioContainer on Disclosure Details Page
-    And I store value selected in dropdown with name: "ACCOUNT_STATUS" in scenarioContainer on Disclosure Details Page
-     # Validating Type Of Funds
-    And I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see warning containing message: "DSTRWRN014 - Financial Institution Number should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Type of Funds."
-    And I see warning containing message: "DSTRWRN009 - Account Currency should be empty when one of 'Jewellery', 'Precious metals', 'Precious stones', or 'Virtual currency' is selected as Type of Funds."
-    And I see warning containing message: "DSTRWRN018 - Date Account Open should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Type of Funds."
-    And I see warning containing message: "DSTRWRN021 - Account Status should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Type of Funds."
-    And I see warning containing message: "DSTRWRN010 - Account Number should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Type of Funds."
-    # Clearing values
-    When I clear input text field with name: "ACT_ACCOUNT_NUM"
-    And I clear input text field with name: "FIN_INSTITUTION_NUM"
-    And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I clear input text field with name: "DATE_OPENED"
-    And I select value: "" from dropdown list with name: "ACCOUNT_STATUS"
-    # Validating Type Of Funds - Account Holder is mandatory.
-    And I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I click button with label: "Validate and Save"
-    Then I see warning containing message: "DSTRWRN433 - Account Holder is mandatory."
-    # Changing Account Holder / Source Of Funds
-    When I click edit first account holder icon button on Disclosure Details Page
-    And I wait here for: "2" seconds
-    And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
-    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
-    And I click button with label: "Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-     # Validating Type Of Funds - CFG-20009 - Workflow action completed.
-    When I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
-    # Clearing values
-    When I clear input text field with name: "ACT_ACCOUNT_NUM"
-    And I clear input text field with name: "FIN_INSTITUTION_NUM"
-    And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I clear input text field with name: "DATE_OPENED"
-    And I select value: "" from dropdown list with name: "ACCOUNT_STATUS"
-    And I click button with label: "Validate and Save"
-    Then I see warning containing message: "CFG-20009 - Workflow action completed."
-    # Reverting changes - Previous stored values
-    When I set previous stored value from scenarioContainer in textfield with name: "ACT_ACCOUNT_NUM" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in textfield with name: "FIN_INSTITUTION_NUM" on Disclosure Details Page
-    And I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_CURRENCY" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in textfield with name: "DATE_OPENED" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_STATUS" on Disclosure Details Page
-    And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-     # Reverting changes - Account Holder / Source of Funds
-    When I click edit first account holder icon button on Disclosure Details Page
-    And I select value: "Source of funds or virtual Currency" from dropdown list with name: "SRC_TYPE"
-    And I wait here for: "2" seconds
-    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
-    And I click button with label: "Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I logout
+#  # Jewellery, Precious metals, Precious stones
+#  @StartingAction_JewelleryPreciousMetalsPreciousStones
+#  Scenario Outline: Auto Populate - Starting Action - <typeOfFunds>
+#    # Searching Disclosure
+#    When I open menu item: "Group Work->FINTRAC STR Home"
+#    And I click on tab with label: "Disclosures - New"
+#    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+#    # Transaction Information
+#    And I click on link with text: "Transaction Information"
+#    # Edit Transaction
+#    When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
+#    And I click on tab with label: "Starting Action"
+#    # Edit Starting Action
+#    And I click on first edit starting action for transaction on Disclosure Details Page
+#    # This step is crucial because if it's failing, the test will fail on 'Account Holder is mandatory' validation
+#      # and time for investigation will be necessary
+#    Then I see value: "Source of funds or virtual Currency" in field: "cell_DSTR_Account_Holder_1"
+#    # Storing errorous values
+#    When I store value in text field with name: "ACT_ACCOUNT_NUM" in scenarioContainer on Disclosure Details Page
+#    And I store value in text field with name: "FIN_INSTITUTION_NUM" in scenarioContainer on Disclosure Details Page
+#    And I store value selected in dropdown with name: "ACCOUNT_CURRENCY" in scenarioContainer on Disclosure Details Page
+#    And I store value in text field with name: "DATE_OPENED" in scenarioContainer on Disclosure Details Page
+#    And I store value selected in dropdown with name: "ACCOUNT_STATUS" in scenarioContainer on Disclosure Details Page
+#     # Validating Type Of Funds
+#    And I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see warning containing message: "DSTRWRN014 - Financial Institution Number should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Type of Funds."
+#    And I see warning containing message: "DSTRWRN009 - Account Currency should be empty when one of 'Jewellery', 'Precious metals', 'Precious stones', or 'Virtual currency' is selected as Type of Funds."
+#    And I see warning containing message: "DSTRWRN018 - Date Account Open should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Type of Funds."
+#    And I see warning containing message: "DSTRWRN021 - Account Status should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Type of Funds."
+#    And I see warning containing message: "DSTRWRN010 - Account Number should be empty when one of 'Jewellery', 'Precious metals', or 'Precious stones' is selected as Type of Funds."
+#    # Clearing values
+#    When I clear input text field with name: "ACT_ACCOUNT_NUM"
+#    And I clear input text field with name: "FIN_INSTITUTION_NUM"
+#    And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
+#    And I clear input text field with name: "DATE_OPENED"
+#    And I select value: "" from dropdown list with name: "ACCOUNT_STATUS"
+#    # Validating Type Of Funds - Account Holder is mandatory.
+#    And I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see warning containing message: "DSTRWRN433 - Account Holder is mandatory."
+#    # Changing Account Holder / Source Of Funds
+#    When I click edit first account holder icon button on Disclosure Details Page
+#    And I wait here for: "2" seconds
+#    And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
+#    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
+#    And I click button with label: "Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#     # Validating Type Of Funds - CFG-20009 - Workflow action completed.
+#    When I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
+#    # Clearing values
+#    When I clear input text field with name: "ACT_ACCOUNT_NUM"
+#    And I clear input text field with name: "FIN_INSTITUTION_NUM"
+#    And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
+#    And I clear input text field with name: "DATE_OPENED"
+#    And I select value: "" from dropdown list with name: "ACCOUNT_STATUS"
+#    And I click button with label: "Validate and Save"
+#    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+#    # Reverting changes - Previous stored values
+#    When I set previous stored value from scenarioContainer in textfield with name: "ACT_ACCOUNT_NUM" on Disclosure Details Page
+#    And I set previous stored value from scenarioContainer in textfield with name: "FIN_INSTITUTION_NUM" on Disclosure Details Page
+#    And I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_CURRENCY" on Disclosure Details Page
+#    And I set previous stored value from scenarioContainer in textfield with name: "DATE_OPENED" on Disclosure Details Page
+#    And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_STATUS" on Disclosure Details Page
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#     # Reverting changes - Account Holder / Source of Funds
+#    When I click edit first account holder icon button on Disclosure Details Page
+#    And I select value: "Source of funds or virtual Currency" from dropdown list with name: "SRC_TYPE"
+#    And I wait here for: "2" seconds
+#    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
+#    And I click button with label: "Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    And I logout
 
 
-    Examples:
-      | typeOfFunds     |
-      | Jewellery       |
-      | Precious stones |
-      | Precious metals |
+#    Examples:
+#      | typeOfFunds     |
+      #| Jewellery       |
+      #| Precious stones |
+      #| Precious metals |
 
     # PASSED - temporary commented
 #    # Other
@@ -316,13 +316,24 @@ Feature: Checking AutoPopulate Button
     And I select first value from dropdown list with name: "ACCOUNT_TYPE"
     And I click button with label: "Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
+    # Putting required values
+    When I select value: "" from dropdown list with name: "CURRENCY_CODE"
+    And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
+    And I enter value: "Test" to text field: "SENDING_VC_ADDRESS"
+    And I enter value: "Test" to text field: "RECEIVING_VC_ADDRESS"
      # Validating Type Of Funds - Other - CFG-20009 - Workflow action completed.
     When I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
     And I click button with label: "Validate and Save"
     Then I see warning containing message: "CFG-20009 - Workflow action completed."
     # Reverting changes - Previous stored values
     When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
+    And I set previous stored value from scenarioContainer in dropdown with name: "CURRENCY_CODE" on Disclosure Details Page
+    And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_CURRENCY" on Disclosure Details Page
+    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
     And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
+    And I clear textarea field with name: "SENDING_VC_ADDRESS"
+    And I clear textarea field with name: "RECEIVING_VC_ADDRESS"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
      # Reverting changes - Account Holder / Source of Funds

@@ -2324,6 +2324,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("I clear textarea field with name: {string}")
+    public void iClearTextareaFieldWithName(String fieldName) throws Throwable {
+        String xpath = String.format("//textarea[contains(@name,'%s')]", fieldName);
+        driver.findElement(By.xpath(xpath)).clear();
+        iWaitForProcessingEnd();
+    }
+
     @When("^I click on Alert button on Summary Page$")
     public void iClickOnAlertButtonOnSummaryPage() throws Throwable {
         By elementXpath =

@@ -74,6 +74,7 @@ public class FintracStrHomePage extends CommonNetRevealPage<FintracStrHomePage> 
                 waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
                 return true;
             }
+            utils.waitForTableProcessingToFinish();
             driver.findElement(By.xpath("//a[@title='Go To Next Page']")).click();
             waits.waitForSeconds("2");
         }
