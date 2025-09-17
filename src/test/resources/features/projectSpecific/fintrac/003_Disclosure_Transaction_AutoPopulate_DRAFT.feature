@@ -61,17 +61,17 @@ Feature: Checking AutoPopulate Button
       | TestAuto |
 
     # PASSED - temporary commented
-#  @StartingAction_TypesOfFundsWithSuccess
-#  Scenario: Auto Populate - Starting Action - Types of Funds with expected success at the beginning
-#    # Searching Disclosure
-#    When I open menu item: "Group Work->FINTRAC STR Home"
-#    And I click on tab with label: "Disclosures - New"
-#    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
-#    # Transaction Information
-#    And I click on link with text: "Transaction Information"
-#    # Auto Populate button
-#    And I click button with label: "Auto Populate"
-#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+  @StartingAction_TypesOfFundsWithSuccess
+  Scenario: Auto Populate - Starting Action - Types of Funds with expected success at the beginning
+    # Searching Disclosure
+    When I open menu item: "Group Work->FINTRAC STR Home"
+    And I click on tab with label: "Disclosures - New"
+    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+    # Transaction Information
+    And I click on link with text: "Transaction Information"
+    # Auto Populate button
+    And I click button with label: "Auto Populate"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
 #    # Edit Transaction
 #    When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
 #    And I click on tab with label: "Starting Action"
@@ -132,7 +132,7 @@ Feature: Checking AutoPopulate Button
 #    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
 #    And I click button with label: "Save"
 #    Then I see success containing message: "CFG-20009 - Workflow action completed."
-#    And I logout
+    And I logout
 
   # Jewellery, Precious metals, Precious stones
   @StartingAction_JewelleryPreciousMetalsPreciousStones
