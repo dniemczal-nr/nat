@@ -5482,4 +5482,100 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         node.click();
         iWaitForProcessingEnd();
     }
+
+    @Then("I assert dropdown {string} matches currency codes from the DB reference view")
+    public void dropdownMatchesCurrencyCodesFromDbView(String dropdownId) {
+        // Query DB currency codes
+        String query = "SELECT CURRENCY_CODE FROM V_NCA_CURRENCY WHERE VM_NCA = 'Y' ORDER BY CURRENCY_CODE";
+        List<String> dbCurrencyCodes = databaseDataHandler.executeSelectStatementAndGetColumnAsList(query, "CURRENCY_CODE");
+
+        // Read dropdown currency codes from the UI (by id)
+        WebElement dropdown = driver.findElement(By.id(dropdownId));
+        Select select = new Select(dropdown);
+        List<String> uiCurrencyCodes = select.getOptions().stream()
+                .map(WebElement::getText)
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.toList());
+
+        // Compare as sets, disregard order
+        HashSet<String> dbSet = new HashSet<>(dbCurrencyCodes);
+        HashSet<String> uiSet = new HashSet<>(uiCurrencyCodes);
+
+        if (!dbSet.equals(uiSet)) {
+            HashSet<String> missingInUi = new HashSet<>(dbSet);
+            missingInUi.removeAll(uiSet);
+            HashSet<String> extraInUi = new HashSet<>(uiSet);
+            extraInUi.removeAll(dbSet);
+
+            throw new AssertionError(
+                    "Dropdown with id '" + dropdownId + "' does not match DB currency codes.\n"
+                            + "Missing in UI: " + missingInUi + "\n"
+                            + "Extra in UI: " + extraInUi
+            );
+        }
+        // Success
+    }
+
+    @Then("^I check that field labelled \"([^\"]*)\" has \"(\\d+)\" characters$")
+    public void iCheckFieldLabelCharacterCount(String label, int expectedLength) {
+        // Try input by label's 'for'
+        List<WebElement> labels = driver.findElements(By.xpath("//label[normalize-space(text())='" + label + "']"));
+        if (labels.isEmpty()) {
+            throw new AssertionError("Label not found: " + label);
+        }
+        String forId = labels.get(0).getAttribute("for");
+        WebElement valueEl = null;
+        if (forId != null && !forId.isEmpty()) {
+            try {
+                valueEl = driver.findElement(By.id(forId));
+            } catch (NoSuchElementException ignore) {
+                // Intentionally ignored -- will try to find span next
+            }
+        }
+        // If not input, find following span
+        if (valueEl == null) {
+            By spanXpath = By.xpath("//label[normalize-space(text())='" + label + "']/following::span[contains(@class,'ab-value')][1]");
+            valueEl = driver.findElement(spanXpath);
+        }
+        String value;
+        if (valueEl.getTagName().equals("input")) {
+            value = valueEl.getAttribute("value");
+        } else {
+            value = valueEl.getText();
+        }
+        if (value == null) {
+            value = "";
+        }
+        assertEquals("Character count does not match.", expectedLength, value.length());
+    }
+
+    @Then("^I compare scenario variable \"([^\"]*)\" substring from position (\\d+) with scenario variable \"([^\"]*)\"$")
+    public void compareScenarioVariableSubstringWithScenarioVariable(String sourceVar, int startPos, String targetVar) {
+        String sourceValue = ScenarioDataContainer.getInstance().getValue(sourceVar);
+        String targetValue = ScenarioDataContainer.getInstance().getValue(targetVar);
+
+        if (sourceValue == null) {
+            throw new AssertionError("Scenario variable not found or null: " + sourceVar);
+        }
+        if (targetValue == null) {
+            throw new AssertionError("Scenario variable not found or null: " + targetVar);
+        }
+        if (startPos < 1 || startPos > sourceValue.length()) {
+            throw new AssertionError(
+                    "Invalid start position: " + startPos
+                            + " for variable " + sourceVar
+                            + " (length " + sourceValue.length() + ")"
+            );
+        }
+
+        String subStr = sourceValue.substring(startPos - 1);
+
+        Assert.assertEquals(
+                subStr,              // actual value
+                targetValue,         // expected value
+                "Comparison failed: substring \"" + subStr + "\" (from " + sourceVar + ")"
+                        + " != \"" + targetValue + "\" (from " + targetVar + ")"
+        );
+    }
 }
