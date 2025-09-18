@@ -31,11 +31,9 @@ Feature: SNBV8-1637 - Check if Operation Supervisor is able to perform workflow 
     When I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am clearing search criteria on All Alerts Page
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select first not locked Alert checkbox on All Alerts Page
     And I assign alert to user "<username>" from user group "<group>" using Mass Action Assign on All Alerts Page
-    And I am clearing search criteria on All Alerts Page
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Investigation Required" on Alert Details Page

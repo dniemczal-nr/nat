@@ -20,7 +20,7 @@ Feature: SNBV8-2039 - Phone number in Customer details screen has -- in prefix
       | admin | SNBV8-2039_MSG_002.txt |
       | admin | SNBV8-2039_MSG_003.txt |
       | admin | SNBV8-2039_MSG_004.txt |
-  @MStag
+
   Scenario Outline: Customer with empty country code and empty area code
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -38,7 +38,7 @@ Feature: SNBV8-2039 - Phone number in Customer details screen has -- in prefix
     Examples:
       | user  | cust_id   | full_phone_number | phone_number |
       | admin | SKTID_001 | 1113113113        | 1113113113   |
-  @MStag
+
   Scenario Outline: Customer with filled country code and empty area code
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -56,7 +56,7 @@ Feature: SNBV8-2039 - Phone number in Customer details screen has -- in prefix
     Examples:
       | user  | cust_id   | full_phone_number | country_code | phone_number |
       | admin | SKTID_002 | SE-1113113113     | SE           | 1113113113   |
-  @MStag
+
   Scenario Outline: Customer with filled country code and filled area code
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -74,7 +74,7 @@ Feature: SNBV8-2039 - Phone number in Customer details screen has -- in prefix
     Examples:
       | user  | cust_id   | full_phone_number | country_code | area_code | phone_number |
       | admin | SKTID_003 | SE-13-1113113113  | SE           | 13        | 1113113113   |
-  @MStag
+
   Scenario Outline: Customer with empty country code and filled area code
     When I log into NetReveal as "<user>"
     And I am on Main Menu

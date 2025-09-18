@@ -35,15 +35,13 @@ Feature: SNBV8-1744 - Remove Assign action after Escalate to Sanction is perform
     And I logout
 
     Examples:
-      | user            |     assignedToUser                      | assignToUser               | group                        |
-      | opsinvestigator |  SNB Operations Supervisor Test User | SNB Operations Supervisor* | Operations Supervisory Group |
-
+      | user            | assignedToUser                      | assignToUser               | group                        |
+      | opsinvestigator | SNB Operations Supervisor Test User | SNB Operations Supervisor* | Operations Supervisory Group |
 
   Scenario Outline: Escalating to sanctions
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am clearing search criteria on All Alerts Page
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Escalate To Sanctions" on Alert Details Page
@@ -64,7 +62,6 @@ Feature: SNBV8-1744 - Remove Assign action after Escalate to Sanction is perform
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am clearing search criteria on All Alerts Page
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I navigate to Alert Management on Alert Details Page
