@@ -350,23 +350,22 @@ Feature: Checking AutoPopulate Button
 #      | Virtual currency |
 
   @CompletingAction_DispositionDetailsWithSuccess
-  Scenario: Auto Populate - Completing Action - Types of Funds with expected success at the beginning
+  Scenario: Auto Populate - Completing Action - Disposition details with expected success at the beginning
     # Searching Disclosure
     When I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
     And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
-    # Auto Populate button
-    And I click button with label: "Auto Populate"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Edit Transaction
     When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
     And I click on tab with label: "Completing Action"
     # Edit Starting Action
     And I click on first edit completing action for transaction on Disclosure Details Page
+    # Step for avoiding further investigation
+    Then I assert that section "Involvement/Account Holder" is empty on Disclosure Details Page
     # Disposition Details - Cash Out (non-account based) - Account Holder is mandatory.
-    And I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
     And I click button with label: "Validate and Save"
     Then I see warning containing message: "DSTRWRN404 - Involvement/Account Holder is mandatory."
     # Disposition Details - Denomination exchange - Account Holder is mandatory.
@@ -408,8 +407,13 @@ Feature: Checking AutoPopulate Button
     # Validation if source of funds were added correctly
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I see value: "Account Holder" in field: "cell_DSTR_Account_Holder_CompleteAct"
+    # Editing Account Holder to make validation successful
+    When I click edit first account holder icon button on Disclosure Details Page
+    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
+    And I click button with label: "Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Disposition Details - Cash Out (non-account based) - CFG-20009 - Workflow action completed.
-    And I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
+    When I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
     And I click button with label: "Validate and Save"
     Then I see warning containing message: "CFG-20009 - Workflow action completed."
     # Disposition Details - Denomination exchange -CFG-20009 - Workflow action completed.
@@ -445,3 +449,22 @@ Feature: Checking AutoPopulate Button
     Then I assert that section "Involvement/Account Holder" is empty on Disclosure Details Page
     And I logout
 
+#  @CompletingAction_SendingReceivingVCAddressOnly
+#  Scenario: Auto Populate - Completing Action - Disposition details with Sending/Receiving VC Address Only
+#    # Searching Disclosure
+#    When I open menu item: "Group Work->FINTRAC STR Home"
+#    And I click on tab with label: "Disclosures - New"
+#    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+#    # Transaction Information
+#    And I click on link with text: "Transaction Information"
+#    # Edit Transaction
+#    When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
+#    And I click on tab with label: "Completing Action"
+#    # Edit Starting Action
+#    And I click on first edit completing action for transaction on Disclosure Details Page
+#    # Step for avoiding further investigation
+#    Then I assert that section "Involvement/Account Holder" is empty on Disclosure Details Page
+#    # Disposition Details -Added to virtual currency wallet - Sending/ReceivingVC errors.
+#    And I select value: "Added to virtual currency wallet" from dropdown list with name: "DISPOSITION_DETAILS"
+#    And I click button with label: "Validate and Save"
+#    Then I see warning containing message: "DSTRWRN404 - Involvement/Account Holder is mandatory."
