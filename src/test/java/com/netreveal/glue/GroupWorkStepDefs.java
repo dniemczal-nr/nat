@@ -84,10 +84,23 @@ public class GroupWorkStepDefs {
         disclosureDetailsPage.clickDeleteAccountHolderIconBtn();
     }
 
+    @When("^I click delete first involvement account holder icon button on Disclosure Details Page$")
+    public void iClickDeleteFirstInvolvementAccountHolderIconButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickDeleteInvolvementAccountHolderIconBtn();
+    }
+
+
     @When("^I click edit first account holder icon button on Disclosure Details Page$")
     public void iClickEditFirstAccountHolderIconButtonOnDisclosureDetailsPage() {
         disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
         disclosureDetailsPage.clickEditAccountHolderIconBtn();
+    }
+
+    @When("^I click edit first involvement account holder icon button on Disclosure Details Page$")
+    public void iClickEditFirstInvolvementAccountHolderIconButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickEditInvolvementAccountHolderIconBtn();
     }
 
     @Then("I assert that there is error message {string} for field: {string} on Disclosure Details Page")
