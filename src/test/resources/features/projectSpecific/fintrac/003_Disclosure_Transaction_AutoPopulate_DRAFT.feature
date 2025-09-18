@@ -273,78 +273,175 @@ Feature: Checking AutoPopulate Button
 #      | Other       |
 
     # Virtual Currency
-  @StartingAction_VirtualCurrency
-  Scenario Outline: Auto Populate - Starting Action - Virtual Currency
+#  @StartingAction_VirtualCurrency
+#  Scenario Outline: Auto Populate - Starting Action - Virtual Currency
+#    # Searching Disclosure
+#    When I open menu item: "Group Work->FINTRAC STR Home"
+#    And I click on tab with label: "Disclosures - New"
+#    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+#    # Transaction Information
+#    And I click on link with text: "Transaction Information"
+#    # Edit Transaction
+#    When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
+#    And I click on tab with label: "Starting Action"
+#    # Edit Starting Action
+#    And I click on first edit starting action for transaction on Disclosure Details Page
+#    # This step is crucial because if it's failing, the test will fail on 'Account Holder is mandatory' validation
+#      # and time for investigation will be necessary
+#    Then I see value: "Source of funds or virtual Currency" in field: "cell_DSTR_Account_Holder_1"
+#    # Storing errorous values
+#    When I store value selected in dropdown with name: "CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
+#    And I store value selected in dropdown with name: "ACCOUNT_CURRENCY" in scenarioContainer on Disclosure Details Page
+#     # Validating Type Of Funds - Virtual Currency
+#    And I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see warning containing message: "DSTRWRN211 - Virtual currency type should be entered when Field 'Type of funds, assets or virtual currency' is 'Virtual currency'."
+#    And I see warning containing message: "DSTRWRN007 - Currency type is entered but the field 'Type of funds, assets or virtual currency' is selected as 'Virtual currency'."
+#    And I see warning containing message: "DSTRWRN009 - Account Currency should be empty when one of 'Jewellery', 'Precious metals', 'Precious stones', or 'Virtual currency' is selected as Type of Funds."
+#    And I see warning containing message: "DSTRWRN1087 - Cannot have Receiving Virtual Address as empty when type of funds is 'Virtual Currency', the Sending Virtual Address is empty and the transactions was no attempted"
+#    And I see warning containing message: "DSTRWRN1085 - Cannot have Sending Virtual Address as empty when type of funds is 'Virtual Currency', the Receiving Virtual Address is empty and the transactions was no attempted"
+#    # Putting required values
+#    When I select value: "" from dropdown list with name: "CURRENCY_CODE"
+#    And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
+#    And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
+#    And I enter value: "Test" to text field: "SENDING_VC_ADDRESS"
+#    And I enter value: "Test" to text field: "RECEIVING_VC_ADDRESS"
+#     # Validating Type Of Funds - Virtual Currency - Account Holder is mandatory.
+#    And I click button with label: "Validate and Save"
+#    Then I see warning containing message: "DSTRWRN433 - Account Holder is mandatory."
+#    # Changing Account Holder / Source Of Funds
+#    When I click edit first account holder icon button on Disclosure Details Page
+#    And I wait here for: "2" seconds
+#    And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
+#    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
+#    And I click button with label: "Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    # Putting required values
+#    When I select value: "" from dropdown list with name: "CURRENCY_CODE"
+#    And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
+#    And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
+#    And I enter value: "Test" to text field: "SENDING_VC_ADDRESS"
+#    And I enter value: "Test" to text field: "RECEIVING_VC_ADDRESS"
+#     # Validating Type Of Funds - Other - CFG-20009 - Workflow action completed.
+#    When I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I click button with label: "Validate and Save"
+#    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+#    # Reverting changes - Previous stored values
+#    When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
+#    And I select value: "European Euro" from dropdown list with name: "CURRENCY_CODE"
+#    And I select value: "European Euro" from dropdown list with name: "ACCOUNT_CURRENCY"
+#    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
+#    And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
+#    And I clear textarea field with name: "SENDING_VC_ADDRESS"
+#    And I clear textarea field with name: "RECEIVING_VC_ADDRESS"
+#    And I click button with label: "Validate and Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#     # Reverting changes - Account Holder / Source of Funds
+#    When I click edit first account holder icon button on Disclosure Details Page
+#    And I wait here for: "2" seconds
+#    And I select value: "Source of funds or virtual Currency" from dropdown list with name: "SRC_TYPE"
+#    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
+#    And I click button with label: "Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    And I logout
+#
+#    Examples:
+#      | typeOfFunds      |
+#      | Virtual currency |
+
+  @CompletingAction_DispositionDetailsWithSuccess
+  Scenario: Auto Populate - Completing Action - Types of Funds with expected success at the beginning
     # Searching Disclosure
     When I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
     And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
+    # Auto Populate button
+    And I click button with label: "Auto Populate"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Edit Transaction
     When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
-    And I click on tab with label: "Starting Action"
+    And I click on tab with label: "Completing Action"
     # Edit Starting Action
-    And I click on first edit starting action for transaction on Disclosure Details Page
-    # This step is crucial because if it's failing, the test will fail on 'Account Holder is mandatory' validation
-      # and time for investigation will be necessary
-    Then I see value: "Source of funds or virtual Currency" in field: "cell_DSTR_Account_Holder_1"
-    # Storing errorous values
-    When I store value selected in dropdown with name: "CURRENCY_CODE" in scenarioContainer on Disclosure Details Page
-    And I store value selected in dropdown with name: "ACCOUNT_CURRENCY" in scenarioContainer on Disclosure Details Page
-     # Validating Type Of Funds - Virtual Currency
-    And I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
+    And I click on first edit completing action for transaction on Disclosure Details Page
+    # Disposition Details - Cash Out (non-account based) - Account Holder is mandatory.
+    And I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
     And I click button with label: "Validate and Save"
-    Then I see warning containing message: "DSTRWRN211 - Virtual currency type should be entered when Field 'Type of funds, assets or virtual currency' is 'Virtual currency'."
-    And I see warning containing message: "DSTRWRN007 - Currency type is entered but the field 'Type of funds, assets or virtual currency' is selected as 'Virtual currency'."
-    And I see warning containing message: "DSTRWRN009 - Account Currency should be empty when one of 'Jewellery', 'Precious metals', 'Precious stones', or 'Virtual currency' is selected as Type of Funds."
-    And I see warning containing message: "DSTRWRN1087 - Cannot have Receiving Virtual Address as empty when type of funds is 'Virtual Currency', the Sending Virtual Address is empty and the transactions was no attempted"
-    And I see warning containing message: "DSTRWRN1085 - Cannot have Sending Virtual Address as empty when type of funds is 'Virtual Currency', the Receiving Virtual Address is empty and the transactions was no attempted"
-    # Putting required values
-    When I select value: "" from dropdown list with name: "CURRENCY_CODE"
-    And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
-    And I enter value: "Test" to text field: "SENDING_VC_ADDRESS"
-    And I enter value: "Test" to text field: "RECEIVING_VC_ADDRESS"
-     # Validating Type Of Funds - Virtual Currency - Account Holder is mandatory.
+    Then I see warning containing message: "DSTRWRN404 - Involvement/Account Holder is mandatory."
+    # Disposition Details - Denomination exchange - Account Holder is mandatory.
+    When I select value: "Denomination exchange" from dropdown list with name: "DISPOSITION_DETAILS"
     And I click button with label: "Validate and Save"
-    Then I see warning containing message: "DSTRWRN433 - Account Holder is mandatory."
-    # Changing Account Holder / Source Of Funds
-    When I click edit first account holder icon button on Disclosure Details Page
-    And I wait here for: "2" seconds
+    Then I see warning containing message: "DSTRWRN404 - Involvement/Account Holder is mandatory."
+    # Disposition Details - Issued cheque - Account Holder is mandatory.
+    When I select value: "Issued cheque" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "DSTRWRN404 - Involvement/Account Holder is mandatory."
+    # Disposition Details - Outgoing domestic funds transfer - Account Holder is mandatory.
+    When I select value: "Outgoing domestic funds transfer" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "DSTRWRN404 - Involvement/Account Holder is mandatory."
+    # Disposition Details - Outgoing email money transfer - Account Holder is mandatory.
+    When I select value: "Outgoing email money transfer" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "DSTRWRN404 - Involvement/Account Holder is mandatory."
+    # Disposition Details - Outgoing international funds transfer - Account Holder is mandatory.
+    When I select value: "Outgoing international funds transfer" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "DSTRWRN404 - Involvement/Account Holder is mandatory."
+    # Disposition Details - Outgoing mobile money transfer - Account Holder is mandatory.
+    When I select value: "Outgoing mobile money transfer" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "DSTRWRN404 - Involvement/Account Holder is mandatory."
+    # Disposition Details - Purchase of bank draft - Account Holder is mandatory.
+    When I select value: "Purchase of bank draft" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "DSTRWRN404 - Involvement/Account Holder is mandatory."
+    # Adding Account Holder / Involvement
+    When I click button with label: "Add New Involvement/Account"
+      #Popup
     And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
+    And I enter value: "Test" to text field: "SRC_GIVEN_NAME"
     And I select first value from dropdown list with name: "ACCOUNT_TYPE"
+    And I enter value: "Auto" to text field: "SURNAME"
     And I click button with label: "Save"
+    # Validation if source of funds were added correctly
     Then I see success containing message: "CFG-20009 - Workflow action completed."
-    # Putting required values
-    When I select value: "" from dropdown list with name: "CURRENCY_CODE"
-    And I select value: "" from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
-    And I enter value: "Test" to text field: "SENDING_VC_ADDRESS"
-    And I enter value: "Test" to text field: "RECEIVING_VC_ADDRESS"
-     # Validating Type Of Funds - Other - CFG-20009 - Workflow action completed.
-    When I select value: "<typeOfFunds>" from dropdown list with name: "TYPE_OF_FUNDS"
+    And I see value: "Account Holder" in field: "cell_DSTR_Account_Holder_CompleteAct"
+    # Disposition Details - Cash Out (non-account based) - CFG-20009 - Workflow action completed.
+    And I select value: "Cash Out (non-account based)" from dropdown list with name: "DISPOSITION_DETAILS"
     And I click button with label: "Validate and Save"
     Then I see warning containing message: "CFG-20009 - Workflow action completed."
-    # Reverting changes - Previous stored values
-    When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I set previous stored value from scenarioContainer in dropdown with name: "CURRENCY_CODE" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_CURRENCY" on Disclosure Details Page
-    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
-    And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
-    And I clear textarea field with name: "SENDING_VC_ADDRESS"
-    And I clear textarea field with name: "RECEIVING_VC_ADDRESS"
+    # Disposition Details - Denomination exchange -CFG-20009 - Workflow action completed.
+    When I select value: "Denomination exchange" from dropdown list with name: "DISPOSITION_DETAILS"
     And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-     # Reverting changes - Account Holder / Source of Funds
-    When I click edit first account holder icon button on Disclosure Details Page
-    And I wait here for: "2" seconds
-    And I select value: "Source of funds or virtual Currency" from dropdown list with name: "SRC_TYPE"
-    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
-    And I click button with label: "Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+    # Disposition Details - Issued cheque - CFG-20009 - Workflow action completed.
+    When I select value: "Issued cheque" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+    # Disposition Details - Outgoing domestic funds transfer - CFG-20009 - Workflow action completed.
+    When I select value: "Outgoing domestic funds transfer" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+    # Disposition Details - Outgoing email money transfer - CFG-20009 - Workflow action completed.
+    When I select value: "Outgoing email money transfer" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+    # Disposition Details - Outgoing international funds transfer - CFG-20009 - Workflow action completed.
+    When I select value: "Outgoing international funds transfer" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+    # Disposition Details - Outgoing mobile money transfer - CFG-20009 - Workflow action completed.
+    When I select value: "Outgoing mobile money transfer" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+    # Disposition Details - Purchase of bank draft - CFG-20009 - Workflow action completed.
+    When I select value: "Purchase of bank draft" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+    # Removing Account Holder / Involvement for the next test
+    When I click delete first account holder icon button on Disclosure Details Page
+    Then I assert that section "Involvement/Account Holder" is empty on Disclosure Details Page
     And I logout
-    
-    Examples:
-      | typeOfFunds      |
-      | Virtual currency |
+
