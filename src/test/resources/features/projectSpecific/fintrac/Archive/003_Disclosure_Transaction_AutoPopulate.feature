@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@Disclosure_Transaction_AutoPopulate" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 #@FintracDisclosure
-@Disclosure_Transaction_AutoPopulate
+#@Disclosure_Transaction_AutoPopulate
 
 
 Feature: Checking AutoPopulate Button

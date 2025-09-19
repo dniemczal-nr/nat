@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@Disclosure_Transaction_AutoPopulate" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@FintracDisclosure_NEW
-@Disclosure_Transaction_AutoPopulate_StartingAction_DRAFT
+@FintracDisclosure
+@Disclosure_Transaction_AutoPopulate_StartingAction
 
 
 Feature: Checking AutoPopulate Button - Starting Action
@@ -12,7 +12,6 @@ Feature: Checking AutoPopulate Button - Starting Action
     And I am on Main Menu
 
   @Prerequirement_CreateDisclosureWithTransactions
-    @test2
   Scenario Outline: Create case and disclosure with linked transaction
     # Creating case
     When I open menu item: "My Work->My Cases->Create Case"
@@ -59,7 +58,6 @@ Feature: Checking AutoPopulate Button - Starting Action
       | TestAuto |
 
   @StartingAction_TypesOfFundsWithSuccess
-  @test2
   Scenario: Auto Populate - Starting Action - Types of Funds with expected success at the beginning
     # Unlocking disclosure if needed
     When I open menu item: "Administration->Operations->Lock Manager"

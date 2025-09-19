@@ -1,8 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@Disclosure_Transaction_StartingAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@FintracDisclosure
-@Disclosure_Transaction_StartingAction
-@Disclosure_Transaction_No
+#@FintracDisclosure
+#@Disclosure_Transaction_StartingAction
+#@Disclosure_Transaction_Yes
 
 Feature: Validation of Transaction for Disclosure - Starting Action
 
@@ -21,7 +21,8 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     # Searching Disclosure
     And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to case id: "C250701949" on Fintrac STR Home Page
+    #C250863939
+    And I click on edit disclosure action button related to case id: "C2509903943" on Fintrac STR Home Page
     #And I click on first unlocked edit disclosure action button on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
@@ -65,26 +66,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     #And I store value in text field with name: "SENDING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
     #And I store value in text field with name: "RECEIVING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
     # Selecting entry values
-    And I click button with label: "Validate and Save"
-    Then I see warning containing message: "DSTRWRN404 - Account Holder/Source of Funds is mandatory"
-    # Adding Source of Funds
-    When I click button with label: "Add New Source Of Funds/Account Info."
-      # Source of Funds popup
-        # First column
-    And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
-    And I enter value: "Test" to text field: "SRC_GIVEN_NAME"
-    And I enter value: "12345" to text field: "ACCOUNT_NUM"
-       # Second column
-    And I select value: "Entity" from dropdown list with name: "ACCOUNT_TYPE"
-    And I enter value: "Auto" to text field: "SURNAME"
-    And I enter value: "12345" to text field: "IDENTITY_NUM"
-      # Third column
-    And I enter value: "12345" to text field: "POLICY_NUM"
-    And I click button with label: "Save"
-    # Validation if source of funds were added correctly
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I see value: "Account Holder" in field: "cell_DSTR_Account_Holder_1"
-    When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
+    And I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
     And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
@@ -95,7 +77,6 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I enter value: "1" to text field: "BRANCH_NUM" if it is empty
     And I enter value: "0.02" to text field: "EXCHANGE_RATE" if it is empty
     And I click button with label: "Validate and Save"
-    # TODO: To ask Fintrac: Shouldn't be Workflow completed message here?
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout
 
@@ -108,13 +89,13 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
-    When I clear input text field with name: "ACT_ACCOUNT_NUM"
+    And I clear input text field with name: "ACT_ACCOUNT_NUM"
     And I clear input text field with name: "FIN_INSTITUTION_NUM"
     And I enter value: "FIN_INSTITUTION_NUM->" to text field: "FIN_INSTITUTION_NUM"
     And I enter value: "ACT_ACCOUNT_NUM->" to text field: "ACT_ACCOUNT_NUM"
-    And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout
 
@@ -131,6 +112,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
 
   Scenario Outline: Values where Virtual Currency needs to be empty - Casino product, Investment product
     When I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
+    # Populating correct values
     And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
@@ -295,9 +277,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
       # TODO: No value, check after it's populated
     #And I set previous stored value from scenarioContainer in textfield with name: "SENDING_VC_ADDRESS" on Disclosure Details Page
     #And I set previous stored value from scenarioContainer in textfield with name: "RECEIVING_VC_ADDRESS" on Disclosure Details Page
-    # Removing source of funds
-    When I click delete first account holder icon button on Disclosure Details Page
-    And I click button with label: "YES" in popup section
+    # Confirming
+    And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I assert that section "Account Holder / Source Of Funds" is empty on Disclosure Details Page
     And I logout
