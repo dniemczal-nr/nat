@@ -2507,7 +2507,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I see text: \"(.*)\" in: \"(.*)\"$")
-    public void iSeeTextIn(String text, String sectionName) throws Throwable {
+    public void iSeeTextIn(String text, String sectionName) {
         String xpath = ".//table/tbody//tr"
                 + " /td[@class='" + sectionName + "' and text()='" + text + "'] |"
                 + " //table/tbody//tr/td[@class='" + sectionName + "']//span[text()='" + text + "'] |"
@@ -2516,6 +2516,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + " .//span[contains(@class,'" + sectionName + "')]//span[text()='" + text + "'] |"
                 + " .//div[contains(@class,'" + sectionName + "')]//b[text()='" + text + "'] ";
         waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    @When("^I check parsed field \"(.*)\" for value \"(.*)\"$")
+    public void iCheckParsedFieldForValue(String field, String value) {
+        String xpath = "//tr[@id='" + field + "']/td[2]/text()";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String text = element.getText();
+        assertThat(text == value);
     }
 
     @When("^I can see any build time on index id row$")

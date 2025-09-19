@@ -12,6 +12,7 @@ import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.By;
 import org.testng.Assert;
 
 import java.util.List;
@@ -1555,7 +1556,7 @@ public class GroupWorkStepDefs {
     public void iAttachDocumentOnAlertDetailsPage() throws InterruptedException {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.fillRequiredToAttachFileFields();
-        wait(100);
+        alertDetailsManualPage.waits.waitForElementVisibility(By.xpath("//*[contains(text(),'Test.jpg')]"));
         alertDetailsManualPage.clickSave();
     }
 
