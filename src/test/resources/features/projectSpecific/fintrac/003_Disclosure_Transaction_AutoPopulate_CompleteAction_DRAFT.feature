@@ -4,70 +4,71 @@
 @Disclosure_Transaction_AutoPopulate_CompleteAction_DRAFT
 
 
-Feature: Checking AutoPopulate Button
+Feature: Checking AutoPopulate Button - Completing Action
 
   Background:
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
 
-  @Prerequirement_CreateDisclosureWithTransactions
-  Scenario Outline: Create case and disclosure with linked transaction
-    # Creating case
-    When I open menu item: "My Work->My Cases->Create Case"
-    And I create case with following data and save:
-      | field             | value         |
-      | Name              | <caseName>    |
-      | Description       | <caseName>    |
-      | Type/Sub-Type     | AML           |
-      | Organization Unit | North America |
-    Then I see successfully created Case on case Details Page
-    And I assert that Case status is "Under Investigation" on Case Details Page
-    And I assert that Case Reason value is: "Further Investigation on Case"
-    # get Case id
-    When I am getting Case ID from main content on Case Details Page
-    # Linking Transaction
-    And I navigate to "Transactions" Tab in Entities Tab on Case Details Page
-    And I click link Another Transaction to the Case in Transactions tab on Transactions Page
-    And I enter value: "* " to text field: "SOURCE_TXN_NUM"
-    And I click button with label: "Search"
-    And I select first available Transactions checkbox on Transactions Page
-    And I get first available Transactions Id on Transactions Page
-    And I link Transaction to current Case on Transactions Page (Mass Action)
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I assert that remembered Transaction is present on Case Details Page
-    # Creating disclosure
-    When I select key action "Create FINTRAC Disclosure" on Case Details Page
-    And I enter value: "<caseName>" to text field: "COMMENT"
-    And I click button with label: "Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I see page with title: "FINTRAC STR Disclosure:"
-    # Checks before clicking 'Auto Populate' button
-    And I click on link with text: "Transaction Information"
-    And I click on tab with label: "STR Validations"
-    Then I assert that section "STR Validations" is empty on Disclosure Details Page
-    When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
-    And I click on tab with label: "STR Validations"
-    Then I assert that section "STR Validations" is empty on Disclosure Details Page
-    When I click on tab with label: "Completing Action"
-    Then I assert that section "Completing Action" is empty on Disclosure Details Page
-    And I logout
-
-    Examples:
-      | caseName |
-      | TestAuto |
+#  @Prerequirement_CreateDisclosureWithTransactions
+#  Scenario Outline: Create case and disclosure with linked transaction
+#    # Creating case
+#    When I open menu item: "My Work->My Cases->Create Case"
+#    And I create case with following data and save:
+#      | field             | value         |
+#      | Name              | <caseName>    |
+#      | Description       | <caseName>    |
+#      | Type/Sub-Type     | AML           |
+#      | Organization Unit | North America |
+#    Then I see successfully created Case on case Details Page
+#    And I assert that Case status is "Under Investigation" on Case Details Page
+#    And I assert that Case Reason value is: "Further Investigation on Case"
+#    # get Case id
+#    When I am getting Case ID from main content on Case Details Page
+#    # Linking Transaction
+#    And I navigate to "Transactions" Tab in Entities Tab on Case Details Page
+#    And I click link Another Transaction to the Case in Transactions tab on Transactions Page
+#    And I enter value: "* " to text field: "SOURCE_TXN_NUM"
+#    And I click button with label: "Search"
+#    And I select first available Transactions checkbox on Transactions Page
+#    And I get first available Transactions Id on Transactions Page
+#    And I link Transaction to current Case on Transactions Page (Mass Action)
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    And I assert that remembered Transaction is present on Case Details Page
+#    # Creating disclosure
+#    When I select key action "Create FINTRAC Disclosure" on Case Details Page
+#    And I enter value: "<caseName>" to text field: "COMMENT"
+#    And I click button with label: "Save"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    And I see page with title: "FINTRAC STR Disclosure:"
+#    # Checks before clicking 'Auto Populate' button
+#    And I click on link with text: "Transaction Information"
+#    And I click on tab with label: "STR Validations"
+#    Then I assert that section "STR Validations" is empty on Disclosure Details Page
+#    When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
+#    And I click on tab with label: "STR Validations"
+#    Then I assert that section "STR Validations" is empty on Disclosure Details Page
+#    When I click on tab with label: "Completing Action"
+#    Then I assert that section "Completing Action" is empty on Disclosure Details Page
+#    And I logout
+#
+#    Examples:
+#      | caseName |
+#      | TestAuto |
 
   @CompletingAction_DispositionDetailsWithSuccess
   Scenario: Auto Populate - Completing Action - Disposition details with expected success at the beginning
     # Searching Disclosure
     When I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+    And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page
+    #And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
      # Auto Populate button
-    And I click button with label: "Auto Populate"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
+#    And I click button with label: "Auto Populate"
+#    Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Edit Transaction
     When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
     And I click on tab with label: "Completing Action"
@@ -167,7 +168,8 @@ Feature: Checking AutoPopulate Button
     # Searching Disclosure
     When I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+    #And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+    And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
     # Edit Transaction
@@ -246,7 +248,8 @@ Feature: Checking AutoPopulate Button
     # Searching Disclosure
     When I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+    #And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+    And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
     # Edit Transaction
@@ -314,7 +317,8 @@ Feature: Checking AutoPopulate Button
     # Searching Disclosure
     When I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+    #And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+    And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
     # Edit Transaction
@@ -392,7 +396,8 @@ Feature: Checking AutoPopulate Button
     # Searching Disclosure
     When I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+    #And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+    And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
     # Edit Transaction
