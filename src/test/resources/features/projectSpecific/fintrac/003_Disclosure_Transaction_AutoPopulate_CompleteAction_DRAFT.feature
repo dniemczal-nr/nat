@@ -382,6 +382,7 @@ Feature: Checking AutoPopulate Button - Completing Action
     When I select value: "Purchase of bank draft" from dropdown list with name: "DISPOSITION_DETAILS"
     And I clear textarea field with name: "SENDING_VC_ADDRESS"
     And I clear textarea field with name: "RECEIVING_VC_ADDRESS"
+    And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
     And I click button with label: "Validate and Save"
     Then I see warning containing message: "CFG-20009 - Workflow action completed."
     # Removing Account Holder / Involvement for the next test
