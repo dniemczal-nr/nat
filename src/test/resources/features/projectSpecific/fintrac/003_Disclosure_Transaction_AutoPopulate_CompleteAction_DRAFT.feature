@@ -191,6 +191,89 @@ Feature: Checking AutoPopulate Button - Completing Action
     # Disposition Details - Sending/ReceivingVC errors.
     And I select value: "<dispositionDetail>" from dropdown list with name: "DISPOSITION_DETAILS"
     And I click button with label: "Validate and Save"
+    Then I see warning containing message: "DSTRWRN1056 - Cannot have Sending Virtual Currency as empty  when Attempted Transaction Indicator is 'No'"
+    And I see warning containing message: "DSTRWRN1059 - Cannot have Receiving Virtual Currency as empty  when Attempted Transaction Indicator is 'No'"
+    # Disposition Details - Fulfilling Sending/ReceivingVC - DSTRWRN404 - Involvement/Account Holder is mandatory.
+    When I select value: "<dispositionDetail>" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I enter value: "Test Address" to text field: "SENDING_VC_ADDRESS"
+    And I enter value: "Test Address" to text field: "RECEIVING_VC_ADDRESS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "DSTRWRN404 - Involvement/Account Holder is mandatory."
+     # Adding Account Holder / Involvement
+    When I click button with label: "Add New Involvement/Account"
+      #Popup
+    And I select value: "Account Holder" from dropdown list with name: "SRC_TYPE"
+    And I enter value: "Test" to text field: "SRC_GIVEN_NAME"
+    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
+    And I enter value: "Auto" to text field: "SURNAME"
+    And I click button with label: "Save"
+    # Validation if source of funds were added correctly
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I see value: "Account Holder" in field: "cell_DSTR_Account_Holder_CompleteAct"
+    # Editing Account Holder to make validation successful
+    When I click edit first involvement account holder icon button on Disclosure Details Page
+    And I select first value from dropdown list with name: "ACCOUNT_TYPE"
+    And I click button with label: "Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    # Disposition Details - Fulfilling Sending/ReceivingVC - DSTRWRN404 - Involvement/Account Holder is mandatory.
+    When I select value: "<dispositionDetail>" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I enter value: "Test Address" to text field: "SENDING_VC_ADDRESS"
+    And I enter value: "Test Address" to text field: "RECEIVING_VC_ADDRESS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+    # Setting previous values
+    When I select value: "Purchase of bank draft" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I clear textarea field with name: "SENDING_VC_ADDRESS"
+    And I clear textarea field with name: "RECEIVING_VC_ADDRESS"
+    And I click button with label: "Validate and Save"
+    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+    # Removing Account Holder / Involvement for the next test
+    When I click delete first involvement account holder icon button on Disclosure Details Page
+    And I click button with label: "YES"
+    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+    And I assert that section "Involvement/Account Holder" is empty on Disclosure Details Page
+    And I logout
+
+    Examples:
+      | dispositionDetail                         |
+      | Cash Withdrawal (account based)           |
+      | Deposit to account                        |
+      | Exchange to fiat currency                 |
+      | Investment product purchase or deposit    |
+      | Real estate purchase or deposit           |
+      | Purchase of prepaid payment product/card  |
+      | Life insurance policy purchase or deposit |
+      | Purchase of money order                   |
+      | Purchase of / Payment for services        |
+      | Purchase of casino product                |
+      | Purchase of / Payment for goods           |
+      | Payment to account                        |
+      | Outgoing virtual currency transfer        |
+      | Exchange to virtual currency              |
+
+  @CompletingAction_AddedToVCWallet
+  Scenario Outline: Auto Populate - Completing Action - Sending/Receiving VC Address Only - <dispositionDetail>
+     # Unlocking disclosure if needed
+    When I open menu item: "Administration->Operations->Lock Manager"
+    And I search for locked Disclosure and unlock it if it is needed on Lock Manager Page
+    # Searching Disclosure
+    And I am on Main Menu
+    When I open menu item: "Group Work->FINTRAC STR Home"
+    And I click on tab with label: "Disclosures - New"
+    And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
+    #And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page
+    # Transaction Information
+    And I click on link with text: "Transaction Information"
+    # Edit Transaction
+    When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
+    And I click on tab with label: "Completing Action"
+    # Edit Starting Action
+    And I click on first edit completing action for transaction on Disclosure Details Page
+    # Step for avoiding further investigation
+    Then I assert that section "Involvement/Account Holder" is empty on Disclosure Details Page
+    # Disposition Details - Sending/ReceivingVC errors.
+    And I select value: "<dispositionDetail>" from dropdown list with name: "DISPOSITION_DETAILS"
+    And I click button with label: "Validate and Save"
     Then I see warning containing message: "DSTRWRN1021 - Cannot have Sending Virtual Currency Address as empty when Receiving Virtual is empty and Disposition Details as 'Added to virtual currency wallet' or 'Outgoing virtual currency transfer' and Transacton Indicator as 'No'"
     And I see warning containing message: "DSTRWRN1019 - Cannot have Receiving Virtual Currency Address  as empty when Sending Virtual is empty and Disposition Details as 'Added to virtual currency wallet' or 'Outgoing virtual currency transfer' and Transacton Indicator as 'No'"
     # Disposition Details - Fulfilling Sending/ReceivingVC - DSTRWRN404 - Involvement/Account Holder is mandatory.
@@ -237,20 +320,7 @@ Feature: Checking AutoPopulate Button - Completing Action
     Examples:
       | dispositionDetail                         |
       | Added to virtual currency wallet          |
-      | Cash Withdrawal (account based)           |
-      | Deposit to account                        |
-      | Exchange to fiat currency                 |
-      | Investment product purchase or deposit    |
-      | Real estate purchase or deposit           |
-      | Purchase of prepaid payment product/card  |
-      | Life insurance policy purchase or deposit |
-      | Purchase of money order                   |
-      | Purchase of / Payment for services        |
-      | Purchase of casino product                |
-      | Purchase of / Payment for goods           |
-      | Payment to account                        |
-      | Outgoing virtual currency transfer        |
-      | Exchange to virtual currency              |
+
 
   @CompletingAction_SendingReceivingVCAddressAndOther
   Scenario Outline: Auto Populate - Completing Action - Sending/Receiving VC Address and Other - <dispositionDetail>
@@ -275,8 +345,8 @@ Feature: Checking AutoPopulate Button - Completing Action
     # Disposition Details - Sending/ReceivingVC errors.
     And I select value: "<dispositionDetail>" from dropdown list with name: "DISPOSITION_DETAILS"
     And I click button with label: "Validate and Save"
-    Then I see warning containing message: "DSTRWRN1021 - Cannot have Sending Virtual Currency Address as empty when Receiving Virtual is empty and Disposition Details as 'Added to virtual currency wallet' or 'Outgoing virtual currency transfer' and Transacton Indicator as 'No'"
-    And I see warning containing message: "DSTRWRN1019 - Cannot have Receiving Virtual Currency Address  as empty when Sending Virtual is empty and Disposition Details as 'Added to virtual currency wallet' or 'Outgoing virtual currency transfer' and Transacton Indicator as 'No'"
+    Then I see warning containing message: "DSTRWRN1059 - Cannot have Receiving Virtual Currency as empty  when Attempted Transaction Indicator is 'No'"
+    And I see warning containing message: "DSTRWRN1056 - Cannot have Sending Virtual Currency as empty  when Attempted Transaction Indicator is 'No'"
     And I see warning containing message: "DSTRWRN116 - This field cannot be empty and Disposition Details is 'Other'"
     # Disposition Details - Fulfilling Sending/ReceivingVC - DSTRWRN404 - Involvement/Account Holder is mandatory.
     When I select value: "<dispositionDetail>" from dropdown list with name: "DISPOSITION_DETAILS"
@@ -351,8 +421,8 @@ Feature: Checking AutoPopulate Button - Completing Action
     # Disposition Details - Sending/ReceivingVC errors.
     And I select value: "<dispositionDetail>" from dropdown list with name: "DISPOSITION_DETAILS"
     And I click button with label: "Validate and Save"
-    Then I see warning containing message: "DSTRWRN1021 - Cannot have Sending Virtual Currency Address as empty when Receiving Virtual is empty and Disposition Details as 'Added to virtual currency wallet' or 'Outgoing virtual currency transfer' and Transacton Indicator as 'No'"
-    And I see warning containing message: "DSTRWRN1019 - Cannot have Receiving Virtual Currency Address  as empty when Sending Virtual is empty and Disposition Details as 'Added to virtual currency wallet' or 'Outgoing virtual currency transfer' and Transacton Indicator as 'No'"
+    Then I see warning containing message: "DSTRWRN1056 - Cannot have Sending Virtual Currency as empty  when Attempted Transaction Indicator is 'No'"
+    And I see warning containing message: "DSTRWRN1059 - Cannot have Receiving Virtual Currency as empty  when Attempted Transaction Indicator is 'No'"
     And I see warning containing message: "DSTRWRN4011 - 'Financial Inst Number' is not required if 'Disposition Details' is one of 'Purchase of jewellery', 'Purchase precious metals', 'Holding funds' or 'Purchase of precious stones'."
     And I see warning containing message: "DSTRWRN166 - This field cannot have a value and Disposition Details be one of the following 'Purchase jewellery', 'Purchase precious metals', 'Holding funds', 'Purchase of precious stones'."
     # Disposition Details - Fulfilling Sending/ReceivingVC - DSTRWRN404 - Involvement/Account Holder is mandatory.
