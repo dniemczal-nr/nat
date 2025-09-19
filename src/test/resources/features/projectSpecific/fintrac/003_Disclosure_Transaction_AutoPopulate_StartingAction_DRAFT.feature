@@ -12,6 +12,7 @@ Feature: Checking AutoPopulate Button - Starting Action
     And I am on Main Menu
 
   @Prerequirement_CreateDisclosureWithTransactions
+    @test2
   Scenario Outline: Create case and disclosure with linked transaction
     # Creating case
     When I open menu item: "My Work->My Cases->Create Case"
@@ -58,9 +59,14 @@ Feature: Checking AutoPopulate Button - Starting Action
       | TestAuto |
 
   @StartingAction_TypesOfFundsWithSuccess
+  @test2
   Scenario: Auto Populate - Starting Action - Types of Funds with expected success at the beginning
+    # Unlocking disclosure if needed
+    When I open menu item: "Administration->Operations->Lock Manager"
+    And I search for locked Disclosure and unlock it if it is needed on Lock Manager Page
     # Searching Disclosure
-    When I open menu item: "Group Work->FINTRAC STR Home"
+    And I am on Main Menu
+    And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
     And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
     #And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page
@@ -136,8 +142,12 @@ Feature: Checking AutoPopulate Button - Starting Action
   # Jewellery, Precious metals, Precious stones
   @StartingAction_JewelleryPreciousMetalsPreciousStones
   Scenario Outline: Auto Populate - Starting Action - <typeOfFunds>
+     # Unlocking disclosure if needed
+    When I open menu item: "Administration->Operations->Lock Manager"
+    And I search for locked Disclosure and unlock it if it is needed on Lock Manager Page
     # Searching Disclosure
-    When I open menu item: "Group Work->FINTRAC STR Home"
+    And I am on Main Menu
+    And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
     And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
     #And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page
@@ -220,8 +230,12 @@ Feature: Checking AutoPopulate Button - Starting Action
     # Other
   @StartingAction_Other
   Scenario Outline: Auto Populate - Starting Action - Other
+     # Unlocking disclosure if needed
+    When I open menu item: "Administration->Operations->Lock Manager"
+    And I search for locked Disclosure and unlock it if it is needed on Lock Manager Page
     # Searching Disclosure
-    When I open menu item: "Group Work->FINTRAC STR Home"
+    And I am on Main Menu
+    And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
     And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
     #And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page
@@ -274,8 +288,12 @@ Feature: Checking AutoPopulate Button - Starting Action
    #  Virtual Currency
   @StartingAction_VirtualCurrency
   Scenario Outline: Auto Populate - Starting Action - Virtual Currency
+     # Unlocking disclosure if needed
+    When I open menu item: "Administration->Operations->Lock Manager"
+    And I search for locked Disclosure and unlock it if it is needed on Lock Manager Page
     # Searching Disclosure
-    When I open menu item: "Group Work->FINTRAC STR Home"
+    And I am on Main Menu
+    And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
     And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
     #And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page

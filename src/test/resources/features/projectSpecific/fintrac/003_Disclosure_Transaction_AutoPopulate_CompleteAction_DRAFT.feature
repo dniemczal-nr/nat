@@ -61,18 +61,19 @@ Feature: Checking AutoPopulate Button - Completing Action
   @CompletingAction_DispositionDetailsWithSuccess
   Scenario: Auto Populate - Completing Action - Disposition details with expected success at the beginning
     # Unlocking disclosure if it's locked
-#    When I open menu item: "Administration->Operations->Lock Manager"
-#    And I search for locked Disclosure and unlock it if it is needed on Lock Manager Page
+    When I open menu item: "Administration->Operations->Lock Manager"
+    And I search for locked Disclosure and unlock it if it is needed on Lock Manager Page
     # Searching Disclosure
-    When I open menu item: "Group Work->FINTRAC STR Home"
+    And I am on Main Menu
+    And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
     #And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page
     And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
      # Auto Populate button
-#    And I click button with label: "Auto Populate"
-#    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I click button with label: "Auto Populate"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Edit Transaction
     When I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
     And I click on tab with label: "Completing Action"
@@ -169,7 +170,11 @@ Feature: Checking AutoPopulate Button - Completing Action
 
   @CompletingAction_SendingReceivingVCAddressOnly
   Scenario Outline: Auto Populate - Completing Action - Sending/Receiving VC Address Only - <dispositionDetail>
+     # Unlocking disclosure if needed
+    When I open menu item: "Administration->Operations->Lock Manager"
+    And I search for locked Disclosure and unlock it if it is needed on Lock Manager Page
     # Searching Disclosure
+    And I am on Main Menu
     When I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
     And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
@@ -249,8 +254,12 @@ Feature: Checking AutoPopulate Button - Completing Action
 
   @CompletingAction_SendingReceivingVCAddressAndOther
   Scenario Outline: Auto Populate - Completing Action - Sending/Receiving VC Address and Other - <dispositionDetail>
+     # Unlocking disclosure if needed
+    When I open menu item: "Administration->Operations->Lock Manager"
+    And I search for locked Disclosure and unlock it if it is needed on Lock Manager Page
     # Searching Disclosure
-    When I open menu item: "Group Work->FINTRAC STR Home"
+    And I am on Main Menu
+    And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
     And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
     #And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page
@@ -318,8 +327,12 @@ Feature: Checking AutoPopulate Button - Completing Action
 
   @CompletingAction_SendingReceivingVCAddressAndAccNumFinInsEmpty
   Scenario Outline: Auto Populate - Completing Action - Sending/Receiving VC Address and Acc Num, Fin ins empty - <dispositionDetail>
-    # Searching Disclosure
-    When I open menu item: "Group Work->FINTRAC STR Home"
+     # Unlocking disclosure if needed
+    When I open menu item: "Administration->Operations->Lock Manager"
+    And I search for locked Disclosure and unlock it if it is needed on Lock Manager Page
+      # Searching Disclosure
+    And I am on Main Menu
+    And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
     And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
     #And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page
@@ -397,8 +410,12 @@ Feature: Checking AutoPopulate Button - Completing Action
 
   @CompletingAction_AccNumFinInsEmpty
   Scenario Outline: Auto Populate - Completing Action - Acc Num, Fin ins empty - <dispositionDetail>
+     # Unlocking disclosure if needed
+    When I open menu item: "Administration->Operations->Lock Manager"
+    And I search for locked Disclosure and unlock it if it is needed on Lock Manager Page
     # Searching Disclosure
-    When I open menu item: "Group Work->FINTRAC STR Home"
+    And I am on Main Menu
+    And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
     And I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page
     #And I click on edit disclosure action button related to case id: "C250901340" on Fintrac STR Home Page
