@@ -9,7 +9,7 @@ Feature: SNBV8-1143 - Verifying Data Source Dropdown List
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verifying Data Source Dropdown List
+  Scenario Outline: Verifying Data Source Dropdown List for User "<Users>"
     When I log into NetReveal as "<Users>"
     And I am on Main Menu
     And I open menu item: "<Menu>"
@@ -23,6 +23,10 @@ Feature: SNBV8-1143 - Verifying Data Source Dropdown List
     When I click button with label: "Search"
     And I enter value: "Subject" to filter field: "Data source"
     Then I see value: "Subject" in field: " AT_DATASOURCE_ID"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field             | value                                             |
+      | Date From         | 01/05/2025                                        |
+      #| Data Source       | Subject                                           |
 
     Examples:
       | Users             | Menu                                 |
@@ -31,7 +35,7 @@ Feature: SNBV8-1143 - Verifying Data Source Dropdown List
       | sanctinvestigator | Group Work->All Alerts               |
       | sanctsupervisor   | Group Work->All Alerts               |
 
-  Scenario Outline: Verifying Data Source Dropdown List
+  Scenario Outline: Verifying Data Source Dropdown List for User "<Users>"
     When I log into NetReveal as "<Users>"
     And I am on Main Menu
     And I open menu item: "<Menu>"
@@ -45,6 +49,10 @@ Feature: SNBV8-1143 - Verifying Data Source Dropdown List
     When I click element by id: "Search_spanicon"
     And I enter value: "Subject" to filter field: "Data source"
     Then I see value: "Subject" in field: " AT_DATASOURCE_ID"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field             | value                                             |
+      | Date From         | 01/05/2025                                        |
+      #| Data Source       | Subject                                           |
 
     Examples:
       | Users             | Menu                                 |

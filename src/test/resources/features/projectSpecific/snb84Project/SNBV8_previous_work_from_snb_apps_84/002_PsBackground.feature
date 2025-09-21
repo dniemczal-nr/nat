@@ -4,12 +4,12 @@
 @SNBV8_workflowactions
 @SNBV8_sanctionswlm
 
-Feature: SNB Workflow Actions - Sanctions WLM
+Feature: SNB Workflow Actions - Request to Match - Escalate to Sanctions - Sanctions WLM
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Escalate To Sanctions - WLMView
+  Scenario Outline: Escalate To Sanctions - WLMView and source "<source>"
   When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -42,6 +42,7 @@ Feature: SNB Workflow Actions - Sanctions WLM
     And I click button with label: "Confirm"
     And I search and select for "<assignToUser2>" user in "<group2>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
     Then I logout
 
 Examples:
