@@ -44,7 +44,7 @@ Feature: SNBV8-1143 - Verifying Data Source Dropdown List
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     #And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I am providing and submitting a search criteria on My Alerts:
+    And I am providing and submitting a search criteria on All Alerts:
       | field             | value                                             |
       | Date From         | 01/05/2025                                        |
       #| Data Source       | Subject                                           |
