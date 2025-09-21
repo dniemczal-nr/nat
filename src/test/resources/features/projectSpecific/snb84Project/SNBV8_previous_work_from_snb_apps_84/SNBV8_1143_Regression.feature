@@ -88,10 +88,8 @@ Feature: SNBV8-1143 - Verifying Fields on All Alert Screen
     And I see value: "Score Between" in field: "pairLeft captionspan_WLM_AlertsSearch_ScoreBetween"
     And I see value: "Customer Segment" in field: "pairLeft captionspan_WLM_AlertsSearch_CustomerSegment"
     And I scroll screen down
-    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_EIM_AlertsSearchResults_interactiveListTable_1"
-    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I click element by id: "ToolTables_SNB_EIM_AlertsSearchResults_interactiveListTable_4"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I see column: "Alert Identifier" in section: "Matching Alerts"
     And I see column: "Type/Sub-Type" in section: "Matching Alerts"
     And I see column: "Description" in section: "Matching Alerts"
