@@ -36,6 +36,10 @@ Feature: SNB Workflow Actions - Sanctions WLM
     And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Escalate To Sanctions"
+    And I click button with label: "Cancel"
+    Then I assert that Alert status is exactly "Match Requested" on Alert Details Page
+    When I select key action type: "Escalate To Sanctions"
+    And I click button with label: "Confirm"
     And I search and select for "<assignToUser2>" user in "<group2>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I logout
