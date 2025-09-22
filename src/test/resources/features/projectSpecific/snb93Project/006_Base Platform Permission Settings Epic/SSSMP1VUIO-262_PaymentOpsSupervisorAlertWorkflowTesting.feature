@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-262
-@snb_apps_93_1.3.0
+@snb_apps_93_2.00.0
 @snb_apps_93_006
 
 
@@ -18,11 +18,12 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -40,19 +41,21 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
 
     Examples:
-      | users                  | Alerts | Domain             |
-      | payment_ops_supervisor | W%     | Payment Operations |
+      | users                  | Alerts | Domain             | DataSource  |
+      | payment_ops_supervisor | W%     | Payment Operations | SarieMX     |
+      | payment_ops_supervisor | W%     | Payment Operations | SWIFT       |
 
   Scenario Outline: 2 - Negative test for Payment Ops Supervisor from Information Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -86,6 +89,7 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>              |
       | Active/Inactive | Active                |
       | Status          | Information Requested |
+      | Data Source     | <DataSource>          |
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "Information Requested" value
@@ -95,19 +99,21 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I assert that Key Action "No Response" is not present on Alert Details Page
 
     Examples:
-      | users                  | Alerts | Domain             |
-      | payment_ops_supervisor | W%     | Payment Operations |
+      | users                  | Alerts | Domain             | DataSource  |
+      | payment_ops_supervisor | W%     | Payment Operations | SarieMX     |
+      | payment_ops_supervisor | W%     | Payment Operations | SWIFT       |
 
   Scenario Outline: 3 - Negative test for Payment Ops Supervisor from No Response status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -149,11 +155,12 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value       |
-      | Date From       | 01/05/2009  |
-      | Alert ID        | <Alerts>    |
-      | Active/Inactive | Active      |
-      | Status          | No Response |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | No Response  |
+      | Data Source     | <DataSource> |
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "No Response" value
@@ -164,8 +171,9 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Information" is not present on Alert Details Page
 
     Examples:
-      | users                  | Alerts | Domain             |
-      | payment_ops_supervisor | W%     | Payment Operations |
+      | users                  | Alerts | Domain             | DataSource  |
+      | payment_ops_supervisor | W%     | Payment Operations | SarieMX     |
+      | payment_ops_supervisor | W%     | Payment Operations | SWIFT       |
 
 
   Scenario Outline: 4 - Positive test Investigation Required for Payment Ops Supervisor from Reject Requested, Release Requested status
@@ -173,11 +181,12 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
@@ -200,11 +209,12 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | <Status>   |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -218,9 +228,11 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     Then I assert that Alert status is "Under Investigation"
 
     Examples:
-      | users                  | Action          | Status            | Alerts | Domain             |
-      | payment_ops_supervisor | Request Release | Release Requested | W%     | Payment Operations |
-      | payment_ops_supervisor | Request Reject  | Reject Requested  | W%     | Payment Operations |
+      | users                  | Action          | Status            | Alerts | Domain             | DataSource  |
+      | payment_ops_supervisor | Request Release | Release Requested | W%     | Payment Operations | SarieMX     |
+      | payment_ops_supervisor | Request Reject  | Reject Requested  | W%     | Payment Operations | SarieMX     |
+      | payment_ops_supervisor | Request Release | Release Requested | W%     | Payment Operations | SWIFT       |
+      | payment_ops_supervisor | Request Reject  | Reject Requested  | W%     | Payment Operations | SWIFT       |
 
 
   Scenario Outline: 5 - Positive test Reject,Release for Payment Ops Supervisor from Reject Requested, Release Requested status
@@ -228,11 +240,12 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
@@ -255,11 +268,12 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | <Status>   |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -268,20 +282,23 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I assert that Key Action "<FinalAction>" is present on Alert Details Page
 
     Examples:
-      | users                  | Action          | Status            | FinalAction | Alerts | Domain             |
-      | payment_ops_supervisor | Request Release | Release Requested | Release     | W%     | Payment Operations |
-      | payment_ops_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Payment Operations |
+      | users                  | Action          | Status            | FinalAction | Alerts | Domain             | DataSource  |
+      | payment_ops_supervisor | Request Release | Release Requested | Release     | W%     | Payment Operations | SarieMX     |
+      | payment_ops_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Payment Operations | SarieMX     |
+      | payment_ops_supervisor | Request Release | Release Requested | Release     | W%     | Payment Operations | SWIFT       |
+      | payment_ops_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Payment Operations | SWIFT       |
 
   Scenario Outline: 6 - Positive test for Payment Ops Supervisor execute Investigation Required from Escalation Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -310,6 +327,7 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | Alert ID        | <Alerts>             |
       | Active/Inactive | Active               |
       | Status          | Escalation Requested |
+      | Data Source     | <DataSource>         |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "Escalation Requested" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -324,19 +342,21 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
 
 
     Examples:
-      | users                  | Alerts | Domain             |
-      | payment_ops_supervisor | W%     | Payment Operations |
+      | users                  | Alerts | Domain             | DataSource  |
+      | payment_ops_supervisor | W%     | Payment Operations | SarieMX     |
+      | payment_ops_supervisor | W%     | Payment Operations | SWIFT       |
 
   Scenario Outline: 7 - Positive test Reject for Payment Ops Supervisor from Reject Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -358,11 +378,12 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | <Status>   |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Data Source     | <DataSource> |
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "<Status>" value
@@ -380,8 +401,9 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I assert that Alert status is "Rejected"
 
     Examples:
-      | users                  | Action         | Status           | Alerts | Domain             |
-      | payment_ops_supervisor | Request Reject | Reject Requested | W%     | Payment Operations |
+      | users                  | Action         | Status           | Alerts | Domain             | DataSource  |
+      | payment_ops_supervisor | Request Reject | Reject Requested | W%     | Payment Operations | SarieMX     |
+      | payment_ops_supervisor | Request Reject | Reject Requested | W%     | Payment Operations | SWIFT       |
 
 
   Scenario Outline: 8 - Positive test Release for Payment Ops Supervisor from Release Requested status
@@ -389,11 +411,12 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Active/Inactive | Active     |
-      | Status          | New        |
-      | Data Source     | SarieMX    |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | SarieMX      |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
 #    And I filter results by "Data source" column with "SarieMX" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -433,8 +456,9 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I assert that Alert status is "Released"
 
     Examples:
-      | users                  | Action          | Status            | Domain             |
-      | payment_ops_supervisor | Request Release | Release Requested | Payment Operations |
+      | users                  | Action          | Status            | Domain             | DataSource  |
+      | payment_ops_supervisor | Request Release | Release Requested | Payment Operations | SarieMX     |
+      | payment_ops_supervisor | Request Release | Release Requested | Payment Operations | SWIFT       |
 
   Scenario Outline: 9 - Escalated Alert - Positive test for Payment Ops Supervisor to perform Escalate to Compliance
     When I log into NetReveal as "admin"
@@ -442,11 +466,12 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I open menu item: "Group Work->All Alerts"
     And I am clearing search criteria on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value                 |
-      | Date From       | 01/05/2009            |
-      | Active/Inactive | Active                |
-      | Status          | New                   |
-      | Type/Sub-Type   | Payment Operations    |
+      | field           | value              |
+      | Date From       | 01/05/2009         |
+      | Active/Inactive | Active             |
+      | Status          | New                |
+      | Type/Sub-Type   | Payment Operations |
+      | Data Source     | <DataSource>       |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
@@ -468,11 +493,12 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value                 |
-      | Date From       | 01/05/2009            |
-      | Active/Inactive | Active                |
-      | Status          | Escalation Requested  |
-      | Type/Sub-Type   | Payment Operations    |
+      | field           | value                |
+      | Date From       | 01/05/2009           |
+      | Active/Inactive | Active               |
+      | Status          | Escalation Requested |
+      | Type/Sub-Type   | Payment Operations   |
+      | Data Source     | <DataSource>         |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select key action type: "Escalate to Compliance"
@@ -484,5 +510,6 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     Then I assert that Alert status is "Compliance Confirmation"
 
     Examples:
-      | users                     |
-      | payment_ops_supervisor    |
+      | users                     | DataSource  |
+      | payment_ops_supervisor    | SarieMX     |
+      | payment_ops_supervisor    | SWIFT       |

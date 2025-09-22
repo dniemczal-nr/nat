@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-229
-@snb_apps_93_1.3.0
+@snb_apps_93_2.00.0
 @snb_apps_93_006
 
 
@@ -18,11 +18,12 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Alert ID        | <Alerts>   |
-      | Date From       | 01/05/2009 |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Alert ID        | <Alerts>     |
+      | Date From       | 01/05/2009   |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
@@ -40,19 +41,21 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Information" is not present on Alert Details Page
 
     Examples:
-      | users          | Alerts    |  Domain                |
-      | ssu_supervisor | W%        |  SSU                   |
+      | users          | Alerts    |  Domain                | DataSource  |
+      | ssu_supervisor | W%        |  SSU                   | SarieMX     |
+      | ssu_supervisor | W%        |  SSU                   | SWIFT       |
 
   Scenario Outline: 2 - Negative test for SSU Supervisor from Information Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Alert ID        | <Alerts>   |
-      | Date From       | 01/05/2009 |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Alert ID        | <Alerts>     |
+      | Date From       | 01/05/2009   |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
@@ -87,19 +90,21 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I assert that Key Action "No Response" is not present on Alert Details Page
 
     Examples:
-      | users          | Alerts    |  Domain                |
-      | ssu_supervisor | W%        |  SSU                   |
+      | users          | Alerts    |  Domain                | DataSource  |
+      | ssu_supervisor | W%        |  SSU                   | SarieMX     |
+      | ssu_supervisor | W%        |  SSU                   | SWIFT       |
 
   Scenario Outline: 3 - Negative test for SSU Supervisor from No Response status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Alert ID        | <Alerts>   |
-      | Date From       | 01/05/2009 |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Alert ID        | <Alerts>     |
+      | Date From       | 01/05/2009   |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -147,8 +152,9 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Information" is not present on Alert Details Page
 
     Examples:
-      | users          | Alerts    |  Domain                |
-      | ssu_supervisor | W%        |  SSU                   |
+      | users          | Alerts    |  Domain                | DataSource  |
+      | ssu_supervisor | W%        |  SSU                   | SarieMX     |
+      | ssu_supervisor | W%        |  SSU                   | SWIFT       |
 
 
   Scenario Outline: 4 - Positive test Investigation Required for SSU Supervisor from Reject Requested, Release Requested status
@@ -156,11 +162,12 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Alert ID        | <Alerts>   |
-      | Date From       | 01/05/2009 |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Alert ID        | <Alerts>     |
+      | Date From       | 01/05/2009   |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -194,9 +201,11 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     Then I assert that Alert status is "Under Investigation"
 
     Examples:
-      | users           | Action          | Status             |  Alerts    |  Domain                |
-      | ssu_supervisor  | Request Release | Release Requested  |  W%        |  SSU                   |
-      | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   |
+      | users           | Action          | Status             |  Alerts    |  Domain                | DataSource  |
+      | ssu_supervisor  | Request Release | Release Requested  |  W%        |  SSU                   | SarieMX     |
+      | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | SarieMX     |
+      | ssu_supervisor  | Request Release | Release Requested  |  W%        |  SSU                   | SWIFT       |
+      | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | SWIFT       |
 
 
   Scenario Outline: 5 - Positive test Reject,Release for SSU Supervisor from Reject Requested, Release Requested status
@@ -204,11 +213,12 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Alert ID        | <Alerts>   |
-      | Date From       | 01/05/2009 |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Alert ID        | <Alerts>     |
+      | Date From       | 01/05/2009   |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
@@ -236,21 +246,24 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I assert that Key Action "<FinalAction>" is present on Alert Details Page
 
     Examples:
-      | users           | Action          | Status             | FinalAction       |  Alerts    |  Domain                |
-      | ssu_supervisor  | Request Release | Release Requested  | Release           |  W%        |  SSU                   |
-      | ssu_supervisor  | Request Reject  | Reject Requested   | Reject            |  W%        |  SSU                   |
+      | users          | Action          | Status            | FinalAction | Alerts | Domain | DataSource |
+      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU    | SarieMX    |
+      | ssu_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | SSU    | SarieMX    |
+      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU    | SWIFT      |
+      | ssu_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | SSU    | SWIFT      |
+
 
   Scenario Outline: 6 - Positive test Reject for SSU Supervisor from Reject Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Alert ID        | <Alerts>   |
-      | Date From       | 01/05/2009 |
-      | Active/Inactive | Active     |
-      | Status          | New        |
-      | Data Source     | SarieMX            |
+      | field           | value        |
+      | Alert ID        | <Alerts>     |
+      | Date From       | 01/05/2009   |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -287,8 +300,9 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I assert that Alert status is "Rejected"
 
     Examples:
-      | users           | Action          | Status             |  Alerts    |  Domain                |
-      | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   |
+      | users          | Action         | Status           | Alerts | Domain | DataSource |
+      | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | SarieMX    |
+      | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | SWIFT      |
 
 
   Scenario Outline: 7 - Positive test Release for SSU Supervisor from Release Requested status
@@ -298,12 +312,12 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
 #    And I am clearing search criteria on All Alerts Page
 #    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
-      | Data Source     | SarieMX    |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -341,5 +355,6 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I assert that Alert status is "<FinalStatus>"
 
     Examples:
-      | users          | Action          | Status            | FinalAction | Alerts | Domain  | Reason | FinalStatus |
-      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    |
+      | users          | Action          | Status            | FinalAction | Alerts | Domain  | Reason | FinalStatus | DataSource |
+      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | SarieMX    |
+      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | SWIFT      |

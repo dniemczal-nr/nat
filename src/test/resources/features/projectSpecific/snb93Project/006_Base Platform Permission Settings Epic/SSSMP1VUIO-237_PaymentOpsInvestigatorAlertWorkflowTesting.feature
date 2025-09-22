@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-237
-@snb_apps_93_1.3.0
+@snb_apps_93_2.00.0
 @snb_apps_93_006
 
 
@@ -19,10 +19,11 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value    |
-      | Alert ID        | <alerts> |
-      | Active/Inactive | Active   |
-      | Status          | New      |
+      | field           | value        |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
@@ -46,10 +47,11 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value    |
-      | Alert ID        | <alerts> |
-      | Active/Inactive | Active   |
-      | Status          | New      |
+      | field           | value        |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -93,10 +95,11 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value    |
-      | Alert ID        | <alerts> |
-      | Active/Inactive | Active   |
-      | Status          | New      |
+      | field           | value        |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -122,10 +125,11 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value    |
-      | Alert ID        | <alerts> |
-      | Active/Inactive | Active   |
-      | Status          | New      |
+      | field           | value        |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -167,8 +171,9 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
 
     Examples:
-      | alerts | users                    | GroupName                             | Domain             |
-      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations |
+      | alerts | users                    | GroupName                             | Domain             | DataSource  |
+      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SarieMX     |
+      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SWIFT       |
 
   Scenario Outline: Verify if Payment Operations Investigator can perform Request Information from Under Investigation and No Response, and No response from Information Received.
     When I log into NetReveal as "<users>"
@@ -176,10 +181,11 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value    |
-      | Alert ID        | <alerts> |
-      | Active/Inactive | Active   |
-      | Status          | New      |
+      | field           | value        |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -215,10 +221,11 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value    |
-      | Alert ID        | <alerts> |
-      | Active/Inactive | Active   |
-      | Status          | New      |
+      | field           | value        |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -265,8 +272,9 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
 
     Examples:
-      | alerts | users                    |  Domain             | GroupName                             |
-      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group |
+      | alerts | users                    |  Domain             | GroupName                             | DataSource  |
+      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
+      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
 
 
   Scenario Outline: Verify if Payment Operations Investigator can perform Request Escalation from Under Investigation and No Response.
@@ -275,10 +283,11 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value    |
-      | Alert ID        | <alerts> |
-      | Active/Inactive | Active   |
-      | Status          | New      |
+      | field           | value        |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -304,10 +313,11 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value    |
-      | Alert ID        | <alerts> |
-      | Active/Inactive | Active   |
-      | Status          | New      |
+      | field           | value        |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
@@ -349,5 +359,6 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
 
 
     Examples:
-      | alerts | users                    |  Domain             | GroupName                             |
-      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group |
+      | alerts | users                    |  Domain             | GroupName                             | DataSource  |
+      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
+      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
