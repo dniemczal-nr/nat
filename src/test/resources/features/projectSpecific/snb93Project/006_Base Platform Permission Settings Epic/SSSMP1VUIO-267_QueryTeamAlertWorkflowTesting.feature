@@ -95,7 +95,6 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Date From       | 01/05/2009            |
       | Active/Inactive | Active                |
       | Status          | New                   |
-
     And I search for the remembered transaction ID number 2 in the Message Id field
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first Wlm Alert on the Query Alerts Search Page
@@ -354,7 +353,6 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Date From       | 01/05/2009            |
       | Active/Inactive | Active                |
       | Status          | New                   |
-
     And I search for the remembered transaction ID number 2 in the Message Id field
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first Wlm Alert on the Query Alerts Search Page

@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-263
-@snb_apps_93_1.3.0
+@snb_apps_93_2.00.0
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
@@ -21,11 +21,12 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
 #    And I am clearing search criteria on All Alerts Page
 #    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
 #    And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I filter results by "Status" column with "New" value
@@ -51,9 +52,11 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
 
     Examples:
-      | alerts | users            | GroupName              | GroupName2           | Domain | Action1         | Status2           |
-      | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Reject  | Reject Requested  |
-      | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested |
+      | alerts | users            | GroupName              | GroupName2           | Domain | Action1         | Status2           | DataSource |
+      | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Reject  | Reject Requested  | SarieMX    |
+      | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | SarieMX    |
+      | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Reject  | Reject Requested  | SWIFT      |
+      | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | SWIFT      |
 
 
   Scenario Outline: Verify if AML Investigator can Request Release and Request Reject from No Response
@@ -65,11 +68,12 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
 #    And I am clearing search criteria on All Alerts Page
 #    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
 #    And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
@@ -112,9 +116,11 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | alerts | users            | GroupName1             | Domain | ActionFromNoResponse1 | GroupName3           | Status4           |
-      | W%     | aml_investigator | AML Investigator Group | AML    | Request Release       | AML Supervisor Group | Release Requested |
-      | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  |
+      | alerts | users            | GroupName1             | Domain | ActionFromNoResponse1 | GroupName3           | Status4           | DataSource |
+      | W%     | aml_investigator | AML Investigator Group | AML    | Request Release       | AML Supervisor Group | Release Requested | SarieMX    |
+      | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | SarieMX    |
+      | W%     | aml_investigator | AML Investigator Group | AML    | Request Release       | AML Supervisor Group | Release Requested | SWIFT      |
+      | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | SWIFT      |
 
   Scenario Outline: Verify if AML Investigator can Request Information from No Response
     When I log into NetReveal as "<users>"
@@ -125,11 +131,12 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
 #    And I am clearing search criteria on All Alerts Page
 #    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | <Status>   |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Data Source     | <DataSource> |
 #    And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "<Status>" value
@@ -178,8 +185,9 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
 
 
     Examples:
-      | alerts | users            | Status | GroupName1             | Domain |
-      | W%     | aml_investigator | New    | AML Investigator Group | AML    |
+      | alerts | users            | Status | GroupName1             | Domain | DataSource  |
+      | W%     | aml_investigator | New    | AML Investigator Group | AML    | SarieMX     |
+      | W%     | aml_investigator | New    | AML Investigator Group | AML    | SWIFT       |
 
 
 
