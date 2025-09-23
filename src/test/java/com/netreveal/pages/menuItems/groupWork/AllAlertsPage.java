@@ -472,6 +472,85 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public void fillAllAlertsGenericViewFields(List<Map<String, String>> mapList) {
+        expandSupplementaryAttributesLabel();
+        expandLinkedToLabel();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Type/Sub-Type":
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
+                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
+                        break;
+                    case "Alert Source":
+                        waits.waitForElementVisibility(alertSourceDropDown);
+                        utils.chooseValueFromSelectDropdown(alertSourceDropDown, value);
+                        break;
+                    case "Alert ID":
+                        waits.waitForElementVisibility(searchAlertId);
+                        searchAlertId.clear();
+                        searchAlertId.sendKeys(value);
+                        break;
+                    case "Date From":
+                        waits.waitForElementVisibility(dateFrom);
+                        dateFrom.clear();
+                        dateFrom.sendKeys(value);
+                        break;
+                    case "Created Between/From":
+                        waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
+                        createdBetweenFromInput.clear();
+                        createdBetweenFromInput.sendKeys(value);
+                        createdBetweenFromInput.sendKeys(Keys.TAB);
+                        break;
+                    case "Active/Inactive":
+                        waits.waitForElementVisibility(activeFlag);
+                        utils.chooseValueFromSelectDropdown(activeFlag, value);
+                        break;
+                    case "Status":
+                        waits.waitForElementVisibility(alertStatus);
+                        utils.chooseValueFromSelectDropdown(alertStatus, value);
+                        break;
+                    case "Assigned To":
+                        waits.waitForElementVisibility(assignedToField);
+                        assignedToField.clear();
+                        assignedToField.sendKeys(value);
+                        break;
+                    case "Assigned By":
+                        waits.waitForElementVisibility(assignedByField);
+                        assignedByField.clear();
+                        assignedByField.sendKeys(value);
+                        break;
+                    case "Main Customer Id":
+                        waits.waitForElementVisibility(linkedSubjectRefIdInput);
+                        linkedSubjectRefIdInput.clear();
+                        linkedSubjectRefIdInput.sendKeys(value);
+                        break;
+                    case "Subject Name":
+                        waits.waitForElementVisibility(linkedSubjectNameInput);
+                        linkedSubjectNameInput.clear();
+                        linkedSubjectNameInput.sendKeys(value);
+                        break;
+                    case "Customer Pep Status":
+                        waits.waitForElementVisibility(customerPepStatusDropDown);
+                        utils.chooseValueFromSelectDropdown(customerPepStatusDropDown, value);
+                        break;
+                    case "Source":
+                        waits.waitForElementVisibility(sourceSystemDropDown);
+                        utils.chooseValueFromSelectDropdown(sourceSystemDropDown, value);
+                        break;
+                    case "Data Source":
+                        waits.waitForElementVisibility(dataSourceDropDown);
+                        utils.chooseValueFromSelectDropdown(dataSourceDropDown, value);
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+
     public void fillWlmViewSearchCriteria(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         expandSupplementaryAttributesLabel();
         expandAssignmentAttributesLabel();
@@ -1247,6 +1326,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     public void selectReassignUserCheckbox() {
