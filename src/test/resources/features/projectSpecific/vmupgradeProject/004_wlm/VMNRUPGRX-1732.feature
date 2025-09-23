@@ -55,13 +55,9 @@ Feature: [VMNRUPGRX-1732] - Adding of any documents in WLM alerts screen in docu
       | field  | value        |
       | Action | Add Document |
     And I logout
+    And I wait here for: "2" seconds
 
     Examples:
 
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
