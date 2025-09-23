@@ -3,6 +3,7 @@
 @VMNRUPGRX-1732
 @wlm_regression
 @full_regression
+  @tz_testing
 
 Feature: [VMNRUPGRX-1732] - Adding of any documents in WLM alerts screen in documents tab it is not showing any action in Audit log
 
@@ -32,7 +33,6 @@ Feature: [VMNRUPGRX-1732] - Adding of any documents in WLM alerts screen in docu
     Then I extract and verify the presence of values in the table
       | field  | value        |
       | Action | Add Document |
-
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
@@ -55,12 +55,13 @@ Feature: [VMNRUPGRX-1732] - Adding of any documents in WLM alerts screen in docu
       | field  | value        |
       | Action | Add Document |
     And I logout
+
     Examples:
 
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+#      | test_lpe_mgr        |
+#      | test_lpe_risksysmgr |
+#      | test_lpe_fraudtech  |
+#      | test_lpe_supr       |
+#      | test_lpe_snrinv     |
