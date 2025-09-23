@@ -39,8 +39,11 @@ public class TfAlertsStepDefs {
 
     @Then("^I assert TF alert is last updated by \"([^\"]*)\"$")
     public void iAssertTfAlertIsLastUpdatedBy(String lastUpdatedBy) {
+        logger.info("Running assertion for TF alert last updated by");
         wlmRtAlertDetailsSwiftEimInt =
                 WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage();
+        logger.debug("Expected last updated by: {}", lastUpdatedBy);
+        logger.debug("Actual last updated by: {}", wlmRtAlertDetailsSwiftEimInt.getLastUpdatedBy());
         assertThat(wlmRtAlertDetailsSwiftEimInt.getLastUpdatedBy()).isEqualTo(lastUpdatedBy);
     }
 

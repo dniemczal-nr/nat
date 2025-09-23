@@ -13,6 +13,7 @@ import javax.jms.JMSException;
 import javax.xml.parsers.ParserConfigurationException;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -40,7 +41,6 @@ public class RealtimeStepDefs {
     private WlmXmlHandler wlmXmlHandler;
     private String messageId;
     private String message;
-    private String checkContentActual;
     private String expectedCheck;
     private ArrayList<String> alertIdentifiers;
     private ArrayList<String> checkList;
@@ -251,10 +251,12 @@ public class RealtimeStepDefs {
         );
         Matcher matcher = pattern.matcher(xmlContent);
         if (matcher.find()) {
+            System.out.println("Matched trxId: " + matcher.group(1).trim());
             String transactionId = matcher.group(1).trim();
             alertIdentifiers =
                     DatabaseDataHandler.initDatabaseDataHandler().getAlertIdentifierForResponseTxnId(transactionId);
             System.out.println("Alert identifiers: " + String.join(", ", alertIdentifiers));
+            CommonDataHolder.getInstance().setFirstAlertId(alertIdentifiers.get(0));
         }
     }
     
@@ -265,25 +267,6 @@ public class RealtimeStepDefs {
             ArrayList<String> checksForAlert = DatabaseDataHandler.initDatabaseDataHandler()
                     .getCheckListForAlertIdentifier(alertId);
             checkList.addAll(checksForAlert);
-        }
-    }
-    
-    @When("^I read the actual checks from the response file \"(.*)\"$")
-    public void iReadTheActualChecksFromTheResponseFile(String responseFile) throws InterruptedException {
-        String xmlContent = FileReaderSupport.read(responseFile);
-        Pattern pattern = Pattern.compile("<check>(.*?)</check>", Pattern.DOTALL);
-        Matcher matcher = pattern.matcher(xmlContent);
-        boolean foundAny = false;
-        checkContentActual = "";
-        StringBuilder stringBuilder = new StringBuilder();
-        while (matcher.find()) {
-            foundAny = true;
-            stringBuilder.append(matcher.group(1).trim());
-        }
-        if (!foundAny) {
-            System.out.println("No <check> tags found in the file.");
-        } else {
-            checkContentActual = stringBuilder.toString();
         }
     }
 
@@ -303,5 +286,87 @@ public class RealtimeStepDefs {
                     checkList, String.join(", ", alertIdentifiers));
             throw new AssertionError(message);
         }
+    }
+
+    @When("^I send the mxMessages with numbers in batches file \"(.*)\"$")
+    public void iSendTheMxMessagesWithNumbersInBatchesFile(String numbers) {
+        // Steps to implement (HIGH LEVEL)
+        // Send messages in batches
+        // Save trxIds related to each message
+        // After all the batches are sent, generate a csv file with checks that hit against trxIds (all checks in one column)
+        // After that iterate over that csv file and check if expected checks are present in the alert (CSV)
+        // Save the CSV with all the results
+        String outputFileName = numbers + ".output"; // Define the output file name`
+        sendMessageInBatchesAndSaveTrxIds(numbers, outputFileName); // sending messages in batches from file with their numbers
+        appendChecksToCsvFile(outputFileName); // appending checks to the csv file
+        appendExpectedChecksToCsvFile(outputFileName); // appending expected checks to the csv file
+        validateCsvFileMx(outputFileName); // validating the csv file
+    }
+
+    private void sendMessageInBatchesAndSaveTrxIds(String arg0, String outputFileName) {
+        /**
+         * Open reader with numbers from file
+         * Iterate over the numbers
+         *  Each iteration sends a message with changed identi
+         *  and saves trxId to a newly created file (outputFileName)
+         *  Separator is ';'
+         *  First column is number, second column is trxId
+         */
+        iClearTheMessageQueue(System.getProperty("iso.output.queue.1")); // clearing the output queue before sending messages
+        // Read numbers from the file
+        String[] numbers = FileReaderSupport.read(arg0).split("\n");
+        int count = 0;
+        int countSq = 0;
+        for (String number : numbers) {
+            String trimmedNumber = number.trim();
+            mqHandler = new MqHandler(hostname, port, channel, queueManager, System.getProperty("iso.input.queue"), userId, userPwd);
+            if (!trimmedNumber.isEmpty()) {
+                // Prepare the message with the number
+                iPrepareAWlmTfMessageFromPath("testFiles/mxMessagesCheck/0001.xml".replace("0001", trimmedNumber));
+                message = message.replace("idplaceholder", trimmedNumber); // Assuming idplaceholder is the tag to be replaced with the number
+                // Send the message
+                try {
+                    mqHandler.send(message);
+                    count++;
+                } catch (JMSException e) {
+                    throw new RuntimeException(e);
+                }
+                if (count < 100) {
+                    continue;
+                }
+                // If 100 messages are sent, wait for the responses
+                try {
+                    Thread.sleep(500); // Wait for 5 seconds before sending the next batch
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+                count = 0; // Reset the count after sending a batch
+                countSq++;
+                if (countSq == 2) {
+                    break;
+                }
+                // Save the trxId to the output file
+                MqHandler mqHandlerOutgoing = new MqHandler(hostname, port, channel, queueManager, System.getProperty("iso.output.queue.1"), userId, userPwd);
+                Map<String, String> trxIds = mqHandlerOutgoing.getMessagesIdsAndTrxIds();
+                for (Map.Entry<String, String> entry : trxIds.entrySet()) {
+                    String trxId = entry.getValue();
+                    String numberToSave = entry.getKey();
+                    // Append the number and trxId to the output file
+                    FileWriterSupport.appendToFile(outputFileName, numberToSave + ";" + trxId + "\n");
+                }
+            }
+        }
+    }
+
+    private void appendChecksToCsvFile(String outputFileName) {
+        // Implementation for appending checks to the CSV file
+    }
+
+    private void appendExpectedChecksToCsvFile(String outputFileName) {
+        // Implementation for appending expected checks to the CSV file
+    }
+
+    private void validateCsvFileMx(String outputFileName) {
+        // Implementation for validating the CSV file
     }
 }

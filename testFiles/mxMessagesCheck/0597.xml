@@ -338,6 +338,7 @@
                 <SttlmInf>
                     <SttlmMtd>COVE</SttlmMtd>
                 </SttlmInf>
+                <TtlRtrdIntrBkSttlmAmt Ccy="USD">100</TtlRtrdIntrBkSttlmAmt>
             </GrpHdr>
         </PmtRtr>
     </Document>

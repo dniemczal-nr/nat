@@ -348,7 +348,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 """.formatted(transactionId);
         ArrayList<String> results = new ArrayList<>();
         
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 50; i++) {
             try {
                 netRevealDatabase.setConnection();
                 netRevealDatabase.loadQueryResultSet(query);

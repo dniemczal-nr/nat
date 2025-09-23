@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.google.common.base.Splitter;
+import com.netreveal.pages.alert.WlmTfRtSwiftMessageParsedFields;
 import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.pages.menuItems.watchlistManager.SendTestMessageWlmPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
@@ -56,7 +57,12 @@ public class WatchlistManagerStepDefs {
         sendTestMessageWlmPage = SendTestMessageWlmPage.initSendTestMessageWlmPage();
         sendTestMessageWlmPage.readAndRememberAllParsedFields();
     }
-    
+
+    @Then("I read and remember all of the parsed fields on the alert page")
+    public void iReadAndRememberAllOfTheParsedFieldsOnTheAlertPage() {
+        WlmTfRtSwiftMessageParsedFields.initWlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection().enterParsedFieldsSection().fetchAndStoreParsedFields();
+    }
+
     @Then("I read and print all of the parsed fields")
     public void iReadAndPrintAllOfTheParsedFields() {
         sendTestMessageWlmPage = SendTestMessageWlmPage.initSendTestMessageWlmPage();
@@ -78,52 +84,56 @@ public class WatchlistManagerStepDefs {
             assertThat(CommonDataHolder.getInstance().getParsedFields().get(key)).contains(value);
         }
     }
-    
+
     @Then("^I verify that the fields expected in the \"(.*)\" are present$")
     public void iVerifyThatTheFieldsExpectedInTheArePresent(String fileName) {
-        String expectedFields = FileReaderSupport.read(fileName);
+        String messageType = DatasourceInformationReader.getMessageTypeFromFilename(fileName);
+        Map<String, List<String>> expectedFields =
+                DatasourceInformationReader.getRequiredFieldsForMessageType(messageType);
         Map<String, String> parsedFields = CommonDataHolder.getInstance().getParsedFields();
         List<String> mismatches = new ArrayList<>();
-        
-        for (String expectedField: expectedFields.split("\n")) {
-            logger.debug("Expected field: " + expectedField);
-            String key = expectedField.split(":")[0].trim();
-            String value = expectedField.split(":")[1].trim();
-            logger.debug("Expected key: " + key);
-            logger.debug("Expected value: " + value);
-            
+
+        for (Map.Entry<String, List<String>> entry : expectedFields.entrySet()) {
+            String key = entry.getKey();
+            List<String> expectedValues = entry.getValue();
+
             String actualValue = parsedFields.get(key);
-            logger.debug("Actual values for that key: " + actualValue);
-            
-            // Sprawdzenie czy klucz istnieje
+            logger.debug("Checking field '{}'. Expected values: {}, Actual value: {}", key, expectedValues,
+                    actualValue);
+
+            // Check if the field exists
             if (!parsedFields.containsKey(key)) {
                 String error = String.format("Key '%s' not found in parsed fields", key);
+                logger.warn(error);
+                logger.warn("Expected value was: {}", expectedValues);
+                mismatches.add(error);
+                continue;
+            }
+
+            // Check if the value is not null
+            if (actualValue == null) {
+                String error = String.format("Value for key '%s' is null, expected values: %s", key, expectedValues);
                 logger.warn(error);
                 mismatches.add(error);
                 continue;
             }
-            
-            // Sprawdzenie wartości
-            if (actualValue == null) {
-                String error = String.format("Value for key '%s' is null, expected: %s", key, value);
-                logger.warn(error);
-                mismatches.add(error);
-            } else if (!actualValue.contains(value)) {
-                String error = String.format("Value mismatch for key '%s'. Expected to contain: '%s', but got: '%s'",
-                    key, value, actualValue);
-                logger.warn(error);
-                mismatches.add(error);
+
+            // Check if all expected values are present
+            for (String expectedValue : expectedValues) {
+                if (!actualValue.contains(expectedValue)) {
+                    String error = String.format("Missing value for key '%s'. Expected value '%s' not found in actual" +
+                                                 " value: '%s'", key, expectedValue, actualValue);
+                    logger.warn(error);
+                    mismatches.add(error);
+                }
             }
         }
-        
-        // Końcowa asercja sprawdzająca wszystkie niezgodności
+
+        // Final assertion checking all mismatches
         if (!mismatches.isEmpty()) {
-            String errorMessage = String.format("Found %d field verification failures:%n%s",
-                mismatches.size(),
-                String.join("\n", mismatches));
-            assertWithMessage(errorMessage)
-                .that(mismatches)
-                .isEmpty();
+            String errorMessage = String.format("Found %d field verification failures:%n%s", mismatches.size(),
+                    String.join("\n", mismatches));
+            assertWithMessage(errorMessage).that(mismatches).isEmpty();
         }
     }
 
@@ -179,8 +189,7 @@ public class WatchlistManagerStepDefs {
         modelRepositoryPage.clickCreateProcessingGroupButton();
         String testText = utils.getTextWithUniqueTimestamp("Test");
         modelRepositoryPage.fillProcessingGroupNameField(processingGroupName);
-        modelRepositoryPage.fillProcessingGroupDescriptionTextField("Processing group for 2nd node (created by "
-                                                                    + testText + ")");
+        modelRepositoryPage.fillProcessingGroupDescriptionTextField("Processing group for 2nd node (created by " + testText + ")");
         modelRepositoryPage.clickSaveButtonInCreationPopup();
     }
 
@@ -191,11 +200,11 @@ public class WatchlistManagerStepDefs {
         int attempts = 300;
         while (!isPublished && attempts > 0) {
             modelRepositoryPage.waitFor("1");
-            isPublished = modelRepositoryPage.publishModelToFirstProcessingGroup(
-                    scenarioDataContainer.getValue("modelName"));
+            isPublished = modelRepositoryPage.publishModelToFirstProcessingGroup(scenarioDataContainer.getValue(
+                    "modelName"));
             if (!isPublished) {
-                modelRepositoryPage.logThatPublicationIsNotDone(--attempts,
-                        scenarioDataContainer.getValue("modelName"));
+                modelRepositoryPage.logThatPublicationIsNotDone(--attempts, scenarioDataContainer.getValue("modelName"
+                ));
             }
         }
     }
@@ -207,11 +216,11 @@ public class WatchlistManagerStepDefs {
         int attempts = 300;
         while (!isPublished && attempts > 0) {
             modelRepositoryPage.waitFor("1");
-            isPublished = modelRepositoryPage.publishModelToProcessingGroup(
-                    scenarioDataContainer.getValue("modelName"), processingGroupName);
+            isPublished = modelRepositoryPage.publishModelToProcessingGroup(scenarioDataContainer.getValue("modelName"
+            ), processingGroupName);
             if (!isPublished) {
-                modelRepositoryPage.logThatPublicationIsNotDone(--attempts,
-                        scenarioDataContainer.getValue("modelName"));
+                modelRepositoryPage.logThatPublicationIsNotDone(--attempts, scenarioDataContainer.getValue("modelName"
+                ));
             }
         }
     }
@@ -229,11 +238,9 @@ public class WatchlistManagerStepDefs {
     }
 
     @Then("I assert that value {string} is contained in Matches column on Ad Hoc Lookup Page")
-    public void iAssertThatValueIsContainedInMatchesColumnOnAdHocLookupPage(
-            String expectedHighlightedValue) {
+    public void iAssertThatValueIsContainedInMatchesColumnOnAdHocLookupPage(String expectedHighlightedValue) {
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        assertThat(adHocLookupPage.isValueVisibleInMatchesColumn(expectedHighlightedValue, "subject_name"))
-                .isTrue();
+        assertThat(adHocLookupPage.isValueVisibleInMatchesColumn(expectedHighlightedValue, "subject_name")).isTrue();
     }
 
     @Then("I assert that Workflow completion success message is visible on Model Repository Page")

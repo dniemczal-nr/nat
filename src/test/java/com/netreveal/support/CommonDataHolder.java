@@ -31,6 +31,7 @@ public class CommonDataHolder {
     private String mxResponse;
     private int setNumberOfSuccessfulBatches;
     private boolean skipOutcome;
+    private HashMap<String, HashSet<String>> parsedFieldsAlert;
 
     private CommonDataHolder() {
         customerId = "";
@@ -243,5 +244,13 @@ public class CommonDataHolder {
 
     public boolean isSkipOutcome() {
         return skipOutcome;
+    }
+
+    public void setParsedFieldsAlert(HashMap<String, HashSet<String>> parsedFieldsAlert) {
+        this.parsedFieldsAlert = parsedFieldsAlert;
+    }
+
+    public HashMap<String, HashSet<String>> getParsedFieldsAlert() {
+        return parsedFieldsAlert;
     }
 }

@@ -13,5 +13,6 @@ Feature: 00 Sanity - 10 - Verification of MX message processing in real-time
     And I send the prepared WLM TF message for IMI CIB on queue "DATAGRAM.TNE.ISOINPUT"
     And I save the WLM TF response on queue "QLTNNF0.DATAGRAM.GWO.ISOBOUI1"
     And I save the response to file "testFiles/ispt3/sanity/messages/mxMessage.xml.out"
-    And I read the actual checks from the response file "testFiles/ispt3/sanity/messages/mxMessage.xml.out"
+    And I read the alert identifier for the response in file "testFiles/ispt3/sanity/messages/mxMessage.xml.out"
+    And I read the actual checks for the alert identifier from database
     And I assert the actual checks contain "MX name check against the WORLDCHECK Sanctions ISP Madrid"

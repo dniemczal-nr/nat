@@ -7,6 +7,9 @@ import org.slf4j.LoggerFactory;
 
 import javax.jms.*;
 import java.util.Enumeration;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Pattern;
 
 public class MqHandler {
     private static final Logger logger = LoggerFactory.getLogger(MqHandler.class);
@@ -37,29 +40,41 @@ public class MqHandler {
         connectionFactory.setChannel(channel);
         connectionFactory.setQueueManager(queueManager);
         connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-        
+
         Connection connection = null;
         Session session = null;
         MessageProducer mProducer = null;
-        
+
         try {
             connection = connectionFactory.createConnection(userId, userPwd);
             logger.info("Connection established to MQ server: {}:{}", hostname, port);
-            
+
             session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
             mProducer = session.createProducer(session.createQueue(queueName));
             TextMessage textMessage = session.createTextMessage(message);
-            
+
             mProducer.send(textMessage);
             logger.info("Message successfully sent to queue: {}", queueName);
-            
+
         } catch (JMSException e) {
             logger.error("Failed to send message to queue: {}", queueName, e);
             throw e;
         } finally {
-            if (mProducer != null) try { mProducer.close(); } catch (JMSException e) { logger.warn("Failed to close producer", e); }
-            if (session != null) try { session.close(); } catch (JMSException e) { logger.warn("Failed to close session", e); }
-            if (connection != null) try { connection.close(); } catch (JMSException e) { logger.warn("Failed to close connection", e); }
+            if (mProducer != null) try {
+                mProducer.close();
+            } catch (JMSException e) {
+                logger.warn("Failed to close producer", e);
+            }
+            if (session != null) try {
+                session.close();
+            } catch (JMSException e) {
+                logger.warn("Failed to close session", e);
+            }
+            if (connection != null) try {
+                connection.close();
+            } catch (JMSException e) {
+                logger.warn("Failed to close connection", e);
+            }
         }
     }
 
@@ -268,5 +283,46 @@ public class MqHandler {
                 return lastMessage;  // Return the last message received or null
             }
         }
+    }
+
+    public Map<String, String> getMessagesIdsAndTrxIds() {
+        HashMap<String, String> messages = new HashMap<>();
+        try {
+            MQConnectionFactory connectionFactory = new MQConnectionFactory();
+            connectionFactory.setHostName(hostname);
+            connectionFactory.setPort(port);
+            connectionFactory.setChannel(channel);
+            connectionFactory.setQueueManager(queueManager);
+            connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+            Connection connection = connectionFactory.createConnection(userId, userPwd);
+            connection.start();
+
+            Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+            MessageConsumer consumer = session.createConsumer(session.createQueue(queueName));
+            Message message;
+
+            while ((message = consumer.receiveNoWait()) != null) {
+                if (message instanceof TextMessage) {
+                    String text = ((TextMessage) message).getText();
+                    String messageId = text.substring(text.indexOf("<Id>") + 4, text.indexOf("</Id>"));
+                    // regex to find transaction ID
+                    // EXAMPLE:                      <key><![CDATA[trxId]]></key>
+                    //                     <value><![CDATA[2944562814280284416]]></value>
+                    Pattern txnPattern = Pattern.compile("<key>\\s*<!\\[CDATA\\[trxUd\\]\\]></key>\\s*<value>\\s" +
+                                                         "*<!\\[CDATA\\[(.*?)\\]\\]></value>");
+                    String trxId = null;
+                    if (txnPattern.matcher(text).find()) {
+                        trxId = txnPattern.matcher(text).group(1);
+                    }
+                    messages.put(messageId, trxId);
+                }
+            }
+            consumer.close();
+            session.close();
+            connection.close();
+        } catch (JMSException e) {
+            throw new RuntimeException(e);
+        }
+        return messages;
     }
 }

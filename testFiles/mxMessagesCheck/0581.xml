@@ -12,7 +12,7 @@
         <Fr>
             <FIId>
                 <FinInstnId>
-                    <BICFI>AB12CD34XYZ</BICFI>
+                    <BICFI>BCITESMM</BICFI>
                     <ClrSysMmbId>
                         <MmbId>Parisian Bank</MmbId>
                     </ClrSysMmbId>
@@ -22,7 +22,7 @@
         <To>
             <FIId>
                 <FinInstnId>
-                    <BICFI>AB12CD34XYZ</BICFI>
+                    <BICFI>BCITESMM</BICFI>
                     <ClrSysMmbId>
                         <MmbId>Behdad</MmbId>
                     </ClrSysMmbId>
@@ -30,52 +30,52 @@
             </FIId>
         </To>
         <BizMsgIdr>TEST_PACS004_EIMHDR_abafgsuya</BizMsgIdr>
-        <MsgDefIdr>pacs.008.001.12</MsgDefIdr>
+        <MsgDefIdr>pacs.004.001.13</MsgDefIdr>
         <BizSvc>bsp.philpass.01</BizSvc>
         <CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
     </AppHdr>
-    <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.12">
-        <FIToFICstmrCdtTrf>
+    <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.004.001.13">
+        <PmtRtr>
             <GrpHdr>
-                <MsgId>Message id</MsgId>
+                <MsgId>Message identifier</MsgId>
                 <CreDtTm>2023-07-07T09:47:05.842+08:00</CreDtTm>
-                <NbOfTxs>801</NbOfTxs>
-                <TtlIntrBkSttlmAmt Ccy="USD">77.16</TtlIntrBkSttlmAmt>
+                <NbOfTxs>512</NbOfTxs>
+                <TtlRtrdIntrBkSttlmAmt Ccy="USD">19.66</TtlRtrdIntrBkSttlmAmt>
                 <SttlmInf>
-                    <SttlmMtd>CLRG</SttlmMtd>
+                    <SttlmMtd>INDA</SttlmMtd>
                     <SttlmAcct>
                         <Id>
                             <IBAN>IR00000000000000000000</IBAN>
                         </Id>
-                        <Nm>header_settlement_account_name_abafgsuya</Nm>
+                        <Nm>settlement_account_name_abafgsuya</Nm>
                     </SttlmAcct>
                     <InstgRmbrsmntAgt>
                         <FinInstnId>
-                            <Nm>instructing_reimb_agent_name_abafgsuya</Nm>
+                            <Nm>instructing_reimbursement_agent_name_abafgsuya</Nm>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>instructing_reimb_agent_name_abafgsuya</Nm>
+                            <Nm>instructing_reimbursement_agent_name_abafgsuya</Nm>
                         </BrnchId>
                     </InstgRmbrsmntAgt>
                     <InstgRmbrsmntAgtAcct>
                         <Id>
                             <IBAN>IR00000000000000000000</IBAN>
                         </Id>
-                        <Nm>instructing_reimb_agent_account_name_abafgsuya</Nm>
+                        <Nm>instructing_reimbursement_agent_acc_name_abafgsuya</Nm>
                     </InstgRmbrsmntAgtAcct>
                     <InstdRmbrsmntAgt>
                         <FinInstnId>
-                            <Nm>instructed_reimb_agent_name_abafgsuya</Nm>
+                            <Nm>instructed_reimbursement_agent_name_abafgsuya</Nm>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>instructed_reimb_agent_name_abafgsuya</Nm>
+                            <Nm>instructed_reimbursement_agent_name_abafgsuya</Nm>
                         </BrnchId>
                     </InstdRmbrsmntAgt>
                     <InstdRmbrsmntAgtAcct>
                         <Id>
                             <IBAN>IR00000000000000000000</IBAN>
                         </Id>
-                        <Nm>instructed_reimb_agent_account_name_abafgsuya</Nm>
+                        <Nm>instructed_reimbursement_agent_acc_name_abafgsuya</Nm>
                     </InstdRmbrsmntAgtAcct>
                     <ThrdRmbrsmntAgt>
                         <FinInstnId>
@@ -94,88 +94,49 @@
                 </SttlmInf>
                 <InstgAgt>
                     <FinInstnId>
-                        <BICFI>AB12CD34XYZ</BICFI>
-                        <Nm>instructing_agent_name_abafgsuya</Nm>
+                        <Nm>header_instg_agent_name_abafgsuya</Nm>
                     </FinInstnId>
                     <BrnchId>
-                        <Nm>instructing_agent_name_abafgsuya</Nm>
+                        <Nm>header_instg_agent_name_abafgsuya</Nm>
                     </BrnchId>
                 </InstgAgt>
                 <InstdAgt>
                     <FinInstnId>
-                        <BICFI>AB12CD34XYZ</BICFI>
-                        <Nm>instructed_agent_name_abafgsuya</Nm>
+                        <Nm>header_instd_agent_name_abafgsuya</Nm>
                     </FinInstnId>
                     <BrnchId>
-                        <Nm>instructed_agent_name_abafgsuya</Nm>
+                        <Nm>header_instd_agent_name_abafgsuya</Nm>
                     </BrnchId>
                 </InstdAgt>
             </GrpHdr>
-            <CdtTrfTxInf>
-                <PmtId>
-                    <EndToEndId>Payment e2e id</EndToEndId>
-                </PmtId>
-                <IntrBkSttlmAmt Ccy="NOK">81.90</IntrBkSttlmAmt>
-                <ChrgBr>CRED</ChrgBr>
+            <OrgnlGrpInf>
+                <OrgnlMsgId>Message identification</OrgnlMsgId>
+                <OrgnlMsgNmId>Original message name</OrgnlMsgNmId>
+                <RtrRsnInf>
+                    <Orgtr>
+                        <Nm>return_reason_info_originator_name_abafgsuya</Nm>
+                        <CtctDtls>
+                            <Nm>return_reason_info_originator_contact_name_abafgsuya</Nm>
+                        </CtctDtls>
+                    </Orgtr>
+                </RtrRsnInf>
+            </OrgnlGrpInf>
+            <TxInf>
+                <OrgnlIntrBkSttlmAmt Ccy="NOK">23.11</OrgnlIntrBkSttlmAmt>
+                <RtrdIntrBkSttlmAmt Ccy="NOK">23.10</RtrdIntrBkSttlmAmt>
                 <ChrgsInf>
-                    <Amt Ccy="EUR">123.09</Amt>
+                    <Amt Ccy="USD">123.11</Amt>
                     <Agt>
                         <FinInstnId>
-                            <Nm>charges_agent_name_abafgsuya</Nm>
+                            <Nm>chrgs_bearer_agent_name_abafgsuya</Nm>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>charges_agent_name_abafgsuya</Nm>
+                            <Nm>chrgs_bearer_agent_name_abafgsuya</Nm>
                         </BrnchId>
                     </Agt>
                 </ChrgsInf>
-                <PrvsInstgAgt1>
-                    <FinInstnId>
-                        <BICFI>AB12CD34XYZ</BICFI>
-                        <Nm>previous_instructing_agent_name_abafgsuya</Nm>
-                    </FinInstnId>
-                    <BrnchId>
-                        <Nm>previous_instructing_agent_name_abafgsuya</Nm>
-                    </BrnchId>
-                </PrvsInstgAgt1>
-                <PrvsInstgAgt1Acct>
-                    <Id>
-                        <IBAN>IR00000000000000000000</IBAN>
-                    </Id>
-                    <Nm>previous_instructing_agent_acc_name_abafgsuya</Nm>
-                </PrvsInstgAgt1Acct>
-                <PrvsInstgAgt2>
-                    <FinInstnId>
-                        <BICFI>AB12CD34XYZ</BICFI>
-                        <Nm>previous_instructing_agent_name_abafgsuya</Nm>
-                    </FinInstnId>
-                    <BrnchId>
-                        <Nm>previous_instructing_agent_name_abafgsuya</Nm>
-                    </BrnchId>
-                </PrvsInstgAgt2>
-                <PrvsInstgAgt2Acct>
-                    <Id>
-                        <IBAN>IR00000000000000000000</IBAN>
-                    </Id>
-                    <Nm>previous_instructing_agent_acc_name_abafgsuya</Nm>
-                </PrvsInstgAgt2Acct>
-                <PrvsInstgAgt3>
-                    <FinInstnId>
-                        <BICFI>AB12CD34XYZ</BICFI>
-                        <Nm>previous_instructing_agent_name_abafgsuya</Nm>
-                    </FinInstnId>
-                    <BrnchId>
-                        <Nm>previous_instructing_agent_name_abafgsuya</Nm>
-                    </BrnchId>
-                </PrvsInstgAgt3>
-                <PrvsInstgAgt3Acct>
-                    <Id>
-                        <IBAN>IR00000000000000000000</IBAN>
-                    </Id>
-                    <Nm>previous_instructing_agent_acc_name_abafgsuya</Nm>
-                </PrvsInstgAgt3Acct>
                 <InstgAgt>
                     <FinInstnId>
-                        <BICFI>AB12CD34XYZ</BICFI>
                         <Nm>instructing_agent_name_abafgsuya</Nm>
                     </FinInstnId>
                     <BrnchId>
@@ -184,277 +145,337 @@
                 </InstgAgt>
                 <InstdAgt>
                     <FinInstnId>
-                        <BICFI>AB12CD34XYZ</BICFI>
                         <Nm>instructed_agent_name_abafgsuya</Nm>
                     </FinInstnId>
                     <BrnchId>
                         <Nm>instructed_agent_name_abafgsuya</Nm>
                     </BrnchId>
                 </InstdAgt>
-                <IntrmyAgt1>
-                    <FinInstnId>
-                        <BICFI>AB12CD34XYZ</BICFI>
-                        <Nm>intermediary_agent_name_abafgsuya</Nm>
-                    </FinInstnId>
-                    <BrnchId>
-                        <Nm>intermediary_agent_name_abafgsuya</Nm>
-                    </BrnchId>
-                </IntrmyAgt1>
-                <IntrmyAgt1Acct>
-                    <Id>
-                        <IBAN>IR00000000000000000000</IBAN>
-                    </Id>
-                    <Nm>intermediary_agent_account_name_abafgsuya</Nm>
-                </IntrmyAgt1Acct>
-                <IntrmyAgt2>
-                    <FinInstnId>
-                        <BICFI>AB12CD34XYZ</BICFI>
-                        <Nm>intermediary_agent_name_abafgsuya</Nm>
-                    </FinInstnId>
-                    <BrnchId>
-                        <Nm>intermediary_agent_name_abafgsuya</Nm>
-                    </BrnchId>
-                </IntrmyAgt2>
-                <IntrmyAgt2Acct>
-                    <Id>
-                        <IBAN>IR00000000000000000000</IBAN>
-                    </Id>
-                    <Nm>intermediary_agent_account_name_abafgsuya</Nm>
-                </IntrmyAgt2Acct>
-                <IntrmyAgt3>
-                    <FinInstnId>
-                        <BICFI>AB12CD34XYZ</BICFI>
-                        <Nm>intermediary_agent_name_abafgsuya</Nm>
-                    </FinInstnId>
-                    <BrnchId>
-                        <Nm>intermediary_agent_name_abafgsuya</Nm>
-                    </BrnchId>
-                </IntrmyAgt3>
-                <IntrmyAgt3Acct>
-                    <Id>
-                        <IBAN>IR00000000000000000000</IBAN>
-                    </Id>
-                    <Nm>intermediary_agent_account_name_abafgsuya</Nm>
-                </IntrmyAgt3Acct>
-                <UltmtDbtr>
-                    <Nm>ultimate_creditor_name_abafgsuya</Nm>
-                    <Id>
-                        <OrgId>
-                            <LEI>ABCD1234WXYZ6789QW01</LEI>
-                        </OrgId>
-                    </Id>
-                    <CtctDtls>
-                        <Nm>ultimate_creditor_contact_details_name_abafgsuya</Nm>
-                    </CtctDtls>
-                </UltmtDbtr>
-                <InitgPty>
-                    <Nm>initiator_name_abafgsuya</Nm>
-                    <CtctDtls>
-                        <Nm>initiator_contact_details_name_abafgsuya</Nm>
-                    </CtctDtls>
-                </InitgPty>
-                <Dbtr>
-                    <Nm>debtor_name_abafgsuya</Nm>
-                    <PstlAdr>
-                        <StrtNm>debtor_address_street_abafgsuya</StrtNm>
-                        <BldgNb>7123</BldgNb>
-                        <PstCd>dbtr_post_abafgsuya</PstCd>
-                        <TwnNm>debtor_town_name_abafgsuya</TwnNm>
-                        <Ctry>PL</Ctry>
-                        <AdrLine>debtor_address_line_abafgsuya</AdrLine>
-                    </PstlAdr>
-                    <Id>
-                        <!--                        debtor_identification_number_1-->
-                        <PrvtId>
-                            <DtAndPlcOfBirth>
-                                <BirthDt>01-02-2025</BirthDt>
-                                <CityOfBirth>Poznan</CityOfBirth>
-                                <CtryOfBirth>PL</CtryOfBirth>
-                            </DtAndPlcOfBirth>
-                            <Othr>
-                                <Id>Identifier</Id>
-                                <SchmeNm>
-                                    <Prtry>debtor_identification_scheme_abafgsuya</Prtry>
-                                </SchmeNm>
-                                <Issr>Issuer</Issr>
-                            </Othr>
-                        </PrvtId>
-                    </Id>
-                    <CtctDtls>
-                        <Nm>debtor_contact_details_name</Nm>
-                    </CtctDtls>
-                </Dbtr>
-                <DbtrAcct>
-                    <Id>
-                        <IBAN>IR00000000000000000000</IBAN>
-                    </Id>
-                    <Nm>debtor_account_name_abafgsuya</Nm>
-                    <Prxy>
-                        <Id>debtor_account_abafgsuya</Id>
-                    </Prxy>
-                </DbtrAcct>
-                <DbtrAgt>
-                    <FinInstnId>
-                        <BICFI>AB12CD34XYZ</BICFI>
-                        <Nm>debtor_agent_name_abafgsuya</Nm>
-                    </FinInstnId>
-                    <BrnchId>
-                        <Nm>debtor_agent_name_abafgsuya</Nm>
-                    </BrnchId>
-                </DbtrAgt>
-                <DbtrAgtAcct>
-                    <Id>
-                        <IBAN>IR00000000000000000000</IBAN>
-                    </Id>
-                    <Nm>debtor_agent_acc_name_abafgsuya</Nm>
-                </DbtrAgtAcct>
-                <CdtrAgt>
-                    <FinInstnId>
-                        <BICFI>AB12CD34XYZ</BICFI>
-                        <Nm>creditor_agent_name_abafgsuya</Nm>
-                    </FinInstnId>
-                    <BrnchId>
-                        <Nm>creditor_agent_name_abafgsuya</Nm>
-                    </BrnchId>
-                </CdtrAgt>
-                <CdtrAgtAcct>
-                    <Id>
-                        <IBAN>IR00000000000000000000</IBAN>
-                    </Id>
-                    <Nm>creditor_agent_account_name_abafgsuya</Nm>
-                </CdtrAgtAcct>
-                <Cdtr>
-                    <Nm>creditor_name_abafgsuya</Nm>
-                    <Id>
-                        <OrgId>
-                            <AnyBIC>A1B2CD34EF5</AnyBIC>
-                            <LEI>ABCD1234WXYZ6789QW01</LEI>
-                        </OrgId>
-                    </Id>
-                    <CtctDtls>
-                        <Nm>creditor_contact_details_name_abafgsuya</Nm>
-                    </CtctDtls>
-                </Cdtr>
-                <CdtrAcct>
-                    <Id>
-                        <IBAN>IR00000000000000000000</IBAN>
-                    </Id>
-                    <Nm>creditor_account_name_abafgsuya</Nm>
-                    <Prxy>
-                        <Id>creditor_account_abafgsuya</Id>
-                    </Prxy>
-                </CdtrAcct>
-                <UltmtCdtr>
-                    <Nm>ultimate_creditor_name_abafgsuya</Nm>
-                    <Id>
-                        <OrgId>
-                            <LEI>ABCD1234WXYZ6789QW01</LEI>
-                        </OrgId>
-                    </Id>
-                    <CtctDtls>
-                        <Nm>ultimate_creditor_contact_details_name_abafgsuya</Nm>
-                    </CtctDtls>
-                </UltmtCdtr>
-                <InstrForCdtrAgt>
-                    <InstrInf>instructions_abafgsuya</InstrInf>
-                </InstrForCdtrAgt>
-                <InstrForNxtAgt>
-                    <InstrInf>instructions_abafgsuya</InstrInf>
-                </InstrForNxtAgt>
-                <RgltryRptg>
-                    <Authrty>
-                        <Nm>regulatory_reporting_authority_name_abafgsuya</Nm>
-                    </Authrty>
-                </RgltryRptg>
-                <Tax>
+                <RtrChain>
+                    <UltmtDbtr>
+                        <Pty>
+                            <Nm>ultimate_debtor_name_abafgsuya</Nm>
+                            <CtctDtls>
+                                <Nm>ultimate_debtor_contact_details_nonhitting_name</Nm>
+                            </CtctDtls>
+                        </Pty>
+                    </UltmtDbtr>
                     <Dbtr>
-                        <Authstn>
-                            <Nm>debtor_authorisation_name_abafgsuya</Nm>
-                        </Authstn>
+                        <Pty>
+                            <Nm>previous_instructing_agent_name_abafgsuya</Nm>
+                            <CtctDtls>
+                                <Nm>debtor_contact_details_name</Nm>
+                            </CtctDtls>
+                        </Pty>
                     </Dbtr>
-                </Tax>
-                <RltdRmtInf>
-                    <RmtLctnDtls>
-                        <Mtd>FAXI</Mtd>
-                        <PstlAdr>
-                            <Nm>remittance_location_name_abafgsuya</Nm>
-                            <Adr>
-                                <TwnNm>Zgierz</TwnNm>
-                            </Adr>
-                        </PstlAdr>
-                    </RmtLctnDtls>
-                </RltdRmtInf>
-                <RmtInf>
-                    <Strd>
-                        <Invcr>
-                            <Nm>invoicer_name_abafgsuya</Nm>
+                    <InitgPty>
+                        <Pty>
+                            <Nm>initiating_party_name_abafgsuya</Nm>
                             <CtctDtls>
-                                <Nm>invoicer_contact_details_name_abafgsuya</Nm>
+                                <Nm>initiating_party_contact_details_name_abafgsuya</Nm>
                             </CtctDtls>
-                        </Invcr>
-                        <Invcee>
-                            <Nm>invoicee_name_abafgsuya</Nm>
+                        </Pty>
+                    </InitgPty>
+                    <DbtrAgt>
+                        <FinInstnId>
+                            <Nm>debtor_agent_name_abafgsuya</Nm>
+                        </FinInstnId>
+                        <BrnchId>
+                            <Nm>debtor_agent_name_abafgsuya</Nm>
+                        </BrnchId>
+                    </DbtrAgt>
+                    <PrvsInstgAgt1>
+                        <FinInstnId>
+                            <Nm>previous_instructing_agent_name_abafgsuya</Nm>
+                        </FinInstnId>
+                        <BrnchId>
+                            <Nm>previous_instructing_agent_name_abafgsuya</Nm>
+                        </BrnchId>
+                    </PrvsInstgAgt1>
+                    <PrvsInstgAgt2>
+                        <FinInstnId>
+                            <Nm>previous_instructing_agent_name_abafgsuya</Nm>
+                        </FinInstnId>
+                        <BrnchId>
+                            <Nm>intermediary_agent_name_abafgsuya</Nm>
+                        </BrnchId>
+                    </PrvsInstgAgt2>
+                    <PrvsInstgAgt3>
+                        <FinInstnId>
+                            <Nm>previous_instructing_agent_name_abafgsuya</Nm>
+                        </FinInstnId>
+                        <BrnchId>
+                            <Nm>intermediary_agent_name_abafgsuya</Nm>
+                        </BrnchId>
+                    </PrvsInstgAgt3>
+                    <IntrmyAgt1>
+                        <FinInstnId>
+                            <Nm>intermediary_agent_name_abafgsuya</Nm>
+                        </FinInstnId>
+                        <BrnchId>
+                            <Nm>instructing_reimbursement_agent_name_abafgsuya</Nm>
+                        </BrnchId>
+                    </IntrmyAgt1>
+                    <IntrmyAgt2>
+                        <FinInstnId>
+                            <Nm>intermediary_agent_name_abafgsuya</Nm>
+                        </FinInstnId>
+                        <BrnchId>
+                            <Nm>intermediary_agent_name_abafgsuya</Nm>
+                        </BrnchId>
+                    </IntrmyAgt2>
+                    <IntrmyAgt3>
+                        <FinInstnId>
+                            <Nm>intermediary_agent_name_abafgsuya</Nm>
+                        </FinInstnId>
+                        <BrnchId>
+                            <Nm>intermediary_agent_name_abafgsuya</Nm>
+                        </BrnchId>
+                    </IntrmyAgt3>
+                    <CdtrAgt>
+                        <FinInstnId>
+                            <Nm>creditor_agent_name_abafgsuya</Nm>
+                        </FinInstnId>
+                        <BrnchId>
+                            <Nm>creditor_agent_name_abafgsuya</Nm>
+                        </BrnchId>
+                    </CdtrAgt>
+                    <Cdtr>
+                        <Pty>
+                            <Nm>creditor_name_abafgsuya</Nm>
                             <CtctDtls>
-                                <Nm>invoicee_contact_details_name_abafgsuya</Nm>
+                                <Nm>creditor_contact_details_name_abafgsuya</Nm>
                             </CtctDtls>
-                        </Invcee>
-                        <TaxRmt>
-                            <Dbtr>
-                                <Authstn>
-                                    <Nm>remittance_tax_debtor_authorization_abafgsuya</Nm>
-                                </Authstn>
-                            </Dbtr>
-                            <UltmtDbtr>
-                                <Authstn>
-                                    <Nm>remittance_tax_ultimate_debtor_authorization_abafgsuya</Nm>
-                                </Authstn>
-                            </UltmtDbtr>
-                        </TaxRmt>
-                        <GrnshmtRmt>
-                            <Tp>
-                                <CdOrPrtry>
-                                    <Prtry>Property</Prtry>
-                                </CdOrPrtry>
-                            </Tp>
-                            <Grnshee>
-                                <Nm>remittance_garnishee_name_abafgsuya</Nm>
+                        </Pty>
+                    </Cdtr>
+                    <UltmtCdtr>
+                        <Pty>
+                            <Nm>ultimate_creditor_name_abafgsuya</Nm>
+                            <CtctDtls>
+                                <Nm>ultimate_creditor_contact_details_name_abafgsuya</Nm>
+                            </CtctDtls>
+                        </Pty>
+                    </UltmtCdtr>
+                </RtrChain>
+                <RtrRsnInf>
+                    <Orgtr>
+                        <Nm>return_reason_originator_name_abafgsuya</Nm>
+                        <CtctDtls>
+                            <Nm>return_reason_originator_name_abafgsuya</Nm>
+                        </CtctDtls>
+                    </Orgtr>
+                </RtrRsnInf>
+                <OrgnlTxRef>
+                    <CdtrSchmeId>
+                        <Nm>credit_party_name_abafgsuya</Nm>
+                        <CtctDtls>
+                            <Nm>credit_party_name_abafgsuya</Nm>
+                        </CtctDtls>
+                    </CdtrSchmeId>
+                    <SttlmInf>
+                        <SttlmMtd>COVE</SttlmMtd>
+                        <SttlmAcct>
+                            <Id>
+                                <IBAN>IR00000000000000000000</IBAN>
+                            </Id>
+                            <Nm>original_settlement_account_name_abafgsuya</Nm>
+                        </SttlmAcct>
+                        <InstgRmbrsmntAgt>
+                            <FinInstnId>
+                                <Nm>instructing_reimbursement_agent_name_abafgsuya</Nm>
+                            </FinInstnId>
+                            <BrnchId>
+                                <Nm>instructing_reimbursement_agent_name_abafgsuya</Nm>
+                            </BrnchId>
+                        </InstgRmbrsmntAgt>
+                        <InstgRmbrsmntAgtAcct>
+                            <Id>
+                                <IBAN>IR00000000000000000000</IBAN>
+                            </Id>
+                            <Nm>instructing_reimbursement_agent_acc_name_abafgsuya</Nm>
+                        </InstgRmbrsmntAgtAcct>
+                        <InstdRmbrsmntAgt>
+                            <FinInstnId>
+                                <Nm>instructed_reimbursement_agent_name_abafgsuya</Nm>
+                            </FinInstnId>
+                            <BrnchId>
+                                <Nm>instructed_reimbursement_agent_name_abafgsuya</Nm>
+                            </BrnchId>
+                        </InstdRmbrsmntAgt>
+                        <InstdRmbrsmntAgtAcct>
+                            <Id>
+                                <IBAN>IR00000000000000000000</IBAN>
+                            </Id>
+                            <Nm>instructed_reimbursement_agent_acc_name_abafgsuya</Nm>
+                        </InstdRmbrsmntAgtAcct>
+                        <ThrdRmbrsmntAgt>
+                            <FinInstnId>
+                                <Nm>3rd_reimbursement_agent_name_abafgsuya</Nm>
+                            </FinInstnId>
+                            <BrnchId>
+                                <Nm>3rd_reimbursement_agent_name_abafgsuya</Nm>
+                            </BrnchId>
+                        </ThrdRmbrsmntAgt>
+                        <ThrdRmbrsmntAgtAcct>
+                            <Id>
+                                <IBAN>IR00000000000000000000</IBAN>
+                            </Id>
+                            <Nm>3rd_reimbursement_agent_acc_name_abafgsuya</Nm>
+                        </ThrdRmbrsmntAgtAcct>
+                    </SttlmInf>
+                    <MndtRltdInf>
+                        <AmdmntInfDtls>
+                            <OrgnlDbtr>
                                 <CtctDtls>
-                                    <Nm>remittance_garnishee_contact_details_name_abafgsuya</Nm>
+                                    <Nm>original_debtor_agent_branch_name</Nm>
                                 </CtctDtls>
-                            </Grnshee>
-                            <GrnshmtAdmstr>
-                                <Nm>garnishment_administrator_name_abafgsuya</Nm>
+                            </OrgnlDbtr>
+                        </AmdmntInfDtls>
+                    </MndtRltdInf>
+                    <RmtInf>
+                        <Strd>
+                            <Invcr>
+                                <Nm>remittance_invoicer_name_abafgsuya</Nm>
                                 <CtctDtls>
-                                    <Nm>garnishment_administrator_contact_details_name_abafgsuya</Nm>
+                                    <Nm>remittance_invoicer_name_abafgsuya</Nm>
                                 </CtctDtls>
-                            </GrnshmtAdmstr>
-                        </GrnshmtRmt>
-                    </Strd>
-                </RmtInf>
-            </CdtTrfTxInf>
+                            </Invcr>
+                            <Invcee>
+                                <Nm>remittance_invoicee_name_abafgsuya</Nm>
+                                <CtctDtls>
+                                    <Nm>remittance_invoicee_name_abafgsuya</Nm>
+                                </CtctDtls>
+                            </Invcee>
+                            <TaxRmt>
+                                <Dbtr>
+                                    <Authstn>
+                                        <Nm>remittance_tax_debtor_authorization_abafgsuya</Nm>
+                                    </Authstn>
+                                </Dbtr>
+                                <UltmtDbtr>
+                                    <Authstn>
+                                        <Nm>remittance_tax_ultimate_debtor_authorization_abafgsuya</Nm>
+                                    </Authstn>
+                                </UltmtDbtr>
+                            </TaxRmt>
+                            <GrnshmtRmt>
+                                <Tp>
+                                    <CdOrPrtry>
+                                        <Prtry>Property</Prtry>
+                                    </CdOrPrtry>
+                                </Tp>
+                                <Grnshee>
+                                    <Nm>remittance_garnishee_name_abafgsuya</Nm>
+                                    <CtctDtls>
+                                        <Nm>remittance_garnishee_name_abafgsuya</Nm>
+                                    </CtctDtls>
+                                </Grnshee>
+                                <GrnshmtAdmstr>
+                                    <Nm>remittance_garnish_adm_name_abafgsuya</Nm>
+                                    <CtctDtls>
+                                        <Nm>remittance_garnish_adm_name_abafgsuya</Nm>
+                                    </CtctDtls>
+                                </GrnshmtAdmstr>
+                            </GrnshmtRmt>
+                        </Strd>
+                    </RmtInf>
+                    <UltmtDbtr>
+                        <Pty>
+                            <Nm>ultimate_debtor_name_abafgsuya</Nm>
+                            <CtctDtls>
+                                <Nm>ultimate_debtor_contact_details_name_abafgsuya</Nm>
+                            </CtctDtls>
+                        </Pty>
+                    </UltmtDbtr>
+                    <Dbtr>
+                        <Pty>
+                            <Nm>debtor_agent_name_abafgsuya</Nm>
+                            <CtctDtls>
+                                <Nm>debtor_contact_details_name_abafgsuya</Nm>
+                            </CtctDtls>
+                        </Pty>
+                    </Dbtr>
+                    <DbtrAcct>
+                        <Id>
+                            <IBAN>IR00000000000000000000</IBAN>
+                        </Id>
+                        <Nm>debtor_account_name_abafgsuya</Nm>
+                    </DbtrAcct>
+                    <DbtrAgt>
+                        <FinInstnId>
+                            <Nm>debtor_agent_name_abafgsuya</Nm>
+                        </FinInstnId>
+                        <BrnchId>
+                            <Nm>debtor_agent_name_abafgsuya</Nm>
+                        </BrnchId>
+                    </DbtrAgt>
+                    <DbtrAgtAcct>
+                        <Id>
+                            <IBAN>IR00000000000000000000</IBAN>
+                        </Id>
+                        <Nm>debtor_agent_acc_name_abafgsuya</Nm>
+                    </DbtrAgtAcct>
+                    <CdtrAgt>
+                        <FinInstnId>
+                            <Nm>creditor_agent_name_abafgsuya</Nm>
+                        </FinInstnId>
+                        <BrnchId>
+                            <Nm>creditor_agent_name_abafgsuya</Nm>
+                        </BrnchId>
+                    </CdtrAgt>
+                    <CdtrAgtAcct>
+                        <Id>
+                            <IBAN>IR00000000000000000000</IBAN>
+                        </Id>
+                        <Nm>creditor_agent_account_name_abafgsuya</Nm>
+                    </CdtrAgtAcct>
+                    <Cdtr>
+                        <Pty>
+                            <Nm>creditor_name_abafgsuya</Nm>
+                            <CtctDtls>
+                                <Nm>creditor_name_abafgsuya</Nm>
+                            </CtctDtls>
+                        </Pty>
+                    </Cdtr>
+                    <CdtrAcct>
+                        <Id>
+                            <IBAN>IR00000000000000000000</IBAN>
+                        </Id>
+                        <Nm>creditor_account_name_abafgsuya</Nm>
+                    </CdtrAcct>
+                    <UltmtCdtr>
+                        <Pty>
+                            <Nm>ultimate_creditor_name_abafgsuya</Nm>
+                            <CtctDtls>
+                                <Nm>ultimate_creditor_contact_details_name_abafgsuya</Nm>
+                            </CtctDtls>
+                        </Pty>
+                    </UltmtCdtr>
+                </OrgnlTxRef>
+            </TxInf>
             <SplmtryData>
                 <Envlp>
-                    <AddtlInf>Additional_Information</AddtlInf>
+                    <AddtlInf>additional_information</AddtlInf>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <Envlp>
-                    <AddtlEntryInf>Additional_Entry_Information</AddtlEntryInf>
+                    <AddtlEntryInf>additional_entry_information</AddtlEntryInf>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <Envlp>
-                    <AddtlNtfcnInf>Additional_Notification_Information</AddtlNtfcnInf>
+                    <AddtlNtfcnInf>additional_notification_information</AddtlNtfcnInf>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <Envlp>
-                    <AddtlTrstnInf>Additional_Transaction_Information</AddtlTrstnInf>
+                    <AddtlTrstnInf>additional_transaction_information</AddtlTrstnInf>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <Envlp>
-                    <AddtlRmtInf>Additional_Remittance_Information</AddtlRmtInf>
+                    <AddtlRmtInf>additional_remittance_information</AddtlRmtInf>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
@@ -529,11 +550,6 @@
             </SplmtryData>
             <SplmtryData>
                 <Envlp>
-                    <TwnNm>address_line</TwnNm>
-                </Envlp>
-            </SplmtryData>
-            <SplmtryData>
-                <Envlp>
                     <Ctry>address_line</Ctry>
                 </Envlp>
             </SplmtryData>
@@ -584,12 +600,12 @@
             </SplmtryData>
             <SplmtryData>
                 <Envlp>
-                    <InstrForDbtrAgt>Instruction_For_Debtor_Agent</InstrForDbtrAgt>
+                    <InstrForDbtrAgt>instruction_for_debtor_agent</InstrForDbtrAgt>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <Envlp>
-                    <InstrInf>Instruction_Information</InstrInf>
+                    <InstrInf>instruction_information</InstrInf>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
@@ -607,16 +623,6 @@
                     <PrvcOfBirth>province_of_birth</PrvcOfBirth>
                 </Envlp>
             </SplmtryData>
-            <SplmtryData>
-                <Envlp>
-                    <Sgntr>Signature</Sgntr>
-                </Envlp>
-            </SplmtryData>
-            <SplmtryData>
-                <Envlp>
-                    <Ustrd>unstructured</Ustrd>
-                </Envlp>
-            </SplmtryData>
-        </FIToFICstmrCdtTrf>
+        </PmtRtr>
     </Document>
 </Body>
