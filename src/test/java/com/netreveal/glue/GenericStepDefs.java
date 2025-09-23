@@ -2646,15 +2646,30 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
+    //    @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
+    //    public void iOpenSectionWithTextIfItIsNotOpened(String text) {
+    //        String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
+    //                + text.replaceAll("\\s+", "") + "')]";
+    //        boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
+    //        if (isSectionOpened) {
+    //            String collapsed = "//a[contains(@class,'collapsed')][contains(@id,'"
+    //                    + text.replaceAll("\\s+", "") + "')]";
+    //            driver.findElement(By.xpath(collapsed)).click();
+    //        }
+    //    }
+
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
-    public void iOpenSectionWithTextIfItIsNotOpened(String text) {
-        String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
-                + text.replaceAll("\\s+", "") + "')]";
-        boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
-        if (isSectionOpened) {
-            String collapsed = "//a[contains(@class,'collapsed')][contains(@id,'"
-                    + text.replaceAll("\\s+", "") + "')]";
-            driver.findElement(By.xpath(collapsed)).click();
+    public void iOpenSectionWithTextIfItIsNotOpened(String sectionName) {
+        // Find the div containing the specified section name
+        String divXpath = "//div[contains(@class, 'SectionDivider')]"
+                + "[.//span[normalize-space(text())='" + sectionName + "']]";
+        WebElement sectionDiv = driver.findElement(By.xpath(divXpath));
+        WebElement toggleLink = sectionDiv.findElement(By.xpath(".//a[contains(@class,'ab-collapse')]"));
+
+        // Check if section is expanded
+        String classValue = toggleLink.getAttribute("class");
+        if (classValue.contains("collapsed")) {
+            toggleLink.click();
         }
     }
 
