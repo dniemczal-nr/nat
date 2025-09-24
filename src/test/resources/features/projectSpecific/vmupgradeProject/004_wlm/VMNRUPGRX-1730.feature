@@ -23,7 +23,7 @@ Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users 
     And I enter value: "W%" to text field with Id: "VMWLM_AlertsSearch__VMWLM_AlertsSearch_BatchName_1"
     And I click button with label: "Search"
     Then  I see at least: "1" rows in All Alerts section
-    And I wait for end of the processing
+    And I wait here for: "8" seconds
     When I will remember First Available Alert Id on All Alerts Page
     And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
     And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12"
@@ -78,6 +78,7 @@ Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users 
     And I enter value: "W%" to text field with Id: "VMWLM_AlertsSearch__VMWLM_AlertsSearch_BatchName_1"
     And I click button with label: "Search"
     Then  I see at least: "1" rows in All Alerts section
+    And I wait here for: "8" seconds
     When I will remember First Available Alert Id on All Alerts Page
     And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
     And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12"
