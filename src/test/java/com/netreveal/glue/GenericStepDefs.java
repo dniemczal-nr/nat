@@ -5482,4 +5482,29 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         node.click();
         iWaitForProcessingEnd();
     }
+
+    @When("^I click the center of the page$")
+    public void iClickCenterOfPage() throws Throwable {
+        // Get viewport size
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        Long width = (Long) js.executeScript("return window.innerWidth");
+        Long height = (Long) js.executeScript("return window.innerHeight");
+
+        // Calculate center coordinates
+        int x = (int) (width / 2);
+        int y = (int) (height / 2);
+
+        // Move mouse to the center and click
+        new Actions(driver)
+                .moveByOffset(x, y)
+                .click()
+                .perform();
+
+        // Move mouse back to (0,0) offset to reset relative movements for future actions
+        new Actions(driver)
+                .moveByOffset(-x, -y)
+                .perform();
+
+        iWaitForProcessingEnd();
+    }
 }
