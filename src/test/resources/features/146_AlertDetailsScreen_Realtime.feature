@@ -41,6 +41,8 @@ Background:
         @Sanity146-15
         @CPL
         @EBE000320-4680
+        @Sanity95_WLM
+        @Sanity95
         Examples:
             | User Role          | Alert Source | Status | Data Source |
             | Cpl Requestor Role | Real Time    |        | SWIFT       |
@@ -99,6 +101,8 @@ Background:
 
         @Sanity
         @Sanity146-27
+        @Sanity95
+        @Sanity95_WLM
         Examples:
             | User Role                    | Status Before       | Status After | Org Unit           | Outcome        | Check Reason            | Message ID    | Match Type | 4-eyes |
             | L1 TSS Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6     |               | Sanctions  | Off    |

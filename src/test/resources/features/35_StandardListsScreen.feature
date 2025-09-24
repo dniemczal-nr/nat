@@ -3,7 +3,7 @@
 @Lists
 @WLM
 @35
-Feature: Standard lists screen
+Feature: 35 Standard lists screen
 
   Background:
     Given I open NetReveal Environment
@@ -21,6 +21,8 @@ Feature: Standard lists screen
   @P2
   @Sanity
   @Sanity35-1
+  @Sanity95
+  @Sanity95_WLM
   Scenario: Verify edit row action on a list
     When I log into NetReveal as "admin"
     And I am on Main Menu

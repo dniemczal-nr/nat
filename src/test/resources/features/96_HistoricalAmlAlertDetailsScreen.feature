@@ -14,6 +14,8 @@ Feature: 96 Historical AML Alert Details Screen
   @Positive
   @Functional
   @EBE000320-3028
+  @Sanity95_AML
+  @Sanity95
   Scenario: 96-1 Verify that clicking on the Alert ID value on the Historical AML Alert Entities screen (Entities - Related Alerts) leads to the Historical AML Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

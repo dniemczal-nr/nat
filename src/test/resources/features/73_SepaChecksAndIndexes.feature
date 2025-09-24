@@ -20,6 +20,8 @@ Feature: 73 SEPA Checks and Indexes
     @EBE000320-3061Regression
     @Sanity
     @Sanity73-1
+    @Sanity95
+    @Sanity95_WLM
     Examples:
       | Message Id                                     | Check                                                                      | Index                |
       | 414-RtrnRsnOrigAddrssLn-tss_g_sanc_ent_name#p4 | Return Reason Originator Address Line against Global Sanctions Entity Name | tss_g_sanc_ent_name  |
@@ -733,6 +735,8 @@ Feature: 73 SEPA Checks and Indexes
     @EBE000320-2544
     @Sanity
     @Sanity73-3
+    @Sanity95
+    @Sanity95_WLM
     Examples:
       | Message Id                                     | Check                                                                         | Index                     |
       | 105-CrdtrNm-tss_l_sanc_ind_alias#p4            | Original Creditor Scheme Name against Local Sanctions Individual Name         | tss_l_sanc_ind_name_low   |

@@ -8,7 +8,6 @@ Feature: 18 Report Builder screen
     Given I open NetReveal Environment
 
   @18-2
-  @Sanity
   @Sanity18-2
   @ReportBuilder
   @Permissions

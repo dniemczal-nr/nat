@@ -4,7 +4,7 @@
 
 @143
 
-Feature: 20 Alert Details Screen
+Feature: 143 Alert Details Screen
 
 Background:
     Given I open NetReveal Environment
@@ -18,9 +18,9 @@ Background:
         @ChangingStatus
         @Positive
         @Functional
-        @Sanity94
         @Sanity95
-    Scenario Outline: 20-6 Verify that logged user with <User Role> role can <Action> <Status Before> AML Alert that changes its status to <Status After>
+        @Sanity95_AML
+    Scenario Outline: 143-1 Verify that logged user with <User Role> role can <Action> <Status Before> AML Alert that changes its status to <Status After>
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -38,7 +38,8 @@ Background:
         And I log out
 
         @EBE000320-1036
-        @Sanity
+        @Sanity95
+        @Sanity95_AML
        @Sanity143-6
         Examples:
             | User Role             | Active/Inactive | Status Before | Action              | Status After      |
@@ -71,7 +72,7 @@ Background:
         @Negative
         @Functional
         @KeyActions
-    Scenario Outline: 20-10 Verify that logged user with <User Role> role cannot perform any workflow action on <Status> AML Alert
+    Scenario Outline: 143-10 Verify that logged user with <User Role> role cannot perform any workflow action on <Status> AML Alert
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -138,7 +139,7 @@ Background:
         @Negative
         @KeyActions
         @ChangingStatus
-    Scenario Outline: 20-14 Verify that logged user with <User Role> role cannot <Button> an alert in status <Status>
+    Scenario Outline: 143-14 Verify that logged user with <User Role> role cannot <Button> an alert in status <Status>
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -183,7 +184,7 @@ Background:
         @Workflows
         @Positive
         @ActionAddNote
-    Scenario Outline: 20-15 Verify that logged user with <User Role> role can Add Note to an alert
+    Scenario Outline: 143-15 Verify that logged user with <User Role> role can Add Note to an alert
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -216,7 +217,7 @@ Background:
         @Permissions
         @Functional
         @Positive
-    Scenario Outline: 20-50 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+    Scenario Outline: 143-50 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"

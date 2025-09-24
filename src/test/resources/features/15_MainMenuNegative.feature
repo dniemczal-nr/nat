@@ -1583,8 +1583,6 @@ Feature: 15 Main Menu Negative
       | FACP Applications Support Group | Group Work |
 
     @EBE000320-3537
-    @Sanity
-    @Sanity15-16
     Examples:
       | User Role                    | Menu Item                                    |
       | wlm user administrator group | Administration->Authentication->LDAP Servers |

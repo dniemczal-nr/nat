@@ -3514,6 +3514,30 @@ public class StepDefs {
         assertThat(anyMatch).isTrue();
     }
 
+    @Then("^I see a match in All Matches section with Check Name \"([^\"]*)\" that Score column equals \"([^\"]*)\""
+            + " on Alert Details screen$")
+    public void iSeeAMatchInAllMatchesSectionWithCheckNameThatScoreColumnEqualsOnAlertDetailsScreen(
+            String checkName, String score) {
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> data = new Utils().getMapsFromTable(alertDetails.getAllMatchesTable(),
+                alertDetails.getAllMatchesTableHead());
+        boolean anyMatch = data.stream().anyMatch(row -> row.get("Score").equals(score)
+                && row.get("Check Name").equals(checkName));
+        assertThat(anyMatch).isTrue();
+    }
+
+    @Then("^I see a match in All Matches section with Check Name \"([^\"]*)\" that Match Reason column "
+            + "equals \"([^\"]*)\" on Alert Details screen$")
+    public void iSeeAMatchInAllMatchesSectionWithCheckNameThatMatchReasonColumnEqualsOnAlertDetailsScreen(
+            String checkName, String matchReason) {
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> data = new Utils().getMapsFromTable(alertDetails.getAllMatchesTable(),
+                alertDetails.getAllMatchesTableHead());
+        boolean anyMatch = data.stream().anyMatch(row -> row.get("Match Reason").equals(matchReason)
+                && row.get("Check Name").equals(checkName));
+        assertThat(anyMatch).isTrue();
+    }
+
     @Then("^I see that alert match score is equal to \"(.*)\" in the database:$")
     public void iSeeThatAlertMatchScoreIsEqualToInTheDatabase(String matchScore, DataTable dataTable)
             throws SQLException {
