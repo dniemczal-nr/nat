@@ -19,7 +19,6 @@ Feature: [VMNRUPGRX-3745] - Verify that newly added alert types can be excluded 
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is selected
     And I click button with label: "Submit"
     When I click element by id: "VMIETWLM_buttonSectionVMIETWLM_AlertType_Add_button1"
-#    And I enter value: "Automation test tz" to text field with Id: "VMIETWLM_AlertType_Add__VMIETWLM_AlertType_Code"
     And I generate random value with prefix: "Automation test tz" and enter it to the field with id: "VMIETWLM_AlertType_Add__VMIETWLM_AlertType_Code" and store as variable: "alertType"
     And I enter value: "Automation test tz" to text field with Id: "VMIETWLM_AlertType_Add__VMIETWLM_AlertType_Description"
     And I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Add__VMIETWLM_AlertType_IsActive" is deselected
