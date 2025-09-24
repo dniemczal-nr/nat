@@ -4,6 +4,8 @@
 @aml_regression
 @full_regression
 
+@mk_testing
+
 Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >> Reopen >> In Reason drop-down LOV’s are missing
 
   Background: Check if Reason drop-down LOV’s are missing for an alert with Closed Suspicious / Non-suspicious status
@@ -23,7 +25,8 @@ Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >
       | Alert Source    | SM                        |
     And I wait here for: "5" seconds
     Then I see at least: "1" rows in All Alerts section
-    When I select the first available alert on All Alerts Page
+#    When I select the first available alert on All Alerts Page
+    When I click on element with XPath: "(//td[contains(concat(' ', normalize-space(@class), ' '), ' ALERT_IDENTIFIER ')]//a)[1]"
     And I click button with label: "AML__uReopenAlert(ClosedSusp)_v32"
     And I select value: "Justification Received" from dropdown list with name: "REASON_CODE"
     And I select value: "Other" from dropdown list with name: "REASON_CODE"
