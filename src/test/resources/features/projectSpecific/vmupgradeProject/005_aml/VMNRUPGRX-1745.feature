@@ -4,8 +4,6 @@
 @aml_regression
 @full_regression
 
-@mk_testing
-
 Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >> Reopen >> In Reason drop-down LOV’s are missing
 
   Background: Check if Reason drop-down LOV’s are missing for an alert with Closed Suspicious / Non-suspicious status
