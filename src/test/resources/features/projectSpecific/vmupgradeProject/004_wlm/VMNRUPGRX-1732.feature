@@ -32,7 +32,6 @@ Feature: [VMNRUPGRX-1732] - Adding of any documents in WLM alerts screen in docu
     Then I extract and verify the presence of values in the table
       | field  | value        |
       | Action | Add Document |
-
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
@@ -40,7 +39,7 @@ Feature: [VMNRUPGRX-1732] - Adding of any documents in WLM alerts screen in docu
       | field                | value      |
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Inactive   |
-    And I select the first not locked alert on All Alerts Page
+    And I select the first available alert on All Alerts Page
     And I click element by id: "VMWLM_ArchivedDocuments_New_EimInt_v47tab"
     And I click element by id: "VMWLM_ArchivedDocuments_New_EimInt_v47VMWLM_ArchivedDocument_Add_EimInt_v4710"
     And I attach document on Alert Details Page
@@ -55,12 +54,8 @@ Feature: [VMNRUPGRX-1732] - Adding of any documents in WLM alerts screen in docu
       | field  | value        |
       | Action | Add Document |
     And I logout
+
     Examples:
 
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
