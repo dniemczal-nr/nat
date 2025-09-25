@@ -3,14 +3,14 @@
 @SNBV8
 @SNBV8_77
 @SNBV8_77_19
-
+@MStag
 Feature: SNBV8-77 - SNB Workflow Actions - Close Without Exclusion
 
   Background:
     Given I open NetReveal Environment
 
   Scenario Outline: SNB Workflow Actions - Escalate to Sanctions (Match Requested)
-    And I log into NetReveal as "<user1>"
+    When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
@@ -19,13 +19,11 @@ Feature: SNBV8-77 - SNB Workflow Actions - Close Without Exclusion
       | field             | value          |
       | Date From         | 01/05/2025     |
       | Assignment Status | Unassigned     |
-      | Source            | <Source>      |
+      | Source            | <Source>       |
       | Active/Inactive   | Active         |
       | Status            | New            |
       | Type/Sub-Type     | Operations WLM |
     And I wait here for: "1" seconds
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I scroll to element with id: "outerSectionSNB_WLM_AlertsSearchResults"
     And I click on Assign To Me link on the All Alerts Page
     And I hove over Key Actions button
@@ -36,7 +34,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Close Without Exclusion
     And I am getting Alert ID from main content on Alert Details Page
     Then I logout
 
-    And I log into NetReveal as "<user2>"
+    When I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
