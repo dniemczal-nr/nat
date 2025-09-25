@@ -13,6 +13,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
+    #SOAP has limitation to single message only, so sending multiple messages to create enough alerts for testing
     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | SSSMP1VUIO-266.xml |
       | SSSMP1VUIO-266.xml |
