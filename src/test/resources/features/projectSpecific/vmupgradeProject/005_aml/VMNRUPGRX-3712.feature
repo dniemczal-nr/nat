@@ -4,7 +4,6 @@
 @aml_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-3712] - Alerting Subjects - problems with Open Alerts statuses
 
   Background:

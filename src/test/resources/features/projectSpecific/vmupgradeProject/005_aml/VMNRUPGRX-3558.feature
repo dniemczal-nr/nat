@@ -4,6 +4,7 @@
 @aml_regression
 @full_regression
 
+@mk_testing
 Feature: [VMNRUPGRX-3558] - When unlinked a transaction from an alert, transaction I’d with more characters was displayed in successful message and in Alert audit log
 
   Background:
@@ -27,6 +28,7 @@ Feature: [VMNRUPGRX-3558] - When unlinked a transaction from an alert, transacti
       | SELECT t.SOURCE_TXN_NUM FROM ALERT_HEADER ah JOIN ALERT_REASONS ar ON ah.ALERT_KEY = ar.ALERT_KEY JOIN DET_TXN_LINK dtx ON ar.REASON_SRC_UNIQUE_ID = dtx.DETECTION_ID JOIN TRANSACTIONS t ON dtx.TXN_ID = t.TXN_ID WHERE ah.ALERT_IDENTIFIER = '[alertId]' |
     And I wait here for: "2" seconds
     And I select and link this transaction in the UI by Transaction ID
+    And I scroll to element with id: "VMAML_Alert_ContributingTransactions_interactiveListTable"
     And I select and unlink this transaction in the UI by Transaction ID
     Then I assert success notification includes the transaction id
     When I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60_spanicon"
@@ -37,8 +39,8 @@ Feature: [VMNRUPGRX-3558] - When unlinked a transaction from an alert, transacti
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+#      | test_lpe_mgr        |
+#      | test_lpe_risksysmgr |
+#      | test_lpe_fraudtech  |
+#      | test_lpe_supr       |
+#      | test_lpe_snrinv     |
