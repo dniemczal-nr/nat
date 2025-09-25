@@ -34,11 +34,11 @@ Feature: SNBV8-758 - Base Platform Configuration - Validating WLM Domain Structu
     Then I see value: "SAMA" in field: "DOMAIN_NAME"
     When I click on link with text: "SAMA WLM"
     Then I see value: "SAMA WLM" in field: "DOMAIN_NAME"
+
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I open section with text: "Supplementary Attributes" if it is not opened
     Then I see following values in dropdown field
       | VALUE           | DROPDOWN FIELD NAME |
       | WLM             | DOMAIN_ID           |
@@ -51,11 +51,11 @@ Feature: SNBV8-758 - Base Platform Configuration - Validating WLM Domain Structu
       | Sanctions & PEP | DOMAIN_ID           |
       | SAMA            | DOMAIN_ID           |
       | SAMA WLM        | DOMAIN_ID           |
+
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I open section with text: "Supplementary Attributes" if it is not opened
     Then I see following values in dropdown field
       | VALUE           | DROPDOWN FIELD NAME |
       | WLM             | DOMAIN_ID           |
@@ -68,16 +68,14 @@ Feature: SNBV8-758 - Base Platform Configuration - Validating WLM Domain Structu
       | Sanctions & PEP | DOMAIN_ID           |
       | SAMA            | DOMAIN_ID           |
       | SAMA WLM        | DOMAIN_ID           |
+
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Generic"
-    And I enter value: "01/09/2022" to text field: "CREATION_TIMESTAMP_FROM"
-    And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
-    And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
+    And I change search view to "Generic" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts Generic View:
+      | field         | value           |
+      | Date From     | 01/05/2025      |
+      | Type/Sub-Type | Sanctions & PEP |
     And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     Then I see value: "Sanctions WLM" in field: " DOMAIN_CODE"
     When I enter value: "Operations WLM" to filter field: "Type/Sub-Type"
