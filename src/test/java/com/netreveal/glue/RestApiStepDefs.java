@@ -8,6 +8,9 @@ import java.util.List;
 
 import static com.google.common.truth.Truth.assertWithMessage;
 
+/**
+ * @author class initiator: Bartosz Galazka (Poznan Office)
+ */
 public class RestApiStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private TerminalCommandExecutor terminalCommandExecutor;

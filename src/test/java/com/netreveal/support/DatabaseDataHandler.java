@@ -15,7 +15,7 @@ import java.sql.SQLException;
 import java.util.*;
 
 /**
- * @author Bartosz Galazka (Poznan Office)
+ * @author class initiator: Bartosz Galazka (Poznan Office)
  */
 @SuppressWarnings("StringBufferReplaceableByString")
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {

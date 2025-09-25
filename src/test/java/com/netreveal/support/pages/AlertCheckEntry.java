@@ -3,6 +3,9 @@ package com.netreveal.support.pages;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * @author class initiator: Bartosz Galazka (Poznan Office)
+ */
 public class AlertCheckEntry {
 
     private String alertId;

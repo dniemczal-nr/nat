@@ -16,6 +16,9 @@ import java.util.Arrays;
 
 import static com.google.common.truth.Truth.assertThat;
 
+/**
+ * @author class initiator: Bartosz Galazka (Poznan Office)
+ */
 public class TestFilesStepDefs {
 
     private final NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();

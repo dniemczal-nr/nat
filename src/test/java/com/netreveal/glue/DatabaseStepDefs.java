@@ -18,6 +18,9 @@ import java.util.Map;
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 
+/**
+ * @author class initiator: Bartosz Galazka (Poznan Office)
+ */
 public class DatabaseStepDefs {
     private final Logger logger = LogManager.getLogger(this);
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();

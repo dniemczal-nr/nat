@@ -4,6 +4,9 @@ import com.util.Config;
 
 import java.io.File;
 
+/**
+ * @author class initiator: Bartosz Galazka (Poznan Office)
+ */
 public enum EntityType {
     TRANSACTION(Config.getTransactionTestFilesPath(), "TRANSACTIONS_YYYYMMDD.txt",
             Config.getTransactionTestFilesPath() + "/filespec_TRANSACTIONS.xml", "SourceTxnUniqueId"),

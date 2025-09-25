@@ -8,6 +8,9 @@ import io.cucumber.java.en.When;
 
 import java.io.IOException;
 
+/**
+ * @author class initiator: Bartosz Galazka (Poznan Office)
+ */
 public class GenAiStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private TerminalCommandExecutor terminalCommandExecutor;

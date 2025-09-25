@@ -8,6 +8,9 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 
+/**
+ * @author class initiator: Bartosz Galazka (Poznan Office)
+ */
 public class SvnStepDefs {
 
     private static final Logger logger = LogManager.getLogger();
