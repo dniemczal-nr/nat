@@ -33,7 +33,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
- * This class should gives methods to process any test data. Mostly it is to work with txt files and data.
+ * This class should give methods to process any test data. Mostly it is to work with txt files and data.
  * In the future it should be separated into classes specialised in operations on txt, csv, custom formats like
  * and any format you need NetReveal CUSTOMERS.
  *
