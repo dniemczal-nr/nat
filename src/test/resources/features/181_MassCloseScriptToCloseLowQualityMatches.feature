@@ -6,7 +6,6 @@
 @Sanity
 @WLM
 @Sanity95
-@Sanity95_WLM
 
 Feature: 181 Mass Close Script To Close Low Quality Alerts
 
