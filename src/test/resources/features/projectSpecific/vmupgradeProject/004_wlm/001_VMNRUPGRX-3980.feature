@@ -3,7 +3,6 @@
 @VMNRUPGRX-3980
 @wlm_regression
 @full_regression
-  @tz_testing
 
 Feature: [001_VMNRUPGRX-3980] - Verify Management of IET WLM Alert Types via Maintenance Screen
 
