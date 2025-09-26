@@ -3,8 +3,9 @@
 @VMNRUPGRX-3980
 @wlm_regression
 @full_regression
+  @tz_testing
 
-Feature: [VMNRUPGRX-3980] - Verify Management of IET WLM Alert Types via Maintenance Screen
+Feature: [001_VMNRUPGRX-3980] - Verify Management of IET WLM Alert Types via Maintenance Screen
 
   Background:
     Given I open NetReveal Environment
