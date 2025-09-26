@@ -1,9 +1,6 @@
 package com.netreveal.glue;
 
-import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.SvnClient;
-import com.netreveal.support.TestDataHandler;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import com.util.Config;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
@@ -19,8 +16,9 @@ public class SvnStepDefs {
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = new Utils();
 
+
     @When("I get Test Users xml file from SVN and put it locally")
-    public void iGetTestUsersXmlFileFromSvnAndPutItOnLocalMachineToUseItInNextSteps() {
+    public void iGetTestUsersXmlFileFromSvnAndPutItLocally() {
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnTestUsersDirectory(), "test_data-users.xml",
                 Config.getUsersTestFilesFolderPath());
     }
