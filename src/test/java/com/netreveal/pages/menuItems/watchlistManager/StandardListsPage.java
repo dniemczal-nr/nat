@@ -21,22 +21,22 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
     @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]")
     private WebElement listTable;
 
-    @FindBy(xpath = "//table[contains(@id, 'StdList_listTable')]//tbody//tr[contains(@id, 'HeaderRow')]")
+    @FindBy(xpath = "//table[contains(@id, 'StdList_listTable')]//thead//tr[contains(@id, 'HeaderRow')]")
     private WebElement listDataTableHead;
 
     @FindBy(xpath = "//table[contains(@id, 'SearchIndexes')]//tbody")
     private WebElement indexesDataTableBody;
 
-    @FindBy(xpath = "//td[contains(text(),'REMARKS')]/..//input")
+    @FindBy(xpath = "//label[contains(text(),'REMARKS')]/../..//input")
     private WebElement remarksInputField;
 
-    @FindBy(xpath = "//td[contains(text(),'COUNTRY_NAME')]/..//input[@type='text']")
+    @FindBy(xpath = "//label[contains(text(),'COUNTRY_NAME')]/../..//input[@type='text']")
     private WebElement countryNameInputField;
 
-    @FindBy(xpath = "//td/u[contains(text(),'ENTITY_ID')]/../..//input")
+    @FindBy(xpath = "//label/u[contains(text(),'ENTITY_ID')]/../../..//input")
     private WebElement entityIdInputField;
 
-    @FindBy(xpath = "//input[@type='submit' and @value='Ok']")
+    @FindBy(xpath = "//input[@type='submit' and @value='OK']")
     private WebElement saveButton;
 
     @FindBy(xpath = "//span//img[@alt='Add Row']")

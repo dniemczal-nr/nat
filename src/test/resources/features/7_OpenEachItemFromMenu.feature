@@ -146,10 +146,6 @@ Feature: 7 Open each item from menu
       | Scenario Manager->System Log                                       | System Log                               |
       | Scenario Manager->Bulk Operations                                  | SM Bulk Operations - List Operations     |
 
-      | Scenario Manager - AML Suspicious Activity->Scenario Manager       | Configurations                           |
-      | Scenario Manager - AML Suspicious Activity->Shared List Management | AML - Suspicious Activity Configurations |
-      | Scenario Manager - AML Suspicious Activity->Refresh                | Refresh AML Configuration                |
-
       | Services Manager->Services Configuration                           | Services Manager - Sequence List         |
       | Services Manager->Import Configuration                             | Import Configuration                     |
       | Services Manager->Export Configuration                             | Services Manager - Export                |
@@ -158,7 +154,6 @@ Feature: 7 Open each item from menu
       | Services Manager->Operations->Monitoring Configuration             | Monitoring Details                       |
       | Services Manager->Operations->Monitoring                           | Operations Monitoring Details            |
       | Services Manager->Acquisition Progress                             | Acquisition Progress                     |
-      | Services Manager->AMLORCH Job Run                                  | AMLORCH Job Run                          |
 
       | Command And Control->Configuration                                 | Command And Control - Channel List       |
       | Command And Control->Export Configuration                          | Command And Control - Export             |

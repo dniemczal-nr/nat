@@ -99,8 +99,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             WebElement filter = driver.findElement(By.xpath("//input[contains(@class, \"il_filter\")]"));
             waits.waitForElementToBeClickableAndClick(filter);
             filter.sendKeys(linkText);
-            waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
-            driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
+            Thread.sleep(3000);
+            waits.waitForElementVisibility(By.xpath("//a[contains(text(),'" + linkText + "')]"));
+            driver.findElement(By.xpath("//a[contains(text(),'" + linkText + "')]")).click();
         }
     }
 

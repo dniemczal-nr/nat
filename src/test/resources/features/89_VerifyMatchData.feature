@@ -14,6 +14,8 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
     @Sanity89-1
     @Sanity
     @Positive
+    @Sanity95
+    @Sanity95_WLM
   Scenario Outline: Verify that match data is displayed correctly in the All Matches Section and alert is in correct status
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"

@@ -54,7 +54,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id, 'Toolbar_Item_ContextSwitch_Alert0_dd_icon')]")
     private WebElement viewMenuClickPoint;
 
-    @FindBy(xpath = "//a[@title = 'Select View'][@class = 'menuClickPoint']")
+    @FindBy(xpath = "//span[a[@title = 'Select View'][@class = 'menuClickPoint']]")
     private WebElement showPossibleViewsButton;
 
     @FindBy(xpath = "//span[text() = 'Generic'][contains(@id, 'ContextSwitch')]")

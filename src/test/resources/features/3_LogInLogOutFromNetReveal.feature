@@ -16,6 +16,8 @@ Feature: 3 Log in and log out from NetReveal
   @Sanity3-1
   @Sanity94
   @Sanity95
+  @Sanity95_AML
+  @Sanity95_WLM
   Scenario: 3-1 Log in and log out from NetReveal as Admin
     When I log into NetReveal as "admin"
     And I am on Main Menu

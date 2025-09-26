@@ -40,6 +40,8 @@ Feature: 1 Search for alerts of all possible types
       | AML - Capital Markets       | EXTERNAL     |
       | AML - Capital Markets       | MANUAL       |
 
+
+    #Na razie nie działa gdyż na środowisku nie ma statusu Auto Cancelled
   @1-3
     @Sanity1-3
     @WLM
