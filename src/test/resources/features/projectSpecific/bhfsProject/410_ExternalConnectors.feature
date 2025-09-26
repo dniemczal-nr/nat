@@ -21,7 +21,7 @@ Feature: Project Specific - 410 - External Connectors
       | user  | externalConnector                    | requestBody             |
       | admin | BHFS_CDD_RiskOutputEndpoint          | CDD_RiskOutput          |
 #      | admin | BHFS_AdjudicationEndpoint            | Adjudication            |
-#      | admin | BHFS_BlockUnblockEndpoint            | BlockUnblock            |
+      | admin | BHFS_BlockUnblockEndpoint            | BlockUnblock            |
       | admin | BHFS_AlertGenerationOutboundEndpoint | AlertGenerationOutbound |
       | admin | BHFS_KYB_OutboundEndpoint            | KYB_Outbound            |
       | admin | BHFS_CDD_OutboundEndpoint            | CDD_Outbound            |
