@@ -204,7 +204,7 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
-    And I wait here for: "5" seconds
+    And I wait here for: "2" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
 
