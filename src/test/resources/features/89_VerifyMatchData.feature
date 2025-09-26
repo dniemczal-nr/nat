@@ -3,7 +3,7 @@
 @NetReveal
 @89
 
-Feature: Verify that match data is displayed correctly in the All Matches Section and alert is in correct status
+Feature: 89 Verify that match data is displayed correctly in the All Matches Section and alert is in correct status
 
   Background:
     Given I open NetReveal Environment
@@ -16,7 +16,7 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
     @Positive
     @Sanity95
     @Sanity95_WLM
-  Scenario Outline: Verify that match data is displayed correctly in the All Matches Section and alert is in correct status
+  Scenario Outline: 89 Verify that match data is displayed correctly in the All Matches Section and alert is in correct status
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
