@@ -4,7 +4,6 @@
 @aml_regression
 @full_regression
 
-@mk_testing
 Feature: [VMNRUPGRX-3558] - When unlinked a transaction from an alert, transaction I’d with more characters was displayed in successful message and in Alert audit log
 
   Background:

@@ -4,6 +4,7 @@
 @wlm_regression
 @full_regression
 
+@mk_testing
 Feature: [VMNRUPGRX-3269] - WLM Full Customer List vs. Delta Watchlist Screening
 
   Background:
