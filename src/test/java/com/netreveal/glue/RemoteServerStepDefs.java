@@ -28,14 +28,21 @@ public class RemoteServerStepDefs {
 
     @Given("I set connection with {int} BATCH server")
     public void iSetConnectionWithBatchServer(int batchServerNo) {
-        remoteServerOperations.setConnection(Config.getBatchServerUserName(batchServerNo),
+        remoteServerOperations.setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
                 Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
                 Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
     }
 
+    @Given("I set connection with {int} BATCH server using username and password")
+    public void iSetConnectionWithBatchServerUsingUsernameAndPassword(int batchServerNo) {
+        remoteServerOperations.setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
+                Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                Config.getBatchServerPassword(batchServerNo));
+    }
+
     @Given("I set connection with SMBD server")
     public void iSetConnectionWithSmbdServer() {
-        remoteServerOperations.setConnection(Config.getSmbdServerUserName(),
+        remoteServerOperations.setConnectionUsingSshKey(Config.getSmbdServerUserName(),
                 Config.getSmbdServerHost(), Integer.parseInt(Config.getSmbdServerPort()),
                 Config.getSmbdServerPrivateKeyLocalPath());
     }

@@ -39,7 +39,7 @@ public class RemoteServerOperations {
         return instance;
     }
 
-    public void setConnection(String username, String host, int port, String privKeyPath) {
+    public void setConnectionUsingSshKey(String username, String host, int port, String privKeyPath) {
         try {
             jsch.addIdentity(privKeyPath);
             session = jsch.getSession(username, host, port);
@@ -56,6 +56,27 @@ public class RemoteServerOperations {
             throw new RuntimeException(e.getMessage());
         }
     }
+
+    public void setConnectionUsingPassword(String username, String host, int port, String password) {
+        try {
+            session = jsch.getSession(username, host, port);
+            session.setPassword(password);
+            session.setConfig("PreferredAuthentications", "password");
+
+            java.util.Properties config = new java.util.Properties();
+            config.put("StrictHostKeyChecking", "no");
+            session.setConfig(config);
+        } catch (JSchException e) {
+            throw new RuntimeException("Failed to create Jsch Session object.", e);
+        }
+
+        try {
+            session.connect();
+        } catch (JSchException e) {
+            throw new RuntimeException("Failed to connect SSH session: " + e.getMessage(), e);
+        }
+    }
+
 
     public void disconnectSession() {
         session.disconnect();
@@ -301,7 +322,7 @@ public class RemoteServerOperations {
                 if (session.isConnected()) {
                     session.disconnect();
                 }
-                setConnection(username, host, port, privKeyPath);
+                setConnectionUsingSshKey(username, host, port, privKeyPath);
                 logger.info("Remote Server Connection: {}", "Connection attempt to '" + host
                         + "' SUCCESSFULLY completed.");
                 return true;
@@ -377,7 +398,7 @@ public class RemoteServerOperations {
     }
 
     public String sendSshCommand(String username, String host, int port, String privateKeyPath, String command) {
-        setConnection(username, host, port, privateKeyPath);
+        setConnectionUsingSshKey(username, host, port, privateKeyPath);
         try {
             ChannelExec execChannel = (ChannelExec) session.openChannel("exec");
             execChannel.setCommand(command);

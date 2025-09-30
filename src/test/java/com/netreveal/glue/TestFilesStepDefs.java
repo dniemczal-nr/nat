@@ -490,7 +490,7 @@ public class TestFilesStepDefs {
     
     @Given("I set connection with BATCH server")
     public void iSetConnectionWithBatchServer() {
-        remoteServerOperations.setConnection(Config.getBatchServerUserName(1), Config.getBatchServerHost(1),
+        remoteServerOperations.setConnectionUsingSshKey(Config.getBatchServerUserName(1), Config.getBatchServerHost(1),
                 Integer.parseInt(Config.getBatchServerPort(1)), Config.getBatchServerPrivateKeyLocalPath(1));
     }
 

@@ -387,6 +387,16 @@ public class Config {
         }
     }
 
+    public static String getBatchServerPassword(int batchServerNo) {
+        switch (batchServerNo) {
+            case 2:
+                return getProperty(sBatchServerPassword2, false);
+            case 1:
+            default:
+                return getProperty(sBatchServerPassword, false);
+        }
+    }
+
     public static String getSmbdServerPrivateKeyLocalPath() {
         return getProperty(sSmbdServerPrivateKeyLocalPath, false);
     }
