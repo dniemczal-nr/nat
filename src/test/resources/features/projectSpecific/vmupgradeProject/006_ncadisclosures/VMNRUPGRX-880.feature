@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.\tags="@VMNRUPGRX-880" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @VMNRUPGRX-880
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 Feature: [VMNRUPGRX-880]  Disclosures: Move Disclosure into Rejected - Overturned status

@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-958" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @VMNRUPGRX-958
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 Feature: [VMNRUPGRX-958] - 2 New NCA Disclosure ->2.2.8.6.Supervisory Body
