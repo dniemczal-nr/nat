@@ -23,11 +23,15 @@ Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users 
     And I enter value: "W%" to text field with Id: "VMWLM_AlertsSearch__VMWLM_AlertsSearch_BatchName_1"
     And I click button with label: "Search"
     Then  I see at least: "1" rows in All Alerts section
-    And I wait for end of the processing
-    When I will remember First Available Alert Id on All Alerts Page
+    And I wait here for: "2" seconds
+    And I am getting Alert ID from first Alert on All Alerts Page
     And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
-    And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12"
+    Then I ensure the checkbox with id "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12" is selected
+    And I wait here for: "3" seconds
     And I extract batch name from first row of table "WLM_AlertsSearchResults_interactiveListTable" and store it
+    And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
+    Then I ensure the checkbox with id "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12" is selected
+    And I click the center of the page
     And I am on Main Menu
     And I open menu item: "Group Work->All Screening Batches"
     And I enter extracted data to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batchName_EimInt"
@@ -59,6 +63,7 @@ Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users 
     And I click on checkbox with id: "checkbox_VMWLM_SimplyOutcomeAndReasonforPEP__WLM_AddToExclusionList__0"
     And I click button with label: "Save"
     Then I should see message: "CFG-20009 - Workflow action completed."
+    And I logout
 
     Examples:
       | user  |
@@ -78,10 +83,15 @@ Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users 
     And I enter value: "W%" to text field with Id: "VMWLM_AlertsSearch__VMWLM_AlertsSearch_BatchName_1"
     And I click button with label: "Search"
     Then  I see at least: "1" rows in All Alerts section
-    When I will remember First Available Alert Id on All Alerts Page
+    And I wait here for: "2" seconds
+    When I am getting Alert ID from first Alert on All Alerts Page
     And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
-    And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12"
+    Then I ensure the checkbox with id "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12" is selected
+    And I wait here for: "3" seconds
     And I extract batch name from first row of table "WLM_AlertsSearchResults_interactiveListTable" and store it
+    And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
+    Then I ensure the checkbox with id "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12" is selected
+    And I click the center of the page
     And I am on Main Menu
     And I open menu item: "Group Work->All Screening Batches"
     And I enter extracted data to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batchName_EimInt"
@@ -103,6 +113,7 @@ Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users 
     And I click on checkbox with id: "checkbox_VMWLM_MultipleOutcomeActionSimply__WLM_AddToExclusionListMass"
     And I click button with label: "Save" in popup section
     Then I assert that Alert status is "Disproved"
+    And I logout
 
     Examples:
       | user  |
