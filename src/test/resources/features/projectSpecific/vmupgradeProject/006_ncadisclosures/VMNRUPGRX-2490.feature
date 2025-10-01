@@ -1,7 +1,7 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-2490 -Dheadless=false
 
 @VMNRUPGRX-2490
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 Feature: [VMNRUPGRX-2490] Disclosure >> Reporting Details & Reason >> Report Details - When unchecking Defence requested Check-box then Confirmation pop-up is not showing

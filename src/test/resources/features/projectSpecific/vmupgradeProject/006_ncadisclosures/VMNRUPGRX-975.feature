@@ -1,7 +1,7 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-975 -Dheadless=false
 
 @VMNRUPGRX-975
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 
