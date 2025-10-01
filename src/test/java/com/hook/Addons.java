@@ -26,9 +26,18 @@ public class Addons {
 
     @After
     public void afterProcess(Scenario scenario) {
-        embedScreenshot(scenario);
+        if (scenario.isFailed()) {
+            embedScreenshot(scenario);
+        }
         isLockedEntityNotificationPresent(scenario);
-        logOutUsingBrowser();
+        if (userIsLoggedIn()) {
+            logOutUsingBrowser();
+        }
+    }
+
+    private boolean userIsLoggedIn() {
+        // Implement a fast check to see if the user is still logged in
+        return true; // Placeholder
     }
 
     public void embedScreenshot(Scenario scenario) {
