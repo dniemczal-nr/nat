@@ -330,7 +330,7 @@ public class Config {
     }
 
     public static String getSvnTestDataDirectory() {
-        return getProperty(sSvnTestDataDirectory, false);
+        return sSvnTestDataDirectory;
     }
 
     public static String getSvnRunAmlScriptDirectory() {
