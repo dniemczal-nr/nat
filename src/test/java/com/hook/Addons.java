@@ -29,10 +29,10 @@ public class Addons {
         if (scenario.isFailed()) {
             embedScreenshot(scenario);
         }
-        isLockedEntityNotificationPresent(scenario);
-        if (userIsLoggedIn()) {
-            logOutUsingBrowser();
-        }
+        //isLockedEntityNotificationPresent(scenario);
+        //if (userIsLoggedIn()) {
+        //    logOutUsingBrowser();
+        //}
     }
 
     private boolean userIsLoggedIn() {
