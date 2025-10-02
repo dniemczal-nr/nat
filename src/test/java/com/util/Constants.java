@@ -40,6 +40,7 @@ public class Constants {
     public static final String sSvnAutomationTestsWorkspaceDirectory = sSvnTestDataDirectory
             + "/automationTestsWorkspace";
     public static final String sSvnBatchAlertsHistoryFilesFolder = "batchAlertsHistory";
+    public static final String sSvnBatchAcquisitionFilesFolder = "batchAcquisition";
     public static final String sSvnBatchwatchAlertsHistoryFilesFolder = "batchwatchAlertsHistory";
     public static final String sSvnRtAlertsHistoryFilesFolder = "rtAlertsHistory";
     public static final String sSvnScreenshotsFolder = "errorsScreenshots";

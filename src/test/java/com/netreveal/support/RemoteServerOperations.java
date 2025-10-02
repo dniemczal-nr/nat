@@ -386,6 +386,8 @@ public class RemoteServerOperations {
 
     public String getSpecifiedRemoteServerPath(String directoryName) {
         switch (directoryName) {
+            case "Waiting":
+                return Config.getAcquisitionWaitingFolderOnBatchServerPath();
             case "Batchwatch":
                 return Config.getBatchwatchFolderOnBatchServerPath();
             case "SMBD Config":

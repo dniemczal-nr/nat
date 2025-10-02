@@ -106,6 +106,13 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public String addDaysToDate(String dateStr, int daysToAdd, String pattern) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
+        LocalDate date = LocalDate.parse(dateStr, formatter);
+        LocalDate newDate = date.plusDays(daysToAdd);
+        return newDate.format(formatter);
+    }
+
     public String getCurrentDateFormatted(String pattern) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Calendar c = Calendar.getInstance();

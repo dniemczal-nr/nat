@@ -11,47 +11,38 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     Given I set connection with 1 BATCH server using username and password
     And I set SFTP Channel connection with connected REMOTE server
 
-#    When I create test file "lastCustomersPutDate.txt" with content "1999-09-09 00:00" in CUSTOMERS test files directory
-#    And I create test file "subjectsIdsAlreadyEnteredByBatch.txt" with content "" in CUSTOMERS test files directory
-#    And I put file "subjectsIdsAlreadyEnteredByBatch.txt" from "CUSTOMERS" local test files to SVN "Automation Tests Workspace" folder if it does not exist there
-#    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN "Automation Tests Workspace" folder if it does not exist there
-#
-#
-#    And I get file "subjectsIdsAlreadyEnteredByBatch.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
-#    And I get
-#    And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
-#    And I get and store the date of the last QA build from the DB
-#    And I get and store as list rows of "subjectsIdsAlreadyEnteredByBatch.txt" file from local "CUSTOMERS" test files directory
-#    And I check if any alerts associated with remembered CustomersIds list still exist in DB
-#    And I clear file that stores CustomersIDs already entered by batch, if it is just after new QA build and old alerts do not exist in DB
-#    And I delete all CUSTOMERS files from SVN automationTestsWorkspace folder
-#
-#    And I read and store date from endofday file from BATCH server for orgUnit code: "ARG"
-#    And I get file "CUSTOMERS_ARG_YYYYMMDD.txt" from SVN CUSTOMERS directory and put it locally
-#    And I copy file "CUSTOMERS_ARG_YYYYMMDD.txt" with EntityType CUSTOMER, name it using stored endofday date and remember it
-#    And I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file
-#    And I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process
-#    And I add "_OLD" suffix to file with remembered name in Done folder if exists
-#    And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
-#    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
-#    And I save used SubjectIds from remembered CUSTOMERS file to remember them until next QA environment cleaning rebuild
-#    And I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder
-#    And I remove new created EntityType CUSTOMER test file
-#
-#    And I read and store date from endofday file from BATCH server for orgUnit code: "CAN"
-#    And I get file "CUSTOMERS_CAN_YYYYMMDD.txt" from SVN CUSTOMERS directory and put it locally
-#    And I copy file "CUSTOMERS_CAN_YYYYMMDD.txt" with EntityType CUSTOMER, name it using stored endofday date and remember it
-#    And I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file
-#    And I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process
-#    And I add "_OLD" suffix to file with remembered name in Done folder if exists
-#    And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
-#    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
-#    And I save used SubjectIds from remembered CUSTOMERS file to remember them until next QA environment cleaning rebuild
-#    And I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder
-#    And I remove new created EntityType CUSTOMER test file
-#
-#    And I disconnect from REMOTE server
+    And I get file "CUSTOMERS_20160201.txt" from SVN "Batch Acquisition" folder and put it locally in "CUSTOMERS" test files
+    And I get file "ACCOUNTS_20160201.txt" from SVN "Batch Acquisition" folder and put it locally in "ACCOUNTS" test files
+    And I get file "CUSTOMER_ACCOUNT_LINK_20160201.txt" from SVN "Batch Acquisition" folder and put it locally in "CUSTOMER_ACCOUNT_LINKS" test files
+    And I get file "TRANSACTIONS_20160201.txt" from SVN "Batch Acquisition" folder and put it locally in "TRANSACTIONS" test files
+    And I read, increment by 1 days and store date from endofday file from BATCH server
+    And I copy file "CUSTOMERS_20160201.txt" with EntityType CUSTOMER, name it using stored endofday date and remember it
+    And I copy file "ACCOUNTS_20160201.txt" with EntityType ACCOUNT, name it using stored endofday date and remember it
+    And I copy file "CUSTOMER_ACCOUNT_LINK_20160201.txt" with EntityType CUSTOMER_ACCOUNT_LINK, name it using stored endofday date and remember it
+    And I copy file "TRANSACTIONS_20160201.txt" with EntityType TRANSACTION, name it using stored endofday date and remember it
+    And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
+    And I store current datetime in file "lastCustomersPutDate.txt" in "CUSTOMERS" test files directory
+    And I put remembered test file with ACCOUNT Entity Type into waiting folder if it does not exist in Done folder
+    And I store current datetime in file "lastAccountsPutDate.txt" in "ACCOUNTS" test files directory
+    And I put remembered test file with CUSTOMER_ACCOUNT_LINK Entity Type into waiting folder if it does not exist in Done folder
+    And I store current datetime in file "lastCustomerAccountLinksPutDate.txt" in "CUSTOMER_ACCOUNT_LINKS" test files directory
+    And I put remembered test file with TRANSACTION Entity Type into waiting folder if it does not exist in Done folder
+    And I store current datetime in file "lastTransactionPutDate.txt" in "TRANSACTIONS" test files directory
 
+    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+    And I put file "lastAccountsPutDate.txt" from "ACCOUNTS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+    And I put file "lastCustomerAccountLinksPutDate.txt" from "CUSTOMER_ACCOUNT_LINKS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+    And I put file "lastTransactionPutDate.txt" from "TRANSACTIONS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+
+    And I put new date in endofday file on BATCH server
+
+    And I wait 600 seconds for remembered EntityType CUSTOMER test file in Acquisition Done folder
+    And I wait 600 seconds for remembered EntityType ACCOUNT test file in Acquisition Done folder
+    And I wait 600 seconds for remembered EntityType CUSTOMER_ACCOUNT_LINK test file in Acquisition Done folder
+    And I wait 600 seconds for remembered EntityType TRANSACTION test file in Acquisition Done folder
+
+
+    And I disconnect from REMOTE server
 
     Examples:
       | user  |

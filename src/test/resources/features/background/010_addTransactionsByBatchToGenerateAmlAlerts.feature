@@ -17,7 +17,7 @@ Feature: Put CUSTOMERS ACCOUNTS and TRANSACTION files to be processed by BatchBr
     When I get and store START_DATE of last AML detection entry from amlorch_job_run DB table
     And I set remembered date to "startDate"
     And I set date to 'remembered date + 1 days' in endofday file on BATCH server and remember new ENDOFDAY
-    And I check & store CURRENTDAY date in NetReveal DB
+    And I check CURRENTDAY date in NetReveal DB & store it
     And I update CURRENTDAY value in calendar_state DB table if the date is earlier than ENDOFDAY date
     And I create as many random CUSTOMER IDs as rows in TRANSACTION file "TRANSACTIONS_YYYYMMDD.txt" and store them as list with name "newCustomerIdsList"
     And I create as many random ACCOUNT IDs as rows in TRANSACTION file "TRANSACTIONS_YYYYMMDD.txt" and store them as list with name "newAccountIdsList"

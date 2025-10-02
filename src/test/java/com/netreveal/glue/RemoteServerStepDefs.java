@@ -87,21 +87,16 @@ public class RemoteServerStepDefs {
     }
 
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
-    public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType)
-            throws SftpException {
+    public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
         if (!remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
-                scenarioDataContainer.getValue("newTestFileName"), 1)) {
-
+                scenarioDataContainer.getValue(entityType.getGenericFileDescription()), 1)) {
             String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
-                    scenarioDataContainer.getValue("newTestFileName")).getPath();
+                    scenarioDataContainer.getValue(entityType.getGenericFileDescription())).getPath();
             remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
-            String now = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
-            testDataHandler.createNewTextFile(Config.getCustomerTestFilesPath(),
-                    "lastCustomersPutDate.txt", now);
-            scenarioDataContainer.putValue("customersFilePutWithSuccess", "true");
+            scenarioDataContainer.putValue("filePutWithSuccess", "true");
         } else {
-            scenarioDataContainer.putValue("customersFilePutWithSuccess", "false");
+            scenarioDataContainer.putValue("filePutWithSuccess", "false");
         }
     }
 
@@ -165,6 +160,13 @@ public class RemoteServerStepDefs {
                 fileName, seconds);
     }
 
+    @When("I wait {int} seconds for remembered EntityType {} test file in Acquisition Done folder")
+    public void iWaitSecondsForRememberedEntityTypeTestFileInAcquisitionDoneFolder(int seconds, EntityType entityType) {
+        String testFileName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
+        remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                testFileName, seconds);
+    }
+
     @When("I add {string} suffix to file with remembered name in Done folder if exists")
     public void iAddSuffixToFileWithRememberedNameInDoneFolderIfExists(String suffix) {
         String doneFolderPath = Config.getAcquisitionDoneFolderOnBatchServerPath();
@@ -207,7 +209,7 @@ public class RemoteServerStepDefs {
     public void iPutNewDateInEndofdayFileOnBatchServer() throws SftpException {
         String filePath = Config.getTestDataAcquisitionFolderPath();
         testDataHandler.createNewTextFile(filePath, "endofday.txt",
-                scenarioDataContainer.getValue("CURRENTDAY"));
+                scenarioDataContainer.getValue("endofday"));
         remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
     }
@@ -217,6 +219,21 @@ public class RemoteServerStepDefs {
         String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
         scenarioDataContainer.putValue("endofday", endOfday.trim());
+    }
+
+    @When("I read and store date from endofday file from BATCH server")
+    public void iReadDateFromEndofdayFileOnBatchServer() {
+        String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday.txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
+        scenarioDataContainer.putValue("endofday", endOfday.trim());
+    }
+
+    @When("I read, increment by {int} days and store date from endofday file from BATCH server")
+    public void iReadIncrementByDaysAndStoreDateFromEndofdayFileOnBatchServer(int days) {
+        String endOfDay = remoteServerOperations.readFileFromRemoteDirectory("endofday.txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
+        String newEndOfDay = utils.addDaysToDate(endOfDay.trim(), days, "yyyyMMdd");
+        scenarioDataContainer.putValue("endofday", newEndOfDay);
     }
 
     @When("I get file {string} from {string} REMOTE server directory and save it in local {string} test "

@@ -180,8 +180,8 @@ public class DatabaseStepDefs {
                 .that(result).isTrue();
     }
 
-    @When("I check & store CURRENTDAY date in NetReveal DB")
-    public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
+    @When("I check CURRENTDAY date in NetReveal DB & store it")
+    public void iCheckCurrentDayDateInNetRevealDbAndStoreIt() {
         databaseDataHandler.iCheckAndStoreCurrentDayDateInDb();
     }
 

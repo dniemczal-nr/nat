@@ -304,7 +304,7 @@ public class Config {
     }
 
     public static String getSvnRealTimeTestMessagesDirectory() {
-        return getProperty(sSvnRealTimeTestMessagesDirectory,false);
+        return getProperty(sSvnRealTimeTestMessagesDirectory, false);
     }
 
     public static String getSvnWatchlistFileDirectory() {
@@ -314,6 +314,11 @@ public class Config {
     public static String getSvnBatchAlertsHistoryFileDirectory() {
         return getSvnAutomationTestsEnvironmentWorkspaceDirectory() + File.separator
                 + sSvnBatchAlertsHistoryFilesFolder;
+    }
+
+    public static String getSvnBatchAcquisitionFileDirectory() {
+        return getSvnAutomationTestsEnvironmentWorkspaceDirectory() + File.separator
+                + sSvnBatchAcquisitionFilesFolder;
     }
 
     public static String getSvnBatchwatchAlertsHistoryFileDirectory() {

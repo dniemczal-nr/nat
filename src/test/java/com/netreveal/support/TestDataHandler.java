@@ -2463,6 +2463,12 @@ public class TestDataHandler {
         switch (localTestFilesName) {
             case "CUSTOMERS":
                 return Config.getCustomerTestFilesPath();
+            case "ACCOUNTS":
+                return Config.getAccountTestFilesPath();
+            case "CUSTOMER_ACCOUNT_LINKS":
+                return Config.getCustomerAccountLinkTestFilesPath();
+            case "TRANSACTIONS":
+                return Config.getTransactionTestFilesPath();
             case "SQL queries":
                 return Config.getSqlQueriesFolderPath();
             case "Batchwatch CUSTOMERS":

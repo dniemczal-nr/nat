@@ -16,7 +16,7 @@ Feature: WLM - S&P - 001 - Alert - Generate an Alert from data provided by Batch
     And I set SFTP Channel connection with just connected server
 
   Scenario Outline: Check if New Alert is generated from data provided by BatchBridge Data Acquisition
-    When I check & store CURRENTDAY date in NetReveal DB
+    When I check CURRENTDAY date in NetReveal DB & store it
     And I put remembered CURRENTDAY in endofday file on BATCH server
     And I create EntityType <entityType> random test file with date on CURRENTDAY and store its name
     And I remove EntityType <entityType> file with the same name as the newly created one from Acquisition Done folder if exists

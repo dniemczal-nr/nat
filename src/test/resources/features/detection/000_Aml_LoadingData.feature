@@ -16,7 +16,7 @@ Feature: Loading test data for AML detection
     And I check if there are no undeleted calendar signals to proceed batch processing
     And I am changing ids in batch files for incrementing one in directory "<directory>"
     # Test
-    And I check & store CURRENTDAY date in NetReveal DB
+    And I check CURRENTDAY date in NetReveal DB & store it
     And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     And I increment the latest endofday from Acquisition Progress page by one

@@ -41,7 +41,8 @@ public class TestFilesStepDefs {
 
     @When("I copy file {string} with EntityType {}, name it using stored endofday date and remember it")
     public void iCopyEntityTypeFileNameItUsingStoredEndofdayDateAndRememberIt(String fileName, EntityType entityType) {
-        String newFileName = fileName.replace("YYYYMMDD", scenarioDataContainer.getValue("endofday"));
+        String newFileName = fileName.replaceAll("\\d{8}", scenarioDataContainer.getValue("endofday"));
+
         testDataHandler.copyFile(entityType, fileName, newFileName);
         scenarioDataContainer.putValue(entityType.getGenericFileDescription(), newFileName);
     }
@@ -261,13 +262,6 @@ public class TestFilesStepDefs {
                 .that(testDataHandler.doFilesHaveTheSameAmountOfNotEmptyRows(path1, path2)).isTrue();
     }
 
-    @When("I copy file {string}, name it using stored endofday date and remember it")
-    public void iCopyFileNameItUsingStoredEndofdayDateAndRememberIt(String fileName) {
-        String newFileName = fileName.replace("YYYYMMDD", scenarioDataContainer.getValue("endofday").trim());
-        testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
-        scenarioDataContainer.putValue("newTestFileName", newFileName);
-    }
-
     @When("I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file")
     public void iChangeAllRunTimestampColumnValuesUsingStoredEndofdayInRememberedCustomersFile() {
         String rememberedName = scenarioDataContainer.getValue("newTestFileName");
@@ -347,6 +341,13 @@ public class TestFilesStepDefs {
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         String rememberedCroneDatetime = scenarioDataContainer.getValue("newCronDatetime");
         testDataHandler.createNewTextFile(localTestFilesPath, lastSetCronScheduleDatetimeFile, rememberedCroneDatetime);
+    }
+
+    @When("I store current datetime in file {string} in {string} test files directory")
+    public void iStoreCurrentDatetimeInFile(String datetimeFileName, String destination) {
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        String now = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm:ss");
+        testDataHandler.createNewTextFile(localTestFilesPath, datetimeFileName, now);
     }
 
     @When("I create test file {string} with content {string} in {string} test files directory")
