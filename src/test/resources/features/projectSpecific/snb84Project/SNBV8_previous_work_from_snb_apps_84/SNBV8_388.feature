@@ -10,16 +10,10 @@ Feature: SNBV8-388 - WLM S&P Screen Changes - Linking Unlinking Customers to and
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
-    And I enter value: "% %" to text field with Id: "SNB_WLM_AlertsSearch__WLM_AlertsSearch_SubjectName"
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field        | value |
+      | Subject Name | %pan% |
     And I select the first available alert on All Alerts Page
     And I click button with label: "Subjects"
     And I click on link with text: "Customers"
