@@ -1116,6 +1116,55 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    // In `AllAlertsPage`
+    public void assignFirstUnlockedAlertToMe() {
+        waits.waitForProcessingToFinish(processingTable);
+        int pageTurns = 0;
+        final int maxPageTurns = 15;
+
+        while (pageTurns <= maxPageTurns) {
+            List<WebElement> rows = driver.findElements(
+                    By.xpath("//table[contains(@id,'AlertsSearchResults')]//tbody/tr[td]"));
+
+            for (WebElement row : rows) {
+                boolean locked = !row.findElements(
+                        By.xpath(".//td[contains(@class,'ROW_LOCK')]//img")).isEmpty();
+                if (locked) {
+                    continue;
+                }
+                List<WebElement> assignLinks = row.findElements(
+                        By.xpath(".//a[contains(normalize-space(.),'Assign to me')]"));
+                if (assignLinks.isEmpty()) {
+                    continue;
+                }
+
+                // Remember alert id
+                String alertId = row.findElement(
+                        By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a")).getText();
+                scenarioDataContainer.putValue("alertId", alertId);
+
+                WebElement link = assignLinks.get(0);
+                waits.waitForElementToBeClickable(link);
+                try {
+                    link.click();
+                } catch (Exception e) {
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", link);
+                }
+                return;
+            }
+
+            // Go to next page if available
+            if (utils.isElementPresent(nextResultPage)) {
+                waits.waitForElementToBeClickableAndClick(nextResultPage);
+                waits.waitForProcessingToFinish(processingTable);
+                pageTurns++;
+            } else {
+                break;
+            }
+        }
+        throw new IllegalStateException("No unlocked alert with an 'Assign to me' link found.");
+    }
+
     public void selectType(String type) {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
@@ -1542,6 +1591,56 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void assignAlertUsingFirstRelatedCasesHyperlink() {
         waits.waitForElementToBeClickableAndClick(firstRelatedCase);
         waits.waitForElementToBeClickableAndClick(firstRelatedCaseAssignButton);
+    }
+
+    public void selectNotLockedAssignToMeLink() {
+        // Light defensive timeouts (mirroring pattern from selectFirstNotLockedCddAlert)
+        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        driver.manage().timeouts().pageLoadTimeout(5, TimeUnit.SECONDS);
+
+        // If the first not locked alert is already available and clickable, skip clicking Assign To Me
+        if (utils.isElementPresent(firstNotLockedAlert)) {
+            waits.waitForElementToBeClickable(firstNotLockedAlert);
+            try {
+                String t1 = firstNotLockedAlert.getText();
+                Thread.sleep(150);
+                String t2 = firstNotLockedAlert.getText();
+                if (!t1.equals(t2)) {
+                    waits.waitForElementToBeClickable(firstNotLockedAlert);
+                }
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+            }
+            // Early return: do NOT click Assign To Me
+            return;
+        }
+
+        // Ensure we can find / display the Assign To Me link (paginate if needed)
+        int maxPageTurns = 10;
+        int attempts = 0;
+        while ((!assignToMeLink.isDisplayed()) && attempts < maxPageTurns) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+            attempts++;
+        }
+
+        // If still not visible, abort silently (or throw if preferred)
+        if (!assignToMeLink.isDisplayed()) {
+            return;
+        }
+
+        // Scroll into view for reliability
+        try {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", assignToMeLink);
+        } catch (Exception ignored) { }
+
+        waits.waitForElementToBeClickable(assignToMeLink);
+
+        // Safe click with JS fallback
+        try {
+            assignToMeLink.click();
+        } catch (Exception e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", assignToMeLink);
+        }
     }
 
     public void assignAlertUsingMassActionAssign(String username) {

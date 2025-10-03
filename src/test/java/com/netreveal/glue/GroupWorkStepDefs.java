@@ -368,7 +368,7 @@ public class GroupWorkStepDefs {
     @When("^I select the first not locked alert on All Alerts Page$")
     public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.openFirstNotLockedAlert();
+        allAlertsPage.assignFirstUnlockedAlertToMe();
     }
 
     @When("^I select the first Main Customer link of alert on All Alerts Page$")
@@ -2497,6 +2497,12 @@ public class GroupWorkStepDefs {
 
     @When("I click on Assign To Me link on the All Alerts Page")
     public void iClickOnAssignToMeButtonOnTheAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectAssignToMeLink();
+    }
+
+    @When("I click on Assign To Me link on the All Alerts Page for not locked alert")
+    public void iClickOnNotLockedAssignToMeButtonOnTheAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectAssignToMeLink();
     }

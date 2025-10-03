@@ -21,7 +21,7 @@ Feature: SSSMP1VUIO-612-Workflow Action Assign to me
       | Active/Inactive | Active   |
       | Status          | New      |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I click on Assign To Me link on the All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I assert that Alert status is "Under Investigation"
     #Check audit log
     And I navigate to "Audit Log" tab on TF Alert Details Page
