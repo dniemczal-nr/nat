@@ -56,7 +56,7 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
                 scenarioDataContainer.getValue("disclosureId"));
         try {
             waits.waitForElementVisibility(recordFoundInfoText);
-            waits.waitForElementToBeClickableAndClick(firstEntityCheckbox);
+            waits.waitForElementToBeClickableAndClick(firstEntityCheckbox, 5);
             waits.waitForElementToBeClickableAndClick(deleteLockButton);
         } catch (TimeoutException | ElementClickInterceptedException e) {
             System.out.println("No entity found");

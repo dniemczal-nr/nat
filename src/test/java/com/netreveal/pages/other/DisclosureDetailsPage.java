@@ -45,6 +45,18 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     @FindBy(xpath = "//input[contains(@type, 'checkbox') and contains(@id, 'IsPEP')]//following-sibling::label")
     private WebElement isPepCheckbox;
 
+    @FindBy(xpath = "(//td[contains(@class, 'Start_action_Delete')]//a)[1]")
+    private WebElement deleteAccountHolderIconBtn;
+
+    @FindBy(xpath = "(//td[contains(@class, 'Complete_action_Delete')]//a)[1]")
+    private WebElement deleteInvolvementAccountHolderIconBtn;
+
+    @FindBy(xpath = "(//td[contains(@class, 'Edit_StartAction')]//a)[1]")
+    private WebElement editAccountHolderIconBtn;
+
+    @FindBy(xpath = "(//td[contains(@class, 'Edit_AccountInfo')]//a)[1]")
+    private WebElement editInvolvementAccountHolderIconBtn;
+
     public void getDisclosureId() {
         String disclosureIdStr = disclosureId.getText().split(": ")[1];
         scenarioDataContainer.putValue("disclosureId", disclosureIdStr);
@@ -52,6 +64,29 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
 
     public void clickEditFirstStartingActionButton() {
         waits.waitForElementToBeClickableAndClick(editFirstStartingActionButton);
+    }
+
+    public void clickDeleteAccountHolderIconBtn() {
+        waits.waitForElementToBeClickableAndClick(deleteAccountHolderIconBtn);
+    }
+
+    public void clickDeleteInvolvementAccountHolderIconBtn() {
+        waits.waitForElementToBeClickableAndClick(deleteInvolvementAccountHolderIconBtn);
+    }
+
+    public void clickEditAccountHolderIconBtn() {
+        waits.waitForElementToBeClickableAndClick(editAccountHolderIconBtn);
+    }
+
+    public void clickEditInvolvementAccountHolderIconBtn() {
+        waits.waitForElementToBeClickableAndClick(editInvolvementAccountHolderIconBtn);
+    }
+
+    public boolean isNoRowsFoundTextInTabWithNamePresent(String tabName) throws InterruptedException {
+        waits.waitForSeconds("5");
+        String xpath = String.format("//div[contains(text(), 'no rows found')]//ancestor::div//preceding-sibling::div"
+                + "//span[contains(text(), '%s')]", tabName);
+        return utils.isElementPresent(driver.findElement(By.xpath(xpath)));
     }
 
     public String getErrorTextFromField(String fieldName) {

@@ -59,9 +59,17 @@ public class GroupWorkStepDefs {
     }
 
     @When("I click on edit disclosure action button related to case id: {string} on Fintrac STR Home Page")
-    public void iClickOnEditDisclosureActionButtonRelatedToCaseIdOnFintracStrHomePage(String caseId) {
+    public void iClickOnEditDisclosureActionButtonRelatedToCaseIdOnFintracStrHomePage(String caseId)
+            throws InterruptedException {
         fintracStrHomePage = FintracStrHomePage.initFintracStrHomePage();
         fintracStrHomePage.clickEditDisclosureButtonRelatedToCaseId(caseId);
+    }
+
+    @When("I click on edit disclosure action button related to remembered case id on Fintrac STR Home Page")
+    public void iClickOnEditDisclosureActionButtonRelatedToRememberedCaseIdOnFintracStrHomePage()
+            throws InterruptedException {
+        fintracStrHomePage = FintracStrHomePage.initFintracStrHomePage();
+        fintracStrHomePage.clickEditDisclosureButtonRelatedToRememberedCaseId();
     }
 
     @When("^I click on first edit starting action for transaction on Disclosure Details Page$")
@@ -70,10 +78,42 @@ public class GroupWorkStepDefs {
         disclosureDetailsPage.clickEditFirstStartingActionButton();
     }
 
+    @When("^I click delete first account holder icon button on Disclosure Details Page$")
+    public void iClickDeleteFirstAccountHolderIconButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickDeleteAccountHolderIconBtn();
+    }
+
+    @When("^I click delete first involvement account holder icon button on Disclosure Details Page$")
+    public void iClickDeleteFirstInvolvementAccountHolderIconButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickDeleteInvolvementAccountHolderIconBtn();
+    }
+
+
+    @When("^I click edit first account holder icon button on Disclosure Details Page$")
+    public void iClickEditFirstAccountHolderIconButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickEditAccountHolderIconBtn();
+    }
+
+    @When("^I click edit first involvement account holder icon button on Disclosure Details Page$")
+    public void iClickEditFirstInvolvementAccountHolderIconButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickEditInvolvementAccountHolderIconBtn();
+    }
+
     @Then("I assert that there is error message {string} for field: {string} on Disclosure Details Page")
     public void iAssertThatThereIsErrorMessageForFieldOnDisclosureDetailsPage(String errorMessage, String fieldName) {
         disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
         assertThat(disclosureDetailsPage.getErrorTextFromField(fieldName).equalsIgnoreCase(errorMessage)).isTrue();
+    }
+
+
+    @Then("I assert that section {string} is empty on Disclosure Details Page")
+    public void iAssertThatSectionStrValidationsIsEmptyOnDisclosureDetailsPage(String tabName) throws InterruptedException {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        assertThat(disclosureDetailsPage.isNoRowsFoundTextInTabWithNamePresent(tabName)).isTrue();
     }
 
     @When("^I click on first edit completing action for transaction on Disclosure Details Page$")

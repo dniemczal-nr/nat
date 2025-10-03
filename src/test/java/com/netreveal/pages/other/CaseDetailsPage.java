@@ -43,6 +43,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Re-Open')]")
     private WebElement reopenKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Create FINTRAC Disclosure')]")
+    private WebElement createFintracDisclosureKeyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Close')]")
     private WebElement closeKeyActionButton;
 
@@ -775,12 +778,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void selectCaseKeyAction(String action) {
         Actions actionLinkNewCase = new Actions(driver);
         actionLinkNewCase.moveToElement(anyKeyActionButton).perform();
-        switch (action) {
-            case "Close":
+        switch (action.toLowerCase()) {
+            case "close":
                 keyAction(closeKeyActionButton);
                 break;
-            case "Re-Open":
+            case "re-open":
                 keyAction(reopenKeyActionButton);
+                break;
+            case "create fintrac disclosure":
+                keyAction(createFintracDisclosureKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");

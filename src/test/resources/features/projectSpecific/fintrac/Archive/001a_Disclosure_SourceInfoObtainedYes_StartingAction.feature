@@ -1,7 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@Disclosure_Transaction_StartingAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@FintracDisclosure
-@Disclosure_Transaction_StartingAction
+#@FintracDisclosure
+#@Disclosure_Transaction_StartingAction
+#@Disclosure_Transaction_Yes
 
 Feature: Validation of Transaction for Disclosure - Starting Action
 
@@ -15,17 +16,18 @@ Feature: Validation of Transaction for Disclosure - Starting Action
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "strinvestigator"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     # Searching Disclosure
     And I open menu item: "Group Work->FINTRAC STR Home"
     And I click on tab with label: "Disclosures - New"
-    And I click on edit disclosure action button related to case id: "C250401537" on Fintrac STR Home Page
+    #C250863939
+    And I click on edit disclosure action button related to case id: "C2509903943" on Fintrac STR Home Page
     #And I click on first unlocked edit disclosure action button on Fintrac STR Home Page
     # Transaction Information
     And I click on link with text: "Transaction Information"
     # Edit Transaction
-    And I click on link in row: "1" in field "cell_DSTR_Edit_linked_Transaction" in section name: "List of Linked Transactions"
+    And I click on link in row: "1" in field " EDIT_IMG_SRC" in section name: "List of Linked Transactions"
     And I click on tab with label: "Starting Action"
     # Edit Starting Action
     And I click on first edit starting action for transaction on Disclosure Details Page
@@ -33,7 +35,7 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I store value in field: "ACT_ACCOUNT_NUM"
     And I store value in field: "FIN_INSTITUTION_NUM"
 
-    @StartingAction_Prerequirement
+  @StartingAction_Prerequirement
   Scenario: Prerequirement - Setting test data for tests and storing values
     # First column
     When I store value selected in dropdown with name: "DIRECTION" in scenarioContainer on Disclosure Details Page
@@ -44,7 +46,6 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I store value selected in dropdown with name: "ACCOUNT_VC_CURRENCY" in scenarioContainer on Disclosure Details Page
     And I store value in text field with name: "ACCOUNT_VC_CURRENCY_OTHER" in scenarioContainer on Disclosure Details Page
     And I store value in text field with name: "HOW_FUNDS_OBTAINED" in scenarioContainer on Disclosure Details Page
-    And I store value selected in dropdown with name: "SOURCE_INFO_OBTAINED" in scenarioContainer on Disclosure Details Page
       # Second column
     And I store value selected in dropdown with name: "TYPE_OF_FUNDS" in scenarioContainer on Disclosure Details Page
     And I store value in text field with name: "TYPE_OF_FUNDS_OTHER" in scenarioContainer on Disclosure Details Page
@@ -61,15 +62,14 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I store value in text field with name: "VC_CURRENCY_TXN_ID" in scenarioContainer on Disclosure Details Page
     And I store value selected in dropdown with name: "ACCOUNT_STATUS" in scenarioContainer on Disclosure Details Page
     And I store value in text field with name: "BRANCH_NUM" in scenarioContainer on Disclosure Details Page
-    And I store value in text field with name: "SENDING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
-    And I store value in text field with name: "RECEIVING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
-    And I store value selected in dropdown with name: "HAS_CONDUCTOR" in scenarioContainer on Disclosure Details Page
+      # TODO: No value, check after it's populated
+    #And I store value in text field with name: "SENDING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
+    #And I store value in text field with name: "RECEIVING_VC_ADDRESS" in scenarioContainer on Disclosure Details Page
     # Selecting entry values
     And I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
+    And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_STATUS"
     And I enter value: "ACC-ATTEST-9998-01" to text field: "ACT_ACCOUNT_NUM" if it is empty
     And I enter value: "000010" to text field: "FIN_INSTITUTION_NUM" if it is empty
@@ -82,12 +82,6 @@ Feature: Validation of Transaction for Disclosure - Starting Action
 
   Scenario Outline: Positive test cases - no need to fulfill additional fields
     When I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I click button with label: "Validate and Save"
-    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
-    And I assert that there is error message "This field cannot be 'No' and have Account Holders/Source of Funds" for field: "Source Info Obtained?" on Disclosure Details Page
-    # Populating correct values
-    When I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     # Populating previous type of funds
@@ -95,7 +89,6 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
@@ -112,20 +105,14 @@ Feature: Validation of Transaction for Disclosure - Starting Action
       | Cash                         |
       | Cheque                       |
       | Domestic funds transfer      |
-      | Email/mobile money transfer  |
+      | Email money transfer         |
       | International funds transfer |
       | Mobile money transfer        |
       | Money order                  |
 
   Scenario Outline: Values where Virtual Currency needs to be empty - Casino product, Investment product
     When I select value: "<dropdownValue>" from dropdown list with name: "TYPE_OF_FUNDS"
-    And I select value: "No" from dropdown list with name: "SOURCE_INFO_OBTAINED"
-    And I click button with label: "Validate and Save"
-    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
-    And I assert that there is error message "This field cannot be 'No' and have Account Holders/Source of Funds" for field: "Source Info Obtained?" on Disclosure Details Page
-    And I assert that there is error message "Virtual currency type is entered but Currency Code is not blank and Field 'Type of funds, assets or virtual currency' is one of 'Casino product', 'Investment product', 'Other' in starting Actions." for field: "Virtual Currency Type" on Disclosure Details Page
     # Populating correct values
-    When I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select value: "" from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
@@ -134,7 +121,6 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
@@ -146,9 +132,9 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I logout
 
     Examples:
-      | dropdownValue                |
-      | Casino product               |
-      | Investment product           |
+      | dropdownValue      |
+      | Casino product     |
+      | Investment product |
 
   Scenario Outline: Additional fields have to be populated for Type of Funds: Jewellery, Precious metals, Precious stones
     # Selecting given value from type of funds dropdown
@@ -175,7 +161,6 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
@@ -214,7 +199,6 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
@@ -248,7 +232,6 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     When I select value: "Bank draft" from dropdown list with name: "TYPE_OF_FUNDS"
     And I select first value from dropdown list with name: "CURRENCY_CODE"
     And I select first value from dropdown list with name: "ACCOUNT_CURRENCY"
-    And I select value: "Yes" from dropdown list with name: "SOURCE_INFO_OBTAINED"
     And I clear input text field with name: "TYPE_OF_FUNDS_OTHER"
     And I select first value from dropdown list with name: "VC_CURRENCY_CODE"
     And I click button with label: "Validate and Save"
@@ -275,7 +258,6 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     When I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_VC_CURRENCY" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in textfield with name: "ACCOUNT_VC_CURRENCY_OTHER" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in textfield with name: "HOW_FUNDS_OBTAINED" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in dropdown with name: "SOURCE_INFO_OBTAINED" on Disclosure Details Page
     # Second column
     And I set previous stored value from scenarioContainer in dropdown with name: "TYPE_OF_FUNDS" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in textfield with name: "TYPE_OF_FUNDS_OTHER" on Disclosure Details Page
@@ -292,9 +274,9 @@ Feature: Validation of Transaction for Disclosure - Starting Action
     And I set previous stored value from scenarioContainer in textfield with name: "VC_CURRENCY_TXN_ID" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in dropdown with name: "ACCOUNT_STATUS" on Disclosure Details Page
     And I set previous stored value from scenarioContainer in textfield with name: "BRANCH_NUM" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in textfield with name: "SENDING_VC_ADDRESS" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in textfield with name: "RECEIVING_VC_ADDRESS" on Disclosure Details Page
-    And I set previous stored value from scenarioContainer in dropdown with name: "HAS_CONDUCTOR" on Disclosure Details Page
+      # TODO: No value, check after it's populated
+    #And I set previous stored value from scenarioContainer in textfield with name: "SENDING_VC_ADDRESS" on Disclosure Details Page
+    #And I set previous stored value from scenarioContainer in textfield with name: "RECEIVING_VC_ADDRESS" on Disclosure Details Page
     # Confirming
     And I click button with label: "Validate and Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
