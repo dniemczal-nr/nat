@@ -368,6 +368,12 @@ public class GroupWorkStepDefs {
     @When("^I select the first not locked alert on All Alerts Page$")
     public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNotLockedAlert();
+    }
+
+    @When("^I 'Assign to me' the first not locked alert on All Alerts Page$")
+    public void iAssigntoMeTheFirstNotLockedAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.assignFirstUnlockedAlertToMe();
     }
 
