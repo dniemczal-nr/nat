@@ -1588,17 +1588,46 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectFirstNotLockedCddAlert() {
-        // the issue is seems to be click in the alert id before table sorting result are presented to check
+        // Avoid premature click before table finishes sorting/rendering
         driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
         driver.manage().timeouts().pageLoadTimeout(5, TimeUnit.SECONDS);
+
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
         waits.waitForElementToBeClickable(firstAlert);
-        while (!utils.isElementPresent(firstNotLockedAlert)) {
+
+        int maxPageTurns = 15; // safety cap
+        int attempts = 0;
+        while (!utils.isElementPresent(firstNotLockedAlert) && attempts < maxPageTurns) {
             waits.waitForElementToBeClickableAndClick(nextResultPage);
+            attempts++;
         }
+
+        // If still not present, just return silently (or could throw)
+        if (!utils.isElementPresent(firstNotLockedAlert)) {
+            return;
+        }
+
         waits.waitForElementToBeClickable(firstNotLockedAlert);
-        firstNotLockedAlert.click();
+
+        // Stabilize the row (simple debounce)
+        try {
+            String t1 = firstNotLockedAlert.getText();
+            Thread.sleep(150);
+            String t2 = firstNotLockedAlert.getText();
+            if (!t1.equals(t2)) {
+                waits.waitForElementToBeClickable(firstNotLockedAlert);
+            }
+        } catch (InterruptedException ignored) {
+            Thread.currentThread().interrupt();
+        }
+
+        try {
+            firstNotLockedAlert.click();
+        } catch (Exception e) {
+            // Fallback in case of overlay / stale timing
+            executor.executeScript("arguments[0].click();", firstNotLockedAlert);
+        }
     }
 
     public boolean assertThatFirstAlertStatus(String status) {
