@@ -3,7 +3,6 @@
 @VMNRUPGRX-1308
 @aml_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-1308] - Changes required to Customer Segment mapping - Scenario Manager
 

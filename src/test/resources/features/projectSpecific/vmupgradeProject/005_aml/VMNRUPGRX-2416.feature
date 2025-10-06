@@ -3,6 +3,7 @@
 @VMNRUPGRX-2416
 @aml_regression
 @full_regression
+  @tz_testing
 
 Feature: [VMNRUPGRX-2416] Alert Type changes from an automated scenario manager alert to a manual alert after performing the Refer action
 
@@ -43,6 +44,7 @@ Feature: [VMNRUPGRX-2416] Alert Type changes from an automated scenario manager 
     And I click button with label: "Save"
     Then I should see message: "CFG-20009 - Workflow action completed."
     And I logout
+    And I wait here for: "3" seconds
 
     Examples:
       | user          |
@@ -50,6 +52,7 @@ Feature: [VMNRUPGRX-2416] Alert Type changes from an automated scenario manager 
 
   Scenario Outline: Check if Alert Type changes from an automated scenario manager alert to a manual alert after performing the Refer action - Manual Alerts
     When I log into NetReveal as "<user>"
+    And I wait here for: "3" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
