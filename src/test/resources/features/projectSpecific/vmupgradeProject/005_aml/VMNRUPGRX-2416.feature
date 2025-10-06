@@ -12,6 +12,7 @@ Feature: [VMNRUPGRX-2416] Alert Type changes from an automated scenario manager 
 
   Scenario Outline: Check if Alert Type changes from an automated scenario manager alert to a manual alert after performing the Refer action - Automated Alerts
     When I log into NetReveal as "<user>"
+    And I wait here for: "2" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -23,6 +24,7 @@ Feature: [VMNRUPGRX-2416] Alert Type changes from an automated scenario manager 
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Alert Source         | SM                        |
     And I will remember First Available Alert Id on All Alerts Page
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VM_AML__uReferred"
@@ -51,7 +53,8 @@ Feature: [VMNRUPGRX-2416] Alert Type changes from an automated scenario manager 
       | test_lpe_supr |
 
   Scenario Outline: Check if Alert Type changes from an automated scenario manager alert to a manual alert after performing the Refer action - Manual Alerts
-    When I log into NetReveal as "<user>"
+    When I wait here for: "3" seconds
+    And I log into NetReveal as "<user>"
     And I wait here for: "3" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -64,6 +67,7 @@ Feature: [VMNRUPGRX-2416] Alert Type changes from an automated scenario manager 
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Alert Source         | MANUAL                    |
     And I will remember First Available Alert Id on All Alerts Page
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VM_AML__uReferred"
