@@ -41,7 +41,7 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I assert that Key Action "No Response" is present on Alert Details Page
     And I assert that Key Action "Information Received" is present on Alert Details Page
-    And I logout
+    Then I am logging out
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -92,7 +92,7 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I assert that Key Action "No Response" is present on Alert Details Page
     And I assert that Key Action "Information Received" is present on Alert Details Page
-    And I logout
+    Then I am logging out
     When I log into NetReveal as "query_user"
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"
@@ -151,7 +151,7 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
       | Compliance Investigator Group            | GROUP_ID                         |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
-    And I logout
+    Then I am logging out
     #login as Compliance Investigator
     And I log into NetReveal as "<users>"
     And I am on Main Menu

@@ -298,6 +298,85 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\" Faster$")
+    public void iSelectValueFromDropdownListWithNameFaster(String value, String listName) throws Throwable {
+        if (value == null || value.isEmpty()) {
+            iSelectFirstValueFromDropdownListWithName(listName);
+            return;
+        }
+
+        final String resolvedValue = utils.getOrConvertValue(value).trim();
+        final String cssTemplate = utils.getLocatorPropValue("CSS_DROPDOWN_LIST");
+        final String cssSelector = String.format(cssTemplate, listName);
+        final By dropdownBy = By.cssSelector(cssSelector);
+
+        WebElement selectElem = new WebDriverWait(driver, 10)
+                .until(ExpectedConditions.elementToBeClickable(dropdownBy));
+
+        Select select = new Select(selectElem);
+
+        WebElement firstSelected = select.getFirstSelectedOption();
+        if (firstSelected != null && resolvedValue.equals(firstSelected.getText().trim())) {
+            return;
+        }
+
+        final By optionsBy = By.cssSelector(cssSelector + " option");
+        new WebDriverWait(driver, 5)
+                .until(ExpectedConditions.numberOfElementsToBeMoreThan(optionsBy, 0));
+
+        boolean selected = false;
+        int attempts = 0;
+        while (attempts < 3 && !selected) {
+            try {
+                attempts++;
+
+                Optional<WebElement> exactText = select.getOptions().stream()
+                        .filter(o -> resolvedValue.equals(o.getText().trim()))
+                        .findFirst();
+
+                if (exactText.isPresent()) {
+                    select.selectByVisibleText(resolvedValue);
+                } else {
+                    Optional<WebElement> byValue = select.getOptions().stream()
+                            .filter(o -> resolvedValue.equals(o.getAttribute("value")))
+                            .findFirst();
+
+                    if (byValue.isPresent()) {
+                        select.selectByValue(resolvedValue);
+                    } else {
+                        String msg = String.format(
+                                "Option not found (visible text or value): %s in select[name='%s']",
+                                resolvedValue, listName);
+                        throw new NoSuchElementException(msg);
+                    }
+                }
+
+                String nowSelected = select.getFirstSelectedOption().getText().trim();
+                if (!nowSelected.equals(resolvedValue)) {
+                    String msg = String.format(
+                            "Post-select mismatch. Expected: %s but was: %s",
+                            resolvedValue, nowSelected);
+                    throw new RuntimeException(msg);
+                }
+                selected = true;
+
+            } catch (StaleElementReferenceException | ElementClickInterceptedException e) {
+                selectElem = new WebDriverWait(driver, 5)
+                        .until(ExpectedConditions.elementToBeClickable(dropdownBy));
+                select = new Select(selectElem);
+                if (attempts >= 3) {
+                    throw e;
+                }
+            }
+        }
+
+        try {
+            String processingXpath = utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK");
+            waits.waitForElementInvisibility(By.xpath(processingXpath), 5);
+        } catch (Exception ignored) {
+        }
+    }
+
     @When("^And I select value: \"([^\"]*)\" from dropdown list name: \"([^\"]*)\" in the popup with id: \"([^\"]*)\"$")
     public void iSelectValueFromPopupDropdownListWithName(String value, String listName, String popupId) throws Throwable {
         waits.waitForElementVisibility(By.id(popupId));
@@ -589,7 +668,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click button with label: \"([^\"]*)\"$")
     public void iClickButtonWithLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
-        waits.waitForElementVisibility(By.xpath(xpath), 10);
+        waits.waitForElementVisibility(By.xpath(xpath), 3);
         try {
             driver.findElement(By.xpath(xpath)).click();
             driver.switchTo();

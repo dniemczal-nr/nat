@@ -135,6 +135,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     private static final String sKeyActionTabIdString = "AML_AlertsDetails_AMLOpenForCust_v45AML_OpenAMLALertsKey"
             + "Actions100_dd_icon";
+
     @FindBy(id = sKeyActionTabIdString)
     private WebElement keyActionTab;
 
@@ -3053,7 +3054,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void addCommentSaveAndStayOnTheAlert() {
         waits.waitForElementToBeClickableAndClick(eimCommentField);
-        eimCommentField.clear();
+        //eimCommentField.clear();
         eimCommentField.sendKeys("Autotest Comment");
         waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
         universalSaveButton.click();

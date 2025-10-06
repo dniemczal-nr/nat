@@ -77,7 +77,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
-    Then I logout
+    Then I am logging out
 
   Scenario Outline: Preparing inactive alerts for SSU, AML and Payment Operations
     When I log into NetReveal as "admin"
@@ -135,7 +135,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
-    Then I logout
+    Then I am logging out
 
     Examples:
       | domain             | Group1                                | Group2                              |
@@ -159,7 +159,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | <domain> |
     And I click button with label: "Assign"
     And I assert that Error message "WRN5556 - You can only mass assign active alerts." is visible on Alert Details Page
-    Then I logout
+    Then I am logging out
 
     Examples:
       | users                    | domain             |
@@ -189,7 +189,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | <Status> |
     And I click button with label: "Assign"
     And I assert that Error message "WRN5602 - Selected alerts are in different domains. Please select alerts from the same domain to proceed." is visible on Alert Details Page
-    Then I logout
+    Then I am logging out
 
     Examples:
       | users                   | RealtimeMsgID  | Status |
@@ -238,7 +238,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
-    Then I logout
+    Then I am logging out
 
     Examples:
       | users                    | Action               | Comment          | AuditFromStatus1 | AuditToStatus1      | Reason                           | domain             | Group                                 | RealtimeMsgID        |
@@ -291,7 +291,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
-    Then I logout
+    Then I am logging out
 
     Examples:
       | users                    | Action               | Comment          | AuditFromStatus1    | AuditToStatus1      | Reason                    | domain             | Group                                 | AssignTo                | RealtimeMsgID        |
@@ -350,7 +350,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | <Status2> |
     And I click button with label: "Assign"
     And I assert that Error message "WRN5602 - Selected alerts are in different domains. Please select alerts from the same domain to proceed." is visible on Alert Details Page
-    Then I logout
+    Then I am logging out
 
     Examples:
       | users                   | Group                         | RealtimeMsgID  | Status | Status2             | User                      |
@@ -400,7 +400,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
-    Then I logout
+    Then I am logging out
 
 
     Examples:
@@ -499,5 +499,5 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     Then I assert that following reason: "Investigation Initial Assignment" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
-    Then I logout
+    Then I am logging out
 

@@ -28,7 +28,7 @@
      Then I select the first not locked Wlm Alert on the All Alerts Page
      And I select the Alert Details subpage on the Alert Details page
      And I get Alert ID from main content on Alert Details Page
-     Then I logout
+     Then I am logging out
      #Log into supervisors and continue with remembered Alert ID
      When I log into NetReveal as "<users>"
      And I am on Main Menu
