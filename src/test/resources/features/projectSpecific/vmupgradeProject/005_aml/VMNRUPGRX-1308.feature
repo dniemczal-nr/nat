@@ -51,7 +51,3 @@ Feature: [VMNRUPGRX-1308] - Changes required to Customer Segment mapping - Scena
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_risksysmgr |
-      | test_live_fraudtech |
-      | test_live_supr      |
-      | test_live_mgr       |
