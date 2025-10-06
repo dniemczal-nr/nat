@@ -100,7 +100,7 @@ Feature: [VMNRUPGRX-1091] - Addresses are not mandatory for a Main Party or othe
     And I click on element with XPath: "//*[normalize-space(text())='Edit']"
     And I click button with label: "Approve"
     And I click on element with XPath: "//*[normalize-space(text())='Send File']"
-    And I wait here for: "60" seconds
+    And I wait here for: "120" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I click on element with XPath: "//*[normalize-space(text())='Update DAML Response']"
     And I select value: "DAML Assumed" from dropdown list with name: "DAML_RESPONSE"

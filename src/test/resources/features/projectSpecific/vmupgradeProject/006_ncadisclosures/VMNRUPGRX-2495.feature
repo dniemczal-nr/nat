@@ -56,9 +56,9 @@ Feature: [VMNRUPGRX-2495] - Group Work -> All Disclosure -> Enter the Subject I'
     And I click on element with XPath: "//*[normalize-space(text())='Edit']"
     And I click button with label: "Approve"
     And I click on element with XPath: "//*[normalize-space(text())='Send File']"
-    And I wait here for: "60" seconds
+    And I wait here for: "120" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I click on element with XPath: "//*[normalize-space(text())='Update DAML Response']"
+    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I select value: "DAML Assumed" from dropdown list with name: "DAML_RESPONSE"
     And I click button with label: "Save"
     And I am on Main Menu
