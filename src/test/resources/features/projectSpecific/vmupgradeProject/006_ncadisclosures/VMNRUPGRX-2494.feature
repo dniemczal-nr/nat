@@ -21,7 +21,7 @@ Feature: [VMNRUPGRX-2494] - Group Work -> All Disclosure -> Enter the Subject I'
     And I click button with label: "Save"
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
     And I click button with label: "Link Customer To Case"
-    And I enter value: "CDMCUST-REF-JC-ID-20160412-C1" to text field with Id: "VMEIM__SearchCustomer_Search__VMEIM_SearchCustomer_CustomerSourceRefID"
+    And I enter value: "CUST-REF-JC-ID-20160412-C1" to text field with Id: "VMEIM__SearchCustomer_Search__VMEIM_SearchCustomer_CustomerSourceRefID"
     And I click button with label: "Search"
     And I click button with label: "Select Customer: Select:ARMED ISLAMIC GROUP"
     And I click element by id: "VMEIM_OtherAssociatedPartiestab"

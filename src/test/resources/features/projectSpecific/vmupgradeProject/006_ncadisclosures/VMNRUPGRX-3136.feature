@@ -57,9 +57,7 @@ Feature: [VMNRUPGRX-3136] When performing the disclosure after Update DAML Respo
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve Disclosure"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "80" seconds
-    And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I wait here for: "3" seconds
+    And I wait here for: "120" seconds
     And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually2"

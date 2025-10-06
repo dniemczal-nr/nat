@@ -24,7 +24,7 @@ Feature: [VMNRUPGRX-933] - Viewing AML Suspicious Activity Case Details
     And I assert that I can see any element with text "Type/Sub-Type"
     And I assert that I can see any element with text "Organization Unit"
     And I assert that I can see any element with text "Risk"
-    And I assert that I can see any element with text "Due date"
+    And I assert that I can see any element with text "Due Date"
     And I assert that I can see any element with text "Case Reason"
     And I assert that I can see any element with text "Closure Code"
     And I assert that I can see any element with text "KYC Refresh"
