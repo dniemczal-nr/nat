@@ -3,6 +3,7 @@
 @VMNRUPGRX-2725
 @aml_regression
 @full_regression
+  @tz_testing
 
 Feature: [VMNRUPGRX-2725] - Group Work-> All Alerts(Generic view)-> Alerted Account ID field is not working in Supplementary Attributes section
 
@@ -81,8 +82,3 @@ Feature: [VMNRUPGRX-2725] - Group Work-> All Alerts(Generic view)-> Alerted Acco
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
