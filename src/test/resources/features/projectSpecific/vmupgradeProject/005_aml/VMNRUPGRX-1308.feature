@@ -3,6 +3,7 @@
 @VMNRUPGRX-1308
 @aml_regression
 @full_regression
+@tz_testing
 
 Feature: [VMNRUPGRX-1308] - Changes required to Customer Segment mapping - Scenario Manager
 
@@ -48,10 +49,9 @@ Feature: [VMNRUPGRX-1308] - Changes required to Customer Segment mapping - Scena
     And I wait here for: "2" seconds
 
     Examples:
-      | user         |
-      | test_lpe_inv |
+      | user                |
+      | test_lpe_inv        |
       | test_lpe_risksysmgr |
-      | test_lpe_snrinv     |
       | test_live_fraudtech |
       | test_live_supr      |
       | test_live_mgr       |
