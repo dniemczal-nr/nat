@@ -1,6 +1,6 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
 
-@release_c2.7.0.0
+@release_c2.8.0.0
 @VMUv8_NetRevealLoginForAdditionalUsers
 
 Feature: VMNRUPGRX-47466666 - NetReveal login permission procedure tests per user
