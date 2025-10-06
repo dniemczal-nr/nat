@@ -11,6 +11,7 @@ Feature: [VMNRUPGRX-1308] - Changes required to Customer Segment mapping - Scena
 
   Scenario Outline: Check if specified elements in Customer Segment are displayed
     When I log into NetReveal as "<user>"
+    And I wait here for: "2" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
@@ -44,6 +45,7 @@ Feature: [VMNRUPGRX-1308] - Changes required to Customer Segment mapping - Scena
       | Monitoring Expired   | REASON_CODE         |
     And I click button with label: "Cancel"
     And I logout
+    And I wait here for: "2" seconds
 
     Examples:
       | user         |
