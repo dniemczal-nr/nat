@@ -127,7 +127,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
       | field           | value                    |
       | Last Updated By | VM LPE Investigator Test |
       | Assigned To     | VM LPE Investigator Test |
-    And I wait here for: "80" seconds
+    And I wait here for: "120" seconds
     When I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I wait here for: "3" seconds
     And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
@@ -203,7 +203,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
     And I hove over element with title: "People and businesses related to the alert"
     And I click button with label: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Subjects_AssociatedCustomersEIM_AlertDetailsAssembleViewCaseInformation_Subjects0"
     And I click button with label: "EIM_AlertCustomersEIM_AlertSubjects_LinkCustomer2"
-    And I enter value: "%c%" to text field with Id: "VMEIM__SearchCustomer_Search__VMEIM_SearchCustomer_CustomerSourceRefID"
+    And I enter value: "%CUST-REF-JC-ID-20160412-C1%" to text field with Id: "VMEIM__SearchCustomer_Search__VMEIM_SearchCustomer_CustomerSourceRefID"
     And I click button with label: "Search"
     And I click on select link in row: "1" in table id: "EIM__SearchCustomer_SearchResult_interactiveListTable"
     And I click button with label: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Summary0"
@@ -312,7 +312,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
       | field           | value                    |
       | Last Updated By | VM LPE Investigator Test |
       | Assigned To     | VM LPE Investigator Test |
-    And I wait here for: "80" seconds
+    And I wait here for: "120" seconds
     When I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I wait here for: "3" seconds
     And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
@@ -388,7 +388,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
     And I hove over element with title: "People and businesses related to the alert"
     And I click button with label: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Subjects_AssociatedCustomersEIM_AlertDetailsAssembleViewCaseInformation_Subjects0"
     And I click button with label: "EIM_AlertCustomersEIM_AlertSubjects_LinkCustomer2"
-    And I enter value: "%c%" to text field with Id: "VMEIM__SearchCustomer_Search__VMEIM_SearchCustomer_CustomerSourceRefID"
+    And I enter value: "%CUST-REF-JC-ID-20160412-C1%" to text field with Id: "VMEIM__SearchCustomer_Search__VMEIM_SearchCustomer_CustomerSourceRefID"
     And I click button with label: "Search"
     And I click on select link in row: "1" in table id: "EIM__SearchCustomer_SearchResult_interactiveListTable"
     And I click button with label: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Summary0"
@@ -497,7 +497,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
       | field           | value                    |
       | Last Updated By | VM LPE Investigator Test |
       | Assigned To     | VM LPE Investigator Test |
-    And I wait here for: "80" seconds
+    And I wait here for: "120" seconds
     When I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I wait here for: "3" seconds
     And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"

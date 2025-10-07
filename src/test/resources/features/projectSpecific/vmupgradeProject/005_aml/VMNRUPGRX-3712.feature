@@ -13,7 +13,7 @@ Feature: [VMNRUPGRX-3712] - Alerting Subjects - problems with Open Alerts status
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I execute the following query and get a customer id
-      | SELECT c.CUSTOMER_SOURCE_REF_ID FROM customers c LEFT OUTER JOIN ALERT_HEADER ah ON c.CUSTOMER_ID=ah.CUSTOMER_ID WHERE ah.WW_DOMAIN_CODE IN ('AML','SUSPICIOUS_ACTIVITY') AND ah.WW_STATUS_CODE IN (SELECT CODE FROM WORKFLOW_STATUSES WHERE NAME='New') AND c.CUSTOMER_ID IN (SELECT subject_id FROM ALERTING_SUBJECTS WHERE CLOSED_ALERTS_NO IS NOT NULL AND ACTIVE_ALERTS_NO IS NOT NULL) |
+      | SELECT c.CUSTOMER_SOURCE_REF_ID FROM customers c LEFT OUTER JOIN ALERT_HEADER ah ON c.CUSTOMER_ID=ah.CUSTOMER_ID WHERE ah.WW_DOMAIN_CODE IN ('AML','SUSPICIOUS_ACTIVITY') AND ah.WW_STATUS_CODE IN (SELECT CODE FROM WORKFLOW_STATUSES WHERE NAME='New') AND c.CUSTOMER_ID IN (SELECT subject_id FROM ALERTING_SUBJECTS WHERE CLOSED_ALERTS_NO IS NOT NULL AND ACTIVE_ALERTS_NO IS NOT NULL) FETCH FIRST 1 ROWS ONLY|
     And I open menu item: "Group Work->Alerting Subjects"
     And I wait here for: "20" seconds
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_AlertingSubjects_interactiveListTable_EIM_AlertingSubjects_ID_filterCell_0"]"

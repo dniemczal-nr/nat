@@ -1,7 +1,7 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-2478 -Dheadless=false
 
 @VMNRUPGRX-2478
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 Feature: [VMNRUPGRX-2478] - NCA Disclosures: Multiple Transactions with same Counterparty can cause issues with adding/deleting from Disclosure

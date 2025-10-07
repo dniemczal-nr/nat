@@ -1,7 +1,7 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-2474 -Dheadless=false
 
 @VMNRUPGRX-2474
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 Feature: [VMNRUPGRX-2474] - Disclosure >> Subjects >> Other Party (Legal Entity) - LOV's which are listed under Association Reason drop-down, are showing from Other Party (Person)

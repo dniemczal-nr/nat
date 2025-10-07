@@ -1,7 +1,7 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-970 -Dheadless=false
 
 @VMNRUPGRX-940
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 Feature: [VMNRUPGRX-940] - Group Work Menu Delta Spec
@@ -18,7 +18,7 @@ Feature: [VMNRUPGRX-940] - Group Work Menu Delta Spec
     And I open menu item: "Group Work->All Tasks->Weekly View"
     Then I assert that the title of the page contains: "All Tasks - Weekly View"
     When I am on Main Menu
-    And I open menu item: "Group Work->All Tasks->Overdue View"
+    And I open menu item: "Group Work->All Tasks->Overdue"
     Then I assert that the title of the page contains: "All Tasks - Overdue View"
     When I am on Main Menu
     And I open menu item: "Group Work->All Disclosure"
