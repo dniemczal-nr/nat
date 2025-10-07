@@ -70,6 +70,7 @@ public class SvnClient {
                                                           String localDestinationPath) {
         SVNRepository repository = getRepositoryOfDirectory(svnDirectory);
         ByteArrayOutputStream byteArrayOutputStream = getFileByteStreamFromSvnRepository(repository, fileName);
+        logger.info("ByteArrayOutputStream from SVN opened");
         File outputFile = new File(localDestinationPath + File.separator + fileName);
         try {
             FileOutputStream outputStream = new FileOutputStream(outputFile);
