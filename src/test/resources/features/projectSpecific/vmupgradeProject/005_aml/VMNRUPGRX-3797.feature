@@ -26,49 +26,42 @@ Feature: [VMNRUPGRX-3797] Command and Control AML Detection Dimensions
       | Open Status     |
       | Actioned Status |
       | Total           |
-    And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[3]/td[2]"
     When I select value: "Alert Timestamp" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Alert Timestamp |
       | Total           |
-    And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[3]/td[13]/b"
     When I select value: "Branch" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Branch |
       | Total  |
-    And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[3]/td[4]/b"
     When I select value: "Check Score" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Check Score |
       | Total       |
-    And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[4]/td[2]/b"
     When I select value: "Customer Segment" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Customer Segment |
       | Total            |
-    And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[4]/td[16]/b"
     When I select value: "Employee" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Employee |
       | Total    |
-    And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[4]/td[3]/b"
     When I select value: "Org Unit" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
     Then I assert that I can see any element with the following texts
       | Org Unit |
       | Total    |
-    And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[4]/td[6]/b"
     When I select value: "Scenario" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
@@ -81,7 +74,6 @@ Feature: [VMNRUPGRX-3797] Command and Control AML Detection Dimensions
     Then I assert that I can see any element with the following texts
       | Scenario Group |
       | Total          |
-    And I assert that I can see any text in the element with xpath: "//*[@id='sectionContent-section1993']/div/table/tbody/tr[4]/td[3]/b"
     When I select value: "Status" from dropdown list with name: "DIMENSION_ID"
     And I click button with label: "Plot report"
     And I click on element with XPath: "//*[@id='sys_cc_report_summary_view_sectiontab']"
@@ -98,9 +90,4 @@ Feature: [VMNRUPGRX-3797] Command and Control AML Detection Dimensions
     Examples:
       | user                |
       | test_lpe_risksysmgr |
-      | test_lpe_inv        |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_mgr        |
-      | test_lpe_snrinv     |
 

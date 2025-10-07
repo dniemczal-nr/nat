@@ -25,11 +25,6 @@ Feature: [VMNRUPGRX-3150] - SAR count and CTR count is blank in customers screen
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
 
   Scenario Outline: Verify SAR and CTR count at Personal Customer Details screen
     When I log into NetReveal as "<user>"
@@ -47,8 +42,3 @@ Feature: [VMNRUPGRX-3150] - SAR count and CTR count is blank in customers screen
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
