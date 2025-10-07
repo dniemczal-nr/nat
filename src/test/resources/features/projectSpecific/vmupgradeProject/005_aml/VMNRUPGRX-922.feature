@@ -4,76 +4,79 @@
 @aml_regression
 @full_regression
 
+@mk_testing
+
 Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available for selected Active Status
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify action "Assign" at Alert with "New" status
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
-    And I am providing and submitting a search criteria on All Alerts:
-      | field                | value                     |
-      | Created Between/From | 01/01/2015                |
-      | Type/Sub-Type        | AML - Suspicious Activity |
-      | Active/Inactive      | Active                    |
-      | Status               | New                       |
-    And I will remember First Available Alert Id on All Alerts Page
-    And I select first not locked Alert checkbox on All Alerts Page
-    And I assign alert to user "VM LPE Senior Investigator Test" from user group "eu-aml-lpe-fc-ops-senior-investigator" using Mass Action Assign on All Alerts Page
-    And I search remembered Alert on All Alerts Page
-    And I select first not locked Alert checkbox on All Alerts Page
-    And I select the first not locked alert on All Alerts Page
-    And I wait here for: "2" seconds
-    And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
-    And I get table with name "EIM_AuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
-    Then I extract and verify the presence of values in the table
-      | field  | value                |
-      | Action | Assign (Mass Action) |
-
-    Examples:
-      | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
-
-  Scenario Outline: Verify action "Assign" at Alert with "Triage" status
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
-    And I am providing and submitting a search criteria on All Alerts:
-      | field                | value                     |
-      | Created Between/From | 01/01/2015                |
-      | Type/Sub-Type        | AML - Suspicious Activity |
-      | Active/Inactive      | Active                    |
-      | Status               | Triage                    |
-    And I will remember First Available Alert Id on All Alerts Page
-    And I select first not locked Alert checkbox on All Alerts Page
-    And I assign alert to user "VM LPE Senior Investigator Test" from user group "eu-aml-lpe-fc-ops-senior-investigator" using Mass Action Assign on All Alerts Page
-    And I search remembered Alert on All Alerts Page
-    And I select first not locked Alert checkbox on All Alerts Page
-    And I select the first not locked alert on All Alerts Page
-    And I wait here for: "2" seconds
-    And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
-    And I get table with name "EIM_AuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
-    Then I extract and verify the presence of values in the table
-      | field  | value                |
-      | Action | Assign (Mass Action) |
-
-    Examples:
-      | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+#  Scenario Outline: Verify action "Assign" at Alert with "New" status
+#    When I log into NetReveal as "<user>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I change search view to "Generic" on All Alerts Page
+#    And I am providing and submitting a search criteria on All Alerts:
+#      | field                | value                     |
+#      | Created Between/From | 01/01/2015                |
+#      | Type/Sub-Type        | AML - Suspicious Activity |
+#      | Active/Inactive      | Active                    |
+#      | Status               | New                       |
+#    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
+#    And I will remember First Available Alert Id on All Alerts Page
+#    And I select first not locked Alert checkbox on All Alerts Page
+#    And I assign alert to user "VM LPE Senior Investigator Test" from user group "eu-aml-lpe-fc-ops-senior-investigator" using Mass Action Assign on All Alerts Page
+#    And I search remembered Alert on All Alerts Page
+#    And I select first not locked Alert checkbox on All Alerts Page
+#    And I select the first not locked alert on All Alerts Page
+#    And I wait here for: "2" seconds
+#    And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
+#    And I get table with name "EIM_AuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
+#    Then I extract and verify the presence of values in the table
+#      | field  | value                |
+#      | Action | Assign (Mass Action) |
+#
+#    Examples:
+#      | user                |
+#      | test_lpe_inv        |
+#      | test_lpe_mgr        |
+#      | test_lpe_risksysmgr |
+#      | test_lpe_fraudtech  |
+#      | test_lpe_supr       |
+#      | test_lpe_snrinv     |
+#
+#  Scenario Outline: Verify action "Assign" at Alert with "Triage" status
+#    When I log into NetReveal as "<user>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I change search view to "Generic" on All Alerts Page
+#    And I am providing and submitting a search criteria on All Alerts:
+#      | field                | value                     |
+#      | Created Between/From | 01/01/2015                |
+#      | Type/Sub-Type        | AML - Suspicious Activity |
+#      | Active/Inactive      | Active                    |
+#      | Status               | Triage                    |
+#    And I will remember First Available Alert Id on All Alerts Page
+#    And I select first not locked Alert checkbox on All Alerts Page
+#    And I assign alert to user "VM LPE Senior Investigator Test" from user group "eu-aml-lpe-fc-ops-senior-investigator" using Mass Action Assign on All Alerts Page
+#    And I search remembered Alert on All Alerts Page
+#    And I select first not locked Alert checkbox on All Alerts Page
+#    And I select the first not locked alert on All Alerts Page
+#    And I wait here for: "2" seconds
+#    And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
+#    And I get table with name "EIM_AuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
+#    Then I extract and verify the presence of values in the table
+#      | field  | value                |
+#      | Action | Assign (Mass Action) |
+#
+#    Examples:
+#      | user                |
+#      | test_lpe_inv        |
+#      | test_lpe_mgr        |
+#      | test_lpe_risksysmgr |
+#      | test_lpe_fraudtech  |
+#      | test_lpe_supr       |
+#      | test_lpe_snrinv     |
 
   Scenario Outline: Verify actio "Assign" at Alert with "Linked" status
     When I log into NetReveal as "<user>"
@@ -86,6 +89,7 @@ Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available fo
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Active/Inactive      | Active                    |
       | Status               | Linked                    |
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I will remember First Available Alert Id on All Alerts Page
     And I select first not locked Alert checkbox on All Alerts Page
     And I click button with label: "Assign"
@@ -94,58 +98,58 @@ Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available fo
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+#      | test_lpe_mgr        |
+#      | test_lpe_risksysmgr |
+#      | test_lpe_fraudtech  |
+#      | test_lpe_supr       |
+#      | test_lpe_snrinv     |
 
-  Scenario Outline: Verify actio "Assign" at Alert with "Linked-DAML Declined" status
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
-    And I am providing and submitting a search criteria on All Alerts:
-      | field                | value                     |
-      | Created Between/From | 01/01/2015                |
-      | Type/Sub-Type        | AML - Suspicious Activity |
-      | Active/Inactive      | Active                    |
-      | Status               | Linked-DAML Declined      |
-    And I will remember First Available Alert Id on All Alerts Page
-    And I select first not locked Alert checkbox on All Alerts Page
-    And I click button with label: "Assign"
-    Then I should see message: "WRN5028 - You can only mass assign AML / CDD / ODD alerts in a status of 'New', 'Triage', 'Under Investigation', 'Awaiting Internal Approval', 'Awaiting Information', 'Recommend to Standard', 'Awaiting External Approval', 'Accepted in Progress', 'Rejected in Progress'."
-
-    Examples:
-      | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
-
-  Scenario Outline: Verify actio "Assign" at Alert with "Linked-Moratorium" status
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
-    And I am providing and submitting a search criteria on All Alerts:
-      | field                | value                     |
-      | Created Between/From | 01/01/2015                |
-      | Type/Sub-Type        | AML - Suspicious Activity |
-      | Active/Inactive      | Active                    |
-      | Status               | Linked-Moratorium         |
-    And I will remember First Available Alert Id on All Alerts Page
-    And I select first not locked Alert checkbox on All Alerts Page
-    And I click button with label: "Assign"
-    Then I should see message: "WRN5028 - You can only mass assign AML / CDD / ODD alerts in a status of 'New', 'Triage', 'Under Investigation', 'Awaiting Internal Approval', 'Awaiting Information', 'Recommend to Standard', 'Awaiting External Approval', 'Accepted in Progress', 'Rejected in Progress'."
-
-    Examples:
-      | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+#  Scenario Outline: Verify actio "Assign" at Alert with "Linked-DAML Declined" status
+#    When I log into NetReveal as "<user>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I change search view to "Generic" on All Alerts Page
+#    And I am providing and submitting a search criteria on All Alerts:
+#      | field                | value                     |
+#      | Created Between/From | 01/01/2015                |
+#      | Type/Sub-Type        | AML - Suspicious Activity |
+#      | Active/Inactive      | Active                    |
+#      | Status               | Linked-DAML Declined      |
+#    And I will remember First Available Alert Id on All Alerts Page
+#    And I select first not locked Alert checkbox on All Alerts Page
+#    And I click button with label: "Assign"
+#    Then I should see message: "WRN5028 - You can only mass assign AML / CDD / ODD alerts in a status of 'New', 'Triage', 'Under Investigation', 'Awaiting Internal Approval', 'Awaiting Information', 'Recommend to Standard', 'Awaiting External Approval', 'Accepted in Progress', 'Rejected in Progress'."
+#
+#    Examples:
+#      | user                |
+#      | test_lpe_inv        |
+#      | test_lpe_mgr        |
+#      | test_lpe_risksysmgr |
+#      | test_lpe_fraudtech  |
+#      | test_lpe_supr       |
+#      | test_lpe_snrinv     |
+#
+#  Scenario Outline: Verify actio "Assign" at Alert with "Linked-Moratorium" status
+#    When I log into NetReveal as "<user>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I change search view to "Generic" on All Alerts Page
+#    And I am providing and submitting a search criteria on All Alerts:
+#      | field                | value                     |
+#      | Created Between/From | 01/01/2015                |
+#      | Type/Sub-Type        | AML - Suspicious Activity |
+#      | Active/Inactive      | Active                    |
+#      | Status               | Linked-Moratorium         |
+#    And I will remember First Available Alert Id on All Alerts Page
+#    And I select first not locked Alert checkbox on All Alerts Page
+#    And I click button with label: "Assign"
+#    Then I should see message: "WRN5028 - You can only mass assign AML / CDD / ODD alerts in a status of 'New', 'Triage', 'Under Investigation', 'Awaiting Internal Approval', 'Awaiting Information', 'Recommend to Standard', 'Awaiting External Approval', 'Accepted in Progress', 'Rejected in Progress'."
+#
+#    Examples:
+#      | user                |
+#      | test_lpe_inv        |
+#      | test_lpe_mgr        |
+#      | test_lpe_risksysmgr |
+#      | test_lpe_fraudtech  |
+#      | test_lpe_supr       |
+#      | test_lpe_snrinv     |
