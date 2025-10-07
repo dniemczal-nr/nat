@@ -3,6 +3,7 @@
 @VMNRUPGRX-3426
 @aml_regression
 @full_regression
+  @tz_testing
 
 Feature: [VMNRUPGRX-3426]  For an alert with inactive status 'Linked-DAML Granted', 'Closed on' field is not updated in alert details screen
 
@@ -10,7 +11,8 @@ Feature: [VMNRUPGRX-3426]  For an alert with inactive status 'Linked-DAML Grante
     Given I open NetReveal Environment
 
   Scenario Outline: Check if 'Closed on' field is not updated in alert details screen - DAML Assumed option
-    When I log into NetReveal as "<user>"
+    When I wait here for: "3" seconds
+    And I log into NetReveal as "<user>"
     And I hover over element using xpath: "//*[@id='EIM_buttonSection_14EIM_Toolbar_Item_1684_button20']" and click element using xpath: "//*[@id='EIM_buttonSection_14VM_AML_CreateDAMLCaseOneClick_CA440EIM_Toolbar_Item_1684_button21']"
     And I hover over element using xpath: "//*[@id='EIM_buttonSection_1EIM_Toolbar_Item_1686_button30']" and click element using xpath: "//*[@id='EIM_buttonSection_1AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20']"
     And I hove over Key Actions button
@@ -56,7 +58,9 @@ Feature: [VMNRUPGRX-3426]  For an alert with inactive status 'Linked-DAML Grante
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "60" seconds
+    And I wait here for: "120" seconds
+    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "5" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I select value: "DAML Assumed" from dropdown list with name: "DAML_RESPONSE"
@@ -71,13 +75,16 @@ Feature: [VMNRUPGRX-3426]  For an alert with inactive status 'Linked-DAML Grante
     And I select the first available alert on Case Details Page
     And I click element by id: "AML__PeopleAndDates_RO_v32"
     Then I assert that in field with xpath "//input[@name='CREATED_ON']/preceding-sibling::span[contains(@class,'ab-value')]" I do not see current timestamp day and month and year and hour
+    And I logout
+    And I wait here for: "3" seconds
 
     Examples:
       | user  |
       | admin |
 
   Scenario Outline: Check if 'Closed on' field is not updated in alert details screen - DAML Declined option
-    When I log into NetReveal as "<user>"
+    When I wait here for: "3" seconds
+    And I log into NetReveal as "<user>"
     And I hover over element using xpath: "//*[@id='EIM_buttonSection_14EIM_Toolbar_Item_1684_button20']" and click element using xpath: "//*[@id='EIM_buttonSection_14VM_AML_CreateDAMLCaseOneClick_CA440EIM_Toolbar_Item_1684_button21']"
     And I hover over element using xpath: "//*[@id='EIM_buttonSection_1EIM_Toolbar_Item_1686_button30']" and click element using xpath: "//*[@id='EIM_buttonSection_1AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20']"
     And I hove over Key Actions button
@@ -123,7 +130,9 @@ Feature: [VMNRUPGRX-3426]  For an alert with inactive status 'Linked-DAML Grante
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "60" seconds
+    And I wait here for: "120" seconds
+    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "5" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I select value: "DAML Declined" from dropdown list with name: "DAML_RESPONSE"
@@ -143,13 +152,16 @@ Feature: [VMNRUPGRX-3426]  For an alert with inactive status 'Linked-DAML Grante
     And I select the first available alert on Case Details Page
     And I click element by id: "AML__PeopleAndDates_RO_v32"
     Then I assert that in field with xpath "//input[@name='CREATED_ON']/preceding-sibling::span[contains(@class,'ab-value')]" I do not see current timestamp day and month and year and hour
+    And I logout
+    And I wait here for: "3" seconds
 
     Examples:
       | user  |
       | admin |
 
   Scenario Outline: Check if 'Closed on' field is not updated in alert details screen - DAML Granted  option
-    When I log into NetReveal as "<user>"
+    When I wait here for: "3" seconds
+    And I log into NetReveal as "<user>"
     And I hover over element using xpath: "//*[@id='EIM_buttonSection_14EIM_Toolbar_Item_1684_button20']" and click element using xpath: "//*[@id='EIM_buttonSection_14VM_AML_CreateDAMLCaseOneClick_CA440EIM_Toolbar_Item_1684_button21']"
     And I hover over element using xpath: "//*[@id='EIM_buttonSection_1EIM_Toolbar_Item_1686_button30']" and click element using xpath: "//*[@id='EIM_buttonSection_1AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20']"
     And I hove over Key Actions button
@@ -195,7 +207,9 @@ Feature: [VMNRUPGRX-3426]  For an alert with inactive status 'Linked-DAML Grante
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "60" seconds
+    And I wait here for: "160" seconds
+    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "5" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I select value: "DAML Granted" from dropdown list with name: "DAML_RESPONSE"
@@ -209,6 +223,8 @@ Feature: [VMNRUPGRX-3426]  For an alert with inactive status 'Linked-DAML Grante
     And I select the first available alert on Case Details Page
     And I click element by id: "AML__PeopleAndDates_RO_v32"
     Then I assert that in field with xpath "//input[@name='CREATED_ON']/preceding-sibling::span[contains(@class,'ab-value')]" I do not see current timestamp day and month and year and hour
+    And I logout
+    And I wait here for: "3" seconds
 
     Examples:
       | user  |
