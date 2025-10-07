@@ -48,9 +48,10 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     #2nd alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
+    And I click button with label: "Search"
+#    And I am providing and submitting a search criteria in WLM view on All Alerts:
+#      | field           | value      |
+#      | Date From       | 01/05/2009 |
     And I wait for end of the processing
     And I filter results by "Type/Sub-Type" column with "Compliance" value
     And I filter results by "Realtime Message ID" column with "BEAST_DM_COMPL_1" value
@@ -108,9 +109,10 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
      #2nd alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
+    And I click button with label: "Search"
+#    And I am providing and submitting a search criteria in WLM view on All Alerts:
+#      | field           | value      |
+#      | Date From       | 01/05/2009 |
     And I wait for end of the processing
     And I filter results by "Type/Sub-Type" column with "<domain>" value
     And I filter results by "Status" column with "New" value
