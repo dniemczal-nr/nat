@@ -151,7 +151,7 @@ Feature: SNBV8-1776 - Make comment field mandatory
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                               |
       | Date From       | 01/05/2025                          |
-      | Assigned to     | SNB Operations Supervisor Test User |
+      | Assigned To     | SNB Operations Supervisor Test User |
       | Active/Inactive | Active                              |
       | Status          | Match Requested                     |
     And I wait here for: "1" seconds
@@ -195,7 +195,7 @@ Feature: SNBV8-1776 - Make comment field mandatory
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                               |
       | Date From       | 01/05/2025                          |
-      | Assigned to     | SNB Operations Supervisor Test User |
+      | Assigned To     | SNB Operations Supervisor Test User |
       | Active/Inactive | Active                              |
       | Status          | Close Requested                     |
     And I wait here for: "1" seconds

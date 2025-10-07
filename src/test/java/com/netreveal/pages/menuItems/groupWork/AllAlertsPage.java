@@ -3,10 +3,7 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -118,6 +115,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
     private WebElement sourceSystemDropDown;
 
+    @FindBy(xpath = "//select[contains(@id,'AT_DATASOURCE_ID')]")
+    private WebElement dataSourceDropDown;
+
+    @FindBy(xpath = "//select[contains(@id,'REASON_GROUP_DEF_ID')]")
+    private WebElement detectionCheckDropDown;
+
     @FindBy(xpath = "//input[contains(@title,'Status')]")
     private WebElement statusFilterInput;
 
@@ -150,6 +153,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//input[contains(@id,'WLM_AlertsSearch_AssignedTo')]")
     private WebElement assignedToField;
+
+    @FindBy(xpath = "//input[contains(@id,'WLM_AlertsSearch_AssignedBy')]")
+    private WebElement assignedByField;
 
     @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
     private WebElement searchAlertId;
@@ -409,10 +415,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(alertStatus);
                         utils.chooseValueFromSelectDropdown(alertStatus, value);
                         break;
-                    case "Assigned to":
+                    case "Assigned To":
                         waits.waitForElementVisibility(assignedToField);
                         assignedToField.clear();
                         assignedToField.sendKeys(value);
+                        break;
+                    case "Assigned By":
+                        waits.waitForElementVisibility(assignedByField);
+                        assignedByField.clear();
+                        assignedByField.sendKeys(value);
                         break;
                     case "Main Customer Id":
                         waits.waitForElementVisibility(linkedSubjectRefIdInput);
@@ -432,6 +443,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(sourceSystemDropDown);
                         utils.chooseValueFromSelectDropdown(sourceSystemDropDown, value);
                         break;
+                    case "Data Source":
+                        waits.waitForElementVisibility(dataSourceDropDown);
+                        utils.chooseValueFromSelectDropdown(dataSourceDropDown, value);
+                        break;
+                    case "Detection Check":
+                        waits.waitForElementVisibility(detectionCheckDropDown);
+                        utils.chooseValueFromSelectDropdown(detectionCheckDropDown, value);
+                        break;
                     case "Assignment Status":
                         if (value.equalsIgnoreCase("unassigned")) {
                             unassignedRadioButton.click();
@@ -442,6 +461,85 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         } else {
                             logger.error("No such radio button for Assignment Status");
                         }
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+
+    public void fillAllAlertsGenericViewFields(List<Map<String, String>> mapList) {
+        expandSupplementaryAttributesLabel();
+        expandLinkedToLabel();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Type/Sub-Type":
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
+                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
+                        break;
+                    case "Alert Source":
+                        waits.waitForElementVisibility(alertSourceDropDown);
+                        utils.chooseValueFromSelectDropdown(alertSourceDropDown, value);
+                        break;
+                    case "Alert ID":
+                        waits.waitForElementVisibility(searchAlertId);
+                        searchAlertId.clear();
+                        searchAlertId.sendKeys(value);
+                        break;
+                    case "Date From":
+                        waits.waitForElementVisibility(dateFrom);
+                        dateFrom.clear();
+                        dateFrom.sendKeys(value);
+                        break;
+                    case "Created Between/From":
+                        waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
+                        createdBetweenFromInput.clear();
+                        createdBetweenFromInput.sendKeys(value);
+                        createdBetweenFromInput.sendKeys(Keys.TAB);
+                        break;
+                    case "Active/Inactive":
+                        waits.waitForElementVisibility(activeFlag);
+                        utils.chooseValueFromSelectDropdown(activeFlag, value);
+                        break;
+                    case "Status":
+                        waits.waitForElementVisibility(alertStatus);
+                        utils.chooseValueFromSelectDropdown(alertStatus, value);
+                        break;
+                    case "Assigned To":
+                        waits.waitForElementVisibility(assignedToField);
+                        assignedToField.clear();
+                        assignedToField.sendKeys(value);
+                        break;
+                    case "Assigned By":
+                        waits.waitForElementVisibility(assignedByField);
+                        assignedByField.clear();
+                        assignedByField.sendKeys(value);
+                        break;
+                    case "Main Customer Id":
+                        waits.waitForElementVisibility(linkedSubjectRefIdInput);
+                        linkedSubjectRefIdInput.clear();
+                        linkedSubjectRefIdInput.sendKeys(value);
+                        break;
+                    case "Subject Name":
+                        waits.waitForElementVisibility(linkedSubjectNameInput);
+                        linkedSubjectNameInput.clear();
+                        linkedSubjectNameInput.sendKeys(value);
+                        break;
+                    case "Customer Pep Status":
+                        waits.waitForElementVisibility(customerPepStatusDropDown);
+                        utils.chooseValueFromSelectDropdown(customerPepStatusDropDown, value);
+                        break;
+                    case "Source":
+                        waits.waitForElementVisibility(sourceSystemDropDown);
+                        utils.chooseValueFromSelectDropdown(sourceSystemDropDown, value);
+                        break;
+                    case "Data Source":
+                        waits.waitForElementVisibility(dataSourceDropDown);
+                        utils.chooseValueFromSelectDropdown(dataSourceDropDown, value);
                         break;
                     default:
                         break;
@@ -619,6 +717,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (utils.isElementPresent(processingField)) {
             waits.waitForElementInvisibility(processingField, 5);
         }
+        new Actions(driver).moveToElement(plusMinusColumns)
+                .moveByOffset(-300, 0)
+                .pause(1000)
+                .click()
+                .pause(2000)
+                .build()
+                .perform();
     }
 
     public void selectColumnToBeInvisible(String column) {
@@ -831,12 +936,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void openFirstNotLockedAlert() {
-        resetResultView();
         goToNextPageIfNotLockedAlertIsNotPresent();
-        waits.waitForProcessingToFinish(processingTable);
-        utils.scrollPageDown();
-        waits.waitForProcessingToFinish(processingTable);
-        waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+        try {
+            waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", firstNotLockedAlert);
+            waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+        }
         int counter = 0;
         while (isEntityLockedNotificationPresent() && counter < 5) {
             clickBackButton();
@@ -1225,6 +1331,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     public void selectReassignUserCheckbox() {

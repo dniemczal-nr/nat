@@ -30,7 +30,7 @@ Feature: SNBV8-2039 - Phone number in Customer details screen has -- in prefix
     And I select the first available Customer on Customers Page
     Then I see value: "<full_phone_number>" in text field with class: "PHONE"
     When I click element by id: "SNB_EIM_AssocInfo_TreeViewtab"
-    And I click popup field by id: "popup_SNB_EIM_AssocInfo_PhoneNodebranch0__SNB_EIM_NODETITLE__EIM_EditAssociatedInformationCustomerPhones"
+    And I click popup field by id: "popup_SNB_EIM_AssocInfo_PhoneNodebranch0__SNB_EIM_NODETITLE__SNB_EIM_EditAssociatedInformationCustomerPhones"
     Then I see value: "<phone_number>" in text field with class: "PHONENUMBER"
     And I do not see any value in text field with class: "COUNTRYCODE"
     And I do not see any value in text field with class: "AREACODE"
@@ -48,7 +48,7 @@ Feature: SNBV8-2039 - Phone number in Customer details screen has -- in prefix
     And I select the first available Customer on Customers Page
     Then I see value: "<full_phone_number>" in text field with class: "PHONE"
     When I click element by id: "SNB_EIM_AssocInfo_TreeViewtab"
-    And I click popup field by id: "popup_SNB_EIM_AssocInfo_PhoneNodebranch0__SNB_EIM_NODETITLE__EIM_EditAssociatedInformationCustomerPhones"
+    And I click popup field by id: "popup_SNB_EIM_AssocInfo_PhoneNodebranch0__SNB_EIM_NODETITLE__SNB_EIM_EditAssociatedInformationCustomerPhones"
     Then I see value: "<phone_number>" in text field with class: "PHONENUMBER"
     Then I see value: "<country_code>" in text field with class: "COUNTRYCODE"
     And I do not see any value in text field with class: "AREACODE"
@@ -66,7 +66,7 @@ Feature: SNBV8-2039 - Phone number in Customer details screen has -- in prefix
     And I select the first available Customer on Customers Page
     Then I see value: "<full_phone_number>" in text field with class: "PHONE"
     When I click element by id: "SNB_EIM_AssocInfo_TreeViewtab"
-    And I click popup field by id: "popup_SNB_EIM_AssocInfo_PhoneNodebranch0__SNB_EIM_NODETITLE__EIM_EditAssociatedInformationCustomerPhones"
+    And I click popup field by id: "popup_SNB_EIM_AssocInfo_PhoneNodebranch0__SNB_EIM_NODETITLE__SNB_EIM_EditAssociatedInformationCustomerPhones"
     Then I see value: "<phone_number>" in text field with class: "PHONENUMBER"
     Then I see value: "<country_code>" in text field with class: "COUNTRYCODE"
     Then I see value: "<area_code>" in text field with class: "AREACODE"
@@ -84,7 +84,7 @@ Feature: SNBV8-2039 - Phone number in Customer details screen has -- in prefix
     And I select the first available Customer on Customers Page
     Then I see value: "<full_phone_number>" in text field with class: "PHONE"
     When I click element by id: "SNB_EIM_AssocInfo_TreeViewtab"
-    And I click popup field by id: "popup_SNB_EIM_AssocInfo_PhoneNodebranch0__SNB_EIM_NODETITLE__EIM_EditAssociatedInformationCustomerPhones"
+    And I click popup field by id: "popup_SNB_EIM_AssocInfo_PhoneNodebranch0__SNB_EIM_NODETITLE__SNB_EIM_EditAssociatedInformationCustomerPhones"
     Then I see value: "<phone_number>" in text field with class: "PHONENUMBER"
     Then I see value: "<area_code>" in text field with class: "AREACODE"
     And I do not see any value in text field with class: "COUNTRYCODE"

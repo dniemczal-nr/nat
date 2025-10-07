@@ -260,6 +260,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitHereForSeconds("1");
     }
 
+    @When("^I click element by partial id: \"([^\"]*)\"$")
+    public void iClickElementByPartialId(String partialId) throws Throwable {
+        By selector = By.cssSelector("[id*='" + partialId + "']");
+        waits.waitForElementVisibility(selector);
+        driver.findElement(selector).click();
+        iWaitForProcessingEnd();
+        iWaitHereForSeconds("1");
+    }
+
     @When("^I click on link with text: \"([^\"]*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
         waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
@@ -347,12 +356,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I hove over Key Actions button$")
-    public void iClickKeyActionsButton() {
+    public void iClickKeyActionsButton() throws Throwable {
         String xpath = utils.getLocatorPropValue("XPATH_KEY_ACTION_BUTTON");
         waits.waitForElementVisibility(By.xpath(xpath));
         WebElement element = driver.findElement(By.xpath(xpath));
         Actions action = new Actions(driver);
         action.moveToElement(element).pause(3000).perform();
+        iWaitHereForSeconds("1");
     }
 
     @When("^I run action: \"([^\"]*)\"$")
@@ -1121,7 +1131,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I see value: \"([^\"]*)\" in dropdown field: \"([^\"]*)\"$")
     public void iSeeValueInDropdownFieldWithLabel(String value, String fieldName) throws Throwable {
-        String xpath = utils.getLocatorPropValue("XPATH_DROPDOWN_FIELD");
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_DROPDOWN_FIELD"), fieldName);
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
@@ -1130,6 +1140,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue);
             }
         }
+        iWaitForProcessingEnd();
+    }
+
+    @Then("^I do not see value: \"([^\"]*)\" in dropdown field: \"([^\"]*)\"$")
+    public void iDoNotSeeValueInDropdownFieldWithLabel(String value, String fieldName) throws Throwable {
+        String selectXpath = String.format(".//select[@name='%s'] | .//select[@id='%s']", fieldName, fieldName);
+        waits.waitForElementVisibility(By.xpath(selectXpath));
+        String convertedValue = utils.getOrConvertValue(value);
+
+        List<WebElement> options = driver.findElement(By.xpath(selectXpath)).findElements(By.tagName("option"));
+        boolean isValuePresent = options.stream()
+                .anyMatch(opt -> opt.getText().trim().equals(convertedValue.trim()));
+
+        assertThat(isValuePresent).isFalse();
         iWaitForProcessingEnd();
     }
 
@@ -1647,6 +1671,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
             JavascriptExecutor executor = (JavascriptExecutor) driver;
             executor.executeScript("arguments[0].click();", element);
+        }
+    }
+
+    @Then("^I see column: \"([^\"]*)\" on dashboard screen: \"([^\"]*)\"$")
+    public void iSeeColumnNamedOnDashbord(String columnName, String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        // You may need to adapt the 'getSectionByName' to identify the section that contains the data table
+        try {
+            // Find the header cell (th) with exact text matching columnName
+            section.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_DASHBOARD_COLUMN_LABEL"),
+                    columnName)));
+            // If not found, NoSuchElementException will be thrown
+        } catch (NoSuchElementException ex) {
+            throw new AssertionError("Column '" + columnName + "' not visible in section '" + sectionName + "'");
         }
     }
 
@@ -2608,15 +2646,30 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
+    //    @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
+    //    public void iOpenSectionWithTextIfItIsNotOpened(String text) {
+    //        String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
+    //                + text.replaceAll("\\s+", "") + "')]";
+    //        boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
+    //        if (isSectionOpened) {
+    //            String collapsed = "//a[contains(@class,'collapsed')][contains(@id,'"
+    //                    + text.replaceAll("\\s+", "") + "')]";
+    //            driver.findElement(By.xpath(collapsed)).click();
+    //        }
+    //    }
+
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
-    public void iOpenSectionWithTextIfItIsNotOpened(String text) {
-        String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
-                + text.replaceAll("\\s+", "") + "')]";
-        boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
-        if (isSectionOpened) {
-            String collapsed = "//a[contains(@class,'collapsed')][contains(@id,'"
-                    + text.replaceAll("\\s+", "") + "')]";
-            driver.findElement(By.xpath(collapsed)).click();
+    public void iOpenSectionWithTextIfItIsNotOpened(String sectionName) {
+        // Find the div containing the specified section name
+        String divXpath = "//div[contains(@class, 'SectionDivider')]"
+                + "[.//span[normalize-space(text())='" + sectionName + "']]";
+        WebElement sectionDiv = driver.findElement(By.xpath(divXpath));
+        WebElement toggleLink = sectionDiv.findElement(By.xpath(".//a[contains(@class,'ab-collapse')]"));
+
+        // Check if section is expanded
+        String classValue = toggleLink.getAttribute("class");
+        if (classValue.contains("collapsed")) {
+            toggleLink.click();
         }
     }
 
@@ -2631,4 +2684,37 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
         assertThat(utils.isElementPresent(xpath)).isTrue();
     }
+    
+    public void clickPopupIconInColumnForRowInSection(String sectionName, String columnName, int rowNo) {
+        WebElement section = utils.getSectionByName(sectionName);
+        if (section == null) {
+            throw new NoSuchElementException("Section not found: " + sectionName);
+        }
+        WebElement table = section.findElement(By.xpath(".//table"));
+        if (table == null) {
+            throw new NoSuchElementException("No table found in section: " + sectionName);
+        }
+        List<WebElement> headers = table.findElements(By.xpath(".//thead//th"));
+        int columnIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            String headerText = headers.get(i).getText().trim();
+            if (headerText.equalsIgnoreCase(columnName)) {
+                columnIndex = i;
+                break;
+            }
+        }
+        if (columnIndex < 0) {
+            throw new NoSuchElementException("Column '" + columnName + "' not found in table in section '" + sectionName + "'");
+        }
+        WebElement row = table.findElement(By.xpath(".//tbody/tr[" + rowNo + "]"));
+        WebElement cell = row.findElement(By.xpath("./td[" + (columnIndex + 1) + "]"));
+        WebElement popupIcon = cell.findElement(By.xpath(".//a[img[contains(@class,'ab-image') and @alt='" + columnName + "']]"));
+        popupIcon.click();
+    }
+
+    @Then("^I click on popup icon in column: \"([^\"]+)\" for row: \"(\\d+)\" in section \"([^\"]+)\"$")
+    public void iClickOnPopupIconInColumnForRowInSection(String columnName, int rowNo, String sectionName) {
+        clickPopupIconInColumnForRowInSection(sectionName, columnName, rowNo);
+    }
+
 }

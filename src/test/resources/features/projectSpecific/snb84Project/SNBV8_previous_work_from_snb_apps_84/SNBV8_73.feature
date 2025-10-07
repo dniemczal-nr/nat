@@ -14,7 +14,6 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
     And I wait here for: "3" seconds
-    #And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I click element by id: "popup_EIM_AlertingSubjectsrow0__EIM_AlertingSubjects_TaxNumber__EIM_CustomerTaxNumbersRO"
@@ -27,7 +26,6 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
     And I wait here for: "3" seconds
-    #And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I click element by id: "correlation.EIM_AlertingSubjects_SubjectSummary.EIM_AlertingSubjectsrow0"
@@ -77,7 +75,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I enter value: "CUSTQA-SNBV8-521002" to text field with Id: "EIM_SearchCustomer__EIM_SearchCustomerSourceRefId"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I click element by id: "popup_null__EIM_CustomerTaxNumber_RO__EIM_CustomerTaxNumbersRO"
+    And I click element by id: "popup_null__EIM_CustomerTaxNumber_RO__SNB_EIM_CustomerTaxNumbersRO"
     Then I see value: "Unified National Number" in field: "pairLeft captionspan_EIM_CustomerTaxNumRO_RegistrationNumber"
     And I do not see field: "Registration Number"
 
@@ -94,7 +92,6 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I wait here for: "2" seconds
     And I click element by id: "ToolTables_EIM_CustomerOtherAssociatedParties_interactiveListTable_1"
     And I click element by id: "ToolTables_EIM_CustomerOtherAssociatedParties_interactiveListTable_4"
-    #And I click icon button with hint: "Select to hide or show columns"
     And I click element with label: "Select to hide or show columns"
     And I wait here for: "2" seconds
     And I click element by id: "ToolTables_EIM_CustomerOtherAssociatedParties_interactiveListTable_33"
@@ -106,16 +103,14 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
-    And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts Generic View:
+      | field         | value           |
+      | Date From     | 01/05/2025      |
+      | Type/Sub-Type | Sanctions & PEP |
+      | Source        | Real Time       |
     And I select the first not locked alert on All Alerts Page
-    And I click element by id: "WLM_SubjectAlertDetails_Section_EimInt_v47tab"
+    And I click on tab with label: "Subject Details"
     And I click element by id: "popup_null__EIM_AlertSubjectDetailsTaxNumber__EIM_CustomerTaxNumbersRO"
     Then I see value: "Unified National Number" in field: "pairLeft captionspan_EIM_CustomerTaxNumRO_RegistrationNumber"
     And I do not see field: "Registration Number"
@@ -125,18 +120,14 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
-    And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    And I am providing and submitting a search criteria on All Alerts Generic View:
+      | field         | value           |
+      | Date From     | 01/05/2025      |
+      | Type/Sub-Type | Sanctions & PEP |
+      | Source        | Real Time       |
     And I select the first not locked alert on All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait here for: "1" seconds
     And I click element with label: "Detailed"
-    And I click element by id: "WLM_SubjectAlertDetails_Section_EimInt_v47tab"
     And I click element by id: "popup_null__EIM_AlertSubjectDetailsTaxNumber__EIM_CustomerTaxNumbersRO"
     Then I see value: "Unified National Number" in field: "pairLeft captionspan_EIM_CustomerTaxNumRO_RegistrationNumber"
     And I do not see field: "Registration Number"
