@@ -9,52 +9,40 @@ Feature: SNBV8-1143 - Verifying Data Source Dropdown List
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verifying Data Source Dropdown List for User "<Users>"
+  Scenario Outline: Verifying Data Source Dropdown List
     When I log into NetReveal as "<Users>"
     And I am on Main Menu
     And I open menu item: "<Menu>"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I open section with text: "Supplementary Attributes" if it is not opened
     Then I see following values in dropdown field
       | VALUE   | DROPDOWN FIELD NAME |
       | Subject | AT_DATASOURCE_ID    |
     And I select value: "Subject" from dropdown list with name: "AT_DATASOURCE_ID"
     When I click button with label: "Search"
     And I enter value: "Subject" to filter field: "Data source"
-    Then I see value: "Subject" in field: " AT_DATASOURCE_ID"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field             | value                                             |
-      | Date From         | 01/05/2025                                        |
-      #| Data Source       | Subject                                           |
+    Then I see value: "Subject" in column: "Data source" in row: "1" in table id: "SNB_WLM_AlertsSearchResults_interactiveListTable"
 
     Examples:
-      | Users             | Menu                                 |
-     # | opsinvestigator   | Group Work->All Alerts               |
-     # | opssupervisor     | Group Work->All Alerts               |
-     # | sanctinvestigator | Group Work->All Alerts               |
-     # | sanctsupervisor   | Group Work->All Alerts               |
+      | Users             | Menu                   |
+      | opsinvestigator   | Group Work->All Alerts |
+      | opssupervisor     | Group Work->All Alerts |
+      | sanctinvestigator | Group Work->All Alerts |
+      | sanctsupervisor   | Group Work->All Alerts |
 
-  Scenario Outline: Verifying Data Source Dropdown List for User "<Users>"
+  Scenario Outline: Verifying Data Source Dropdown List
     When I log into NetReveal as "<Users>"
     And I am on Main Menu
     And I open menu item: "<Menu>"
-    #And I click button with label: "Select View"
-    #And I click on link with text: "Watch List Manager"
     And I change search view to "Watch List Manager" on All Alerts Page
-    And I am clearing search criteria on All Alerts Page
-    #And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field             | value                                             |
-      | Date From         | 01/05/2025                                        |
-      #| Data Source       | Subject                                           |
+    And I open section with text: "Supplementary Attributes" if it is not opened
     Then I see following values in dropdown field
       | VALUE   | DROPDOWN FIELD NAME |
       | Subject | AT_DATASOURCE_ID    |
     And I select value: "Subject" from dropdown list with name: "AT_DATASOURCE_ID"
-    When I click element by id: "Search_spanicon"
+    When I click button with label: "Search"
     And I enter value: "Subject" to filter field: "Data source"
-    Then I see value: "Subject" in field: " AT_DATASOURCE_ID"
+    Then I see value: "Subject" in column: "Data source" in row: "1" in table id: "SNB_WLM_MyAlertsSearchResults_interactiveListTable"
 
     Examples:
       | Users             | Menu                                 |

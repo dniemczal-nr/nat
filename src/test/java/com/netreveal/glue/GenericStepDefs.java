@@ -2684,4 +2684,37 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
         assertThat(utils.isElementPresent(xpath)).isTrue();
     }
+    
+    public void clickPopupIconInColumnForRowInSection(String sectionName, String columnName, int rowNo) {
+        WebElement section = utils.getSectionByName(sectionName);
+        if (section == null) {
+            throw new NoSuchElementException("Section not found: " + sectionName);
+        }
+        WebElement table = section.findElement(By.xpath(".//table"));
+        if (table == null) {
+            throw new NoSuchElementException("No table found in section: " + sectionName);
+        }
+        List<WebElement> headers = table.findElements(By.xpath(".//thead//th"));
+        int columnIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            String headerText = headers.get(i).getText().trim();
+            if (headerText.equalsIgnoreCase(columnName)) {
+                columnIndex = i;
+                break;
+            }
+        }
+        if (columnIndex < 0) {
+            throw new NoSuchElementException("Column '" + columnName + "' not found in table in section '" + sectionName + "'");
+        }
+        WebElement row = table.findElement(By.xpath(".//tbody/tr[" + rowNo + "]"));
+        WebElement cell = row.findElement(By.xpath("./td[" + (columnIndex + 1) + "]"));
+        WebElement popupIcon = cell.findElement(By.xpath(".//a[img[contains(@class,'ab-image') and @alt='" + columnName + "']]"));
+        popupIcon.click();
+    }
+
+    @Then("^I click on popup icon in column: \"([^\"]+)\" for row: \"(\\d+)\" in section \"([^\"]+)\"$")
+    public void iClickOnPopupIconInColumnForRowInSection(String columnName, int rowNo, String sectionName) {
+        clickPopupIconInColumnForRowInSection(sectionName, columnName, rowNo);
+    }
+
 }

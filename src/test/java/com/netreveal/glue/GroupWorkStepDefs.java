@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.HistoricalAlertDetailsPage;
 import com.netreveal.pages.WLMAlertDetailsPage;
+import com.netreveal.pages.menuItems.groupWork.AlertingSubjectsPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
@@ -33,6 +34,7 @@ public class GroupWorkStepDefs {
     private AllMinorGroupsPage allMinorGroupsPage;
     private CaseDetailsPage caseDetailsPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
+    private AlertingSubjectsPage alertingSubjectsPage;
     private SimpleSupport simpleSupport;
     private Utils utils;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -171,6 +173,15 @@ public class GroupWorkStepDefs {
             allAlertsPage.selectColumnToBeVisibleScrollToView(column);
         }
         assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
+    }
+
+    @Then("^I add the \"(.*)\" column to the result section on Alerting Subjects if not visible$")
+    public void iAddTheColumnToTheResultSectionOnAlertingSubjectsIfNotVisible(String column) throws InterruptedException {
+        alertingSubjectsPage = AlertingSubjectsPage.initAlertingSubjectsPage();
+        if (!alertingSubjectsPage.isColumnVisible(column)) {
+            alertingSubjectsPage.selectColumnToBeVisibleScrollToView(column);
+        }
+        assertThat(alertingSubjectsPage.isColumnVisible(column)).isTrue();
     }
 
     @Then("^I dynamically filter based on All Alerts:$")
