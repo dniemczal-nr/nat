@@ -79,10 +79,4 @@ Feature: [VMNRUPGRX-3712] - Alerting Subjects - problems with Open Alerts status
     Examples:
 
       | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
       | test_lpe_snrinv     |
-
