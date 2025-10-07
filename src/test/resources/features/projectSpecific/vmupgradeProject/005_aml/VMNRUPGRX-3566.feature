@@ -3,7 +3,6 @@
 @VMNRUPGRX-3566
 @aml_regression
 @full_regression
-  @tz_testing
 
 Feature: [VMNRUPGRX-3566] - When clicked on unlink key action for Linked status alert, the audit log is not updating properly
 
@@ -24,6 +23,7 @@ Feature: [VMNRUPGRX-3566] - When clicked on unlink key action for Linked status 
       | Status               | Linked                    |
       | Type/Subtype         | AML - Suspicious Activity |
     And I wait for end of the processing
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first available alert on All Alerts Page
     And I select key action type: "Unlink"
     And I enter value: "NAT - QA Review ABTest" to text field: "COMMENT"
@@ -54,6 +54,7 @@ Feature: [VMNRUPGRX-3566] - When clicked on unlink key action for Linked status 
       | Status               | Linked                    |
       | Type/Subtype         | AML - Suspicious Activity |
     And I wait for end of the processing
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first available alert on All Alerts Page
     And I select key action type: "Unlink"
     And I enter value: "NAT - QA Review ABTest" to text field: "COMMENT"
