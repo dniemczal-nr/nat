@@ -3,7 +3,6 @@
 @VMNRUPGRX-3426
 @aml_regression
 @full_regression
-  @tz_testing
 
 Feature: [VMNRUPGRX-3426]  For an alert with inactive status 'Linked-DAML Granted', 'Closed on' field is not updated in alert details screen
 

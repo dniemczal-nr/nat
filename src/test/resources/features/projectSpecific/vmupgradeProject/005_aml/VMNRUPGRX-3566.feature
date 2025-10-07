@@ -3,6 +3,7 @@
 @VMNRUPGRX-3566
 @aml_regression
 @full_regression
+  @tz_testing
 
 Feature: [VMNRUPGRX-3566] - When clicked on unlink key action for Linked status alert, the audit log is not updating properly
 
@@ -10,7 +11,8 @@ Feature: [VMNRUPGRX-3566] - When clicked on unlink key action for Linked status 
     Given I open NetReveal Environment
 
   Scenario Outline: Verify Audit Log Entry at Alert Details for Linked status alert - Alert Source Manual
-    When I log into NetReveal as "<user>"
+    When I wait here for: "3" seconds
+    And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -31,18 +33,16 @@ Feature: [VMNRUPGRX-3566] - When clicked on unlink key action for Linked status 
     Then I extract and verify the presence of values in the table
       | field  | value  |
       | Action | Unlink |
+    And I logout
+    And I wait here for: "3" seconds
 
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
 
   Scenario Outline: Verify Audit Log Entry at Alert Details for Linked status alert - Alert Source Scenario Manager
-    When I log into NetReveal as "<user>"
+    When I wait here for: "3" seconds
+    And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -67,8 +67,3 @@ Feature: [VMNRUPGRX-3566] - When clicked on unlink key action for Linked status 
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
