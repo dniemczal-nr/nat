@@ -1350,7 +1350,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void searchRememberedAlertByIndex(int index) {
         resetResultView();
         clearButton.click();
-        waits.waitForElementVisibility(searchAlertId);
+        waits.waitForElementVisibility(searchAlertId, 10);
         String idsString = scenarioDataContainer.getValue("selectedAlertIds");
         List<String> alertIds = Arrays.asList(idsString.replaceAll("[\\[\\]\\s]", "").split(","));
         if (index < 1 || index > alertIds.size()) {

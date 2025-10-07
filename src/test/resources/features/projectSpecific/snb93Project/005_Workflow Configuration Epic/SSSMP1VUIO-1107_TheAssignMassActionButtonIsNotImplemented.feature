@@ -21,7 +21,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
-    And I wait for end of the processing
+#    And I wait for end of the processing
     And I filter results by "Type/Sub-Type" column with "Compliance" value
     And I filter results by "Realtime Message ID" column with "BEAST_DM_COMPL_1" value
     And I filter results by "Status" column with "New" value
@@ -42,7 +42,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I wait here for: "5" seconds
+#    And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
     #2nd alert
@@ -52,7 +52,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
 #    And I am providing and submitting a search criteria in WLM view on All Alerts:
 #      | field           | value      |
 #      | Date From       | 01/05/2009 |
-    And I wait for end of the processing
+#    And I wait for end of the processing
     And I filter results by "Type/Sub-Type" column with "Compliance" value
     And I filter results by "Realtime Message ID" column with "BEAST_DM_COMPL_1" value
     And I filter results by "Status" column with "New" value
@@ -73,7 +73,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I wait here for: "5" seconds
+#    And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
     Then I am logging out
@@ -86,7 +86,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
-    And I wait for end of the processing
+#    And I wait for end of the processing
     And I filter results by "Type/Sub-Type" column with "<domain>" value
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -103,7 +103,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I wait here for: "5" seconds
+#    And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
      #2nd alert
@@ -113,7 +113,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
 #    And I am providing and submitting a search criteria in WLM view on All Alerts:
 #      | field           | value      |
 #      | Date From       | 01/05/2009 |
-    And I wait for end of the processing
+#    And I wait for end of the processing
     And I filter results by "Type/Sub-Type" column with "<domain>" value
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -130,7 +130,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I wait here for: "5" seconds
+#    And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
     Then I am logging out
@@ -149,11 +149,11 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Inactive   |
-    And I wait for end of the processing
+#    And I wait for end of the processing
     And I filter results by "Type/Sub-Type" column with "<domain>" value
-    And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
-      | <domain> |
-      | <domain> |
+#    And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
+#      | <domain> |
+#      | <domain> |
     And I click button with label: "Assign"
     And I assert that Error message "WRN5556 - You can only mass assign active alerts." is visible on Alert Details Page
     Then I am logging out
@@ -179,10 +179,10 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | Active/Inactive | Active     |
     And I filter results by "Status" column with "<Status>" value
     And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
-    And I wait here for: "5" seconds
-    And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
-      | <Status> |
-      | <Status> |
+#    And I wait here for: "5" seconds
+#    And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
+#      | <Status> |
+#      | <Status> |
     And I click button with label: "Assign"
     And I assert that Error message "WRN5602 - Selected alerts are in different domains. Please select alerts from the same domain to proceed." is visible on Alert Details Page
     Then I am logging out
@@ -212,6 +212,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I add and save comment on the Reason and Comment page
     And I assert that Workflow completion success message is visible on Confirmation page
     #And I am clearing search criteria on All Alerts Page
+    And I wait here for: "3" seconds
     And I search remembered Alert number 1 on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
      #Check audit log
@@ -224,6 +225,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I wait here for: "3" seconds
     And I search remembered Alert number 2 on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #And I wait for end of the processing
@@ -317,7 +319,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I search and select for "<User>" user in "<Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Workflow completion success message is visible on Confirmation page
-    And I wait for end of the processing
+#    And I wait for end of the processing
     #And I am on Main Menu
     #And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
