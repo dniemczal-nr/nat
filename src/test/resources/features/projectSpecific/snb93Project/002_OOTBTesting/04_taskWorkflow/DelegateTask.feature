@@ -41,6 +41,7 @@ Feature:  Permissions - 179 - Tasks - Delegate
     And I click button with label: "Search"
     And I click on link with text: "System User"
     Then I assert that task is delegate to "System User" on Daily Tasks Page
+    Then I am logging out
 
     Examples:
       | user                    |
