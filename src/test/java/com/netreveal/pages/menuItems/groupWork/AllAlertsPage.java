@@ -720,6 +720,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (utils.isElementPresent(processingField)) {
             waits.waitForElementInvisibility(processingField, 5);
         }
+        new Actions(driver).moveToElement(plusMinusColumns)
+                .moveByOffset(-300, 0)
+                .pause(1000)
+                .click()
+                .pause(2000)
+                .build()
+                .perform();
     }
 
     public void selectColumnToBeInvisible(String column) {

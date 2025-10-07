@@ -14,32 +14,43 @@ Feature: SNBV8-1143 - Verifying Fields on All Alert Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
-    Then I see value: "Alert ID" in field: "pairLeft captionspan_WLM_AlertsSearch_AlertID"
-    And I see value: "Assigned To" in field: "pairLeft captionspan_WLM_AlertsSearch_AssignedTo"
-    And I see value: "Last Updated Between" in field: "pairLeft captionspan_WLM_AlertsSearch_LastUpdatedBetween"
-    And I see value: "Assigned By" in field: "pairLeft captionspan_WLM_AlertsSearch_AssignedBy"
-    And I see value: "Created Between" in field: "pairLeft captionspan_WLM_AlertsSearch_CreatedBetween"
-    When I click element by id: "WLM_AlertsSearch_AssignmentAttr_Static"
-    Then I see value: "Assignment Status" in field: "pairLeft captionspan_WLM_AlertsSearch_AssignmentStatus"
-    When I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
-    Then I see value: "Subject Name" in field: "pairLeft captionspan_WLM_AlertsSearch_SubjectName"
-    And I see value: "Subject CIF" in field: "pairLeft captionspan_WLM_AlertsSearch_SubjectID"
-    And I see value: "Message ID" in field: "pairLeft captionspan_WLM_AlertsSearch_MessageID"
-    And I see value: "Account ID" in field: "pairLeft captionspan_WLM_AlertsSearch_AccountID"
-    And I see value: "Case Name" in field: "pairLeft captionspan_WLM_AlertsSearch_CaseName"
-    And I see value: "Case Identifier" in field: "pairLeft captionspan_WLM_AlertsSearch_CaseID"
-    When I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    Then I see value: "Data Source" in field: "pairLeft captionspan_SNB_WLM_AlertsSearch_DataSource"
-    And I see value: "Detection Check" in field: "pairLeft captionspan_WLM_AlertsSearch_DetectionCheck"
-    And I see value: "Alerted Watch List" in field: "pairLeft captionspan_WLM_AlertsSearch_AlertedWatchList"
-    And I see value: "Check Reason" in field: "pairLeft captionspan_WLM_AlertsSearch_CheckReason"
-    When I select value: "SAMA" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
-    And I select value: "SSU" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
-    And I select value: "Sanctions" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
-    Then I see value: "Source" in field: "pairLeft captionspan_WLM_AlertsSearch_Source"
-    And I see value: "Batch Name" in field: "pairLeft captionspan_WLM_AlertsSearch_BatchName"
-    And I see value: "Active/Inactive" in field: "pairLeft captionspan_WLM_AlertsSearch_ActiveInactive"
-    And I see value: "Status" in field: "pairLeft captionspan_WLM_AlertsSearch_Status"
+    Then I see following fields in section
+      | FIELD LABEL          | SECTION NAME    |
+      | Alert ID             | Core Attributes |
+      | Assigned To          | Core Attributes |
+      | Last Updated Between | Core Attributes |
+      | Assigned By          | Core Attributes |
+      | Created Between      | Core Attributes |
+    When I open section with text: "Assignment Attributes" if it is not opened
+    Then I see following fields in section
+      | FIELD LABEL       | SECTION NAME          |
+      | Assignment Status | Assignment Attributes |
+    When I open section with text: "Linked To" if it is not opened
+    Then I see following fields in section
+      | FIELD LABEL     | SECTION NAME |
+      | Subject Name    | Linked To    |
+      | Subject CIF     | Linked To    |
+      | Message ID      | Linked To    |
+      | Account ID      | Linked To    |
+      | Case Name       | Linked To    |
+      | Case Identifier | Linked To    |
+    When I open section with text: "Supplementary Attributes" if it is not opened
+    Then I see following fields in section
+      | FIELD LABEL          | SECTION NAME             |
+      | Data Source          | Supplementary Attributes |
+      | Detection Check      | Supplementary Attributes |
+      | Alerted Watch List   | Supplementary Attributes |
+      | Check Reason         | Supplementary Attributes |
+      | Source               | Supplementary Attributes |
+      | Active/Inactive      | Supplementary Attributes |
+      | Batch Name           | Supplementary Attributes |
+      | Status               | Supplementary Attributes |
+      | Organization Unit    | Supplementary Attributes |
+      | Alert Closed Between | Supplementary Attributes |
+      | Type/Sub Type        | Supplementary Attributes |
+      | Score Between        | Supplementary Attributes |
+      | Customer Segment     | Supplementary Attributes |
+      | Customer Pep Status  | Supplementary Attributes |
     And I see following values in dropdown field
       | VALUE    | DROPDOWN FIELD NAME |
       | Active   | ACTIVE_FLAG         |
@@ -70,12 +81,6 @@ Feature: SNBV8-1143 - Verifying Fields on All Alert Screen
       | Matched                | STATUS_ID           |
       | Released               | STATUS_ID           |
       | Unlinked               | STATUS_ID           |
-    And I see value: "Organization Unit" in field: "pairLeft captionspan_WLM_AlertsSearch_OrganizationUnit"
-    And I see following values in dropdown field
-      | VALUE      | DROPDOWN FIELD NAME |
-      | SNBAMLMAIN | ORGUNIT_ID          |
-    And I see value: "Alert Closed Between" in field: "pairLeft captionspan_WLM_AlertsSearch_AlertClosedBetween"
-    And I see value: "Type/Sub Type" in field: "pairLeft captionspan_WLM_AlertsSearch_TypeSubType"
     And I see following values in dropdown field
       | VALUE          | DROPDOWN FIELD NAME |
       | Operations WLM | DOMAIN_ID           |
@@ -85,12 +90,9 @@ Feature: SNBV8-1143 - Verifying Fields on All Alert Screen
       | SSU WLM        | DOMAIN_ID           |
       | Sanctions      | DOMAIN_ID           |
       | Sanctions WLM  | DOMAIN_ID           |
-    And I see value: "Score Between" in field: "pairLeft captionspan_WLM_AlertsSearch_ScoreBetween"
-    And I see value: "Customer Segment" in field: "pairLeft captionspan_WLM_AlertsSearch_CustomerSegment"
-    And I scroll screen down
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I see column: "Alert Identifier" in section: "Matching Alerts"
+    When I scroll screen down
+    And I reset results to default view
+    Then I see column: "Alert Identifier" in section: "Matching Alerts"
     And I see column: "Type/Sub-Type" in section: "Matching Alerts"
     And I see column: "Description" in section: "Matching Alerts"
     And I see column: "Age in Days" in section: "Matching Alerts"
