@@ -3,6 +3,7 @@
 @VMNRUPGRX-3799
 @aml_regression
 @full_regression
+  @tz_testing
 
 Feature: [VMNRUPGRX-3799] - Command and Control AML Alert Report Elements
 
