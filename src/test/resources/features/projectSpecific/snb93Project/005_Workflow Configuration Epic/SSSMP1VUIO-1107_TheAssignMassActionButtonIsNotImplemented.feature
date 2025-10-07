@@ -28,7 +28,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I select key action type: "Request Release"
@@ -36,7 +36,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     And I hove over Key Actions button
     And I select key action type: "Release"
@@ -58,7 +58,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I select key action type: "Request Release"
@@ -66,7 +66,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     And I hove over Key Actions button
     And I select key action type: "Release"
@@ -90,13 +90,13 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
-    And I search and select for "%System%" user in "<Group1>" group on the Search EIM User Page
+    And I search and select for "System User" user in "<Group1>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I select key action type: "Request Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "<Group2>" group on the Search EIM User Page
+    And I search and select for "System User" user in "<Group2>" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     And I hove over Key Actions button
     And I select key action type: "Release"
@@ -116,13 +116,13 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
-    And I search and select for "%System%" user in "<Group1>" group on the Search EIM User Page
+    And I search and select for "System User" user in "<Group1>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I select key action type: "Request Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "<Group2>" group on the Search EIM User Page
+    And I search and select for "System User" user in "<Group2>" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     And I hove over Key Actions button
     And I select key action type: "Release"
@@ -206,7 +206,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | <domain> |
     And I click button with label: "Assign"
     And I select value: "<Group>" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+    And I search and select for "System User" user in "<Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Workflow completion success message is visible on Confirmation page
     #And I am clearing search criteria on All Alerts Page
@@ -367,7 +367,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | <domain> |
     And I click button with label: "Assign"
     And I select value: "<Group>" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+    And I search and select for "System User" user in "<Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Workflow completion success message is visible on Confirmation page
     And I am on Main Menu
@@ -422,13 +422,13 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Query Team Group" group on the Search EIM User Page
     And I assert that Alert status is "Information Requested"
     And I click button with label: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
@@ -465,7 +465,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | New                   |
     And I click button with label: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I select value: "Reassign in absence" from dropdown list with name: "REASON_CODE"
     And I enter value: "Mass_assign_test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
