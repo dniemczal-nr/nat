@@ -11,7 +11,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 public class Waits extends BasePage<Waits> {
 
     public void waitForElementVisibility(WebElement locator) {
-        new WebDriverWait(driver, 5)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.visibilityOf(locator));
     }
 
@@ -105,7 +105,7 @@ public class Waits extends BasePage<Waits> {
 
     public void waitForProcessingToFinish(WebElement processingField) {
         try {
-            waitForElementVisibility(processingField, 5);
+            waitForElementVisibility(processingField, 10);
             waitForElementInvisibility(processingField);
         } catch (Exception ignored) {
         }

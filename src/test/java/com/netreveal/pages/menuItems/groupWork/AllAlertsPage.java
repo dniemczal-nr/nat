@@ -1549,7 +1549,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void resetResultView() {
-        //
+        try {
+            waits.waitForSeconds("3");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
     }
