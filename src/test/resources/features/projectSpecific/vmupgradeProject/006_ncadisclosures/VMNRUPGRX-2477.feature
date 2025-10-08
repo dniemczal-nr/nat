@@ -24,7 +24,7 @@ Feature: [VMNRUPGRX-2477] - Disclosure-> Subjects-> Addresses-> when selected al
     And I click on element with XPath: "//a[normalize-space()='Addresses']"
     And I click on checkbox with name: "allbox"
     And I click element by text: "Select Checked Address"
-    Then I should see message: "CFG-20009 - Workflow action completed."
+    Then I should see message: "WRN5592 - Maximum of 10 addresses can be selected"
     And I logout
 
     Examples:
