@@ -3,6 +3,7 @@
 @VMNRUPGRX-3819
 @aml_regression
 @full_regression
+  @tz_testing
 
 Feature: [VMNRUPGRX-3819] - Typos in Column Names for "Export to CSV" Functionality
 

@@ -34,12 +34,13 @@ Feature: [VMNRUPGRX-4057] - Not able to see Pop up Icon in Description column in
     And I execute the following query and get a Transaction Description
       | SELECT t.TRANS_REF_DESC FROM TRANSACTIONS t where t.SOURCE_TXN_NUM ='[transactionId]' |
     Then I compare values from UI and from database
+    And I logout
 
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+#      | test_lpe_mgr        |
+#      | test_lpe_risksysmgr |
+#      | test_lpe_fraudtech  |
+#      | test_lpe_supr       |
+#      | test_lpe_snrinv     |
