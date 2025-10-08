@@ -5507,4 +5507,35 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         iWaitForProcessingEnd();
     }
+
+    @When("I ensure the checkbox in pop-up with id {string} is selected")
+    public void ensureCheckboxInPopupSelected(String id) {
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+
+        // Locate the <a> by its ID
+        WebElement anchor = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(id)));
+
+        // Find the checkbox <input> inside the <a>
+        WebElement checkbox = anchor.findElement(By.cssSelector("input[type='checkbox']"));
+
+        // If checkbox is already selected, do nothing
+        if (checkbox.isSelected()) {
+            return;
+        }
+
+        try {
+            checkbox.click();
+        } catch (ElementClickInterceptedException e) {
+            // If click is intercepted, try clicking the anchor
+            try {
+                anchor.click();
+            } catch (WebDriverException ex) {
+                // As a last resort, use JavaScript
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+            }
+        } catch (WebDriverException e) {
+            // For other WebDriver exceptions, also try JS click
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+        }
+    }
 }
