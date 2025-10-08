@@ -151,9 +151,9 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | Active/Inactive | Inactive   |
 #    And I wait for end of the processing
     And I filter results by "Type/Sub-Type" column with "<domain>" value
-#    And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
-#      | <domain> |
-#      | <domain> |
+    And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
+      | <domain> |
+      | <domain> |
     And I click button with label: "Assign"
     And I assert that Error message "WRN5556 - You can only mass assign active alerts." is visible on Alert Details Page
     Then I am logging out
@@ -180,9 +180,9 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I filter results by "Status" column with "<Status>" value
     And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
 #    And I wait here for: "5" seconds
-#    And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
-#      | <Status> |
-#      | <Status> |
+    And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
+      | <Status> |
+      | <Status> |
     And I click button with label: "Assign"
     And I assert that Error message "WRN5602 - Selected alerts are in different domains. Please select alerts from the same domain to proceed." is visible on Alert Details Page
     Then I am logging out
