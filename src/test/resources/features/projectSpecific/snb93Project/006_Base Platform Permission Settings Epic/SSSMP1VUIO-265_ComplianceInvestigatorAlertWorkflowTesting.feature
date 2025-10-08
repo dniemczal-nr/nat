@@ -68,7 +68,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I am searching for alert with ID "<Alerts>" on all alerts page
+#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
