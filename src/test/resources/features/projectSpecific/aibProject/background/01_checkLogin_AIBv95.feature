@@ -11,12 +11,12 @@ Feature: NetReveal login permission procedure tests per user
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
-    @Allianz_Sanity
+    @AIB_Sanity
     Examples:
       | user  |
       | admin |
 
-    @Allianz_NetRevealLogin
+    @AIB_NetRevealLogin
     Examples:
       | user                         |
       | test_admin                   |
