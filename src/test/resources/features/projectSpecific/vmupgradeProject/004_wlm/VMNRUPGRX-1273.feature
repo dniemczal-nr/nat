@@ -19,7 +19,6 @@ Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Dispr
     | Created Between/From | 01/01/2015 |
     | Active/Inactive      | Inactive   |
     | Status               | Closed     |
-    Then I enter value: "100" to text field with Id: "WLM_AlertsSearchResults_interactiveListTable_EIM_InvestigatAlertsMyAlerts_AgeInDays_filterCell_1"
     And I wait for end of the processing
     When I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Reopen"
