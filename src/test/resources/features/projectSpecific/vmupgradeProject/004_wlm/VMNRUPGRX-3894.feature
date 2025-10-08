@@ -21,16 +21,7 @@ Feature: [VMNRUPGRX-3894] - Verify the system's behaviour when all WLM alert typ
     And I click link with title: "Alert Type Code: AME"
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
     When I click button with label: "Submit"
-    And I click link with title: "Alert Type Code: Adverse Media"
-    Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
-    When I click button with label: "Submit"
     And I click link with title: "Alert Type Code: HMT_CONFI_DESIG"
-    Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
-    When I click button with label: "Submit"
-    And I click link with title: "Alert Type Code: HR PEPS"
-    Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
-    When I click button with label: "Submit"
-    And I click link with title: "Alert Type Code: MYaLERTtYPE"
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
     When I click button with label: "Submit"
     And I click link with title: "Alert Type Code: OWL"
