@@ -236,6 +236,13 @@ public class RemoteServerStepDefs {
         scenarioDataContainer.putValue("endofday", newEndOfDay);
     }
 
+    @When("I change endofday value to stored CURRENTDAY value, increment it by {int} days and store")
+    public void iChangeEndofdayValueToStoredCurrentDayValueIncrementItByDaysAndStore(int days) {
+        String endOfDay = scenarioDataContainer.getValue("CURRENTDAY");
+        String newEndOfDay = utils.addDaysToDate(endOfDay.trim(), days, "yyyyMMdd");
+        scenarioDataContainer.putValue("endofday", newEndOfDay);
+    }
+
     @When("I get file {string} from {string} REMOTE server directory and save it in local {string} test "
             + "files directory")
     public void iGetFileFromRemoteServerDirectoryAndSaveItInLocalTestFilesDirectory(String filename,

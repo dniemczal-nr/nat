@@ -15,7 +15,8 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I get file "ACCOUNTS_20160201.txt" from SVN "Batch Acquisition" folder and put it locally in "ACCOUNTS" test files
     And I get file "CUSTOMER_ACCOUNT_LINK_20160201.txt" from SVN "Batch Acquisition" folder and put it locally in "CUSTOMER_ACCOUNT_LINKS" test files
     And I get file "TRANSACTIONS_20160201.txt" from SVN "Batch Acquisition" folder and put it locally in "TRANSACTIONS" test files
-    And I read, increment by 1 days and store date from endofday file from BATCH server
+    And I check CURRENTDAY date in NetReveal DB & store it
+    And I change endofday value to stored CURRENTDAY value, increment it by 1 days and store
     And I copy file "CUSTOMERS_20160201.txt" with EntityType CUSTOMER, name it using stored endofday date and remember it
     And I copy file "ACCOUNTS_20160201.txt" with EntityType ACCOUNT, name it using stored endofday date and remember it
     And I copy file "CUSTOMER_ACCOUNT_LINK_20160201.txt" with EntityType CUSTOMER_ACCOUNT_LINK, name it using stored endofday date and remember it
