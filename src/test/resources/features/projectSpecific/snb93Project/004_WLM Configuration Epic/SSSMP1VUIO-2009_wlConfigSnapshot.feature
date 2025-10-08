@@ -1,0 +1,36 @@
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-636 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+
+@Background
+
+@snb_apps_93
+@SSSMP1VUIO-2009
+@snb_apps_93_2.0.0
+@snb_apps_93_004
+
+Feature: SSSMP1VUIO-2009
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Import the Internal BIC Codes List
+
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Administration->Model Repository"
+    And I click button with label: "Create Snapshot"
+    And I enter random value to text field with Id: "SYSWLMAP_Create_SnapshotPopUp__SYSWLMAP_NewModelName" and store it
+    And I click on checkbox with name: "All Data Source"
+    And I enter value: "NATTestDescription1" to text field with Id: "SYSWLMAP_Create_SnapshotPopUp__SYSWLMAP_NewModelDesc"
+    And I click button with label: "Create"
+    Then I assert that I can see any element with the following texts
+      | remembered          |
+      | NATTestDescription1 |
+    When I click button with label: "popup_SYSWLMAP_ProcessingGroupsrow0__SYSWLMAP_Model_Publish__SYSWLMAP_PublishModel"
+    And I select last value from dropdown list name: "MODEL_ID" in the popup with id: "screenPopupContainer"
+    And I click button with label: "Publish"
+
+    Examples:
+
+      | user  |
+      | admin |

@@ -25,6 +25,7 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.security.SecureRandom;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -63,6 +64,8 @@ public class Utils extends BasePage<Utils> {
     private Properties locatorProperties = new Properties();
     private Properties configurationProperties = new Properties();
     private static Utils instance;
+    private static final String ALPHANUM = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
     protected WebElement processingTable;
@@ -112,6 +115,25 @@ public class Utils extends BasePage<Utils> {
         } else {
             replacementContainer.put(variable, value);
         }
+    }
+
+    public static String buildContainsTextXpath(String text) {
+        if (text == null) {
+            throw new IllegalArgumentException("text cannot be null");
+        }
+        if (!text.contains("'")) {
+            return "//*[contains(normalize-space(text()),'" + text + "')]";
+        }
+        String[] parts = text.split("'");
+        StringBuilder concat = new StringBuilder("concat(");
+        for (int i = 0; i < parts.length; i++) {
+            concat.append("'").append(parts[i]).append("'");
+            if (i < parts.length - 1) {
+                concat.append(",\"'\",");
+            }
+        }
+        concat.append(")");
+        return "//*[contains(normalize-space(text())," + concat + ")]";
     }
 
     public String getCurrentDateFormatted(String pattern) {
@@ -323,6 +345,40 @@ public class Utils extends BasePage<Utils> {
         } else {
             return variable;
         }
+    }
+
+    public String getOrConvertValueNew(String variable) throws NoSuchFieldException {
+        String trimmed = (variable == null) ? null : variable.trim();
+        if (trimmed == null || trimmed.isEmpty()) {
+            return trimmed;
+        }
+
+        // Direct key match
+        if (replacementContainer.containsKey(trimmed)) {
+            return replacementContainer.get(trimmed);
+        }
+
+        // Legacy NAME-> syntax
+        if (trimmed.endsWith("->")) {
+            String key = trimmed.substring(0, trimmed.length() - 2);
+            String val = replacementContainer.get(key);
+            if (val != null) {
+                return val;
+            }
+            throw new NoSuchFieldException("No variable: " + key + " in replacement container");
+        }
+
+        // Special keyword
+        if ("remembered".equalsIgnoreCase(trimmed)) {
+            String val = replacementContainer.get("REMEMBERED");
+            if (val != null) {
+                return val;
+            }
+            throw new NoSuchFieldException("No variable: REMEMBERED in replacement container");
+        }
+
+        // Literal text
+        return trimmed;
     }
 
     private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
@@ -1112,5 +1168,17 @@ public class Utils extends BasePage<Utils> {
         String actualValue = dataCells.get(0).getText().trim();
         String trimmedExpectedValue = expectedValue == null ? "" : expectedValue.trim();
         return actualValue.equals(trimmedExpectedValue);
+    }
+
+    public static String generateRandomAlphanumeric(int length) {
+        if (length < 1) {
+            throw new IllegalArgumentException("length must be > 0");
+        }
+        StringBuilder sb = new StringBuilder(length);
+        for (int i = 0; i < length; i++) {
+            int idx = SECURE_RANDOM.nextInt(ALPHANUM.length());
+            sb.append(ALPHANUM.charAt(idx));
+        }
+        return sb.toString();
     }
 }
