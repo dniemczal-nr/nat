@@ -1,7 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@04_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Allianz_AML
-@Allianz_AmlInsuranceAlerts
+@AIB_WLM_Screens_Regression
 @EAUV9-1171
 
 Feature: WLM - 001 - Alert - WLM Investigator can see: "Disprove", "Match" and "Refer" actions on Alert Page
