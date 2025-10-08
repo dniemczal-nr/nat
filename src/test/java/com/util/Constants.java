@@ -7,7 +7,7 @@ public class Constants {
     public static final String jenkinsBuildInfoKey = "jenkins.buildInfo";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sDefaultTestEnvironment = "qa";
-    public static final String appsLoginURL = "/netreveal/login.do";
+    public static final String appsLoginURL = "/netreveal/loginPerform.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
 
     public static final String sAppHostName = "appHostName";
