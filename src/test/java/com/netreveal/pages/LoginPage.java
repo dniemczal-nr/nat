@@ -44,11 +44,11 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     private void fillUsernameAndPassword(String username, String password) {
-        waits.waitForElementToBeClickable(usernameField);
+        waits.waitForElementVisibility(usernameField);
         usernameField.clear();
         usernameField.sendKeys(username);
 
-        waits.waitForElementToBeClickableAndClick(passwordField);
+        waits.waitForElementToBeClickable(passwordField);
         passwordField.clear();
         passwordField.sendKeys(password);
     }
