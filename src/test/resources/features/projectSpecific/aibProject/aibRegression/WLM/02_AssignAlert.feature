@@ -30,6 +30,7 @@ Feature: WLM - 002 - Alert - Admin can see: "Assign", "Disprove", "Match" and "R
     When I click on Audit button on Alert Details Page
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
     And I store all entries from Audit Logs tab on AML Alert Details Page
+    And I select the first not locked alert on All Alerts Page
     Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
       | field        | value       |
       | Action       | Assign      |
