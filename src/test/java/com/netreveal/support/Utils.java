@@ -34,7 +34,6 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
@@ -137,49 +136,10 @@ public class Utils extends BasePage<Utils> {
         return "//*[contains(normalize-space(text())," + concat + ")]";
     }
 
-    private static final Map<String, By> FILTER_LOCATOR_CACHE = new ConcurrentHashMap<>();
-
     public String getCurrentDateFormatted(String pattern) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Calendar c = Calendar.getInstance();
         return simpleDateFormat.format(c.getTime());
-    }
-
-    private WebElement resolveFilterField(String columnTitle) {
-        By base = FILTER_LOCATOR_CACHE.computeIfAbsent(
-                columnTitle,
-                t -> By.xpath(
-                        "//tr[contains(@class,'filterRow')]//input[@title="
-                                + xpathLiteral(t)
-                                + "] | "
-                                + "//tr[contains(@class,'filterRow')]//select[@title="
-                                + xpathLiteral(t)
-                                + "]"
-                )
-        );
-
-        List<WebElement> candidates = driver.findElements(base);
-        for (WebElement c : candidates) {
-            if (c.isDisplayed()) {
-                return c;
-            }
-        }
-
-        By comboInput = By.xpath(
-                "//tr[contains(@class,'filterRow')]//span[contains(@class,'ui-combobox')]//input[@title="
-                        + xpathLiteral(columnTitle)
-                        + "]"
-        );
-        try {
-            WebElement combo = driver.findElement(comboInput);
-            if (combo.isDisplayed()) {
-                return combo;
-            }
-        } catch (NoSuchElementException ignored) {
-            // ignored
-        }
-
-        return null;
     }
 
     public File takeScreenshotAndReturnFile() {
@@ -711,37 +671,61 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void filterResultsByColumnAndValue(String columnTitle, String rawValue) {
+    public void filterResultsByColumnAndValue(String columnName, String filterValue) {
         waitForTableProcessingToFinish();
-        String value = rawValue == null ? "" : rawValue.trim();
+        WebDriverWait wait = new WebDriverWait(driver, 5);
 
-        WebElement field = resolveFilterField(columnTitle);
-        if (field == null) {
-            throw new NoSuchElementException("Filter control not found for column: " + columnTitle);
+        List<WebElement> inputs = driver.findElements(By.xpath("//input[@title='" + columnName + "' and not(ancestor::span[contains(@class,'ui-combobox')])]"));
+        WebElement filter = null;
+        for (WebElement input : inputs) {
+            if (input.isDisplayed()) {
+                filter = input;
+                break;
+            }
         }
 
-        String tag = field.getTagName().toLowerCase(Locale.ROOT);
-
-        if ("select".equals(tag) && field.isDisplayed()) {
-            // Native select
-            if (value.isEmpty()) {
-                new Select(field).selectByVisibleText(""); // reset
-            } else {
-                new Select(field).selectByVisibleText(value);
+        if (filter == null) {
+            List<WebElement> comboInputs = driver.findElements(By.xpath("//span[contains(@class,'ui-combobox')]//input[@title='" + columnName + "']"));
+            for (WebElement comboInput : comboInputs) {
+                if (comboInput.isDisplayed()) {
+                    filter = comboInput;
+                    break;
+                }
             }
+        }
+
+        if (filter == null) {
+            List<WebElement> selects = driver.findElements(By.xpath("//select[@title='" + columnName + "']"));
+            for (WebElement select : selects) {
+                if (select.isDisplayed()) {
+                    new Select(select).selectByVisibleText(filterValue);
+                    waitForTableProcessingToFinish();
+                    return;
+                } else {
+                    ((JavascriptExecutor) driver).executeScript(
+                            "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                            select, filterValue
+                    );
+                    waitForTableProcessingToFinish();
+                    return;
+                }
+            }
+        }
+
+        if (filter != null) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filter);
+            filter.click();
+            filter.clear();
+            String trimmedValue = filterValue == null ? "" : filterValue.trim();
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('input', { bubbles: true })); arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                    filter, trimmedValue
+            );
+            filter.sendKeys(Keys.ENTER);
+            waitForTableProcessingToFinish();
         } else {
-            // Text / combobox input
-            field.click();
-            field.sendKeys(Keys.chord(Keys.CONTROL, "a"));
-            field.sendKeys(Keys.DELETE);
-            if (!value.isEmpty()) {
-                field.sendKeys(value);
-                field.sendKeys(Keys.ENTER);
-            } else {
-                field.sendKeys(Keys.ENTER); // trigger empty filter
-            }
+            throw new NoSuchElementException("No filter input/select found for column: " + columnName);
         }
-        waitForTableProcessingToFinish();
     }
 
     public void clearFilterByColumn(String columnName) {
