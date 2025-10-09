@@ -13,7 +13,7 @@ Feature: SSSMP1VUIO-2009 - Creation and Publishing of Watchlist Config Snapshot
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Import the Internal BIC Codes List
+  Scenario: Creation and Publishing of Watchlist Config Snapshot
 
     When I log into NetReveal as "admin"
     And I am on Main Menu
