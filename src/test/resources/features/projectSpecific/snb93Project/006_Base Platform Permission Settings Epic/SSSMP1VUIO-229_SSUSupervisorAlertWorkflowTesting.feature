@@ -33,7 +33,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                                   | DROPDOWN FIELD NAME |
       | SSU Investigator Group                  | GROUP_ID            |
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
@@ -65,7 +65,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                                   | DROPDOWN FIELD NAME |
       | SSU Investigator Group                  | GROUP_ID            |
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     #Request Information
@@ -74,7 +74,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                     | DROPDOWN FIELD NAME              |
       | Query Team Group          | GROUP_ID                         |
-    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -113,7 +113,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                                   | DROPDOWN FIELD NAME |
       | SSU Investigator Group                  | GROUP_ID            |
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     #Request Information
@@ -122,7 +122,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                     | DROPDOWN FIELD NAME              |
       | Query Team Group          | GROUP_ID                         |
-    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -137,7 +137,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                                      | DROPDOWN FIELD NAME              |
       | SSU Investigator Group                     | GROUP_ID                         |
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "SSU Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     #Login as Payment Ops Supervisor
     Then I am logging out
@@ -176,7 +176,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
         #MAKING REQUEST RELEASE ACTION ON ALERT
@@ -196,7 +196,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I select key action type: "Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "SSU Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     Then I assert that Alert status is "Under Investigation"
 
@@ -226,7 +226,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
         #MAKING REQUEST RELEASE ACTION ON ALERT
@@ -272,7 +272,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
     #MAKING REQUEST REJECT ACTION ON ALERT
@@ -325,7 +325,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
     #MAKING REQUEST RELEASE ACTION ON ALERT
