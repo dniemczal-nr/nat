@@ -8,14 +8,14 @@
 @snb_apps_93_2.0.0
 @snb_apps_93_004
 
-Feature: SSSMP1VUIO-2009
+Feature: SSSMP1VUIO-2009 - Creation and Publishing of Watchlist Config Snapshot
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Import the Internal BIC Codes List
+  Scenario: Import the Internal BIC Codes List
 
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Model Repository"
     And I click button with label: "Create Snapshot"
@@ -24,13 +24,10 @@ Feature: SSSMP1VUIO-2009
     And I enter value: "NATTestDescription1" to text field with Id: "SYSWLMAP_Create_SnapshotPopUp__SYSWLMAP_NewModelDesc"
     And I click button with label: "Create"
     Then I assert that I can see any element with the following texts
-      | remembered          |
+      | REMEMBERED          |
       | NATTestDescription1 |
     When I click button with label: "popup_SYSWLMAP_ProcessingGroupsrow0__SYSWLMAP_Model_Publish__SYSWLMAP_PublishModel"
     And I select last value from dropdown list name: "MODEL_ID" in the popup with id: "screenPopupContainer"
     And I click button with label: "Publish"
-
-    Examples:
-
-      | user  |
-      | admin |
+    And I wait here for: "25" seconds
+    Then I assert that word "REMEMBERED" is in the same row as "Currently in Use"

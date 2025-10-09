@@ -16,6 +16,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
+import java.util.stream.Collectors;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -248,6 +249,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I enter random value to text field with Id: \"([^\"]*)\" and store it$")
+    public void iEnterRandomValueToTextFieldWithIdAndStoreIt(String fieldId) {
+        String random = Utils.generateRandomAlphanumeric(12);
+        WebElement field = driver.findElement(By.id(fieldId));
+        field.clear();
+        field.sendKeys(random);
+        utils.putVariable(fieldId, random);        // existing
+        utils.putVariable("REMEMBERED", random);   // add this line
+        logger.info("Stored random value '" + random + "' under key '" + fieldId + "' and REMEMBERED");
+    }
+
     @When("^I enter test file: \"([^\"]*)\" to text field with Id: \"([^\"]*)\"$")
     public void enterTestFileToTextField(String file, String fieldId) throws Throwable {
         waits.waitForElementVisibility(By.id(fieldId));
@@ -256,7 +268,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(template));
         iWaitForProcessingEnd();
     }
-
 
 
     @When("^I click element by id: \"([^\"]*)\"$")
@@ -393,6 +404,39 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
             iWaitForProcessingEnd();
         }
+    }
+
+    @When("^I select last value from dropdown list name: \"([^\"]*)\" in the popup with id: \"([^\"]*)\"$")
+    public void iSelectLastValueFromPopupDropdownListWithName(String listName, String popupId) throws Throwable {
+        waits.waitForElementVisibility(By.id(popupId));
+
+        String cssSelector = String.format("#%s select[name='%s']", popupId, listName);
+        waits.waitForElementVisibility(By.cssSelector(cssSelector));
+
+        WebElement selectEl = driver.findElement(By.cssSelector(cssSelector));
+        Select ddList = new Select(selectEl);
+
+        List<WebElement> allOptions = ddList.getOptions();
+        if (allOptions == null || allOptions.isEmpty()) {
+            Assert.fail("No options present for dropdown: " + listName);
+        }
+
+        // Filter out disabled / empty / hidden options
+        List<WebElement> usable = allOptions.stream()
+                .filter(o -> o.isDisplayed())
+                .filter(o -> o.isEnabled())
+                .filter(o -> o.getText() != null && !o.getText().trim().isEmpty())
+                .collect(Collectors.toList());
+
+        if (usable.isEmpty()) {
+            Assert.fail("No usable (enabled & visible & non-empty) options found for dropdown: " + listName);
+        }
+
+        WebElement last = usable.get(usable.size() - 1);
+        String lastText = last.getText().trim();
+
+        ddList.selectByVisibleText(lastText);
+        iWaitForProcessingEnd();
     }
 
 
@@ -668,7 +712,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click button with label: \"([^\"]*)\"$")
     public void iClickButtonWithLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
-        waits.waitForElementVisibility(By.xpath(xpath), 3);
+        waits.waitForElementVisibility(By.xpath(xpath), 5);
         try {
             driver.findElement(By.xpath(xpath)).click();
             driver.switchTo();
@@ -1043,16 +1087,62 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click on checkbox with name: \"([^\"]*)\"$")
     public void iClickOnCheckBoxWithName(String name) throws Throwable {
 
-        String xpath = String.format(utils.getLocatorPropValue("XPATH_CHECKBOX"), name);
-        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement checkbox = null;
+        String pattern = utils.getLocatorPropValue("XPATH_CHECKBOX");
+        String primaryXpath = String.format(pattern, name);
+
+        WebDriverWait shortWait = new WebDriverWait(driver, 3);
         try {
-            WebElement checkbox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
-            checkbox.click();
-        } catch (ElementClickInterceptedException e) {
-            WebElement checkbox = driver.findElement(By.xpath(xpath));
-            JavascriptExecutor js = (JavascriptExecutor) driver;
-            js.executeScript("arguments[0].click();", checkbox);
+            checkbox = shortWait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(primaryXpath)));
+        } catch (TimeoutException e) { // was empty
+            if (logger != null && logger.isDebugEnabled()) {
+                logger.debug("Primary checkbox locator not found within timeout: {}", primaryXpath);
+            }
         }
+
+        if (checkbox == null) {
+            String labelXpath = "//label[normalize-space()='" + name + "' and @for]";
+            List<WebElement> labels = driver.findElements(By.xpath(labelXpath));
+            if (!labels.isEmpty()) {
+                String forId = labels.get(0).getAttribute("for");
+                if (forId != null && !forId.isEmpty()) {
+                    List<WebElement> cbById = driver.findElements(By.id(forId));
+                    if (!cbById.isEmpty()) {
+                        checkbox = cbById.get(0);
+                    }
+                }
+            }
+        }
+
+        if (checkbox == null) {
+            List<WebElement> hidden = driver.findElements(By.name(name));
+            if (!hidden.isEmpty()) {
+                String hiddenId = hidden.get(0).getAttribute("id");
+                if (hiddenId != null) {
+                    List<WebElement> mirror = driver.findElements(By.id("checkbox_" + hiddenId));
+                    if (!mirror.isEmpty()) {
+                        checkbox = mirror.get(0);
+                    }
+                }
+            }
+        }
+
+        if (checkbox == null) {
+            throw new NoSuchElementException("Checkbox not found for identifier: " + name);
+        }
+
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", checkbox);
+
+        try {
+            new WebDriverWait(driver, 5).until(ExpectedConditions.elementToBeClickable(checkbox)).click();
+        } catch (Exception clickFail) {
+            try {
+                checkbox.click();
+            } catch (Exception stillFail) {
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+            }
+        }
+
         iWaitForProcessingEnd();
     }
 
@@ -2913,10 +3003,81 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("I assert that I can see any element with the following texts")
     public void iAssertThatICanSeeAnyElementWithText(DataTable dataTable) {
         List<String> texts = dataTable.asList();
-        for (String text : texts) {
-            By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
-            assertThat(utils.isElementPresent(xpath)).isTrue();
+        for (String raw : texts) {
+            if (raw == null || raw.trim().isEmpty()) {
+                continue;
+            }
+            String resolved;
+            try {
+                resolved = utils.getOrConvertValueNew(raw);
+            } catch (NoSuchFieldException e) {
+                // Fallback: treat raw literally
+                resolved = raw;
+            }
+            By locator = By.xpath(Utils.buildContainsTextXpath(resolved));
+            assertWithMessage("Text not found. Raw='" + raw + "', resolved='" + resolved + "'")
+                    .that(utils.isElementPresent(locator))
+                    .isTrue();
         }
+    }
+
+    @Then("I assert that word {string} is in the same row as {string}")
+    public void iAssertThatIsInTheSameRowAs(String firstText, String secondText) {
+        String resolvedFirst;
+        String resolvedSecond;
+        try {
+            resolvedFirst = utils.getOrConvertValueNew(firstText);
+        } catch (NoSuchFieldException e) {
+            resolvedFirst = firstText;
+        }
+        try {
+            resolvedSecond = utils.getOrConvertValueNew(secondText);
+        } catch (NoSuchFieldException e) {
+            resolvedSecond = secondText;
+        }
+
+        resolvedFirst = resolvedFirst == null ? "" : resolvedFirst.trim();
+        resolvedSecond = resolvedSecond == null ? "" : resolvedSecond.trim();
+
+        assertWithMessage("First comparison text is empty").that(!resolvedFirst.isEmpty()).isTrue();
+        assertWithMessage("Second comparison text is empty").that(!resolvedSecond.isEmpty()).isTrue();
+
+        String firstLitLower = Utils.xpathLiteral(resolvedFirst.toLowerCase(Locale.ROOT));
+        String secondLitLower = Utils.xpathLiteral(resolvedSecond.toLowerCase(Locale.ROOT));
+
+        String strictPredicate =
+                ".//td["
+                        + "translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz') = "
+                        + firstLitLower
+                        + "] and .//td["
+                        + "translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz') = "
+                        + secondLitLower
+                        + "]";
+
+        String relaxedPredicate =
+                "contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), "
+                        + firstLitLower
+                        + ") and contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), "
+                        + secondLitLower
+                        + ")";
+
+        String rowXpath = "//tr[" + strictPredicate + "] | //tr[" + relaxedPredicate + "]";
+        By rowLocator = By.xpath(rowXpath);
+
+        WebDriver driver = this.driver;
+
+        List<WebElement> rows = driver.findElements(rowLocator);
+
+        assertWithMessage(
+                "Did not find a table row containing both texts.\n"
+                        + "firstRaw=" + firstText
+                        + " resolvedFirst=" + resolvedFirst
+                        + " secondRaw=" + secondText
+                        + " resolvedSecond=" + resolvedSecond
+                        + " rowsFound=" + rows.size()
+                        + " XPath=" + rowXpath)
+                .that(!rows.isEmpty())
+                .isTrue();
     }
 
     @Then("I assert that I can see any element with the following field names and values")

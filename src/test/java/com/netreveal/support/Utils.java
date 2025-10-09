@@ -1181,4 +1181,29 @@ public class Utils extends BasePage<Utils> {
         }
         return sb.toString();
     }
+
+    public static String xpathLiteral(String value) {
+        if (value == null) {
+            return "''";
+        }
+        if (!value.contains("'")) {
+            // Safe to wrap in single quotes
+            return "'" + value + "'";
+        }
+        if (!value.contains("\"")) {
+            // Safe to wrap in double quotes
+            return "\"" + value + "\"";
+        }
+        // Contains both single and double quotes: split on double quotes and concat pieces
+        String[] parts = value.split("\"", -1); // keep trailing empty part if any
+        StringBuilder sb = new StringBuilder("concat(");
+        for (int i = 0; i < parts.length; i++) {
+            if (i > 0) {
+                sb.append(", '\"', ");
+            }
+            sb.append("'").append(parts[i]).append("'");
+        }
+        sb.append(")");
+        return sb.toString();
+    }
 }
