@@ -396,7 +396,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I clear filtering in \"(.*)\" column$")
-    public void iFilterResultsByColumnWithValue(String columnName) {
+    public void iClearResultsByColumnWithValue(String columnName) {
         Utils utils = new Utils();
         utils.clearFilterByColumn(columnName);
     }

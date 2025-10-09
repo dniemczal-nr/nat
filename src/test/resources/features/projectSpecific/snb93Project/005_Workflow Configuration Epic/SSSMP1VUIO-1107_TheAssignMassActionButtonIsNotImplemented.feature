@@ -19,12 +19,17 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
+      | field     | value      |
+      | Date From | 01/05/2009 |
 #    And I wait for end of the processing
-    And I filter results by "Type/Sub-Type" column with "Compliance" value
-    And I filter results by "Realtime Message ID" column with "BEAST_DM_COMPL_1" value
-    And I filter results by "Status" column with "New" value
+    And I filter results by following criteria
+      | column              | value            |
+      | Type/Sub-Type       | Compliance       |
+      | Realtime Message ID | BEAST_DM_COMPL_1 |
+      | Status              | New              |
+#    And I filter results by "Type/Sub-Type" column with "Compliance" value
+#    And I filter results by "Realtime Message ID" column with "BEAST_DM_COMPL_1" value
+#    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -53,9 +58,11 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
 #      | field           | value      |
 #      | Date From       | 01/05/2009 |
 #    And I wait for end of the processing
-    And I filter results by "Type/Sub-Type" column with "Compliance" value
-    And I filter results by "Realtime Message ID" column with "BEAST_DM_COMPL_1" value
-    And I filter results by "Status" column with "New" value
+    And I filter results by following criteria
+      | column              | value            |
+      | Type/Sub-Type       | Compliance       |
+      | Realtime Message ID | BEAST_DM_COMPL_1 |
+      | Status              | New              |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -84,11 +91,15 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
+      | field     | value      |
+      | Date From | 01/05/2009 |
 #    And I wait for end of the processing
-    And I filter results by "Type/Sub-Type" column with "<domain>" value
-    And I filter results by "Status" column with "New" value
+    And I filter results by following criteria
+      | column        | value    |
+      | Type/Sub-Type | <domain> |
+      | Status        | New      |
+#    And I filter results by "Type/Sub-Type" column with "<domain>" value
+#    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I search and select for "System User" user in "<Group1>" group on the Search EIM User Page
@@ -114,8 +125,12 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
 #      | field           | value      |
 #      | Date From       | 01/05/2009 |
 #    And I wait for end of the processing
-    And I filter results by "Type/Sub-Type" column with "<domain>" value
-    And I filter results by "Status" column with "New" value
+    And I filter results by following criteria
+      | column        | value    |
+      | Type/Sub-Type | <domain> |
+      | Status        | New      |
+#    And I filter results by "Type/Sub-Type" column with "<domain>" value
+#    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I search and select for "System User" user in "<Group1>" group on the Search EIM User Page
@@ -177,8 +192,12 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
-    And I filter results by "Status" column with "<Status>" value
-    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+    And I filter results by following criteria
+      | column              | value           |
+      | Realtime Message ID | <RealtimeMsgID> |
+      | Status              | <Status>        |
+#    And I filter results by "Status" column with "<Status>" value
+#    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
 #    And I wait here for: "5" seconds
     And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
       | <Status> |
@@ -201,8 +220,12 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "<domain>" value
-    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+    And I filter results by following criteria
+      | column              | value           |
+      | Type/Sub-Type       | <domain>        |
+      | Realtime Message ID | <RealtimeMsgID> |
+#    And I filter results by "Type/Sub-Type" column with "<domain>" value
+#    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
     And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
       | <domain> |
       | <domain> |
@@ -258,8 +281,12 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | Date From       | 01/05/2009          |
       | Active/Inactive | Active              |
       | Status          | Under Investigation |
-    And I filter results by "Type/Sub-Type" column with "<domain>" value
-    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+    And I filter results by following criteria
+      | column              | value           |
+      | Type/Sub-Type       | <domain>        |
+      | Realtime Message ID | <RealtimeMsgID> |
+#    And I filter results by "Type/Sub-Type" column with "<domain>" value
+#    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
     And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
       | <domain> |
       | <domain> |
@@ -310,8 +337,12 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
-    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
-    And I filter results by "Status" column with "<Status>" value
+    And I filter results by following criteria
+      | column              | value           |
+      | Realtime Message ID | <RealtimeMsgID> |
+      | Status              | <Status>        |
+#    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+#    And I filter results by "Status" column with "<Status>" value
     And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
       | <Status> |
     And I click button with label: "Assign"
@@ -326,8 +357,12 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
-    And I filter results by "Status" column with "<Status>" value
-    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+    And I filter results by following criteria
+      | column              | value           |
+      | Realtime Message ID | <RealtimeMsgID> |
+      | Status              | <Status>        |
+#    And I filter results by "Status" column with "<Status>" value
+#    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
     And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
       | <Status> |
     And I click button with label: "Assign"
@@ -363,9 +398,14 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am providing and submitting a search criteria on My Alerts:
       | field     | value      |
       | Date From | 01/05/2009 |
-    And I filter results by "Status" column with "<Status>" value
-    And I filter results by "Type/Sub-Type" column with "<domain>" value
-    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+    And I filter results by following criteria
+      | column              | value           |
+      | Type/Sub-Type       | <domain>        |
+      | Status              | <Status>        |
+      | Realtime Message ID | <RealtimeMsgID> |
+#    And I filter results by "Status" column with "<Status>" value
+#    And I filter results by "Type/Sub-Type" column with "<domain>" value
+#    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
     And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
       | <domain> |
       | <domain> |
