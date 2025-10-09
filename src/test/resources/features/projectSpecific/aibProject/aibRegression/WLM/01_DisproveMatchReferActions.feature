@@ -20,6 +20,7 @@ Feature: WLM - 001 - Alert - WLM Investigator can see: "Disprove", "Match" and "
       | Type/Sub-Type   | WLM        |
       | Status          | New        |
     And I select the first not locked alert on All Alerts Page
+    Then I wait here for: "3" seconds
     Then I assert that Key Action "Disprove" is present on Alert Details Page
     And I assert that Key Action "Match" is present on Alert Details Page
     And I assert that Key Action "Refer" is present on Alert Details Page
