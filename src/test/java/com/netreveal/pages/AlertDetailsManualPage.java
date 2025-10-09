@@ -796,7 +796,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id, 'False')]")
     private WebElement falseCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,'udit')]")
+    @FindBy(xpath = "//a[contains(@id,'AuditLog') and @type='button' and contains(@title,'Audit Log')]/span")
     private WebElement auditButton;
 
     @FindBy(xpath = "//td[contains(@class,'ACTION_RESOURCE_KEY')][1]")
@@ -1011,7 +1011,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectUserFromUserSearchResults(String username) {
-        waits.waitForElementToBeClickableAndClick(userNameInput);
+        waits.waitForElementToBeClickable(userNameInput);
         userNameInput.sendKeys(username);
         waits.waitForElementToBeClickableAndClick(searchButton);
         searchButton.click();
@@ -2754,6 +2754,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickAuditButton() {
         waits.waitForElementToBeClickableAndClick(auditButton);
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     public boolean goToNextPageIfExists() {
