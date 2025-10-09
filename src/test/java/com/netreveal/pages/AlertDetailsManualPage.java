@@ -1620,6 +1620,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isActionButtonPresented(String actionName) {
+        waits.waitForProcessingToFinish(processingTable);
         String actionButtonXpath = "//div[contains(@id, 'eyAction')]//a[contains(@type,'button')]//"
                 + "span[contains(text(),'" + actionName + "')]";
         By actionButton = By.xpath(actionButtonXpath);
