@@ -83,10 +83,7 @@ public class Waits extends BasePage<Waits> {
 
     public void waitForElementToBeClickableAndClick(WebElement locator) {
         WebDriverWait wait = new WebDriverWait(driver, 30);
-        try {
-            wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".loader, .overlay")));
-        } catch (TimeoutException | NoSuchElementException e) {
-        }
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".loader, .overlay")));
         wait.until(ExpectedConditions.elementToBeClickable(locator));
         locator.click();
     }
