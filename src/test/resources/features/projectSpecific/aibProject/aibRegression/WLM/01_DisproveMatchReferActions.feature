@@ -15,7 +15,7 @@ Feature: WLM - 001 - Alert - WLM Investigator can see: "Disprove", "Match" and "
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
-      | Date From       | 08/10/2022 |
+      | Date From       | 10/05/2025 |
       | Active/Inactive | Active     |
       | Type/Sub-Type   | WLM        |
       | Status          | New        |

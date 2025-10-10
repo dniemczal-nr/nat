@@ -2777,10 +2777,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 Map<String, String> map = new HashMap<>();
 
                 map.put("Action", driver.findElement(By.xpath(
-                        "(//td[contains(@class, 'WLM_actionDescription')])[" + i + "]")).getText());
+                        "(//td[contains(@class, 'ACTION_RESOURCE')])[" + i + "]")).getText());
 
                 String comment = driver.findElement(By.xpath(
-                        "(//td[contains(@class, 'WLM_comment')])[" + i + "]")).getText();
+                        "(//td[contains(@class, 'COMMENT')])[" + i + "]")).getText();
                 int idx = comment.toLowerCase().indexOf("comment:") + 8;
                 comment = comment.toLowerCase()
                         .contains("comment:") ? comment.substring(idx).trim().toLowerCase() : comment;
@@ -2789,13 +2789,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 map.put("Comment", comment);
 
                 map.put("Performed By", driver.findElement(By.xpath(
-                        "(//td[contains(@class, 'WLM_performedBy')])[" + i + "]")).getText());
+                        "(//td[contains(@class, 'PERFORMED')])[" + i + "]")).getText());
 
                 map.put("Reason", driver.findElement(By.xpath(
-                        "(//td[contains(@class, 'WLM_reason')])[" + i + "]")).getText());
+                        "(//td[contains(@class, 'REASON')])[" + i + "]")).getText());
 
-                map.put("Status", driver.findElement(By.xpath(
-                        "(//td[contains(@class, 'WLM_StatusName')])[" + i + "]")).getText());
+                map.put("From Status", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'FROM_STATUS')])[" + i + "]")).getText());
+
+                map.put("To Status", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'TO_STATUS')])[" + i + "]")).getText());
 
                 listOfMaps.add(map);
             }

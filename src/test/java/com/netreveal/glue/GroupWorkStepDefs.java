@@ -484,6 +484,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.chooseCheckbox(checkbox);
+        alertDetailsManualPage.chooseActionOnSave("stay on this alert");
         alertDetailsManualPage.clickSave();
     }
 

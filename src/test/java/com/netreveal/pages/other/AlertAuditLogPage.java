@@ -106,7 +106,7 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         waits.waitForElementToBeClickableAndClick(dateFrom);
         try {
             String twoMinutesBeforeDate = utils.getDateWithMinutesChanged(sdf.format(today),
-                    "dd/MM/yyyy, HH:mm:ss", -2);
+                    "dd/MM/yyyy, HH:mm:ss", -62);
             dateFrom.clear();
             dateFrom.sendKeys(twoMinutesBeforeDate);
             doneButton.click();

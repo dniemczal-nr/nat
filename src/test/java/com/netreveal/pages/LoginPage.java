@@ -81,7 +81,7 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     private boolean wasLoginSuccessful() {
-        return !utils.isElementPresent(By.xpath("//div[contains(@title,'Menu')]"));
+        return utils.isElementPresent(By.xpath("//div[contains(@title,'Menu')]"));
     }
 
     public void loginToNetRevealISP(String username, int tries) {
