@@ -1,7 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@RebuildEuListIndexes" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @PsBackground
-@SNBV8_workflowactions
 @SNBV8_ImportEuList
 
 Feature: Watchlist Manager Standard List Import

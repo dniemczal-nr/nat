@@ -1,7 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@ReloadServicesConfiguration" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @PsBackground
-@SNBV8_workflowactions
 @ReloadServicesConfiguration
 
 Feature: Reload Services Configuration in Services Manager
