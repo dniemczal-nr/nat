@@ -12,14 +12,12 @@ Feature: SNBV8-903 - Validating All Matches on Alert Details screen for All User
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Generic"
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_EIM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_EIM_AlertsSearchResults_interactiveListTable_4"
+    And I change search view to "Generic" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts Generic View:
+      | field           | value         |
+      | Date From       | 01/05/2025    |
     And I select the first not locked alert on All Alerts Page
-    And I select all checkboxes in All Matches tab on Alert Details Page
-    And I click element by id: "popup_WLM_AlertKeyInformation_ScoreDetails_EimInt_v47row0__WLM_IndividualScore_v47__WLM_SoreInividualMatchPopup_EimInt_v47"
+    And I click on popup icon in column: "Individual Score" for row: "1" in section "Individual Score Details for Watchlist Entry ID"
     Then I see value: "Score Of Individual Match Data" in field: "ui-dialog-title"
 
     Examples:

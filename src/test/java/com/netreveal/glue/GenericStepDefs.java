@@ -2684,7 +2684,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
         assertThat(utils.isElementPresent(xpath)).isTrue();
     }
-    
+
+    @Then("^I click on popup icon in column: \"(.*)\" for row: \"(.*)\" in section \"(.*)\"$")
+    public void iClickOnPopupIconInColumnForRowInSection(String columnName, int rowNo, String sectionName) {
+        clickPopupIconInColumnForRowInSection(sectionName, columnName, rowNo);
+    }
+
     public void clickPopupIconInColumnForRowInSection(String sectionName, String columnName, int rowNo) {
         WebElement section = utils.getSectionByName(sectionName);
         if (section == null) {
@@ -2710,11 +2715,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement cell = row.findElement(By.xpath("./td[" + (columnIndex + 1) + "]"));
         WebElement popupIcon = cell.findElement(By.xpath(".//a[img[contains(@class,'ab-image') and @alt='" + columnName + "']]"));
         popupIcon.click();
-    }
-
-    @Then("^I click on popup icon in column: \"([^\"]+)\" for row: \"(\\d+)\" in section \"([^\"]+)\"$")
-    public void iClickOnPopupIconInColumnForRowInSection(String columnName, int rowNo, String sectionName) {
-        clickPopupIconInColumnForRowInSection(sectionName, columnName, rowNo);
     }
 
 }
