@@ -51,6 +51,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | <Group> | GROUP_ID            |
     And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
     And I assert that Alert status is "<Status>"
+    Then I am logging out
 
     Examples:
       | Alerts | Domain | Action          | Status            | Group                | DataSource |
@@ -96,6 +97,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
     And I assert that Alert status is "<Status>"
+    Then I am logging out
 
     Examples:
       | Alerts | Domain | Action              | Status                | Group            | DataSource  |
@@ -131,6 +133,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | AML Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
+    Then I am logging out
 
     Examples:
       | DataSource |
@@ -181,6 +184,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
+    Then I am logging out
 
     Examples:
       | Alerts | Domain | DataSource  |
@@ -275,6 +279,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Information" is not present on Alert Details Page
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
     And I assert that Key Action "Request Release" is not present on Alert Details Page
+    Then I am logging out
 
     Examples:
       | DataSource |
@@ -303,16 +308,17 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
 #    And I wait here for: "5" seconds
-#    #execute Reject action
-#    And I hove over Key Actions button
-#    And I select key action type: "Reject"
-#    And I select value: "Others" from dropdown list with name: "REASON_CODE"
-#    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
-#    And I click radio button with label: "Stay on this alert"
-#    And I click button with label: "Save"
-#    And I wait here for: "5" seconds
-#    And I click button with label: "Confirm"
-#    And I assert that Alert status is "Rejected"
+    #execute Reject action
+    And I hove over Key Actions button
+    And I select key action type: "Reject"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I click radio button with label: "Stay on this alert"
+    And I click button with label: "Save"
+    And I wait here for: "5" seconds
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Rejected"
+    Then I am logging out
 
 
     Examples:
@@ -368,6 +374,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "<FinalStatus>"
+    Then I am logging out
 
 
     Examples:
