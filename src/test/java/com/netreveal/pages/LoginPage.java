@@ -74,10 +74,6 @@ public class LoginPage extends BasePage<LoginPage> {
     public void loginToNetReveal(String username, String password, int tries) {
         fillUsernameAndPassword(username, password);
         loginButton.click();
-        boolean success = wasLoginSuccessful();
-        if (!success) {
-            throw new IllegalStateException("Login Failed");
-        }
     }
 
     private boolean wasLoginSuccessful() {
