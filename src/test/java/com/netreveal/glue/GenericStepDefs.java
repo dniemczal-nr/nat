@@ -1312,6 +1312,37 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(actualValue).contains(utils.getOrConvertValue(expectedValue));
     }
 
+    @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in table id: \"([^\"]*)\"$")
+    public void iSeeValueInColumnInTable(String expectedValue, String headerName, String tableId) throws Throwable {
+        WebElement table = driver.findElement(By.id(tableId));
+        waits.waitForElementVisibility(table);
+
+        // Find header index (1-based)
+        List<WebElement> headers = table.findElements(By.xpath(".//th"));
+        int columnIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            if (headers.get(i).getText().trim().equals(headerName.trim())) {
+                columnIndex = i + 1;
+                break;
+            }
+        }
+        if (columnIndex == -1) {
+            throw new AssertionError("Header not found: " + headerName);
+        }
+        // Find all cells in that column
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]"));
+        boolean found = false;
+        for (WebElement row : rows) {
+            WebElement cell = row.findElement(By.xpath("./td[" + columnIndex + "]"));
+            String actualValue = cell.getText();
+            if (actualValue != null && actualValue.contains(utils.getOrConvertValue(expectedValue))) {
+                found = true;
+                break;
+            }
+        }
+        assertTrue("Value '" + expectedValue + "' not found in column '" + headerName + "' of table: " + tableId, found);
+    }
+
     @Then("^I do not see any value in section id: \"([^\"]*)\"$")
     public void iDoNotSeeValueInSectionId(String sectionName) throws Throwable {
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
