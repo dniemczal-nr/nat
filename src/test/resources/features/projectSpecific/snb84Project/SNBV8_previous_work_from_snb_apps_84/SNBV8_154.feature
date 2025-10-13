@@ -78,7 +78,7 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
       | admin | SNBV8-154_CUSTOMER_03.txt |
       | admin | SNBV8-154_CUSTOMER_04.txt |
 
-  @SNBV8_154c
+    @SNBV8_154c
   Scenario Outline: Alert distribution - Alert Rollup - Two Alert One Match - WC Applicable, SSU - WC Applicable, SAMA
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -97,6 +97,6 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
     Then I see value: "<Watchlist2>" in column: "Watchlist" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
 
     Examples:
-      | user  | Customer_CIF        | Watchlist1                    | Watchlist2         |
-      | admin | SKT_CUST_ID_154_003 | WC APPLICABLE SANCTIONS GROUP | SAMA Internal List |
-      | admin | SKT_CUST_ID_154_004 | WC APPLICABLE SANCTIONS GROUP | SSU Internal List  |
+      | user  | Customer_CIF        | Watchlist1         | Watchlist2                    |
+      | admin | SKT_CUST_ID_154_003 | SAMA Internal List | WC APPLICABLE SANCTIONS GROUP |
+      | admin | SKT_CUST_ID_154_004 | SSU Internal List  | WC APPLICABLE SANCTIONS GROUP |
