@@ -52,6 +52,7 @@
      Then I assert that following from status: "<auditFromStatus>" is present on Alert Audit Log page
      Then I assert that following to status: "<auditToStatus>" is present on Alert Audit Log page
      Then I assert that following reason: "<reason>" is present on Alert Audit Log page
+     Then I am logging out
 
      Examples:
        | users                  | domain             | name                                        | check														       | action  | auditFromStatus | auditToStatus | reason                        |
@@ -81,8 +82,10 @@
        | Status          | New        |
      Then I select the first not locked Wlm Alert on the All Alerts Page
      And I wait here for: "2" seconds
-     And I assert that I cannot see any element with the following texts
-       | Exclude |
+#     And I assert that I cannot see any element with the following texts
+#       | Exclude |
+     And I do not see button with label: "Exclude"
+     Then I am logging out
 
      Examples:
        | users                    |

@@ -47,6 +47,7 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
     And I assert that following domain: "<Domain1>" is present on Alert Audit Log page
     And I click element by id: "WLM_AddEmail_EimInttab"
     And I assert that I can see the element in email preview "From: System UserTo:"
+    Then I am logging out
 
 
     Examples:
@@ -97,6 +98,7 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
     And I assert that following domain: "<Domain1>" is present on Alert Audit Log page
     And I click element by id: "WLM_AddEmail_EimInttab"
     And I assert that I can see the element in email preview "From: System UserTo:"
+    Then I am logging out
 
 
     Examples:
