@@ -24,7 +24,8 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     And I select first matching Alert checkbox on Alert Details Page
     And I click element by id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47SNB_WLM_OutcomeActionFromAllMatches15"
     And I click radio button with label: "Stay on this alert"
-    And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5_spanicon"
+    And I click save in Outcome Window on Alert Details Page
+    And I click button with label: "Confirm"
     And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
     And I logout
 
@@ -42,8 +43,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     And I click button with label: "Select View"
     And I click on link with text: "Generic"
     And I click button with label: "Search"
-    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     Then I see value: "No records found" in field: "dataTables_empty"
     When I enter value: "SSU WLM" to filter field: "Type/Sub-Type"
@@ -66,8 +65,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     And I click button with label: "Select View"
     And I click on link with text: "Generic"
     And I click button with label: "Search"
-    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "SSU WLM" to filter field: "Type/Sub-Type"
     Then I see value: "No records found" in field: "dataTables_empty"
     When I enter value: "SAMA WLM" to filter field: "Type/Sub-Type"
@@ -90,8 +87,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     And I click button with label: "Select View"
     And I click on link with text: "Generic"
     And I click button with label: "Search"
-    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     Then I see value: "No records found" in field: "dataTables_empty"
     When I enter value: "Operations WLM" to filter field: "Type/Sub-Type"

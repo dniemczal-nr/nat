@@ -3,10 +3,7 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -79,7 +76,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@class,'change-view')]")
     private WebElement changeOrResetViewDropdown;
 
-    @FindBy(xpath = "//span[contains(text(), 'Reset to Default View')]")
+    @FindBy(xpath = "(//a[contains(@class,'reset') and contains(@class,'button')])[1]")
     private WebElement resetResultViewButton;
 
     @FindBy(xpath = "//a[contains(@id,'back')]/img")
@@ -939,12 +936,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void openFirstNotLockedAlert() {
-        resetResultView();
         goToNextPageIfNotLockedAlertIsNotPresent();
-        waits.waitForProcessingToFinish(processingTable);
-        utils.scrollPageDown();
-        waits.waitForProcessingToFinish(processingTable);
-        waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+        try {
+            waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", firstNotLockedAlert);
+            waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+        }
         int counter = 0;
         while (isEntityLockedNotificationPresent() && counter < 5) {
             clickBackButton();

@@ -39,5 +39,4 @@ public class AlertingSubjectsPage extends CommonNetRevealPage<AlertingSubjectsPa
             waits.waitForElementInvisibility(processingField, 5);
         }
     }
-
 }

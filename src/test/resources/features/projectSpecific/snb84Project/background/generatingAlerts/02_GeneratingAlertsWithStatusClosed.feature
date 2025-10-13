@@ -47,9 +47,13 @@ Feature: Generating alerts with status Closed
     Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
     Examples:
-      | user1            | user2          | username1            | group1                 | type     |
-      | ssuinvestigator  | ssusupervisor  | SSU Supervisor*      | SSU Supervisory Group  | SSU WLM  |
-      | samainvestigator | samasupervisor | SNB SAMA Supervisor* | SAMA Supervisory Group | SAMA WLM |
+      | user1            | user2           | username1                  | group1                       | type           |
+      | ssuinvestigator  | ssusupervisor   | SSU Supervisor*            | SSU Supervisory Group        | SSU WLM        |
+      | samainvestigator | samasupervisor  | SNB SAMA Supervisor*       | SAMA Supervisory Group       | SAMA WLM       |
+      #| ssuinvestigator  | ssusupervisor   | SSU Supervisor*            | SSU Supervisory Group        | SSU WLM        |
+      #| samainvestigator | samasupervisor  | SNB SAMA Supervisor*       | SAMA Supervisory Group       | SAMA WLM       |
+      #| ssuinvestigator  | ssusupervisor   | SSU Supervisor*            | SSU Supervisory Group        | SSU WLM        |
+      #| samainvestigator | samasupervisor  | SNB SAMA Supervisor*       | SAMA Supervisory Group       | SAMA WLM       |
 
   Scenario Outline: Prepare alert with status: Closed Requested for "<type>"
     When I log into NetReveal as "<user1>"
@@ -113,5 +117,7 @@ Feature: Generating alerts with status Closed
     Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
     Examples:
-      | user1           | user2         | user3             | user4           | username1                  | group1                       | assignedToUser2             | username2          | group2                        | username3                 | assignedToUser3           | group3                      | type           |
-      | opsinvestigator | opssupervisor | sanctinvestigator | sanctsupervisor | SNB Operations Supervisor* | Operations Supervisory Group | SNB Sanctions Investigator* | SNB Sanctions Inv* | Sanctions Investigation Group | SNB Sanctions Supervisor* | SNB Sanctions Supervisor* | Sanctions Supervisory Group | Operations WLM |
+      | user1            | user2           | user3             | user4           | username1                  | group1                       | assignedToUser2             | username2          | group2                        | username3                 | assignedToUser3           | group3                     | type           |
+      | opsinvestigator  | opssupervisor   | sanctinvestigator | sanctsupervisor | SNB Operations Supervisor* | Operations Supervisory Group | SNB Sanctions Investigator* | SNB Sanctions Inv* | Sanctions Investigation Group | SNB Sanctions Supervisor* | SNB Sanctions Supervisor* | Sanctions Supervisory Group | Operations WLM |
+      #| opsinvestigator  | opssupervisor   | sanctinvestigator | sanctsupervisor | SNB Operations Supervisor* | Operations Supervisory Group | SNB Sanctions Investigator* | SNB Sanctions Inv* | Sanctions Investigation Group | SNB Sanctions Supervisor* | SNB Sanctions Supervisor* | Sanctions Supervisory Group | Operations WLM |
+      #| opsinvestigator  | opssupervisor   | sanctinvestigator | sanctsupervisor | SNB Operations Supervisor* | Operations Supervisory Group | SNB Sanctions Investigator* | SNB Sanctions Inv* | Sanctions Investigation Group | SNB Sanctions Supervisor* | SNB Sanctions Supervisor* | Sanctions Supervisory Group | Operations WLM |
