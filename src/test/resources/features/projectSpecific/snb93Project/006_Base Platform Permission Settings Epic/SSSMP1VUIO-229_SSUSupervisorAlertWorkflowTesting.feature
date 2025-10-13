@@ -324,8 +324,8 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
-#    And I select key action type: "Assign"
-#    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I select key action type: "Assign"
+    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
