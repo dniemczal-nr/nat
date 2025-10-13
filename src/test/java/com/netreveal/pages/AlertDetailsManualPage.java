@@ -1627,6 +1627,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(actionButton);
     }
 
+    public boolean isActionButtonsCountEqualTo(int expectedCount) {
+        waits.waitForProcessingToFinish(processingTable);
+        String actionButtonXpath = "//div[contains(@id, 'eyAction')]//a[contains(@type,'button')]//"
+                + "span[contains(text(),'')]";
+        List<WebElement> elements = driver.findElements(By.xpath(actionButtonXpath));
+        int count = elements.size();
+        return count == expectedCount;
+    }
+
     public boolean isRememberedCustomerPresent() {
         waits.waitForElementVisibility(customersSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {

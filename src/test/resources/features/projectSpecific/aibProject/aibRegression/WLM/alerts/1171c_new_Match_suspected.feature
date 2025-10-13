@@ -1,14 +1,14 @@
 #mvn clean verify -Dcucumber.filter.tags="@04_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AIB_WLM_Screens_Regression
-@EAUV9-1191
+@EAUV9-1171c
 
-Feature: WLM - 003 - Alert - Admin can perform "Match" and "Confirm" action on Alert Page
+Feature: WLM - 1171c - Alert - User can perform "Match" action on "New" Alert Page
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Admin can perform "Match" and "Confirm" action on Alert Page
+  Scenario Outline: "<user>" can perform "Match" action on "New" Alert Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -27,26 +27,18 @@ Feature: WLM - 003 - Alert - Admin can perform "Match" and "Confirm" action on A
     And I assert that Key Action "Link to Existing Case" is present on Alert Details Page
     And I assert that Key Action "Link to New Case" is present on Alert Details Page
     And I assert that Key Action "Confirm" is present on Alert Details Page
+    And I assert that there are 5 Key Actions on Alert Details Page
     When I click on Audit button on Alert Details Page
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
     And I store all entries from Audit Logs tab on WLM Alert Details Page
     Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
-      | field        | value       |
-      | Action       | Match       |
-      | Performed By | System User |
-      | To Status    | Suspected   |
-    When I select key action "Confirm" on Alert Details Page
-    And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
-    Then I assert that Alert status is "Confirmed" on Alert Details Page
-    When I click on Audit button on Alert Details Page
-    And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
-    And I store all entries from Audit Logs tab on WLM Alert Details Page
-    Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
-      | field        | value       |
-      | Action       | Confirm     |
-      | Performed By | System User |
-      | To Status    | Confirmed   |
+      | field        | value            |
+      | Action       | Match            |
+      | Performed By | "<userFullName>" |
+      | From Status  | New              |
+      | To Status    | Suspected        |
 
     Examples:
-      | user  |
-      | admin |
+      | user                      | userFullName              |
+      | autotests_wlminvestigator | autotest wlm investigator |
+      | admin                     | System User               |

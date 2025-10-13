@@ -488,6 +488,14 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("I enter the comment on Action Comment Section and stay on this alert on Alert Details Page")
+    public void iEnterTheCommentOnActionCommentSectionAndStayOnThisAlertOnAlertDetailsPage(String checkbox) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave("stay on this alert");
+        alertDetailsManualPage.clickSave();
+    }
+
     @When("^I am getting Card ID from related Card$")
     public void iAmGettingCardIdFromRelatedCard() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1233,6 +1241,12 @@ public class GroupWorkStepDefs {
     public void iAssertThatKeyActionIsNotPresentOnAlertDetailsPage(String actionName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isActionButtonPresented(actionName)).isFalse();
+    }
+
+    @Then("I assert that there are {int} Key Actions on Alert Details Page")
+    public void iAssertThatThereAreKeyActionsOnAlertDetailsPage(int actionsNumber) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isActionButtonsCountEqualTo(actionsNumber)).isTrue();
     }
 
     @When("^I select first not locked Alert checkbox on All Alerts Page$")

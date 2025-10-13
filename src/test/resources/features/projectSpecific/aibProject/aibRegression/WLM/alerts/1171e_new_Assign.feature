@@ -1,9 +1,9 @@
 #mvn clean verify -Dcucumber.filter.tags="@04_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AIB_WLM_Screens_Regression
-@EAUV9-1180
+@EAUV9-1171e
 
-Feature: WLM - 002 - Alert - Admin can perform "Assign" action on Alert Page
+Feature: WLM - 1171e - Alert - Admin can perform "Assign" action on Alert Page
 
   Background:
     Given I open NetReveal Environment
@@ -20,21 +20,17 @@ Feature: WLM - 002 - Alert - Admin can perform "Assign" action on Alert Page
       | Type/Sub-Type   | WLM        |
       | Status          | New        |
     And I select the first not locked alert on All Alerts Page
-    Then I assert that Key Action "Disprove" is present on Alert Details Page
-    And I assert that Key Action "Match" is present on Alert Details Page
-    And I assert that Key Action "Refer" is present on Alert Details Page
-    And I assert that Key Action "Assign" is present on Alert Details Page
-    When I select key action "Assign" on Alert Details Page
+    And I select key action "Assign" on Alert Details Page
     And I select specific user: "System User" from user result list on the User Search page
     And I enter and remember comment on Action Comment Section on Alert Details Page
     When I click on Audit button on Alert Details Page
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
     And I store all entries from Audit Logs tab on WLM Alert Details Page
     Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
-      | field        | value       |
-      | Action       | Assign      |
-      | Performed By | System User |
+      | field        | value            |
+      | Action       | Assign           |
+      | Performed By | "<userFullName>" |
 
     Examples:
-      | user  |
-      | admin |
+      | user  | userFullName |
+      | admin | System User  |
