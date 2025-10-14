@@ -8,7 +8,6 @@
 @snb_apps_93_mqe2e
 
 
-
 Feature: SSSMP1VUIO-1561 MessageType_103 Alert (status from New-to-Reject)
 
   Background:

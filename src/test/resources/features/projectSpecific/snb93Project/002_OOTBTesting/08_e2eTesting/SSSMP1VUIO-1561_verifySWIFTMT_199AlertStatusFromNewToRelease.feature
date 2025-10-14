@@ -9,7 +9,6 @@
 
 
 
-
 Feature: SSSMP1VUIO-1561 MessageType_199 Alert (status from New-to-Release)
 
   Background:
