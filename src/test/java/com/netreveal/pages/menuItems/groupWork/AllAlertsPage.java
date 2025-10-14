@@ -420,6 +420,33 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    private String firstTransactionId() {
+        String idsRaw = scenarioDataContainer.getValue("transactionIds");
+        if (idsRaw == null || idsRaw.isBlank()) {
+            return null;
+        }
+        if (idsRaw.startsWith("[") && idsRaw.endsWith("]")) {
+            idsRaw = idsRaw.substring(1, idsRaw.length() - 1).trim();
+        }
+        for (String part : idsRaw.split("[,;\\s]+")) {
+            if (!part.isBlank()) {
+                return part;
+            }
+        }
+        return null;
+    }
+
+    private String resolveRememberedValue(String field) {
+        switch (field) {
+            case "Message ID":
+                String msgId = scenarioDataContainer.getValue("messageId");
+                return (msgId != null && !msgId.isEmpty()) ? msgId : firstTransactionId();
+            default:
+                String direct = scenarioDataContainer.getValue(field);
+                return (direct != null && !direct.isEmpty()) ? direct : null;
+        }
+    }
+
     public List<WebElement> getListOfAlertsSearchResults() {
         String listXpath = SimpleSupport
                 .getXpathForListOfElementInElement(alertsSearchResultsTable.getAttribute("id"));
@@ -510,188 +537,163 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         expandAssignmentAttributesLabel();
         expandLinkedToLabel();
 
-        Map<String, WebElement> fieldToElement = new java.util.HashMap<>();
-        fieldToElement.put("Alert ID", searchAlertId);
-        fieldToElement.put("Message ID", messageId);
-        fieldToElement.put("Unique Message Reference", uniqueMessageReferenceInput);
-        fieldToElement.put("Transaction Reference 20", transactionReference20);
-        fieldToElement.put("Transaction Reference 21", transactionReference21);
-        fieldToElement.put("Date From", dateFrom);
-        fieldToElement.put("Date To", dateTo);
-        fieldToElement.put("Message Direction", txnDirectionDropDown);
-        fieldToElement.put("Assigned To", assignedToField);
-        fieldToElement.put("Assigned By", assignedByField);
-        fieldToElement.put("Active/Inactive", activeFlag);
-        fieldToElement.put("Status", alertStatus);
-        fieldToElement.put("Type/Sub-Type", typeSubTypeDropDown);
-        fieldToElement.put("Data Source", dataSourceDropDown);
-        fieldToElement.put("Detection Check", detectionCheckDropDown);
-        fieldToElement.put("Amount Between", amountBetween);
-        fieldToElement.put("Currency", currencyValue);
-        fieldToElement.put("Requester Account Number - IBAN", requesterAccountNumberIban);
-        fieldToElement.put("Receiver Account Number - IBAN", receiverAccountNumberIban);
-        fieldToElement.put("Requester Name", requesterName);
-        fieldToElement.put("Receiver Name", receiverName);
-        fieldToElement.put("Receiver BIC", receiverBic);
-        fieldToElement.put("Sender BIC", senderBic);
-        fieldToElement.put("Third Party BIC", thirdpartyBic);
-        fieldToElement.put("Information Requested?", informationRequested);
-        fieldToElement.put("Follow-up", followUp);
-        fieldToElement.put("Value Date", valueDate);
-        fieldToElement.put("Priority?", priorityField);
-
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
-            System.out.println("Processing field: " + field + ", value: " + value);
-            if (value != null) {
-                switch (field) {
-                    case "Alert ID":
-                        value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
-                        waits.waitForElementVisibility(searchAlertId);
-                        searchAlertId.clear();
-                        searchAlertId.sendKeys(value);
-                        break;
-                    case "Message ID":
-                        value = value.equals("remembered") ? scenarioDataContainer.getValue("messageId") : value;
-                        waits.waitForElementVisibility(messageId);
-                        messageId.clear();
-                        messageId.sendKeys(value);
-                        break;
-                    case "Unique Message Reference":
-                        waits.waitForElementVisibility(uniqueMessageReferenceInput);
-                        uniqueMessageReferenceInput.clear();
-                        uniqueMessageReferenceInput.sendKeys(value);
-                        break;
-                    case "Transaction Reference 20":
-                        waits.waitForElementVisibility(transactionReference20);
-                        transactionReference20.clear();
-                        transactionReference20.sendKeys(value);
-                        break;
-                    case "Transaction Reference 21":
-                        waits.waitForElementVisibility(transactionReference21);
-                        transactionReference21.clear();
-                        transactionReference21.sendKeys(value);
-                        break;
-                    case "Date From":
-                        if ("<today>".equalsIgnoreCase(value)) {
-                            value = java.time.LocalDate.now()
-                                    .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                        }
-                        waits.waitForElementVisibility(dateFrom);
-                        dateFrom.clear();
-                        dateFrom.sendKeys(value);
-                        break;
-                    case "Date To":
-                        if ("<today>".equalsIgnoreCase(value)) {
-                            value = java.time.LocalDate.now()
-                                    .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                        }
-                        waits.waitForElementVisibility(dateTo);
-                        dateTo.clear();
-                        dateTo.sendKeys(value);
-                        break;
-                    case "Message Direction":
-                        waits.waitForElementVisibility(txnDirectionDropDown);
-                        utils.chooseValueFromSelectDropdown(txnDirectionDropDown, value);
-                        break;
-                    case "Assigned To":
-                        waits.waitForElementVisibility(assignedToField);
-                        assignedToField.clear();
-                        assignedToField.sendKeys(value);
-                        break;
-                    case "Assigned By":
-                        waits.waitForElementVisibility(assignedByField);
-                        assignedByField.clear();
-                        assignedByField.sendKeys(value);
-                        break;
-                    case "Active/Inactive":
-                        waits.waitForElementVisibility(activeFlag);
-                        utils.chooseValueFromSelectDropdown(activeFlag, allAlerts.getActiveInactive());
-                        break;
-                    case "Status":
-                        waits.waitForElementVisibility(alertStatus);
-                        utils.chooseValueFromSelectDropdown(alertStatus, allAlerts.getStatus());
-                        break;
-                    case "Type/Sub-Type":
-                        waits.waitForElementVisibility(typeSubTypeDropDown);
-                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
-                        break;
-                    case "Data Source":
-                        waits.waitForElementVisibility(dataSourceDropDown);
-                        utils.chooseValueFromSelectDropdown(dataSourceDropDown, value);
-                        break;
-                    case "Detection Check":
-                        waits.waitForElementVisibility(detectionCheckDropDown);
-                        utils.chooseValueFromSelectDropdown(detectionCheckDropDown, value);
-                        break;
-                    case "Amount Between":
-                        waits.waitForElementVisibility(amountBetween);
-                        amountBetween.clear();
-                        amountBetween.sendKeys(value);
-                        break;
-                    case "Currency":
-                        waits.waitForElementVisibility(currencyValue);
-                        utils.chooseValueFromSelectDropdown(currencyValue, value);
-                        break;
-                    case "Requester Account Number - IBAN":
-                    case "Requester Account - IBAN":
-                        waits.waitForElementVisibility(requesterAccountNumberIban);
-                        requesterAccountNumberIban.clear();
-                        requesterAccountNumberIban.sendKeys(value);
-                        break;
-                    case "Receiver Account Number - IBAN":
-                    case "Receiver Account - IBAN":
-                        waits.waitForElementVisibility(receiverAccountNumberIban);
-                        receiverAccountNumberIban.clear();
-                        receiverAccountNumberIban.sendKeys(value);
-                        break;
-                    case "Requester Name":
-                        waits.waitForElementVisibility(requesterName);
-                        requesterName.clear();
-                        requesterName.sendKeys(value);
-                        break;
-                    case "Receiver Name":
-                        waits.waitForElementVisibility(receiverName);
-                        receiverName.clear();
-                        receiverName.sendKeys(value);
-                        break;
-                    case "Receiver BIC":
-                        waits.waitForElementVisibility(receiverBic);
-                        receiverBic.clear();
-                        receiverBic.sendKeys(value);
-                        break;
-                    case "Sender BIC":
-                        waits.waitForElementVisibility(senderBic);
-                        senderBic.clear();
-                        senderBic.sendKeys(value);
-                        break;
-                    case "Third Party BIC":
-                        waits.waitForElementVisibility(thirdpartyBic);
-                        thirdpartyBic.clear();
-                        thirdpartyBic.sendKeys(value);
-                        break;
-                    case "Information Requested?":
-                        waits.waitForElementVisibility(informationRequested);
-                        utils.chooseValueFromSelectDropdown(informationRequested, value);
-                        break;
-                    case "Follow-up":
-                        waits.waitForElementVisibility(followUp);
-                        utils.chooseValueFromSelectDropdown(followUp, value);
-                        break;
-                    case "Value Date":
-                        waits.waitForElementVisibility(valueDate);
-                        valueDate.clear();
-                        valueDate.sendKeys(value);
-                        break;
-                    case "Priority?":
-                        waits.waitForElementVisibility(priorityField);
-                        utils.chooseValueFromSelectDropdown(priorityField, value);
-                        break;
-                    default:
-                        System.out.println("Unsupported field encountered: " + field);
-                        throw new IllegalArgumentException("Unsupported field: " + field);
+            if (value == null) {
+                continue;
+            }
+            if ("remembered".equalsIgnoreCase(value)) {
+                value = resolveRememberedValue(field);
+                if (value == null) {
+                    System.out.println("No remembered value found for field: " + field);
+                    continue; // skip if nothing to inject
                 }
+            }
+
+            switch (field) {
+                case "Alert ID":
+                    waits.waitForElementVisibility(searchAlertId);
+                    searchAlertId.clear();
+                    searchAlertId.sendKeys(value);
+                    break;
+                case "Message ID":
+                    waits.waitForElementVisibility(messageId);
+                    messageId.clear();
+                    messageId.sendKeys(value);
+                    break;
+                case "Unique Message Reference":
+                    waits.waitForElementVisibility(uniqueMessageReferenceInput);
+                    uniqueMessageReferenceInput.clear();
+                    uniqueMessageReferenceInput.sendKeys(value);
+                    break;
+                case "Transaction Reference 20":
+                    waits.waitForElementVisibility(transactionReference20);
+                    transactionReference20.clear();
+                    transactionReference20.sendKeys(value);
+                    break;
+                case "Transaction Reference 21":
+                    waits.waitForElementVisibility(transactionReference21);
+                    transactionReference21.clear();
+                    transactionReference21.sendKeys(value);
+                    break;
+                case "Date From":
+                    if ("<today>".equalsIgnoreCase(value)) {
+                        value = java.time.LocalDate.now()
+                                .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                    }
+                    waits.waitForElementVisibility(dateFrom);
+                    dateFrom.clear();
+                    dateFrom.sendKeys(value);
+                    break;
+                case "Date To":
+                    if ("<today>".equalsIgnoreCase(value)) {
+                        value = java.time.LocalDate.now()
+                                .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                    }
+                    waits.waitForElementVisibility(dateTo);
+                    dateTo.clear();
+                    dateTo.sendKeys(value);
+                    break;
+                case "Message Direction":
+                    waits.waitForElementVisibility(txnDirectionDropDown);
+                    utils.chooseValueFromSelectDropdown(txnDirectionDropDown, value);
+                    break;
+                case "Assigned To":
+                    waits.waitForElementVisibility(assignedToField);
+                    assignedToField.clear();
+                    assignedToField.sendKeys(value);
+                    break;
+                case "Assigned By":
+                    waits.waitForElementVisibility(assignedByField);
+                    assignedByField.clear();
+                    assignedByField.sendKeys(value);
+                    break;
+                case "Active/Inactive":
+                    waits.waitForElementVisibility(activeFlag);
+                    utils.chooseValueFromSelectDropdown(activeFlag, allAlerts.getActiveInactive());
+                    break;
+                case "Status":
+                    waits.waitForElementVisibility(alertStatus);
+                    utils.chooseValueFromSelectDropdown(alertStatus, allAlerts.getStatus());
+                    break;
+                case "Type/Sub-Type":
+                    waits.waitForElementVisibility(typeSubTypeDropDown);
+                    utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
+                    break;
+                case "Data Source":
+                    waits.waitForElementVisibility(dataSourceDropDown);
+                    utils.chooseValueFromSelectDropdown(dataSourceDropDown, value);
+                    break;
+                case "Detection Check":
+                    waits.waitForElementVisibility(detectionCheckDropDown);
+                    utils.chooseValueFromSelectDropdown(detectionCheckDropDown, value);
+                    break;
+                case "Amount Between":
+                    waits.waitForElementVisibility(amountBetween);
+                    amountBetween.clear();
+                    amountBetween.sendKeys(value);
+                    break;
+                case "Currency":
+                    waits.waitForElementVisibility(currencyValue);
+                    utils.chooseValueFromSelectDropdown(currencyValue, value);
+                    break;
+                case "Requester Account Number - IBAN":
+                case "Requester Account - IBAN":
+                    waits.waitForElementVisibility(requesterAccountNumberIban);
+                    requesterAccountNumberIban.clear();
+                    requesterAccountNumberIban.sendKeys(value);
+                    break;
+                case "Receiver Account Number - IBAN":
+                case "Receiver Account - IBAN":
+                    waits.waitForElementVisibility(receiverAccountNumberIban);
+                    receiverAccountNumberIban.clear();
+                    receiverAccountNumberIban.sendKeys(value);
+                    break;
+                case "Requester Name":
+                    waits.waitForElementVisibility(requesterName);
+                    requesterName.clear();
+                    requesterName.sendKeys(value);
+                    break;
+                case "Receiver Name":
+                    waits.waitForElementVisibility(receiverName);
+                    receiverName.clear();
+                    receiverName.sendKeys(value);
+                    break;
+                case "Receiver BIC":
+                    waits.waitForElementVisibility(receiverBic);
+                    receiverBic.clear();
+                    receiverBic.sendKeys(value);
+                    break;
+                case "Sender BIC":
+                    waits.waitForElementVisibility(senderBic);
+                    senderBic.clear();
+                    senderBic.sendKeys(value);
+                    break;
+                case "Third Party BIC":
+                    waits.waitForElementVisibility(thirdpartyBic);
+                    thirdpartyBic.clear();
+                    thirdpartyBic.sendKeys(value);
+                    break;
+                case "Information Requested?":
+                    waits.waitForElementVisibility(informationRequested);
+                    utils.chooseValueFromSelectDropdown(informationRequested, value);
+                    break;
+                case "Follow-up":
+                    waits.waitForElementVisibility(followUp);
+                    utils.chooseValueFromSelectDropdown(followUp, value);
+                    break;
+                case "Value Date":
+                    waits.waitForElementVisibility(valueDate);
+                    valueDate.clear();
+                    valueDate.sendKeys(value);
+                    break;
+                case "Priority?":
+                    waits.waitForElementVisibility(priorityField);
+                    utils.chooseValueFromSelectDropdown(priorityField, value);
+                    break;
+                default:
+                    throw new IllegalArgumentException("Unsupported field: " + field);
             }
         }
     }
@@ -778,7 +780,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementInvisibility(processingTable, 30);
                         waits.waitForElementVisibility(messageIdFiltering, 10);
                         messageIdFiltering.clear();
-                        final String actualValue = value.equals("remembered") ? scenarioDataContainer.getValue("messageId") : value;
+                        final String actualValue = value.equals("remembered") ? scenarioDataContainer.getValue("transactionIds") : value;
                         messageIdFiltering.sendKeys(actualValue);
                         messageIdFiltering.sendKeys(Keys.ENTER);
                         waits.waitForElementInvisibility(processingTable, 30);

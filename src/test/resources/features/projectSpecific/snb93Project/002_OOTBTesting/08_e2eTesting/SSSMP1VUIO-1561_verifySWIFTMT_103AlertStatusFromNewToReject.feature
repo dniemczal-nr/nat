@@ -15,133 +15,134 @@ Feature: SSSMP1VUIO-1561 MessageType_103 Alert (status from New-to-Reject)
 
   Scenario: Prepare test message
     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1561_MessageType_103_SOAP.xml|
+      | SSSMP1VUIO-1561_MessageType_103_SOAP.xml |
 
   Scenario Outline: Test Alert from Hit New to Rejected
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value                                                          |
-      | Date From       | <today>                                                        |
-      | Active/Inactive | Active                                                         |
-      | Status          | New                                                            |
-      | Data Source     | SWIFT                                                          |
-      | Type/Sub-Type   | Payment Operations                                             |
+      | field           | value              |
+      | Date From       | <today>            |
+      | Active/Inactive | Active             |
+      | Status          | New                |
+      | Data Source     | SWIFT              |
+      | Type/Sub-Type   | Payment Operations |
+      | Message ID      | remembered         |
 
-    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO-1561_103%" value
+#    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO-1561_103%" value
 
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Check the Parsed Field section
     And I click element by id: "WLM_SwiftMessageInfo_EimInt_v46tab"
     Then I see the following values in field-value pairs in table with id "WLM_SwiftMessageInfo_EimInt_v46"
-      | Name              | Value                                                    |
-      | 20                | Test103                                                  |
-      | 21                | Test103                                                  |
-      | 23                | DUMMY                                                    |
-      | 25                | /DUMMY                                                   |
-      | 25_acc            | DUMMY                                                    |
-      | 31                | 240617                                                   |
-      | 32_amount         | 12345.67                                                 |
-      | 32_currency       | USD                                                      |
-      | 33_amount         | 9500.50                                                  |
-      | 33_currency	      | EUR                                                      |
-      | 34_amount         | 9500.50                                                  |
-      | 34_currency       |	EUR                                                      |
-      | 41_bic            | IBCBSAHH                                                 |
-      | 41_bic11          | IBCBSAHHHHH                                              |
-      | 41_iso2           | SA                                                       |
-      | 41_na             | DUMMY                                                    |
-      | 42_bic            | IBCBSAXX                                                 |
-      | 42_bic11          | IBCBSAXXXXX                                              |
-      | 42_iso2           | SA                                                       |
-      | 42_na             | DUMMY                                                    |
-      | 44_iso2           | IB                                                       |
-      | 44_text           | DUMMY                                                    |
-      | 45_text           | DUMMY                                                    |
-      | 46_text           | DUMMY                                                    |
-      | 47_text           | DUMMY                                                    |
-      | 50_acc            | DUMMY                                                    |
-      | 50_bic            | IBCBSAXX                                                 |
-      | 50_bic11          | IBCBSAXXXXX                                              |
-      | 50_iso2           | SA                                                       |
-      | 50_na             | DUMMY                                                    |
-      | 51_bic            | IBCBSAXX                                                 |
-      | 51_bic11          | IBCBSAXXXXX                                              |
-      | 51_iso2           | SA                                                       |
-      | 51_na             | DUMMY                                                    |
-      | 52_bic            | IBCBSAHH                                                 |
-      | 52_bic11          | IBCBSAHHHHH                                              |
-      | 52_iso2           | SA                                                       |
-      | 52_na             | DUMMY                                                    |
-      | 54_bic            | IBCBSAXX                                                 |
-      | 54_bic11          | IBCBSAXXXXX                                              |
-      | 54_iso2           | SA                                                       |
-      | 54_na             | DUMMY                                                    |
-      | 55_na             |	DUMMY                                                    |
-      | 56_bic            | IBCBSAXX                                                 |
-      | 56_bic11          | IBCBSAXXXXX                                              |
-      | 56_iso2           | SA                                                       |
-      | 56_na             | DUMMY                                                    |
-      | 57_acc            | DUMMY                                                    |
-      | 57_bic            | IBCBSAXX                                                 |
-      | 57_bic11          | IBCBSAXXXXX                                              |
-      | 57_iso2           | SA                                                       |
-      | 57_na             | noise DUMMY                                              |
-      | 58_bic            | IBCBSAXX                                                 |
-      | 58_bic11          | IBCBSAXXXXX                                              |
-      | 58_iso2           | SA                                                       |
-      | 58_na             | noise DUMMY                                              |
-      | 59_acc            | DUMMY                                                    |
-      | 59_bic            | IBCBSAXX                                                 |
-      | 59_bic11          | IBCBSAXXXXX                                              |
-      | 59_iso2           | SA                                                       |
-      | 59_na             | noise DUMMY                                              |
-      | 59_na_l1          | noise DUMMY                                              |
-      | 70                | DUMMY                                                    |
-      | 70                | DUMMY                                                    |
-      | 70_text           | DUMMY                                                    |
-      | 70_text           | DUMMY                                                    |
-      | 72                | DUMMY                                                    |
-      | 72_text           | DUMMY                                                    |
-      | 73                | DUMMY                                                    |
-      | 73_text           | DUMMY                                                    |
-      | 74_text           | DUMMY                                                    |
-      | 75_text           | DUMMY                                                    |
-      | 76_text           | DUMMY                                                    |
-      | 77_text           | DUMMY                                                    |
-      | 78_text           | DUMMY                                                    |
-      | 79_text           | DUMMY                                                    |
-      | 82_na             |	DUMMY                                                    |
-      | 83_text           |	DUMMY                                                    |
-      | 86_na             |	DUMMY                                                    |
-      | 87_bic            | IBCBSAXX                                                 |
-      | 87_bic11          | IBCBSAXXXXX                                              |
-      | 87_iso2           | SA                                                       |
-      | 95_iso2           | CH                                                       |
-      | 95_qualifier      | OWND                                                     |
-      | 95_qualifier      | DEAG                                                     |
-      | 95_text           | CUST/JOHNDOE                                             |
-      | account           | DUMMY                                                    |
-      | agent_bic         | BNLIITR1                                                 |
-      | banking_priority  | NYNN                                                     |
-      | client_bic        | IBCBSAXX                                                 |
-      | direction         | I                                                        |
-      | fp_account        | DUMMY                                                    |
-      | fp_bic            | AIBKIT20                                                 |
-      | message_priority  | N                                                        |
-      | mti               | 103                                                      |
-      | organisation      | Default                                                  |
-      | receiverbic       | BNLIITR1                                                 |
-      | receiverbic_iso2  | IT                                                       |
-      | senderbic         | AIBKIT20                                                 |
-      | senderbic_iso2    | IT                                                       |
-      | service_id        | TGT                                                      |
-      | sla_id            | 011                                                      |
-      | sp_account        | DUMMY                                                    |
-      | sp_bic            | BNLIITR1                                                 |
-      | uetr              | abcdefghijabcdefghijabcdefghij123456                     |
-      | value_date	      | 2024/06/15                                               |
+      | Name             | Value                                |
+      | 20               | Test103                              |
+      | 21               | Test103                              |
+      | 23               | DUMMY                                |
+      | 25               | /DUMMY                               |
+      | 25_acc           | DUMMY                                |
+      | 31               | 240617                               |
+      | 32_amount        | 12345.67                             |
+      | 32_currency      | USD                                  |
+      | 33_amount        | 9500.50                              |
+      | 33_currency      | EUR                                  |
+      | 34_amount        | 9500.50                              |
+      | 34_currency      | EUR                                  |
+      | 41_bic           | IBCBSAHH                             |
+      | 41_bic11         | IBCBSAHHHHH                          |
+      | 41_iso2          | SA                                   |
+      | 41_na            | DUMMY                                |
+      | 42_bic           | IBCBSAXX                             |
+      | 42_bic11         | IBCBSAXXXXX                          |
+      | 42_iso2          | SA                                   |
+      | 42_na            | DUMMY                                |
+      | 44_iso2          | IB                                   |
+      | 44_text          | DUMMY                                |
+      | 45_text          | DUMMY                                |
+      | 46_text          | DUMMY                                |
+      | 47_text          | DUMMY                                |
+      | 50_acc           | DUMMY                                |
+      | 50_bic           | IBCBSAXX                             |
+      | 50_bic11         | IBCBSAXXXXX                          |
+      | 50_iso2          | SA                                   |
+      | 50_na            | DUMMY                                |
+      | 51_bic           | IBCBSAXX                             |
+      | 51_bic11         | IBCBSAXXXXX                          |
+      | 51_iso2          | SA                                   |
+      | 51_na            | DUMMY                                |
+      | 52_bic           | IBCBSAHH                             |
+      | 52_bic11         | IBCBSAHHHHH                          |
+      | 52_iso2          | SA                                   |
+      | 52_na            | DUMMY                                |
+      | 54_bic           | IBCBSAXX                             |
+      | 54_bic11         | IBCBSAXXXXX                          |
+      | 54_iso2          | SA                                   |
+      | 54_na            | DUMMY                                |
+      | 55_na            | DUMMY                                |
+      | 56_bic           | IBCBSAXX                             |
+      | 56_bic11         | IBCBSAXXXXX                          |
+      | 56_iso2          | SA                                   |
+      | 56_na            | DUMMY                                |
+      | 57_acc           | DUMMY                                |
+      | 57_bic           | IBCBSAXX                             |
+      | 57_bic11         | IBCBSAXXXXX                          |
+      | 57_iso2          | SA                                   |
+      | 57_na            | noise DUMMY                          |
+      | 58_bic           | IBCBSAXX                             |
+      | 58_bic11         | IBCBSAXXXXX                          |
+      | 58_iso2          | SA                                   |
+      | 58_na            | noise DUMMY                          |
+      | 59_acc           | DUMMY                                |
+      | 59_bic           | IBCBSAXX                             |
+      | 59_bic11         | IBCBSAXXXXX                          |
+      | 59_iso2          | SA                                   |
+      | 59_na            | noise DUMMY                          |
+      | 59_na_l1         | noise DUMMY                          |
+      | 70               | DUMMY                                |
+      | 70               | DUMMY                                |
+      | 70_text          | DUMMY                                |
+      | 70_text          | DUMMY                                |
+      | 72               | DUMMY                                |
+      | 72_text          | DUMMY                                |
+      | 73               | DUMMY                                |
+      | 73_text          | DUMMY                                |
+      | 74_text          | DUMMY                                |
+      | 75_text          | DUMMY                                |
+      | 76_text          | DUMMY                                |
+      | 77_text          | DUMMY                                |
+      | 78_text          | DUMMY                                |
+      | 79_text          | DUMMY                                |
+      | 82_na            | DUMMY                                |
+      | 83_text          | DUMMY                                |
+      | 86_na            | DUMMY                                |
+      | 87_bic           | IBCBSAXX                             |
+      | 87_bic11         | IBCBSAXXXXX                          |
+      | 87_iso2          | SA                                   |
+      | 95_iso2          | CH                                   |
+      | 95_qualifier     | OWND                                 |
+      | 95_qualifier     | DEAG                                 |
+      | 95_text          | CUST/JOHNDOE                         |
+      | account          | DUMMY                                |
+      | agent_bic        | BNLIITR1                             |
+      | banking_priority | NYNN                                 |
+      | client_bic       | IBCBSAXX                             |
+      | direction        | I                                    |
+      | fp_account       | DUMMY                                |
+      | fp_bic           | AIBKIT20                             |
+      | message_priority | N                                    |
+      | mti              | 103                                  |
+      | organisation     | Default                              |
+      | receiverbic      | BNLIITR1                             |
+      | receiverbic_iso2 | IT                                   |
+      | senderbic        | AIBKIT20                             |
+      | senderbic_iso2   | IT                                   |
+      | service_id       | TGT                                  |
+      | sla_id           | 011                                  |
+      | sp_account       | DUMMY                                |
+      | sp_bic           | BNLIITR1                             |
+      | uetr             | abcdefghijabcdefghijabcdefghij123456 |
+      | value_date       | 2024/06/15                           |
 
 
     #Execute Assign action
