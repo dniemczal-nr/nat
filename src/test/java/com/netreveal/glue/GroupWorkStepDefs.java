@@ -489,7 +489,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I enter the comment on Action Comment Section and stay on this alert on Alert Details Page")
-    public void iEnterTheCommentOnActionCommentSectionAndStayOnThisAlertOnAlertDetailsPage(String checkbox) {
+    public void iEnterTheCommentOnActionCommentSectionAndStayOnThisAlertOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.chooseActionOnSave("stay on this alert");
