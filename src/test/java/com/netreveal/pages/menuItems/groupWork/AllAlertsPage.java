@@ -438,10 +438,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     private String resolveRememberedValue(String field) {
         switch (field) {
+            case "Alert ID":
+                return scenarioDataContainer.getValue("alertId");
             case "Message ID":
+                // Prefer explicit messageId, fallback to first transactionId
                 String msgId = scenarioDataContainer.getValue("messageId");
                 return (msgId != null && !msgId.isEmpty()) ? msgId : firstTransactionId();
             default:
+                // Fallback: try direct key match
                 String direct = scenarioDataContainer.getValue(field);
                 return (direct != null && !direct.isEmpty()) ? direct : null;
         }
