@@ -14,11 +14,11 @@ Feature: WLM - 1180a - Alert - "Disprove", "Link to Current Case", "Link to Exis
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value      |
-      | Date From       | 10/05/2025 |
-      | Active/Inactive | Active     |
-      | Type/Sub-Type   | WLM        |
-      | Status          | New        |
+      | field           | value          |
+      | Date From       | 22/08/2025     |
+      | Active/Inactive | Active         |
+      | Type/Sub-Type   | WLM            |
+      | Status          | "<initStatus>" |
     And I select the first not locked alert on All Alerts Page
     When I select key action "Match" on Alert Details Page
     Then I assert that Alert status is "Suspected" on Alert Details Page
@@ -30,6 +30,6 @@ Feature: WLM - 1180a - Alert - "Disprove", "Link to Current Case", "Link to Exis
     And I assert that there are 5 Key Actions on Alert Details Page
 
     Examples:
-      | user                      |
-      | autotests_wlminvestigator |
-      | admin                     |
+      | user                      | initStatus |
+      | autotests_wlminvestigator | New        |
+      | admin                     | New        |

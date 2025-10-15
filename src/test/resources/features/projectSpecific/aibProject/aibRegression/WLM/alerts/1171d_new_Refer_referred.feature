@@ -8,31 +8,33 @@ Feature: WLM - 1171d - Alert - WLM Investigator can perform "Refer" action on Al
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: WLM Investigator can perform "Refer" action on Alert Page
+  Scenario Outline: "<user>" can perform "<action>" action on Alert Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value      |
-      | Date From       | 10/05/2025 |
-      | Active/Inactive | Active     |
-      | Type/Sub-Type   | WLM        |
-      | Status          | New        |
+      | field           | value          |
+      | Date From       | 22/08/2025     |
+      | Active/Inactive | Active         |
+      | Type/Sub-Type   | WLM            |
+      | Status          | "<initStatus>" |
     And I select the first not locked alert on All Alerts Page
-    When I select key action "Refer" on Alert Details Page
-    And I select specific user: "System User" from user result list on the User Search page
+    When I select key action "<action>" on Alert Details Page
+    And I select specific user: "<userFullName>" from user result list on the User Search page
     And I enter and remember comment on Action Comment Section on Alert Details Page
-    Then I assert that Alert status is "Referred" on Alert Details Page
+    Then I assert that Alert status is "<toStatus>" on Alert Details Page
     When I click on Audit button on Alert Details Page
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
     And I store all entries from Audit Logs tab on WLM Alert Details Page
     Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
       | field        | value            |
-      | Action       | Refer            |
+      | Action       | "<action>"       |
       | Performed By | "<userFullName>" |
+      | From Status  | "<initStatus>"   |
+      | To Status    | "<toStatus>"     |
 
     Examples:
-      | user                      | userFullName              |
-      | autotests_wlminvestigator | autotest wlm investigator |
-      | admin                     | System User               |
+      | user                      | userFullName              | action | initStatus | toStatus |
+      | autotests_wlminvestigator | autotest wlm investigator | Refer  | New        | Referred |
+      | admin                     | System User               | Refer  | New        | Referred |
