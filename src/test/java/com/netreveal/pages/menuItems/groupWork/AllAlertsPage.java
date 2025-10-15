@@ -442,7 +442,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "Alert ID":
                 return scenarioDataContainer.getValue("alertId");
             case "Message ID":
-                // Prefer explicit messageId, fallback to first transactionId
                 String msgId = scenarioDataContainer.getValue("messageId");
                 return (msgId != null && !msgId.isEmpty()) ? msgId : firstTransactionId();
             default:
@@ -787,7 +786,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         messageIdFiltering.clear();
                         final String actualValue =
                                 value.equals("remembered")
-                                        ? sanitizeIds(scenarioDataContainer.getValue("transactionIds"))
+                                        ? sanitizeIds(scenarioDataContainer.getValue("messageId"))
                                         : value;
                         if (actualValue != null && !actualValue.isEmpty()) {
                             messageIdFiltering.sendKeys(actualValue);

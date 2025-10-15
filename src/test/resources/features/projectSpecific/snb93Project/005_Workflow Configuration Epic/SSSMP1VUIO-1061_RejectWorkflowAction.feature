@@ -85,7 +85,7 @@
    Scenario: Prepare test message
      When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
        | SSSMP1VUIO-1061_SOAP1.xml |
-#       | SSSMP1VUIO-1061_SOAP2.xml |
+       | SSSMP1VUIO-1061_SOAP2.xml |
 
    Scenario Outline: 2-Test transaction status on All alerts matching screen - Failed/Rejected status
      When I log into NetReveal as "<users>"
