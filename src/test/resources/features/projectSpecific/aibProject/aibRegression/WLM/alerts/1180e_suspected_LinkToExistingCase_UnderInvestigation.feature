@@ -27,11 +27,11 @@ Feature: WLM - 1180e - Alert - User can perform "Link to Existing Case" action o
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
     And I store all entries from Audit Logs tab on WLM Alert Details Page
     Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
-      | field        | value            |
-      | Action       | "<action>"       |
-      | Performed By | "<userFullName>" |
-      | From Status  | "<initStatus>"   |
-      | To Status    | "<toStatus>"     |
+      | field        | value          |
+      | Action       | <action>       |
+      | Performed By | <userFullName> |
+      | From Status  | <initStatus>   |
+      | To Status    | <toStatus>     |
 
     Examples:
       | user                      | userFullName              | action                | initStatus | reason               | toStatus            |

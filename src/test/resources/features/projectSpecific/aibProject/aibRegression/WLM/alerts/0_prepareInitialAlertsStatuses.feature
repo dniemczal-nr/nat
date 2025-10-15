@@ -3,12 +3,12 @@
 @AIB_WLM_Screens_Regression
 @prepareWlmAlerts
 
-Feature: WLM - 1171c - Alert - User can perform "Match" action on "New" Alert Page
+Feature: WLM - 0 - Alert - Prepare initial alerts statuses
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: "<user>" can perform "Match" action on "New" Alert Page
+  Scenario Outline: "<user>" perform "Match" action to get "New" Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -24,9 +24,6 @@ Feature: WLM - 1171c - Alert - User can perform "Match" action on "New" Alert Pa
     Then I assert that Alert status is "Suspected" on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
+      | user  | action |
+      | admin | Match  |
+      | admin | Match  |

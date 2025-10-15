@@ -14,11 +14,11 @@ Feature: WLM - 1180b - Alert - User can perform "Confirm" action on "Suspected" 
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value          |
-      | Date From       | 22/08/2025     |
-      | Active/Inactive | Active         |
-      | Type/Sub-Type   | WLM            |
-      | Status          | "<initStatus>" |
+      | field           | value        |
+      | Date From       | 22/08/2025   |
+      | Active/Inactive | Active       |
+      | Type/Sub-Type   | WLM          |
+      | Status          | <initStatus> |
     And I select the first not locked alert on All Alerts Page
     When I select key action "<action>" on Alert Details Page
     And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
@@ -29,11 +29,11 @@ Feature: WLM - 1180b - Alert - User can perform "Confirm" action on "Suspected" 
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
     And I store all entries from Audit Logs tab on WLM Alert Details Page
     Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
-      | field        | value            |
-      | Action       | "<action>"       |
-      | Performed By | "<userFullName>" |
-      | From Status  | "<initStatus>"   |
-      | To Status    | "<toStatus>"     |
+      | field        | value          |
+      | Action       | <action>       |
+      | Performed By | <userFullName> |
+      | From Status  | <initStatus>   |
+      | To Status    | <toStatus>     |
 
     Examples:
       | user                      | userFullName              | action  | initStatus | toStatus  |

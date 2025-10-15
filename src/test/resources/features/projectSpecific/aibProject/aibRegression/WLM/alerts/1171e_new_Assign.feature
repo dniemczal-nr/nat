@@ -14,11 +14,11 @@ Feature: WLM - 1171e - Alert - Admin can perform "Assign" action on Alert Page
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value          |
-      | Date From       | 22/08/2025     |
-      | Active/Inactive | Active         |
-      | Type/Sub-Type   | WLM            |
-      | Status          | "<initStatus>" |
+      | field           | value        |
+      | Date From       | 22/08/2025   |
+      | Active/Inactive | Active       |
+      | Type/Sub-Type   | WLM          |
+      | Status          | <initStatus> |
     And I select the first not locked alert on All Alerts Page
     And I select key action "<action>" on Alert Details Page
     And I select specific user: "<userFullName>" from user result list on the User Search page
