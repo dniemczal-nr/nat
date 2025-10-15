@@ -16,6 +16,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
@@ -784,10 +785,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementInvisibility(processingTable, 30);
                         waits.waitForElementVisibility(messageIdFiltering, 10);
                         messageIdFiltering.clear();
-                        final String actualValue = value.equals("remembered") ? scenarioDataContainer.getValue("transactionIds") : value;
-                        messageIdFiltering.sendKeys(actualValue);
-                        messageIdFiltering.sendKeys(Keys.ENTER);
-                        waits.waitForElementInvisibility(processingTable, 30);
+                        final String actualValue =
+                                value.equals("remembered")
+                                        ? sanitizeIds(scenarioDataContainer.getValue("transactionIds"))
+                                        : value;
+                        if (actualValue != null && !actualValue.isEmpty()) {
+                            messageIdFiltering.sendKeys(actualValue);
+                            messageIdFiltering.sendKeys(Keys.ENTER);
+                            waits.waitForElementInvisibility(processingTable, 30);
+                        }
                     };
                     break;
                 }
@@ -1758,5 +1764,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } else {
             System.out.println("Section unavailable");
         }
+    }
+
+    private String sanitizeIds(String raw) {
+        if (raw == null) {
+            return "";
+        }
+        String noBrackets = raw.replace("[", "").replace("]", "");
+        return Arrays.stream(noBrackets.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.joining(","));
     }
 }
