@@ -34,6 +34,7 @@ Feature: WLM - 1180d - Alert - User can perform "Link to Current Case" action on
     And I enter the comment on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I assert that remembered Alert is linked to the Case on Case Details Page
+    And I select remembered Alert on Case Details Page
     And I assert that Alert status is "<toStatus>" on Alert Details Page
     When I click on Audit button on Alert Details Page
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page

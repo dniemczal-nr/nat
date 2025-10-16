@@ -8,7 +8,7 @@ Feature: WLM - 0 - Alert - Prepare initial alerts statuses
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: "<user>" perform "Match" action to get "New" Alert
+  Scenario Outline: "<user>" perform <action> action to get "<toStatus>" Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -16,14 +16,14 @@ Feature: WLM - 0 - Alert - Prepare initial alerts statuses
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
       | Date From       | 22/08/2025 |
-      | Active/Inactive | Active     |
+      | Active/Inactive | <action>   |
       | Type/Sub-Type   | WLM        |
       | Status          | New        |
     And I select the first not locked alert on All Alerts Page
-    When I select key action "Match" on Alert Details Page
-    Then I assert that Alert status is "Suspected" on Alert Details Page
+    When I select key action "<action>" on Alert Details Page
+    Then I assert that Alert status is "<toStatus>" on Alert Details Page
 
     Examples:
-      | user  | action |
-      | admin | Match  |
-      | admin | Match  |
+      | user  | action | toStatus  |
+      | admin | Match  | Suspected |
+      | admin | Match  | Suspected |
