@@ -25,6 +25,7 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.security.SecureRandom;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -45,6 +46,14 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.io.*;
+import java.nio.file.Path;
+import java.sql.Timestamp;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static java.lang.Thread.sleep;
 
@@ -55,6 +64,8 @@ public class Utils extends BasePage<Utils> {
     private Properties locatorProperties = new Properties();
     private Properties configurationProperties = new Properties();
     private static Utils instance;
+    private static final String ALPHANUM = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
     protected WebElement processingTable;
@@ -106,6 +117,25 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public static String buildContainsTextXpath(String text) {
+        if (text == null) {
+            throw new IllegalArgumentException("text cannot be null");
+        }
+        if (!text.contains("'")) {
+            return "//*[contains(normalize-space(text()),'" + text + "')]";
+        }
+        String[] parts = text.split("'");
+        StringBuilder concat = new StringBuilder("concat(");
+        for (int i = 0; i < parts.length; i++) {
+            concat.append("'").append(parts[i]).append("'");
+            if (i < parts.length - 1) {
+                concat.append(",\"'\",");
+            }
+        }
+        concat.append(")");
+        return "//*[contains(normalize-space(text())," + concat + ")]";
+    }
+
     public String getCurrentDateFormatted(String pattern) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Calendar c = Calendar.getInstance();
@@ -113,7 +143,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public File takeScreenshotAndReturnFile() {
-        return ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+        return ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
     }
 
     public void saveFile(File file, String destinationPath) {
@@ -125,6 +155,34 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void clickElement(WebElement element) {
+        try {
+            waits.waitForElementToBeClickableAndClick(element);
+        } catch (ElementClickInterceptedException e) {
+            logger.info("ElementClickInterceptedException caught. Trying to click with JS.");
+            clickUsingJavascript(element);
+        }
+    }
+
+    public void putTextIntoField(WebElement element, String text) {
+        // waits.waitForElementVisibility(element);
+        // element.sendKeys(text);
+        try {
+            waits.waitForSeconds("3");
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        if (!element.getText().contains(text)) {
+            putTextIntoFieldUsingJavascript(element, text);
+        }
+    }
+
+    private void putTextIntoFieldUsingJavascript(WebElement element, String text) {
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].value= arguments[1];", element, text);
+    }
+
+
     public void waitUntilTime(String targetTime) {
         LocalTime time = LocalTime.parse(targetTime, DateTimeFormatter.ofPattern("HH:mm"));
         LocalDateTime targetDatetime = LocalDateTime.now().with(time);
@@ -134,6 +192,20 @@ public class Utils extends BasePage<Utils> {
             waitFor("1");
             now = LocalDateTime.now();
         }
+    }
+
+    public String getTextUsingJavascript(String xpath) {
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        return (String) executor.executeScript(
+                "var xpath = arguments[0];"
+                        + "var result = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);"
+                        + "return result.singleNodeValue ? result.singleNodeValue.textContent : null;",
+                xpath);
+    }
+
+    public static void scrollBy(int verticalPixels, WebDriver driver) {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("window.scrollBy(0, arguments[0])", verticalPixels);
     }
 
     public void waitUntilDatetime(String targetDatetime) {
@@ -273,6 +345,40 @@ public class Utils extends BasePage<Utils> {
         } else {
             return variable;
         }
+    }
+
+    public String getOrConvertValueNew(String variable) throws NoSuchFieldException {
+        String trimmed = (variable == null) ? null : variable.trim();
+        if (trimmed == null || trimmed.isEmpty()) {
+            return trimmed;
+        }
+
+        // Direct key match
+        if (replacementContainer.containsKey(trimmed)) {
+            return replacementContainer.get(trimmed);
+        }
+
+        // Legacy NAME-> syntax
+        if (trimmed.endsWith("->")) {
+            String key = trimmed.substring(0, trimmed.length() - 2);
+            String val = replacementContainer.get(key);
+            if (val != null) {
+                return val;
+            }
+            throw new NoSuchFieldException("No variable: " + key + " in replacement container");
+        }
+
+        // Special keyword
+        if ("remembered".equalsIgnoreCase(trimmed)) {
+            String val = replacementContainer.get("REMEMBERED");
+            if (val != null) {
+                return val;
+            }
+            throw new NoSuchFieldException("No variable: REMEMBERED in replacement container");
+        }
+
+        // Literal text
+        return trimmed;
     }
 
     private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
@@ -567,9 +673,85 @@ public class Utils extends BasePage<Utils> {
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
         waitForTableProcessingToFinish();
-        WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
+        WebDriverWait wait = new WebDriverWait(driver, 5);
+
+        List<WebElement> inputs = driver.findElements(By.xpath("//input[@title='" + columnName + "' and not(ancestor::span[contains(@class,'ui-combobox')])]"));
+        WebElement filter = null;
+        for (WebElement input : inputs) {
+            if (input.isDisplayed()) {
+                filter = input;
+                break;
+            }
+        }
+
+        if (filter == null) {
+            List<WebElement> comboInputs = driver.findElements(By.xpath("//span[contains(@class,'ui-combobox')]//input[@title='" + columnName + "']"));
+            for (WebElement comboInput : comboInputs) {
+                if (comboInput.isDisplayed()) {
+                    filter = comboInput;
+                    break;
+                }
+            }
+        }
+
+        if (filter == null) {
+            List<WebElement> selects = driver.findElements(By.xpath("//select[@title='" + columnName + "']"));
+            for (WebElement select : selects) {
+                if (select.isDisplayed()) {
+                    new Select(select).selectByVisibleText(filterValue);
+                    waitForTableProcessingToFinish();
+                    return;
+                } else {
+                    ((JavascriptExecutor) driver).executeScript(
+                            "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                            select, filterValue
+                    );
+                    waitForTableProcessingToFinish();
+                    return;
+                }
+            }
+        }
+
+        if (filter != null) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filter);
+            filter.click();
+            filter.clear();
+            String trimmedValue = filterValue == null ? "" : filterValue.trim();
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('input', { bubbles: true })); arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                    filter, trimmedValue
+            );
+            filter.sendKeys(Keys.ENTER);
+            waitForTableProcessingToFinish();
+        } else {
+            throw new NoSuchElementException("No filter input/select found for column: " + columnName);
+        }
+    }
+
+    public void clearFilterByColumn(String columnName) {
+        waitForTableProcessingToFinish();
+        WebDriverWait wait = new WebDriverWait(driver, 5);
+
+        WebElement filter = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath("//input[@title='" + columnName + "']")
+                )
+        );
+
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filter);
+        filter.click();
         filter.clear();
-        filter.sendKeys(filterValue + Keys.ENTER);
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].value = '';"
+                        +
+                        "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
+                        +
+                        "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                filter
+        );
+
+        filter.sendKeys(Keys.ENTER);
         waitForTableProcessingToFinish();
     }
 
@@ -636,11 +818,18 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String getTextWithUniqueTimestamp(String text) {
-        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-        if (text.equals("")) {
-            return timestamp.toString();
+        Calendar calendar = Calendar.getInstance();
+        int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK);
+
+        if (dayOfWeek == Calendar.SUNDAY) {
+            return "Monday";
         } else {
-            return text + " " + timestamp.toString();
+            Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+            if (text.equals("")) {
+                return timestamp.toString();
+            } else {
+                return text + " " + timestamp.toString();
+            }
         }
     }
 
@@ -653,7 +842,7 @@ public class Utils extends BasePage<Utils> {
     }
 
 
-    // GENERIC //
+
     public WebElement getSectionByName(String sectionName) {
         try {
             String xpath = ".//h3/a[text()='" + sectionName + "']/ancestor::div";
@@ -936,5 +1125,81 @@ public class Utils extends BasePage<Utils> {
     public void clickUsingJavascript(WebElement element) {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", element);
+    }
+
+    public boolean isColumnValuePresent(String columnName, String expectedValue) {
+        waitForTableProcessingToFinish();
+        WebDriverWait wait = new WebDriverWait(driver, 5);
+
+        // Find the column index for the column header
+        List<WebElement> headers = wait.until(
+                ExpectedConditions.visibilityOfAllElementsLocatedBy(
+                        By.xpath("//table//th")
+                )
+        );
+        int colIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            if (columnName.equals(headers.get(i).getText().trim())) {
+                colIndex = i + 1; // XPath is 1-based
+                break;
+            }
+        }
+        if (colIndex == -1) {
+            return false; // header not found
+        }
+
+        // Locate first data row for that column
+        List<WebElement> dataCells = driver.findElements(By.xpath(
+                "//table//tr[not(contains(@class,'filter'))][position()>1]/td[" + colIndex + "]"
+        ));
+        if (dataCells.isEmpty()) {
+            dataCells = driver.findElements(By.xpath(
+                    "//table//tbody/tr[1]/td[" + colIndex + "]"
+            ));
+        }
+        if (dataCells.isEmpty()) {
+            return false;
+        }
+
+        String actualValue = dataCells.get(0).getText().trim();
+        String trimmedExpectedValue = expectedValue == null ? "" : expectedValue.trim();
+        return actualValue.equals(trimmedExpectedValue);
+    }
+
+    public static String generateRandomAlphanumeric(int length) {
+        if (length < 1) {
+            throw new IllegalArgumentException("length must be > 0");
+        }
+        StringBuilder sb = new StringBuilder(length);
+        for (int i = 0; i < length; i++) {
+            int idx = SECURE_RANDOM.nextInt(ALPHANUM.length());
+            sb.append(ALPHANUM.charAt(idx));
+        }
+        return sb.toString();
+    }
+
+    public static String xpathLiteral(String value) {
+        if (value == null) {
+            return "''";
+        }
+        if (!value.contains("'")) {
+            // Safe to wrap in single quotes
+            return "'" + value + "'";
+        }
+        if (!value.contains("\"")) {
+            // Safe to wrap in double quotes
+            return "\"" + value + "\"";
+        }
+        // Contains both single and double quotes: split on double quotes and concat pieces
+        String[] parts = value.split("\"", -1); // keep trailing empty part if any
+        StringBuilder sb = new StringBuilder("concat(");
+        for (int i = 0; i < parts.length; i++) {
+            if (i > 0) {
+                sb.append(", '\"', ");
+            }
+            sb.append("'").append(parts[i]).append("'");
+        }
+        sb.append(")");
+        return sb.toString();
     }
 }

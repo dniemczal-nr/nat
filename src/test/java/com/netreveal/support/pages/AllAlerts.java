@@ -19,6 +19,7 @@ public class AllAlerts {
     private String typeSubTypeFilter;
     private String statusFilter;
     private String createdBetweenFrom;
+    private String amountBetween;
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -99,6 +100,10 @@ public class AllAlerts {
 
     public String getCreatedBetweenFrom() {
         return createdBetweenFrom;
+    }
+
+    public String getAmountBetween() {
+        return amountBetween;
     }
 
     public String getAssignedTo() {

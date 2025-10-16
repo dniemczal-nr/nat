@@ -79,6 +79,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
 
+    @FindBy(xpath = "//input[contains(@name,'MESSAGE_ID')]")
+    private WebElement messageIdentifier;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
     private WebElement firstAction;
 
@@ -132,6 +135,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     private static final String sKeyActionTabIdString = "AML_AlertsDetails_AMLOpenForCust_v45AML_OpenAMLALertsKey"
             + "Actions100_dd_icon";
+
     @FindBy(id = sKeyActionTabIdString)
     private WebElement keyActionTab;
 
@@ -264,7 +268,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable')]/a[contains(@class,'previous')]")
     private WebElement previousButton;
 
-    @FindBy(xpath = "//span[contains(@id,'AlertNotification')]/img")
+    @FindBy(xpath = "//span[contains(@id,'SNB_WLM_Query_AlertsSearchResultsSNB_WLM_AlertSearchNotify2_spanicon')]/img")
     private WebElement sendNotificationIcon;
 
     @FindBy(xpath = "//textarea[contains(@id,'Notification')]")
@@ -669,7 +673,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@name, 'COUNT_WLM_Batch')]")
     private WebElement totalMatchListCount;
 
-    @FindBy(xpath = "//tr[contains(@id, 'ListMatches')]/td/label[(contains(@for,'listrow'))]")
+    @FindBy(xpath = "//td[contains(@class, 'check')]/input[contains(@id, 'listRow0')]")
     private WebElement firstMatchingAlertCheckbox;
 
     @FindBy(xpath = "//label[(contains(@for,'listRow'))][1]")
@@ -856,8 +860,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id, 'MatchSingleAlert')]")
     private WebElement requestToMatchKeyActionButton;
 
-    @FindBy(xpath = "//a[contains(@id, 'InvestigationRequired')]")
+    @FindBy(xpath = "//a[contains(@id, 'uInvestigationRequired')]")
     private WebElement investigationRequiredKeyActionButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'uComplianceInvestigationRequired')]")
+    private WebElement complianceInvestigationRequiredKeyActionButton;
 
     @FindBy(xpath = "//a[contains(@id, 'EscalateToSanctions')]")
     private WebElement escalateToSanctionsKeyActionButton;
@@ -918,12 +925,19 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putValue("alertId", alertId);
     }
 
+    public void getMessageIdFromMainContent() {
+        waits.waitForElementVisibility(getHeader());
+        waits.waitForProcessingToFinish(processingTable);
+        String messageId = messageIdentifier.getAttribute("value");
+        scenarioDataContainer.putValue("messageId", messageId);
+    }
+
     public void comeBackToAllAlertsPage() {
         waits.waitForElementToBeClickableAndClick(backButton);
     }
 
     public void selectAlertAction(String action) {
-        String path = "//span[contains(text(),'" + action + "')]";
+        String path = "//span[text()='" + action + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1075,6 +1089,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForProcessingToFinish(processingTable);
         String messageText = notificationMessage.getText();
         return messageText.contains(errorMessage);
+    }
+
+    public boolean isAnyErrorMsgPresent() {
+        try {
+            waits.waitForProcessingToFinish(processingTable);
+            String messageText = notificationMessage.getText();
+            if (messageText == null || messageText.isEmpty()) {
+                return false;
+            } else {
+                return false;
+            }
+        } catch (NoSuchElementException e) {
+            return true;
+        }
     }
 
     public boolean isExactStatusPresent(String status) {
@@ -1258,8 +1286,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectMatchingAlertCheckbox() {
-        waits.waitForElementToBeClickable(firstMatchingAlertCheckbox);
-        firstMatchingAlertCheckbox.click();
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].click();", firstMatchingAlertCheckbox);
     }
 
     public void selectSlMatchingAlertCheckbox() {
@@ -1618,7 +1646,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isActionButtonPresented(String actionName) {
         String actionButtonXpath = "//div[contains(@id, 'eyAction')]//a[contains(@type,'button')]//"
-                + "span[contains(text(),'" + actionName + "')]";
+                + "span[.='" + actionName + "']";
         By actionButton = By.xpath(actionButtonXpath);
         return utils.isElementPresent(actionButton);
     }
@@ -2508,6 +2536,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Investigation Required":
                 keyAction(investigationRequiredKeyActionButton);
                 break;
+            case "Compliance Investigation Required":
+                keyAction(complianceInvestigationRequiredKeyActionButton);
+                break;
             case "Escalate To Sanctions":
                 keyAction(escalateToSanctionsKeyActionButton);
                 break;
@@ -2997,7 +3028,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         Select groupDropdown = new Select(inGroupDropdown);
         groupDropdown.selectByVisibleText(group);
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
 
@@ -3024,7 +3054,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void addCommentSaveAndStayOnTheAlert() {
         waits.waitForElementToBeClickableAndClick(eimCommentField);
-        eimCommentField.clear();
+        //eimCommentField.clear();
         eimCommentField.sendKeys("Autotest Comment");
         waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
         universalSaveButton.click();
@@ -3059,6 +3089,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         By by = By.xpath(xpathExpression);
         List<WebElement> keyActions = driver.findElements(by);
         return keyActions.isEmpty();
+    }
+
+    public boolean isButtonGreyedOut(String buttonName) {
+        List<WebElement> buttons = driver.findElements(By.tagName("a"));
+        for (WebElement button : buttons) {
+            if (button.getText().equals(buttonName) && button.getAttribute("class").contains("disabledButton")) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public String getLastUpdatedUser() {

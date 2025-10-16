@@ -48,11 +48,9 @@ public class MyWorkStepDefs {
     @When("^I am providing and submitting a search criteria on My Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
-        myAlertsPage.expandSearchMyAlertsSection();
-        myAlertsPage.maximiseLinkedToSection();
         myAlertsPage.resetResultView();
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        myAlertsPage.fillAllAlertsFields(list);
+        Map<String, String> criteria = dataTable.asMap(String.class, String.class);
+        myAlertsPage.fillMyAlertsFields(criteria);
         myAlertsPage.clickSearch();
     }
 
@@ -72,6 +70,16 @@ public class MyWorkStepDefs {
         myAlertsPage.selectColumnToBeVisible(column);
         assertThat(myAlertsPage.isColumnVisible(column)).isTrue();
     }
+
+    @Then("^I add the \"(.*)\" column to the result section on my alerts if not visible$")
+    public void iAddTheColumnToTheResultSectionOnMyAlertsIfNotVisible(String column) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        if (!myAlertsPage.isColumnVisible(column)) {
+            myAlertsPage.selectColumnToBeVisible(column);
+        }
+        assertThat(myAlertsPage.isColumnVisible(column)).isTrue();
+    }
+
 
     @When("^I make sure that Search My Alerts section is maximized$")
     public void iMakeSureThatSearchMyAlertsSectionIsMaximized() {
@@ -396,7 +404,6 @@ public class MyWorkStepDefs {
     @When("^I search remembered Alert on My Alerts Page$")
     public void iSearchRememberedAlertOnAllAlertsPage() {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
-        myAlertsPage.resetResultView();
         myAlertsPage.searchRememberedAlert();
         myAlertsPage.clickSearch();
     }
@@ -527,10 +534,22 @@ public class MyWorkStepDefs {
         assertThat(sentItemsPage.isNotificationPresent()).isTrue();
     }
 
+    @Then("^I assert that Notification with \"([^\"]*)\" is sent on Sent Items Notification Page$")
+    public void iAssertThatNotificationIsSentOnSentItemsNotificationPage(String notificationText) {
+        sentItemsPage = SentItemsPage.initSentItemsPage();
+        assertThat(sentItemsPage.isDesribedNotificationPresent(notificationText)).isTrue();
+    }
+
     @Then("^I assert that Notification is sent on Inbox Notification Page$")
     public void iAssertThatNotificationIsSentOnInboxNotificationPage() {
         inboxPage = InboxPage.initInboxPage();
         assertThat(inboxPage.isNotificationPresent()).isTrue();
+    }
+
+    @Then("^I assert that Notification with \"([^\"]*)\" is sent on Inbox Notification Page$")
+    public void iAssertThatDescribedNotificationIsSentOnInboxNotificationPage(String firstLineOfNotificationText) {
+        inboxPage = InboxPage.initInboxPage();
+        assertThat(inboxPage.isDescribedNotificationPresent(firstLineOfNotificationText)).isTrue();
     }
 
     @When("^I access first available Notification on Inbox Notification Page$")

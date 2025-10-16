@@ -58,7 +58,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'ListTask')]")
     private WebElement listOfTaskSection;
 
-    @FindBy(xpath = "//a[@title='Go To Next Page ']")
+    @FindBy(xpath = "//a[@title='Go To Next Page']")
     private WebElement nextPageButton;
 
     @FindBy(xpath = "//div[@id='load']")
@@ -113,7 +113,11 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     }
 
     public boolean isCorrectTaskPresent() {
-        waits.waitForElementVisibility(getHeader());
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         String path = "//td[contains(@class,'TaskDaily')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("taskDescription") + "')]";
         return utils.isElementPresent(By.xpath(path));

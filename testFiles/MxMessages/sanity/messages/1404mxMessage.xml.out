@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<Message>
+<Id>SSSMP1VUIO-1404_tstmsg001</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="60">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[2980885086011916545]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>

@@ -14,6 +14,7 @@ public class Config {
     private static final String jenkinsBuildInfo = System.getProperty(jenkinsBuildInfoKey,
             "jenkins_build_info_not_provided" + System.currentTimeMillis());
     private static String properties = sDefaultPropertyFilePath;
+    //private static String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static ResourceBundle bundle;
 
     public static void setCustomPropertiesFileName() {
@@ -51,6 +52,10 @@ public class Config {
         return appTestEnvironment;
     }
 
+    public static String getProperty(String s) {
+        return getProperty(s, false);
+    }
+
     private static String getProperty(String s, boolean withAppHostNamePrefix) {
         String value;
         if (bundle == null) {
@@ -80,10 +85,6 @@ public class Config {
 
     public static String getAcquisitionFolderOnBatchServerPath() {
         return sAcquisitionFolderOnBatchServerPath;
-    }
-
-    public static String getBatchwatchFolderOnBatchServerPath() {
-        return sBatchwatchFolderOnBatchServerPath;
     }
 
     public static String getSmbdConfigFolderOnSmbdServerPath() {
@@ -118,10 +119,6 @@ public class Config {
         return getEnvironmentFolderPath() + sAccountTestFilesPath;
     }
 
-    public static String getCustomerAccountLinkTestFilesPath() {
-        return getEnvironmentFolderPath() + sCustomerAccountLinkTestFilesPath;
-    }
-
     public static String getTestDataAcquisitionFolderPath() {
         return getEnvironmentFolderPath() + sTestDataAcquisitionFolderPath;
     }
@@ -154,10 +151,6 @@ public class Config {
         return getEnvironmentFolderPath() + sTemporaryDataFolderPath;
     }
 
-    public static String getBatchwatchCustomerTestFilesPath() {
-        return getEnvironmentFolderPath() + sBatchwatchCustomerTestFilesPath;
-    }
-
     public static String getWatchlistTestFilesPath() {
         return getEnvironmentFolderPath() + sWatchlistTestFilesPath;
     }
@@ -166,12 +159,8 @@ public class Config {
         return getEnvironmentFolderPath() + sInsuranceAmlDetectionFolderPath;
     }
 
-    public static String getSqlQueriesFolderPath() {
-        return sSqlQueriesFolderPath;
-    }
-
     public static String getTestDataFolderPath() {
-        return sTestDataFolderPath;
+        return getEnvironmentFolderPath();
     }
 
     public static String getEnvironmentFolderPath() {
@@ -199,92 +188,82 @@ public class Config {
     }
 
     public static String getProjectName() {
-        return getProperty(sProjectName, false);
+        return getProperty(sProjectName);
     }
 
+    public static final String sDBConnectionString = "dbConnectionString";
+
     public static String getDBConnectString() {
-        return getProperty(sDefaultDBConnectionString, false);
+        return getProperty(sDBConnectionString);
     }
 
     public static String getDBUserName() {
-        return getProperty(sDBUsername, false);
+        return getProperty(sDBUsername);
     }
 
     public static String getDBPassword() {
-        return getProperty(sDBPassword, false);
+        return getProperty(sDBPassword);
     }
 
     public static String getAutoTestDBConnectString() {
-        return getProperty(sAutoTestDBConnectionString, false);
+        return getProperty(sAutoTestDBConnectionString);
     }
 
     public static String getAutoTestDBUserName() {
-        return getProperty(sAutoTestDBUsername, false);
+        return getProperty(sAutoTestDBUsername);
     }
 
     public static String getAutoTestDBPassword() {
-        return getProperty(sAutoTestDBPassword, false);
+        return getProperty(sAutoTestDBPassword);
     }
 
     public static String getDBDriverName() {
-        return getProperty(Constants.sDBDriverName, false);
+        return getProperty(sDBDriverName);
     }
 
     public static String getRestApiLoginName() {
-        return getProperty(sRestApiLoginName, false);
+        return getProperty(sRestApiLoginName);
     }
 
     public static String getRestApiPassword() {
-        return getProperty(sRestApiPassword, false);
+        return getProperty(sRestApiPassword);
     }
 
     public static String getRestApiEnvironment() {
-        return getProperty(sRestApiPassword, false);
+        return getProperty(sRestApiPassword);
     }
 
     public static String getRestApiUrlToGetToken() {
-        return getProperty(sRestApiUrlToGetToken, false);
+        return getProperty(sRestApiUrlToGetToken);
 
     }
 
     public static String getRestApiUrlToProcessRtMessage() {
-        return getProperty(sRestApiUrlToProcessRtMessage, false);
+        return getProperty(sRestApiUrlToProcessRtMessage);
     }
 
     public static String getAppHostName() {
-        return appHostName != null ? appHostName : getProperty(sAppHostName, false);
+        return appHostName != null ? appHostName : getProperty(sAppHostName);
     }
 
     public static String getAppPort() {
-        return appPort != null ? appPort : getProperty(sAppPort, false);
+        return appPort != null ? appPort : getProperty(sAppPort);
     }
 
     public static String getSvnTestDataUrl() {
-        return getProperty(sSvnTestDataDirectory, false);
+        return getProperty(sSvnTestDataDirectory);
     }
 
     public static String getSvnUsername() {
-        return getProperty(sSVNUsername, false);
+        return getProperty(sSVNUsername);
     }
 
     public static String getSvnPassword() {
-        return getProperty(sSVNPassword, false);
-    }
-
-    public static String getSvnBatchwatchCustomersFileDirectory() {
-        return sSvnBatchwatchCustomersFileDirectory;
-    }
-
-    public static String getSvnAutomationTestsWorkspaceDirectory() {
-        return sSvnAutomationTestsWorkspaceDirectory;
+        return getProperty(sSVNPassword);
     }
 
     public static String getSvnAutomationTestsEnvironmentWorkspaceDirectory() {
         return sSvnAutomationTestsWorkspaceDirectory + File.separator + appTestEnvironment;
-    }
-
-    public static String getSvnSqlFilesDirectory() {
-        return sSvnSqlFilesDirectory;
     }
 
     public static String getSvnTestUsersDirectory() {
@@ -296,7 +275,7 @@ public class Config {
     }
 
     public static String getSvnRealTimeTestMessagesDirectory() {
-        return getProperty(sSvnRealTimeTestMessagesDirectory,false);
+        return getProperty(sSvnRealTimeTestMessagesDirectory);
     }
 
     public static String getSvnWatchlistFileDirectory() {
@@ -322,7 +301,7 @@ public class Config {
     }
 
     public static String getSvnTestDataDirectory() {
-        return sSvnTestDataDirectory;
+        return getProperty(sSvnTestDataDirectory);
     }
 
     public static String getSvnRunAmlScriptDirectory() {
@@ -330,125 +309,190 @@ public class Config {
     }
 
     public static String getUserDataAdminUsername() {
-        return getProperty(sUserDataAdminUsername, false);
+        return getProperty(sUserDataAdminUsername);
     }
 
     public static String getUserDataAdminPassword() {
-        return getProperty(sUserDataAdminPassword, false);
+        return getProperty(sUserDataAdminPassword);
     }
 
     public static String getUserDataDefaultPassword() {
-        return getProperty(sUserDataDefaultPassword, false);
+        return getProperty(sUserDataDefaultPassword);
     }
 
     public static String getBatchServerUserName(int batchServerNo) {
         switch (batchServerNo) {
             case 2:
-                return getProperty(sBatchServerUserName2, false);
+                return getProperty(sBatchServerUserName2);
             case 1:
             default:
-                return getProperty(sBatchServerUserName, false);
+                return getProperty(sBatchServerUserName);
         }
-    }
-
-    public static String getSmbdServerUserName() {
-        return getProperty(sSmbdServerUserName, false);
     }
 
     public static String getBatchServerHost(int batchServerNo) {
         switch (batchServerNo) {
             case 2:
-                return getProperty(sBatchServerHost2, false);
+                return getProperty(sBatchServerHost2);
             case 1:
             default:
-                return getProperty(sBatchServerHost, false);
+                return getProperty(sBatchServerHost);
         }
     }
 
+    public static String getSmbdServerPrivateKeyLocalPath() {
+        return getProperty(sSmbdServerPrivateKeyLocalPath);
+    }
+
+    public static String getSmbdServerPort() {
+        return getProperty(sSmbdServerPort);
+    }
+
+    public static String getSmbdServerUserName() {
+        return getProperty(sSmbdServerUserName);
+    }
+
     public static String getSmbdServerHost() {
-        return getProperty(sSmbdServerHost, false);
+        return getProperty(sSmbdServerHost);
     }
 
     public static String getBatchServerPrivateKeyLocalPath(int batchServerNo) {
         switch (batchServerNo) {
             case 2:
-                return getProperty(sBatchServerPrivateKeyLocalPath2, false);
+                return getProperty(sBatchServerPrivateKeyLocalPath2);
             case 1:
             default:
-                return getProperty(sBatchServerPrivateKeyLocalPath, false);
+                return getProperty(sBatchServerPrivateKeyLocalPath);
         }
-    }
-
-    public static String getSmbdServerPrivateKeyLocalPath() {
-        return getProperty(sSmbdServerPrivateKeyLocalPath, false);
     }
 
     public static String getBatchServerPort(int batchServerNo) {
         switch (batchServerNo) {
             case 2:
-                return getProperty(sBatchServerPort2, false);
+                return getProperty(sBatchServerPort2);
             case 1:
             default:
-                return getProperty(sBatchServerPort, false);
+                return getProperty(sBatchServerPort);
         }
-    }
-
-    public static String getSmbdServerPort() {
-        return getProperty(sSmbdServerPort, false);
     }
 
     public static String getJenkinsBuildInfo() {
         return jenkinsBuildInfo;
     }
 
+    public static String getMqServerHost() {
+        return getProperty(sMqServerHost);
+    }
+
+    public static String getFullHostname(String host) {
+        return switch (host) {
+            case "MQ" -> getMqServerHost();
+            default -> null;
+        };
+    }
+
+    public static String getMqChannel() {
+        return getProperty(sMqChannel);
+    }
+
+    public static String getQManager() {
+        return getProperty(sQManager);
+    }
+
+    public static String getCustomerInputQueueName() {
+        return getProperty(sCustomerInputQueueName);
+    }
+
+    public static String getWlmImiCibInputQueueName() {
+        return getProperty(sWlmImiCibInputQueueName);
+    }
+
+    public static String getWlmHoInputQueueName() {
+        return getProperty(sWlmHoInputQueueName);
+    }
+
+    public static String getCusSloOneQueueName() {
+        return getProperty(sCusSloOneQueueName);
+    }
+
+    public static String getWlmImiCibOutputOneQueueName() {
+        return getProperty(sWlmImiCibOutputOneQueueName);
+    }
+
+    public static String getWlmHoOutputOneQueueName() {
+        return getProperty(sWlmHoOutputOneQueueName);
+    }
+
+    public static String getWlmImiCibOutputTwoQueueName() {
+        return getProperty(sWlmImiCibOutputTwoQueueName);
+    }
+
+    public static String getCusRomOneQueueName() {
+        return getProperty(sCusRomOneQueueName);
+    }
+
+    public static String getMqUserId() {
+        return getProperty(sMqUserId);
+    }
+
+    public static String getMqUserPassword() {
+        return getProperty(sMqUserPassword);
+    }
+
+    public static String getMqPort() {
+        return getProperty(sMqPort);
+    }
+
     public static String getCustomersTemplateBatch() {
         return sCustomerTemplateBatch;
     }
 
-    public static String getFullHostname(String host) {
-        switch (host) {
-            case "BATCH":
-                return getBatchServerHost(0);
-            case "MQ":
-                return getMqServerHost();
-            default:
-                return null;
-        }
+    public static String getAccountsTemplateBatch() {
+        return sAccountTemplateBatch;
     }
 
-    private static String getMqServerHost() {
-        return getProperty(sMqServerHost, false);
+    public static String getSqlQueriesFolderPath() {
+        return null;
     }
 
-    public static String getMqPort() {
-        return getProperty(sMqPort, false);
+    public static String getBatchwatchCustomerTestFilesPath() {
+        return null;
     }
 
-    public static String getWlmImiCibOutputOneQueueName() {
-        return getProperty(sWlmImiCibOutputOneQueueName, false);
+    public static String getCustomerAccountLinkTestFilesPath() {
+        return null;
     }
 
-    public static String getWlmHoOutputOneQueueName() {
-        return getProperty(sWlmHoOutputOneQueueName, false);
+    public static String getBatchwatchFolderOnBatchServerPath() {
+        return null;
     }
 
-    public static String getMqChannel() {
-        return getProperty(sMqChannel, false);
+    public static String getSvnAutomationTestsWorkspaceDirectory() {
+        return null;
     }
 
-    public static String getQManager() {
-        return getProperty(sQManager, false);
+    public static String getSvnSqlFilesDirectory() {
+        return null;
     }
 
-    public static String getMqUserId() {
-        return getProperty(sMqUserId, false);
+    public static String getSvnBatchwatchCustomersFileDirectory() {
+        return null;
     }
 
-    public static String getMqUserPassword() {
-        return getProperty(sMqUserPassword, false);
+    public static String getMessageEnvelope() {
+        return sMxMessageEnvelope;
     }
 
-    public static String getWlmImiCibInputQueueName() {
-        return getProperty(sWlmImiCibInputQueueName, false);
+    public static String getSoapUsername() {
+        return getProperty(sSoapUsername, false);
     }
+
+    public static String getSoapPassword() {
+        return getProperty(sSoapPassword, false);
+    }
+
+    public static String getSoapServerHost() {
+        return getProperty(sSoapServerHost, false);
+    }
+
 }

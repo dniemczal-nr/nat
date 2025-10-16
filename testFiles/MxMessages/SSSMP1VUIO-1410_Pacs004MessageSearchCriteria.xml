@@ -1,0 +1,65 @@
+<Message>
+	<Id>PACS004_MAP_00111</Id>
+	<Type>SWIFT-MX</Type>
+	<Sequence>SARIE-MX-SNB</Sequence>
+	<Data><![CDATA[
+<Body>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.004.001.11">
+  <FIToFIPmtRtr>
+    <GrpHdr>
+      <MsgId>MSG20240628001</MsgId>
+      <CreDtTm>2024-06-28T13:00:00Z</CreDtTm>
+      <SttlmInf>
+        <ThrdRmbrsmntAgt>
+          <FinInstnId>
+            <BICFI>THDRBICXXXX</BICFI>
+          </FinInstnId>
+        </ThrdRmbrsmntAgt>
+      </SttlmInf>
+    </GrpHdr>
+    <TxInf>
+      <OrgnlInstrId>PACS00400111</OrgnlInstrId>
+      <OrgnlTxRef>
+        <Dbtr>
+          <Nm>AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN</Nm>
+        </Dbtr>
+        <DbtrAgt>
+          <FinInstnId>
+            <BICFI>DEBTBICXXX</BICFI>
+          </FinInstnId>
+          <BrnchId>
+            <Nm>Debtor Bank Name</Nm>
+          </BrnchId>
+        </DbtrAgt>
+        <DbtrAcct>
+          <Id>
+            <Othr>
+              <Id>DEBTOR-ACCOUNT-001</Id>
+            </Othr>
+          </Id>
+        </DbtrAcct>
+        <Cdtr>
+          <Nm>Original Creditor Name</Nm>
+        </Cdtr>
+        <CdtrAgt>
+          <FinInstnId>
+            <BICFI>CREDTICXXX</BICFI>
+          </FinInstnId>
+          <BrnchId>
+            <Nm>Creditor Bank Name</Nm>
+          </BrnchId>
+        </CdtrAgt>
+        <CdtrAcct>
+          <Id>
+            <Othr>
+              <Id>CREDITOR-ACCOUNT-001</Id>
+            </Othr>
+          </Id>
+        </CdtrAcct>
+      </OrgnlTxRef>
+    </TxInf>
+  </FIToFIPmtRtr>
+</Document>
+</Body>
+    ]]></Data>
+</Message>

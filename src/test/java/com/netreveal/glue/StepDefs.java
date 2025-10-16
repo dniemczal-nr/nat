@@ -77,6 +77,28 @@ public class StepDefs {
         commonNetRevealPage = mainMenuPage.goToPage(pageName);
     }
 
+    @When("^I open menu item \"(.*)\" and confirm the page name is: \"(.*)\"$")
+    public void iOpenMenuItemAndConfirmPageName(String menuItemPath, String pageName) {
+        // Initialize and navigate to the main menu
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.goToMainMenuSection();
+
+        // Navigate to the page using the menu item path
+        commonNetRevealPage = mainMenuPage.goToPage(menuItemPath);
+
+        // Confirm the page name
+        commonNetRevealPage.iSeePageWithName(pageName);
+    }
+
+    @When("I open menu item with following path:")
+    public void iOpenMenuItemWithFollowingPath(io.cucumber.datatable.DataTable dataTable) {
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> row : rows) {
+            String pathToMenuItem = row.get("PATH");
+            commonNetRevealPage = mainMenuPage.goToPage(pathToMenuItem);
+        }
+    }
+
     @When("^I open menu item: \"(.*)\" - step \"(.*)\" active")
     public void iOpenMenuItemStepActive(String pageName, String isOrIsNotActive) {
         if (isOrIsNotActive.equals("is")) {

@@ -1,0 +1,50 @@
+<Message>
+	<Id>PAIN001_MAP_00109</Id>
+	<Type>SWIFT-MX</Type>
+	<Sequence>SARIE-MX-SNB</Sequence>
+	<Data><![CDATA[
+<Body>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09">
+    <CstmrCdtTrfInitn>
+        <PmtInf>
+            <PmtInfId>PMTINFID001</PmtInfId>
+            <Dbtr>
+                <Nm>Debtor Name</Nm>
+                <Id>
+                    <OrgId>
+                        <AnyBIC>DEBTBICXXX</AnyBIC>
+                    </OrgId>
+                </Id>
+            </Dbtr>
+            <DbtrAcct>
+                <Id>
+                    <IBAN>DE21500105170123456789</IBAN>
+                </Id>
+            </DbtrAcct>
+            <CdtTrfTxInf>
+                <PmtId>
+                    <InstrId>PAIN00100109</InstrId>
+                </PmtId>
+                <Amt>
+                    <InstdAmt ccy="EUR">1000</InstdAmt>
+                </Amt>
+                <Cdtr>
+                    <Nm>AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN</Nm>
+                    <Id>
+                        <OrgId>
+                            <AnyBIC>CREDTICXXX</AnyBIC>
+                        </OrgId>
+                    </Id>
+                </Cdtr>
+                <CdtrAcct>
+                    <Id>
+                        <IBAN>CR89370400440532013000</IBAN>
+                    </Id>
+                </CdtrAcct>
+            </CdtTrfTxInf>
+        </PmtInf>
+    </CstmrCdtTrfInitn>
+</Document>
+</Body>
+    ]]></Data>
+</Message>

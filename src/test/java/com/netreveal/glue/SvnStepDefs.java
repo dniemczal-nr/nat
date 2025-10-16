@@ -1,9 +1,6 @@
 package com.netreveal.glue;
 
-import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.SvnClient;
-import com.netreveal.support.TestDataHandler;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import com.util.Config;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
@@ -18,6 +15,7 @@ public class SvnStepDefs {
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = new Utils();
+    private String message;
 
     @When("I get Test Users xml file from SVN and put it locally")
     public void iGetTestUsersXmlFileFromSvnAndPutItOnLocalMachineToUseItInNextSteps() {
@@ -25,10 +23,53 @@ public class SvnStepDefs {
                 Config.getUsersTestFilesFolderPath());
     }
 
+    @When("^I prepare a raw WLM TF message from SVN file \"(.*)\"$")
+    public void iPrepareRawAWlmTfMessageFromSvn(String fileName) {
+        message = svnClient.getFileContentFromSvnRepository(
+                Config.getSvnRealTimeTestMessagesDirectory(), fileName
+        );
+        System.out.println("Prepared WLM TF Message: " + message);
+        CommonDataHolder.getInstance().setWlmTfRawMessage(message); // Store in shared holder
+    }
+
+
+    @When("^I prepare a raw WLM TF messages from SVN file \"(.*)\"$")
+    public void iPrepareRawAWlmTfMessagesFromSvn(String fileName) {
+        // Fetch file content directly from SVN using the configured path
+        message = svnClient.getFileContentFromSvnRepository(
+                Config.getSvnRealTimeTestMessagesDirectory(), fileName
+        );
+        System.out.println("Prepared WLM TF Message: " + message);
+
+        // Split into individual <Message> blocks
+        java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("<Message>.*?</Message>", java.util.regex.Pattern.DOTALL | java.util.regex.Pattern.CASE_INSENSITIVE);
+        java.util.regex.Matcher matcher = pattern.matcher(message);
+        java.util.List<String> messages = new java.util.ArrayList<>();
+        while (matcher.find()) {
+            messages.add(matcher.group());
+        }
+
+        // Store in shared data holder for other step defs to access
+        CommonDataHolder.getInstance().setWlmTfRawMessage(message);
+        CommonDataHolder.getInstance().setWlmTfMessages(messages);
+
+        if (messages.size() > 1) {
+            System.out.println("Detected " + messages.size() + " <Message> blocks.");
+        } else {
+            System.out.println("Single <Message> block detected.");
+        }
+    }
+
     @When("I get Real Time messages file {string} from SVN and put it locally")
     public void iGetRealTimeMessagesFileFromSvnAndPutItLocally(String fileName) {
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnRealTimeTestMessagesDirectory(), fileName,
                 Config.getRealTimeMessagesFolderPath());
+    }
+
+    @When("I get Test Data file {string} from SVN Test Data directory and put it locally")
+    public void iGetTestDataFileFromSvnAndPutItLocally(String fileName) {
+        svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnTestDataDirectory(), fileName,
+                Config.getTestDataFolderPath());
     }
 
     @When("I get file {string} from SVN CUSTOMERS directory and put it locally")

@@ -15,6 +15,7 @@ public class Constants {
 
     public static final String sDefaultPropertyFilePath = "config/environment";
     public static final String sDefaultDBConnectionString = "dbConnectionString";
+    public static final String sDBConnectionString = "DbConnectionString";
     public static final String sDBUsername = "dbUsername";
     public static final String sDBPassword = "dbPassword";
     public static final String sDBDriverName = "dbDriverName";
@@ -47,12 +48,19 @@ public class Constants {
 
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
+    public static final String sUserDataPassword1 = "userDataPassword1";
 
     public static final String sProjectName = "ProjectName";
     public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
 
     public static final String sBatchServerUserName = "batchServerUserName";
     public static final String sBatchServerHost = "batchServerHost";
+    public static final String sSmbdServerHost = "smbdServerHost";
+    public static final String sUi2ServerHost = "ui2ServerHost";
+    public static final String sUiServerHost = "uiServerHost";
+    public static final String sRtServerHost = "rtServerHost";
+    public static final String sRt2ServerHost = "rt2ServerHost";
+    public static final String sMqServerHost = "mqServerHost";
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
     public static final String sBatchServerPort = "batchServerPort";
 
@@ -72,7 +80,6 @@ public class Constants {
     public static final String sBatchServerPort3 = "batchServerPort3";
 
     public static final String sSmbdServerUserName = "smbdServerUserName";
-    public static final String sSmbdServerHost = "smbdServerHost";
     public static final String sSmbdServerPrivateKeyLocalPath = "smbdServerPrivateKeyLocalPath";
     public static final String sSmbdServerPort = "smbdServerPort";
 
@@ -104,12 +111,39 @@ public class Constants {
     public static final String sTestDataFolderPath = "./testFiles";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
     public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";
+    public static final String sSoapUsername = "soapUsername";
+    public static final String sSoapPassword = "soapPassword";
+    public static final String sSoapServerHost = "soapServerHost";
 
     //CROSS ENVIRONMENT DATA
     public static final String sGroupsTestFilesFolderPath = sTestDataFolderPath + "/userGroups";
     public static final String sUsersTestFilesFolderPath = sTestDataFolderPath + "/users";
     public static final String sAttachmentsTestFilesFolderPath = sTestDataFolderPath + "/attachments";
     public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";
+
+    public static final String sMqChannel = "mqChannel";
+    public static final String sQManager = "qManager";
+    public static final String sCustomerInputQueueName = "customerInputQueueName";
+    public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
+    public static final String sWlmHoInputQueueName = "wlmHoInputQueueName";
+    public static final String sWlmImiCibOutputOneQueueName = "wlmImiCibOutputOneQueueName";
+    public static final String sWlmHoOutputOneQueueName = "wlmHoOutputOneQueueName";
+    public static final String sWlmImiCibOutputTwoQueueName = "wlmImiCibOutputTwoQueueName";
+    public static final String sCusSloOneQueueName = "cusSloOneQueueName";
+    public static final String sCustomerTemplateBatch = "20220701000000|NAT_W_sanity_001|0306900000|NAT_W_sanity_001||||||JOINT STOCK COMPANY ALFA-BANK||||||||||||||||FR|FR|FR||||||||||||C|ACTIVE||||||||||||||||||||||||123456789||||||||||||||||||||||||||||||||||||||||||||||BdT||||||||||||||||||||||||Y|Y||||||\n";
+    public static final String sAccountTemplateBatch = "_ACC|_ACC|_ACC||ACTIVE|D|EUR|20200531||1666.65||||000003|EMPLOYEE_ID||||||||||||||||||||||||||||||||||||||||||||||||||||||||||20200830||\n";
+    public static final String sCusRomOneQueueName = "cusRomOneQueueName";
+    public static final String sMqUserId = "mqUserId";
+    public static final String sMqUserPassword = "mqUserPassword";
+    public static final String sMqPort = "mqPort";
+    public static final String sAppTestEnvironment = "application.environment";
+    public static final String sApplicationHostName = "application.hostname";
+    public static final int DEFAULT_WAIT_INTERVAL_IN_SECONDS = 6;
+    public static String sMxMessageEnvelope = """
+            <Data><![CDATA[
+            QWERTY
+            ]]></Data>
+            """;
 
     //ENVIRONMENT DEPENDENT DATA
     public static final String sTestDataAcquisitionFolderPath = "/testDataAcquisition";
@@ -129,14 +163,5 @@ public class Constants {
     public static final String sScreenshotsFolderPath = "/errorsScreenshots";
     public static final String sWatchlistTestFilesPath = "/watchlist/worldcheck";
     public static final String sTemporaryDataFolderPath = "/temporaryData";
-    public static final String sCustomerTemplateBatch = "20220701000000|0306900871-NAT_W_QA3_001|0306900791|NAT_W_QA3_001||||||JOINT STOCK COMPANY ALFA-BANK||||||||||||||||FR|FR|FR||||||||||||C|ACTIVE||||||||||||||||||||||||123456789||||||||||||||||||||||||||||||||||||||||||||||BdT|||||||||||||||||||||||||||||||\n";
-    public static final String sMqPort = "mqPort";
-    public static final String sWlmImiCibOutputOneQueueName = "wlmImiCibOutputOneQueueName";
-    public static final String sWlmHoOutputOneQueueName = "wlmHoOutputOneQueueName";
-    public static final String sMqChannel = "mqChannel";
-    public static final String sQManager = "qManager";
-    public static final String sMqUserId = "mqUserId";
-    public static final String sMqUserPassword = "mqUserPassword";
-    public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
-    public static final String sMqServerHost = "mqServerHost";
+    public static String propertyFileKey;
 }
