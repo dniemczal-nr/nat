@@ -41,6 +41,7 @@ Feature:  OOTB - Notes and Files - Add and delete files
     And I wait here for: "5" seconds
     And I assert that I cannot see any element with the following texts
       | Test Comment For Adding File |
+    Then I am logging out
 
     Examples:
       | user                     | Domain             |

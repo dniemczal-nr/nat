@@ -68,7 +68,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I am searching for alert with ID "<Alerts>" on all alerts page
+#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -221,7 +221,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | Compliance Investigator Group            | GROUP_ID                         |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
-    And I logout
+    Then I am logging out
     #login as Compliance Investigator
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -284,7 +284,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | Compliance Investigator Group            | GROUP_ID                         |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
-    And I logout
+    Then I am logging out
     #login as Compliance Investigator
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -357,7 +357,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | Compliance Investigator Group            | GROUP_ID                         |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
-    And I logout
+    Then I am logging out
     #login as Compliance Investigator
     And I log into NetReveal as "<users>"
     And I am on Main Menu

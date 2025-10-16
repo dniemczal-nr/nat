@@ -28,9 +28,13 @@ Feature: SSSMP1VUIO-636-Import the list of internal BIC codes
     And I wait here for: "10" seconds
     Then I assert that I can see any element with text "Importing Lists completed successfully"
     When I click link with title: "List Name: Internal BIC Codes List"
-    And I assert that I can see any element with text "SWFT01"
-    And I assert that I can see any element with text "SWFT02"
-    And I assert that I can see any element with text "SWFT03"
+    And I assert that I can see any element with the following texts
+      | SWFT01 |
+      | SWFT02 |
+      | SWFT03 |
+#    And I assert that I can see any element with text "SWFT01"
+#    And I assert that I can see any element with text "SWFT02"
+#    And I assert that I can see any element with text "SWFT03"
 
     Examples:
 

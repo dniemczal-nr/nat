@@ -116,7 +116,10 @@ public class SoapApiStepDefs {
                 soapConnection.close();
             }
             // Store all transaction IDs for this scenario
-            transactionWorklistPage.scenarioDataContainer.putValue("transactionIds", String.valueOf(allTrxIds));
+            transactionWorklistPage.scenarioDataContainer.putValue(
+                    "transactionIds",
+                    String.join(",", allTrxIds) // stores without brackets/spaces
+            );
             System.out.println("DEBUG: All remembered transaction IDs so far: " + allTrxIds);
         } catch (Exception e) {
             System.err.println("Error occurred: " + e.getMessage());

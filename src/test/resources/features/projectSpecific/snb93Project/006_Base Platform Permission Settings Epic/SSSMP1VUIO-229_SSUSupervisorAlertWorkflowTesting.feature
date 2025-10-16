@@ -33,7 +33,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                                   | DROPDOWN FIELD NAME |
       | SSU Investigator Group                  | GROUP_ID            |
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
@@ -65,7 +65,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                                   | DROPDOWN FIELD NAME |
       | SSU Investigator Group                  | GROUP_ID            |
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     #Request Information
@@ -74,12 +74,12 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                     | DROPDOWN FIELD NAME              |
       | Query Team Group          | GROUP_ID                         |
-    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
-    And I logout
+    Then I am logging out
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -107,13 +107,14 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
       | VALUE                                   | DROPDOWN FIELD NAME |
       | SSU Investigator Group                  | GROUP_ID            |
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     #Request Information
@@ -122,7 +123,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                     | DROPDOWN FIELD NAME              |
       | Query Team Group          | GROUP_ID                         |
-    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -137,10 +138,10 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                                      | DROPDOWN FIELD NAME              |
       | SSU Investigator Group                     | GROUP_ID                         |
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     #Login as Payment Ops Supervisor
-    And I logout
+    Then I am logging out
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -175,8 +176,8 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I get Alert ID from main content on Alert Details Page
     #Execute Assign action
     And I select key action type: "Assign"
-    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+#    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
         #MAKING REQUEST RELEASE ACTION ON ALERT
@@ -184,7 +185,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%_%" user in "SSU Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
-    And I logout
+    Then I am logging out
     #login as Payment Ops Supervisor
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -195,8 +196,8 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     #Execute Investigation Required action
     And I select key action type: "Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+#    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     Then I assert that Alert status is "Under Investigation"
 
@@ -225,16 +226,16 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I get Alert ID from main content on Alert Details Page
     #Execute Assign action
     And I select key action type: "Assign"
-    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+#    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
         #MAKING REQUEST RELEASE ACTION ON ALERT
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%_%" user in "SSU Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%SSU%" user in "SSU Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
-    And I logout
+    Then I am logging out
     #login as Payment Ops Supervisor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -271,16 +272,16 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I get Alert ID from main content on Alert Details Page
     #Execute Assign action
     And I select key action type: "Assign"
-    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+#    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
     #MAKING REQUEST REJECT ACTION ON ALERT
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%_%" user in "SSU Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%SSU%" user in "SSU Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
-    And I logout
+    Then I am logging out
     #login as Payment Ops Supervisor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -325,17 +326,17 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
     #MAKING REQUEST RELEASE ACTION ON ALERT
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%_%" user in "SSU Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%SSU%" user in "SSU Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
-    And I logout
+    Then I am logging out
     #login as SSU Supervisor
     When I log into NetReveal as "<users>"
     And I am on Main Menu

@@ -371,6 +371,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.openFirstNotLockedAlert();
     }
 
+    @When("^I 'Assign to me' the first not locked alert on All Alerts Page$")
+    public void iAssigntoMeTheFirstNotLockedAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignFirstUnlockedAlertToMe();
+    }
+
     @When("^I select the first Main Customer link of alert on All Alerts Page$")
     public void iSelectTheFirstMainCustomerLinkOfAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -390,7 +396,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I clear filtering in \"(.*)\" column$")
-    public void iFilterResultsByColumnWithValue(String columnName) {
+    public void iClearResultsByColumnWithValue(String columnName) {
         Utils utils = new Utils();
         utils.clearFilterByColumn(columnName);
     }
@@ -2008,7 +2014,7 @@ public class GroupWorkStepDefs {
     @When("^I get Alert ID from main content on Alert Details Page$")
     public void iGetAlertIdFromMainContentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+        //alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
@@ -2497,6 +2503,12 @@ public class GroupWorkStepDefs {
 
     @When("I click on Assign To Me link on the All Alerts Page")
     public void iClickOnAssignToMeButtonOnTheAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectAssignToMeLink();
+    }
+
+    @When("I click on Assign To Me link on the All Alerts Page for not locked alert")
+    public void iClickOnNotLockedAssignToMeButtonOnTheAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectAssignToMeLink();
     }

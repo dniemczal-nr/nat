@@ -32,6 +32,7 @@ Feature:  OOTB - Notes and Files - Add Note
     And I click element by id: "WLM_AlertNotes_EimInt_v46tab"
     And I add a note on Alert Details Page
     And I assert that new Note is created on Alert Details Page
+    Then I am logging out
 
     Examples:
       | user                     | Domain             |

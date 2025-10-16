@@ -61,7 +61,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Alert status is "Information Requested"
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
-    And I logout
+    Then I am logging out
     #Log in as query_user
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -124,7 +124,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Alert status is "Information Requested"
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
-    And I logout
+    Then I am logging out
     #Perform Compliance Information Received from Information Requested
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -181,7 +181,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Alert status is "Information Requested"
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
-    And I logout
+    Then I am logging out
     #Log in as query_user
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -239,7 +239,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Alert status is "Information Requested"
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
-    And I logout
+    Then I am logging out
     #Log in as query_user
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -319,7 +319,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Alert status is "Information Requested"
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
-    And I logout
+    Then I am logging out
     #Log in as query_user
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -382,7 +382,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Alert status is "Information Requested"
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
-    And I logout
+    Then I am logging out
     #Perform Compliance Information Received from Information Requested
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -439,7 +439,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Alert status is "Information Requested"
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
-    And I logout
+    Then I am logging out
     #Log in as query_user
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -497,7 +497,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Alert status is "Information Requested"
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
-    And I logout
+    Then I am logging out
     #Log in as query_user
     And I log into NetReveal as "<users>"
     And I am on Main Menu

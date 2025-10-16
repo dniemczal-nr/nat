@@ -18,18 +18,22 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     #1st alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-    And I wait for end of the processing
-    And I filter results by "Type/Sub-Type" column with "Compliance" value
-    And I filter results by "Realtime Message ID" column with "BEAST_DM_COMPL_1" value
-    And I filter results by "Status" column with "New" value
+      | field     | value      |
+      | Date From | 01/05/2009 |
+#    And I wait for end of the processing
+    And I filter results by following criteria
+      | column              | value            |
+      | Type/Sub-Type       | Compliance       |
+      | Realtime Message ID | BEAST_DM_COMPL_1 |
+      | Status              | New              |
+#    And I filter results by "Type/Sub-Type" column with "Compliance" value
+#    And I filter results by "Realtime Message ID" column with "BEAST_DM_COMPL_1" value
+#    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I select key action type: "Request Release"
@@ -37,30 +41,32 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     And I hove over Key Actions button
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I wait here for: "5" seconds
+#    And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
     #2nd alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-    And I wait for end of the processing
-    And I filter results by "Type/Sub-Type" column with "Compliance" value
-    And I filter results by "Realtime Message ID" column with "BEAST_DM_COMPL_1" value
-    And I filter results by "Status" column with "New" value
+    And I click button with label: "Search"
+#    And I am providing and submitting a search criteria in WLM view on All Alerts:
+#      | field           | value      |
+#      | Date From       | 01/05/2009 |
+#    And I wait for end of the processing
+    And I filter results by following criteria
+      | column              | value            |
+      | Type/Sub-Type       | Compliance       |
+      | Realtime Message ID | BEAST_DM_COMPL_1 |
+      | Status              | New              |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I select key action type: "Request Release"
@@ -68,72 +74,81 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     And I hove over Key Actions button
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I wait here for: "5" seconds
+#    And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
+    Then I am logging out
 
   Scenario Outline: Preparing inactive alerts for SSU, AML and Payment Operations
     When I log into NetReveal as "admin"
     #1st alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-    And I wait for end of the processing
-    And I filter results by "Type/Sub-Type" column with "<domain>" value
-    And I filter results by "Status" column with "New" value
+      | field     | value      |
+      | Date From | 01/05/2009 |
+#    And I wait for end of the processing
+    And I filter results by following criteria
+      | column        | value    |
+      | Type/Sub-Type | <domain> |
+      | Status        | New      |
+#    And I filter results by "Type/Sub-Type" column with "<domain>" value
+#    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
-    And I search and select for "%System%" user in "<Group1>" group on the Search EIM User Page
+    And I search and select for "System User" user in "<Group1>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I select key action type: "Request Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "<Group2>" group on the Search EIM User Page
+    And I search and select for "System User" user in "<Group2>" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     And I hove over Key Actions button
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I wait here for: "5" seconds
+#    And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
      #2nd alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-    And I wait for end of the processing
-    And I filter results by "Type/Sub-Type" column with "<domain>" value
-    And I filter results by "Status" column with "New" value
+    And I click button with label: "Search"
+#    And I am providing and submitting a search criteria in WLM view on All Alerts:
+#      | field           | value      |
+#      | Date From       | 01/05/2009 |
+#    And I wait for end of the processing
+    And I filter results by following criteria
+      | column        | value    |
+      | Type/Sub-Type | <domain> |
+      | Status        | New      |
+#    And I filter results by "Type/Sub-Type" column with "<domain>" value
+#    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
-    And I search and select for "%System%" user in "<Group1>" group on the Search EIM User Page
+    And I search and select for "System User" user in "<Group1>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I select key action type: "Request Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "<Group2>" group on the Search EIM User Page
+    And I search and select for "System User" user in "<Group2>" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     And I hove over Key Actions button
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I wait here for: "5" seconds
+#    And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
+    Then I am logging out
 
     Examples:
       | domain             | Group1                                | Group2                              |
@@ -145,18 +160,19 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Inactive   |
-    And I wait for end of the processing
+#    And I wait for end of the processing
     And I filter results by "Type/Sub-Type" column with "<domain>" value
     And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
       | <domain> |
       | <domain> |
     And I click button with label: "Assign"
     And I assert that Error message "WRN5556 - You can only mass assign active alerts." is visible on Alert Details Page
+    Then I am logging out
+
     Examples:
       | users                    | domain             |
       | compliance_investigator  | Compliance         |
@@ -172,19 +188,23 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
-    And I filter results by "Status" column with "<Status>" value
-    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
-    And I wait here for: "5" seconds
+    And I filter results by following criteria
+      | column              | value           |
+      | Realtime Message ID | <RealtimeMsgID> |
+      | Status              | <Status>        |
+#    And I filter results by "Status" column with "<Status>" value
+#    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+#    And I wait here for: "5" seconds
     And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
       | <Status> |
       | <Status> |
     And I click button with label: "Assign"
     And I assert that Error message "WRN5602 - Selected alerts are in different domains. Please select alerts from the same domain to proceed." is visible on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users                   | RealtimeMsgID  | Status |
@@ -200,17 +220,22 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "<domain>" value
-    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+    And I filter results by following criteria
+      | column              | value           |
+      | Type/Sub-Type       | <domain>        |
+      | Realtime Message ID | <RealtimeMsgID> |
+#    And I filter results by "Type/Sub-Type" column with "<domain>" value
+#    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
     And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
       | <domain> |
       | <domain> |
     And I click button with label: "Assign"
     And I select value: "<Group>" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+    And I search and select for "System User" user in "<Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Workflow completion success message is visible on Confirmation page
     #And I am clearing search criteria on All Alerts Page
+    And I wait here for: "3" seconds
     And I search remembered Alert number 1 on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
      #Check audit log
@@ -223,6 +248,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I wait here for: "3" seconds
     And I search remembered Alert number 2 on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #And I wait for end of the processing
@@ -233,6 +259,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
+    Then I am logging out
 
     Examples:
       | users                    | Action               | Comment          | AuditFromStatus1 | AuditToStatus1      | Reason                           | domain             | Group                                 | RealtimeMsgID        |
@@ -254,8 +281,12 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | Date From       | 01/05/2009          |
       | Active/Inactive | Active              |
       | Status          | Under Investigation |
-    And I filter results by "Type/Sub-Type" column with "<domain>" value
-    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+    And I filter results by following criteria
+      | column              | value           |
+      | Type/Sub-Type       | <domain>        |
+      | Realtime Message ID | <RealtimeMsgID> |
+#    And I filter results by "Type/Sub-Type" column with "<domain>" value
+#    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
     And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
       | <domain> |
       | <domain> |
@@ -285,6 +316,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
+    Then I am logging out
 
     Examples:
       | users                    | Action               | Comment          | AuditFromStatus1    | AuditToStatus1      | Reason                    | domain             | Group                                 | AssignTo                | RealtimeMsgID        |
@@ -301,13 +333,16 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
-    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
-    And I filter results by "Status" column with "<Status>" value
+    And I filter results by following criteria
+      | column              | value           |
+      | Realtime Message ID | <RealtimeMsgID> |
+      | Status              | <Status>        |
+#    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+#    And I filter results by "Status" column with "<Status>" value
     And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
       | <Status> |
     And I click button with label: "Assign"
@@ -315,15 +350,19 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I search and select for "<User>" user in "<Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Workflow completion success message is visible on Confirmation page
-    And I wait for end of the processing
+#    And I wait for end of the processing
     #And I am on Main Menu
     #And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
-    And I filter results by "Status" column with "<Status>" value
-    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+    And I filter results by following criteria
+      | column              | value           |
+      | Realtime Message ID | <RealtimeMsgID> |
+      | Status              | <Status>        |
+#    And I filter results by "Status" column with "<Status>" value
+#    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
     And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
       | <Status> |
     And I click button with label: "Assign"
@@ -343,6 +382,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | <Status2> |
     And I click button with label: "Assign"
     And I assert that Error message "WRN5602 - Selected alerts are in different domains. Please select alerts from the same domain to proceed." is visible on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users                   | Group                         | RealtimeMsgID  | Status | Status2             | User                      |
@@ -358,15 +398,20 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am providing and submitting a search criteria on My Alerts:
       | field     | value      |
       | Date From | 01/05/2009 |
-    And I filter results by "Status" column with "<Status>" value
-    And I filter results by "Type/Sub-Type" column with "<domain>" value
-    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
+    And I filter results by following criteria
+      | column              | value           |
+      | Type/Sub-Type       | <domain>        |
+      | Status              | <Status>        |
+      | Realtime Message ID | <RealtimeMsgID> |
+#    And I filter results by "Status" column with "<Status>" value
+#    And I filter results by "Type/Sub-Type" column with "<domain>" value
+#    And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
     And I select checkboxes for alerts with values in column "DOMAIN_CODE" and remember their ids
       | <domain> |
       | <domain> |
     And I click button with label: "Assign"
     And I select value: "<Group>" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+    And I search and select for "System User" user in "<Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Workflow completion success message is visible on Confirmation page
     And I am on Main Menu
@@ -392,6 +437,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
+    Then I am logging out
 
 
     Examples:
@@ -420,13 +466,13 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Query Team Group" group on the Search EIM User Page
     And I assert that Alert status is "Information Requested"
     And I click button with label: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
@@ -463,7 +509,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | New                   |
     And I click button with label: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "System User" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I select value: "Reassign in absence" from dropdown list with name: "REASON_CODE"
     And I enter value: "Mass_assign_test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
@@ -490,4 +536,5 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     Then I assert that following reason: "Investigation Initial Assignment" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    Then I am logging out
 

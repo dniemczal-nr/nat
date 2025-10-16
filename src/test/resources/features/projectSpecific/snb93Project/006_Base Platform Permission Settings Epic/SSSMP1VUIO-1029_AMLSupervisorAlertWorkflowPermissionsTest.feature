@@ -77,6 +77,7 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
     And I select value: "AML Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "AML Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
+    Then I am logging out
 
 
   Scenario Outline: Test Key Action for AML Supervisor in status Under Investigation + Release/Reject Requested
@@ -125,9 +126,7 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I assert that Key Action "Release" is present on Alert Details Page
-
-
-
+    Then I am logging out
 
 
     Examples:

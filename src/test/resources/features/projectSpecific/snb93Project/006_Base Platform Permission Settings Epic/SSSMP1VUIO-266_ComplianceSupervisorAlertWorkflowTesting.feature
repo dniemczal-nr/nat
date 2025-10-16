@@ -93,7 +93,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
-    And I logout
+    Then I am logging out
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -160,7 +160,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     #Login as Compliance Supervisor
-    Then I logout
+    Then I am logging out
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -208,7 +208,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
-    Then I logout
+    Then I am logging out
     #login as Compliance Supervisor
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -262,7 +262,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
-    And I logout
+    Then I am logging out
     #login as Compliance Supervisor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -316,7 +316,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Alert status is "Compliance Confirmation"
-    Then I logout
+    Then I am logging out
   # Login as Compliance Supervisor and perform assertions
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -379,7 +379,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "<Status>"
-    Then I logout
+    Then I am logging out
   # Login as Compliance Supervisor and perform assertions
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -436,7 +436,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
-    And I logout
+    Then I am logging out
     #login as Compliance Supervisor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
