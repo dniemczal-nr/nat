@@ -35,7 +35,7 @@ Feature: SNBV8-521 - WLM S&P Screen Changes - Verifying Subject Details Section
     And I click element by id: "EIM_OtherCustAttributesPartition"
     And I select value: "<Customer>" from dropdown list with name: "CUSTOMER_TYPE_CODE"
     And I click button with label: "Search"
-    And I click element by id: "popup_EIM_ListCustomersMatchingrow0__EIM_CustomerActiveAlerts__EIM_Customers_ActiveAlertsonCustomers"
+    And I click on popup icon in column: "Active Alerts" for row: "1" in section "Matching Customers"
     And I click button with label: "Customer Alerts Screen"
     And I select the first available alert on Customer Page
     Then I see value: "Subject CIF" in field: "pairLeft captionspan_EIM_AlertSubjectDetailsSubjectID"
@@ -50,7 +50,8 @@ Feature: SNBV8-521 - WLM S&P Screen Changes - Verifying Subject Details Section
     And I do not see field: "Tax Number Type"
     And I do not see field: "Registration Number"
 
+
     Examples:
       | Customer  | Name                   |
       | Corporate | Custcpqa Validlinktype |
-      | Personal  | Sanctqa Persalert      |
+      | Personal  | Rania Khalil           |
