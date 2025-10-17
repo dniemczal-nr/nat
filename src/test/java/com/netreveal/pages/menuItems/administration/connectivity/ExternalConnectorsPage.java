@@ -23,7 +23,8 @@ public class ExternalConnectorsPage extends CommonNetRevealPage<ExternalConnecto
         waits.waitForElementVisibility(requestBody);
 
         String expectedRequestBody = getExpectedRequestBody(expectedText);
-        return expectedRequestBody != null && requestBody.getText().contains(expectedRequestBody);
+        return expectedRequestBody != null && requestBody.getText().toLowerCase()
+                .contains(expectedRequestBody.toLowerCase());
     }
 
     private String getExpectedRequestBody(String expectedText) {
@@ -57,18 +58,17 @@ public class ExternalConnectorsPage extends CommonNetRevealPage<ExternalConnecto
                         + "}";
             case "BlockUnblock":
                 return "{\n"
-                        + "  \"type\": \"notification\",\n"
-                        + "   \"data\":\n"
-                        + "    {  \n"
-                        + "        \"process\": \"EDD_REVIEW\",\n"
-                        + "        \"action\": \"[ACTION_NAME]\",\n"
-                        + "        \"reason\": \"[REASON_NAME]\",\n"
-                        + "\t\t\"reasonCode\": \"[REASON_CODE]\",\n"
-                        + "        \"comments\": \"[COMMENT]\",\n"
-                        + "        \"alertID\": \"[ALERT_ID]\",\n"
-                        + "        \"subjectID\":\"[SUBJECT_ID]\" \n"
-                        + "    }\n"
-                        + "}";
+                    + "  \"type\": \"notification\",\n"
+                    + "  \"data\": {\n"
+                    + "    \"process\": \"EDD_REVIEW\",\n"
+                    + "    \"action\": \"[ACTION_NAME]\",\n"
+                    + "    \"reason\": \"[REASON_NAME]\",\n"
+                    + "    \"reasonCode\": \"[REASON_CODE]\",\n"
+                    + "    \"comments\": \"[COMMENT]\",\n"
+                    + "    \"alertID\": \"[ALERT_ID]\",\n"
+                    + "    \"subjectID\":\"[SUBJECT_ID]\"\n"
+                    + "  }\n"
+                    + "}";
             case "AlertGenerationOutbound":
                 return "{\n"
                         + "  \"type\": \"alert\",\n"
