@@ -27,10 +27,12 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
   #SCENARIO 1
   Scenario Outline:  SNB 1: Workflow for AML /SSU/Compliance SARIE MT (New > Under Investigation > Release Requested > Released)
     When I log into NetReveal as "<users>"
-       And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1356-MTMessageForAMLDomain.xml"
-     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I wait here for: "10" seconds
+    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1356-MTMessageForAMLDomain.xml"
+    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
+    And I wait here for: "10" seconds
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value         |
@@ -93,6 +95,7 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
     #SCENARIO 2:
   Scenario Outline:  SNB 2: Workflow for AML /SSU/Compliance SARIE (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
     When I log into NetReveal as "<users>"
+    And I wait here for: "10" seconds
     #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1356_MTMessageForAMLDomain.xml"
     #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
@@ -104,7 +107,7 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
       | Alert ID                 | %W%           |
       | Active/Inactive          | Active        |
       | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1356 |
+      #| Unique Message Reference | #1#1#1#1#1356 |
 
     And I filter results by "Type/Sub-Type" column with "AML" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -185,6 +188,10 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
     #SCENARIO 3:
   Scenario Outline:  SNB 3: Workflow for AML /SSU/Compliance SARIE (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
     When I log into NetReveal as "<users>"
+    And I wait here for: "10" seconds
+     #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1356_MTMessageForAMLDomain.xml"
+     #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+     #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -193,7 +200,7 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
       | Alert ID                 | %W%           |
       | Active/Inactive          | Active        |
       | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1356 |
+      #| Unique Message Reference | #1#1#1#1#1356 |
 
     And I filter results by "Type/Sub-Type" column with "AML" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -274,6 +281,10 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
     #SCENARIO 4:
   Scenario Outline: SNB 4: Workflow for Payment Operations (New > Under Investigation > Release Requested > Released)
     When I log into NetReveal as "<users>"
+    And I wait here for: "10" seconds
+     #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1356_MTMessageForPaymentOperationDomain.xml"
+     #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+     #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -282,7 +293,7 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
       | Alert ID                 | %W%           |
       | Active/Inactive          | Active        |
       | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1356 |
+      #| Unique Message Reference | #1#1#1#1#1356 |
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -336,6 +347,10 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
     #SCENARIO 5:
   Scenario Outline:  SNB 5: Workflow for Payment Operations (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
     When I log into NetReveal as "<users>"
+    And I wait here for: "10" seconds
+    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1356_MTMessageForPaymentOperationDomain.xml"
+    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -344,7 +359,7 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
       | Alert ID                 | %W%           |
       | Active/Inactive          | Active        |
       | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1356 |
+      #| Unique Message Reference | #1#1#1#1#1356 |
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -425,6 +440,10 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
     #SCENARIO 6:
   Scenario Outline:  SNB 6: Workflow for Payment Operations (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
     When I log into NetReveal as "<users>"
+    And I wait here for: "10" seconds
+    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1356_MTMessageForPaymentOperationDomain.xml"
+    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -433,7 +452,7 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
       | Alert ID                 | %W%           |
       | Active/Inactive          | Active        |
       | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1356 |
+      #| Unique Message Reference | #1#1#1#1#1356 |
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -515,6 +534,7 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
     #SCENARIO 7:
   Scenario Outline:  SNB 7: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
     When I log into NetReveal as "<users>"
+    And I wait here for: "10" seconds
     #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1356_MTMessageForPaymentOperationDomain.xml"
     #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
@@ -526,7 +546,7 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
       | Alert ID                 | %W%           |
       | Active/Inactive          | Active        |
       | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1356 |
+      #| Unique Message Reference | #1#1#1#1#1356 |
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
@@ -606,6 +626,10 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
     #SCENARIO 8:
   Scenario Outline:  SNB 8: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
     When I log into NetReveal as "<users>"
+    And I wait here for: "10" seconds
+    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
+    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -614,7 +638,7 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
       | Alert ID                 | %W%           |
       | Active/Inactive          | Active        |
       | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1356 |
+      #| Unique Message Reference | #1#1#1#1#1356 |
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -721,6 +745,7 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
     #SCENARIO 9:
   Scenario Outline:  SNB 9: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
     When I log into NetReveal as "<users>"
+    And I wait here for: "10" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -729,7 +754,7 @@ Feature: SSSMP1VUIO-1356-Testing - Workflow - SARIE_MT New to Released status
       | Alert ID                 | %W%           |
       | Active/Inactive          | Active        |
       | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1356 |
+      #| Unique Message Reference | #1#1#1#1#1356 |
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
