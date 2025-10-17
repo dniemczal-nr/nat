@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<Message>
+<Id>267_TEST_01</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[2991107595940398337]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+<?xml version="1.0"?>
+<Message>
+<Id>267_TEST_02</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[2991107597030917377]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+<?xml version="1.0"?>
+<Message>
+<Id>267_TEST_03</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[2991107598087881985]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+<?xml version="1.0"?>
+<Message>
+<Id>267_TEST_05</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[2991107600134702337]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+<?xml version="1.0"?>
+<Message>
+<Id>267_TEST_04</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[2991107599111292161]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+<?xml version="1.0"?>
+<Message>
+<Id>267_TEST_06</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[2991107601158112513]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>

@@ -4,13 +4,25 @@
 
 @snb_apps_93
 @SSSMP1VUIO-266
-@snb_apps_93_1.3.0
+@snb_apps_93_2.00.0
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
 
   Background:
     Given I open NetReveal Environment
+
+  Scenario: Prepare test message
+    #SOAP has limitation to single message only, so sending multiple messages to create enough alerts for testing
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-266.xml |
+      | SSSMP1VUIO-266.xml |
+      | SSSMP1VUIO-266.xml |
+      | SSSMP1VUIO-266.xml |
+      | SSSMP1VUIO-266.xml |
+      | SSSMP1VUIO-266.xml |
+      | SSSMP1VUIO-266.xml |
+      | SSSMP1VUIO-266.xml |
 
   Scenario Outline: 1- Negative test for Compliance Supervisor from Under Investigation status
     When I log into NetReveal as "<users>"
@@ -19,11 +31,12 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -39,8 +52,9 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
 
     Examples:
-      | users                 | Alerts | Domain     |
-      | Compliance_supervisor | W%     | Compliance |
+      | users                 | Alerts | Domain     | DataSource  |
+      | Compliance_supervisor | W%     | Compliance | SarieMX     |
+      | Compliance_supervisor | W%     | Compliance | SWIFT       |
 
   Scenario Outline: 2 - Negative test for Compliance Supervisor from Information Requested status
     When I log into NetReveal as "admin"
@@ -49,11 +63,12 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -78,7 +93,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
-    And I logout
+    Then I am logging out
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -91,8 +106,9 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I assert that Key Action "No Response" is not present on Alert Details Page
 
     Examples:
-      | users                 | Alerts | Domain     |
-      | Compliance_supervisor | W%     | Compliance |
+      | users                 | Alerts | Domain     | DataSource  |
+      | Compliance_supervisor | W%     | Compliance | SarieMX     |
+      | Compliance_supervisor | W%     | Compliance | SWIFT       |
 
   Scenario Outline: 3 - Negative test for Compliance Supervisor from No Response status
     When I log into NetReveal as "admin"
@@ -101,11 +117,12 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -143,7 +160,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     #Login as Compliance Supervisor
-    Then I logout
+    Then I am logging out
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -155,8 +172,9 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Information" is not present on Alert Details Page
 
     Examples:
-      | users                 | Alerts | Domain     |
-      | Compliance_supervisor | W%     | Compliance |
+      | users                 | Alerts | Domain     | DataSource  |
+      | Compliance_supervisor | W%     | Compliance | SarieMX     |
+      | Compliance_supervisor | W%     | Compliance | SWIFT       |
 
 
   Scenario Outline: 4 - Positive test Investigation Required for Compliance Supervisor from Reject Requested, Release Requested status
@@ -166,11 +184,12 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -189,7 +208,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
-    Then I logout
+    Then I am logging out
     #login as Compliance Supervisor
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -207,9 +226,11 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     Then I assert that Alert status is "Under Investigation"
 
     Examples:
-      | users                 | Action          | Status            | Alerts | Domain     |
-      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance |
-      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance |
+      | users                 | Action          | Status            | Alerts | Domain     | DataSource |
+      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance | SarieMX    |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | SarieMX    |
+      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance | SWIFT      |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | SWIFT      |
 
 
   Scenario Outline: 5 - Positive test Reject,Release for Compliance Supervisor from Reject Requested, Release Requested status
@@ -219,12 +240,12 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
-      | Data Source     | SarieMX    |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -241,7 +262,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
-    And I logout
+    Then I am logging out
     #login as Compliance Supervisor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -255,9 +276,11 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I assert that Key Action "<FinalAction>" is present on Alert Details Page
 
     Examples:
-      | users                 | Action          | Status            | FinalAction | Alerts | Domain     |
-      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance |
-      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance |
+      | users                 | Action          | Status            | FinalAction | Alerts | Domain     | DataSource |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | SarieMX    |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | SarieMX    |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | SWIFT      |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | SWIFT      |
 
   Scenario Outline: 6 - Negative test for Compliance Supervisor from Compliance Confirmation
     When I log into NetReveal as "admin"
@@ -266,11 +289,12 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -292,7 +316,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Alert status is "Compliance Confirmation"
-    Then I logout
+    Then I am logging out
   # Login as Compliance Supervisor and perform assertions
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -306,8 +330,9 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I assert that Key Action "Compliance Request Information" is not present on Alert Details Page
 
     Examples:
-      | users                 | Alerts | Domain             |
-      | Compliance_supervisor | W%     | Payment Operations |
+      | users                 | Alerts | Domain             | DataSource  |
+      | Compliance_supervisor | W%     | Payment Operations | SarieMX     |
+      | Compliance_supervisor | W%     | Payment Operations | SWIFT       |
 
   Scenario Outline: 7 - Positive test Compliance Investigation Required for Compliance Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
@@ -316,11 +341,12 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | W%         |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | W%           |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -353,7 +379,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "<Status>"
-    Then I logout
+    Then I am logging out
   # Login as Compliance Supervisor and perform assertions
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -373,9 +399,11 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I assert that Key Action "Assign" is present on Alert Details Page
 
     Examples:
-      | users                 | Action                     | Status            |
-      | Compliance_supervisor | Compliance Request Release | Release Requested |
-      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  |
+      | users                 | Action                     | Status            | DataSource |
+      | Compliance_supervisor | Compliance Request Release | Release Requested | SarieMX    |
+      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | SarieMX    |
+      | Compliance_supervisor | Compliance Request Release | Release Requested | SWIFT      |
+      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | SWIFT      |
 
 
   Scenario Outline: 8 - Positive test Release for Compliance Supervisor from Release Requested status
@@ -385,12 +413,12 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
-      | Data Source     | SarieMX    |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -408,7 +436,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
-    And I logout
+    Then I am logging out
     #login as Compliance Supervisor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -428,5 +456,6 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
     And I assert that Alert status is "<FinalStatus>"
 
     Examples:
-      | users                 | Action          | Status            | FinalAction | Alerts | Domain     | Reason | FinalStatus |
-      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    |
+      | users                 | Action          | Status            | FinalAction | Alerts | Domain     | Reason | FinalStatus | DataSource  |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | SarieMX     |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | SWIFT       |

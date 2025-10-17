@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-213
-@snb_apps_93_1.3.0
+@snb_apps_93_2.00.0
 @snb_apps_93_006
 
 
@@ -18,10 +18,11 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value    |
-      | Alert ID        | <alerts> |
-      | Active/Inactive | Active   |
-      | Status          | New      |
+      | field           | value        |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -45,20 +46,22 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
 
     Examples:
-      | alerts | users            | GroupName              | GroupName2           | Domain | Action1         | Status2           |
-      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  |
-      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested |
-
+      | alerts | users            | GroupName              | GroupName2           | Domain | Action1         | Status2           | DataSource  |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | SarieMX     |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SarieMX     |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | SWIFT       |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SWIFT       |
 
   Scenario Outline: Verify if SSU Investigator can Request Release and Request Reject from No Response
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value    |
-      | Alert ID        | <alerts> |
-      | Active/Inactive | Active   |
-      | Status          | New      |
+      | field           | value        |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -99,19 +102,22 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | alerts | users            | GroupName1             | Domain | ActionFromNoResponse1 | GroupName3           | Status4           |
-      | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Release       | SSU Supervisor Group | Release Requested |
-      | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  |
+      | alerts | users            | GroupName1             | Domain | ActionFromNoResponse1 | GroupName3           | Status4           | DataSource  |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Release       | SSU Supervisor Group | Release Requested | SarieMX     |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | SarieMX     |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Release       | SSU Supervisor Group | Release Requested | SWIFT       |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | SWIFT       |
 
   Scenario Outline: Verify if SSU Investigator can Request Information from No Response
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value    |
-      | Alert ID        | <alerts> |
-      | Active/Inactive | Active   |
-      | Status          | <Status> |
+      | field           | value        |
+      | Alert ID        | <alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -158,8 +164,9 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
 
 
     Examples:
-      | alerts | users            | Status | GroupName1             | Domain |
-      | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    |
+      | alerts | users            | Status | GroupName1             | Domain | DataSource  |
+      | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | SarieMX     |
+      | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | SWIFT       |
 
 
 

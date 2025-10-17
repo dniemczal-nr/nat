@@ -58,6 +58,7 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
     And I search and select for "%System User%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users |
@@ -100,7 +101,7 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
       | Requester BIC                   |
       | Receiver BIC                    |
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "2" seconds
+    Then I am logging out
 
     Examples:
       | users |

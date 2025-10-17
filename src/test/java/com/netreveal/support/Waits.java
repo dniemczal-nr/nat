@@ -21,7 +21,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementVisibility(By locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
@@ -31,7 +31,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementInvisibility(WebElement locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.invisibilityOf(locator));
     }
 
@@ -41,7 +41,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementInvisibility(By locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.invisibilityOfElementLocated(locator));
     }
 
@@ -51,7 +51,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementToBeClickable(WebElement locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.elementToBeClickable(locator));
     }
 
@@ -61,7 +61,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementToBeClickable(By locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.elementToBeClickable(locator));
     }
 
@@ -137,11 +137,17 @@ public class Waits extends BasePage<Waits> {
         }
     }
 
-    public void waitForMilliseconds(int i) {
+    public void waitForMilliseconds(long millis) {
+        if (millis <= 0) {
+            return;
+        }
         try {
-            new WebDriverWait(driver, 60).wait(i);
+            Thread.sleep(millis);
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            Thread.currentThread().interrupt(); // preserve interrupt status
+            throw new RuntimeException("Interrupted while waiting " + millis + " ms", e);
         }
     }
+
+
 }

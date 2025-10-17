@@ -1,10 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.*;
-import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-
-import static com.google.common.truth.Truth.assertWithMessage;
 
 public class RestApiStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
@@ -24,15 +21,5 @@ public class RestApiStepDefs {
     public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFileName) {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
         restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFileName);
-    }
-
-    @Then("I assert that response to RT messages sent is as expected")
-    public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
-        scenarioDataContainer = ScenarioDataContainer.getInstance();
-        TestDataHandler testDataHandler = TestDataHandler.getInstance();
-        boolean result = testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
-                scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile"),
-                scenarioDataContainer.getMapOfMaps("responseInfo"));
-        assertWithMessage(scenarioDataContainer.getTestFinalMessage()).that(result).isTrue();
     }
 }

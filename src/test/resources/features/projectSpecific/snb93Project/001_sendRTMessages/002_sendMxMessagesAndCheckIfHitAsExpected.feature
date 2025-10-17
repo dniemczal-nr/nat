@@ -2,7 +2,8 @@
 
 @Background
 @mxmessage_sanity
-@snb_apps_93_001
+
+#@snb_apps_93_001 Turning off the tag to run this feature as it is covered by 001_sendRTMessages.feature
 
 Feature: 00 Sanity - 10 - Verification of MX message processing in real-time
 

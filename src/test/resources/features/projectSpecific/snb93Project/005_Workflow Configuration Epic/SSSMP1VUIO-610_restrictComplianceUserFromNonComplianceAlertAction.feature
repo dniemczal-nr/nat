@@ -53,7 +53,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     And I select key action type: "Assign"
     And I search and select for "%_%" user in "<Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    Then I logout
+    Then I am logging out
     #login as compliance investigator
     When I log into NetReveal as "compliance_investigator"
     And I am on Main Menu
@@ -105,7 +105,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
-    Then I logout
+    Then I am logging out
     #login as compliance investigator
     When I log into NetReveal as "compliance_investigator"
     And I am on Main Menu
@@ -164,7 +164,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
       | <Group>      | GROUP_ID                         |
     And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
-    Then I logout
+    Then I am logging out
     #login as compliance investigator
     When I log into NetReveal as "compliance_investigator"
     And I am on Main Menu
@@ -209,7 +209,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%_%" user in "<Group2>" group on the Search EIM User Page
     And I assert that Workflow completion success message is visible on Confirmation page
-    And I logout
+    Then I am logging out
     #login as compliance supervisor
     When I log into NetReveal as "compliance_supervisor"
     And I am on Main Menu

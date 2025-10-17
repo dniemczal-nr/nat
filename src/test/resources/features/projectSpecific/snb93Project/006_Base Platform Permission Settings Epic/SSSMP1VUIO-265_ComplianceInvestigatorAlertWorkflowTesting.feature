@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-265
-@snb_apps_93_1.3.0
+@snb_apps_93_2.00.0
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
@@ -20,11 +20,12 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
 #    And I am clearing search criteria on All Alerts Page
 #    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
@@ -47,9 +48,11 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I assert that Key Action "<FinalAction>" is not present on Alert Details Page
 
     Examples:
-      | users                   | Alerts    |  Domain                |  Action            | ExpectedStatus        | FinalAction       |
-      | compliance_investigator | W%        |  Compliance            |  Request Release   | Release Requested     | Release           |
-      | compliance_investigator | W%        |  Compliance            |  Request Reject    | Reject Requested      | Reject            |
+      | users                   | Alerts    |  Domain                |  Action            | ExpectedStatus        | FinalAction       | DataSource |
+      | compliance_investigator | W%        |  Compliance            |  Request Release   | Release Requested     | Release           | SarieMX    |
+      | compliance_investigator | W%        |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SarieMX    |
+      | compliance_investigator | W%        |  Compliance            |  Request Release   | Release Requested     | Release           | SWIFT      |
+      | compliance_investigator | W%        |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SWIFT      |
 
   Scenario Outline: 2 - Compliance Alert - Testing from Information Requested status and from No Response to Release/Reject Requested statuses
     When I log into NetReveal as "<users>"
@@ -59,12 +62,13 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
 #    And I am clearing search criteria on All Alerts Page
 #    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
-    And I am searching for alert with ID "<Alerts>" on all alerts page
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
+#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -107,9 +111,11 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
 
 
     Examples:
-      | users                   | Alerts    |  Domain                |  Action            | ExpectedStatus        | FinalAction       |
-      | compliance_investigator | W%        |  Compliance            |  Request Release   | Release Requested     | Release           |
-      | compliance_investigator | W%        |  Compliance            |  Request Reject    | Reject Requested      | Reject            |
+      | users                   | Alerts    |  Domain                |  Action            | ExpectedStatus        | FinalAction       | DataSource |
+      | compliance_investigator | W%        |  Compliance            |  Request Release   | Release Requested     | Release           | SarieMX    |
+      | compliance_investigator | W%        |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SarieMX    |
+      | compliance_investigator | W%        |  Compliance            |  Request Release   | Release Requested     | Release           | SWIFT      |
+      | compliance_investigator | W%        |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SWIFT      |
 
   Scenario Outline: 3 - Compliance Alert - Positive Test Request Information from No Response status
     When I log into NetReveal as "<users>"
@@ -119,11 +125,12 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
 #    And I am clearing search criteria on All Alerts Page
 #    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
@@ -170,8 +177,9 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
 
 
     Examples:
-      | users                   | Alerts    |  Domain                |
-      | compliance_investigator | W%        |  Compliance            |
+      | users                   | Alerts    |  Domain                | DataSource  |
+      | compliance_investigator | W%        |  Compliance            | SarieMX     |
+      | compliance_investigator | W%        |  Compliance            | SWIFT       |
 
 
   Scenario Outline: 4 - Escalated alert - Positive test Compliance Request Release, Compliance Request Reject for Compliance Investigator from Compliance Confirmation status and Negative test after the alert is moved to Release/Reject Requested statuses
@@ -182,11 +190,12 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
 #    And I am clearing search criteria on All Alerts Page
 #    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
 #    And I filter results by "Status" column with "New" value
@@ -212,7 +221,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | Compliance Investigator Group            | GROUP_ID                         |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
-    And I logout
+    Then I am logging out
     #login as Compliance Investigator
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -236,10 +245,11 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I assert that Key Action "<FinalAction>" is not present on Alert Details Page
 
     Examples:
-      | users                     | Status                   |  Alerts    |  Domain        |  Action                       | ExpectedStatus        | FinalAction       |
-      | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    |  Compliance Request Release   | Release Requested     | Release           |
-      | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    |  Compliance Request Reject    | Reject Requested      | Reject           |
-
+      | users                   | Status                  | Alerts | Domain     | Action                     | ExpectedStatus    | FinalAction | DataSource |
+      | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Release | Release Requested | Release     | SarieMX    |
+      | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Reject  | Reject Requested  | Reject      | SarieMX    |
+      | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Release | Release Requested | Release     | SWIFT      |
+      | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Reject  | Reject Requested  | Reject      | SWIFT      |
 
   Scenario Outline: 5 - Escalated alert - Test Compliance Request Information from Compliance Confirmation
     When I log into NetReveal as "admin"
@@ -251,6 +261,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
+    And I filter results by "Data source" column with "<DataSource>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
@@ -273,7 +284,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | Compliance Investigator Group            | GROUP_ID                         |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
-    And I logout
+    Then I am logging out
     #login as Compliance Investigator
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -284,6 +295,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I filter results by "Status" column with "<Status>" value
+    And I filter results by "Data source" column with "<DataSource>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
      #Execute Request Information from No Response
@@ -308,8 +320,9 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
 
 
     Examples:
-      | users                     | Status                   |  Alerts    |  Domain        |
-      | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    |
+      | users                     | Status                   |  Alerts    |  Domain        | DataSource  |
+      | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SarieMX     |
+      | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SWIFT       |
 
   Scenario Outline: 6 - Escalated Alert - Positive test for Compliance Investigator to execute Invalid Escalation
     When I log into NetReveal as "admin"
@@ -321,6 +334,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
+    And I filter results by "Data source" column with "<DataSource>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
@@ -343,7 +357,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | Compliance Investigator Group            | GROUP_ID                         |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
-    And I logout
+    Then I am logging out
     #login as Compliance Investigator
     And I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -354,6 +368,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I filter results by "Status" column with "<Status>" value
+    And I filter results by "Data source" column with "<DataSource>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Invalid Escalation Action
@@ -365,5 +380,6 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I assert that Alert status is "Under Investigation"
 
     Examples:
-      | users                     | Status                   |  Alerts    |  Domain        |
-      | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    |
+      | users                     | Status                   |  Alerts    |  Domain        | DataSource  |
+      | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SarieMX     |
+      | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SWIFT       |

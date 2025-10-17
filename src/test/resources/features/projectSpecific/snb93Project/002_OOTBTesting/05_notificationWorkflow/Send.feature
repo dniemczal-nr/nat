@@ -28,6 +28,7 @@ Feature:  Permissions - 180 - Notifications - Send
     And I open menu item: "My Work->My Notifications->Inbox"
     And I wait here for: "3" seconds
     Then I assert that Notification with "Test Notification" is sent on Inbox Notification Page
+    Then I am logging out
 
     Examples:
       | user                     | actionUser                                  |  search                |

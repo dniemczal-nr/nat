@@ -34,6 +34,7 @@ Feature:  OOTB - Mass Actions - Add Note, Task, Email, Notification and Export C
       | SNB_WLM_MyAlertsSearchResultsEIM_MyAlert_Email30_spanicon              |
       | SNB_WLM_MyAlertsSearchResultsEIM_CreateNewTask40_spanicon              |
       | SNB_WLM_MyAlertsSearchResultsSNB_WLM_MyAlertsExport10_spanicon         |
+    Then I am logging out
 
     Examples:
       | user                      |

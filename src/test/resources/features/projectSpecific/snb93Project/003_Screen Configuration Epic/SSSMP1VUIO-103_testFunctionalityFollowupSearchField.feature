@@ -72,6 +72,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
     Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    Then I am logging out
 
   Scenario: Check if the Follow-up flag is working and is reset when Request Information from Under Investigation status is performed
     When I log into NetReveal as "admin"
@@ -133,6 +134,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
     Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    Then I am logging out
 
   Scenario: Check if the Follow-up flag is working and is reset when Request Information from Compliance Confirmation status is performed
     When I log into NetReveal as "admin"
@@ -212,6 +214,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And And I select value: "Yes" from dropdown list name: "SNB_FOLLOW_UP_FLAG" in the popup with id: "SNB_WLM_FollowUp_Popup"
     And I input text: "Inf_Req_FollowUp_Y" into comment field with id: "SNB_WLM_FollowUp_Popup__SNB_WLM_FollowUp_Comment" in popup with id: "SNB_WLM_FollowUp_Popup"
     And I click element by id: "SNB_WLM_FollowUp_PopupSNB_WLM_FollowUp_Popup_Save0"
+    Then I am logging out
 
   Scenario: Check the availability of a Follow-up flag on different screens
   #Verify My Active Alerts screen
@@ -255,3 +258,4 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
       | Yes   | SNB_FOLLOW_UP_FLAG  |
       | No    | SNB_FOLLOW_UP_FLAG  |
     And I click CLOSE button
+    Then I am logging out

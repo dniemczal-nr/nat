@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-264
-@snb_apps_93_1.3.0
+@snb_apps_93_2.00.0
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
@@ -20,11 +20,12 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
 #    And I click button with label: "Select View"
 #    And I click on link with text: "Watch List Manager"
 #    And I am clearing search criteria on All Alerts Page
@@ -50,11 +51,14 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | <Group> | GROUP_ID            |
     And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
     And I assert that Alert status is "<Status>"
+    Then I am logging out
 
     Examples:
-      | Alerts | Domain | Action          | Status            | Group                |
-      | W%     | AML    | Request Reject  | Reject Requested  | AML Supervisor Group |
-      | W%     | AML    | Request Release | Release Requested | AML Supervisor Group |
+      | Alerts | Domain | Action          | Status            | Group                | DataSource |
+      | W%     | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SarieMX    |
+      | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SarieMX    |
+      | W%     | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SWIFT      |
+      | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SWIFT      |
 
 
   Scenario Outline: Preparing Information Requested alerts
@@ -68,11 +72,12 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
 #    And I reset result view on All Alerts Page
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -92,14 +97,15 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
     And I assert that Alert status is "<Status>"
+    Then I am logging out
 
     Examples:
-      | Alerts | Domain | Action              | Status                | Group            |
-      | W%     | AML    | Request Information | Information Requested | Query Team Group |
-      | W%     | AML    | Request Information | Information Requested | Query Team Group |
+      | Alerts | Domain | Action              | Status                | Group            | DataSource  |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group | SarieMX     |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group | SWIFT       |
 
 
-  Scenario: Preparing No Response alert
+  Scenario Outline: Preparing No Response alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -113,6 +119,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Alert ID        | W%                    |
       | Active/Inactive | Active                |
       | Status          | Information Requested |
+      | Data Source     | <DataSource>          |
 #    And I am searching for alert with ID "W%" on all alerts page
     And I filter results by "Type/Sub-Type" column with "AML" value
 #    And I filter results by "Status" column with "Information Requested" value
@@ -126,7 +133,12 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | AML Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
+    Then I am logging out
 
+    Examples:
+      | DataSource |
+      | SarieMX    |
+      | SWIFT      |
 
   Scenario Outline: Verify if AML Supervisor can perform Assign action from the New and any other statuses
  #1 Searching new alerts as Supervisor
@@ -134,11 +146,12 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
 #    And I click button with label: "Select View"
 #    And I click on link with text: "Watch List Manager"
 #    And I am clearing search criteria on All Alerts Page
@@ -171,10 +184,12 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
+    Then I am logging out
 
     Examples:
-      | Alerts | Domain |
-      | W%     | AML    |
+      | Alerts | Domain | DataSource  |
+      | W%     | AML    | SarieMX     |
+      | W%     | AML    | SWIFT       |
 
 
   Scenario Outline: Verify if AML Supervisor can see Reject and Release actions and can perform Investigation Required action
@@ -187,11 +202,12 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
 #    And I reset result view on All Alerts Page
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | <Status>   |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -208,11 +224,13 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I am logging out
 
     Examples:
-      | Alerts | Domain | Status            | Action  |
-      | W%     | AML    | Reject Requested  | Reject  |
-      | W%     | AML    | Release Requested | Release |
+      | Alerts | Domain | Status            | Action  | DataSource |
+      | W%     | AML    | Reject Requested  | Reject  | SarieMX    |
+      | W%     | AML    | Release Requested | Release | SarieMX    |
+      | W%     | AML    | Reject Requested  | Reject  | SWIFT      |
+      | W%     | AML    | Release Requested | Release | SWIFT      |
 
-  Scenario: Verify if AML Supervisor can't see any actions on "Information Requested" and "No Response" alerts
+  Scenario Outline: Verify if AML Supervisor can't see any actions on "Information Requested" and "No Response" alerts
    #1 Information Requested alert check
     When I log into NetReveal as "aml_supervisor"
     And I am on Main Menu
@@ -228,6 +246,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Alert ID        | W%                    |
       | Active/Inactive | Active                |
       | Status          | Information Requested |
+      | Data Source     | <DataSource>          |
     And I filter results by "Type/Sub-Type" column with "AML" value
 #    And I filter results by "Status" column with "Information Requested" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -244,11 +263,12 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
 #    And I am clearing search criteria on All Alerts Page
 #    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value       |
-      | Date From       | 01/05/2009  |
-      | Alert ID        | W%          |
-      | Active/Inactive | Active      |
-      | Status          | No Response |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | W%           |
+      | Active/Inactive | Active       |
+      | Status          | No Response  |
+      | Data Source     | <DataSource> |
 #    And I am searching for alert with ID "W%" on all alerts page
     And I filter results by "Type/Sub-Type" column with "AML" value
 #    And I filter results by "Status" column with "No Response" value
@@ -259,6 +279,12 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Information" is not present on Alert Details Page
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
     And I assert that Key Action "Request Release" is not present on Alert Details Page
+    Then I am logging out
+
+    Examples:
+      | DataSource |
+      | SarieMX    |
+      | SWIFT      |
 
 
   Scenario Outline: Verify if AML Supervisor can perform Reject actions
@@ -272,30 +298,33 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
 #    And I reset result view on All Alerts Page
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | <Status>   |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
 #    And I wait here for: "5" seconds
-#    #execute Reject action
-#    And I hove over Key Actions button
-#    And I select key action type: "Reject"
-#    And I select value: "Others" from dropdown list with name: "REASON_CODE"
-#    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
-#    And I click radio button with label: "Stay on this alert"
-#    And I click button with label: "Save"
-#    And I wait here for: "5" seconds
-#    And I click button with label: "Confirm"
-#    And I assert that Alert status is "Rejected"
+    #execute Reject action
+    And I hove over Key Actions button
+    And I select key action type: "Reject"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I click radio button with label: "Stay on this alert"
+    And I click button with label: "Save"
+    And I wait here for: "5" seconds
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Rejected"
+    Then I am logging out
 
 
     Examples:
-      | Alerts | Domain | Status           |
-      | W%     | AML    | Reject Requested |
+      | Alerts | Domain | Status           | DataSource  |
+      | W%     | AML    | Reject Requested | SarieMX     |
+      | W%     | AML    | Reject Requested | SWIFT       |
 
   Scenario Outline: - Positive test Release for AML Supervisor from Release Requested status
     When I log into NetReveal as "admin"
@@ -304,12 +333,12 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
 #    And I am clearing search criteria on All Alerts Page
 #    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | <Alerts>   |
-      | Active/Inactive | Active     |
-      | Status          | New        |
-      | Data Source     | SarieMX    |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -345,11 +374,13 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "<FinalStatus>"
+    Then I am logging out
 
 
     Examples:
-      | users          | Action          | Status            | FinalAction | Alerts | Domain | Reason | FinalStatus |
-      | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    |
+      | users          | Action          | Status            | FinalAction | Alerts | Domain | Reason | FinalStatus | DataSource  |
+      | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SarieMX     |
+      | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SWIFT       |
   #Scenario: Verify if AML Supervisor can perform Exclude action from the Release Requested and from Released statuses.
   #Exclude action is not yet agreed with the SNB
 

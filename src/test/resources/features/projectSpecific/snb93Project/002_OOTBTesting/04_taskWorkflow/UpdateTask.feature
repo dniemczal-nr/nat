@@ -32,6 +32,7 @@ Feature:  Permissions - 178 - Tasks - Update
     And I access first Overdue Task assigned to "<actionUser>" by clicking Task description on Overdue Tasks Page
     And I update Overdue Task description on Overdue Tasks Page
     Then I assert that first Overdue task description contains text entered during updating on Overdue Tasks Page
+    Then I am logging out
 
     Examples:
       | user                     | actionUser                                   |
