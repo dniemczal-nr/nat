@@ -19,7 +19,7 @@ Background:
         @Positive
         @Functional
         @Sanity95
-        @Sanity95_AML
+        #        @Sanity95_AML
     Scenario Outline: 143-1 Verify that logged user with <User Role> role can <Action> <Status Before> AML Alert that changes its status to <Status After>
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
@@ -39,7 +39,7 @@ Background:
 
         @EBE000320-1036
         @Sanity95
-        @Sanity95_AML
+        #@Sanity95_AML
        @Sanity143-6
         Examples:
             | User Role             | Active/Inactive | Status Before | Action              | Status After      |
