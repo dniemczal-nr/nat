@@ -1356,15 +1356,15 @@
                   </UltmtDbtr>
                 </TaxRmt>
                 <Invcee>
-                  <Nm>Invoicee_name_1</Nm>
+                  <Nm>invoicee_name_1</Nm>
                   <CtctDtls>
-                    <Nm>Invoicee_name_2</Nm>
+                    <Nm>invoicee_name_2</Nm>
                   </CtctDtls>
                 </Invcee>
                 <Invcr>
-                  <Nm>Invoicer_name_1</Nm>
+                  <Nm>invoicer_name_1</Nm>
                   <CtctDtls>
-                    <Nm>Invoicer_name_2</Nm>
+                    <Nm>invoicer_name_2</Nm>
                   </CtctDtls>
                 </Invcr>
               </Strd>
@@ -1512,15 +1512,15 @@
                   </GrnshmtAdmstr>
                 </GrnshmtRmt>
                 <Invcee>
-                  <Nm>Invoicee_name_3</Nm>
+                  <Nm>invoicee_name_3</Nm>
                   <CtctDtls>
-                    <Nm>Invoicee_name_4</Nm>
+                    <Nm>invoicee_name_4</Nm>
                   </CtctDtls>
                 </Invcee>
                 <Invcr>
-                  <Nm>Invoicer_name_3</Nm>
+                  <Nm>invoicer_name_3</Nm>
                   <CtctDtls>
-                    <Nm>Invoicer_name_4</Nm>
+                    <Nm>invoicer_name_4</Nm>
                   </CtctDtls>
                 </Invcr>
               </Strd>

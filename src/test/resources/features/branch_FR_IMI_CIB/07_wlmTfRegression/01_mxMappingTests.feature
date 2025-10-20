@@ -22,7 +22,8 @@ Feature: Testing the mx mapping
 
     Examples:
       | swift_message_file |
-#      | camt027.xml        |
+#      | head001.xml        |
+      | camt027.xml        |
 #      | camt054.xml        |
 #      | camt056.xml        |
 #      | camt057.xml        |
@@ -30,7 +31,6 @@ Feature: Testing the mx mapping
 #      | camt106.xml        |
 #      | camt107.xml        |
 #      | camt998.xml        |
-      | head001.xml        |
 #      | pacs003.xml        |
 #      | pacs004.xml        |
       ## ISSUE ON extended fields
