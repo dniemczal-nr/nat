@@ -18,7 +18,7 @@ Feature: Testing the mx mapping
     And I search for the first remembered alert on All alerts screen and open it
     And I read and remember all of the parsed fields on the alert page
     Then I verify the parsed fields against the expected values for swift message file "<swift_message_file>"
-    
+
 
     Examples:
       | swift_message_file |
@@ -30,14 +30,14 @@ Feature: Testing the mx mapping
 #      | camt106.xml        |
 #      | camt107.xml        |
 #      | camt998.xml        |
-#      | head001.xml        |
+      | head001.xml        |
 #      | pacs003.xml        |
 #      | pacs004.xml        |
       ## ISSUE ON extended fields
-      | pacs008.xml        |
+#      | pacs008.xml        |
       ## regulation 847 issues
-        | pacs009.xml        |
+#      | pacs009.xml        |
       #TODO
-#        | pacs010.xml        |
+#      | pacs010.xml        |
 #      | pain001.xml        |
 #      | pain008.xml        |

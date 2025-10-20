@@ -132,7 +132,7 @@
         <BrnchId>
           <Id>string</Id>
           <LEI>string</LEI>
-          <Nm>sender_branch_name_2</Nm>
+          <Nm>sender_branch_name_1</Nm>
           <PstlAdr>
             <AdrTp>
               <Cd>DLVY</Cd>
@@ -165,7 +165,7 @@
     </Fr>
     <To>
       <OrgId>
-        <Nm>receiver_name_2</Nm>
+        <Nm>receiver_name_1</Nm>
         <PstlAdr>
           <AdrTp>
             <Cd>ADDR</Cd>
@@ -226,7 +226,7 @@
         <CtryOfRes>string</CtryOfRes>
         <CtctDtls>
           <NmPrfx>MADM</NmPrfx>
-          <Nm>receiver_contact_details_name_2</Nm>
+          <Nm>receiver_contact_details_name_1</Nm>
           <PhneNb>string</PhneNb>
           <MobNb>string</MobNb>
           <FaxNb>string</FaxNb>
@@ -684,22 +684,22 @@
     </Rltd>
     <OtherFields>
       <SomeElements>
-        <AdrLine>address_line_107</AdrLine>
-        <AnyBIC>anybic_6</AnyBIC>
-        <BICFI>bicfi_8</BICFI>
-        <BldgNb>address_line_110</BldgNb>
-        <CityOfBirth>city_of_birth_6</CityOfBirth>
-        <Ctry>address_line_114</Ctry>
-        <CtryOfBirth>country_of_birth_6</CtryOfBirth>
-        <CtryOfRes>country_of_residence_6</CtryOfRes>
-        <CtrySubDvsn>address_line_113</CtrySubDvsn>
-        <Dept>address_line_112</Dept>
-        <Id>identification_8</Id>
-        <PrvcOfBirth>province_of_birth_6</PrvcOfBirth>
-        <PstCd>address_line_109</PstCd>
-        <StrtNm>address_line_106</StrtNm>
-        <SubDept>address_line_111</SubDept>
-        <TwnNm>address_line_108</TwnNm>
+        <AdrLine>address_line_2</AdrLine>
+        <AnyBIC>anybic_1</AnyBIC>
+        <BICFI>bicfi_1</BICFI>
+        <BldgNb>address_line_5</BldgNb>
+        <CityOfBirth>city_of_birth_1</CityOfBirth>
+        <Ctry>address_line_9</Ctry>
+        <CtryOfBirth>country_of_birth_1</CtryOfBirth>
+        <CtryOfRes>country_of_residence_1</CtryOfRes>
+        <CtrySubDvsn>address_line_8</CtrySubDvsn>
+        <Dept>address_line_7</Dept>
+        <Id>identification_1</Id>
+        <PrvcOfBirth>province_of_birth_1</PrvcOfBirth>
+        <PstCd>address_line_4</PstCd>
+        <StrtNm>address_line_1</StrtNm>
+        <SubDept>address_line_6</SubDept>
+        <TwnNm>address_line_3</TwnNm>
       </SomeElements>
     </OtherFields>
   </AppHdr>
