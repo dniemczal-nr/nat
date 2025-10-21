@@ -24,23 +24,20 @@ Feature: Testing the mx mapping
       | swift_message_file |
       | camt027.xml        |
       | head001.xml        |
+      | camt054.xml        |
+      | camt056.xml        |
 
     Examples:
       | swift_message_file |
-      | camt054.xml        |
-#      | camt056.xml        |
-#      | camt057.xml        |
+      | camt057.xml        |
 #      | camt105.xml        |
 #      | camt106.xml        |
 #      | camt107.xml        |
 #      | camt998.xml        |
 #      | pacs003.xml        |
 #      | pacs004.xml        |
-      ## ISSUE ON extended fields
 #      | pacs008.xml        |
-      ## regulation 847 issues
 #      | pacs009.xml        |
-      #TODO
 #      | pacs010.xml        |
 #      | pain001.xml        |
 #      | pain008.xml        |

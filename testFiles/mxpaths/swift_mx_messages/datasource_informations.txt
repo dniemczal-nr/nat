@@ -275,7 +275,7 @@ pain.008|lei|lei_1|/LEI$|FALSE
 pain.008|province_of_birth|province_of_birth_1|/PrvcOfBirth$|FALSE
 pain.008|signature|signature_1|/Sgntr$|FALSE
 pain.008|unstructured|unstructured_1|/Ustrd$|FALSE
-camt.056|interbank_settlement_currency|interbank_settlement_currency_1|/Undrlyg/TxInf/OrgnlIntrBkSttlmAmt/Ccy|FALSE
+camt.056|interbank_settlement_currency|CZK|/Undrlyg/TxInf/OrgnlIntrBkSttlmAmt/Ccy|FALSE
 camt.056|assigner_name|assigner_name_1|/Assgnmt/Assgnr/Pty/Nm|FALSE
 camt.056|assigner_name|assigner_name_2|/Assgnmt/Assgnr/Pty/CtctDtls/Nm|FALSE
 camt.056|assigner_name|assigner_name_3|/Assgnmt/Assgnr/Agt/FinInstnId/Nm|FALSE
