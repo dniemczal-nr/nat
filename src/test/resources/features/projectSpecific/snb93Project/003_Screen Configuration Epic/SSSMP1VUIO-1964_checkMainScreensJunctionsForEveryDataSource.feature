@@ -59,3 +59,6 @@ Feature: SSSMP1VUIO-1967-Check the main alert search screens if junctions work c
       | DataSource         | Text1                  |
       | SARIE              | Complete SWIFT Message |
 
+
+
+
