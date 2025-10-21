@@ -468,7 +468,7 @@ camt.105|iban|iban_1|/IBAN$|FALSE
 camt.105|identification|identification_1|/Id$|FALSE
 camt.105|instruction_information|instruction_information_1|/InstrInf$|FALSE
 camt.105|lei|lei_1|/LEI$|FALSE
-camt.106|interbank_settlement_currency|interbank_settlement_currency_1|/GrpHdr/TtlChrgs/TtlChrgsAmt/Ccy|FALSE
+camt.106|interbank_settlement_currency|GBP|/GrpHdr/TtlChrgs/TtlChrgsAmt/Ccy|FALSE
 camt.106|charge_requestor_name|charge_requestor_name_1|/GrpHdr/ChrgsRqstr/FinInstnId/Nm|FALSE
 camt.106|charge_requestor_name|charge_requestor_name_2|/GrpHdr/ChrgsRqstr/BrnchId/Nm|FALSE
 camt.106|charges_agent_name|charges_agent_name_1|/GrpHdr/ChrgsAcctAgt/FinInstnId/Nm|FALSE
