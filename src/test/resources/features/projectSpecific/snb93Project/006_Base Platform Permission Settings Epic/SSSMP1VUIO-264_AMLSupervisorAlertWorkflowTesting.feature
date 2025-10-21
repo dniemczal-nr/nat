@@ -125,12 +125,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | DataSource |
       | SarieMX    |
       | SWIFT      |
-      | SarieMX    |
-      | SWIFT      |
-      | SarieMX    |
-      | SWIFT      |
-      | SarieMX    |
-      | SWIFT      |
 
   Scenario Outline: Verify if AML Supervisor can perform Assign action from the New and any other statuses
  #1 Searching new alerts as Supervisor
