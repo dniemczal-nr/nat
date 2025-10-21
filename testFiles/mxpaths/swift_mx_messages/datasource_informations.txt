@@ -406,7 +406,7 @@ camt.105|charge_requestor_name|charge_requestor_name_2|/GrpHdr/ChrgsRqstr/BrnchI
 camt.105|charges_account_name|charges_account_name_1|/GrpHdr/ChrgsAcct/Nm|FALSE
 camt.105|charges_account_owner_name|charges_account_owner_name_1|/GrpHdr/ChrgsAcctOwnr/FinInstnId/Nm|FALSE
 camt.105|charges_account_owner_name|charges_account_owner_name_2|/GrpHdr/ChrgsAcctOwnr/BrnchId/Nm|FALSE
-camt.105|interbank_settlement_currency|interbank_settlement_currency_1|/Chrgs/Sngl/Amt/Ccy|FALSE
+camt.105|interbank_settlement_currency|RUB|/Chrgs/Sngl/Amt/Ccy|FALSE
 camt.105|charge_requestor_name|charge_requestor_name_3|/Chrgs/Sngl/ChrgsRqstr/FinInstnId/Nm|FALSE
 camt.105|charge_requestor_name|charge_requestor_name_4|/Chrgs/Sngl/ChrgsRqstr/BrnchId/Nm|FALSE
 camt.105|debtor_agent_name|debtor_agent_name_1|/Chrgs/Sngl/DbtrAgt/FinInstnId/Nm|FALSE

@@ -291,7 +291,7 @@
             <PmtInfId>string</PmtInfId>
             <InstrId>string</InstrId>
             <EndToEndId>string</EndToEndId>
-            <UETR>uetr_5</UETR>
+            <UETR>uetr_1</UETR>
             <TxId>string</TxId>
             <MndtId>string</MndtId>
             <ChqNb>string</ChqNb>
@@ -322,7 +322,7 @@
                 <MmbId>string</MmbId>
               </ClrSysMmbId>
               <LEI>string</LEI>
-              <Nm>debtor_agent_name_19</Nm>
+              <Nm>debtor_agent_name_1</Nm>
               <PstlAdr>
                 <AdrTp>
                   <Cd>HOME</Cd>
@@ -362,7 +362,7 @@
             <BrnchId>
               <Id>string</Id>
               <LEI>string</LEI>
-              <Nm>debtor_agent_name_20</Nm>
+              <Nm>debtor_agent_name_2</Nm>
               <PstlAdr>
                 <AdrTp>
                   <Cd>HOME</Cd>
@@ -409,7 +409,7 @@
               <Prtry>string</Prtry>
             </Tp>
             <Ccy>string</Ccy>
-            <Nm>debtor_agent_name_21</Nm>
+            <Nm>debtor_agent_name_3</Nm>
             <Prxy>
               <Tp>
                 <Cd>stri</Cd>
@@ -789,7 +789,7 @@
                   <MmbId>string</MmbId>
                 </ClrSysMmbId>
                 <LEI>string</LEI>
-                <Nm>debtor_agent_name_22</Nm>
+                <Nm>debtor_agent_name_4</Nm>
                 <PstlAdr>
                   <AdrTp>
                     <Cd>PBOX</Cd>
@@ -829,7 +829,7 @@
               <BrnchId>
                 <Id>string</Id>
                 <LEI>string</LEI>
-                <Nm>debtor_agent_name_23</Nm>
+                <Nm>debtor_agent_name_5</Nm>
                 <PstlAdr>
                   <AdrTp>
                     <Cd>HOME</Cd>
@@ -1211,7 +1211,7 @@
                   <Room>string</Room>
                   <PstCd>string</PstCd>
                   <TwnNm>string</TwnNm>
-                  <TwnLctnNm>address_line_74</TwnLctnNm>
+                  <TwnLctnNm>address_line_1</TwnLctnNm>
                   <DstrctNm>string</DstrctNm>
                   <CtrySubDvsn>string</CtrySubDvsn>
                   <Ctry>string</Ctry>
@@ -1221,17 +1221,17 @@
             </ChrgsRqstr>
             <DbtrAgt>
               <BrnchId>
-                <Nm>debtor_agent_name_25</Nm>
+                <Nm>debtor_agent_name_6</Nm>
               </BrnchId>
               <FinInstnId>
-                <Nm>debtor_agent_name_24</Nm>
+                <Nm>debtor_agent_name_7</Nm>
               </FinInstnId>
             </DbtrAgt>
             <DbtrAgtAcct>
               <Id>
                 <IBAN>debtor_agent_acc_iban_3</IBAN>
               </Id>
-              <Nm>debtor_agent_acc_name_3</Nm>
+              <Nm>debtor_agent_acc_name_1</Nm>
             </DbtrAgtAcct>
             <UndrlygTx>
               <MsgId>string</MsgId>
@@ -1249,27 +1249,27 @@
       </Chrgs>
       <OtherFields>
         <Envlp>
-          <AddtlInf>additional_information_5</AddtlInf>
-          <AdrLine>address_line_61</AdrLine>
-          <BICFI>bicfi_5</BICFI>
-          <BldgNb>address_line_62</BldgNb>
-          <BldgNm>address_line_63</BldgNm>
-          <Ctry>address_line_64</Ctry>
-          <CtrySubDvsn>address_line_65</CtrySubDvsn>
-          <Dept>address_line_66</Dept>
-          <DstrctNm>address_line_67</DstrctNm>
-          <Flr>address_line_68</Flr>
-          <IBAN>iban_5</IBAN>
-          <Id>identification_5</Id>
-          <InstrInf>instruction_information_4</InstrInf>
-          <LEI>lei_5</LEI>
-          <PstBx>address_line_69</PstBx>
-          <PstCd>address_line_70</PstCd>
-          <Room>address_line_71</Room>
-          <StrtNm>address_line_72</StrtNm>
-          <SubDept>address_line_73</SubDept>
-          <TwnLctNm>address_line_74</TwnLctNm>
-          <TwnNm>address_line_75</TwnNm>
+          <AddtlInf>additional_information_1</AddtlInf>
+          <AdrLine>address_line_2</AdrLine>
+          <BICFI>bicfi_1</BICFI>
+          <BldgNb>address_line_3</BldgNb>
+          <BldgNm>address_line_4</BldgNm>
+          <Ctry>address_line_5</Ctry>
+          <CtrySubDvsn>address_line_6</CtrySubDvsn>
+          <Dept>address_line_7</Dept>
+          <DstrctNm>address_line_8</DstrctNm>
+          <Flr>address_line_9</Flr>
+          <IBAN>iban_1</IBAN>
+          <Id>identification_1</Id>
+          <InstrInf>instruction_information_1</InstrInf>
+          <LEI>lei_1</LEI>
+          <PstBx>address_line_10</PstBx>
+          <PstCd>address_line_11</PstCd>
+          <Room>address_line_12</Room>
+          <StrtNm>address_line_13</StrtNm>
+          <SubDept>address_line_14</SubDept>
+          <TwnLctnNm>address_line_15</TwnLctnNm>
+          <TwnNm>address_line_16</TwnNm>
         </Envlp>
       </OtherFields>
     </ChrgsPmtNtfctn>
