@@ -53,6 +53,11 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SarieMX    |
       | W%     | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SWIFT      |
       | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SWIFT      |
+      | W%     | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SarieMX    |
+      | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SarieMX    |
+      | W%     | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SWIFT      |
+      | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SWIFT      |
+
 
 
   Scenario Outline: Preparing Information Requested alerts
