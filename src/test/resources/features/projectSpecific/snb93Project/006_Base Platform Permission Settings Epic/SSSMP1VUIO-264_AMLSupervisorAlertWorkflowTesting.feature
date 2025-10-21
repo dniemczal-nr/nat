@@ -103,6 +103,8 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Alerts | Domain | Action              | Status                | Group            | DataSource  |
       | W%     | AML    | Request Information | Information Requested | Query Team Group | SarieMX     |
       | W%     | AML    | Request Information | Information Requested | Query Team Group | SWIFT       |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group | SarieMX     |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group | SWIFT       |
 
 
   Scenario Outline: Preparing No Response alert
@@ -137,6 +139,8 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
 
     Examples:
       | DataSource |
+      | SarieMX    |
+      | SWIFT      |
       | SarieMX    |
       | SWIFT      |
 
