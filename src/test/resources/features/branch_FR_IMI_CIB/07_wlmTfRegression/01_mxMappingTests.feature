@@ -26,11 +26,11 @@ Feature: Testing the mx mapping
       | head001.xml        |
       | camt054.xml        |
       | camt056.xml        |
+      | camt057.xml        |
 
     Examples:
       | swift_message_file |
-      | camt057.xml        |
-#      | camt105.xml        |
+      | camt105.xml        |
 #      | camt106.xml        |
 #      | camt107.xml        |
 #      | camt998.xml        |

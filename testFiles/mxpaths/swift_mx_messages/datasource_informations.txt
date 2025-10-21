@@ -1668,7 +1668,7 @@ camt.057|msg_sender_name|msg_sender_name_1|/GrpHdr/MsgSndr/Pty/Nm|FALSE
 camt.057|msg_sender_name|msg_sender_name_2|/GrpHdr/MsgSndr/Pty/CtctDtls/Nm|FALSE
 camt.057|msg_sender_name|msg_sender_name_3|/GrpHdr/MsgSndr/Agt/FinInstnId/Nm|FALSE
 camt.057|msg_sender_name|msg_sender_name_4|/GrpHdr/MsgSndr/Agt/BrnchId/Nm|FALSE
-camt.057|interbank_settlement_currency|interbank_settlement_currency_1|/Ntfctn/TtlAmt/Ccy|FALSE
+camt.057|interbank_settlement_currency|AUD|/Ntfctn/TtlAmt/Ccy|FALSE
 camt.057|account_owner_name|account_owner_name_1|/Ntfctn/AcctOwnr/Pty/Nm|FALSE
 camt.057|account_owner_name|account_owner_name_2|/Ntfctn/AcctOwnr/Pty/CtctDtls/Nm|FALSE
 camt.057|account_owner_name|account_owner_name_3|/Ntfctn/AcctOwnr/Agt/FinInstnId/Nm|FALSE
