@@ -830,7 +830,7 @@
                 <PmtInfId>string</PmtInfId>
                 <InstrId>string</InstrId>
                 <EndToEndId>string</EndToEndId>
-                <UETR>uetr_2</UETR>
+                <UETR>uetr_1</UETR>
                 <TxId>string</TxId>
                 <MndtId>string</MndtId>
                 <ChqNb>string</ChqNb>
@@ -1251,7 +1251,7 @@
                 </InitgPty>
                 <Dbtr>
                   <Pty>
-                    <Nm>debtor_name_13</Nm>
+                    <Nm>debtor_name_1</Nm>
                     <Id>
                       <OrgId>
                         <LEI>debtor_lei_1</LEI>
@@ -1272,10 +1272,10 @@
                   </Pty>
                   <Agt>
                     <BrnchId>
-                      <Nm>debtor_agent_name_9</Nm>
+                      <Nm>debtor_agent_name_3</Nm>
                     </BrnchId>
                     <FinInstnId>
-                      <Nm>debtor_agent_name_10</Nm>
+                      <Nm>debtor_agent_name_4<!--10--></Nm>
                     </FinInstnId>
                   </Agt>
                 </Dbtr>
@@ -1285,10 +1285,10 @@
                 <Cdtr>
                   <Agt>
                     <BrnchId>
-                      <Nm>creditor_agent_name_6</Nm>
+                      <Nm>creditor_agent_name_1</Nm>
                     </BrnchId>
                     <FinInstnId>
-                      <Nm>creditor_agent_name_7</Nm>
+                      <Nm>creditor_agent_name_2</Nm>
                     </FinInstnId>
                   </Agt>
                   <Pty>
@@ -1300,7 +1300,7 @@
                         <LEI>creditor_lei_1</LEI>
                       </OrgId>
                     </Id>
-                    <Nm>creditor_name_15</Nm>
+                    <Nm>creditor_name_1</Nm>
                   </Pty>
                 </Cdtr>
                 <CdtrAcct>
@@ -1343,33 +1343,33 @@
                 <UltmtCdtr>
                   <Agt>
                     <BrnchId>
-                      <Nm>ultimate_creditor_name_9</Nm>
+                      <Nm>ultimate_creditor_name_1</Nm>
                     </BrnchId>
                     <FinInstnId>
-                      <Nm>ultimate_creditor_name_10</Nm>
+                      <Nm>ultimate_creditor_name_2</Nm>
                     </FinInstnId>
                   </Agt>
                   <Pty>
                     <CtctDtls>
                       <Nm>ultimate_creditor_contact_details_name_1</Nm>
                     </CtctDtls>
-                    <Nm>ultimate_creditor_name_11</Nm>
+                    <Nm>ultimate_creditor_name_3</Nm>
                   </Pty>
                 </UltmtCdtr>
                 <UltmtDbtr>
                   <Agt>
                     <BrnchId>
-                      <Nm>ultimate_debtor_name_11</Nm>
+                      <Nm>ultimate_debtor_name_1</Nm>
                     </BrnchId>
                     <FinInstnId>
-                      <Nm>ultimate_debtor_name_12</Nm>
+                      <Nm>ultimate_debtor_name_2</Nm>
                     </FinInstnId>
                   </Agt>
                   <Pty>
                     <CtctDtls>
                       <Nm>ultimate_debtor_contact_details_name_1</Nm>
                     </CtctDtls>
-                    <Nm>ultimate_debtor_name_13</Nm>
+                    <Nm>ultimate_debtor_name_3</Nm>
                   </Pty>
                 </UltmtDbtr>
               </RltdPties>
@@ -1379,15 +1379,15 @@
                     <Nm>creditor_agent_branch_name_1</Nm>
                   </BrnchId>
                   <FinInstnId>
-                    <Nm>creditor_agent_name_5</Nm>
+                    <Nm>creditor_agent_name_3</Nm>
                   </FinInstnId>
                 </CdtrAgt>
                 <DbtrAgt>
                   <BrnchId>
-                    <Nm>debtor_agent_name_7</Nm>
+                    <Nm>debtor_agent_name_2</Nm>
                   </BrnchId>
                   <FinInstnId>
-                    <Nm>debtor_agent_name_8</Nm>
+                    <Nm>debtor_agent_name_1</Nm>
                   </FinInstnId>
                 </DbtrAgt>
                 <DlvrgAgt>
@@ -1500,13 +1500,13 @@
                     <CtctDtls>
                       <Nm>invoicee_contact_details_name_1</Nm>
                     </CtctDtls>
-                    <Nm>invoicee_name_5</Nm>
+                    <Nm>invoicee_name_1</Nm>
                   </Invcee>
                   <Invcr>
                     <CtctDtls>
                       <Nm>invoicer_contact_details_name_1</Nm>
                     </CtctDtls>
-                    <Nm>invoicer_name_5</Nm>
+                    <Nm>invoicer_name_1</Nm>
                   </Invcr>
                   <TaxRmt>
                     <Dbtr>
@@ -1546,42 +1546,42 @@
       </Ntfctn>
       <SupplementaryData>
         <Envlp>
-          <AddtlEntryInf>additional_entry_information_2</AddtlEntryInf>
-          <AddtlTrstnInf>additional_transaction_information_2</AddtlTrstnInf>
-          <AddtlInf>additional_information_2</AddtlInf>
-          <AddtlNtfcnInf>additional_notification_information_2</AddtlNtfcnInf>
-          <AddtlRmtInf>additional_remittance_information_2</AddtlRmtInf>
-          <AdrLine>address_line_17</AdrLine>
-          <AnyBIC>anybic_2</AnyBIC>
-          <BICFI>bicfi_2</BICFI>
-          <BldgNb>address_line_24</BldgNb>
-          <BldgNm>address_line_22</BldgNm>
-          <CityOfBirth>city_of_birth_2</CityOfBirth>
-          <Ctry>address_line_30</Ctry>
-          <CtryOfBirth>country_of_birth_2</CtryOfBirth>
-          <CtryOfRes>country_of_residence_2</CtryOfRes>
-          <CtrySubDvsn>address_line_28</CtrySubDvsn>
-          <Dept>address_line_27</Dept>
-          <Desc>description_2</Desc>
-          <DstrctNm>address_line_25</DstrctNm>
-          <ElctrncAdr>electronic_address_2</ElctrncAdr>
-          <Flr>address_line_23</Flr>
-          <IBAN>iban_2</IBAN>
-          <Id>identification_2</Id>
-          <InstrForDbtrAgt>instruction_for_debtor_agent_2</InstrForDbtrAgt>
-          <InstrInf>instruction_information_2</InstrInf>
-          <ISIN>isin_2</ISIN>
-          <LEI>lei_2</LEI>
-          <PrvcOfBirth>province_of_birth_2</PrvcOfBirth>
-          <PstBx>address_line_21</PstBx>
-          <PstCd>address_line_19</PstCd>
-          <Room>address_line_20</Room>
-          <Sgntr>signature_2</Sgntr>
-          <StrtNm>address_line_16</StrtNm>
-          <SubDept>address_line_26</SubDept>
-          <TwnLctnNm>address_line_29</TwnLctnNm>
-          <TwnNm>address_line_18</TwnNm>
-          <Ustrd>unstructured_2</Ustrd>
+          <AddtlEntryInf>additional_entry_information_1</AddtlEntryInf>
+          <AddtlTrstnInf>additional_transaction_information_1</AddtlTrstnInf>
+          <AddtlInf>additional_information_1</AddtlInf>
+          <AddtlNtfcnInf>additional_notification_information_1</AddtlNtfcnInf>
+          <AddtlRmtInf>additional_remittance_information_1</AddtlRmtInf>
+          <AdrLine>address_line_1</AdrLine>
+          <AnyBIC>anybic_1</AnyBIC>
+          <BICFI>bicfi_1</BICFI>
+          <BldgNb>address_line_2</BldgNb>
+          <BldgNm>address_line_3</BldgNm>
+          <CityOfBirth>city_of_birth_1</CityOfBirth>
+          <Ctry>address_line_4</Ctry>
+          <CtryOfBirth>country_of_birth_1</CtryOfBirth>
+          <CtryOfRes>country_of_residence_1</CtryOfRes>
+          <CtrySubDvsn>address_line_5</CtrySubDvsn>
+          <Dept>address_line_6</Dept>
+          <Desc>description_1</Desc>
+          <DstrctNm>address_line_7</DstrctNm>
+          <ElctrncAdr>electronic_address_1</ElctrncAdr>
+          <Flr>address_line_8</Flr>
+          <IBAN>iban_1</IBAN>
+          <Id>identification_1</Id>
+          <InstrForDbtrAgt>instruction_for_debtor_agent_1</InstrForDbtrAgt>
+          <InstrInf>instruction_information_1</InstrInf>
+          <ISIN>isin_1</ISIN>
+          <LEI>lei_1</LEI>
+          <PrvcOfBirth>province_of_birth_1</PrvcOfBirth>
+          <PstBx>address_line_9</PstBx>
+          <PstCd>address_line_10</PstCd>
+          <Room>address_line_11</Room>
+          <Sgntr>signature_1</Sgntr>
+          <StrtNm>address_line_12</StrtNm>
+          <SubDept>address_line_13</SubDept>
+          <TwnLctnNm>address_line_14</TwnLctnNm>
+          <TwnNm>address_line_15</TwnNm>
+          <Ustrd>unstructured_1</Ustrd>
         </Envlp>
       </SupplementaryData>
     </BkToCstmrDbtCdtNtfctn>

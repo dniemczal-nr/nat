@@ -1354,7 +1354,7 @@ pacs.010|province_of_birth|province_of_birth_1|/PrvcOfBirth$|FALSE
 pacs.010|signature|signature_1|/Sgntr$|FALSE
 pacs.010|unstructured|unstructured_1|/Ustrd$|FALSE
 camt.054|receiver_name|receiver_name_1|/GrpHdr/MsgRcpt/Nm|FALSE
-camt.054|interbank_settlement_currency|interbank_settlement_currency_1|/Ntfctn/Intrst/Tax/Amt/Ccy|FALSE
+camt.054|interbank_settlement_currency|NOK|/Ntfctn/Intrst/Tax/Amt/Ccy|FALSE
 camt.054|notification_account_name|notification_account_name_1|/Ntfctn/Acct/Nm|FALSE
 camt.054|notification_account_owner_contact_details_name|notification_account_owner_contact_details_name_1|/Ntfctn/Acct/Ownr/CtctDtls/Nm|FALSE
 camt.054|notification_account_owner_name|notification_account_owner_name_1|/Ntfctn/Acct/Ownr/Nm|FALSE

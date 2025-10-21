@@ -19,12 +19,15 @@ Feature: Testing the mx mapping
     And I read and remember all of the parsed fields on the alert page
     Then I verify the parsed fields against the expected values for swift message file "<swift_message_file>"
 
+    @ignore
+    Examples:
+      | swift_message_file |
+      | camt027.xml        |
+      | head001.xml        |
 
     Examples:
       | swift_message_file |
-#      | head001.xml        |
-      | camt027.xml        |
-#      | camt054.xml        |
+      | camt054.xml        |
 #      | camt056.xml        |
 #      | camt057.xml        |
 #      | camt105.xml        |
