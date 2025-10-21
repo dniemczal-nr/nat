@@ -49,7 +49,7 @@
           <Id>
             <OrgId>
               <AnyBIC>CHASUS33XXX</AnyBIC>
-              <LEI>creditor_lei_2</LEI>
+              <LEI>creditor_lei_1</LEI>
               <Othr>
                 <Id>string</Id>
                 <SchmeNm>
@@ -239,7 +239,7 @@
           <Id>
             <OrgId>
               <AnyBIC>DEUTDEFF</AnyBIC>
-              <LEI>debtor_lei_2</LEI>
+              <LEI>debtor_lei_1</LEI>
               <Othr>
                 <Id>string</Id>
                 <SchmeNm>
@@ -304,6 +304,7 @@
           </Tp>
           <Ccy>string</Ccy>
           <Nm>payee_acc_name_1</Nm>
+          <Nm>payee_acc_name_2</Nm>
           <Prxy>
             <Tp>
               <Cd>stri</Cd>
@@ -319,30 +320,30 @@
       </Chq>
       <SplmtryData>
         <Envlp>
-          <AdrLine>address_line_92</AdrLine>
-          <AnyBIC>anybic_5</AnyBIC>
-          <BICFI>bicfi_7</BICFI>
-          <BldgNb>address_line_99</BldgNb>
-          <BldgNm>address_line_97</BldgNm>
-          <CityOfBirth>city_of_birth_5</CityOfBirth>
-          <Ctry>address_line_105</Ctry>
-          <CtryOfBirth>country_of_birth_5</CtryOfBirth>
-          <CtryOfRes>country_of_residence_5</CtryOfRes>
-          <CtrySubDvsn>address_line_103</CtrySubDvsn>
-          <Dept>address_line_102</Dept>
-          <DstrctNm>address_line_100</DstrctNm>
-          <Flr>address_line_98</Flr>
-          <IBAN>iban_7</IBAN>
-          <Id>identification_7</Id>
-          <LEI>lei_7</LEI>
-          <PrvcOfBirth>province_of_birth_5</PrvcOfBirth>
-          <PstBx>address_line_96</PstBx>
-          <PstCd>address_line_94</PstCd>
-          <Room>address_line_95</Room>
-          <StrtNm>address_line_91</StrtNm>
-          <SubDept>address_line_101</SubDept>
-          <TwnLctnNm>address_line_104</TwnLctnNm>
-          <TwnNm>address_line_93</TwnNm>
+          <AdrLine>address_line_1</AdrLine>
+          <AnyBIC>anybic_1</AnyBIC>
+          <BICFI>bicfi_1</BICFI>
+          <BldgNb>address_line_2</BldgNb>
+          <BldgNm>address_line_3</BldgNm>
+          <CityOfBirth>city_of_birth_1</CityOfBirth>
+          <Ctry>address_line_4</Ctry>
+          <CtryOfBirth>country_of_birth_1</CtryOfBirth>
+          <CtryOfRes>country_of_residence_1</CtryOfRes>
+          <CtrySubDvsn>address_line_15</CtrySubDvsn>
+          <Dept>address_line_5</Dept>
+          <DstrctNm>address_line_6</DstrctNm>
+          <Flr>address_line_7</Flr>
+          <IBAN>iban_1</IBAN>
+          <Id>identification_1</Id>
+          <LEI>lei_1</LEI>
+          <PrvcOfBirth>province_of_birth_1</PrvcOfBirth>
+          <PstBx>address_line_8</PstBx>
+          <PstCd>address_line_9</PstCd>
+          <Room>address_line_10</Room>
+          <StrtNm>address_line_11</StrtNm>
+          <SubDept>address_line_12</SubDept>
+          <TwnLctnNm>address_line_13</TwnLctnNm>
+          <TwnNm>address_line_14</TwnNm>
         </Envlp>
       </SplmtryData>
     </ChqPresntmntNtfctn>

@@ -37,7 +37,7 @@ head.001|country_of_birth|country_of_birth_1|/CtryOfBirth$|FALSE
 head.001|country_of_residence|country_of_residence_1|/CtryOfRes$|FALSE
 head.001|identification|identification_1|/Id$|FALSE
 head.001|province_of_birth|province_of_birth_1|/PrvcOfBirth$|FALSE
-camt.107|interbank_settlement_currency|interbank_settlement_currency_1|/Chq/Amt/Ccy|FALSE
+camt.107|interbank_settlement_currency|FRA|/Chq/Amt/Ccy|FALSE
 camt.107|payer_name|payer_name_1|/Chq/Pyer/Nm|FALSE
 camt.107|payer_account_name|payer_account_name_1|/Chq/PyerAcct/Nm|FALSE
 camt.107|drawer_agent_name|drawer_agent_name_1|/Chq/DrwrAgt/FinInstnId/Nm|FALSE
@@ -49,12 +49,12 @@ camt.107|payer_acc_name|payer_acc_name_1|/Chq/PyerAcct/Nm|FALSE
 camt.107|payer_contact_details_name|payer_contact_details_name_1|/Chq/Pyer/CtctDtls/Nm|FALSE
 camt.107|payee_contact_details_name|payee_contact_details_name_1|/Chq/Pyee/CtctDtls/Nm|FALSE
 camt.107|payee_acc_name|payee_acc_name_2|/Chq/PyeeAcct/Nm|FALSE
-camt.107|payee_iso2|payee_1|/Chq/Pyee/Id/OrgId/AnyBIC|TRUE
-camt.107|payee_bic8|payee_1|/Chq/Pyee/Id/OrgId/AnyBIC|TRUE
-camt.107|payee_bic11|payee_1|/Chq/Pyee/Id/OrgId/AnyBIC|TRUE
-camt.107|payer_iso2|payer_1|/Chq/Pyer/Id/OrgId/AnyBIC|TRUE
-camt.107|payer_bic8|payer_1|/Chq/Pyer/Id/OrgId/AnyBIC|TRUE
-camt.107|payer_bic11|payer_1|/Chq/Pyer/Id/OrgId/AnyBIC|TRUE
+camt.107|payee_iso2|DE|/Chq/Pyee/Id/OrgId/AnyBIC|TRUE
+camt.107|payee_bic8|DEUTDEFF|/Chq/Pyee/Id/OrgId/AnyBIC|TRUE
+camt.107|payee_bic11|DEUTDEFFXXX|/Chq/Pyee/Id/OrgId/AnyBIC|TRUE
+camt.107|payer_iso2|US|/Chq/Pyer/Id/OrgId/AnyBIC|TRUE
+camt.107|payer_bic8|CHASUS33|/Chq/Pyer/Id/OrgId/AnyBIC|TRUE
+camt.107|payer_bic11|CHASUS33XXX|/Chq/Pyer/Id/OrgId/AnyBIC|TRUE
 camt.107|creditor_lei|creditor_lei_1|/Chq/Pyer/Id/OrgId/LEI|FALSE
 camt.107|debtor_lei|debtor_lei_1|/Chq/Pyee/Id/OrgId/LEI|FALSE
 camt.107|address_line|address_line_1|/StrtNm$|FALSE
