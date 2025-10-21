@@ -81,8 +81,8 @@ camt.107|iban|iban_1|/IBAN$|FALSE
 camt.107|identification|identification_1|/Id$|FALSE
 camt.107|lei|lei_1|/LEI$|FALSE
 camt.107|province_of_birth|province_of_birth_1|/PrvcOfBirth$|FALSE
-pacs.003|interbank_settlement_currency|interbank_settlement_currency_1|/GrpHdr/TtlIntrBkSttlmAmt/Ccy|FALSE
-pacs.003|interbank_settlement_currency|interbank_settlement_currency_2|/DrctDbtTxInf/IntrBkSttlmAmt/Ccy|FALSE
+pacs.003|interbank_settlement_currency|BTC|/GrpHdr/TtlIntrBkSttlmAmt/Ccy|FALSE
+pacs.003|interbank_settlement_currency|SHH|/DrctDbtTxInf/IntrBkSttlmAmt/Ccy|FALSE
 pacs.003|settlement_account_name|settlement_account_name_1|/GrpHdr/SttlmInf/SttlmAcct/Nm|FALSE
 pacs.003|instructed_agent_name|instructed_agent_name_1|/GrpHdr/InstdAgt/BrnchId/Nm|FALSE
 pacs.003|instructed_agent_name|instructed_agent_name_2|/GrpHdr/InstdAgt/FinInstnId/Nm|FALSE

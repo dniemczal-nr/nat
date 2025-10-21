@@ -29,13 +29,13 @@ Feature: Testing the mx mapping
       | camt105.xml        |
       | camt106.xml        |
       | camt107.xml        |
+      | camt998.xml        |
       | head001.xml        |
+      | pacs003.xml        |
 
     Examples:
       | swift_message_file |
-      | camt998.xml        |
-#      | pacs003.xml        |
-#      | pacs004.xml        |
+      | pacs004.xml        |
 #      | pacs008.xml        |
 #      | pacs009.xml        |
 #      | pacs010.xml        |
