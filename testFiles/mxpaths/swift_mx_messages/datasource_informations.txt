@@ -680,8 +680,8 @@ sepa_fb|sender_iban_extended|sender_iban_extended_1|/sender_IBAN|FALSE
 sepa_fb|receiver_name_extended|receiver_name_extended_1|/receiver_name|FALSE
 sepa_fb|receiver_iban_extended|receiver_iban_extended_1|/receiver_IBAN|FALSE
 sepa_fb|receiver_address_extended|receiver_address_extended_1|/receiver_address|FALSE
-pacs.004|interbank_settlement_currency|interbank_settlement_currency_1|/GrpHdr/TtlRtrdIntrBkSttlmAmt/Ccy|FALSE
-pacs.004|interbank_settlement_currency|interbank_settlement_currency_2|/TxInf/OrgnlIntrBkSttlmAmt/Ccy|FALSE
+pacs.004|interbank_settlement_currency|AAA|/GrpHdr/TtlRtrdIntrBkSttlmAmt/Ccy|FALSE
+pacs.004|interbank_settlement_currency|EUE|/TxInf/OrgnlIntrBkSttlmAmt/Ccy|FALSE
 pacs.004|ultimate_creditor_name|ultimate_creditor_name_1|/TxInf/RtrChain/UltmtCdtr/Agt/FinInstnId/Nm|FALSE
 pacs.004|header_instd_agent_name|header_instd_agent_name_1|/GrpHdr/InstdAgt/BrnchId/Nm|FALSE
 pacs.004|header_instd_agent_name|header_instd_agent_name_2|/GrpHdr/InstdAgt/FinInstnId/Nm|FALSE
