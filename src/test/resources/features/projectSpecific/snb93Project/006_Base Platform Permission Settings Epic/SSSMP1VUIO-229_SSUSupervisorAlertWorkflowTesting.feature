@@ -44,6 +44,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | users          | Alerts    |  Domain                | DataSource  |
       | ssu_supervisor | W%        |  SSU                   | SarieMX     |
       | ssu_supervisor | W%        |  SSU                   | SWIFT       |
+      | ssu_supervisor | W%        |  SSU                   | SARIE       |
 
   Scenario Outline: 2 - Negative test for SSU Supervisor from Information Requested status
     When I log into NetReveal as "admin"
@@ -93,6 +94,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | users          | Alerts    |  Domain                | DataSource  |
       | ssu_supervisor | W%        |  SSU                   | SarieMX     |
       | ssu_supervisor | W%        |  SSU                   | SWIFT       |
+      | ssu_supervisor | W%        |  SSU                   | SARIE       |
 
   Scenario Outline: 3 - Negative test for SSU Supervisor from No Response status
     When I log into NetReveal as "admin"
@@ -156,6 +158,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | users          | Alerts    |  Domain                | DataSource  |
       | ssu_supervisor | W%        |  SSU                   | SarieMX     |
       | ssu_supervisor | W%        |  SSU                   | SWIFT       |
+      | ssu_supervisor | W%        |  SSU                   | SARIE       |
 
 
   Scenario Outline: 4 - Positive test Investigation Required for SSU Supervisor from Reject Requested, Release Requested status
@@ -207,6 +210,8 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | SarieMX     |
       | ssu_supervisor  | Request Release | Release Requested  |  W%        |  SSU                   | SWIFT       |
       | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | SWIFT       |
+      | ssu_supervisor  | Request Release | Release Requested  |  W%        |  SSU                   | SARIE       |
+      | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | SARIE       |
 
 
   Scenario Outline: 5 - Positive test Reject,Release for SSU Supervisor from Reject Requested, Release Requested status
@@ -252,6 +257,8 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | ssu_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | SSU    | SarieMX    |
       | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU    | SWIFT      |
       | ssu_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | SSU    | SWIFT      |
+      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU    | SARIE      |
+      | ssu_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | SSU    | SARIE      |
 
 
   Scenario Outline: 6 - Positive test Reject for SSU Supervisor from Reject Requested status
@@ -304,6 +311,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | users          | Action         | Status           | Alerts | Domain | DataSource |
       | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | SarieMX    |
       | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | SWIFT      |
+      | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | SARIE      |
 
 
   Scenario Outline: 7 - Positive test Release for SSU Supervisor from Release Requested status
@@ -359,3 +367,4 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | users          | Action          | Status            | FinalAction | Alerts | Domain  | Reason | FinalStatus | DataSource |
       | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | SarieMX    |
       | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | SWIFT      |
+      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | SARIE      |

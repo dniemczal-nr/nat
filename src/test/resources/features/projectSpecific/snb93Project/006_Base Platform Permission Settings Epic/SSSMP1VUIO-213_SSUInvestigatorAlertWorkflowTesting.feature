@@ -51,6 +51,8 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SarieMX     |
       | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | SWIFT       |
       | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SWIFT       |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | SARIE       |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SARIE       |
 
   Scenario Outline: Verify if SSU Investigator can Request Release and Request Reject from No Response
     When I log into NetReveal as "<users>"
@@ -107,6 +109,8 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | SarieMX     |
       | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Release       | SSU Supervisor Group | Release Requested | SWIFT       |
       | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | SWIFT       |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Release       | SSU Supervisor Group | Release Requested | SARIE       |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | SARIE       |
 
   Scenario Outline: Verify if SSU Investigator can Request Information from No Response
     When I log into NetReveal as "<users>"
@@ -167,6 +171,7 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | alerts | users            | Status | GroupName1             | Domain | DataSource  |
       | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | SarieMX     |
       | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | SWIFT       |
+      | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | SARIE       |
 
 
 

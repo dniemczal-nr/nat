@@ -59,6 +59,8 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SarieMX    |
       | W%     | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SWIFT      |
       | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SWIFT      |
+      | W%     | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SARIE      |
+      | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SARIE      |
 
 
   Scenario Outline: Preparing Information Requested alerts
@@ -103,6 +105,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Alerts | Domain | Action              | Status                | Group            | DataSource  |
       | W%     | AML    | Request Information | Information Requested | Query Team Group | SarieMX     |
       | W%     | AML    | Request Information | Information Requested | Query Team Group | SWIFT       |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group | SARIE       |
 
 
   Scenario Outline: Preparing No Response alert
@@ -190,6 +193,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Alerts | Domain | DataSource  |
       | W%     | AML    | SarieMX     |
       | W%     | AML    | SWIFT       |
+      | W%     | AML    | SARIE       |
 
 
   Scenario Outline: Verify if AML Supervisor can see Reject and Release actions and can perform Investigation Required action
@@ -229,6 +233,8 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | W%     | AML    | Release Requested | Release | SarieMX    |
       | W%     | AML    | Reject Requested  | Reject  | SWIFT      |
       | W%     | AML    | Release Requested | Release | SWIFT      |
+      | W%     | AML    | Reject Requested  | Reject  | SARIE      |
+      | W%     | AML    | Release Requested | Release | SARIE      |
 
   Scenario Outline: Verify if AML Supervisor can't see any actions on "Information Requested" and "No Response" alerts
    #1 Information Requested alert check
@@ -285,6 +291,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | DataSource |
       | SarieMX    |
       | SWIFT      |
+      | SARIE      |
 
 
   Scenario Outline: Verify if AML Supervisor can perform Reject actions
@@ -325,6 +332,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Alerts | Domain | Status           | DataSource  |
       | W%     | AML    | Reject Requested | SarieMX     |
       | W%     | AML    | Reject Requested | SWIFT       |
+      | W%     | AML    | Reject Requested | SARIE       |
 
   Scenario Outline: - Positive test Release for AML Supervisor from Release Requested status
     When I log into NetReveal as "admin"
@@ -381,6 +389,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | users          | Action          | Status            | FinalAction | Alerts | Domain | Reason | FinalStatus | DataSource  |
       | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SarieMX     |
       | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SWIFT       |
+      | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SARIE       |
   #Scenario: Verify if AML Supervisor can perform Exclude action from the Release Requested and from Released statuses.
   #Exclude action is not yet agreed with the SNB
 
