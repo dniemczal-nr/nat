@@ -7,7 +7,7 @@
 @snb_apps_93_2.01.0
 @snb_apps_93_003
 
-Feature: SSSMP1VUIO-1967-Check the main alert search screens if junctions work correctly for all available DataSources
+Feature: SSSMP1VUIO-1964-Check the main alert search screens if junctions work correctly for all available DataSources
 
   Background:
     Given I open NetReveal Environment
