@@ -3,7 +3,7 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-264
+@SSSMP1VUIO-264Workflow
 @snb_apps_93_2.00.0
 @snb_apps_93_006
 
@@ -26,13 +26,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-#    And I click button with label: "Select View"
-#    And I click on link with text: "Watch List Manager"
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-#    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
  #2 Perform initial assign action for the alert
@@ -59,6 +53,10 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SarieMX    |
       | W%     | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SWIFT      |
       | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SWIFT      |
+      | W%     | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SarieMX    |
+      | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SarieMX    |
+      | W%     | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SWIFT      |
+      | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SWIFT      |
       | W%     | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SARIE      |
       | W%     | AML    | Request Release | Release Requested | AML Supervisor Group | SARIE      |
 
@@ -68,11 +66,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I click button with label: "Select View"
-#    And I click on link with text: "Watch List Manager"
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
@@ -81,7 +74,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Status          | New          |
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-#    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
  #2 Perform initial assign action for the alert
@@ -102,9 +94,13 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     Then I am logging out
 
     Examples:
-      | Alerts | Domain | Action              | Status                | Group            | DataSource  |
-      | W%     | AML    | Request Information | Information Requested | Query Team Group | SarieMX     |
-      | W%     | AML    | Request Information | Information Requested | Query Team Group | SWIFT       |
+      | Alerts | Domain | Action              | Status                | Group            | DataSource |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
       | W%     | AML    | Request Information | Information Requested | Query Team Group | SARIE       |
 
 
@@ -112,10 +108,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I click button with label: "Select View"
-#    And I click on link with text: "Watch List Manager"
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value                 |
       | Date From       | 01/05/2009            |
@@ -123,9 +115,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Active/Inactive | Active                |
       | Status          | Information Requested |
       | Data Source     | <DataSource>          |
-#    And I am searching for alert with ID "W%" on all alerts page
     And I filter results by "Type/Sub-Type" column with "AML" value
-#    And I filter results by "Status" column with "Information Requested" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I hove over Key Actions button
@@ -155,13 +145,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-#    And I click button with label: "Select View"
-#    And I click on link with text: "Watch List Manager"
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-#    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
  #2 Checking Assign action on the New alert
@@ -200,11 +184,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     When I log into NetReveal as "aml_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I click button with label: "Select View"
-#    And I click on link with text: "Watch List Manager"
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
@@ -213,7 +192,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Status          | <Status>     |
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-#    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I assert that Key Action "Assign" is present on Alert Details Page
@@ -241,11 +219,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     When I log into NetReveal as "aml_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I click button with label: "Select View"
-#    And I click on link with text: "Watch List Manager"
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "W%" on all alerts page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value                 |
       | Date From       | 01/05/2009            |
@@ -254,7 +227,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Status          | Information Requested |
       | Data Source     | <DataSource>          |
     And I filter results by "Type/Sub-Type" column with "AML" value
-#    And I filter results by "Status" column with "Information Requested" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I assert that Key Action "Assign" is present on Alert Details Page
@@ -264,10 +236,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     #2 No Response alert check
     Then I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I click button with label: "Select View"
-#    And I click on link with text: "Watch List Manager"
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
@@ -275,9 +243,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | No Response  |
       | Data Source     | <DataSource> |
-#    And I am searching for alert with ID "W%" on all alerts page
     And I filter results by "Type/Sub-Type" column with "AML" value
-#    And I filter results by "Status" column with "No Response" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I assert that Key Action "Assign" is present on Alert Details Page
@@ -299,11 +265,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     When I log into NetReveal as "aml_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I click button with label: "Select View"
-#    And I click on link with text: "Watch List Manager"
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
-#    And I am searching for alert with ID "<Alerts>" on all alerts page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
@@ -312,10 +273,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Status          | <Status>     |
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-#    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-#    And I wait here for: "5" seconds
-    #execute Reject action
     And I hove over Key Actions button
     And I select key action type: "Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
@@ -338,8 +296,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
@@ -348,10 +304,8 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Status          | New          |
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-#    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
-    #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "AML Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
@@ -390,11 +344,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SarieMX     |
       | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SWIFT       |
       | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SARIE       |
-  #Scenario: Verify if AML Supervisor can perform Exclude action from the Release Requested and from Released statuses.
-  #Exclude action is not yet agreed with the SNB
 
-
-  #Scenario: Verify if AML Supervisor can set Priority Flag for the Alert
-  #Set Up Priority Flag will be implemented in: https://netreveal.atlassian.net/browse/SSSMP1VUIO-104
 
 
