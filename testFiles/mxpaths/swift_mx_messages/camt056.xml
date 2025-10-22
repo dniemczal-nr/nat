@@ -934,7 +934,7 @@
             <OrgnlMsgNmId>string</OrgnlMsgNmId>
             <OrgnlCreDtTm>2015-11-19T08:10:54</OrgnlCreDtTm>
           </OrgnlGrpInf>
-          <OrgnlInstrId>string</OrgnlInstrId>
+          <OrgnlInstrId>related_reference_1</OrgnlInstrId>
           <OrgnlEndToEndId>string</OrgnlEndToEndId>
           <OrgnlTxId>string</OrgnlTxId>
           <OrgnlUETR>uetr_1</OrgnlUETR>

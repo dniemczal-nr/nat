@@ -3,7 +3,7 @@
     <CharSet>string</CharSet>
     <Fr>
       <OrgId>
-        <Nm>sender_name_2</Nm>
+        <Nm>sender_name_1</Nm>
         <PstlAdr>
           <AdrTp>
             <Cd>ADDR</Cd>
@@ -325,6 +325,7 @@
         </BrnchId>
       </FIId>
     </To>
+    <BizMsgIdr>transaction_reference_1</BizMsgIdr>
     <BizMsgIdr>header_msg_id_1</BizMsgIdr>
     <MsgDefIdr>string</MsgDefIdr>
     <BizSvc>string</BizSvc>

@@ -2,7 +2,7 @@
   <Document xmlns="iso:std:iso:20022:tech:xsd:camt.106.001.02">
     <ChrgsPmtReq>
       <GrpHdr>
-        <MsgId>string</MsgId>
+        <MsgId>related_reference_1</MsgId>
         <CreDtTm>2012-04-17T23:59:15+02:00</CreDtTm>
         <ChrgsRqstr>
           <FinInstnId>
