@@ -828,7 +828,7 @@
                 <MsgId>string</MsgId>
                 <AcctSvcrRef>string</AcctSvcrRef>
                 <PmtInfId>string</PmtInfId>
-                <InstrId>string</InstrId>
+                <InstrId>related_reference_1</InstrId>
                 <EndToEndId>string</EndToEndId>
                 <UETR>uetr_1</UETR>
                 <TxId>string</TxId>

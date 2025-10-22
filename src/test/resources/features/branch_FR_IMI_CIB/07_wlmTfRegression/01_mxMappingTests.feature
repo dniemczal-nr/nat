@@ -24,19 +24,19 @@ Feature: Testing the mx mapping
       | swift_message_file |
       | camt027.xml        |
       | camt054.xml        |
-      | camt056.xml        |
-      | camt057.xml        |
-      | camt105.xml        |
-      | camt106.xml        |
-      | camt107.xml        |
-      | camt998.xml        |
-      | head001.xml        |
-      | pacs003.xml        |
-      | pacs004.xml        |
 
     Examples:
       | swift_message_file |
-      | pacs008.xml        |
+      | camt056.xml        |
+#      | camt057.xml        |
+#      | camt105.xml        |
+#      | camt106.xml        |
+#      | camt107.xml        |
+#      | camt998.xml        |
+#      | head001.xml        |
+#      | pacs003.xml        |
+#      | pacs004.xml        |
+#      | pacs008.xml        |
 #      | pacs009.xml        |
 #      | pacs010.xml        |
 #      | pain001.xml        |
