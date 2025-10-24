@@ -1,0 +1,137 @@
+<Message>
+    <Id>MSG_AR_SAMA_001</Id>
+    <Type>CDDSI_XMLObjectGraph</Type>
+    <Sequence>CDDSI_ApplicationRequestProcessor</Sequence>
+    <Data>
+        <![CDATA[
+        <txn>
+<RunTimestamp>20250320110506</RunTimestamp>
+<SourceSystem>EXTERNAL_SYS</SourceSystem>
+<RequestType>ODD</RequestType>
+<CustomerSourceUniqueId>SAMA_CUST_AR_001</CustomerSourceUniqueId>
+<OrgUnitCode>SNBAMLMAIN</OrgUnitCode>
+<CustomerSourceRefId>SAMA_CUST_AR_001</CustomerSourceRefId>
+<PersonTitle>None</PersonTitle>
+<FirstName>Chantal</FirstName>
+<MiddleNames></MiddleNames>
+<LastName>Laporte</LastName>
+<Suffix>Test Suffix</Suffix>
+<CustomerName>السيدة جيلان آل رفيع</CustomerName>
+<CompanyForm>Industry</CompanyForm>
+<RegisteredNumber>REG93901</RegisteredNumber>
+<IncorporationDate>20020518</IncorporationDate>
+<IncorporationCountryCode>AR</IncorporationCountryCode>
+<BusinessType>High Tech</BusinessType>
+<BusinessSegment1>Management</BusinessSegment1>
+<BusinessSegment2>HR</BusinessSegment2>
+<Initials></Initials>
+<DateOfBirth>19610720</DateOfBirth>
+<NameOfBirth></NameOfBirth>
+<Address>Flat 58f
+Kaur way
+Gallagherland
+W10 6TZ</Address>
+<Zone>LU1A 6WG</Zone>
+<City>Port Adamborough</City>
+<PostalCode>PH65 6SW</PostalCode>
+<CountryOfResidence>AR</CountryOfResidence>
+<CountryOfOrigin>AR</CountryOfOrigin>
+<NationalityCode>AR</NationalityCode>
+<PlaceofBirth>AR</PlaceofBirth>
+<GenderCode></GenderCode>
+<PrimeBranchId>576</PrimeBranchId>
+<RelationshipMgrId>000021</RelationshipMgrId>
+<EmployeeFlag>N</EmployeeFlag>
+<EmployeeNumber></EmployeeNumber>
+<MaritalStatus>DIVORCED</MaritalStatus>
+<Occupation>Engineer, control and instrumentation</Occupation>
+<EmploymentStatus>EMPLOYED</EmploymentStatus>
+<AcquisitionDate>20020518</AcquisitionDate>
+<CancelledDate></CancelledDate>
+<CustomerTypeCode>C</CustomerTypeCode>
+<CustomerStatusCode>ACTIVE</CustomerStatusCode>
+<CustomerSegment1>PERS</CustomerSegment1>
+<CustomerSegment2>PERS</CustomerSegment2>
+<CustomerSegment3>PERS</CustomerSegment3>
+<ResidenceFlag>N</ResidenceFlag>
+<SpecialAttentionFlag>N</SpecialAttentionFlag>
+<DeceasedFlag>N</DeceasedFlag>
+<DormantOverrideDate></DormantOverrideDate>
+<RiskScore>81</RiskScore>
+<BankruptFlag>N</BankruptFlag>
+<CompensationReqdFlag>N</CompensationReqdFlag>
+<CustomerComplaintFlag>N</CustomerComplaintFlag>
+<EndRelationshipFlag>N</EndRelationshipFlag>
+<MerchantNumber>08044527319</MerchantNumber>
+<FaceToFaceFlag>N</FaceToFaceFlag>
+<Channel>DIRECT</Channel>
+<Age>63</Age>
+<NearBorderFlag>N</NearBorderFlag>
+<IntendedProductUse>wah</IntendedProductUse>
+<SourceOfFunds>E</SourceOfFunds>
+<ComplexStructure>Y</ComplexStructure>
+<ExpectedAnnualTurnover>0</ExpectedAnnualTurnover>
+<TradingDuration>2</TradingDuration>
+<BalanceSheetTotal>0</BalanceSheetTotal>
+<VatNumber>9396815933</VatNumber>
+<BrokerCode>brokerCode123</BrokerCode>
+<BlackListedFlag>Y</BlackListedFlag>
+<DomainCode>WLM</DomainCode>
+<Comments>This is comment1</Comments>
+<PepFlag>N</PepFlag>
+<WireInNumber>1</WireInNumber>
+<WireOutNumber>1</WireOutNumber>
+<WireInVolume>1</WireInVolume>
+<WireOutVolume>1</WireOutVolume>
+<CashInVolume>411</CashInVolume>
+<CashOutVolume>8764</CashOutVolume>
+<CheckInVolume>9843</CheckInVolume>
+<CheckOutVolume>2051</CheckOutVolume>
+<OverallScoreAdjustment>641</OverallScoreAdjustment>
+<TaxNumber>93312492495</TaxNumber>
+<TaxNumberIssuedBy>GB</TaxNumberIssuedBy>
+<CustomerCategoryCode>RETAIL</CustomerCategoryCode>
+<OwnAffiliateFlag>N</OwnAffiliateFlag>
+<MarketingServiceLevel>Service Level12</MarketingServiceLevel>
+<SanctionedFlag>Y</SanctionedFlag>
+<PepType>FOREIGN</PepType>
+<PepRelatedFlag>N</PepRelatedFlag>
+<AddressValidFrom>20100305123005</AddressValidFrom>
+<AddressValidTo>20150719094906</AddressValidTo>
+<Email>abateZ33@1under.com</Email>
+<EmailValidFrom>20230815000000</EmailValidFrom>
+<EmailValidTo></EmailValidTo>
+<CountryCode>AR</CountryCode>
+<AreaCode>97</AreaCode>
+<PhoneNumber>2657929</PhoneNumber>
+<PhoneExtension>3517</PhoneExtension>
+<PhoneValidFrom>20230815000000</PhoneValidFrom>
+<PhoneValidTo>20240916000000</PhoneValidTo>
+<AlternateName></AlternateName>
+<TaxNumberType>EIN</TaxNumberType>
+<BusinessClassificationCode>5416</BusinessClassificationCode>
+<BusinessClassificationSystem>NAICS</BusinessClassificationSystem>
+<CustomerChannelRemoteFlag>N</CustomerChannelRemoteFlag>
+<AdverseMediaFlag>N</AdverseMediaFlag>
+<ConnectedParties>
+ <ConnectedParty>
+   <RunTimestamp>20250120110506</RunTimestamp>
+   <CustomerSourceUniqueId>SAMA_CONN_AR_001</CustomerSourceUniqueId>
+   <CustomerSourceRefId>SAMA_CONN_AR_001</CustomerSourceRefId>
+   <OrgUnitCode>SNBAMLMAIN</OrgUnitCode>
+   <CustomerName>السيدة جيلان آل رفيع</CustomerName>
+   <CountryOfResidence>GB</CountryOfResidence>
+   <CountryOfOrigin>GB</CountryOfOrigin>
+   <NationalityCode>GB</NationalityCode>
+   <CustomerTypeCode>P</CustomerTypeCode>
+   <CustomerStatusCode>ACTIVE</CustomerStatusCode>
+   <LinkType>Beneficiary</LinkType>
+   <PercentageOwnership>25</PercentageOwnership>
+   <UltimateBeneficialOwnerFlag>Y</UltimateBeneficialOwnerFlag>
+   <FromTimestamp></FromTimestamp>
+   <ToTimestamp></ToTimestamp>
+ </ConnectedParty>
+</ConnectedParties>
+</txn>]]>
+</Data>
+</Message>
