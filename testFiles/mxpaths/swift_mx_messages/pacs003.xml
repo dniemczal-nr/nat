@@ -228,7 +228,7 @@
       </GrpHdr>
       <DrctDbtTxInf>
         <PmtId>
-          <InstrId>string</InstrId>
+          <InstrId>related_reference_1</InstrId>
           <EndToEndId>string</EndToEndId>
           <TxId>string</TxId>
           <UETR>uetr_1</UETR>
