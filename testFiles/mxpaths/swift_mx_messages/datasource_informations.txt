@@ -1961,7 +1961,7 @@ camt.057|province_of_birth|province_of_birth_1|/PrvcOfBirth$|FALSE
 camt.057|signature|signature_1|/Sgntr$|FALSE
 camt.057|unstructured|unstructured_1|/Ustrd$|FALSE
 camt.998|data|data_1|/PrtryData/Data|FALSE
-pain.001|interbank_settlement_currency|interbank_settlement_currency_1|/PmtInf/CdtTrfTxInf/Amt/InstdAmt/Ccy|FALSE
+pain.001|interbank_settlement_currency|GRU|/PmtInf/CdtTrfTxInf/Amt/InstdAmt/Ccy|FALSE
 pain.001|forwarding_agent_name|forwarding_agent_name_1|/GrpHdr/FwdgAgt/BrnchId/Nm|FALSE
 pain.001|financial_institution_name|financial_institution_name_1|/GrpHdr/FwdgAgt/FinInstnId/Nm|FALSE
 pain.001|initiator_contact_details_name|initiator_contact_details_name_1|/GrpHdr/InitgPty/CtctDtls/Nm|FALSE
@@ -1997,7 +1997,7 @@ pain.001|remittance_invoicer_name|remittance_invoicer_name_1|/PmtInf/CdtTrfTxInf
 pain.001|remittance_tax_debtor_authorization|remittance_tax_debtor_authorization_1|/PmtInf/CdtTrfTxInf/RmtInf/Strd/TaxRmt/Dbtr/Authstn/Nm|FALSE
 pain.001|remittance_tax_ultimate_debtor_authorization|remittance_tax_ultimate_debtor_authorization_1|/PmtInf/CdtTrfTxInf/RmtInf/Strd/TaxRmt/UltmtDbtr/Authstn/Nm|FALSE
 pain.001|remittance_tax_ultimate_debtor_authorization|remittance_tax_ultimate_debtor_authorization_2|/PmtInf/CdtTrfTxInf/Tax/Dbtr/Authstn/Nm|FALSE
-pain.001|ultimate_creditor_contact_details_name|ultimate_creditor_contact_details_name_1|/PmtInf/CdtTrfTxInf/UltmtCdtr/CtctDtls/Nm|FALSE
+pain.001|ultimate_creditor_contact_details_name|ultimate_creditor_name_1|/PmtInf/CdtTrfTxInf/UltmtCdtr/CtctDtls/Nm|FALSE
 pain.001|ultimate_creditor_name|ultimate_creditor_name_1|/PmtInf/CdtTrfTxInf/UltmtCdtr/CtctDtls/Nm|FALSE
 pain.001|ultimate_creditor_name|ultimate_creditor_name_2|/PmtInf/CdtTrfTxInf/UltmtCdtr/Nm|FALSE
 pain.001|ultimate_debtor_name|ultimate_debtor_name_1|/PmtInf/CdtTrfTxInf/UltmtDbtr/CtctDtls/Nm|FALSE

@@ -36,8 +36,8 @@ Feature: Testing the mx mapping
       | pacs008.xml        |
       | pacs009.xml        |
       | pacs010.xml        |
+      | pain001.xml        |
 
     Examples:
       | swift_message_file |
-      | pain001.xml        |
-#      | pain008.xml        |
+      | pain008.xml        |
