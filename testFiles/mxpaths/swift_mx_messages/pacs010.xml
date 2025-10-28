@@ -17,7 +17,7 @@
               <MmbId>string</MmbId>
             </ClrSysMmbId>
             <LEI>string</LEI>
-            <Nm>header_instg_agent_name_6</Nm>
+            <Nm>header_instg_agent_name_1</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>PBOX</Cd>
@@ -57,7 +57,7 @@
           <BrnchId>
             <Id>string</Id>
             <LEI>string</LEI>
-            <Nm>header_instg_agent_name_5</Nm>
+            <Nm>header_instg_agent_name_2</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>PBOX</Cd>
@@ -98,7 +98,7 @@
               <MmbId>string</MmbId>
             </ClrSysMmbId>
             <LEI>string</LEI>
-            <Nm>header_instd_agent_name_4</Nm>
+            <Nm>header_instd_agent_name_1</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>HOME</Cd>
@@ -138,7 +138,7 @@
           <BrnchId>
             <Id>string</Id>
             <LEI>string</LEI>
-            <Nm>header_instd_agent_name_3</Nm>
+            <Nm>header_instd_agent_name_2</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>BIZZ</Cd>
@@ -205,7 +205,7 @@
               <MmbId>string</MmbId>
             </ClrSysMmbId>
             <LEI>string</LEI>
-            <Nm>instructing_agent_name_16</Nm>
+            <Nm>instructing_agent_name_1</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>HOME</Cd>
@@ -245,7 +245,7 @@
           <BrnchId>
             <Id>string</Id>
             <LEI>string</LEI>
-            <Nm>instructing_agent_name_15</Nm>
+            <Nm>instructing_agent_name_2</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>ADDR</Cd>
@@ -286,7 +286,7 @@
               <MmbId>string</MmbId>
             </ClrSysMmbId>
             <LEI>string</LEI>
-            <Nm>instructed_agent_name_19</Nm>
+            <Nm>instructed_agent_name_2</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>ADDR</Cd>
@@ -326,8 +326,7 @@
           <BrnchId>
             <Id>string</Id>
             <LEI>string</LEI>
-            <Nm>instructed_agent_name_17</Nm>
-            <Nm>instructed_agent_name_18</Nm>
+            <Nm>instructed_agent_name_1</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>MLTO</Cd>
@@ -359,7 +358,7 @@
         </InstdAgt>
         <IntrmyAgt1>
           <FinInstnId>
-            <BICFI>intermediary_agent1_3</BICFI>
+            <BICFI>BWLINANXXXX</BICFI>
             <ClrSysMmbId>
               <ClrSysId>
                 <Cd>strin</Cd>
@@ -368,7 +367,7 @@
               <MmbId>string</MmbId>
             </ClrSysMmbId>
             <LEI>string</LEI>
-            <Nm>intermediary_agent_name_37</Nm>
+            <Nm>intermediary_agent_name_3</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>PBOX</Cd>
@@ -408,7 +407,7 @@
           <BrnchId>
             <Id>string</Id>
             <LEI>string</LEI>
-            <Nm>intermediary_agent_name_36</Nm>
+            <Nm>intermediary_agent_name_2</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>BIZZ</Cd>
@@ -440,7 +439,7 @@
         </IntrmyAgt1>
         <IntrmyAgt1Acct>
           <Id>
-            <IBAN>intermediary_agent_iban_7</IBAN>
+            <IBAN>intermediary_agent_iban_1</IBAN>
             <Othr>
               <Id>string</Id>
               <SchmeNm>
@@ -455,7 +454,7 @@
             <Prtry>string</Prtry>
           </Tp>
           <Ccy>string</Ccy>
-          <Nm>intermediary_agent_account_name_10</Nm>
+          <Nm>intermediary_agent_account_name_1</Nm>
           <Prxy>
             <Tp>
               <Cd>stri</Cd>
@@ -466,7 +465,7 @@
         </IntrmyAgt1Acct>
         <IntrmyAgt2>
           <FinInstnId>
-            <BICFI>intermediary_agent2_3</BICFI>
+            <BICFI>BFRILI22XXX</BICFI>
             <ClrSysMmbId>
               <ClrSysId>
                 <Cd>strin</Cd>
@@ -475,7 +474,7 @@
               <MmbId>string</MmbId>
             </ClrSysMmbId>
             <LEI>string</LEI>
-            <Nm>intermediary_agent_name_39</Nm>
+            <Nm>intermediary_agent_name_1</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>DLVY</Cd>
@@ -515,7 +514,7 @@
           <BrnchId>
             <Id>string</Id>
             <LEI>string</LEI>
-            <Nm>intermediary_agent_name_38</Nm>
+            <Nm>intermediary_agent_name_4</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>ADDR</Cd>
@@ -547,7 +546,7 @@
         </IntrmyAgt2>
         <IntrmyAgt2Acct>
           <Id>
-            <IBAN>intermediary_agent_iban_8</IBAN>
+            <IBAN>intermediary_agent_iban_2</IBAN>
             <Othr>
               <Id>string</Id>
               <SchmeNm>
@@ -562,7 +561,7 @@
             <Prtry>string</Prtry>
           </Tp>
           <Ccy>string</Ccy>
-          <Nm>intermediary_agent_account_name_11</Nm>
+          <Nm>intermediary_agent_account_name_2</Nm>
           <Prxy>
             <Tp>
               <Cd>stri</Cd>
@@ -573,7 +572,7 @@
         </IntrmyAgt2Acct>
         <IntrmyAgt3>
           <FinInstnId>
-            <BICFI>intermediary_agent3_3</BICFI>
+            <BICFI>ESKHTJ22XXX</BICFI>
             <ClrSysMmbId>
               <ClrSysId>
                 <Cd>strin</Cd>
@@ -582,7 +581,7 @@
               <MmbId>string</MmbId>
             </ClrSysMmbId>
             <LEI>string</LEI>
-            <Nm>intermediary_agent_name_41</Nm>
+            <Nm>intermediary_agent_name_5</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>ADDR</Cd>
@@ -622,7 +621,7 @@
           <BrnchId>
             <Id>string</Id>
             <LEI>string</LEI>
-            <Nm>intermediary_agent_name_40</Nm>
+            <Nm>intermediary_agent_name_6</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>DLVY</Cd>
@@ -654,7 +653,7 @@
         </IntrmyAgt3>
         <IntrmyAgt3Acct>
           <Id>
-            <IBAN>intermediary_agent_iban_9</IBAN>
+            <IBAN>intermediary_agent_iban_3</IBAN>
             <Othr>
               <Id>string</Id>
               <SchmeNm>
@@ -669,7 +668,7 @@
             <Prtry>string</Prtry>
           </Tp>
           <Ccy>string</Ccy>
-          <Nm>intermediary_agent_account_name_12</Nm>
+          <Nm>intermediary_agent_account_name_3</Nm>
           <Prxy>
             <Tp>
               <Cd>stri</Cd>
@@ -689,7 +688,7 @@
               <MmbId>string</MmbId>
             </ClrSysMmbId>
             <LEI>string</LEI>
-            <Nm>creditor_agent_name_25</Nm>
+            <Nm>creditor_agent_name_1</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>BIZZ</Cd>
@@ -729,7 +728,7 @@
           <BrnchId>
             <Id>string</Id>
             <LEI>string</LEI>
-            <Nm>creditor_agent_name_24</Nm>
+            <Nm>creditor_agent_name_2</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>DLVY</Cd>
@@ -761,7 +760,7 @@
         </CdtrAgt>
         <CdtrAgtAcct>
           <Id>
-            <IBAN>creditor_agent_iban_7</IBAN>
+            <IBAN>creditor_agent_iban_1</IBAN>
             <Othr>
               <Id>string</Id>
               <SchmeNm>
@@ -776,7 +775,7 @@
             <Prtry>string</Prtry>
           </Tp>
           <Ccy>string</Ccy>
-          <Nm>creditor_agent_account_name_7</Nm>
+          <Nm>creditor_agent_account_name_1</Nm>
           <Prxy>
             <Tp>
               <Cd>stri</Cd>
@@ -796,7 +795,7 @@
               <MmbId>string</MmbId>
             </ClrSysMmbId>
             <LEI>string</LEI>
-            <Nm>creditor_name_29</Nm>
+            <Nm>creditor_name_2</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>MLTO</Cd>
@@ -836,7 +835,7 @@
           <BrnchId>
             <Id>string</Id>
             <LEI>string</LEI>
-            <Nm>creditor_name_28</Nm>
+            <Nm>creditor_name_1</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>ADDR</Cd>
@@ -868,7 +867,7 @@
         </Cdtr>
         <CdtrAcct>
           <Id>
-            <IBAN>creditor_iban_8</IBAN>
+            <IBAN>creditor_iban_1</IBAN>
             <Othr>
               <Id>string</Id>
               <SchmeNm>
@@ -883,7 +882,7 @@
             <Prtry>string</Prtry>
           </Tp>
           <Ccy>string</Ccy>
-          <Nm>creditor_account_name_6</Nm>
+          <Nm>creditor_account_name_1</Nm>
           <Prxy>
             <Tp>
               <Cd>stri</Cd>
@@ -903,7 +902,7 @@
               <MmbId>string</MmbId>
             </ClrSysMmbId>
             <LEI>string</LEI>
-            <Nm>ultimate_creditor_name_28</Nm>
+            <Nm>ultimate_creditor_name_1</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>HOME</Cd>
@@ -943,7 +942,7 @@
           <BrnchId>
             <Id>string</Id>
             <LEI>string</LEI>
-            <Nm>ultimate_creditor_name_27</Nm>
+            <Nm>ultimate_creditor_name_2</Nm>
             <PstlAdr>
               <AdrTp>
                 <Cd>DLVY</Cd>
@@ -979,7 +978,7 @@
         </InstrForCdtrAgt>
         <DrctDbtTxInf>
           <PmtId>
-            <InstrId>string</InstrId>
+            <InstrId>related_reference_1</InstrId>
             <EndToEndId>string</EndToEndId>
             <TxId>string</TxId>
             <UETR>string</UETR>
@@ -1025,7 +1024,7 @@
                 <MmbId>string</MmbId>
               </ClrSysMmbId>
               <LEI>string</LEI>
-              <Nm>ultimate_debtor_name_29</Nm>
+              <Nm>ultimate_debtor_name_2</Nm>
               <PstlAdr>
                 <AdrTp>
                   <Cd>HOME</Cd>
@@ -1065,7 +1064,7 @@
             <BrnchId>
               <Id>string</Id>
               <LEI>string</LEI>
-              <Nm>ultimate_debtor_name_28</Nm>
+              <Nm>ultimate_debtor_name_1</Nm>
               <PstlAdr>
                 <AdrTp>
                   <Cd>HOME</Cd>
@@ -1106,7 +1105,7 @@
                 <MmbId>string</MmbId>
               </ClrSysMmbId>
               <LEI>string</LEI>
-              <Nm>debtor_name_35</Nm>
+              <Nm>debtor_name_2</Nm>
               <PstlAdr>
                 <AdrTp>
                   <Cd>ADDR</Cd>
@@ -1146,8 +1145,7 @@
             <BrnchId>
               <Id>string</Id>
               <LEI>string</LEI>
-              <Nm>debtor_name_33</Nm>
-              <Nm>debtor_name_34</Nm>
+              <Nm>debtor_name_1</Nm>
               <PstlAdr>
                 <AdrTp>
                   <Cd>ADDR</Cd>
@@ -1179,7 +1177,7 @@
           </Dbtr>
           <DbtrAcct>
             <Id>
-              <IBAN>debtor_iban_8</IBAN>
+              <IBAN>debtor_iban_1</IBAN>
               <Othr>
                 <Id>string</Id>
                 <SchmeNm>
@@ -1194,7 +1192,7 @@
               <Prtry>string</Prtry>
             </Tp>
             <Ccy>string</Ccy>
-            <Nm>debtor_account_name_6</Nm>
+            <Nm>debtor_account_name_1</Nm>
             <Prxy>
               <Tp>
                 <Cd>stri</Cd>
@@ -1205,7 +1203,7 @@
           </DbtrAcct>
           <DbtrAgt>
             <BrnchId>
-              <Nm>debtor_agent_name_47</Nm>
+              <Nm>debtor_agent_name_1</Nm>
             </BrnchId>
             <FinInstnId>
               <BICFI>BBBBBIC2XXX</BICFI>
@@ -1217,58 +1215,58 @@
                 <MmbId>string</MmbId>
               </ClrSysMmbId>
               <LEI>string</LEI>
-              <Nm>debtor_agent_name_48</Nm>
+              <Nm>debtor_agent_name_2</Nm>
             </FinInstnId>
           </DbtrAgt>
           <DbtrAgtAcct>
             <Id>
-              <IBAN>debtor_agent_iban_7</IBAN>
+              <IBAN>debtor_agent_iban_1</IBAN>
             </Id>
-            <Nm>debtor_agent_acc_name_10</Nm>
+            <Nm>debtor_agent_acc_name_1</Nm>
           </DbtrAgtAcct>
         </DrctDbtTxInf>
       </CdtInstr>
       <RegexFields>
-        <AddtlEntryInf>additional_entry_information_7</AddtlEntryInf>
-        <AddtlTrstnInf>additional_transaction_information_7</AddtlTrstnInf>
-        <AddtlInf>additional_information_11</AddtlInf>
-        <AddtlNtfcnInf>additional_notification_information_7</AddtlNtfcnInf>
-        <AddtlRmtInf>additional_remittance_information_9</AddtlRmtInf>
-        <AdrLine>address_line_176</AdrLine>
-        <AnyBIC>anybic_11</AnyBIC>
-        <BICFI>bicfi_13</BICFI>
-        <BldgNb>address_line_183</BldgNb>
-        <BldgNm>address_line_181</BldgNm>
-        <CityOfBirth>city_of_birth_11</CityOfBirth>
-        <Ctry>address_line_189</Ctry>
-        <CtryOfBirth>country_of_birth_11</CtryOfBirth>
-        <CtryOfRes>country_of_residence_11</CtryOfRes>
-        <CtrySubDvsn>address_line_187</CtrySubDvsn>
-        <Dept>address_line_186</Dept>
-        <Desc>description_9</Desc>
-        <DstrctNm>address_line_184</DstrctNm>
-        <ElctrncAdr>electronic_address_8</ElctrncAdr>
-        <Flr>address_line_182</Flr>
-        <IBAN>iban_12</IBAN>
-        <Id>identification_13</Id>
-        <InstrForDbtrAgt>instruction_for_debtor_agent_8</InstrForDbtrAgt>
-        <InstrInf>instruction_information_10</InstrInf>
-        <ISIN>isin_8</ISIN>
-        <LEI>lei_12</LEI>
-        <PrvcOfBirth>province_of_birth_11</PrvcOfBirth>
-        <PstBx>address_line_180</PstBx>
-        <PstCd>address_line_178</PstCd>
-        <Room>address_line_179</Room>
-        <Sgntr>signature_8</Sgntr>
-        <StrtNm>address_line_175</StrtNm>
-        <SubDept>address_line_185</SubDept>
-        <TwnLctnNm>address_line_188</TwnLctnNm>
-        <TwnNm>address_line_177</TwnNm>
-        <Ustrd>unstructured_9</Ustrd>
+        <AddtlEntryInf>additional_entry_information_1</AddtlEntryInf>
+        <AddtlTrstnInf>additional_transaction_information_1</AddtlTrstnInf>
+        <AddtlInf>additional_information_1</AddtlInf>
+        <AddtlNtfcnInf>additional_notification_information_1</AddtlNtfcnInf>
+        <AddtlRmtInf>additional_remittance_information_1</AddtlRmtInf>
+        <AdrLine>address_line_1</AdrLine>
+        <AnyBIC>anybic_1</AnyBIC>
+        <BICFI>bicfi_1</BICFI>
+        <BldgNb>address_line_2</BldgNb>
+        <BldgNm>address_line_3</BldgNm>
+        <CityOfBirth>city_of_birth_1</CityOfBirth>
+        <Ctry>address_line_4</Ctry>
+        <CtryOfBirth>country_of_birth_1</CtryOfBirth>
+        <CtryOfRes>country_of_residence_1</CtryOfRes>
+        <CtrySubDvsn>address_line_5</CtrySubDvsn>
+        <Dept>address_line_6</Dept>
+        <Desc>description_1</Desc>
+        <DstrctNm>address_line_7</DstrctNm>
+        <ElctrncAdr>electronic_address_1</ElctrncAdr>
+        <Flr>address_line_8</Flr>
+        <IBAN>iban_1</IBAN>
+        <Id>identification_1</Id>
+        <InstrForDbtrAgt>instruction_for_debtor_agent_1</InstrForDbtrAgt>
+        <InstrInf>instruction_information_1</InstrInf>
+        <ISIN>isin_1</ISIN>
+        <LEI>lei_1</LEI>
+        <PrvcOfBirth>province_of_birth_1</PrvcOfBirth>
+        <PstBx>address_line_9</PstBx>
+        <PstCd>address_line_10</PstCd>
+        <Room>address_line_11</Room>
+        <Sgntr>signature_1</Sgntr>
+        <StrtNm>address_line_12</StrtNm>
+        <SubDept>address_line_13</SubDept>
+        <TwnLctnNm>address_line_14</TwnLctnNm>
+        <TwnNm>address_line_15</TwnNm>
+        <Ustrd>unstructured_1</Ustrd>
       </RegexFields>
       <DrctDbtTxInf>
         <PmtId>
-          <UETR>uetr_10</UETR>
+          <UETR>uetr_1</UETR>
         </PmtId>
       </DrctDbtTxInf>
     </FIDrctDbt>
