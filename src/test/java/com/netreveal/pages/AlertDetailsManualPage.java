@@ -3101,7 +3101,69 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return false;
     }
 
+    private static final Map<String, By> MESSAGE_DETAIL_LOCATORS = Map.of(
+            "Transaction Reference", By.cssSelector("td.cell_WLM_MessageDetailsRef20"),
+            "Related Transaction Reference", By.cssSelector("td.cell_WLM_MessageDetailsRef21"),
+            "Receiver BIC", By.cssSelector("td.cell_WLM_MessageDetailsReceiverBic"),
+            "Sender BIC", By.cssSelector("td.cell_WLM_MessageDetailsSenderBic"),
+            "Message Type", By.cssSelector("td.cell_WLM_MessageDetailsMessageType"),
+            "Value Date", By.cssSelector("td.cell_WLM_MessageDetailsValueDate"),
+            "Amount", By.cssSelector("td.cell_WLM_MessageDetailsAmount"),
+            "Currency", By.cssSelector("td.cell_WLM_MessageDetailsCurrency"),
+            "I/O", By.cssSelector("td.cell_WLM_MessageDetailsIO")
+    );
+
+    private By messageDetailsRow = By.cssSelector("tr[id^='WLM_AlertDetailsMessageDetails_']");
+
+    public String getFieldValueByLabel(String label) {
+        By locator = MESSAGE_DETAIL_LOCATORS.get(label);
+        if (locator == null) {
+            throw new IllegalArgumentException("Unsupported field label: " + label);
+        }
+        WebElement rowEl = driver.findElement(messageDetailsRow);
+        WebElement cell = rowEl.findElement(locator);
+        String text = extractCellText(cell, label);
+        return normalize(text);
+    }
+
+    public Map<String, String> getAllMessageDetailsValues() {
+        Map<String, String> values = new HashMap<>();
+        for (String key : MESSAGE_DETAIL_LOCATORS.keySet()) {
+            values.put(key, getFieldValueByLabel(key));
+        }
+        return values;
+    }
+
+    private String extractCellText(WebElement cell, String label) {
+        String raw = cell.getText();
+        String normalized = normalize(raw);
+
+        if ("Value Date".equals(label)) {
+            if (!normalized.isEmpty()) {
+                return normalized;
+            }
+            try {
+                WebElement hiddenInput = cell.findElement(By.cssSelector("input[type='hidden']"));
+                String hiddenVal = hiddenInput.getAttribute("value");
+                return normalize(hiddenVal);
+            } catch (NoSuchElementException e) {
+                // fallback to (empty) normalized
+                return normalized;
+            }
+        }
+
+        return normalized;
+    }
+
+    private String normalize(String s) {
+        if (s == null) {
+            return "";
+        }
+        return s.replace('\u00A0', ' ').trim();
+    }
+
     public String getLastUpdatedUser() {
+
         return lastUpdatedBy.getText();
     }
 }

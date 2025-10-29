@@ -404,4 +404,22 @@ public class AlertStepDefs {
         String storedFlag = scenarioDataContainer.getValue("snbInformationRequestedFlag");
         assertThat(storedFlag.equalsIgnoreCase(flagValue)).isTrue();
     }
+
+    @Then("I assert that the following fields are present with their values in Message Details Panel on Alert Details Page:")
+    public void iAssertThatFieldsArePresentWithValuesOnAlertDetailsPage(io.cucumber.datatable.DataTable dataTable) {
+        AlertDetailsManualPage page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> expectedRows = dataTable.asMaps(String.class, String.class);
+        List<String> errors = new ArrayList<>();
+
+        for (Map<String, String> row : expectedRows) {
+            String field = row.get("field");
+            String expected = row.get("value");
+            String actual = page.getFieldValueByLabel(field);
+            if (!expected.equals(actual)) {
+                errors.add(field + " expected=[" + expected + "] actual=[" + actual + "]");
+            }
+        }
+        assertThat(errors).isEmpty();
+    }
+
 }
