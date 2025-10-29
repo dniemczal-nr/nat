@@ -3101,6 +3101,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return false;
     }
 
+    /**
+     * Retrieve the value for a field (label) on the Alert Details Page.
+     * Adjust the XPath depending on your page's structure.
+     */
+    public String getFieldValueByLabel(String label) {
+        // Adjust this XPath for your actual DOM structure
+        try {
+            WebElement valueElement = driver.findElement(
+                    By.xpath("//*[text()='" + label + "']/following-sibling::*[1]")
+            );
+            return valueElement.getText().trim();
+        } catch (NoSuchElementException e) {
+            throw new AssertionError("Field label '" + label + "' not found on Alert Details Page!");
+        }
+    }
+
     public String getLastUpdatedUser() {
         return lastUpdatedBy.getText();
     }
