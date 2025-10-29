@@ -405,19 +405,21 @@ public class AlertStepDefs {
         assertThat(storedFlag.equalsIgnoreCase(flagValue)).isTrue();
     }
 
-    @Then("I assert that the following fields are present with their values on Alert Details Page:")
+    @Then("I assert that the following fields are present with their values in Message Details Panel on Alert Details Page:")
     public void iAssertThatFieldsArePresentWithValuesOnAlertDetailsPage(io.cucumber.datatable.DataTable dataTable) {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        AlertDetailsManualPage page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> expectedRows = dataTable.asMaps(String.class, String.class);
+        List<String> errors = new ArrayList<>();
 
-        for (Map<String, String> row : rows) {
+        for (Map<String, String> row : expectedRows) {
             String field = row.get("field");
-            String expectedValue = row.get("value");
-            String actualValue = alertDetailsManualPage.getFieldValueByLabel(field); // Implement this in your page object
-            assertThat(actualValue).isEqualTo(expectedValue);
+            String expected = row.get("value");
+            String actual = page.getFieldValueByLabel(field);
+            if (!expected.equals(actual)) {
+                errors.add(field + " expected=[" + expected + "] actual=[" + actual + "]");
+            }
         }
+        assertThat(errors).isEmpty();
     }
-
-
 
 }

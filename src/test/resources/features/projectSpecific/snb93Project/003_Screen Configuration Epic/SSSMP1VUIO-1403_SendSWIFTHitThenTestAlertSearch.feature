@@ -41,19 +41,19 @@ Feature: SSSMP1VUIO-1403 SWIFT Message then make a search first on All Alerts, t
 #     Then I should be navigated to the "SNB_WLM_SwiftMTAlertDetailsScreen"
 #     And I should see in the "WLM_AlertDetailsMessageDetails_EimInt_v46" section
 
-    Then I assert that the following fields are present with their values on Alert Details Page:
+    Then I assert that the following fields are present with their values in Message Details Panel on Alert Details Page:
       | field                         | value              |
       | Transaction Reference         | SSSMP1VUIO-1844-20 |
       | Related Transaction Reference | SSSMP1VUIO-1844-21 |
-      | Receiver BIC             | BNLIITR1           |
-      | Sender BIC               | AIBKIT20           |
-      | Message Type             | 103                |
-      | Value Date               | 16/07/2015         |
-      | Amount                   | 3823647.52         |
-      | Currency                 | USD                |
-      | I/O                      | I                  |
+      | Receiver BIC                  | BNLIITR1           |
+      | Sender BIC                    | AIBKIT20           |
+      | Message Type                  | 103                |
+      | Value Date                    | 16/07/2015         |
+      | Amount                        | 3823647.52         |
+      | Currency                      | USD                |
+      | I/O                           | I                  |
 
 
     Examples:
-      | users  |
-      | admin  |
+      | users |
+      | admin |
