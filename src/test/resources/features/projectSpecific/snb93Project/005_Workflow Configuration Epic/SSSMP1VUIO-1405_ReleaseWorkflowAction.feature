@@ -19,6 +19,7 @@
      And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
      And I save the responses to file "testFiles/MxMessages/sanity/messages/1405mxMessage.xml.out"
      And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/1405mxMessage.xml.out"
+     Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
 
    Scenario Outline: 2-Test transaction status on All alerts matching screen - Released status
@@ -62,6 +63,7 @@
      And I wait here for: "5" seconds
      And I confirm there is no second response on queue "SNB.FROM.NETREVEAL.1"
 #     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+#     And I save the response to file "testFiles/MxMessages/1405secondResponse1.xml.out"
 #     And I confirm the second response is null
 
      Examples:
@@ -107,7 +109,7 @@
      And I assert that Alert status is "Released"
      And I wait here for: "5" seconds
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-     And I save the response to file "testFiles/MxMessages/1405secondResponse.xml.out"
+     And I save the response to file "testFiles/MxMessages/1405secondResponse2.xml.out"
 
      Examples:
        | users |
