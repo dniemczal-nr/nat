@@ -19,7 +19,6 @@ Feature: Testing the mx mapping
     And I read and remember all of the parsed fields on the alert page
     Then I verify the parsed fields against the expected values for swift message file "<swift_message_file>"
 
-    @ignore
     Examples:
       | swift_message_file |
       | camt027.xml        |
@@ -37,7 +36,4 @@ Feature: Testing the mx mapping
       | pacs009.xml        |
       | pacs010.xml        |
       | pain001.xml        |
-
-    Examples:
-      | swift_message_file |
       | pain008.xml        |

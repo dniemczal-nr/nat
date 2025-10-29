@@ -185,7 +185,7 @@ pacs.003|lei|lei_1|/LEI$|FALSE
 pacs.003|province_of_birth|province_of_birth_1|/PrvcOfBirth$|FALSE
 pacs.003|signature|signature_1|/Sgntr$|FALSE
 pacs.003|unstructured|unstructured_1|/Ustrd$|FALSE
-pain.008|interbank_settlement_currency|interbank_settlement_currency_1|/PmtInf/DrctDbtTxInf/InstdAmt/Ccy|FALSE
+pain.008|interbank_settlement_currency|LOT|/PmtInf/DrctDbtTxInf/InstdAmt/Ccy|FALSE
 pain.008|related_reference|related_reference_1|/PmtInf/DrctDbtTxInf/PmtId/InstrId|FALSE
 pain.008|initiator_name|initiator_name_1|/GrpHdr/InitgPty/Nm|FALSE
 pain.008|forwarding_agent_name|forwarding_agent_name_1|/GrpHdr/FwdgAgt/BrnchId/Nm|FALSE
