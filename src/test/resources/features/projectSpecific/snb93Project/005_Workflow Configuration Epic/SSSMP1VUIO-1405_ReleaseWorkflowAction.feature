@@ -103,10 +103,8 @@
      And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
      And I click radio button with label: "Stay on this alert"
      And I click button with label: "Save"
-     And I wait here for: "2" seconds
      And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
-     And I wait here for: "5" seconds
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
      Then I save the response to file "testFiles/MxMessages/1405secondResponse2.xml.out"
 
