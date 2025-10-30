@@ -157,6 +157,14 @@ public class GroupWorkStepDefs {
         assertThat(allScreeningBatchesPage.allBatchAlertsTabHasAtLeastOneRecord(dataSource)).isTrue();
     }
 
+    @Then("I assert that there are no records for datasource \"(.*)\" in All Batches Alerts tab on All "
+            + "Screening Batches Page$")
+    public void iAssertThatThereAreNoRecordsForDataSourceInAllBatchesAlertsTabOnAllScreeningBatchesPage(
+            String dataSource) {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        assertThat(allScreeningBatchesPage.allBatchAlertsTabHasAtLeastOneRecord(dataSource)).isFalse();
+    }
+
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from all alerts$")
     public void iDoubleCheckIfTheColumnCanBeAddedAndDeletedFromAllAlerts(String column) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();

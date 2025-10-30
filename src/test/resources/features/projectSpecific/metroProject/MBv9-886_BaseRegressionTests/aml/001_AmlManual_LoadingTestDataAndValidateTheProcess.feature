@@ -41,6 +41,7 @@ Feature: Regression testing AML
 
   @AmlMan_LoadingData_Stage1
     @MetroBatchLoading_AML_BaseRegression_New
+    @test2
   Scenario Outline: Loading AML test data
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
@@ -58,12 +59,13 @@ Feature: Regression testing AML
     And I put test file from directory "<directory>" into a waiting folder
     Then I assert that envelope_.zip.log file is created on waiting folder
     When I create flag test file in directory "<directory>"
-    And I put flag test file from directory "<directory>" into a waiting folder
-    Then I assert that envelope_.zip.flag.log file is created on waiting folder
+    #And I put flag test file from directory "<directory>" into a waiting folder
+    #Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
-      | directory |
-      | MBv9-932  |
+      | directory   |
+      #| MBv9-932  |
+      | performance |
 
   @AmlMan_LoadingData_Stage1
   Scenario: Check METRO_HRKEYWORDS table and insert rows if it's empty

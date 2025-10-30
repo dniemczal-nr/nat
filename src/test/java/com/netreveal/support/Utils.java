@@ -657,7 +657,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String getSampleDueDate() {
-        return "30/04/2025";
+        return "31/12/2025";
     }
 
 

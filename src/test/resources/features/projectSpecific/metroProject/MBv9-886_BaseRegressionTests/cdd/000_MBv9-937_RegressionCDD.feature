@@ -134,7 +134,7 @@ Feature: Regression testing CDD
       | user  | messageName           |
       | admin | Customer_MBv9-937.txt |
 
-    @MetroBaseRegression_CDD_Action
+  @MetroBaseRegression_CDD_Action
     @MetroBatchLoading_CDD_BaseRegression
     @MetroBaseRegression_CDD_CustLoading
   Scenario Outline: Batch Rescore
@@ -159,8 +159,8 @@ Feature: Regression testing CDD
     Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
-      | directory | fileName |
-      | MBv9-937  | CUSTOMER |
+      | directory | fileName  |
+      | MBv9-937  | CUSTOMERS |
 
   @MetroBaseRegression_CDD_PreValidation_Batch
   Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)

@@ -173,10 +173,22 @@ public class WatchlistManagerStepDefs {
         assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
     }
 
+    @Then("^I assert that no alerts were created on Ad Hoc Lookup Page$")
+    public void iAssertThaNoAlertsWereCreatedOnAdHocLookupPage() {
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isEqualTo(0);
+    }
+
     @Then("I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page")
     public void iAssertThatISeeTheAlertLinkOnListOfAlertsOnAdHocLookupPage() {
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         assertThat(adHocLookupPage.isAlertLinkVisibleOnListOfAlertsPopup()).isTrue();
+    }
+
+    @Then("I assert that I do not see the Alert link on List Of Alerts on Ad Hoc Lookup Page")
+    public void iAssertThatIDoNotSeeTheAlertLinkOnListOfAlertsOnAdHocLookupPage() {
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        assertThat(adHocLookupPage.isAlertLinkVisibleOnListOfAlertsPopup()).isFalse();
     }
 
     @Then("I assert that value {string} is contained in Matches column on Ad Hoc Lookup Page")
