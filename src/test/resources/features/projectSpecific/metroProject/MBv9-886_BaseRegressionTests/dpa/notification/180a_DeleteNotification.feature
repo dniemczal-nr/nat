@@ -1,9 +1,6 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_184_MarkNotificationAsUnread" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_184a_DeleteNotificationDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsNotification
-@All
-@OOTB_EIM
+@NotificationDpa
 @GEN_184a_DeleteNotificationDpa
 
 Feature:  Permissions - 184 - Notifications - Mark As Unread

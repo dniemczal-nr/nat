@@ -1,11 +1,6 @@
-#mvn clean verify -Dcucumber.filter.tags="@07_RecommendedToAccept" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@07_RecommendedToAcceptDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Cdd
-@CddCustomers
-@07_RecommendedToAccept
-@RecommendToAccept
-@TESTAUTOAI_577
-@OOTB_CDD
+@07_RecommendedToAcceptDpa
 
 Feature: CDD - 007 - Customer - Recommend to Accept
 

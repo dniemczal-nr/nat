@@ -1,8 +1,5 @@
-#mvn clean verify -Dcucumber.filter.tags="@06_CloseCaseFromUnderInvestigationStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@06_CloseCaseFromUnderInvestigationStatusDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@AmlSa
-@OOTB_AML
-@AmlSaCases
 @Dpa_cases
 @06_AmlCloseCaseFromUnderInvestigationStatusDpa
 

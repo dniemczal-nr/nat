@@ -1,9 +1,5 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_213_CreateAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_213_CreateAssociatedPartyDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAssociatedParty
-@All
-@OOTB_EIM
 @GEN_213_CreateAssociatedPartyDpa
 
 Feature: Permissions - 213 - Associated Party - Create Associated Party

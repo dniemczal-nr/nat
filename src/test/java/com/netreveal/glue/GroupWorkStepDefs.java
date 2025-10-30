@@ -2473,6 +2473,8 @@ public class GroupWorkStepDefs {
         }
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        Utils utils = new Utils();
+        utils.waitForTableProcessingToFinish();
         assertThat(alertDetailsManualPage
                 .getActionFromAuditLog()).isEqualTo(list.get(0).get("Action"));
         assertThat(alertDetailsManualPage

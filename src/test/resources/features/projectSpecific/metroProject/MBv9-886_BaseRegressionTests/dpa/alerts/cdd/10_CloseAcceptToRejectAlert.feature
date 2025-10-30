@@ -1,11 +1,7 @@
-#mvn clean verify -Dcucumber.filter.tags="@10_CloseAcceptToReject" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@10_CloseAcceptToRejectDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Cdd
-@CddCustomers
-@10_CloseAcceptToReject
-@CloseAcceptRecommendToReject
-@TESTAUTOAI_577
-@OOTB_CDD
+@10_CloseAcceptToRejectDpa
+@CloseAcceptRecommendToRejectDpa
 
 Feature: CDD - 010 - Customer - Close Accept the CDD Alert with Recommended To Reject status
 

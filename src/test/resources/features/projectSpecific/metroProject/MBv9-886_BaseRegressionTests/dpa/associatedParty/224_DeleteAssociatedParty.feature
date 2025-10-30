@@ -1,9 +1,5 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_224_DeleteAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_224_DeleteAssociatedPartyDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAssociatedParty
-@All
-@OOTB_EIM
 @GEN_224_DeleteAssociatedPartyDpa
 
 Feature: Permissions - 224 - Associated Party - Delete Associated Party

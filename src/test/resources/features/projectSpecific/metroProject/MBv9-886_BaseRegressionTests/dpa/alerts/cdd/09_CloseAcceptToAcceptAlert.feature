@@ -1,11 +1,7 @@
-#mvn clean verify -Dcucumber.filter.tags="@09_CloseAccept" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@09_CloseAcceptDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Cdd
-@CddCustomers
-@09_CloseAccept
-@CloseAcceptRecommendToAccept
-@TESTAUTOAI_577
-@OOTB_CDD
+@09_CloseAcceptDpa
+@CloseAcceptRecommendToAcceptDpa
 
 Feature: CDD - 009 - Customer - Close Accept the CDD Alert with Recommended To Accept status
 

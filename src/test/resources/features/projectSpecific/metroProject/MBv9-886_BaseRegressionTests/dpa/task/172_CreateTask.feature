@@ -1,13 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_172_CreateTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_172_CreateTaskDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 #Sort by newest not working - (creating workaround for weekly view will take long time - TODO )
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsTask
-@All
-@OOTB_EIM
+@TaskDpa
 @GEN_172_CreateTaskDpa
-@Dpa_Tasks
+
 
 Feature:  Permissions - 172 - Tasks - Create Task
 

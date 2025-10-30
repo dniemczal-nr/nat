@@ -20,7 +20,7 @@ Feature: Regression testing WLM
 
   @Metro_Background
     @MetroWLM_AddingValuesToStandardLists
-    #@MetroBaseRegression_WLM_Action
+    @MetroBaseRegression_WLM_Action
   Scenario Outline: Adding values to standard lists if the list is empty
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -41,7 +41,7 @@ Feature: Regression testing WLM
 
   @Metro_Background
     @MetroWLM_RebuildingIndexes
-    #@MetroBaseRegression_WLM_Action
+    @MetroBaseRegression_WLM_Action
   Scenario Outline: Rebuild indexes
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -62,8 +62,8 @@ Feature: Regression testing WLM
       | admin | Worldcheck     | WC APPLICABLE SOCA GROUP      |
       | admin | Worldcheck     | WC APPLICABLE SANCTIONS GROUP |
 
-  #@MetroBaseRegression_WLM_Action
-    #@MetroBaseRegression_WLM_CheckValidation
+  @MetroBaseRegression_WLM_Action
+    @MetroBaseRegression_WLM_CheckValidation
   Scenario Outline: Confirmation that WLM configuration is loaded correctly - checks
     Then I assert that data source check "<checkName>" is active
 
@@ -90,23 +90,6 @@ Feature: Regression testing WLM
       | Full Subject Name and DOBS against WC Appl Sanctions      |
       | Full Subject Name and DOBS and CTRY against WC Appl SOCA  |
       | Full Subject Name and DOBS and CTRY against WC PEPs       |
-
-#  @MetroBaseRegression_WLM_Action
-#    @MetroBaseRegression_WLM_CheckValidation
-#  Scenario Outline: Confirmation that WLM configuration is loaded correctly - checks
-#    Then I assert that data source check "<checkName>" is inactive
-#
-#    Examples:
-#      | checkName                                                 |
-#      | Delta Subject Name and Country against WC SIE             |
-#      | Delta Subject Name and Country against WC SOE             |
-#      | Delta Subject Name and DOB against SubjectInternalList    |
-#      | Delta Subject Name and DOBS against WC Appl Sanctions     |
-#      | Delta Subject Name and DOBS and CTRY against WC Appl SOCA |
-#      | Delta Subject Name and DOBS and CTRY against WC PEPs      |
-#      | Full Subject Name and DOBS against WC Appl Sanctions      |
-#      | Full Subject Name and DOBS and CTRY against WC Appl SOCA  |
-#      | Full Subject Name and DOBS and CTRY against WC PEPs       |
 
   @MetroBaseRegression_WLM_Action
   Scenario Outline: Batchwatch
@@ -195,27 +178,6 @@ Feature: Regression testing WLM
       # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
       # Data for DEV2
       | Subject     | delta_record_flag:Y,subject_country:CHINA,subject_name:Jicheng ZHANG,subject_dob:12/11/1973 |
-
-#  @MetroBaseRegression_WLM_Action
-#  Scenario Outline: Generating alerts using Ad hoc lookup
-#    When I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    And I open menu item: "Watchlist Manager->Ad hoc Lookup"
-#    And I change Processing Group to "Default" on Ad Hoc Lookup Page
-#    And I change Data Source to "<data source>" on Ad Hoc Lookup Page
-#    And I enter following values to datasource fields on Ad Hoc Lookup Page: "<fields:values>"
-#    And I process values "with" storing alerts on Ad Hoc Lookup Page
-#    Then I assert that no alerts were created on Ad Hoc Lookup Page
-#    When I click first Alert Icon in result table on Ad Hoc Lookup Page
-#    Then I assert that I do not see the Alert link on List Of Alerts on Ad Hoc Lookup Page
-#
-#    Examples:
-#      | data source | fields:values                                                                               |
-#      # Delta Subject Name and Country against WC SIE
-#      | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET            |
-#      # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
-#      # Data for DEV2
-#      | Subject     | delta_record_flag:Y,subject_country:CHINA,subject_name:Jicheng ZHANG,subject_dob:12/11/1973 |
 
     # TO DO
 
@@ -329,7 +291,6 @@ Feature: Regression testing WLM
     And I navigate to "Open WLM Alerts" tab in Alerts tab on Customer Details Page
     And I wait here for: "5" seconds
     Then I assert that in Open WLM Alerts Tab has at least one record on Customer Page
-    #Then I assert that in Open WLM Alerts Tab there are not records on Customer Page
     And I logout
 
     Examples:
@@ -364,24 +325,4 @@ Feature: Regression testing WLM
       # 52_SWIFT_Country_iso
       # The same file as for DEV2
       | admin | SWIFT      | SWIFTBWMBv9-938.txt |
-
-#  @MetroBaseRegression_WLM_Validation
-#  Scenario Outline: Batchwatch - validation
-#    When I log into NetReveal as "<user>"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Screening Batches"
-#    And I select value: "<dataSource>" from tokenized list with name: "WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_ActiveWLMBatchesFilter_EimInt"
-#    And I am sending today's date in Start From Date field on All Screening Batches Page
-#    And I click button with label: "Submit"
-#    And I filter results by "Batch name" column with "WLM_<batchFileName>" value
-#    And I click first available batch on All Screening Batches Page
-#    Then I assert that there are no records for datasource "<dataSource>" in All Batches Alerts tab on All Screening Batches Page
-#
-#    Examples:
-#      | user  | dataSource | batchFileName         |
-#      # Delta Subject Name and Country against WC SOE
-#      | admin | Subject    | SubjectBWMBv9-938.txt |
-#      # 52_SWIFT_Country_iso
-#      # The same file as for DEV2
-#      #| admin | SWIFT      | SWIFTBWMBv9-938.txt   |
 

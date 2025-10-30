@@ -1,8 +1,5 @@
-#mvn clean verify -Dcucumber.filter.tags="@11_CloseAsSuspicious" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@11_CloseAsSuspiciousDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@AmlSa
-@OOTB_AML
-@AmlSaAlerts
 @Dpa_alerts
 @11_CloseAsSuspiciousDpa
 

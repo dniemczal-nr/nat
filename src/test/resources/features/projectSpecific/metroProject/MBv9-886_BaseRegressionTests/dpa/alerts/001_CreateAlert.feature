@@ -1,9 +1,6 @@
-#mvn clean verify -Dcucumber.filter.tags="@01_CreateAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@01_CreateAlertDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@AmlSa
-@OOTB_AML
-@AmlSaAlerts
-#@Dpa_alerts
+@Dpa_alerts
 @01_CreateAlertDpa
 
 Feature: AML - 001 - Alert - Create an Alert

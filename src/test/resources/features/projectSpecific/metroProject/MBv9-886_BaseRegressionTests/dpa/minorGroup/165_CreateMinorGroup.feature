@@ -1,10 +1,6 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_165_CreateMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_165_CreateMinorGroupDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsMinorGroup
-@All
-@OOTB_EIM
-@Dpa_MinorGroup
+@MinorGroupDpa
 @GEN_165_CreateMinorGroupDpa
 
 Feature: Permissions - 165 - Minor Groups - Create Minor Group
