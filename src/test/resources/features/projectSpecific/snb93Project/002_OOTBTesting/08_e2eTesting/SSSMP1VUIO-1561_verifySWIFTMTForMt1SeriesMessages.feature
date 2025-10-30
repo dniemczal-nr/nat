@@ -37,88 +37,88 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
     And I click element by id: "WLM_SwiftMessageInfo_EimInt_v46tab"
     Then I see the following values in field-value pairs in table with id "WLM_SwiftMessageInfo_EimInt_v46"
       | Expected Key     | Expected Value                       |
-      | 20               | Test103                              |
-      | 21               | Test103                              |
-      | 23               | DUMMY_01                             |
-      | 25               | /DUMMY_02                            |
-      | 25_acc           | DUMMY_02                             |
+      | 20               | Val_20                               |
+      | 21               | Val_21                               |
+      | 23               | Val_23                               |
+      | 25               | /Val_25                              |
+      | 25_acc           | Val_25                               |
       | 31               | 240617                               |
       | 32_amount        | 12345.67                             |
       | 32_currency      | USD                                  |
       | 33_amount        | 9500.50                              |
       | 33_currency      | EUR                                  |
       | 34_amount        | 9500.50                              |
-      | 34_currency      | EUR                                  |
-      | 41_bic           | IBCBSAHH                             |
-      | 41_bic11         | IBCBSAHHHHH                          |
+      | 34_currency      | GBP                                  |
+      | 41_bic           | IBCBSASS                             |
+      | 41_bic11         | IBCBSASSSSS                          |
       | 41_iso2          | SA                                   |
-      | 41_na            | DUMMY_03                             |
-      | 42_bic           | IBCBSAXX                             |
-      | 42_bic11         | IBCBSAXXXXX                          |
-      | 42_iso2          | SA                                   |
-      | 42_na            | DUMMY_04                             |
+      | 41_na            | Val_41_na                            |
+      | 42_bic           | IBCBGBAA                             |
+      | 42_bic11         | IBCBGBAAAAA                          |
+      | 42_iso2          | GB                                   |
+      | 42_na            | Val_42_na                            |
       | 44_iso2          | IB                                   |
-      | 44_text          | DUMMY_05                             |
-      | 45_text          | DUMMY_06                             |
-      | 46_text          | DUMMY_07                             |
-      | 47_text          | DUMMY_08                             |
-      | 50_acc           | DUMMY_10                             |
-      | 50_bic           | IBCBSAXX                             |
-      | 50_bic11         | IBCBSAXXXXX                          |
-      | 50_iso2          | SA                                   |
-      | 50_na            | DUMMY_09                             |
-      | 51_bic           | IBCBSAXX                             |
-      | 51_bic11         | IBCBSAXXXXX                          |
-      | 51_iso2          | SA                                   |
-      | 51_na            | DUMMY_11                             |
-      | 52_bic           | IBCBSAHH                             |
-      | 52_bic11         | IBCBSAHHHHH                          |
-      | 52_iso2          | SA                                   |
-      | 52_na            | DUMMY_12                             |
-      | 54_bic           | IBCBSAXX                             |
-      | 54_bic11         | IBCBSAXXXXX                          |
-      | 54_iso2          | SA                                   |
-      | 54_na            | DUMMY_13                             |
-      | 55_na            | DUMMY_14                             |
-      | 56_bic           | IBCBSAXX                             |
-      | 56_bic11         | IBCBSAXXXXX                          |
-      | 56_iso2          | SA                                   |
-      | 56_na            | DUMMY_15                             |
-      | 57_acc           | DUMMY_16                             |
-      | 57_bic           | IBCBSAXX                             |
-      | 57_bic11         | IBCBSAXXXXX                          |
-      | 57_iso2          | SA                                   |
-      | 57_na            | noise DUMMY_17                       |
-      | 58_bic           | IBCBSAXX                             |
-      | 58_bic11         | IBCBSAXXXXX                          |
-      | 58_iso2          | SA                                   |
-      | 58_na            | noise DUMMY_18                       |
-      | 59_acc           | DUMMY_19                             |
-      | 59_bic           | IBCBSAXX                             |
-      | 59_bic11         | IBCBSAXXXXX                          |
-      | 59_iso2          | SA                                   |
-      | 59_na            | noise DUMMY_20                       |
-      | 59_na_l1         | noise DUMMY_20                       |
-      | 70               | DUMMY_21                             |
-      | 70               | DUMMY_22                             |
-      | 70_text          | DUMMY_21                             |
-      | 70_text          | DUMMY_22                             |
-      | 72               | DUMMY_23                             |
-      | 72_text          | DUMMY_23                             |
-      | 73               | DUMMY_24                             |
-      | 73_text          | DUMMY_24                             |
-      | 74_text          | DUMMY_25                             |
-      | 75_text          | DUMMY_26                             |
-      | 76_text          | DUMMY_27                             |
-      | 77_text          | DUMMY_28                             |
-      | 78_text          | DUMMY_29                             |
-      | 79_text          | DUMMY_30                             |
-      | 82_na            | DUMMY_31                             |
-      | 83_text          | DUMMY_32                             |
-      | 86_na            | DUMMY_33                             |
-      | 87_bic           | IBCBSAXX                             |
-      | 87_bic11         | IBCBSAXXXXX                          |
-      | 87_iso2          | SA                                   |
+      | 44_text          | Val_44_text                          |
+      | 45_text          | Val_45_text                          |
+      | 46_text          | Val_45_text                          |
+      | 47_text          | Val_47_text                          |
+      | 50_acc           | Val_50_acc                           |
+      | 50_bic           | IBCBUSBB                             |
+      | 50_bic11         | IBCBUSBBBBB                          |
+      | 50_iso2          | US                                   |
+      | 50_na            | Val_50_na                            |
+      | 51_bic           | IBCBECCC                             |
+      | 51_bic11         | IBCBECCCCCC                          |
+      | 51_iso2          | EC                                   |
+      | 51_na            | Val_51_na                            |
+      | 52_bic           | IBCBAGTT                             |
+      | 52_bic11         | IBCBAGTTTTT                          |
+      | 52_iso2          | AG                                   |
+      | 52_na            | Val_52_na                            |
+      | 54_bic           | IBCBCADD                             |
+      | 54_bic11         | IBCBCADDDDD                          |
+      | 54_iso2          | CA                                   |
+      | 54_na            | Val_54_na                            |
+      | 55_na            | Val_55_na                            |
+      | 56_bic           | IBCBKYEE                             |
+      | 56_bic11         | IBCBKYEEEEE                          |
+      | 56_iso2          | KY                                   |
+      | 56_na            | Val_56_na                            |
+      | 57_acc           | Val_57_acc                           |
+      | 57_bic           | IBCBHNFF                             |
+      | 57_bic11         | IBCBHNFFFFF                          |
+      | 57_iso2          | HN                                   |
+      | 57_na            | noise Val_57_na                      |
+      | 58_bic           | IBCBIDGG                             |
+      | 58_bic11         | IBCBIDGGGGG                          |
+      | 58_iso2          | ID                                   |
+      | 58_na            | noise Val_58_na                      |
+      | 59_acc           | Val_59_acc                           |
+      | 59_bic           | IBCBSYUU                             |
+      | 59_bic11         | IBCBSYUUUUU                          |
+      | 59_iso2          | SY                                   |
+      | 59_na            | noise Val_59_na                       |
+      | 59_na_l1         | noise Val_59_na                      |
+      | 70               | Val_70                               |
+      | 70               | Val_70                               |
+      | 70_text          | Val_70                               |
+      | 70_text          | Val_70                               |
+      | 72               | Val_72                               |
+      | 72_text          | Val_72                               |
+      | 73               | Val_73                               |
+      | 73_text          | Val_73                               |
+      | 74_text          | Val_74_text                          |
+      | 75_text          | Val_75_text                          |
+      | 76_text          | Val_76_text                          |
+      | 77_text          | Val_77_text                          |
+      | 78_text          | Val_78_text                          |
+      | 79_text          | Val_79_text                          |
+      | 82_na            | Val_82_na                            |
+      | 83_text          | Val_83_text                          |
+      | 86_na            | Val_86_na                            |
+      | 87_bic           | IBCBIEII                             |
+      | 87_bic11         | IBCBIEIIIII                          |
+      | 87_iso2          | IE                                   |
       | 95_iso2          | CH                                   |
       | 95_qualifier     | OWND                                 |
       | 95_qualifier     | DEAG                                 |
@@ -251,88 +251,88 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
     And I click element by id: "WLM_SwiftMessageInfo_EimInt_v46tab"
     Then I see the following values in field-value pairs in table with id "WLM_SwiftMessageInfo_EimInt_v46"
       | Expected Key     | Expected Value                       |
-      | 20               | Test199                              |
-      | 21               | Test199                              |
-      | 23               | DUMMY_01                             |
-      | 25               | /DUMMY_02                            |
-      | 25_acc           | DUMMY_02                             |
+      | 20               | Val_20                               |
+      | 21               | Val_21                               |
+      | 23               | Val_23                               |
+      | 25               | /Val_25                              |
+      | 25_acc           | Val_25                               |
       | 31               | 240617                               |
       | 32_amount        | 12345.67                             |
       | 32_currency      | USD                                  |
       | 33_amount        | 9500.50                              |
       | 33_currency      | EUR                                  |
       | 34_amount        | 9500.50                              |
-      | 34_currency      | EUR                                  |
-      | 41_bic           | IBCBSAHH                             |
-      | 41_bic11         | IBCBSAHHHHH                          |
+      | 34_currency      | GBP                                  |
+      | 41_bic           | IBCBSAVV                             |
+      | 41_bic11         | IBCBSAVVVVV                          |
       | 41_iso2          | SA                                   |
-      | 41_na            | DUMMY_03                             |
-      | 42_bic           | IBCBSAXX                             |
-      | 42_bic11         | IBCBSAXXXXX                          |
-      | 42_iso2          | SA                                   |
-      | 42_na            | DUMMY_04                             |
+      | 41_na            | Val_41_na                            |
+      | 42_bic           | IBCBGBJJ                             |
+      | 42_bic11         | IBCBGBJJJJJ                          |
+      | 42_iso2          | GB                                   |
+      | 42_na            | Val_42_na                            |
       | 44_iso2          | IB                                   |
-      | 44_text          | DUMMY_05                             |
-      | 45_text          | DUMMY_06                             |
-      | 46_text          | DUMMY_07                             |
-      | 47_text          | DUMMY_08                             |
-      | 50_acc           | DUMMY_10                             |
-      | 50_bic           | IBCBSAXX                             |
-      | 50_bic11         | IBCBSAXXXXX                          |
-      | 50_iso2          | SA                                   |
-      | 50_na            | DUMMY_09                             |
-      | 51_bic           | IBCBSAXX                             |
-      | 51_bic11         | IBCBSAXXXXX                          |
-      | 51_iso2          | SA                                   |
-      | 51_na            | DUMMY_11                             |
-      | 52_bic           | IBCBSAHH                             |
-      | 52_bic11         | IBCBSAHHHHH                          |
-      | 52_iso2          | SA                                   |
-      | 52_na            | DUMMY_12                             |
-      | 54_bic           | IBCBSAXX                             |
-      | 54_bic11         | IBCBSAXXXXX                          |
-      | 54_iso2          | SA                                   |
-      | 54_na            | DUMMY_13                             |
-      | 55_na            | DUMMY_14                             |
-      | 56_bic           | IBCBSAXX                             |
-      | 56_bic11         | IBCBSAXXXXX                          |
-      | 56_iso2          | SA                                   |
-      | 56_na            | DUMMY_15                             |
-      | 57_acc           | DUMMY_16                             |
-      | 57_bic           | IBCBSAXX                             |
-      | 57_bic11         | IBCBSAXXXXX                          |
-      | 57_iso2          | SA                                   |
-      | 57_na            | noise DUMMY_17                       |
-      | 58_bic           | IBCBSAXX                             |
-      | 58_bic11         | IBCBSAXXXXX                          |
-      | 58_iso2          | SA                                   |
-      | 58_na            | noise DUMMY_18                       |
-      | 59_acc           | DUMMY_19                             |
-      | 59_bic           | IBCBSAXX                             |
-      | 59_bic11         | IBCBSAXXXXX                          |
-      | 59_iso2          | SA                                   |
-      | 59_na            | noise DUMMY_20                       |
-      | 59_na_l1         | noise DUMMY_20                       |
-      | 70               | DUMMY_21                             |
-      | 70               | DUMMY_22                             |
-      | 70_text          | DUMMY_21                             |
-      | 70_text          | DUMMY_22                             |
-      | 72               | DUMMY_23                             |
-      | 72_text          | DUMMY_23                             |
-      | 73               | DUMMY_24                             |
-      | 73_text          | DUMMY_24                             |
-      | 74_text          | DUMMY_25                             |
-      | 75_text          | DUMMY_26                             |
-      | 76_text          | DUMMY_27                             |
-      | 77_text          | DUMMY_28                             |
-      | 78_text          | DUMMY_29                             |
-      | 79_text          | DUMMY_30                             |
-      | 82_na            | DUMMY_31                             |
-      | 83_text          | DUMMY_32                             |
-      | 86_na            | DUMMY_33                             |
-      | 87_bic           | IBCBSAXX                             |
-      | 87_bic11         | IBCBSAXXXXX                          |
-      | 87_iso2          | SA                                   |
+      | 44_text          | Val_44_text                          |
+      | 45_text          | Val_45_text                          |
+      | 46_text          | Val_45_text                          |
+      | 47_text          | Val_47_text                          |
+      | 50_acc           | Val_50_acc                           |
+      | 50_bic           | IBCBUSKK                             |
+      | 50_bic11         | IBCBUSKKKKK                          |
+      | 50_iso2          | US                                   |
+      | 50_na            | Val_50_na                            |
+      | 51_bic           | IBCBECLL                             |
+      | 51_bic11         | IBCBECLLLLL                          |
+      | 51_iso2          | EC                                   |
+      | 51_na            | Val_51_na                            |
+      | 52_bic           | IBCBAGWW                             |
+      | 52_bic11         | IBCBAGWWWWW                          |
+      | 52_iso2          | AG                                   |
+      | 52_na            | Val_52_na                            |
+      | 54_bic           | IBCBCAMM                             |
+      | 54_bic11         | IBCBCAMMMMM                          |
+      | 54_iso2          | CA                                   |
+      | 54_na            | Val_54_na                            |
+      | 55_na            | Val_55_na                            |
+      | 56_bic           | IBCBKYNN                             |
+      | 56_bic11         | IBCBKYNNNNN                          |
+      | 56_iso2          | KY                                   |
+      | 56_na            | Val_56_na                            |
+      | 57_acc           | Val_57_acc                           |
+      | 57_bic           | IBCBHNOO                             |
+      | 57_bic11         | IBCBHNOOOOO                          |
+      | 57_iso2          | HN                                   |
+      | 57_na            | noise Val_57_na                      |
+      | 58_bic           | IBCBIDPP                             |
+      | 58_bic11         | IBCBIDPPPPP                          |
+      | 58_iso2          | ID                                   |
+      | 58_na            | noise Val_58_na                      |
+      | 59_acc           | Val_59_acc                           |
+      | 59_bic           | IBCBSYQQ                             |
+      | 59_bic11         | IBCBSYQQQQQ                          |
+      | 59_iso2          | SY                                   |
+      | 59_na            | noise Val_59_na                      |
+      | 59_na_l1         | noise Val_59_na                      |
+      | 70               | Val_70                               |
+      | 70               | Val_70                               |
+      | 70_text          | Val_70                               |
+      | 70_text          | Val_70                               |
+      | 72               | Val_72                               |
+      | 72_text          | Val_72                               |
+      | 73               | Val_73                               |
+      | 73_text          | Val_73                               |
+      | 74_text          | Val_74_text                          |
+      | 75_text          | Val_75_text                          |
+      | 76_text          | Val_76_text                          |
+      | 77_text          | Val_77_text                          |
+      | 78_text          | Val_78_text                          |
+      | 79_text          | Val_79_text                          |
+      | 82_na            | Val_82_na                            |
+      | 83_text          | Val_83_text                          |
+      | 86_na            | Val_86_na                            |
+      | 87_bic           | IBCBIERR                             |
+      | 87_bic11         | IBCBIERRRRR                          |
+      | 87_iso2          | IE                                   |
       | 95_iso2          | CH                                   |
       | 95_qualifier     | OWND                                 |
       | 95_qualifier     | DEAG                                 |
