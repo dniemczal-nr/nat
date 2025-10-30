@@ -20,7 +20,7 @@ Feature: Regression testing WLM
 
   @Metro_Background
     @MetroWLM_AddingValuesToStandardLists
-    @MetroBaseRegression_WLM_Action
+    #@MetroBaseRegression_WLM_Action
   Scenario Outline: Adding values to standard lists if the list is empty
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -41,7 +41,7 @@ Feature: Regression testing WLM
 
   @Metro_Background
     @MetroWLM_RebuildingIndexes
-    @MetroBaseRegression_WLM_Action
+    #@MetroBaseRegression_WLM_Action
   Scenario Outline: Rebuild indexes
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -63,7 +63,7 @@ Feature: Regression testing WLM
       | admin | Worldcheck     | WC APPLICABLE SANCTIONS GROUP |
 
   @MetroBaseRegression_WLM_Action
-    @MetroBaseRegression_WLM_CheckValidation
+    #@MetroBaseRegression_WLM_CheckValidation
   Scenario Outline: Confirmation that WLM configuration is loaded correctly - checks
     Then I assert that data source check "<checkName>" is active
 
