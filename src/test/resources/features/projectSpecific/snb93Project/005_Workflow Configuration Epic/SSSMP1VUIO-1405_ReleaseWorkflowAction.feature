@@ -13,9 +13,13 @@
      Given I open NetReveal Environment
 
    Scenario: 1-Prepare test message
-     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-       | SSSMP1VUIO-1405_Generate2Alerts_SOAP_1.xml |
-       | SSSMP1VUIO-1405_Generate2Alerts_SOAP_2.xml |
+     When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-1405_Generate2Alerts.xml"
+     And I clear the message queue "SNB.FROM.NETREVEAL.1"
+     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
+     And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+     And I save the responses to file "testFiles/MxMessages/sanity/messages/1405mxMessage.xml.out"
+     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/1405mxMessage.xml.out"
+     And I remember the transactions IDs from the response file "testFiles/MxMessages/sanity/messages/1405mxMessage.xml.out"
      Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
 
@@ -24,11 +28,12 @@
      And I am on Main Menu
      And I open menu item: "Group Work->All Alerts"
      And I am providing and submitting a search criteria in WLM view on All Alerts:
-       | field                    | value              |
-       | Alert ID                 | W%                 |
-       | Active/Inactive          | Active             |
-       | Status                   | New                |
-     And I filter results by "Realtime Message ID" column with "1405_AUTO%" value
+       | field           | value      |
+       | Active/Inactive | Active     |
+       | Status          | New        |
+       | Date From       | 01/05/2009 |
+       | Message ID      | remembered |
+#     And I filter results by "Realtime Message ID" column with "1405_AUTO%" value
      And I filter results by "Type/Sub-Type" column with "Payment Operations" value
      And I select the first not locked Wlm Alert on the All Alerts Page
      And I wait here for: "2" seconds
@@ -53,14 +58,11 @@
      And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
      And I click radio button with label: "Stay on this alert"
      And I click button with label: "Save"
-     And I wait here for: "2" seconds
+#     And I wait here for: "2" seconds
      And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
-     And I wait here for: "5" seconds
+#     And I wait here for: "5" seconds
      And I confirm there is no second response on queue "SNB.FROM.NETREVEAL.1"
-#     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-#     And I save the response to file "testFiles/MxMessages/1405secondResponse1.xml.out"
-#     And I confirm the second response is null
 
      Examples:
        | users |
@@ -72,11 +74,12 @@
      And I open menu item: "Group Work->All Alerts"
 
      And I am providing and submitting a search criteria in WLM view on All Alerts:
-       | field                    | value              |
-       | Alert ID                 | W%                 |
-       | Active/Inactive          | Active             |
-       | Status                   | New                |
-     And I filter results by "Realtime Message ID" column with "1405_AUTO%" value
+       | field           | value      |
+       | Alert ID        | W%         |
+       | Active/Inactive | Active     |
+       | Status          | New        |
+       | Date From       | 01/05/2009 |
+       | Message ID      | remembered |
      And I filter results by "Type/Sub-Type" column with "SSU" value
      And I select the first not locked Wlm Alert on the All Alerts Page
      And I wait here for: "2" seconds
