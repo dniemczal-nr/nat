@@ -230,4 +230,23 @@ public class RemoteServerConnection {
             return null;
         }
     }
+
+    public void createBackupFileInRemoteDirectory(String outputPath) {
+        try {
+            int lastSlash = outputPath.lastIndexOf('/');
+            String remoteDir = outputPath.substring(0, lastSlash);
+            String fileName = outputPath.substring(lastSlash + 1);
+
+            String backupFileName = fileName + ".bak";
+            String backupPath = remoteDir + "/" + backupFileName;
+
+            sftpChannel.cd(remoteDir);
+
+            InputStream inputStream = sftpChannel.get(fileName);
+            sftpChannel.put(inputStream, backupFileName);
+            inputStream.close();
+
+        } catch (SftpException | IOException ignored) {
+        }
+    }
 }

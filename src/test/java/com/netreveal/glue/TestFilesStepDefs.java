@@ -340,6 +340,9 @@ public class TestFilesStepDefs {
 
     @When("^I copy file \"([^\"]*)\" into remote directory \"([^\"]*)\"$")
     public void iCopyFileIntoRemoteDirectory(String inputFile, String outputPath) {
+        if (outputPath.contains("definition.properties")) {
+            remoteServerConnection.createBackupFileInRemoteDirectory(outputPath);
+        }
         remoteServerConnection.putFileInRemoteDirectory(inputFile, outputPath);
     }
 
