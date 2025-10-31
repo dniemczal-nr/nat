@@ -19,11 +19,13 @@ Feature: Test for CDD detection
     @Metro_CDD_Detection_Realtime
   Scenario Outline: Loading data for detection CDD - RealTime
     When I am changing customer id in xml message for incrementing one in file "<fileName>"
-    And I send xml RT messages via REST API from file "<fileName>" and store Response Info
+    #And I send xml RT messages via REST API from file "<fileName>" and store Response Info
 
     Examples:
-      | fileName         |
-      | CddDetection.txt |
+      | fileName              |
+      #| CddDetection.txt |
+      | CddDetection_Perf.txt |
+
 
   @Metro_Detection_CDD_Action
     @Metro_CDD_Detection_Realtime

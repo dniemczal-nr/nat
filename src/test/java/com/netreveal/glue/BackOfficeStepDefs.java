@@ -143,6 +143,12 @@ public class BackOfficeStepDefs {
         assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
     }
 
+    @Then("^I assert that in Open WLM Alerts Tab there are not records on Customer Page$")
+    public void iAssertThatInOpenWlmAlertsTabThereAreNoRecordsOnCustomerPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isFalse();
+    }
+
     @Then("^I assert that in Open AML Alerts Tab has at least one record on Customer Page$")
     public void iAssertThatInOpenAmlAlertsTabHasAtLeastOneRecordOnCustomerPage() {
         customersPage = CustomersPage.initCustomersPage();
@@ -1691,7 +1697,7 @@ public class BackOfficeStepDefs {
     @When("^I search Associated Party from \"(.*)\" source and category \"(.*)\" on Associated Parties Page$")
     public void iSearchAssociatedPartyFromSourceAndCategoryOnAssociatedPartiesPage(String source, String category) {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
-        associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
+        associatedPartiesPage.fillSearchAssociatedPartyNameField("%Test text%");
         associatedPartiesPage.openSupplementaryAttributesSection();
         associatedPartiesPage.fillSourceAssociatedPartyField(source);
         associatedPartiesPage.selectCategory(category);

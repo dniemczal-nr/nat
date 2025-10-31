@@ -203,6 +203,12 @@ public class DatabaseStepDefs {
                 .isEqualTo(1);
     }
 
+    @Then("^I assert that data source check \"(.*)\" is inactive$")
+    public void iAssertThatDataSourceCheckIsInactive(String checkName) {
+        assertThat(databaseDataHandler.checkIfGivenDataSourceCheckExistInDbAndItIsActive(checkName))
+                .isEqualTo(0);
+    }
+
     @Then("I assert that there are at least one transaction in file {string}")
     public void iAssertThatThereAreAtLeastOneTransactionForScenarioNameWithVariant(String fileName) throws IOException {
         databaseDataHandler.checkTransactionsAmountForScenarioNameAndVariant(fileName);
