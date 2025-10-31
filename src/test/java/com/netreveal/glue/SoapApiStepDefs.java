@@ -143,7 +143,6 @@ public class SoapApiStepDefs {
         }
         SvnClient svnClient = new SvnClient();
         for (String messagesFileName : files) {
-            // Fetch file content from SVN instead of local file
             String soapMessageContent = svnClient.getFileContentFromSvnRepository(
                     Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim()
             );
@@ -154,14 +153,23 @@ public class SoapApiStepDefs {
                 soapConnection = SOAPConnectionFactory.newInstance().createConnection();
                 String url = Config.getSoapServerHost();
                 SOAPMessage soapResponse = soapConnection.call(soapMessage, url);
-                ByteArrayOutputStream out = new ByteArrayOutputStream();
-                soapResponse.writeTo(out);
-                String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(out.toString("UTF-8"));
+                ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                soapResponse.writeTo(baos);
+                String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
                 System.out.println(message);
+
                 String responseFile = "./soap_response_" + System.currentTimeMillis() + ".xml";
                 Files.write(Paths.get(responseFile), message.getBytes());
+
+                // First try existing XML file extraction
                 List<String> trxIds = transactionWorklistPage.extractTrxIdsFromResponseFile(responseFile);
+
+                // Fallback: pipe-delimited ns5:return content
+                if (trxIds.isEmpty()) {
+                    trxIds = extractTrxIdsFromPipeDelimited(message);
+                }
                 allTrxIds.addAll(trxIds);
+
                 if (Objects.equals(HitNoHit, "HIT")) {
                     assertThat(containsHit(message)).isTrue();
                 } else {
@@ -180,23 +188,37 @@ public class SoapApiStepDefs {
                 }
             }
         }
-        transactionWorklistPage.scenarioDataContainer.putValue("transactionIds", String.valueOf(allTrxIds));
+        transactionWorklistPage.scenarioDataContainer.putValue("transactionIds", String.join(",", allTrxIds));
         System.out.println("DEBUG: All remembered transaction IDs so far: " + allTrxIds);
     }
 
+    private List<String> extractTrxIdsFromPipeDelimited(String message) {
+        List<String> ids = new ArrayList<>();
+        // Extract inner text of <ns5:return>...</ns5:return>
+        int start = message.indexOf("<ns5:return>");
+        int end = message.indexOf("</ns5:return>");
+        if (start == -1 || end == -1 || end <= start) {
+            return ids;
+        }
+        String inner = message.substring(start + "<ns5:return>".length(), end).trim();
+        // Each line is pipe-delimited; look for ...|trxId|<value>
+        for (String line : inner.split("\\r?\\n")) {
+            String[] parts = line.trim().split("\\|");
+            if (parts.length >= 8) {
+                // last two tokens expected: trxId | <value>
+                if ("trxId".equalsIgnoreCase(parts[parts.length - 2])) {
+                    ids.add(parts[parts.length - 1]);
+                }
+            }
+        }
+        return ids;
+    }
+
     private SOAPMessage createSOAPRequest(String soapMessageContent) throws Exception {
-        // Convert the string to an InputStream
         ByteArrayInputStream inputStream = new ByteArrayInputStream(soapMessageContent.getBytes());
-
-        // Create a message factory
         MessageFactory messageFactory = MessageFactory.newInstance();
-
-        // Create the SOAP message from the InputStream
         SOAPMessage soapMessage = messageFactory.createMessage(new MimeHeaders(), inputStream);
-
-        // Save the message
         soapMessage.saveChanges();
-
         return soapMessage;
     }
 
@@ -207,19 +229,20 @@ public class SoapApiStepDefs {
         headers.addHeader("Authorization", "Basic " + authEncoded);
     }
 
-    public static boolean containsHit(String SoapResponse) {
+    public static boolean containsHit(String soapResponse) {
         try {
-            return SoapResponse.contains("<![CDATA[HIT]]>");
+            return soapResponse.contains("<![CDATA[HIT]]>")
+                    || soapResponse.matches("(?s).*\\bcode\\|HIT\\b.*");
         } catch (Exception e) {
             e.printStackTrace();
             return false;
         }
     }
 
-    public static boolean containsNoHit(String SoapResponse) {
+    public static boolean containsNoHit(String soapResponse) {
         try {
-            // Check if the message contains the target string
-            return SoapResponse.contains("NOHIT");
+            return soapResponse.contains("NOHIT")
+                    || soapResponse.matches("(?s).*\\bcode\\|NOHIT\\b.*");
         } catch (Exception e) {
             e.printStackTrace();
             return false;

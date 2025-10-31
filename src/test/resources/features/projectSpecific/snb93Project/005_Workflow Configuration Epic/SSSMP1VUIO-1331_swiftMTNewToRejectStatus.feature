@@ -26,16 +26,17 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 1: Workflow for AML/SSU/Compliance New > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331_MTMessageForAMLDomain.xml |
+#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
+#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field                    | value         |
-      | Alert ID                 | %W%           |
-      | Unique Message Reference | #1#2#3#4#1331 |
-
+      | field      | value      |
+      | Alert ID   | %W%        |
+      | Message ID | remembered |
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -90,16 +91,17 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 2: Workflow for AML/SSU/Compliance New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331_MTMessageForAMLDomain.xml |
+#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
+#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field                    | value         |
-      | Alert ID                 | %W%           |
-      | Unique Message Reference | #1#2#3#4#1331 |
-
+      | field      | value      |
+      | Alert ID   | %W%        |
+      | Message ID | remembered |
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -182,16 +184,17 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 3: Workflow for AML/SSU/Compliance New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331_MTMessageForAMLDomain.xml |
+#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
+#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field                    | value         |
-      | Alert ID                 | %W%           |
-      | Unique Message Reference | #1#2#3#4#1331 |
-
+      | field      | value      |
+      | Alert ID   | %W%        |
+      | Message ID | remembered |
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -274,15 +277,17 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 4: Workflow for Payment Operations New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml |
+#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
+#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field                    | value         |
-      | Alert ID                 | %W%           |
-      | Unique Message Reference | #1#2#3#4#1331 |
+      | field      | value      |
+      | Alert ID   | %W%        |
+      | Message ID | remembered |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -336,15 +341,17 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 5: Workflow for Payment Operations New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml |
+#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
+#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field                    | value         |
-      | Alert ID                 | %W%           |
-      | Unique Message Reference | #1#2#3#4#1331 |
+      | field      | value      |
+      | Alert ID   | %W%        |
+      | Message ID | remembered |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -427,15 +434,17 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 6: Workflow for Payment Operations New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml |
+#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
+#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field                    | value         |
-      | Alert ID                 | %W%           |
-      | Unique Message Reference | #1#2#3#4#1331 |
+      | field      | value      |
+      | Alert ID   | %W%        |
+      | Message ID | remembered |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -519,15 +528,17 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 7: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Compliance Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml |
+#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
+#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field                    | value         |
-      | Alert ID                 | %W%           |
-      | Unique Message Reference | #1#2#3#4#1331 |
+      | field      | value      |
+      | Alert ID   | %W%        |
+      | Message ID | remembered |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -610,15 +621,17 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 8: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml |
+#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
+#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field                    | value         |
-      | Alert ID                 | %W%           |
-      | Unique Message Reference | #1#2#3#4#1331 |
+      | field      | value      |
+      | Alert ID   | %W%        |
+      | Message ID | remembered |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     When I select the first not locked Wlm Alert on the All Alerts Page
@@ -732,17 +745,19 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
 
   Scenario Outline: SNB 9: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested >  Compliance Confirmation (via Compliance No Response) > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml |
+#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
+#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field                    | value         |
-      | Alert ID                 | %W%           |
-      | Unique Message Reference | #1#2#3#4#1331 |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Status" column with "New" value
+      | field      | value      |
+      | Alert ID   | %W%        |
+      | Message ID | remembered |
+#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+#    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     #Assigning the alert New -> Under Investigation
     And I select key action type: "Assign"
