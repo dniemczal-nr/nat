@@ -26,9 +26,9 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
   #SCENARIO 1
   Scenario Outline:  SNB 1: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForAMLDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForAMLDomain.xml"
+    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -41,7 +41,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
     And I filter results by "Type/Sub-Type" column with "AML" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "10" seconds
+#    And I wait here for: "10" seconds
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
@@ -92,9 +92,9 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     #SCENARIO 2:
   Scenario Outline:  SNB 2: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForAMLDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForAMLDomain.xml"
+    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -107,7 +107,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
     And I filter results by "Type/Sub-Type" column with "AML" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "10" seconds
+#    And I wait here for: "10" seconds
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
@@ -184,8 +184,8 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     #SCENARIO 3:
   Scenario Outline:  SNB 3: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForAMLDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForAMLDomain.xml"
+    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -199,7 +199,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
     And I filter results by "Type/Sub-Type" column with "AML" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+#    And I wait here for: "5" seconds
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -276,8 +276,8 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     #SCENARIO 4:
   Scenario Outline: SNB 4: Workflow for Payment Operations (New > Under Investigation > Release Requested > Released)
     When I log into NetReveal as "<users>"
-  #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
-  #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+  And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
+  And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
   #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -291,7 +291,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "10" seconds
+#    And I wait here for: "10" seconds
       #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
@@ -341,8 +341,8 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     #SCENARIO 5:
   Scenario Outline:  SNB 5: Workflow for Payment Operations (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
+    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -356,7 +356,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "10" seconds
+#    And I wait here for: "10" seconds
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
@@ -433,8 +433,8 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     #SCENARIO 6:
   Scenario Outline:  SNB 6: Workflow for Payment Operations (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
+    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -448,7 +448,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "10" seconds
+#    And I wait here for: "10" seconds
 
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -526,8 +526,8 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     #SCENARIO 7:
   Scenario Outline:  SNB 7: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
+    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -541,7 +541,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+#    And I wait here for: "5" seconds
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
@@ -618,8 +618,8 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
   Scenario Outline:  SNB 8: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
+    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -632,7 +632,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "10" seconds
+#    And I wait here for: "10" seconds
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -735,8 +735,8 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     #SCENARIO 9:
   Scenario Outline:  SNB 9: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
+    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -750,7 +750,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
 
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+#    And I wait here for: "5" seconds
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
