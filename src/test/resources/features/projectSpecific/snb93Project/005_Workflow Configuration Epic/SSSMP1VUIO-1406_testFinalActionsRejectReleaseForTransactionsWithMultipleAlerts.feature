@@ -26,7 +26,6 @@
 
    Scenario Outline: Move First Alert To Rejected And Check No Second Response Is Sent
      When I log into NetReveal as "<users>"
-     And I clear the message queue "SNB.FROM.NETREVEAL.1"
      And I am on Main Menu
      And I open menu item: "Group Work->Transaction Worklist"
      And I wait here for: "5" seconds
@@ -50,6 +49,7 @@
      And I search and select for "%System%" user in "SSU Supervisor Group" group on the Search EIM User Page
      And I assert that Alert status is "Reject Requested"
     #Execute Reject action
+     And I clear the message queue "SNB.FROM.NETREVEAL.1"
      And I hove over Key Actions button
      And I select key action type: "Reject"
      And I see following values in dropdown field
@@ -91,12 +91,7 @@
      And I search for the remembered transaction ID number 1 in the Message Id field
      And I should see "Open" in the "Response" column
      #Check no second response after alert is Rejected
-     And I wait here for: "5" seconds
      And I confirm there is no second response on queue "SNB.FROM.NETREVEAL.1"
-#     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-#     And I save the response which can be empty to file "testFiles/MxMessages/1406noSecondResponse.xml.out"
-#     And I check the Id tag in the response file "testFiles/MxMessages/1406noSecondResponse.xml.out" should not be "SSSMP1VUIO-1406_tstmsg001" for unexpected second response
-
      Examples:
        | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain |
        | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | SSU    |

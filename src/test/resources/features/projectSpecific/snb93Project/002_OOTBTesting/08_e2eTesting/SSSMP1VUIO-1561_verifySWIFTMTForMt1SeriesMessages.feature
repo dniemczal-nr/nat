@@ -183,6 +183,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
 
     # Reject action
 
+    And I clear the message queue "SNB.FROM.NETREVEAL.1"
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Reject"
