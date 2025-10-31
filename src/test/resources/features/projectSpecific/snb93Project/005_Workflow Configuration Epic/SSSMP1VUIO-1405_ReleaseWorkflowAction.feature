@@ -34,7 +34,6 @@
        | Message ID      | remembered |
      And I filter results by "Type/Sub-Type" column with "Payment Operations" value
      And I select the first not locked Wlm Alert on the All Alerts Page
-     And I wait here for: "2" seconds
     #MAKING ASSIGN ACTION ON ALERT
      When I select key action type: "Assign"
      And I search and select for "%System User%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -78,7 +77,6 @@
        | Message ID      | remembered |
      And I filter results by "Type/Sub-Type" column with "SSU" value
      And I select the first not locked Wlm Alert on the All Alerts Page
-     And I wait here for: "2" seconds
     #MAKING ASSIGN ACTION ON ALERT
      When I select key action type: "Assign"
      And I search and select for "%System User%" user in "SSU Investigator Group" group on the Search EIM User Page
