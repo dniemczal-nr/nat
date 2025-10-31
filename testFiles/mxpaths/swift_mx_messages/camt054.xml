@@ -1546,10 +1546,10 @@
       </Ntfctn>
       <SupplementaryData>
         <Envlp>
-          <AddtlEntryInf>additional_entry_information_1</AddtlEntryInf>
-          <AddtlTrstnInf>additional_transaction_information_1</AddtlTrstnInf>
+          <AddtlNtryInf>additional_entry_information_1</AddtlNtryInf>
+          <AddtlTxInf>additional_transaction_information_1</AddtlTxInf>
           <AddtlInf>additional_information_1</AddtlInf>
-          <AddtlNtfcnInf>additional_notification_information_1</AddtlNtfcnInf>
+          <AddtlNtfctnInf>additional_notification_information_1</AddtlNtfctnInf>
           <AddtlRmtInf>additional_remittance_information_1</AddtlRmtInf>
           <AdrLine>address_line_1</AdrLine>
           <AnyBIC>anybic_1</AnyBIC>
