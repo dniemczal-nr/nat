@@ -22,7 +22,6 @@
      And I remember the transactions IDs from the response file "testFiles/MxMessages/sanity/messages/1405mxMessage.xml.out"
      Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
-
    Scenario Outline: 2-Test transaction status on All alerts matching screen - Released status
      When I log into NetReveal as "<users>"
      And I am on Main Menu
@@ -33,7 +32,6 @@
        | Status          | New        |
        | Date From       | 01/05/2009 |
        | Message ID      | remembered |
-#     And I filter results by "Realtime Message ID" column with "1405_AUTO%" value
      And I filter results by "Type/Sub-Type" column with "Payment Operations" value
      And I select the first not locked Wlm Alert on the All Alerts Page
      And I wait here for: "2" seconds
@@ -58,10 +56,8 @@
      And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
      And I click radio button with label: "Stay on this alert"
      And I click button with label: "Save"
-#     And I wait here for: "2" seconds
      And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
-#     And I wait here for: "5" seconds
      And I confirm there is no second response on queue "SNB.FROM.NETREVEAL.1"
 
      Examples:
