@@ -5,6 +5,7 @@
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-1406
  @snb_apps_93_005
+ @heheszki
 
  Feature: SSSMP1VUIO-1406 Test final actions Reject + Release for transactions with multiple alerts
 

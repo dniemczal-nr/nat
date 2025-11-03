@@ -70,6 +70,11 @@ public class ScenarioDataContainer {
         mapsContainer.put(mapName, mapOfMaps);
     }
 
+    public void removeValue(String key) {
+        Thread currentThread = Thread.currentThread();
+        valueContainer.remove(key + currentThread.getId());
+    }
+
     public LinkedHashMap<String, LinkedHashMap<String, String>> getMapOfMaps(String mapName) {
         return mapsContainer.get(mapName);
     }
