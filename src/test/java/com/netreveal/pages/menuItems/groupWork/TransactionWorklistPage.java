@@ -315,7 +315,13 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         }
     }
 
+    public void removeValue(String key) {
+        scenarioDataContainer.removeValue(key);
+    }
+
     public void rememberAllTrxIdsFromResponseFile(String responseFile) {
+        scenarioDataContainer.removeValue("transactionIds");
+
         String xmlContent = FileReaderSupport.read(responseFile);
         Pattern pattern = Pattern.compile(
                 "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
