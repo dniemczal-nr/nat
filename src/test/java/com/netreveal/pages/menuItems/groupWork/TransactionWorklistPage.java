@@ -320,7 +320,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void rememberAllTrxIdsFromResponseFile(String responseFile) {
-        // Clear previously remembered transaction IDs (only that key, not whole container)
         scenarioDataContainer.removeValue("transactionIds");
 
         String xmlContent = FileReaderSupport.read(responseFile);
