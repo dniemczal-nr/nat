@@ -341,9 +341,9 @@ public class TestFilesStepDefs {
     @When("^I copy file \"([^\"]*)\" into remote directory \"([^\"]*)\"$")
     public void iCopyFileIntoRemoteDirectory(String inputFile, String outputPath) {
         LogManager.getLogger().info("Copying file: '%s' into remote directory: '%s'".formatted(inputFile, outputPath));
-        if (outputPath.contains("definition.properties")) {
+        if (inputFile.contains("definition.properties")) {
             LogManager.getLogger().info("Creating backup of definition.properties file before copying the new one.");
-            remoteServerConnection.createBackupFileInRemoteDirectory(outputPath);
+            remoteServerConnection.createBackupFileInRemoteDirectory(outputPath + "/definition.properties");
         }
         remoteServerConnection.putFileInRemoteDirectory(inputFile, outputPath);
     }
