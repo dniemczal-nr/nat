@@ -243,10 +243,14 @@ public class RemoteServerConnection {
             logger.info("Tworzenie kopii zapasowej pliku: {} w katalogu: {}", fileName, remoteDir);
     
             sftpChannel.cd(remoteDir);
+            logger.info("Zmieniono katalog na: {}", remoteDir);
     
-            InputStream inputStream = sftpChannel.get(fileName);
-            sftpChannel.put(inputStream, backupFileName);
-            inputStream.close();
+            logger.info("Pobieranie pliku zdalnego: {}", fileName);
+            try (InputStream inputStream = sftpChannel.get(fileName)) {
+                logger.info("Plik pobrany, rozpoczynam przesyłanie pod nazwą: {}", backupFileName);
+                sftpChannel.put(inputStream, backupFileName);
+                logger.info("Przesyłanie zakończone.");
+            }
     
             logger.info("Kopia zapasowa utworzona: {}", backupPath);
     
