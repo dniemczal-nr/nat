@@ -236,17 +236,22 @@ public class RemoteServerConnection {
             int lastSlash = outputPath.lastIndexOf('/');
             String remoteDir = outputPath.substring(0, lastSlash);
             String fileName = outputPath.substring(lastSlash + 1);
-
+    
             String backupFileName = fileName + ".bak";
             String backupPath = remoteDir + "/" + backupFileName;
-
+    
+            logger.info("Tworzenie kopii zapasowej pliku: {} w katalogu: {}", fileName, remoteDir);
+    
             sftpChannel.cd(remoteDir);
-
+    
             InputStream inputStream = sftpChannel.get(fileName);
             sftpChannel.put(inputStream, backupFileName);
             inputStream.close();
-
-        } catch (SftpException | IOException ignored) {
+    
+            logger.info("Kopia zapasowa utworzona: {}", backupPath);
+    
+        } catch (SftpException | IOException e) {
+            logger.error("Błąd podczas tworzenia kopii zapasowej pliku {}: {}", outputPath, e.getMessage(), e);
         }
     }
 }
