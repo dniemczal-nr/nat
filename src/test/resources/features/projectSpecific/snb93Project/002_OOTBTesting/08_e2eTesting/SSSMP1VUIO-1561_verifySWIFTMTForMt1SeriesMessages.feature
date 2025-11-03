@@ -93,9 +93,9 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
       | 58_iso2          | ID                                   |
       | 58_na            | noise Val_58_na                      |
       | 59_acc           | Val_59_acc                           |
-      | 59_bic           | IBCBSYUU                             |
-      | 59_bic11         | IBCBSYUUUUU                          |
-      | 59_iso2          | SY                                   |
+      | 59_bic           | IBCBAQUU                             |
+      | 59_bic11         | IBCBAQUUUUU                          |
+      | 59_iso2          | AQ                                   |
       | 59_na            | noise Val_59_na                       |
       | 59_na_l1         | noise Val_59_na                      |
       | 70               | Val_70                               |
@@ -308,9 +308,9 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
       | 58_iso2          | ID                                   |
       | 58_na            | noise Val_58_na                      |
       | 59_acc           | Val_59_acc                           |
-      | 59_bic           | IBCBSYQQ                             |
-      | 59_bic11         | IBCBSYQQQQQ                          |
-      | 59_iso2          | SY                                   |
+      | 59_bic           | IBCBAQQQ                             |
+      | 59_bic11         | IBCBAQQQQQQ                          |
+      | 59_iso2          | AQ                                   |
       | 59_na            | noise Val_59_na                      |
       | 59_na_l1         | noise Val_59_na                      |
       | 70               | Val_70                               |
