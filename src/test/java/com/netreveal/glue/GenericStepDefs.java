@@ -1705,6 +1705,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I see column titled \"([^\"]*)\" in table in section with id \"([^\"]*)\"$")
+    public void iSeeColumnTitledInSectionById(String columnName, String sectionId) {
+        String xpath = String.format("//div[@id='%s']//table//th/a[normalize-space(text())='%s']",
+                sectionId, columnName);
+        try {
+            WebElement header = driver.findElement(By.xpath(xpath));
+        } catch (NoSuchElementException e) {
+            Assert.fail("Column '" + columnName + "' not found in table with section id '" + sectionId + "'");
+        }
+    }
+
     @Then("^I see column: \"([^\"]*)\" on dashboard screen: \"([^\"]*)\"$")
     public void iSeeColumnNamedOnDashbord(String columnName, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);

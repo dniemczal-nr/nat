@@ -28,6 +28,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I wait here for: "3" seconds
     And I click element with label: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
+    And I filter results by "Segment" column with "PERS" value
     And I click element by id: "correlation.EIM_AlertingSubjects_SubjectSummary.EIM_AlertingSubjectsrow0"
     And I click element by id: "popup_null__EIM_SubjectsSummary_TaxNumber__EIM_CustomerTaxNumbersRO"
     Then I see value: "Unified National Number" in field: "pairLeft captionspan_EIM_CustomerTaxNumRO_RegistrationNumber"
