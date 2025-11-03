@@ -246,13 +246,19 @@ public class RemoteServerConnection {
             logger.info("Zmieniono katalog na: {}", remoteDir);
     
             logger.info("Pobieranie pliku zdalnego: {}", fileName);
+            File tempFile = File.createTempFile("remote_backup_", null);
             try (InputStream inputStream = sftpChannel.get(fileName)) {
-                logger.info("Plik pobrany, rozpoczynam przesyłanie pod nazwą: {}", backupFileName);
-                sftpChannel.put(inputStream, backupFileName);
-                logger.info("Przesyłanie zakończone.");
+                FileUtils.copyInputStreamToFile(inputStream, tempFile);
+                logger.info("Plik pobrany do pliku tymczasowego: {}", tempFile.getAbsolutePath());
             }
     
+            logger.info("Przesyłanie pliku tymczasowego jako kopii: {}", backupFileName);
+            sftpChannel.put(tempFile.getAbsolutePath(), backupFileName);
+            logger.info("Przesyłanie zakończone.");
+    
             logger.info("Kopia zapasowa utworzona: {}", backupPath);
+    
+            tempFile.delete();
     
         } catch (SftpException | IOException e) {
             logger.error("Błąd podczas tworzenia kopii zapasowej pliku {}: {}", outputPath, e.getMessage(), e);
