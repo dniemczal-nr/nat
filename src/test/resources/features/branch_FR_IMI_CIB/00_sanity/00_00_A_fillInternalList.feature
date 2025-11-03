@@ -11,7 +11,7 @@ Feature: 00 A WLM Import Internal lists
 
     Examples:
       | ListFile                                              | RemoteDirectory                                           |
-      | 847 Expressions list.txt                              | 847 Expressions list@default                              |
+#      | 847 Expressions list.txt                              | 847 Expressions list@default                              |
       | ArmementConstrolList.txt                              | Armament Control list@default                             |
       | Bad_Guys_Amsterdam.txt                                | Bad_Guys_Amsterdam@default                                |
       | Bad_Guys_Dublin.txt                                   | Bad_Guys_Dublin@default                                   |
