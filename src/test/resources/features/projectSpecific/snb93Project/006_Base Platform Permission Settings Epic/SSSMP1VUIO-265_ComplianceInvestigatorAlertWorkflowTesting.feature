@@ -22,7 +22,6 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
-      | Alert ID        | <Alerts>     |
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
@@ -66,7 +65,6 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
-      | Alert ID        | <Alerts>     |
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
@@ -131,7 +129,6 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
-      | Alert ID        | <Alerts>     |
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
@@ -197,7 +194,6 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
-      | Alert ID        | <Alerts>     |
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
