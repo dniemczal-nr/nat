@@ -424,16 +424,23 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private String firstTransactionId() {
         String idsRaw = scenarioDataContainer.getValue("transactionIds");
         if (idsRaw == null || idsRaw.isBlank()) {
+            logger.warn("No transaction IDs found in scenario container");
             return null;
         }
+
         if (idsRaw.startsWith("[") && idsRaw.endsWith("]")) {
             idsRaw = idsRaw.substring(1, idsRaw.length() - 1).trim();
         }
-        for (String part : idsRaw.split("[,;\\s]+")) {
+
+        String[] parts = idsRaw.split("[,;\\s\\[\\]]+");
+        for (String part : parts) {
             if (!part.isBlank()) {
+                logger.debug("Found first transaction ID: {}", part);
                 return part;
             }
         }
+
+        logger.warn("No valid transaction ID found in: {}", idsRaw);
         return null;
     }
 
@@ -442,10 +449,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "Alert ID":
                 return scenarioDataContainer.getValue("alertId");
             case "Message ID":
-                String msgId = scenarioDataContainer.getValue("messageId");
-                return (msgId != null && !msgId.isEmpty()) ? msgId : firstTransactionId();
+                String trxIds = scenarioDataContainer.getValue("transactionIds");
+                if (trxIds != null && !trxIds.isEmpty()) {
+                    return trxIds.replaceAll("[\\[\\]]", "").split(",")[0].trim();
+                }
+                return firstTransactionId(); // Fallback
             default:
-                // Fallback: try direct key match
                 String direct = scenarioDataContainer.getValue(field);
                 return (direct != null && !direct.isEmpty()) ? direct : null;
         }
