@@ -6,6 +6,7 @@
 @snb_apps_93
 @snb_apps_93_1.9.0
 @snb_apps_93_005
+@POLIGON
 
   #SNB 1: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Release Requested > Rejected)
   #SNB 2: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Rejected)
