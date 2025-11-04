@@ -14,7 +14,7 @@ Feature: SSSMP1VUIO-1403 SWIFT Message then make a search first on All Alerts, t
     Given I open NetReveal Environment
 
 
-  Scenario Outline: Verify I can login and access to all alerts page, make a search, assign an alert, then search for it on My Alerts. SSSMP1VUIO-1844 Test SWIFT-IN AGS and that alert screen populates as expected
+  Scenario Outline: SSSMP1VUIO-1403 Verify I can login and access to all alerts page, make a search, assign an alert, then search for it on My Alerts. SSSMP1VUIO-1844 Test SWIFT-IN AGS.
 
     When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1575_SWIFTMessage.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
