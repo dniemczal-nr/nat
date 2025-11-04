@@ -447,25 +447,31 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 return scenarioDataContainer.getValue("alertId");
 
             case "Message ID": {
+                // First try current transaction ID as it's most recent
+                String currentTxnId = scenarioDataContainer.getValue("currentTransactionId");
+                if (currentTxnId != null && !currentTxnId.isEmpty()) {
+                    System.out.println("DEBUG: Using current transaction ID: " + currentTxnId);
+                    return currentTxnId;
+                }
+
+                // Then try transaction IDs list
                 String txnIds = scenarioDataContainer.getValue("transactionIds");
                 if (txnIds != null && !txnIds.isEmpty()) {
                     String[] ids = txnIds.replaceAll("[\\[\\]]", "").split(",");
                     if (ids.length > 0) {
                         String latestTxnId = ids[ids.length - 1].trim();
+                        System.out.println("DEBUG: Using latest transaction ID from list: " + latestTxnId);
                         return latestTxnId;
                     }
                 }
 
-                String currentTxnId = scenarioDataContainer.getValue("currentTransactionId");
-                if (currentTxnId != null && !currentTxnId.isEmpty()) {
-                    return currentTxnId;
-                }
+                System.out.println("DEBUG: No transaction ID found");
                 return null;
             }
 
             default: {
-                // Fallback: try direct key match
                 String direct = scenarioDataContainer.getValue(field);
+                System.out.println("DEBUG: Direct field lookup for " + field + ": " + direct);
                 return (direct != null && !direct.isEmpty()) ? direct : null;
             }
         }
