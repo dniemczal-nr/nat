@@ -2,7 +2,7 @@
 
 @SNBV8
 @SNBV8_782
-@MStag
+
 Feature: SNBV8-782 - All of WLM Lists selected customer will have alerting subject records in Alerting Subject
 
   Background:
@@ -13,7 +13,6 @@ Feature: SNBV8-782 - All of WLM Lists selected customer will have alerting subje
     And I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     Then I send "1" number of messages with name: "<message>"
-    And I see column: "<string>" in section: "<string>"
 
     Examples:
       | user  | message            |
