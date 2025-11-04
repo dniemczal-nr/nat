@@ -130,17 +130,11 @@ public class SoapApiStepDefs {
     @When("I send messages via SOAP API from files and return with {string} and remember transaction IDs")
     public void iSendMessagesViaSOAPApiFromFilesAndRememberTrxIds(String HitNoHit, io.cucumber.datatable.DataTable dataTable) throws Exception {
         ScenarioDataContainer.getInstance().putValue("transactionIds", "");
+
         List<String> files = dataTable.asList();
         TransactionWorklistPage transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        String existingIdsStr = transactionWorklistPage.scenarioDataContainer.getValue("transactionIds");
         List<String> allTrxIds = new ArrayList<>();
-        if (existingIdsStr != null && !existingIdsStr.isEmpty()) {
-            for (String id : existingIdsStr.replaceAll("[\\[\\]\\s]", "").split(",")) {
-                if (!id.isEmpty()) {
-                    allTrxIds.add(id);
-                }
-            }
-        }
+
         SvnClient svnClient = new SvnClient();
         for (String messagesFileName : files) {
             String soapMessageContent = svnClient.getFileContentFromSvnRepository(

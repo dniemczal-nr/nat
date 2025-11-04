@@ -7,7 +7,6 @@
 @SSSMP1VUIO-1567
 @snb_apps_93_002
 @snb_apps_93_mqe2e
-@POLIGON
 
 
 Feature: SSSMP1VUIO-1567 MessageType_799 Alert (status from New-to-Release)
