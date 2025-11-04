@@ -3,7 +3,7 @@
 @Background
 @snb_apps_93
 @snb_apps_93_2.02.0
-@SSSMP1VUIO-1565
+@SSSMP1VUIO-1561
 @snb_apps_93_002
 
 
@@ -220,7 +220,7 @@ Feature: SSSMP1VUIO-1565 verify SWIFT MT for MT5 series
     And I wait here for: "5" seconds
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/1561secondResponse.xml.out"
-    And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/795secondResponse.xml.out"
+    And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/1561secondResponse.xml.out"
 
     Examples:
       | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain     |
