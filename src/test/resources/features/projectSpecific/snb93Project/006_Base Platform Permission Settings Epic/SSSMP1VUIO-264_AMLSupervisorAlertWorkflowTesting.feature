@@ -34,7 +34,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME |
       | AML Investigator Group | GROUP_ID            |
-    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
  #3 Moving alert to Reject Requested, Release Requested statuses
@@ -43,7 +43,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE   | DROPDOWN FIELD NAME |
       | <Group> | GROUP_ID            |
-    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+    And I search and select for "SNB AML Supervisor Test" user in "<Group>" group on the Search EIM User Page
     And I assert that Alert status is "<Status>"
     Then I am logging out
 
@@ -81,7 +81,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME |
       | AML Investigator Group | GROUP_ID            |
-    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
  #3 Moving alerts to Information Requested statuses
@@ -89,7 +89,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I select key action type: "<Action>"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+    And I search and select for "SNB WLM Query Team" user in "<Group>" group on the Search EIM User Page
     And I assert that Alert status is "<Status>"
     Then I am logging out
 
@@ -101,7 +101,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | W%     | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
       | W%     | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
       | W%     | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
-      | W%     | AML    | Request Information | Information Requested | Query Team Group | SARIE       |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
 
 
   Scenario Outline: Preparing No Response alert
@@ -124,7 +124,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME |
       | AML Investigator Group | GROUP_ID            |
-    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     Then I am logging out
 
@@ -132,6 +132,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | DataSource |
       | SarieMX    |
       | SWIFT      |
+      | SARIE      |
 
   Scenario Outline: Verify if AML Supervisor can perform Assign action from the New and any other statuses
  #1 Searching new alerts as Supervisor
@@ -153,7 +154,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME |
       | AML Investigator Group | GROUP_ID            |
-    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     Then I assert that Workflow completion success message is visible on Alert Details Page
@@ -162,7 +163,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME |
       | AML Investigator Group | GROUP_ID            |
-    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     Then I assert that Workflow completion success message is visible on Alert Details Page
@@ -174,10 +175,10 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     Then I am logging out
 
     Examples:
-      | Alerts | Domain | DataSource  |
-      | W%     | AML    | SarieMX     |
-      | W%     | AML    | SWIFT       |
-      | W%     | AML    | SARIE       |
+      | Alerts | Domain | DataSource |
+      | W%     | AML    | SarieMX    |
+      | W%     | AML    | SWIFT      |
+      | W%     | AML    | SARIE      |
 
 
   Scenario Outline: Verify if AML Supervisor can see Reject and Release actions and can perform Investigation Required action
@@ -200,7 +201,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
     And I select key action type: "Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
     And I assert that Workflow completion success message is visible on Confirmation page
     And I assert that Alert status is "Under Investigation"
     And I am logging out
@@ -287,10 +288,10 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
 
 
     Examples:
-      | Alerts | Domain | Status           | DataSource  |
-      | W%     | AML    | Reject Requested | SarieMX     |
-      | W%     | AML    | Reject Requested | SWIFT       |
-      | W%     | AML    | Reject Requested | SARIE       |
+      | Alerts | Domain | Status           | DataSource |
+      | W%     | AML    | Reject Requested | SarieMX    |
+      | W%     | AML    | Reject Requested | SWIFT      |
+      | W%     | AML    | Reject Requested | SARIE      |
 
   Scenario Outline: - Positive test Release for AML Supervisor from Release Requested status
     When I log into NetReveal as "admin"
@@ -308,7 +309,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I wait here for: "5" seconds
     And I select key action type: "Assign"
     And I select value: "AML Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
     #MAKING REQUEST RELEASE ACTION ON ALERT
@@ -340,10 +341,10 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
 
 
     Examples:
-      | users          | Action          | Status            | FinalAction | Alerts | Domain | Reason | FinalStatus | DataSource  |
-      | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SarieMX     |
-      | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SWIFT       |
-      | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SARIE       |
+      | users          | Action          | Status            | FinalAction | Alerts | Domain | Reason | FinalStatus | DataSource |
+      | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SarieMX    |
+      | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SWIFT      |
+      | aml_supervisor | Request Release | Release Requested | Release     | W%     | AML    | Others | Released    | SARIE      |
 
 
 
