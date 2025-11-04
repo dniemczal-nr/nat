@@ -442,8 +442,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "Alert ID":
                 return scenarioDataContainer.getValue("alertId");
             case "Message ID":
-                String msgId = scenarioDataContainer.getValue("messageId");
-                return (msgId != null && !msgId.isEmpty()) ? msgId : firstTransactionId();
+                // Return only the current transaction ID
+                return scenarioDataContainer.getValue("currentTransactionId");
             default:
                 // Fallback: try direct key match
                 String direct = scenarioDataContainer.getValue(field);

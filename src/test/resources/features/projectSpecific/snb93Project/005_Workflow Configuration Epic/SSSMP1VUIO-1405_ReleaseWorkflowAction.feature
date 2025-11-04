@@ -18,7 +18,8 @@
      And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
      And I save the responses to file "testFiles/MxMessages/sanity/messages/1405mxMessage.xml.out"
      And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/1405mxMessage.xml.out"
-     And I remember the transactions IDs from the response file "testFiles/MxMessages/sanity/messages/1405mxMessage.xml.out"
+     And I remember the transactions IDs from the response file "<string>"
+     And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/1405mxMessage.xml.out"
      Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
    Scenario Outline: 2-Test transaction status on All alerts matching screen - Released status
