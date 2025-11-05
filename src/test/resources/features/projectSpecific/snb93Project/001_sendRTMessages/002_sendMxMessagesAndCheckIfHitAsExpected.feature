@@ -1,9 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_00_sanity_10 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@mxmessage_sanity2 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Background
 @mxmessage_sanity
-
-#@snb_apps_93_001 Turning off the tag to run this feature as it is covered by 001_sendRTMessages.feature
+@mxmessage_sanity2
 
 Feature: 00 Sanity - 10 - Verification of MX message processing in real-time
 
@@ -16,3 +15,16 @@ Feature: 00 Sanity - 10 - Verification of MX message processing in real-time
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/sanity/messages/sanitymxMessage.xml.out"
     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/sanitymxMessage.xml.out"
+
+  Scenario: Sending an MT message using SOAP, and checking the WLM response
+    When I send messages via SOAP API from files and return with "HIT"
+      | SARIE_MT_COMPLIANCE_TESTDATA_SOAP.xml |
+      | SARIE_MT_COMPLIANCE_TESTDATA_SOAP.xml |
+      | SARIE_MT_COMPLIANCE_TESTDATA_SOAP.xml |
+      | SARIE_MT_COMPLIANCE_TESTDATA_SOAP.xml |
+      | SARIE_MT_COMPLIANCE_TESTDATA_SOAP.xml |
+      | SARIE_MT_AML_TESTDATA_SOAP.xml |
+      | SARIE_MT_AML_TESTDATA_SOAP.xml |
+      | SARIE_MT_AML_TESTDATA_SOAP.xml |
+      | SARIE_MT_AML_TESTDATA_SOAP.xml |
+      | SARIE_MT_AML_TESTDATA_SOAP.xml |
