@@ -319,6 +319,7 @@ public class RealtimeStepDefs {
             String uniqueId;
             mqHandler = new MqHandler(hostname, port, channel, queueManager, Config.getWlmImiCibInputIsoQueueName(),
                     userId, userPwd);
+            mqHandler.setUpConnectionResources();
             CsvReader csvReader = new CsvReader();
             ArrayList<MessageCsvRow> messageCsvRowArrayList = csvReader.read(CSV_FILE_PATH);
             while ((line = reader.readLine()) != null) {
@@ -339,7 +340,7 @@ public class RealtimeStepDefs {
                 mxMessage.setUniqueId(uniqueId);
                 mxMessages.add(mxMessage);
                 try {
-                    mqHandler.send(messageToSend);
+                    mqHandler.sendWithoutResourceReallocation(messageToSend);
                 } catch (JMSException e) {
                     throw new RuntimeException(e);
                 }
@@ -367,6 +368,7 @@ public class RealtimeStepDefs {
                 totalCounter += 1;
                 counter = (counter + 1) % BATCH_SIZE;
             }
+            mqHandler.closeConnectionResources();
             // DUMP TO CSV FILE
             boolean matchFound;
             boolean anyFails = false;

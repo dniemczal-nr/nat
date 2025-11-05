@@ -21,6 +21,10 @@ public class MqHandler {
     private final String queueName;
     private final String userId;
     private final String userPwd;
+    
+    private Connection connection;
+    private Session session;
+    private MessageProducer mProducer;
 
     public MqHandler(String hostname, int port, String channel, String queueManager, String queueName, String userId,
                      String userPwd) {
@@ -33,6 +37,41 @@ public class MqHandler {
         this.userPwd = userPwd;
     }
 
+    public void setUpConnectionResources() {
+        try {
+            MQConnectionFactory connectionFactory = new MQConnectionFactory();
+            connectionFactory.setHostName(hostname);
+            connectionFactory.setPort(port);
+            connectionFactory.setChannel(channel);
+            connectionFactory.setQueueManager(queueManager);
+            connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+            connection = connectionFactory.createConnection(userId, userPwd);
+            session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+            mProducer = session.createProducer(session.createQueue(queueName));
+        } catch (JMSException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    
+    public void closeConnectionResources()  {
+        try {
+            mProducer.close();
+            session.close();
+            connection.close();
+        } catch (JMSException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    
+    public void sendWithoutResourceReallocation(String message) throws JMSException {
+        try {
+            mProducer.send(session.createTextMessage(message));
+        } catch (Exception e) {
+            logger.error("Failed to send message to queue: {}", queueName, e);
+            throw e;
+        }
+    }
+    
     public void send(String message) throws javax.jms.JMSException {
         logger.info("Attempting to send message to queue: {}", queueName);
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
