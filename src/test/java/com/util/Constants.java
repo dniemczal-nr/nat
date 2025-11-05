@@ -73,6 +73,9 @@ public class Constants {
     public static final String sQManager = "qManager";
     public static final String sCustomerInputQueueName = "customerInputQueueName";
     public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
+    public static final String sWlmImiCibInputIsoQueueName = "wlmImiCibInputIsoQueueName";
+    public static final String sWlmImiCibOutputOneIsoQueueName = "wlmImiCibOutputOneIsoQueueName";
+    public static final String sWlmImiCibOutputTwoIsoQueueName = "wlmImiCibOutputTwoIsoQueueName";
     public static final String sWlmHoInputQueueName = "wlmHoInputQueueName";
     public static final String sWlmImiCibOutputOneQueueName = "wlmImiCibOutputOneQueueName";
     public static final String sWlmHoOutputOneQueueName = "wlmHoOutputOneQueueName";

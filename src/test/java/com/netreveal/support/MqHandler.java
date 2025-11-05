@@ -9,6 +9,7 @@ import javax.jms.*;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class MqHandler {
@@ -308,11 +309,14 @@ public class MqHandler {
                     // regex to find transaction ID
                     // EXAMPLE:                      <key><![CDATA[trxId]]></key>
                     //                     <value><![CDATA[2944562814280284416]]></value>
-                    Pattern txnPattern = Pattern.compile("<key>\\s*<!\\[CDATA\\[trxUd\\]\\]></key>\\s*<value>\\s" +
-                                                         "*<!\\[CDATA\\[(.*?)\\]\\]></value>");
+                    Pattern pattern = Pattern.compile(
+                            "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
+                            Pattern.DOTALL
+                    );
+                    Matcher matcher = pattern.matcher(text);
                     String trxId = null;
-                    if (txnPattern.matcher(text).find()) {
-                        trxId = txnPattern.matcher(text).group(1);
+                    if (matcher.find()) {
+                        trxId = matcher.group(1).trim();
                     }
                     messages.put(messageId, trxId);
                 }

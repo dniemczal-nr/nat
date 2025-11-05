@@ -3,16 +3,24 @@ package com.netreveal.glue;
 import com.netreveal.support.*;
 import com.netreveal.support.generators.CsvReader;
 import com.netreveal.support.generators.MessageCsvRow;
+import com.netreveal.support.helperRecords.MxMessage;
 import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.xml.sax.SAXException;
 
 import javax.jms.JMSException;
 import javax.xml.parsers.ParserConfigurationException;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Matcher;
@@ -259,7 +267,7 @@ public class RealtimeStepDefs {
             CommonDataHolder.getInstance().setFirstAlertId(alertIdentifiers.get(0));
         }
     }
-    
+
     @When("^I read the actual checks for the alert identifier from database")
     public void iReadTheActualChecksForTheAlertIdentifierFromDatabase() {
         checkList = new ArrayList<>();
@@ -289,84 +297,122 @@ public class RealtimeStepDefs {
     }
 
     @When("^I send the mxMessages with numbers in batches file \"(.*)\"$")
-    public void iSendTheMxMessagesWithNumbersInBatchesFile(String numbers) {
-        // Steps to implement (HIGH LEVEL)
-        // Send messages in batches
-        // Save trxIds related to each message
-        // After all the batches are sent, generate a csv file with checks that hit against trxIds (all checks in one column)
-        // After that iterate over that csv file and check if expected checks are present in the alert (CSV)
-        // Save the CSV with all the results
-        String outputFileName = numbers + ".output"; // Define the output file name`
-        sendMessageInBatchesAndSaveTrxIds(numbers, outputFileName); // sending messages in batches from file with their numbers
-        appendChecksToCsvFile(outputFileName); // appending checks to the csv file
-        appendExpectedChecksToCsvFile(outputFileName); // appending expected checks to the csv file
-        validateCsvFileMx(outputFileName); // validating the csv file
-    }
+    public void iSendTheMxMessagesWithNumbersInBatchesFile(String numbersFile) {
+        // Each line of the file represents a file name containing an mxMessage. It will be an id for further use.
+        // Basically we want to have a list of rows containing: number (id), unique id, expected match, transaction id
+        // To improve performance we send messages in batches of 50
+        // We iterate until the list is over
+        final int BATCH_SIZE = 50;
+        final String MESSAGE_FILE_PATH = "testFiles/mxMessagesCheck/";
+        final String MESSAGE_FILE_EXTENSION = ".xml";
+        final String CSV_FILE_PATH = "msgGenerationTemplate.csv";
+        Logger logger = LogManager.getLogger();
 
-    private void sendMessageInBatchesAndSaveTrxIds(String arg0, String outputFileName) {
-        /**
-         * Open reader with numbers from file
-         * Iterate over the numbers
-         *  Each iteration sends a message with changed identi
-         *  and saves trxId to a newly created file (outputFileName)
-         *  Separator is ';'
-         *  First column is number, second column is trxId
-         */
-        iClearTheMessageQueue(System.getProperty("iso.output.queue.1")); // clearing the output queue before sending messages
-        // Read numbers from the file
-        String[] numbers = FileReaderSupport.read(arg0).split("\n");
-        int count = 0;
-        int countSq = 0;
-        for (String number : numbers) {
-            String trimmedNumber = number.trim();
-            mqHandler = new MqHandler(hostname, port, channel, queueManager, System.getProperty("iso.input.queue"), userId, userPwd);
-            if (!trimmedNumber.isEmpty()) {
-                // Prepare the message with the number
-                iPrepareAWlmTfMessageFromPath("testFiles/mxMessagesCheck/0001.xml".replace("0001", trimmedNumber));
-                message = message.replace("idplaceholder", trimmedNumber); // Assuming idplaceholder is the tag to be replaced with the number
-                // Send the message
+        // This will contain all the mxMessages. What's done in batches is taking transaction ids from the output queue
+        List<MxMessage> mxMessages = new ArrayList<>();
+        int counter = 0;
+        int totalCounter = 0;
+        try (BufferedReader reader = new BufferedReader(new FileReader(numbersFile))) {
+            String line;
+            MxMessage mxMessage;
+            String messageToSend;
+            String uniqueId;
+            mqHandler = new MqHandler(hostname, port, channel, queueManager, Config.getWlmImiCibInputIsoQueueName(),
+                    userId, userPwd);
+            CsvReader csvReader = new CsvReader();
+            ArrayList<MessageCsvRow> messageCsvRowArrayList = csvReader.read(CSV_FILE_PATH);
+            while ((line = reader.readLine()) != null) {
+                mxMessage = new MxMessage();
+                for (MessageCsvRow messageCsvRow : messageCsvRowArrayList) {
+                    if (messageCsvRow.id().strip().equalsIgnoreCase(line.strip())) {
+                        logger.info("Setting expected match for message id {}: {}", line.strip(),
+                                messageCsvRow.checkName());
+                        mxMessage.setExpectedMatch(messageCsvRow.checkName());
+                        break;
+                    }
+                }
+                mxMessage.setFilePath(MESSAGE_FILE_PATH + line.strip() + MESSAGE_FILE_EXTENSION);
+                messageToSend = FileReaderSupport.read(mxMessage.getFilePath());
+                messageToSend = messageEnvelope.replace("QWERTY", messageToSend);
+                uniqueId = "id" + System.currentTimeMillis();
+                messageToSend = messageToSend.replace("idplaceholder", uniqueId);
+                mxMessage.setUniqueId(uniqueId);
+                mxMessages.add(mxMessage);
                 try {
-                    mqHandler.send(message);
-                    count++;
+                    mqHandler.send(messageToSend);
                 } catch (JMSException e) {
                     throw new RuntimeException(e);
                 }
-                if (count < 100) {
-                    continue;
+
+                if (counter == BATCH_SIZE - 1) {
+                    logger.info("Sent batch of {} messages, total sent: {}", BATCH_SIZE, totalCounter + 1);
+                    MqHandler batchMqHandler = new MqHandler(hostname, port, channel, queueManager,
+                            Config.getWlmImiCibOutputOneIsoQueueName(), userId, userPwd);
+                    Map<String, String> idsAndTrxIds = batchMqHandler.getMessagesIdsAndTrxIds();
+                    // Iterate through batch information and set transaction ids to mxMessages
+                    for (Map.Entry<String, String> entry : idsAndTrxIds.entrySet()) {
+                        logger.info("Processing response uniqueId: {}, trxId: {}", entry.getKey(), entry.getValue());
+                        
+                        String respUniqueId = entry.getKey();
+                        String respTrxId = entry.getValue();
+                        // Find the mxMessage with the same unique id
+                        for (MxMessage msg : mxMessages) {
+                            if (msg.getUniqueId().equals(respUniqueId)) {
+                                msg.setTransactionId(respTrxId);
+                                break;
+                            }
+                        }
+                    }
                 }
-                // If 100 messages are sent, wait for the responses
-                try {
-                    Thread.sleep(500); // Wait for 5 seconds before sending the next batch
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-                count = 0; // Reset the count after sending a batch
-                countSq++;
-                if (countSq == 2) {
-                    break;
-                }
-                // Save the trxId to the output file
-                MqHandler mqHandlerOutgoing = new MqHandler(hostname, port, channel, queueManager, System.getProperty("iso.output.queue.1"), userId, userPwd);
-                Map<String, String> trxIds = mqHandlerOutgoing.getMessagesIdsAndTrxIds();
-                for (Map.Entry<String, String> entry : trxIds.entrySet()) {
-                    String trxId = entry.getValue();
-                    String numberToSave = entry.getKey();
-                    // Append the number and trxId to the output file
-                    FileWriterSupport.appendToFile(outputFileName, numberToSave + ";" + trxId + "\n");
-                }
+                totalCounter += 1;
+                counter = (counter + 1) % BATCH_SIZE;
             }
+            // DUMP TO CSV FILE
+            boolean matchFound;
+            boolean anyFails = false;
+            try (BufferedWriter writer = Files.newBufferedWriter(Paths.get("mxMessagesWithTrxIds.csv"))) {
+                // Helper function for CSV escaping, defined as a lambda
+                java.util.function.Function<String, String> csvEscape = s -> {
+                    if (s == null) return "";
+                    if (s.contains(",") || s.contains("\"") || s.contains("\n")) {
+                        s = s.replace("\"", "\"\"");
+                        return "\"" + s + "\"";
+                    }
+                    return s;
+                };
+
+                writer.write("FilePath,UniqueId,TransactionId,ExpectedMatch,MatchFound");
+                writer.newLine();
+                for (MxMessage msg : mxMessages) {
+                    matchFound = DatabaseDataHandler.initDatabaseDataHandler()
+                            .isMatchFoundForTransactionIdAndCheckName(msg.getTransactionId(), msg.getExpectedMatch());
+                    if (!matchFound) {
+                        String errorMessage = "No match found for message file: %s, uniqueId: %s, transactionId: %s, expectedMatch: %s"
+                                .formatted(msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(), msg.getExpectedMatch());
+                        logger.error(errorMessage);
+                        anyFails = true;
+                    } else {
+                        logger.info("Match found for message file: {}, uniqueId: {}, transactionId: {}, expectedMatch: {}",
+                                msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(), msg.getExpectedMatch());
+                    }
+                    line = String.join(",",
+                            csvEscape.apply(msg.getFilePath()),
+                            csvEscape.apply(msg.getUniqueId()),
+                            csvEscape.apply(msg.getTransactionId()),
+                            csvEscape.apply(msg.getExpectedMatch()),
+                            csvEscape.apply(String.valueOf(matchFound))
+                    );
+                    writer.write(line);
+                    writer.newLine();
+                }
+                if (anyFails) {
+                    throw new AssertionError("Some messages did not find expected matches. Check logs for details.");
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-    }
-
-    private void appendChecksToCsvFile(String outputFileName) {
-        // Implementation for appending checks to the CSV file
-    }
-
-    private void appendExpectedChecksToCsvFile(String outputFileName) {
-        // Implementation for appending expected checks to the CSV file
-    }
-
-    private void validateCsvFileMx(String outputFileName) {
-        // Implementation for validating the CSV file
     }
 }

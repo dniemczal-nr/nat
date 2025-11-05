@@ -379,4 +379,28 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("reason_group");
     }
+
+    public boolean isMatchFoundForTransactionIdAndCheckName(String transactionId, String expectedMatch) {
+        if (transactionId == null || transactionId.isEmpty()) {
+            return false;
+        }
+        String query = """
+                SELECT count(1) FROM
+                alert_reasons
+                WHERE DATASOURCE_RECORD_ID
+                IN (SELECT at_id
+                FROM TRANSACTION_WORKLIST tw
+                WHERE
+                tw.AT_TRANSACTION_GROUP_ID ='%s')
+                AND reason_group = '%s'
+                """.formatted(transactionId, expectedMatch);
+        try {
+            netRevealDatabase.setConnection();
+            netRevealDatabase.loadQueryResultSet(query);
+            return Integer.parseInt(
+                    netRevealDatabase.getSingleColumnValuesFromResultSet("count(1)").get(0)) > 0;
+        } finally {
+            netRevealDatabase.closeConnection();
+        }
+    }
 }

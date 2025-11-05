@@ -277,6 +277,18 @@ public class Config {
         return getProperty(sWlmImiCibInputQueueName);
     }
 
+    public static String getWlmImiCibInputIsoQueueName() {
+        return getProperty(sWlmImiCibInputIsoQueueName);
+    }
+
+    public static String getWlmImiCibOutputOneIsoQueueName() {
+        return getProperty(sWlmImiCibOutputOneIsoQueueName);
+    }
+
+    public static String getWlmImiCibOutputTwoIsoQueueName() {
+        return getProperty(sWlmImiCibOutputTwoIsoQueueName);
+    }
+
     public static String getWlmHoInputQueueName() {
         return getProperty(sWlmHoInputQueueName);
     }
