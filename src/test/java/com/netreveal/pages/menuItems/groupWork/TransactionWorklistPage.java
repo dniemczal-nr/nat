@@ -326,20 +326,23 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 Pattern.DOTALL
         );
         Matcher matcher = pattern.matcher(xmlContent);
-        String latestTrxId = null;
+        List<String> trxIds = new ArrayList<>();
 
-        // Get the last (most recent) transaction ID
+        // Collect all transaction IDs
         while (matcher.find()) {
-            latestTrxId = matcher.group(1).trim();
+            String trxId = matcher.group(1).trim();
+            if (!trxId.isEmpty()) {
+                trxIds.add(trxId);
+            }
         }
 
-        if (latestTrxId == null) {
+        if (trxIds.isEmpty()) {
             throw new AssertionError("No trxId found in response file.");
         }
 
-        // Store only the latest transaction ID
-        scenarioDataContainer.putValue("currentTransactionId", latestTrxId);
-        System.out.println("Latest Transaction ID remembered: " + latestTrxId);
+        // Store all transaction IDs as comma-separated string
+        scenarioDataContainer.putValue("transactionIds", String.join(",", trxIds));
+        System.out.println("All Transaction IDs remembered: " + trxIds);
     }
 
     public void insertTransactionIdByIndexIntoMessageId(int index) {

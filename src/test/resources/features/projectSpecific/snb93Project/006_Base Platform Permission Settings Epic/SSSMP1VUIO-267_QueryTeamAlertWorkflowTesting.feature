@@ -6,6 +6,7 @@
 @SSSMP1VUIO-267
 @snb_apps_93_1.9.0
 @snb_apps_93_006
+@mxmessage_testdata
 
 Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
 

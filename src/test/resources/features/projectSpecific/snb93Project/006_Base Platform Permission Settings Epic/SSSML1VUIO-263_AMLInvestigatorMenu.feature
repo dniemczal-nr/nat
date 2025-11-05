@@ -6,6 +6,7 @@
 @SSSMP1VUIO-263
 @snb_apps_93_1.3.0
 @snb_apps_93_006
+@mxmessage_testdata
 
 Feature: SSSMP1VUIO-263-AML Investigator Menu permissions
 

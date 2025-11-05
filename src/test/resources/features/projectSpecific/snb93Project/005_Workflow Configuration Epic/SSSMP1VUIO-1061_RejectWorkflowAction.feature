@@ -5,7 +5,6 @@
  @snb_apps_93_1.8.0
  @SSSMP1VUIO-1061
  @snb_apps_93_005
- @POLIGON
 
  Feature: SSSMP1VUIO-1061 New action Reject: From Reject Requested to Rejected
 

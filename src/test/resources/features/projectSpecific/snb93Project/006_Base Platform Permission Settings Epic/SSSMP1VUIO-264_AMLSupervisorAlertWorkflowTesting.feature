@@ -6,6 +6,7 @@
 @SSSMP1VUIO-264Workflow
 @snb_apps_93_2.01.0
 @snb_apps_93_006
+@mxmessage_testdata
 
 Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
 

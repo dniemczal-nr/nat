@@ -186,6 +186,47 @@ public class SoapApiStepDefs {
         System.out.println("DEBUG: All remembered transaction IDs so far: " + allTrxIds);
     }
 
+    @When("I send messages via SOAP API from files and return with {string}")
+    public void iSendMessagesViaSOAPApiFromFiles(String HitNoHit, io.cucumber.datatable.DataTable dataTable) throws Exception {
+        List<String> files = dataTable.asList();
+        SvnClient svnClient = new SvnClient();
+
+        for (String messagesFileName : files) {
+            String soapMessageContent = svnClient.getFileContentFromSvnRepository(
+                    Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim()
+            );
+            SOAPMessage soapMessage = createSOAPRequest(soapMessageContent);
+            addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
+            SOAPConnection soapConnection = null;
+            try {
+                soapConnection = SOAPConnectionFactory.newInstance().createConnection();
+                String url = Config.getSoapServerHost();
+                SOAPMessage soapResponse = soapConnection.call(soapMessage, url);
+                ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                soapResponse.writeTo(baos);
+                String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
+                System.out.println(message);
+
+                if (Objects.equals(HitNoHit, "HIT")) {
+                    assertThat(containsHit(message)).isTrue();
+                } else {
+                    assertThat(containsNoHit(message)).isTrue();
+                }
+            } catch (Exception e) {
+                System.err.println("Error occurred: " + e.getMessage());
+                e.printStackTrace();
+            } finally {
+                if (soapConnection != null) {
+                    try {
+                        soapConnection.close();
+                    } catch (Exception ex) {
+                        ex.printStackTrace();
+                    }
+                }
+            }
+        }
+    }
+
     private List<String> extractTrxIdsFromPipeDelimited(String message) {
         List<String> ids = new ArrayList<>();
         // Extract inner text of <ns5:return>...</ns5:return>
