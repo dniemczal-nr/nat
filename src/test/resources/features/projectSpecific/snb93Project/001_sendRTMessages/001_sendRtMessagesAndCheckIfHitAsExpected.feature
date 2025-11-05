@@ -6,7 +6,6 @@
 @snb_apps_93_1.2.0
 @001_send_test_messages
 @snb_apps_93_001
-@mxmessage_testdata
 
 Feature: 001 Send test messages from test-message.xml and check if HIT as expected
 
