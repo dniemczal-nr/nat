@@ -12,11 +12,11 @@ Feature: SSSMP1VUIO-1565 verify SWIFT MT for MT5 series
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Prepare test message for MessageType_564 Alert
+  Scenario: Prepare test message for MessageType_103 Alert
     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1565_MessageType_564_SOAP.xml |
+      | SSSMP1VUIO-1561_MessageType_103_SOAP.xml |
 
-  Scenario Outline: SSSMP1VUIO-1565 MessageType_564 Alert (status from New-to-Reject)
+  Scenario Outline: SSSMP1VUIO-1561 MessageType_103 Alert (status from New-to-Reject)
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
