@@ -2,7 +2,7 @@
 
 @Background
 @mxmessage_sanity
-@mxmessage_sanity2
+@mxmessage_testdata
 
 Feature: 00 Sanity - 10 - Verification of MX message processing in real-time
 
