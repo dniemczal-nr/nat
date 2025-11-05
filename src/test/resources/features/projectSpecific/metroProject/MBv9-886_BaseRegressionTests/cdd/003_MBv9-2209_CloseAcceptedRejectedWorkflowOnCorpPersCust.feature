@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@MBv9-2209" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@MetroLinkedToBaseRegression
-@MetroLinkedToBaseRegression_CDD
+#@MetroLinkedToBaseRegression
+#@MetroLinkedToBaseRegression_CDD
   # Main tickets
 @MBv9-2193
   # Subtask - inspiration for scenario

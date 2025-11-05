@@ -1595,6 +1595,81 @@ public class DatabaseDataHandler {
                 + "where ready_to_output='Y'");
     }
 
+    //DPA
+    public void updateWwLatestActionTimestampForClosedAlert(int year) {
+        String query = String.format("UPDATE ALERT_HEADER SET ww_latest_action_timestamp "
+                + "= make_timestamp(%d, EXTRACT(MONTH FROM ww_latest_action_timestamp)::int, "
+                + "EXTRACT(DAY FROM ww_latest_action_timestamp)::int, "
+                + "EXTRACT(HOUR FROM ww_latest_action_timestamp)::int, "
+                + "EXTRACT(MINUTE FROM ww_latest_action_timestamp)::int, "
+                + "EXTRACT(SECOND FROM ww_latest_action_timestamp)) WHERE alert_identifier = '%s'",
+                year, scenarioDataContainer.getValue("alertId"));
+        executeUpdateStatementAndCommit(query);
+    }
+
+    //DPA
+    public void updateLastUpdatedTimestampForDeletedAssociatedParty(int year) {
+        String query = String.format("UPDATE ASSOCIATED_NAMES SET last_updated_timestamp "
+                        + "= make_timestamp(%d, EXTRACT(MONTH FROM last_updated_timestamp)::int, "
+                        + "EXTRACT(DAY FROM last_updated_timestamp)::int, "
+                        + "EXTRACT(HOUR FROM last_updated_timestamp)::int, "
+                        + "EXTRACT(MINUTE FROM last_updated_timestamp)::int, "
+                        + "EXTRACT(SECOND FROM last_updated_timestamp)) WHERE associated_names = '%s'"
+                        + "and deleted_flag = 'Y'", year, scenarioDataContainer.getValue("associatedPartyName"));
+        executeUpdateStatementAndCommit(query);
+    }
+
+    //DPA
+    public void updateClosedTimestampForClosedCase(int year) {
+        String query = String.format("UPDATE CASES SET closed_timestamp "
+                + "= make_timestamp(%d, EXTRACT(MONTH FROM closed_timestamp)::int, "
+                + "EXTRACT(DAY FROM closed_timestamp)::int, "
+                + "EXTRACT(HOUR FROM closed_timestamp)::int, "
+                + "EXTRACT(MINUTE FROM closed_timestamp)::int, "
+                + "EXTRACT(SECOND FROM closed_timestamp)) WHERE case_identifier = '%s'",
+                year, scenarioDataContainer.getValue("caseId"));
+        executeUpdateStatementAndCommit(query);
+    }
+
+    //DPA
+    public void updateLatestActionTimestampForDeletedNotification(int year) {
+        String queryFromNotificationTable = String.format("SELECT ID FROM NOTIFICATION WHERE DESCRIPTION = '%s'",
+                scenarioDataContainer.getValue("firstNotificationText"));
+        String query = String.format("UPDATE WORKFLOW_WORKITEM SET latest_action_timestamp "
+                        + "= make_timestamp(%d, EXTRACT(MONTH FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(DAY FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(HOUR FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(MINUTE FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(SECOND FROM latest_action_timestamp)) WHERE entity_key = '%s'",
+                year, executeSelectStatementAndGetSpecificColumnFirstValue(queryFromNotificationTable, "ID"));
+        executeUpdateStatementAndCommit(query);
+    }
+
+    public void updateLatestActionTimestampForDeletedTask(int year) {
+        String queryFromNotificationTable = String.format("SELECT ID FROM TASK WHERE DESCRIPTION = '%s'",
+                scenarioDataContainer.getValue("taskDescription"));
+        String query = String.format("UPDATE WORKFLOW_WORKITEM SET latest_action_timestamp "
+                        + "= make_timestamp(%d, EXTRACT(MONTH FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(DAY FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(HOUR FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(MINUTE FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(SECOND FROM latest_action_timestamp)) WHERE entity_key = '%s'",
+                year, executeSelectStatementAndGetSpecificColumnFirstValue(queryFromNotificationTable, "ID"));
+        executeUpdateStatementAndCommit(query);
+    }
+
+    //DPA
+    public void updateClosedTimestampForClosedMinorGroup(int year) {
+        String query = String.format("UPDATE MINORGROUP SET closed_timestamp "
+                        + "= make_timestamp(%d, EXTRACT(MONTH FROM closed_timestamp)::int, "
+                        + "EXTRACT(DAY FROM closed_timestamp)::int, "
+                        + "EXTRACT(HOUR FROM closed_timestamp)::int, "
+                        + "EXTRACT(MINUTE FROM closed_timestamp)::int, "
+                        + "EXTRACT(SECOND FROM closed_timestamp)) WHERE minorgroup_name = '%s'",
+                year, scenarioDataContainer.getValue("minorGroupName"));
+        executeUpdateStatementAndCommit(query);
+    }
+
     public HashSet<Orgunit> getOrgunits() {
         return orgunits;
     }

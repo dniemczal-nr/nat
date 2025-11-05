@@ -67,6 +67,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
                     .header("Authorization", "Bearer " + getToken(xmlMessage))
                     .body(xmlMessage)
                     .post();
+            System.out.println(response.getBody().asString());
             return response.getBody().asString();
         } catch (Exception e) {
             e.printStackTrace();

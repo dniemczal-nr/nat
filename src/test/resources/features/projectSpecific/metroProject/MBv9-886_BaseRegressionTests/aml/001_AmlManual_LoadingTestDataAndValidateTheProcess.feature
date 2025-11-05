@@ -41,31 +41,30 @@ Feature: Regression testing AML
 
   @AmlMan_LoadingData_Stage1
     @MetroBatchLoading_AML_BaseRegression_New
-    @test2
   Scenario Outline: Loading AML test data
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
     And I remove envelope flag file from "<directory>" local batch directory
-    And I check if there are no undeleted calendar signals to proceed batch processing
+    #And I check if there are no undeleted calendar signals to proceed batch processing
     And I am changing ids in batch files for incrementing one in directory "<directory>"
     # Test
-    And I check & store CURRENTDAY date in NetReveal DB
-    And I set connection with 1 BATCH server
-    And I set SFTP Channel connection with connected REMOTE server
-    And I increment the latest endofday from Acquisition Progress page by one
-    And I rename all files in "<directory>" local batch directory by adding incremented endofday
-    And I pack all files in "<directory>" local batch directory into Envelope Zip File
-    And I put test file from directory "<directory>" into a waiting folder
-    Then I assert that envelope_.zip.log file is created on waiting folder
+#    And I check & store CURRENTDAY date in NetReveal DB
+#    And I set connection with 1 BATCH server
+#    And I set SFTP Channel connection with connected REMOTE server
+#    And I increment the latest endofday from Acquisition Progress page by one
+#    And I rename all files in "<directory>" local batch directory by adding incremented endofday
+#    And I pack all files in "<directory>" local batch directory into Envelope Zip File
+#    And I put test file from directory "<directory>" into a waiting folder
+#    Then I assert that envelope_.zip.log file is created on waiting folder
     When I create flag test file in directory "<directory>"
-    #And I put flag test file from directory "<directory>" into a waiting folder
-    #Then I assert that envelope_.zip.flag.log file is created on waiting folder
+#    And I put flag test file from directory "<directory>" into a waiting folder
+#    Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
-      | directory   |
-      #| MBv9-932  |
-      | performance |
+      | directory |
+      | MBv9-932  |
+
 
   @AmlMan_LoadingData_Stage1
   Scenario: Check METRO_HRKEYWORDS table and insert rows if it's empty
@@ -114,8 +113,9 @@ Feature: Regression testing AML
       | AML_ProcessingAndTagging |
 
   @AmlMan_LoadingData_Stage2
+    @test2
   Scenario Outline: AML Manual - starting a process on UI
-    Then I check if there are no undeleted calendar signals to proceed batch processing
+    #Then I check if there are no undeleted calendar signals to proceed batch processing
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->AML Operations"

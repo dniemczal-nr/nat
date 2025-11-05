@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@01_AmlCreateCaseDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Dpa_cases
+@Dpa_creation
 @01_AmlCreateCaseDpa
 
 Feature: AML - Permissions - 01 - Case - Create Case
@@ -24,6 +25,9 @@ Feature: AML - Permissions - 01 - Case - Create Case
 
     Examples:
       | user  |
+      # Positive - Case linked to customer, date < 10 years
       | admin |
+      # Positive - Case not linked, date > 10 years
       | admin |
+      # Negative - Case not linked, date < 10 years
       | admin |

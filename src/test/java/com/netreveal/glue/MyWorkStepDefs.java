@@ -554,6 +554,12 @@ public class MyWorkStepDefs {
         inboxPage.getFirstAvailableNotificationText();
     }
 
+    @When("I click delete button without trash icon on Inbox Notification Page")
+    public void iClickDeleteButtonWithoutTrashIconOnInboxNotificationPage() {
+        inboxPage = InboxPage.initInboxPage();
+        inboxPage.clickDeleteButtonWithoutTrashIcon();
+    }
+
     @Then("^I assert that Notification can be read on Inbox Notification Page$")
     public void iAssertThatNotificationCanBeReadOnInboxNotificationPage() {
         inboxPage = InboxPage.initInboxPage();

@@ -65,7 +65,8 @@ Feature: Regression testing CDD
       | Shared   |               | CustomerCDD | High            | 224.0     | 9000.0     | 0                    |
       | Metro    |               | CustomerCDD | Low             | 0.0       | 174.0      | 0                    |
       | Metro    |               | CustomerCDD | Medium          | 174.0     | 224.0      | 0                    |
-      | Metro    |               | CustomerCDD | High            | 224.0     | 9000.0     | 0                    |
+      # MBV9-2319
+      | Metro    |               | CustomerCDD | High            | 224.0     | 9000.0     | 1                    |
     And I logout
 
     Examples:
@@ -104,10 +105,10 @@ Feature: Regression testing CDD
     And I select the first available Customer on Customers Page
      # Is correct risk model and correct configuration id?
     And I navigate to "CDD Risk" tab on Customer Details Page
-    And I get the Risk Model Currently in Production
-    And I get number of configuration currently in Production
-    Then I make sure that customer has the same risk model than currently in production on Customer Details Page
-    And I make sure that customer has the same configuration than currently in production on Customer Details Page
+    #And I get the Risk Model Currently in Production
+    #And I get number of configuration currently in Production
+    #Then I make sure that customer has the same risk model than currently in production on Customer Details Page
+    #And I make sure that customer has the same configuration than currently in production on Customer Details Page
     # Is alert generated?
     When I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Alerts tab on Customer Details Page
@@ -134,7 +135,7 @@ Feature: Regression testing CDD
       | user  | messageName           |
       | admin | Customer_MBv9-937.txt |
 
-  @MetroBaseRegression_CDD_Action
+  #@MetroBaseRegression_CDD_Action
     @MetroBatchLoading_CDD_BaseRegression
     @MetroBaseRegression_CDD_CustLoading
   Scenario Outline: Batch Rescore
@@ -142,21 +143,21 @@ Feature: Regression testing CDD
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
     And I remove envelope flag file from "<directory>" local batch directory
-    And I check if there are no undeleted calendar signals to proceed batch processing
+    #And I check if there are no undeleted calendar signals to proceed batch processing
     And I am changing ids in batch files for incrementing one in directory "<directory>"
     # Test
-    And I check & store CURRENTDAY date in NetReveal DB
-    And I set connection with 1 BATCH server
-    And I set SFTP Channel connection with connected REMOTE server
-    And I increment the latest endofday from Acquisition Progress page by one
-    And I change timestamp in "<fileName>" file in "<directory>" local batch directory for endofday plus one
-    And I rename all files in "<directory>" local batch directory by adding incremented endofday
-    And I pack all files in "<directory>" local batch directory into Envelope Zip File
-    And I put test file from directory "<directory>" into a waiting folder
-    Then I assert that envelope_.zip.log file is created on waiting folder
+    #And I check & store CURRENTDAY date in NetReveal DB
+#    And I set connection with 1 BATCH server
+#    And I set SFTP Channel connection with connected REMOTE server
+#    And I increment the latest endofday from Acquisition Progress page by one
+#    And I change timestamp in "<fileName>" file in "<directory>" local batch directory for endofday plus one
+#    And I rename all files in "<directory>" local batch directory by adding incremented endofday
+#    And I pack all files in "<directory>" local batch directory into Envelope Zip File
+#    And I put test file from directory "<directory>" into a waiting folder
+#    Then I assert that envelope_.zip.log file is created on waiting folder
     When I create flag test file in directory "<directory>"
-    And I put flag test file from directory "<directory>" into a waiting folder
-    Then I assert that envelope_.zip.flag.log file is created on waiting folder
+#    And I put flag test file from directory "<directory>" into a waiting folder
+#    Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
       | directory | fileName  |

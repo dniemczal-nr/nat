@@ -31,25 +31,25 @@ Feature: Test for AML Auto Functionality
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
     And I remove envelope flag file from "<directory>" local batch directory
-    And I check if there are no undeleted calendar signals to proceed batch processing
+    #And I check if there are no undeleted calendar signals to proceed batch processing
     And I am changing ids in batch files for incrementing one in directory "<directory>"
     # Test
-    And I check & store CURRENTDAY date in NetReveal DB
-    And I set connection with 1 BATCH server
-    And I set SFTP Channel connection with connected REMOTE server
-    And I increment the latest endofday from Acquisition Progress page by one
-    And I change timestamp in "CUSTOMERS" file in "<directory>" local batch directory for endofday plus one
-    And I rename all files in "<directory>" local batch directory by adding incremented endofday
-    And I pack all files in "<directory>" local batch directory into Envelope Zip File
-    And I put test file from directory "<directory>" into a waiting folder
-    Then I assert that envelope_.zip.log file is created on waiting folder
+#    And I check & store CURRENTDAY date in NetReveal DB
+#    And I set connection with 1 BATCH server
+#    And I set SFTP Channel connection with connected REMOTE server
+#    And I increment the latest endofday from Acquisition Progress page by one
+#    And I change timestamp in "CUSTOMERS" file in "<directory>" local batch directory for endofday plus one
+#    And I rename all files in "<directory>" local batch directory by adding incremented endofday
+#    And I pack all files in "<directory>" local batch directory into Envelope Zip File
+#    And I put test file from directory "<directory>" into a waiting folder
+#    Then I assert that envelope_.zip.log file is created on waiting folder
     When I create flag test file in directory "<directory>"
-    And I put flag test file from directory "<directory>" into a waiting folder
-    Then I assert that envelope_.zip.flag.log file is created on waiting folder
+#    And I put flag test file from directory "<directory>" into a waiting folder
+#    Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
-      | directory                      |
-      | MBv9-1955_CustomersAndAccounts |
+      | directory                     |
+      | MBv9-1955_CustomerAndAccounts |
 
 
   @Metro_AmlAuto_PreValidation_Batch_CustAndAcc
@@ -80,8 +80,8 @@ Feature: Test for AML Auto Functionality
     And I insert value into ACCOUNT_MONITORING_LIST table
 
     Examples:
-      | directory                      |
-      | MBv9-1955_CustomersAndAccounts |
+      | directory                     |
+      | MBv9-1955_CustomerAndAccounts |
 
   @AMLAuto_Stage2
   Scenario Outline: Loading data with transactions

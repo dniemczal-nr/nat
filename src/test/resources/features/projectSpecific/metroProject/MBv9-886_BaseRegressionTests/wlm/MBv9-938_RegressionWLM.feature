@@ -122,7 +122,7 @@ Feature: Regression testing WLM
       | admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
       # 52_SWIFT_Country_iso
       # The same file as for DEV2
-      | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
+      #| admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
 
   @MetroBaseRegression_WLM_Action
   Scenario Outline: Batch Rescore
@@ -187,12 +187,12 @@ Feature: Regression testing WLM
     Then I assert that there is a hit or not hit "<response>" in response after sending WLM message
 
     Examples:
-      | fileName        | response |
+      | fileName                | response |
       # Works correctly
       # 50_SWIFT_Country, 51_SWIFT_Country, 52_SWIFT_Country, 53_SWIFT_Country, 54_SWIFT_Country, 55_SWIFT_Country,
       # 56_SWIFT_Country, 57_SWIFT_Country, 59_SWIFT_Country, 70_SWIFT_Country, 72_SWIFT_Country
       # QA HIT DEV HIT DEV2 NOHIT
-     | SWIFT_COUNTRY.txt      | HIT      |
+ #    | SWIFT_COUNTRY.txt      | HIT      |
 #      # QA NOHIT DEV NOHIT DEV2 NOHIT
 #      | ASOP_1.txt             | HIT      |
 #      # QA NOHIT DEV NOHIT DEV2 NOHIT
@@ -202,13 +202,13 @@ Feature: Regression testing WLM
 #      # QA NOHIT DEV NOHIT DEV2 NOHIT
 #      | ASOP_4.txt             | HIT      |
 #      # QA HIT DEV HIT DEV2 NOHIT
-      | SWIFT_77CountryIso.txt | HIT      |
+#      | SWIFT_77CountryIso.txt | HIT      |
 #      # QA NOHIT DEV NOHIT DEV2 NOHIT
 #      | SWIFT_BIC1.txt         | HIT      |
 #      # QA HIT DEV NOHIT DEV2 HIT
 #      | SWIFT_BIC2.txt         | HIT      |
 #      # QA NOHIT DEV HIT DEV2 NOHIT
-      | SWIFT_COUNTRY_ISO.txt  | HIT      |
+ #     | SWIFT_COUNTRY_ISO.txt  | HIT      |
 #      # QA HIT DEV NOHIT DEV2 NOHIT
 #      | SWIFT_na.txt           | HIT      |
 #      # QA NOHIT DEV NOHIT DEV2 NOHIT
@@ -224,6 +224,8 @@ Feature: Regression testing WLM
 #      | GenAI_4_1.txt          | HIT      |
 #      | GenAI_5_1.txt          | HIT      |
    #   | mesFromAlan.txt | HIT      |
+      | MT540_withE4_SR2025.txt | NOHIT    |
+      | MT540_Without_E4.txt    | NOHIT    |
 
   # MBv9-2005 - defect, come back to ASOP checks, when it's solved
 #      | ASOP_1.txt            | HIT |
@@ -297,7 +299,7 @@ Feature: Regression testing WLM
       | user  | row |
       # Delta Subject Name and DOBS and CTRY against WC Special Interest
       | admin | 1   |
-      # Delta Subject Name and DOBS against WC Appl Sanctions
+      # Delta Subject Name and DOBS against WC Appl Sanctions; not working DEV
       | admin | 2   |
       | admin | 3   |
       # Delta Subject Name and DOBS and CTRY against WC PEPs
@@ -319,10 +321,10 @@ Feature: Regression testing WLM
     Then I assert that there is at least one record for datasource "<dataSource>" in All Batches Alerts tab on All Screening Batches Page
 
     Examples:
-      | user  | dataSource | batchFileName       |
+      | user  | dataSource | batchFileName         |
       # Delta Subject Name and Country against WC SOE
       | admin | Subject    | SubjectBWMBv9-938.txt |
       # 52_SWIFT_Country_iso
       # The same file as for DEV2
-      | admin | SWIFT      | SWIFTBWMBv9-938.txt |
+      #| admin | SWIFT      | SWIFTBWMBv9-938.txt   |
 

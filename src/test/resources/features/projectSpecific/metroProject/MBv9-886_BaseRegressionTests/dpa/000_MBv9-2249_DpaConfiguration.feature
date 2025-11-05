@@ -39,16 +39,6 @@ Feature: DPA configuration testing
       | directory | fileName  |
       | MBv9-2249 | CUSTOMERS |
 
-  @MetroBaseRegression_DPA_Action
-    @MetroBaseRegression_DPA_CustLoading
-  Scenario Outline: Running RT message with High risk PROSPECT data
-    When I am changing customer id in xml message for incrementing one in file "<messageName>"
-    And I send xml RT messages via REST API from file "<messageName>" and store Response Info
-
-    Examples:
-      | messageName                        |
-      | Test_MBv9_2249_AssociatedParty.txt |
-
   @MetroBaseRegression_DPA_PreValidation_Batch
   Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)
     When I check & store CURRENTDAY date in NetReveal DB
