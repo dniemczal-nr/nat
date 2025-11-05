@@ -1,22 +1,15 @@
 ID|NAME|DESCRIPTION
-1|Min3 Char847|
-2|Backslash_reg847|
-3|1word_reg847|
-4|N|
-5|CreditorAccount_reg847|
-6|CreditorAddress_reg847|
-7|CreditorName_reg847|
-8|DebtorName_reg847|
-9|Payer_docID847|
-10|Payer_docType847|
-11|creditor_LEI847|
-12|creditor_identification847|
-13|debtor_LEI847|
-14|debtor_identification847|
-15|payerAccount_reg847|
-16|payerAddress_reg847|
-17|payerIdentification_reg847|
-18|payer_dob847|
-19|payer_dob_country847|
-20|ultimatecreditor_LEI847|
-21|ultimatedebtor_LEI847|
+1|CreditorName_reg847|Creditor name has no value
+2|DebtorName_reg847|Debtor name has no value
+3|CreditorAccount_reg847|Creditor account has no value
+4|payerAccount_reg847|Payer account has no value
+5|creditor_LEI847|Creditor LEI code has no value
+6|debtor_LEI847|Debtor LEI code has no value
+7|ultimatecreditor_LEI847|Ultimate creditor LEI code has no value
+8|ultimatedebtor_LEI847|Ultimate debtor LEI code has no value
+9|creditor_identification847|Creditor identification has no value
+10|debtor_identification847|Debtor identification has no value
+11|847 regulation|Name, account or address field is normalized or address field has no value
+12|payerAddress_reg847|Payer address has no value
+13|CreditorAddress_reg847|Creditor address has no value
+14|Marcin \Nowak|Test value for exclusion tests

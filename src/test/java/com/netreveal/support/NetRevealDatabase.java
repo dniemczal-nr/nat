@@ -25,16 +25,6 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
     }
 
     public void executeSqlUpdateQuery(String[] a) {
-        //        try {
-        //            setConnection();
-        //            Statement statement = connection.createStatement();
-        //            for (int i = 0; i < a.length; i++) {
-        //                statement.executeUpdate(a[i]);
-        //            }
-        //            connection.close();
-        //        } catch (Exception e) {
-        //            ErrHandler.handleErr(e);
-        //        }
         Statement statement = null;
         try {
             setConnection();
@@ -92,6 +82,20 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
             e.printStackTrace();
         }
     }
+    
+    public void loadQueryResultSetOnExistingConnection(String query) {
+        try {
+            try {
+                resultSet.close();
+            } catch (NullPointerException ignored) {}
+            Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
+                    ResultSet.CONCUR_UPDATABLE);
+            statement.closeOnCompletion();
+            resultSet = statement.executeQuery(query);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
     public ArrayList<String> getSingleColumnValuesFromResultSet(String columnName) {
         ArrayList<String> resultList = new ArrayList<>();
@@ -123,5 +127,37 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
             setConnection();
         }
         return connection;
+    }
+
+    public String loadQueryAndGetColumn(String query, String s) {
+        Statement statement = null;
+        try {
+            statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
+                    ResultSet.CONCUR_UPDATABLE);
+            resultSet = statement.executeQuery(query);
+            ArrayList<String> resultList = new ArrayList<>();
+            if (resultSet.isAfterLast()) {
+                resultSet.beforeFirst();
+            }
+            while (resultSet.next()) {
+                resultList.add(resultSet.getString(s));
+            }
+            return resultList.get(0);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+        finally {
+            try {
+                if (resultSet != null && !resultSet.isClosed()) {
+                    resultSet.close();
+                }
+                if (statement != null && !statement.isClosed()) {
+                    statement.close();
+                }
+            } catch (SQLException e) {
+                ErrHandler.handleErr(e);
+            }
+        }
     }
 }

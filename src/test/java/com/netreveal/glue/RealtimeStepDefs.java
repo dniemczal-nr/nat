@@ -368,6 +368,26 @@ public class RealtimeStepDefs {
                 totalCounter += 1;
                 counter = (counter + 1) % BATCH_SIZE;
             }
+            if (counter != 0) {
+                logger.info("Sent batch of {} messages, total sent: {}", counter, totalCounter + 1);
+                MqHandler batchMqHandler = new MqHandler(hostname, port, channel, queueManager,
+                        Config.getWlmImiCibOutputOneIsoQueueName(), userId, userPwd);
+                Map<String, String> idsAndTrxIds = batchMqHandler.getMessagesIdsAndTrxIds();
+                // Iterate through batch information and set transaction ids to mxMessages
+                for (Map.Entry<String, String> entry : idsAndTrxIds.entrySet()) {
+                    logger.info("Processing response uniqueId: {}, trxId: {}", entry.getKey(), entry.getValue());
+
+                    String respUniqueId = entry.getKey();
+                    String respTrxId = entry.getValue();
+                    // Find the mxMessage with the same unique id
+                    for (MxMessage msg : mxMessages) {
+                        if (msg.getUniqueId().equals(respUniqueId)) {
+                            msg.setTransactionId(respTrxId);
+                            break;
+                        }
+                    }
+                }
+            }
             mqHandler.closeConnectionResources();
             // DUMP TO CSV FILE
             boolean matchFound;
@@ -385,9 +405,10 @@ public class RealtimeStepDefs {
 
                 writer.write("FilePath,UniqueId,TransactionId,ExpectedMatch,MatchFound");
                 writer.newLine();
+                DatabaseDataHandler dbHandler = DatabaseDataHandler.initDatabaseDataHandler();
+                dbHandler.connectionResourcesAllocation();
                 for (MxMessage msg : mxMessages) {
-                    matchFound = DatabaseDataHandler.initDatabaseDataHandler()
-                            .isMatchFoundForTransactionIdAndCheckName(msg.getTransactionId(), msg.getExpectedMatch());
+                    matchFound = dbHandler.isMatchFoundNoRsrcReallocation(msg.getTransactionId(), msg.getExpectedMatch());
                     if (!matchFound) {
                         String errorMessage = "No match found for message file: %s, uniqueId: %s, transactionId: %s, expectedMatch: %s"
                                 .formatted(msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(), msg.getExpectedMatch());
@@ -407,6 +428,7 @@ public class RealtimeStepDefs {
                     writer.write(line);
                     writer.newLine();
                 }
+                dbHandler.closeConnectionResources();
                 if (anyFails) {
                     throw new AssertionError("Some messages did not find expected matches. Check logs for details.");
                 }

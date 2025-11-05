@@ -74,7 +74,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         String withs = "";
         withs = phantomAlert.getActionNotInAuditLog() != null ?
                 new StringBuilder().append(withs).append(", ").append("alerts_with_action_in_audit_log as(\n").append("        select ah.alert_key from alert_header "
-                                                                                                                                                                      + "ah\n").append("        join workflow_action_log wal on wal").append(".entity_key = ah.alert_key\n").append("        join workflow_actions wa on wa.id = wal").append(".workflow_action_id\n").append("        where ww_domain_code = 'WLM_PEP'\n").append("        and wal.entity_name").append(" = 'WL Alert'\n").append("        and wa.name like '%ZIC%").append(phantomAlert.getActionNotInAuditLog()).append("%'\n").append("        )\n").toString() : withs;
+                                                                                                                      + "ah\n").append("        join workflow_action_log wal on wal").append(".entity_key = ah.alert_key\n").append("        join workflow_actions wa on wa.id = wal").append(".workflow_action_id\n").append("        where ww_domain_code = 'WLM_PEP'\n").append("        and wal.entity_name").append(" = 'WL Alert'\n").append("        and wa.name like '%ZIC%").append(phantomAlert.getActionNotInAuditLog()).append("%'\n").append("        )\n").toString() : withs;
 
         String joins = "";
         joins = phantomAlert.getActionInAuditLog() != null ? joins + "join workflow_action_log wal on wal.entity_key "
@@ -190,12 +190,12 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         String result = "0";
         ResultSet rs = null;
         Statement stmt = null;
-        
+
         try {
             netRevealDatabase.setConnection();
             stmt = netRevealDatabase.getConnection().createStatement();
             rs = stmt.executeQuery(query);
-            
+
             if (rs.next()) {
                 result = rs.getString(col);
                 if (result == null) {
@@ -217,7 +217,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 logger.error("Error closing database resources: {}", e.getMessage());
             }
         }
-        
+
         return result;
     }
 
@@ -232,19 +232,19 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
      */
     public int getCompletedFullScreeningBatches() {
         String query = """
-            SELECT COUNT(1) as batch_count
-            FROM BATCH_INFO
-            WHERE BUSINESS_AREA_NAME = 'Subjects Full Screening'
-            AND TO_CHAR(START_TIME, 'YYYYMMDD') = TO_CHAR(CURRENT_DATE, 'YYYYMMDD')
-            AND START_TIME > (
-                SELECT max(IMPORT_COMPLETED_TIMESTAMP)
-                FROM LIST_DEFINITION
-                WHERE LIST_DEFINITION_NAME = 'WORLDCHECK'
-                AND IMPORT_STATE = -5
-                AND IS_DELETED = 0)
-            AND END_TIME IS NOT NULL
-            AND BATCH_STATE = -5""";
-            
+                SELECT COUNT(1) as batch_count
+                FROM BATCH_INFO
+                WHERE BUSINESS_AREA_NAME = 'Subjects Full Screening'
+                AND TO_CHAR(START_TIME, 'YYYYMMDD') = TO_CHAR(CURRENT_DATE, 'YYYYMMDD')
+                AND START_TIME > (
+                    SELECT max(IMPORT_COMPLETED_TIMESTAMP)
+                    FROM LIST_DEFINITION
+                    WHERE LIST_DEFINITION_NAME = 'WORLDCHECK'
+                    AND IMPORT_STATE = -5
+                    AND IS_DELETED = 0)
+                AND END_TIME IS NOT NULL
+                AND BATCH_STATE = -5""";
+
         return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, "batch_count"));
     }
 
@@ -284,7 +284,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 and import_start_timestamp > current_timestamp - 0.15
                 and import_completed_timestamp > import_start_timestamp
                 """.formatted(listName);
-        boolean isImportedLately = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported, 
+        boolean isImportedLately = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported,
                 "IS_IMPORTED"));
         logger.info("is imported lately: " + isImportedLately);
         return isImportedLately;
@@ -335,7 +335,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         }
         return orgunits;
     }
-    
+
     public ArrayList<String> getAlertIdentifierForResponseTxnId(String transactionId) throws InterruptedException {
         String query = """
                 select alert_identifier from alert_header
@@ -347,7 +347,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 ))
                 """.formatted(transactionId);
         ArrayList<String> results = new ArrayList<>();
-        
+
         for (int i = 0; i < 50; i++) {
             try {
                 netRevealDatabase.setConnection();
@@ -402,5 +402,33 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         } finally {
             netRevealDatabase.closeConnection();
         }
+    }
+
+    public void connectionResourcesAllocation() {
+        netRevealDatabase.setConnection();
+    }
+
+    public boolean isMatchFoundNoRsrcReallocation(String transactionId, String expectedMatch) {
+        if (transactionId == null || transactionId.isEmpty()) {
+            return false;
+        }
+        String query = """
+                SELECT count(1) FROM
+                alert_reasons
+                WHERE DATASOURCE_RECORD_ID
+                IN (SELECT at_id
+                FROM TRANSACTION_WORKLIST tw
+                WHERE
+                tw.AT_TRANSACTION_GROUP_ID ='%s')
+                AND reason_group = '%s'
+                """.formatted(transactionId, expectedMatch);
+        return Integer.parseInt(netRevealDatabase.loadQueryAndGetColumn(query, "count(1)")) > 0;
+//        netRevealDatabase.loadQueryResultSetOnExistingConnection(query);
+//        return Integer.parseInt(
+//                netRevealDatabase.getSingleColumnValuesFromResultSet("count(1)").get(0)) > 0;
+    }
+
+    public void closeConnectionResources() {
+        netRevealDatabase.closeConnection();
     }
 }

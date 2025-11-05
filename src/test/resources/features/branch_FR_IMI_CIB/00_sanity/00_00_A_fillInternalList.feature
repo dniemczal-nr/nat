@@ -60,7 +60,7 @@ Feature: 00 A WLM Import Internal lists
       | Town EU IntesaSanpaolo.txt                            | Town EU Intesasanpaolo@default                            |
       | Town Ofac Intesasanpaolo.txt                          | Town OFAC Intesasanpaolo@default                          |
       | White List.txt                                        | White List@default                                        |
-      | White List.txt                                        | White List Madrid@default                                 |
+      | White List Madrid.txt                                 | White List Madrid@default                                 |
       | dowjones.txt                                          | DowJones_NR@default                                       |
       # | NBU National Bank Ukraine.txt                         | NBU National Bank Ukraine@default                         |
       # | Stop descriptor Transnistria IntesaSanpolo.txt        | Stop descriptor Transnistria IntesaSanpaolo@default       |
