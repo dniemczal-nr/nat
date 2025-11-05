@@ -6,6 +6,7 @@
 @Permission-OOTB
 @snb_apps_93_1.3.0
 @snb_apps_93_002
+  @delegatemothafucka
 
 Feature:  Permissions - 179 - Tasks - Delegate
 
@@ -15,6 +16,7 @@ Feature:  Permissions - 179 - Tasks - Delegate
   Scenario Outline: Checking if user with permissions can delegate a Daily Task
     When I log into NetReveal as "<user>"
     And I am on Main Menu
+    And I wait here for: "1" seconds
     And I open menu item: "My Work->My Tasks->Daily View"
     And I create a new Daily Task if there is no Daily Task added on Daily Tasks Page
     And I access first Task by clicking Task description on Daily Tasks Page
