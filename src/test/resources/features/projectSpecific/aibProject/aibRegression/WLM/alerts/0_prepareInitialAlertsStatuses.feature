@@ -16,7 +16,7 @@ Feature: WLM - 0 - Alert - Prepare initial alerts statuses
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
       | Date From       | 22/08/2025 |
-      | Active/Inactive | <action>   |
+      | Active/Inactive | Active     |
       | Type/Sub-Type   | WLM        |
       | Status          | New        |
     And I select the first not locked alert on All Alerts Page

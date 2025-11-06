@@ -9,7 +9,10 @@ import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.*;
 import com.netreveal.support.pages.*;
 import com.util.*;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.*;
 
@@ -17,13 +20,16 @@ import static com.google.common.truth.Truth.*;
 
 public class AdministrationStepDefs {
 
+    protected final Logger logger = LogManager.getLogger(this);
     private GroupsPage groupsPage;
     private Utils utils = new Utils();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private MainMenuPage mainMenuPage;
-    private UsersPage usersPage;
+    private UsersPage usersPage = UsersPage.initUserPage();
+    private CreateUserPage createUserPage = CreateUserPage.initCreateUserPage();
     private ImportConfigurationPage importConfigurationPage;
     private JobSchedulesPage jobSchedulesPage;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("I search group {string} on Groups Page")
     public void iSearchGroupOnGroupPage(String expectedGroupName) {
@@ -147,6 +153,62 @@ public class AdministrationStepDefs {
             assertThat(actualDomain.domainName()).isEqualTo(expectedDomain.domainName());
         } else {
             assertThat(actualDomain).isEqualTo(expectedDomain);
+        }
+    }
+
+    @When("I find user login {string} on Users Page")
+    public void iFindUserLoginOnUsersPage(String userLogin) {
+        usersPage.searchUserByLogin(userLogin);
+    }
+
+    @Then("I check if user login {string} exists and remember this information on Users Page")
+    public void iFindUserByLoginOnUsersPage(String userLogin) {
+        usersPage.searchUserByLogin(userLogin);
+        String doesUserExist = String.valueOf(usersPage.doesUserExist(userLogin));
+        scenarioDataContainer.putValue("doesUserExist", doesUserExist);
+
+    }
+
+    @When("I click Create User if user login {string} does not exist on Users Page")
+    public void iCreateUserIfDoesNotExistForUserLoginOnUsersPage(String userLogin) {
+        if (scenarioDataContainer.getValue("doesUserExist").equals("false")) {
+            usersPage.clickCreateUser();
+        } else {
+            logger.info("User exists, step ignored");
+        }
+    }
+
+    @When("I am providing and submitting created user details if user does not exist on Create User Page:")
+    public void iAmProvidingAndSubmittingCreatedUserDetailsIfUserDoesNotExistOnCreateUserPage(DataTable dataTable) {
+        if (scenarioDataContainer.getValue("doesUserExist").equals("false")) {
+            List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+            CreateUserPage createUserPage = CreateUserPage.initCreateUserPage();
+            createUserPage.fillAllUserDetails(list);
+            createUserPage.clickSave();
+        } else {
+            logger.info("User exists, step ignored");
+        }
+    }
+
+    @When("I navigate to {string} tab if user does not exist on Edit User Page")
+    public void iNavigateToTabIfUserDoesNotExistOnEditUserPage(String tabName) {
+        if (scenarioDataContainer.getValue("doesUserExist").equals("false")) {
+            EditUserPage editUserPage = EditUserPage.initEditUserPage();
+            editUserPage.navigateToTab(tabName);
+        } else {
+            logger.info("User exists, step ignored");
+        }
+    }
+
+    @When("I add following Groups to user in Groups Tab If user did not exist before on Edit User Page:")
+    public void iAddFollowingGroupsToUserInGroupsTabIfUserDidNotExistBeforeOnEditUserPage(DataTable dataTable) {
+        if (scenarioDataContainer.getValue("doesUserExist").equals("false")) {
+            List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+            EditUserPage editUserPage = EditUserPage.initEditUserPage();
+            editUserPage.addSpecifiedGroupsToUserGroups(list);
+            editUserPage.clickSave();
+        } else {
+            logger.info("User exists, step ignored");
         }
     }
 }

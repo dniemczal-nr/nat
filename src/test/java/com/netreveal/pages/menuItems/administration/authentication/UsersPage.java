@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.administration.authentication;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.UserDetailPage;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -23,11 +24,22 @@ public class UsersPage extends CommonNetRevealPage<UsersPage> {
     @FindBy(css = "#base_userSearchResults_interactiveListTable > tbody > tr:nth-child(1) > td.LOGIN.sorting_1 > a")
     private WebElement existedUserByLogin;
 
+    @FindBy(xpath = "//a[contains(@title,'Create User')]")
+    private WebElement createUserButton;
+
     public void searchUserByLogin(String login) {
         waits.waitForElementToBeClickableAndClick(searchUsersLoginTextbox);
         searchUsersLoginTextbox.sendKeys(login);
-        waits.waitForElementInvisibility(interactiveListTableProcessing);
-        waits.waitForElementVisibility(existedUserByLogin);
+        waits.waitForProcessingToFinish(processingTable);
+    }
+
+    public boolean doesUserExist(String login) {
+        By userLink = By.xpath("//a[contains(@title,'Login: " + login + "')]");
+        return utils.isElementPresent(userLink);
+    }
+
+    public void clickCreateUser() {
+        createUserButton.click();
     }
 
     public UserDetailPage findUser(String login) {
