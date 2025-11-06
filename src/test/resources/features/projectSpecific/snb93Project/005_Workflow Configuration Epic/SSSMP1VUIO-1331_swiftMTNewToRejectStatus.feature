@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1331 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa.ui.1.fs.caws.local -Dapplication.port=9080 -Dapplication.environment=snb_qa93
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1331 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080 -Dapplication.environment=snb_dev93
 
 
 @Background
@@ -7,44 +7,39 @@
 @snb_apps_93_1.9.0
 @snb_apps_93_005
 
-  #SNB 1: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Release Requested > Rejected)
-  #SNB 2: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Rejected)
-  #SNB 3: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Information Requested > No Response > Release Requested > Rejected)
-  #SNB 4: Workflow for Payment Operations (New > Under Investigation > Release Requested > Rejected)
-  #SNB 5: Workflow for Payment Operations (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Rejected)
-  #SNB 6: Workflow for Payment Operations (New > Under Investigation > Information Requested > No Response > Release Requested > Rejected)
-  #SNB 7: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Rejected)
-  #SNB 8: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Rejected)
-  #SNB 9: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Rejected)
 
-
-Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
+Feature: SSSMP1VUIO-1331 Testing - Workflow - SARIE MT New to Rejected status
 
   Background:
     Given I open NetReveal Environment
     # there are already alerts in the correct domains
 
+  Scenario: 1-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331-SARIEMTMessageForAMLDomain.xml |
+      | SSSMP1VUIO-1331-SWIFTMTMessageForAMLDomain.xml |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
+
   Scenario Outline: SNB 1: Workflow for AML/SSU/Compliance New > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331_MTMessageForAMLDomain.xml |
-#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
-#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+   #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForAMLDomain.xml"
+   #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+   #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field      | value      |
-      | Alert ID   | %W%        |
-      | Message ID | remembered |
+      | field                    | value          |
+      | Alert ID                 | %W%            |
+      | Unique Message Reference | 1#SMT#1331     |
+      | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    #Assigning the alert New -> Under Investigation
+   #Assigning the alert New -> Under Investigation
     And I select key action type: "Assign"
     Then I see following values in dropdown field
-      | VALUE                  | DROPDOWN FIELD NAME |
-      | AML Investigator Group | GROUP_ID            |
+      | VALUE                         | DROPDOWN FIELD NAME |
+      | AML Investigator Group        | GROUP_ID            |
     When I search and select for "<username>" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
@@ -54,7 +49,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-    #Execute Request Reject
+   #Execute Request Reject
     When I hove over Key Actions button
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -67,12 +62,13 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-  #Execute Reject
+   #Execute Reject
     When I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
+   #And I wait here for: "1" seconds
     And I click button with label: "Confirm"
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Rejected"
@@ -83,33 +79,37 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1331 | System User |
+      | users     | username | comment              | name            | dataSource |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE     |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT     |
 
+  Scenario: 2-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331-SARIEMTMessageForAMLDomain.xml  |
+      | SSSMP1VUIO-1331-SWIFTMTMessageForAMLDomain.xml |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 2: Workflow for AML/SSU/Compliance New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331_MTMessageForAMLDomain.xml |
-#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
-#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+  #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForAMLDomain.xml"
+  #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+  #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field      | value      |
-      | Alert ID   | %W%        |
-      | Message ID | remembered |
+      | field                    | value          |
+      | Alert ID                 | %W%            |
+      | Unique Message Reference | 1#SMT#1331     |
+      | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    #Assigning the alert New -> Under Investigation
+  #Assigning the alert New -> Under Investigation
     And I select key action type: "Assign"
     Then I see following values in dropdown field
-      | VALUE                  | DROPDOWN FIELD NAME |
-      | AML Investigator Group | GROUP_ID            |
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | AML Investigator Group                | GROUP_ID            |
     When I search and select for "<username>" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
@@ -118,7 +118,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-    #Execute Request Information
+  #Execute Request Information
     When I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
@@ -134,12 +134,12 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-    #Execute Information Received
+  #Execute Information Received
     When I hove over Key Actions button
     And I select key action type: "Information Received"
     And I see following values in dropdown field
-      | VALUE                  | DROPDOWN FIELD NAME |
-      | AML Investigator Group | GROUP_ID            |
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | AML Investigator Group                | GROUP_ID            |
     And I search and select for "<username>" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page
@@ -149,7 +149,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Information Requested" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-    #Execute Request Reject
+  #Execute Request Reject
     When I hove over Key Actions button
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -168,6 +168,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
+  #And I wait here for: "1" seconds
     And I click button with label: "Confirm"
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
@@ -177,32 +178,37 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     Then I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     Then I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1331 | System User |
+      | users     | username | comment              | name            | dataSource |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE     |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT     |
+
+  Scenario: 3-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331-SARIEMTMessageForAMLDomain.xml  |
+      | SSSMP1VUIO-1331-SWIFTMTMessageForAMLDomain.xml |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 3: Workflow for AML/SSU/Compliance New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331_MTMessageForAMLDomain.xml |
-#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForAMLDomain.xml"
-#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+  #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForAMLDomain.xml"
+  #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+  #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field      | value      |
-      | Alert ID   | %W%        |
-      | Message ID | remembered |
+      | field                    | value          |
+      | Alert ID                 | %W%            |
+      | Unique Message Reference | 1#SMT#1331     |
+      | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    #Assigning the alert New -> Under Investigation
+  #Assigning the alert New -> Under Investigation
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                  | DROPDOWN FIELD NAME |
-      | AML Investigator Group | GROUP_ID            |
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | AML Investigator Group                | GROUP_ID            |
     And I search and select for "<username>" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
@@ -211,7 +217,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-    #Execute Request Information
+  #Execute Request Information
     When I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
@@ -227,13 +233,13 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-    #Execute No Response
+  #Execute No Response
     When I hove over Key Actions button
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
     Then I see following values in dropdown field
-      | VALUE                  | DROPDOWN FIELD NAME |
-      | AML Investigator Group | GROUP_ID            |
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | AML Investigator Group                | GROUP_ID            |
     When I search and select for "<username>" user in "AML Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "No Response"
@@ -242,7 +248,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Information Requested" is present on Alert Audit Log page
     And I assert that following to status: "No Response" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-    #Execute Request Reject
+  #Execute Request Reject
     When I hove over Key Actions button
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -261,6 +267,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
+  #And I wait here for: "1" seconds
     And I click button with label: "Confirm"
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
@@ -270,24 +277,29 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1331 | System User |
+      | users     | username | comment              | name            | dataSource |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE     |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT     |
+
+  Scenario: 4-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml  |
+      | SSSMP1VUIO-1331-SWIFTMTMessageForPaymentOperationsDomain.xml  |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 4: Workflow for Payment Operations New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml |
-#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
-#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml"
+    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field      | value      |
-      | Alert ID   | %W%        |
-      | Message ID | remembered |
+      | field                    | value          |
+      | Alert ID                 | %W%            |
+      | Unique Message Reference | 1#SMT#1331     |
+      | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -318,12 +330,13 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
- # Execute Reject
+    #Execute Reject
     When I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
+    #And I wait here for: "1" seconds
     And I click button with label: "Confirm"
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Rejected"
@@ -334,24 +347,29 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1331 | System User |
+      | users     | username | comment              | name            | dataSource  |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE      |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT      |
+
+  Scenario: 5-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml  |
+      | SSSMP1VUIO-1331-SWIFTMTMessageForPaymentOperationsDomain.xml  |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 5: Workflow for Payment Operations New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml |
-#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
-#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml"
+    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field      | value      |
-      | Alert ID   | %W%        |
-      | Message ID | remembered |
+      | field                    | value          |
+      | Alert ID                 | %W%            |
+      | Unique Message Reference | 1#SMT#1331     |
+      | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -359,7 +377,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I select key action type: "Assign"
     Then I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
-      | Payment Operations Investigator Group | GROUP_ID            |
+      | Payment Operations Investigator Group         | GROUP_ID            |
     When I search and select for "<username>" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
@@ -389,7 +407,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I select key action type: "Information Received"
     Then I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
-      | Payment Operations Investigator Group | GROUP_ID            |
+      | Payment Operations Investigator Group         | GROUP_ID            |
     When I search and select for "<username>" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page
@@ -418,6 +436,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
+    #And I wait here for: "1" seconds
     And I click button with label: "Confirm"
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
@@ -427,24 +446,29 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1331 | System User |
+      | users     | username | comment              | name            | dataSource  |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE      |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT      |
+
+  Scenario: 6-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml  |
+      | SSSMP1VUIO-1331-SWIFTMTMessageForPaymentOperationsDomain.xml  |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 6: Workflow for Payment Operations New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml |
-#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
-#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml"
+    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field      | value      |
-      | Alert ID   | %W%        |
-      | Message ID | remembered |
+      | field                    | value          |
+      | Alert ID                 | %W%            |
+      | Unique Message Reference | 1#SMT#1331     |
+      | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -483,7 +507,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I add and save comment on the Reason and Comment page
     Then I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
-      | Payment Operations Investigator Group | GROUP_ID            |
+      | Payment Operations Investigator Group         | GROUP_ID            |
     When I search and select for "<username>" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "No Response"
@@ -505,12 +529,13 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "No Response" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
-  #Execute Reject
+    #Execute Reject
     When I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
+    #And I wait here for: "1" seconds
     And I click button with label: "Confirm"
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
@@ -520,25 +545,29 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1331 | System User |
+      | users     | username | comment              | name            | dataSource  |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE      |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT      |
 
+  Scenario: 7-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml  |
+      | SSSMP1VUIO-1331-SWIFTMTMessageForPaymentOperationsDomain.xml  |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 7: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Compliance Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml |
-#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
-#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml"
+    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field      | value      |
-      | Alert ID   | %W%        |
-      | Message ID | remembered |
+      | field                    | value          |
+      | Alert ID                 | %W%            |
+      | Unique Message Reference | 1#SMT#1331     |
+      | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
@@ -575,8 +604,8 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I select key action type: "Escalate to Compliance"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME |
-      | Compliance Investigator Group | GROUP_ID            |
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group         | GROUP_ID            |
     When I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Compliance Confirmation"
@@ -598,12 +627,13 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
-  #Execute Reject
+    #Execute Reject
     When I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
+    #And I wait here for: "1" seconds
     And I click button with label: "Confirm"
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
@@ -613,25 +643,29 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1331 | System User |
+      | users     | username | comment              | name            | dataSource  |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE      |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT      |
 
+  Scenario: 8-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml  |
+      | SSSMP1VUIO-1331-SWIFTMTMessageForPaymentOperationsDomain.xml  |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 8: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml |
-#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
-#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml"
+    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field      | value      |
-      | Alert ID   | %W%        |
-      | Message ID | remembered |
+      | field                    | value          |
+      | Alert ID                 | %W%            |
+      | Unique Message Reference | 1#SMT#1331     |
+      | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     When I select the first not locked Wlm Alert on the All Alerts Page
@@ -668,8 +702,8 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I select key action type: "Escalate to Compliance"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME |
-      | Compliance Investigator Group | GROUP_ID            |
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group         | GROUP_ID            |
     When I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Compliance Confirmation"
@@ -694,13 +728,13 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
-     #Execute Information Received
+    #Execute Information Received
     When I hove over Key Actions button
     And I select key action type: "Compliance Information Received"
     And I add and save comment on the Reason and Comment page
     Then I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME |
-      | Compliance Investigator Group | GROUP_ID            |
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group         | GROUP_ID            |
     When I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Compliance Confirmation"
@@ -728,6 +762,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
+    #And I wait here for: "1" seconds
     And I click button with label: "Confirm"
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
@@ -737,27 +772,31 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1331 | System User |
+      | users     | username | comment              | name            | dataSource  |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE      |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT      |
 
+  Scenario: 9-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml  |
+      | SSSMP1VUIO-1331-SWIFTMTMessageForPaymentOperationsDomain.xml  |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 9: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested >  Compliance Confirmation (via Compliance No Response) > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml |
-#    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331_MTMessageForPaymentOperationDomain.xml"
-#    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml"
+    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field      | value      |
-      | Alert ID   | %W%        |
-      | Message ID | remembered |
-#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-#    And I filter results by "Status" column with "New" value
+      | field                    | value          |
+      | Alert ID                 | %W%            |
+      | Unique Message Reference | 1#SMT#1331     |
+      | Data Source              | <dataSource>   |
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     #Assigning the alert New -> Under Investigation
     And I select key action type: "Assign"
@@ -792,8 +831,8 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I select key action type: "Escalate to Compliance"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME |
-      | Compliance Investigator Group | GROUP_ID            |
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group         | GROUP_ID            |
     When I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Compliance Confirmation"
@@ -818,13 +857,13 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
-     #Execute No Response
+    #Execute No Response
     When I hove over Key Actions button
     And I select key action type: "Compliance No Response"
     And I add and save comment on the Reason and Comment page
     Then I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME |
-      | Compliance Investigator Group | GROUP_ID            |
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group         | GROUP_ID            |
     When I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Compliance Confirmation"
@@ -852,6 +891,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
+    #And I wait here for: "1" seconds
     And I click button with label: "Confirm"
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
@@ -861,7 +901,7 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SWIFT MT New to Rejected status
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1331 | System User |
+      | users     | username | comment              | name            | dataSource  |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE      |
+      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT      |
