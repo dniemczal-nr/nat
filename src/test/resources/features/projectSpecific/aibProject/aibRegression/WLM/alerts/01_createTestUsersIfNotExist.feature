@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@04_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@AIB_WLM_Screens_Regression
+@AIB_Background
 @createTestUsers
 
 Feature: Background - 01 - Users - Create Test User if it does not exist
@@ -13,7 +13,7 @@ Feature: Background - 01 - Users - Create Test User if it does not exist
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Users"
     And I find user login "<userToCreate>" on Users Page
-    And I check if user login "<userToCreate>" exists and remember this information on Users Page
+    And I check if user login "<userToCreate>" exists on the filtered Users List and save this information on Users Page
     And I click Create User if user login "<userToCreate>" does not exist on Users Page
     And I am providing and submitting created user details if user does not exist on Create User Page:
       | field           | value            |
@@ -22,6 +22,7 @@ Feature: Background - 01 - Users - Create Test User if it does not exist
       | First Name      | <firstName>      |
       | Last Name       | <lastName>       |
       | Password Expiry | <passwordExpiry> |
+    And I navigate to "Groups" tab if user does not exist on Edit User Page
     And I add following Groups to user in Groups Tab If user did not exist before on Edit User Page:
       | field  | value                          |
       | group1 | WLM Investigator Reports Group |

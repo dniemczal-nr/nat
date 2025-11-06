@@ -161,9 +161,8 @@ public class AdministrationStepDefs {
         usersPage.searchUserByLogin(userLogin);
     }
 
-    @Then("I check if user login {string} exists and remember this information on Users Page")
+    @Then("I check if user login {string} exists on the filtered Users List and save this information on Users Page")
     public void iFindUserByLoginOnUsersPage(String userLogin) {
-        usersPage.searchUserByLogin(userLogin);
         String doesUserExist = String.valueOf(usersPage.doesUserExist(userLogin));
         scenarioDataContainer.putValue("doesUserExist", doesUserExist);
 

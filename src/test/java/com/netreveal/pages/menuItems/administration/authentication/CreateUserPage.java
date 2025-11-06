@@ -44,6 +44,8 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
                     case "Password":
                         passwordInputField.clear();
                         passwordInputField.sendKeys(value);
+                        confirmPasswordInputField.clear();
+                        confirmPasswordInputField.sendKeys(value);
                         break;
                     case "First Name":
                         firstNameInputField.clear();
