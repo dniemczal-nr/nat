@@ -6,7 +6,6 @@
 @Permission-OOTB
 @snb_apps_93_1.3.0
 @snb_apps_93_002
-  @delegatemothafucka
 
 Feature:  Permissions - 179 - Tasks - Delegate
 
