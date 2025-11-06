@@ -106,10 +106,10 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts Generic View:
-      | field         | value           |
-      | Date From     | 01/05/2025      |
-      | Type/Sub-Type | Sanctions & PEP |
-      | Source        | Real Time       |
+      | field     | value      |
+      | Date From | 01/05/2025 |
+      | Source    | Real Time  |
+    And I filter results by "Type/Sub-Type" column with "Sanctions WLM" value
     And I select the first not locked alert on All Alerts Page
     And I click on tab with label: "Subject Details"
     And I click element by id: "popup_null__EIM_AlertSubjectDetailsTaxNumber__EIM_CustomerTaxNumbersRO"
@@ -122,12 +122,13 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts Generic View:
-      | field         | value           |
-      | Date From     | 01/05/2025      |
-      | Type/Sub-Type | Sanctions & PEP |
-      | Source        | Real Time       |
+      | field     | value      |
+      | Date From | 01/05/2025 |
+      | Source    | Real Time  |
+    And I filter results by "Detection Check" column with "Full WC Non Applicable Sanctions" value
     And I select the first not locked alert on All Alerts Page
     And I wait here for: "1" seconds
+    And I click button with label: "Restore default sort"
     And I click element with label: "Detailed"
     And I click element by id: "popup_null__EIM_AlertSubjectDetailsTaxNumber__EIM_CustomerTaxNumbersRO"
     Then I see value: "Unified National Number" in field: "pairLeft captionspan_EIM_CustomerTaxNumRO_RegistrationNumber"

@@ -90,13 +90,15 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
     Then I see value: "Showing 1 to 2 records" in field with id: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
-    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+    When I filter results by "Type/Sub-Type" column with "<Type1>" value
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I see value: "<Watchlist1>" in column: "Watchlist" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
     When I click element by id: "back"
-    And I click on link in row: "2" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+    And I filter results by "Type/Sub-Type" column with "<Type2>" value
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I see value: "<Watchlist2>" in column: "Watchlist" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
 
     Examples:
-      | user  | Customer_CIF        | Watchlist1         | Watchlist2                    |
-      | admin | SKT_CUST_ID_154_003 | SAMA Internal List | WC APPLICABLE SANCTIONS GROUP |
-      | admin | SKT_CUST_ID_154_004 | SSU Internal List  | WC APPLICABLE SANCTIONS GROUP |
+      | user  | Customer_CIF        | Watchlist1         | Watchlist2                    | Type1    | Type2          |
+      | admin | SKT_CUST_ID_154_003 | SAMA Internal List | WC APPLICABLE SANCTIONS GROUP | SAMA WLM | Operations WLM |
+      | admin | SKT_CUST_ID_154_004 | SSU Internal List  | WC APPLICABLE SANCTIONS GROUP | SSU WLM  | Operations WLM |
