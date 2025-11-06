@@ -3,6 +3,9 @@
 @Background
 @mxmessage_sanity
 @mxmessage_testdata
+@001_send_test_messages
+@002_send_test_messages
+@snb_apps_93_001
 
 Feature: 00 Sanity - 10 - Verification of MX message processing in real-time
 
