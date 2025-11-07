@@ -1,36 +1,42 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1331 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080 -Dapplication.environment=snb_dev93
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1331_1348 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080 -Dapplication.environment=snb_dev93
 
 
 @Background
-@SSSMP1VUIO-1331
+@SSSMP1VUIO-1331_1348
 @snb_apps_93
 @snb_apps_93_1.9.0
 @snb_apps_93_005
 
+  #SNB 1: Workflow for AML/SSU/Compliance SWIFT MT & SARIE MT (New > Under Investigation > Release Requested > Rejected)
+  #SNB 2: Workflow for AML/SSU/Compliance SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Rejected)
+  #SNB 3: Workflow for AML/SSU/Compliance SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > No Response > Release Requested > Rejected)
+  #SNB 4: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Release Requested > Rejected)
+  #SNB 5: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Rejected)
+  #SNB 6: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > No Response > Release Requested > Rejected)
+  #SNB 7: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Rejected)
+  #SNB 8: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Rejected)
+  #SNB 9: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Rejected)
 
-Feature: SSSMP1VUIO-1331 Testing - Workflow - SARIE MT New to Rejected status
+Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Rejected status
 
   Background:
     Given I open NetReveal Environment
     # there are already alerts in the correct domains
 
   Scenario: 1-Prepare test message
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331-SARIEMTMessageForAMLDomain.xml |
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1348-SARIEMTMessageForAMLDomain.xml |
       | SSSMP1VUIO-1331-SWIFTMTMessageForAMLDomain.xml |
     Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 1: Workflow for AML/SSU/Compliance New > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-   #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForAMLDomain.xml"
-   #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-   #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-      | Unique Message Reference | 1#SMT#1331     |
+      | Unique Message Reference | SMT#1331#1348  |
       | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I filter results by "Status" column with "New" value
@@ -81,26 +87,23 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SARIE MT New to Rejected status
     And I assert that following domain: "AML" is present on Alert Audit Log page
     Examples:
       | users     | username | comment              | name            | dataSource |
-      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE     |
+      | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE     |
       | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT     |
 
   Scenario: 2-Prepare test message
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331-SARIEMTMessageForAMLDomain.xml  |
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1348-SARIEMTMessageForAMLDomain.xml  |
       | SSSMP1VUIO-1331-SWIFTMTMessageForAMLDomain.xml |
     Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 2: Workflow for AML/SSU/Compliance New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-  #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForAMLDomain.xml"
-  #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-  #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-      | Unique Message Reference | 1#SMT#1331     |
+      | Unique Message Reference | SMT#1331#1348  |
       | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I filter results by "Status" column with "New" value
@@ -180,26 +183,23 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SARIE MT New to Rejected status
     And I assert that following domain: "AML" is present on Alert Audit Log page
     Examples:
       | users     | username | comment              | name            | dataSource |
-      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE     |
+      | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE     |
       | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT     |
 
   Scenario: 3-Prepare test message
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331-SARIEMTMessageForAMLDomain.xml  |
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1348-SARIEMTMessageForAMLDomain.xml  |
       | SSSMP1VUIO-1331-SWIFTMTMessageForAMLDomain.xml |
     Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 3: Workflow for AML/SSU/Compliance New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-  #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForAMLDomain.xml"
-  #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-  #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-      | Unique Message Reference | 1#SMT#1331     |
+      | Unique Message Reference | SMT#1331#1348  |
       | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I filter results by "Status" column with "New" value
@@ -279,26 +279,23 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SARIE MT New to Rejected status
     And I assert that following domain: "AML" is present on Alert Audit Log page
     Examples:
       | users     | username | comment              | name            | dataSource |
-      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE     |
+      | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE     |
       | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT     |
 
   Scenario: 4-Prepare test message
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml  |
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1348-SARIEMTMessageForPaymentOperationsDomain.xml  |
       | SSSMP1VUIO-1331-SWIFTMTMessageForPaymentOperationsDomain.xml  |
     Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 4: Workflow for Payment Operations New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-      | Unique Message Reference | 1#SMT#1331     |
+      | Unique Message Reference | SMT#1331#1348  |
       | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
@@ -349,26 +346,23 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SARIE MT New to Rejected status
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     Examples:
       | users     | username | comment              | name            | dataSource  |
-      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE      |
+      | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE      |
       | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT      |
 
   Scenario: 5-Prepare test message
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml  |
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1348-SARIEMTMessageForPaymentOperationsDomain.xml  |
       | SSSMP1VUIO-1331-SWIFTMTMessageForPaymentOperationsDomain.xml  |
     Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 5: Workflow for Payment Operations New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-      | Unique Message Reference | 1#SMT#1331     |
+      | Unique Message Reference | SMT#1331#1348  |
       | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
@@ -448,26 +442,23 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SARIE MT New to Rejected status
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     Examples:
       | users     | username | comment              | name            | dataSource  |
-      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE      |
+      | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE      |
       | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT      |
 
   Scenario: 6-Prepare test message
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml  |
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1348-SARIEMTMessageForPaymentOperationsDomain.xml  |
       | SSSMP1VUIO-1331-SWIFTMTMessageForPaymentOperationsDomain.xml  |
     Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 6: Workflow for Payment Operations New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-      | Unique Message Reference | 1#SMT#1331     |
+      | Unique Message Reference | SMT#1331#1348  |
       | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
@@ -547,26 +538,23 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SARIE MT New to Rejected status
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     Examples:
       | users     | username | comment              | name            | dataSource  |
-      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE      |
+      | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE      |
       | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT      |
 
   Scenario: 7-Prepare test message
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml  |
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1348-SARIEMTMessageForPaymentOperationsDomain.xml  |
       | SSSMP1VUIO-1331-SWIFTMTMessageForPaymentOperationsDomain.xml  |
     Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 7: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Compliance Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-      | Unique Message Reference | 1#SMT#1331     |
+      | Unique Message Reference | SMT#1331#1348  |
       | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
@@ -645,26 +633,23 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SARIE MT New to Rejected status
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     Examples:
       | users     | username | comment              | name            | dataSource  |
-      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE      |
+      | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE      |
       | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT      |
 
   Scenario: 8-Prepare test message
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml  |
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1348-SARIEMTMessageForPaymentOperationsDomain.xml  |
       | SSSMP1VUIO-1331-SWIFTMTMessageForPaymentOperationsDomain.xml  |
     Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 8: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-      | Unique Message Reference | 1#SMT#1331     |
+      | Unique Message Reference | SMT#1331#1348  |
       | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
@@ -774,26 +759,23 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SARIE MT New to Rejected status
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     Examples:
       | users     | username | comment              | name            | dataSource  |
-      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE      |
+      | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE      |
       | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT      |
 
   Scenario: 9-Prepare test message
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml  |
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1348-SARIEMTMessageForPaymentOperationsDomain.xml  |
       | SSSMP1VUIO-1331-SWIFTMTMessageForPaymentOperationsDomain.xml  |
     Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario Outline: SNB 9: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested >  Compliance Confirmation (via Compliance No Response) > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
-    #And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1331-SARIEMTMessageForPaymentOperationsDomain.xml"
-    #And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value          |
       | Alert ID                 | %W%            |
-      | Unique Message Reference | 1#SMT#1331     |
+      | Unique Message Reference | SMT#1331#1348  |
       | Data Source              | <dataSource>   |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
@@ -903,5 +885,5 @@ Feature: SSSMP1VUIO-1331 Testing - Workflow - SARIE MT New to Rejected status
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     Examples:
       | users     | username | comment              | name            | dataSource  |
-      | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SARIE      |
+      | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE      |
       | admin     | %System% | Test SSSMP1VUIO-1331 | System User     |  SWIFT      |
