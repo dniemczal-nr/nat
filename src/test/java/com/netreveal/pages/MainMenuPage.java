@@ -75,6 +75,9 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(xpath = "//li[@id = 'menu_0.li0']")
     private WebElement userMenuButton;
 
+    @FindBy(xpath = "//span[@class = 'ellipsis']//span[@class = 'dot'][1]")
+    private WebElement menuSectionAnyDots;
+
     protected Waits waits = new Waits();
     private Utils utils = new Utils();
 
@@ -83,7 +86,26 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public void goToMainMenuSection() {
-        new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
+        Actions actions = new Actions(driver);
+        int maxTries = 10;
+        int tries = 0;
+
+        while (tries < maxTries) {
+            try {
+                if (menuSectionAnyDots.isDisplayed()) {
+                    break;
+                }
+            } catch (Exception e) {
+                logger.error("Menu Items section is not visible");
+            }
+            actions.sendKeys(Keys.chord(Keys.F9)).build().perform();
+            tries++;
+            try {
+                Thread.sleep(250); //
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
     }
 
     public LoginPage clickOnLogout() {
@@ -119,7 +141,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         boolean isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel)
                 ? driver.findElement(lowestStackLevel).isDisplayed() : false;
 
-        while ( !stackOfMenuLevels.isEmpty() && isLowestStackLevelPresent) {
+        while (!stackOfMenuLevels.isEmpty() && isLowestStackLevelPresent) {
             WebElement parent = driver.findElement(lowestStackLevel);
             waits.waitForElementToBeClickableAndClick(parent);
             popValue = stackOfMenuLevels.pop();
@@ -130,7 +152,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel)
                     ? driver.findElement(lowestStackLevel).isDisplayed() : false;
 
-            if ( stackOfMenuLevels.isEmpty() ) {
+            if (stackOfMenuLevels.isEmpty()) {
                 return isLowestStackLevelPresent;
             } else if (isLowestStackLevelPresent) {
                 WebElement child = driver.findElement(lowestStackLevel);

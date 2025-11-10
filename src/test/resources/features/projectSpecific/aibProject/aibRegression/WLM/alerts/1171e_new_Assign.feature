@@ -27,10 +27,10 @@ Feature: WLM - 1171e - Alert - Admin can perform "Assign" action on Alert Page
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
     And I store all entries from Audit Logs tab on WLM Alert Details Page
     Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
-      | field        | value            |
-      | Action       | "<action>"       |
-      | Performed By | "<userFullName>" |
-      | From Status  | "<initStatus>"   |
+      | field        | value          |
+      | Action       | <action>       |
+      | Performed By | <userFullName> |
+      | From Status  | <initStatus>   |
 
     Examples:
       | user  | userFullName | action | initStatus |

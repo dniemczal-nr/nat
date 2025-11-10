@@ -21,6 +21,7 @@ Feature: WLM - 1180c - Alert - User can perform "Disprove" action on "Suspected"
       | Status          | <initStatus> |
     And I select the first not locked alert on All Alerts Page
     When I select key action "<action>" on Alert Details Page
+    Then
     And I enter the comment on Action Comment Section and stay on this alert on Alert Details Page
     Then I assert that Alert status is "<toStatus>" on Alert Details Page
     When I click on Audit button on Alert Details Page

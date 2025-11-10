@@ -34,6 +34,6 @@ Feature: WLM - 1180e - Alert - User can perform "Link to Existing Case" action o
       | To Status    | <toStatus>     |
 
     Examples:
-      | user                      | userFullName              | action                | initStatus | reason               | toStatus            |
-      | autotests_wlminvestigator | autotest wlm investigator | Link to Existing Case | Suspected  | Regrouping of Alerts | Under Investigation |
-      | admin                     | System User               | Link to Existing Case | Suspected  | Regrouping of Alerts | Under Investigation |
+      | user                      | userFullName              | action                | initStatus | reason               | toStatus |
+      | autotests_wlminvestigator | autotest wlm investigator | Link to Existing Case | Suspected  | Regrouping of Alerts | Linked   |
+      | admin                     | System User               | Link to Existing Case | Suspected  | Regrouping of Alerts | Linked   |
