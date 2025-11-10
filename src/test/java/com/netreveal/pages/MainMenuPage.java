@@ -75,8 +75,8 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(xpath = "//li[@id = 'menu_0.li0']")
     private WebElement userMenuButton;
 
-    @FindBy(xpath = "//span[@class = 'ellipsis']//span[@class = 'dot'][1]")
-    private WebElement menuSectionAnyDots;
+    @FindBy(xpath = "//section[@id = 'mainMenuContainer' and @class='active']")
+    private WebElement menuBarActive;
 
     protected Waits waits = new Waits();
     private Utils utils = new Utils();
@@ -92,7 +92,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
 
         while (tries < maxTries) {
             try {
-                if (menuSectionAnyDots.isDisplayed()) {
+                if (utils.isElementPresent(menuBarActive)) {
                     break;
                 }
             } catch (Exception e) {
