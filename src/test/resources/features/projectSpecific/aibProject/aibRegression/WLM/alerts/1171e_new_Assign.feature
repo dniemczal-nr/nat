@@ -15,7 +15,7 @@ Feature: WLM - 1171e - Alert - Admin can perform "Assign" action on Alert Page
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value        |
-      | Date From       | 22/08/2025   |
+      | Date From       | 10/11/2022   |
       | Active/Inactive | Active       |
       | Type/Sub-Type   | WLM          |
       | Status          | <initStatus> |
