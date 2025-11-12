@@ -29,6 +29,8 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -1493,7 +1495,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 WebElement cell = rows.get(rowIdx).findElement(By.xpath("./td[" + columnIndex + "]"));
                 String actualValue = cell.getText().trim();
                 try {
-                    assertThat(actualValue).isEqualTo(utils.getOrConvertValue(expectedValue));
+                    // Get the expected value with any variable substitution
+                    String resolvedExpectedValue = utils.getOrConvertValue(expectedValue);
+                    if (resolvedExpectedValue.contains("TODAYS_DATE")) {
+                        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                        String today = LocalDate.now().format(formatter);
+                        resolvedExpectedValue = resolvedExpectedValue.replace("TODAYS_DATE", today);
+                    }
+                    assertThat(actualValue).matches(resolvedExpectedValue);
                 } catch (NoSuchFieldException e) {
                     throw new RuntimeException("Variable not found for expected value: " + expectedValue, e);
                 }
