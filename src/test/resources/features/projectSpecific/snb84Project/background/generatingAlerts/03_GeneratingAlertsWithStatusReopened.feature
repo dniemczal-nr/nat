@@ -21,6 +21,7 @@ Feature: Generating alerts with status Reopened
     And I wait here for: "1" seconds
     And I scroll to element with id: "SNB_WLM_AlertsSearchResults_interactiveListTable"
     And I enter value: "<type>" to filter field: "Type/Sub-Type"
+    And I click table header with name "Age in Days" in section "Matching Alerts"
     And I select the first available alert on All Alerts Page
     Then I assert that Alert status is "Closed" on Alert Details Page
     When I hove over Key Actions button
