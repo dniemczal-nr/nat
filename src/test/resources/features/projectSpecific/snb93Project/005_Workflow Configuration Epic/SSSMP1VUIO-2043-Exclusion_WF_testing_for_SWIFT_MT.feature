@@ -50,7 +50,7 @@
      And I click button with label: "Next"
      And I set "2043_SP_NAME" date for field name: "SP_NAME"
      And I set "2043_WL_ENTRY_NAME" date for field name: "WATCHLIST_ENTRY_NAME"
-     And I set "11/11/2025" date for field name: "WC_UPDATED"
+     And I set today date for field with name: "WC_UPDATED"
      And I set today date for field with name: "DATE_ADDED_TO_WATCHLIST"
      And I click button with label: "Save"
      And I wait here for: "3" seconds
