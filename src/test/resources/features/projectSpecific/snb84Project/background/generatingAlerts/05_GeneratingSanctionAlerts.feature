@@ -45,3 +45,5 @@ Feature: Generating Sanction Alerts in Status 'New'
     Examples:
       | user1           | user2         |
       | opsinvestigator | opssupervisor |
+      | opsinvestigator | opssupervisor |
+      | opsinvestigator | opssupervisor |

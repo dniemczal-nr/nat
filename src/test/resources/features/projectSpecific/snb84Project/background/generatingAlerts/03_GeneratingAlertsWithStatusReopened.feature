@@ -35,8 +35,8 @@ Feature: Generating alerts with status Reopened
       | samasupervisor  | Other  | SAMA WLM      | SNB SAMA Inv*      | SAMA Investigation Group      |
       | ssusupervisor   | Other  | SSU WLM       | SNB SSU Inv*       | SSU Investigation Group       |
       | sanctsupervisor | Other  | Sanctions WLM | SNB Sanctions Inv* | Sanctions Investigation Group |
-      #| samasupervisor  | Other  | SAMA WLM      | SNB SAMA Inv*      | SAMA Investigation Group      |
-      #| ssusupervisor   | Other  | SSU WLM       | SNB SSU Inv*       | SSU Investigation Group       |
+      | samasupervisor  | Other  | SAMA WLM      | SNB SAMA Inv*      | SAMA Investigation Group      |
+      | ssusupervisor   | Other  | SSU WLM       | SNB SSU Inv*       | SSU Investigation Group       |
       #| sanctsupervisor | Other  | Sanctions WLM | SNB Sanctions Inv* | Sanctions Investigation Group |
       #| samasupervisor  | Other  | SAMA WLM      | SNB SAMA Inv*      | SAMA Investigation Group      |
       #| ssusupervisor   | Other  | SSU WLM       | SNB SSU Inv*       | SSU Investigation Group       |
