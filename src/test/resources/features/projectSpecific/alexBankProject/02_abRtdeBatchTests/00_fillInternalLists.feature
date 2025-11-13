@@ -12,12 +12,12 @@ Feature: 00 WLM Import Internal lists
     And I copy file "<FlagFile>" into remote directory "<RemoteDirectory>"
 
     Examples:
-      | ListFile                                                  | RemoteDirectory                                                          | FlagFile                                                       |
-      | .testFiles/alexbank/cdd/listImport/BOA Egypt PEP List.txt | /opt/netreveal_batch/conf/wlm/listImport/BOA Egypt Bad Guys list@default | .testFiles/alexbank/cdd/listImport/BOA Egypt PEP List.txt.flag |
+      | ListFile                                                  | RemoteDirectory                                                     | FlagFile                                                       |
+      | .testFiles/alexbank/cdd/listImport/BOA Egypt PEP List.txt | /opt/netreveal_batch/conf/wlm/listImport/BOA Egypt PEP List@default | .testFiles/alexbank/cdd/listImport/BOA Egypt PEP List.txt.flag |
 
   Scenario Outline: I wait for the import state to change and assert there were no errors
     When I wait to have "<ListName>" imported within last two hours for "900" seconds at maximum
 
     Examples:
-      | ListName                |
-      | BOA Egypt Bad Guys list |
+      | ListName           |
+      | BOA Egypt PEP List |
