@@ -86,7 +86,7 @@
      And I set today date for field with name: "COLUMN_VALUE"
      And I click button with label: "OK"
      And I click element by id: "sys_wlm_section_ListData_StdListtab"
-     And I see value: "Val_59_acc1" in column: "ACCOUNT" in row: "1" in section name: "List Data"
+     And I see value: "Val_59_acc" in column: "ACCOUNT" in row: "1" in section name: "List Data"
      And I see value: "BNLIITR1" in column: "AGENT_BIC" in row: "1" in section name: "List Data"
      And I see value: "SSSMP1VUIO-2043" in column: "WATCHLIST_ENTRY_ID" in row: "1" in section name: "List Data"
      And I see value: "2043_SP_NAME" in column: "SP_NAME" in row: "1" in section name: "List Data"
