@@ -17,8 +17,8 @@ Feature: 00 Importing customers for testing CDD Scenarios via Batch
     And I insert file "<filename>" from "<filepath>" with correct end of day into directory
     And I wait here for: "<300>" seconds
     Examples:
-      | filename               | filepath
-      | CUSTOMERS_YYYYMMDD.txt | ./testFiles/alexbank/cdd/ALEXBANKCB/
+      | filename               | filepath                             |
+      | CUSTOMERS_YYYYMMDD.txt | ./testFiles/alexbank/cdd/ALEXBANKCB/ |
 
 
 
