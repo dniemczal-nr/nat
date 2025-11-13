@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@01cddScenarioTest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AbCDDBatchRegression
-@02cddScenarioTestManual
+@02cddScenarioTestManualAb
 
 Feature: 02 Verifying specific CDD contributions for scored customers (ODD) customers
 
