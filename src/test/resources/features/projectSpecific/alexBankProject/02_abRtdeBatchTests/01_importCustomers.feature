@@ -14,11 +14,11 @@ Feature: 00 Importing customers for testing CDD Scenarios via Batch
   Scenario Outline: I put all of the batch files needed for processing into the acquisition directory
     When I increment endofday by one
     And I read and store date from endofday file from BATCH server
-    Then I insert file "CUSTOMERS_YYYYMMDD.txt" from "<filepath>" with correct end of day into directory
+    And I insert file "<filename>" from "<filepath>" with correct end of day into directory
     And I wait here for: "<300>" seconds
     Examples:
-      | filepath
-      | ./testFiles/alexbank/cdd/ALEXBANKCB/
+      | filename               | filepath
+      | CUSTOMERS_YYYYMMDD.txt | ./testFiles/alexbank/cdd/ALEXBANKCB/
 
 
 
