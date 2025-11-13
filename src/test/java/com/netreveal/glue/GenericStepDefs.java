@@ -1502,7 +1502,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                         String today = LocalDate.now().format(formatter);
                         resolvedExpectedValue = resolvedExpectedValue.replace("TODAYS_DATE", today);
                     }
-                    Assertions.assertThat(actualValue).isEqualTo(resolvedExpectedValue);
+                    if (resolvedExpectedValue.contains(".*") || resolvedExpectedValue.contains(".+") || resolvedExpectedValue.contains("\\d") || resolvedExpectedValue.contains("[") || resolvedExpectedValue.contains("(")) {
+                        Assertions.assertThat(actualValue).matches(resolvedExpectedValue);
+                    } else {
+                        Assertions.assertThat(actualValue).isEqualTo(resolvedExpectedValue);
+                    }
                 } catch (NoSuchFieldException e) {
                     throw new RuntimeException("Variable not found for expected value: " + expectedValue, e);
                 }
