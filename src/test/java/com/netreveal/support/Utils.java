@@ -334,17 +334,29 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String getOrConvertValue(String variable) throws NoSuchFieldException {
-        if (variable.endsWith("->")) {
-            String temp = getVariable(variable.replace("->", ""));
-            if (temp != null) {
-                return temp;
-            } else {
-                throw new NoSuchFieldException("No variable: " + variable.replace("->", "")
-                        + " in replacement container");
-            }
-        } else {
-            return variable;
+        String trimmed = (variable == null) ? null : variable.trim();
+        if (trimmed == null || trimmed.isEmpty()) {
+            return trimmed;
         }
+        if (replacementContainer.containsKey(trimmed)) {
+            return replacementContainer.get(trimmed);
+        }
+        if (trimmed.endsWith("->")) {
+            String key = trimmed.substring(0, trimmed.length() - 2);
+            String val = replacementContainer.get(key);
+            if (val != null) {
+                return val;
+            }
+            throw new NoSuchFieldException("No variable: " + key + " in replacement container");
+        }
+        if ("remembered".equalsIgnoreCase(trimmed)) {
+            String val = replacementContainer.get("REMEMBERED");
+            if (val != null) {
+                return val;
+            }
+            throw new NoSuchFieldException("No variable: REMEMBERED in replacement container");
+        }
+        return trimmed;
     }
 
     public String getOrConvertValueNew(String variable) throws NoSuchFieldException {
