@@ -7,6 +7,7 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.assertj.core.api.Assertions;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
@@ -1495,18 +1496,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 WebElement cell = rows.get(rowIdx).findElement(By.xpath("./td[" + columnIndex + "]"));
                 String actualValue = cell.getText().trim();
                 try {
-                    // Get the expected value with any variable substitution
                     String resolvedExpectedValue = utils.getOrConvertValue(expectedValue);
                     if (resolvedExpectedValue.contains("TODAYS_DATE")) {
                         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
                         String today = LocalDate.now().format(formatter);
                         resolvedExpectedValue = resolvedExpectedValue.replace("TODAYS_DATE", today);
                     }
-                    assertThat(actualValue).matches(resolvedExpectedValue);
+                    if (resolvedExpectedValue.contains(".*") || resolvedExpectedValue.contains(".+") || resolvedExpectedValue.contains("\\d") || resolvedExpectedValue.contains("[") || resolvedExpectedValue.contains("(")) {
+                        Assertions.assertThat(actualValue).matches(resolvedExpectedValue);
+                    } else {
+                        Assertions.assertThat(actualValue).isEqualTo(resolvedExpectedValue);
+                    }
                 } catch (NoSuchFieldException e) {
                     throw new RuntimeException("Variable not found for expected value: " + expectedValue, e);
                 }
-                return; // success, exit method
+                return;
             } catch (StaleElementReferenceException e) {
                 attempts++;
                 if (attempts == 3) {

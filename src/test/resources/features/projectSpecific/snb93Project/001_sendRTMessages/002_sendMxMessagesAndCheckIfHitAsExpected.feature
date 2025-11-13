@@ -207,6 +207,9 @@ Feature: 00 Sanity - 10 - Verification of MX message processing in real-time
       | SWIFT_MT_PAYOPS_TESTDATA_SOAP.xml     |
       | SARIE_MT_AML_TESTDATA_SOAP.xml        |
       | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
+      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
+      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
+      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
       | SARIE_MT_SSU_TESTDATA_SOAP.xml        |
       | SARIE_MX_AML_TESTDATA_SOAP.xml        |
       | SARIE_MX_COMPLIANCE_TESTDATA_SOAP.xml |
