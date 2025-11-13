@@ -1,7 +1,7 @@
 #clean verify -Dcucumber.filter.tags=@01WLMSP -Dbrowser=chrome -Dapplication.environment=QA4 -Dapplication.hostname=ui-lb.qa4.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AbCDDBatchRegression
-@01importCustomersCddBatch
+@01importCustomersCddBatchAB
 
 
 Feature: 00 Importing customers for testing CDD Scenarios via Batch
