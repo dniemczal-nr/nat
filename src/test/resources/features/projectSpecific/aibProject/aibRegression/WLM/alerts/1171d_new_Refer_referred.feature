@@ -19,8 +19,8 @@ Feature: WLM - 1171d - Alert - WLM Investigator can perform "Refer" action on Al
       | Active/Inactive | Active       |
       | Type/Sub-Type   | WLM          |
       | Status          | <initStatus> |
-    And I select the first not locked alert on All Alerts Page
     And I remember and log in console First Not Locked Alert Id on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     When I select key action "<action>" on Alert Details Page
     And I select specific user: "<userFullName>" from user result list on the User Search page
     And I enter and remember comment on Action Comment Section on Alert Details Page

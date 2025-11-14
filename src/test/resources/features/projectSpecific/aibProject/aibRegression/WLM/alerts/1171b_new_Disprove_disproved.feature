@@ -19,8 +19,8 @@ Feature: WLM - 1171b - Alert - "Disprove" action on "New" Alert Alert Page
       | Active/Inactive | Active       |
       | Type/Sub-Type   | WLM          |
       | Status          | <initStatus> |
-    And I select the first not locked alert on All Alerts Page
     And I remember and log in console First Not Locked Alert Id on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     When I select key action "<action>" on Alert Details Page
     And I enter the comment on Action Comment Section and stay on this alert on Alert Details Page
     Then I assert that Alert status is "<toStatus>" on Alert Details Page

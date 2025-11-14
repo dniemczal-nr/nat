@@ -19,8 +19,8 @@ Feature: WLM - 1171c - Alert - User can perform "Match" action on "New" Alert Pa
       | Active/Inactive | Active       |
       | Type/Sub-Type   | WLM          |
       | Status          | <initStatus> |
-    And I select the first not locked alert on All Alerts Page
     And I remember and log in console First Not Locked Alert Id on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     When I select key action "<action>" on Alert Details Page
     Then I assert that Alert status is "<toStatus>" on Alert Details Page
     When I click on Audit button on Alert Details Page

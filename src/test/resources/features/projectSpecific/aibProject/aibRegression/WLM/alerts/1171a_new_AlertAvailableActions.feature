@@ -19,8 +19,8 @@ Feature: WLM - 1171a - Alert - "Disprove", "Match", "Refer", "Assign" actions vi
       | Active/Inactive | Active     |
       | Type/Sub-Type   | WLM        |
       | Status          | New        |
-    And I select the first not locked alert on All Alerts Page
     And I remember and log in console First Not Locked Alert Id on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     Then I assert that Key Action "Disprove" is present on Alert Details Page
     And I assert that Key Action "Match" is present on Alert Details Page
     And I assert that Key Action "Refer" is present on Alert Details Page
@@ -42,8 +42,8 @@ Feature: WLM - 1171a - Alert - "Disprove", "Match", "Refer", "Assign" actions vi
       | Active/Inactive | Active     |
       | Type/Sub-Type   | WLM        |
       | Status          | New        |
-    And I select the first not locked alert on All Alerts Page
     And I remember and log in console First Not Locked Alert Id on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     Then I assert that Key Action "Disprove" is present on Alert Details Page
     And I assert that Key Action "Match" is present on Alert Details Page
     And I assert that Key Action "Refer" is present on Alert Details Page
