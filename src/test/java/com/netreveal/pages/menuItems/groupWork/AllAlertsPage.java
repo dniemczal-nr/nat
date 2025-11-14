@@ -543,7 +543,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void clickColumnOnPlusMinusDropdown(String column) {
         String checkboxPath = "//span[text()='" + column + "']/preceding-sibling::input";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
-        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", columnCheckbox);
     }
 
@@ -901,6 +901,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForProcessingToFinish(processingTable);
         String alertId = firstAvailableAlert.getText();
         scenarioDataContainer.putValue("alertId", alertId);
+    }
+
+    public void getFirstNotLockedAlertId() {
+        resetResultView();
+        waits.waitForProcessingToFinish(processingTable);
+        String alertId = firstNotLockedAlert.getText();
+        scenarioDataContainer.putValue("alertId", alertId);
+        logger.info("Remembered first not locked Alert Id: " + alertId);
     }
 
     public String getAssignment() {

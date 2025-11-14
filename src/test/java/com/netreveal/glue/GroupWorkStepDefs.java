@@ -340,6 +340,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.getFirstAvailableAlertId();
     }
 
+    @When("I remember and log in console First Not Locked Alert Id on All Alerts Page")
+    public void iRememberAndLogInConsoleFirstNotLockedAlertIdOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.getFirstNotLockedAlertId();
+    }
+
     @When("^I select the first not locked alert on All Alerts Page$")
     public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -2109,7 +2115,7 @@ public class GroupWorkStepDefs {
     public void iContinueLinkToExistCaseActWithReasonAndOnAlertDetPage(String reason, String actionOnSave) {
         alertDetailsManualPage.selectReason(reason);
         alertDetailsManualPage.selectPepType("Domestic");
-        alertDetailsManualPage.chooseCheckbox("On Sanctions List");
+        alertDetailsManualPage.chooseCheckbox("On PEP List");
         alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.chooseActionOnSave(actionOnSave);
         alertDetailsManualPage.clickSave();

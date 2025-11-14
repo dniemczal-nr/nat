@@ -20,6 +20,7 @@ Feature: WLM - 1180a - Alert - "Disprove", "Link to Current Case", "Link to Exis
       | Type/Sub-Type   | WLM          |
       | Status          | <initStatus> |
     And I select the first not locked alert on All Alerts Page
+    And I remember and log in console First Not Locked Alert Id on All Alerts Page
     When I select key action "Match" on Alert Details Page
     Then I assert that Alert status is "Suspected" on Alert Details Page
     Then I assert that Key Action "Disprove" is present on Alert Details Page

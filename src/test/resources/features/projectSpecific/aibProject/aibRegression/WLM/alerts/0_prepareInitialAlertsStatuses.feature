@@ -20,6 +20,7 @@ Feature: WLM - 0 - Alert - Prepare initial alerts statuses
       | Type/Sub-Type   | WLM        |
       | Status          | New        |
     And I select the first not locked alert on All Alerts Page
+    And I remember and log in console First Not Locked Alert Id on All Alerts Page
     When I select key action "<action>" on Alert Details Page
     Then I assert that Alert status is "<toStatus>" on Alert Details Page
 

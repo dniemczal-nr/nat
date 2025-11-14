@@ -20,6 +20,7 @@ Feature: WLM - 1191 - Alert - Admin can perform "Match" and "Confirm" action on 
       | Type/Sub-Type   | WLM          |
       | Status          | <initStatus> |
     And I select the first not locked alert on All Alerts Page
+    And I remember and log in console First Not Locked Alert Id on All Alerts Page
     When I select key action "<action>" on Alert Details Page
     Then I assert that Alert status is "Reassign" on Alert Details Page
     Then I assert that Key Action "Recommend to Accept" is present on Alert Details Page

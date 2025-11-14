@@ -20,6 +20,7 @@ Feature: WLM - 1171e - Alert - User can perform "Assign" action on Alert Page
       | Type/Sub-Type   | WLM          |
       | Status          | <initStatus> |
     And I select the first not locked alert on All Alerts Page
+    And I remember and log in console First Not Locked Alert Id on All Alerts Page
     And I select key action "<action>" on Alert Details Page
     And I select specific user: "<userFullName>" from user result list on the User Search page
     And I enter and remember comment on Action Comment Section on Alert Details Page
@@ -50,6 +51,7 @@ Feature: WLM - 1171e - Alert - User can perform "Assign" action on Alert Page
       | Type/Sub-Type   | WLM          |
       | Status          | <initStatus> |
     And I select the first not locked alert on All Alerts Page
+    And I remember and log in console First Not Locked Alert Id on All Alerts Page
     Then I assert that Key Action "<action>" is present on Alert Details Page
     And I assert that there are 1 Key Actions on Alert Details Page
     And I select key action "<action>" on Alert Details Page

@@ -20,6 +20,7 @@ Feature: WLM - 1180e - Alert - User can perform "Link to Existing Case" action o
       | Type/Sub-Type   | WLM          |
       | Status          | <initStatus> |
     And I select the first not locked alert on All Alerts Page
+    And I remember and log in console First Not Locked Alert Id on All Alerts Page
     And I select key action "<action>" on Alert Details Page
     And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
     Then I assert that Alert status is "<toStatus>" on Alert Details Page

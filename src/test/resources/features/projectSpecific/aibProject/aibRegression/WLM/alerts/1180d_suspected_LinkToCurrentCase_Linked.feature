@@ -28,6 +28,7 @@ Feature: WLM - 1180d - Alert - User can perform "Link to Current Case" action on
       | Type/Sub-Type   | WLM          |
       | Status          | <initStatus> |
     And I select the first not locked alert on All Alerts Page
+    And I remember and log in console First Not Locked Alert Id on All Alerts Page
     And I get Alert ID from main content on WLM Alert Details Page
     When I select key action "<action>" on Alert Details Page
     And I choose "Stay on this alert" checkbox on Alert Details Page
