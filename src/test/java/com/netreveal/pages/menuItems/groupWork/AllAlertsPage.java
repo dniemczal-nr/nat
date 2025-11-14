@@ -904,8 +904,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void getFirstNotLockedAlertId() {
-        resetResultView();
-        waits.waitForProcessingToFinish(processingTable);
         String alertId = firstNotLockedAlert.getText();
         scenarioDataContainer.putValue("alertId", alertId);
         logger.info("Remembered first not locked Alert Id: " + alertId);
