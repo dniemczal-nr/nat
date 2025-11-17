@@ -1,103 +1,102 @@
- #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-2043 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-2043 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 
- @Background
- @snb_apps_93
- @snb_apps_93_1.2.0
- @SSSMP1VUIO-2043
- @snb_apps_93_005
+@Background
+@snb_apps_93
+@snb_apps_93_1.2.0
+@SSSMP1VUIO-2043
+@snb_apps_93_005
 
- Feature: SSSMP1VUIO-2043-Exclusion WF testing for SWIFT-MT
+Feature: SSSMP1VUIO-2043-Exclusion WF testing for SWIFT-MT
 
-   Background:
-     Given I open NetReveal Environment
+  Background:
+    Given I open NetReveal Environment
 
-   Scenario: Prepare test SWIFT_MT message that creates a HIT against a new row SNB Internal list which we will then exclude.
-     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-       | SSSMP1VUIO-2043_SOAP.xml |
+  Scenario: Prepare test SWIFT_MT message that creates a HIT against a new row SNB Internal list which we will then exclude.
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-2043_SOAP.xml |
 
-   Scenario Outline: Find the Alert created in the previous step, and perform Exclude workflow action to the match
+  Scenario Outline: Find the Alert created in the previous step, and perform Exclude workflow action to the match
 
-     #Filter an alert against specific detection check
-     When I log into NetReveal as "admin"
-     And I am on Main Menu
-     And I open menu item: "Group Work->All Alerts"
-     And I am providing and submitting a search criteria in WLM view on All Alerts:
-       | field                      | value                    |
-       | Date From                  | <today>                  |
-       | Active/Inactive            | Active                   |
-       | Status                     | New                      |
-       | Data Source                | SWIFT                    |
-       | Type/Sub-Type              | Payment Operations       |
-       | Message ID                 | remembered               |
-       | Unique Message Reference   | SSSMP1VUIO-2043_#1#2#3#  |
+    #Filter an alert against specific detection check
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                      | value                    |
+      | Date From                  | <today>                  |
+      | Active/Inactive            | Active                   |
+      | Status                     | New                      |
+      | Data Source                | SWIFT                    |
+      | Type/Sub-Type              | Payment Operations       |
+      | Message ID                 | remembered               |
+      | Unique Message Reference   | SSSMP1VUIO-2043_#1#2#3#  |
 
-     Then I select the first not locked Wlm Alert on the All Alerts Page
-     And I select the Alert Details subpage on the Alert Details page
-     And I get Alert ID from main content on Alert Details Page
-     Then I am logging out
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
+    Then I am logging out
 
-     #Log into supervisors and continue with remembered Alert ID
-     When I log into NetReveal as "<users>"
-     And I am on Main Menu
-     And I open menu item: "Group Work->All Alerts"
-     And I search remembered Alert on All Alerts Page
-     And I select the first not locked Wlm Alert on the All Alerts Page
-     And I filter results by "Check Name" column with "<check>" value on My Alerts Page
-     And I select first matching Alert checkbox on Alert Details Page
+    #Log into supervisors and continue with remembered Alert ID
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert on All Alerts Page
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I filter results by "Check Name" column with "<check>" value on My Alerts Page
+    And I select first matching Alert checkbox on Alert Details Page
 
-     #Perform Exclusion action
-     And I click button with label: "Exclude"
-     And I click button with label: "Next"
-     And I set "2043_SP_NAME" date for field name: "SP_NAME"
-     And I set "2043_WL_ENTRY_NAME" date for field name: "WATCHLIST_ENTRY_NAME"
-     And I set "11/11/2025" date for field name: "WC_UPDATED"
-     And I set today date for field with name: "DATE_ADDED_TO_WATCHLIST"
-     And I click button with label: "Save"
-     And I wait here for: "3" seconds
-     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
-     And I assert that I can see any element with the following field names and values
-       | Excluded By | <name> |
+    #Perform Exclusion action
+    And I click button with label: "Exclude"
+    And I click button with label: "Next"
+    And I enter random value to text field with Id: "WLM_ExclusionList_EnterDataMultiple__1660__0" and store it
+    And I enter value: "2043_WL_ENTRY_NAME" to text field with Id: "WLM_ExclusionList_EnterDataMultiple__1661__0"
+    And I set today date for field with name: "WC_UPDATED"
+    And I set today date for field with name: "DATE_ADDED_TO_WATCHLIST"
+    And I click button with label: "Save"
+    And I wait here for: "3" seconds
+    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I assert that I can see any element with the following field names and values
+      | Excluded By | <name> |
 
-     #Audit log verification
-     And I navigate to "Audit Log" tab on TF Alert Details Page
-     Then I assert that following action: "<action>" is present on Alert Audit Log page
-     Then I assert that following from status: "<auditFromStatus>" is present on Alert Audit Log page
-     Then I assert that following to status: "<auditToStatus>" is present on Alert Audit Log page
-     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
-     Then I am logging out
+    #Audit log verification
+    And I navigate to "Audit Log" tab on TF Alert Details Page
+    Then I assert that following action: "<action>" is present on Alert Audit Log page
+    Then I assert that following from status: "<auditFromStatus>" is present on Alert Audit Log page
+    Then I assert that following to status: "<auditToStatus>" is present on Alert Audit Log page
+    Then I assert that following reason: "<reason>" is present on Alert Audit Log page
+    Then I am logging out
 
-     #Exclusion List verification
-     When I log into NetReveal as "admin"
-     And I am on Main Menu
-     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
-     And I click on link with text: "SNB Internal Exclusion List"
+    #Exclusion List verification
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+    And I click on link with text: "SNB Internal Exclusion List"
 
-     #Ensure that the Exclusion List has been “re-indexed”
-     And I click element by id: "sys_wlm_section_SearchIndexestab"
-     And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "1" in section name: "Search Indexes"
-     And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "2" in section name: "Search Indexes"
-     And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "3" in section name: "Search Indexes"
-     And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "4" in section name: "Search Indexes"
-     And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "5" in section name: "Search Indexes"
+    #Ensure that the Exclusion List has been “re-indexed”
+    And I click element by id: "sys_wlm_section_SearchIndexestab"
+    And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "1" in section name: "Search Indexes"
+    And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "2" in section name: "Search Indexes"
+    And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "3" in section name: "Search Indexes"
+    And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "4" in section name: "Search Indexes"
+    And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "5" in section name: "Search Indexes"
 
-     #Ensure the data entered in the previous steps (both pre-populated & populated by NAT) appears in the expected columns of the Exclusion List
-     And I click element by id: "sys_wlm_section_QueryListDatatab"
-     And I select value: "DATE_ADDED_TO_WATCHLIST" from dropdown list with name: "COLUMN_NAME"
-     And I set today date for field with name: "COLUMN_VALUE"
-     And I click button with label: "OK"
-     And I click element by id: "sys_wlm_section_ListData_StdListtab"
-     And I see value: "Val_59_acc1" in column: "ACCOUNT" in row: "1" in section name: "List Data"
-     And I see value: "BNLIITR1" in column: "AGENT_BIC" in row: "1" in section name: "List Data"
-     And I see value: "SSSMP1VUIO-2043" in column: "WATCHLIST_ENTRY_ID" in row: "1" in section name: "List Data"
-     And I see value: "2043_SP_NAME" in column: "SP_NAME" in row: "1" in section name: "List Data"
-     And I see value: "2043_WL_ENTRY_NAME" in column: "WATCHLIST_ENTRY_NAME" in row: "1" in section name: "List Data"
-     And I see value: "SNB SSS Main" in column: "ORGANISATION" in row: "1" in section name: "List Data"
-     And I see value: "TODAYS_DATE.*" in column: "WC_UPDATED (dd/MM/yyyy)" in row: "1" in section name: "List Data"
-     And I see value: "TODAYS_DATE.*" in column: "DATE_ADDED_TO_WATCHLIST (dd/MM/yyyy)" in row: "1" in section name: "List Data"
-     And I see value: "W.*" in column: "ALERT_IDENTIFIER" in row: "1" in section name: "List Data"
-     Then I am logging out
+    #Ensure the data entered in the previous steps (both pre-populated & populated by NAT) appears in the expected columns of the Exclusion List
+    And I click element by id: "sys_wlm_section_QueryListDatatab"
+    And I select value: "SP_NAME" from dropdown list with name: "COLUMN_NAME"
+    And I enter value: "REMEMBERED" to text field with Id: "sys_wlm_section_QueryListData__sys_wlm_field_ListColumnValue"
+    And I click button with label: "OK"
+    And I click element by id: "sys_wlm_section_ListData_StdListtab"
+    And I see value: "Val_59_acc" in column: "ACCOUNT" in row: "1" in section name: "List Data"
+    And I see value: "BNLIITR1" in column: "AGENT_BIC" in row: "1" in section name: "List Data"
+    And I see value: "SSSMP1VUIO-2043" in column: "WATCHLIST_ENTRY_ID" in row: "1" in section name: "List Data"
+    And I see value: "2043_WL_ENTRY_NAME" in column: "WATCHLIST_ENTRY_NAME" in row: "1" in section name: "List Data"
+    And I see value: "SNB SSS Main" in column: "ORGANISATION" in row: "1" in section name: "List Data"
+    And I see value: "TODAYS_DATE.*" in column: "WC_UPDATED (dd/MM/yyyy)" in row: "1" in section name: "List Data"
+    And I see value: "TODAYS_DATE.*" in column: "DATE_ADDED_TO_WATCHLIST (dd/MM/yyyy)" in row: "1" in section name: "List Data"
+    And I see value: "W.*" in column: "ALERT_IDENTIFIER" in row: "1" in section name: "List Data"
+    Then I am logging out
 
 
-     Examples:
-       | users                  | name                                        | check					  | action  | auditFromStatus  | auditToStatus | reason                        |
-       | payment_ops_supervisor | SNB Payment Operations Supervisor Test User | 50_SNBInternalList_na    | Exclude | New 			   | New 		   | Match added to Exclusion List |
+    Examples:
+      | users                  | name                                        | check                    | action  | auditFromStatus  | auditToStatus | reason                        |
+      | payment_ops_supervisor | SNB Payment Operations Supervisor Test User | 50_SNBInternalList_na    | Exclude | New              | New           | Match added to Exclusion List |
