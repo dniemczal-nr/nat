@@ -100,3 +100,11 @@ output*.txt
 .vscode/tasks.json
 src/test/resources/features/branch_FR_IMI_CIB/05_workflows/02_TransactionFilteringWorkflows/01_AlertWorkflows/02_imiCib/update.sh
 *.out
+/response.xml
+/testFiles/ispt3/sanity/newlists/TF internal list merged.xlsx
+/testFiles/mxpaths/swift_mx_messages/datasource_informations.txt_NEW
+/testFiles/mxMessagesCheck/ISPWLMSUP-691.xml
+/testFiles/mxMessagesCheck/temp_many_matches.xml
+/testFiles/mxMessagesCheck/temp_many_more_matches.xml
+/testFiles/mxpaths/swift_mx_messages/pacs008_2840.xml
+/testFiles/ispt3/sanity/watchlists_IMICIB/ISP WC test
