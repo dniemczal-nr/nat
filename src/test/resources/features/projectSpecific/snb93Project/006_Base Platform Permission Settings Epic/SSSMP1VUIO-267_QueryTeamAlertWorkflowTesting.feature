@@ -148,7 +148,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I get Alert ID from main content on Alert Details Page
     Then I am logging out
     #Perform Compliance Information Received from Information Requested
-    When I log into NetReveal as "<users>"
+    When I log into NetReveal as "query_user"
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"
     And I reset result view on All Alerts Page
@@ -207,7 +207,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I get Alert ID from main content on Alert Details Page
     Then I am logging out
     #Log in as query_user
-    And I log into NetReveal as "<users>"
+    And I log into NetReveal as "query_user"
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"
     And I reset result view on All Alerts Page
@@ -268,7 +268,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I get Alert ID from main content on Alert Details Page
     Then I am logging out
     #Log in as query_user
-    And I log into NetReveal as "<users>"
+    And I log into NetReveal as "query_user"
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"
     And I reset result view on All Alerts Page
