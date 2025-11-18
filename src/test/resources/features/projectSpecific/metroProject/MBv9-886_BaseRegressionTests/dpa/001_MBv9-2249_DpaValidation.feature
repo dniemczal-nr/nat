@@ -24,12 +24,12 @@ Feature: DPA configuration testing
 
   @MetroBaseRegression_DPA_Validation_After
   Scenario: Validation after running DPA
-#    Then I assert that all records are successfully removed after DPA for table "Cases"
-#    And I assert that all records are successfully removed after DPA for table "Alerts"
-#    And I assert that all records are successfully removed after DPA for table "Notifications"
-#    And I assert that all records are successfully removed after DPA for table "Tasks"
-#    And I assert that all records are successfully removed after DPA for table "Customers"
+    Then I assert that all records are successfully removed after DPA for table "Cases"
+    And I assert that all records are successfully removed after DPA for table "Alerts"
+    And I assert that all records are successfully removed after DPA for table "Notifications"
+    And I assert that all records are successfully removed after DPA for table "Tasks"
     And I assert that all records are successfully removed after DPA for table "Associated Parties"
     And I assert that all records are successfully removed after DPA for table "Minor Groups"
+    And I assert that all records are successfully removed after DPA for table "Customers"
 
 
