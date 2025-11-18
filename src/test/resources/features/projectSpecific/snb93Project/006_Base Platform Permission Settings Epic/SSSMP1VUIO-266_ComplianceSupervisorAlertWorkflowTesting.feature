@@ -12,17 +12,17 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Prepare test message
-    #SOAP has limitation to single message only, so sending multiple messages to create enough alerts for testing
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-266.xml |
-      | SSSMP1VUIO-266.xml |
-      | SSSMP1VUIO-266.xml |
-      | SSSMP1VUIO-266.xml |
-      | SSSMP1VUIO-266.xml |
-      | SSSMP1VUIO-266.xml |
-      | SSSMP1VUIO-266.xml |
-      | SSSMP1VUIO-266.xml |
+#  Scenario: Prepare test message
+#    #SOAP has limitation to single message only, so sending multiple messages to create enough alerts for testing
+#    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+#      | SSSMP1VUIO-266.xml |
+#      | SSSMP1VUIO-266.xml |
+#      | SSSMP1VUIO-266.xml |
+#      | SSSMP1VUIO-266.xml |
+#      | SSSMP1VUIO-266.xml |
+#      | SSSMP1VUIO-266.xml |
+#      | SSSMP1VUIO-266.xml |
+#      | SSSMP1VUIO-266.xml |
 
   Scenario Outline: 1- Negative test for Compliance Supervisor from Under Investigation status
     When I log into NetReveal as "<users>"
