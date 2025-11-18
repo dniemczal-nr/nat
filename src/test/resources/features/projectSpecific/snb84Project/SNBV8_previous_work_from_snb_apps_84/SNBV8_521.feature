@@ -50,8 +50,7 @@ Feature: SNBV8-521 - WLM S&P Screen Changes - Verifying Subject Details Section
     And I do not see field: "Tax Number Type"
     And I do not see field: "Registration Number"
 
-
     Examples:
       | Customer  | Name                   |
       | Corporate | Custcpqa Validlinktype |
-      | Personal  | Rania Khalil           |
+      | Personal  | Iwo Pituła             |
