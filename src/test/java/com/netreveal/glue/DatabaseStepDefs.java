@@ -289,6 +289,16 @@ public class DatabaseStepDefs {
         databaseDataHandler.updateLatestActionTimestampForDeletedNotification(year);
     }
 
+    @Then("I assert that there are records to remove for DPA for table {string}")
+    public void iAssertThatThereAreRecordsToRemoveForDpaForTable(String tableName) {
+        assertThat(databaseDataHandler.checkNumberOfRecordsForDpa(tableName)).isGreaterThan(0);
+    }
+
+    @Then("I assert that all records are successfully removed after DPA for table {string}")
+    public void iAssertThatAllRecordsAreSuccessfullyRemovedAfterDpaForTable(String tableName) {
+        assertThat(databaseDataHandler.checkNumberOfRecordsForDpa(tableName)).isEqualTo(0);
+    }
+
     @When("I change latest_action_timestamp for Task for dpa purposes and set year {int}")
     public void iChangeLatestActionTimestampForTaskForDpaPurposes(int year) {
         databaseDataHandler.updateLatestActionTimestampForDeletedTask(year);

@@ -14,6 +14,8 @@
   # Zephyr
 @MBV9-1205
 
+  # DB steps commented until connection with Adminervo prepared
+
 Feature: Regression testing CDD
 
   Background:
@@ -59,14 +61,20 @@ Feature: Regression testing CDD
     And I open menu item: "Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD"
     And I click on the Risk Model Currently in Production on Risk Model Manager CDD Page
     Then I assert that below Risk Model Table is present on Risk Model Manager CDD Page
+    # MBv9-2440 - Corporate Customers
       | Org Unit | Customer Type | Entity Name | Risk Level Name | Low Score | High Score | Review Period (days) |
-      | Shared   |               | CustomerCDD | Low             | 0.0       | 174.0      | 0                    |
-      | Shared   |               | CustomerCDD | Medium          | 174.0     | 224.0      | 0                    |
-      | Shared   |               | CustomerCDD | High            | 224.0     | 9000.0     | 0                    |
-      | Metro    |               | CustomerCDD | Low             | 0.0       | 174.0      | 0                    |
-      | Metro    |               | CustomerCDD | Medium          | 174.0     | 224.0      | 0                    |
-      # MBV9-2319
-      | Metro    |               | CustomerCDD | High            | 224.0     | 9000.0     | 1                    |
+      | Shared   | Personal      | CustomerCDD | Low             | 0.0       | 174.0      | 0                    |
+      | Shared   | Corporate     | CustomerCDD | Low             | 0.0       | 199.0      | 0                    |
+      | Shared   | Personal      | CustomerCDD | Medium          | 174.0     | 224.0      | 0                    |
+      | Shared   | Corporate     | CustomerCDD | Medium          | 199.0     | 249.0      | 0                    |
+      | Shared   | Personal      | CustomerCDD | High            | 224.0     | 9000.0     | 0                    |
+      | Shared   | Corporate     | CustomerCDD | High            | 249.0     | 9000.0     | 0                    |
+      | Metro    | Corporate     | CustomerCDD | Low             | 0.0       | 199.0      | 0                    |
+      | Metro    | Personal      | CustomerCDD | Low             | 0.0       | 174.0      | 0                    |
+      | Metro    | Personal      | CustomerCDD | Medium          | 174.0     | 224.0      | 0                    |
+      | Metro    | Corporate     | CustomerCDD | Medium          | 199.0     | 249.0      | 0                    |
+      | Metro    | Personal      | CustomerCDD | High            | 224.0     | 9000.0     | 0                    |
+      | Metro    | Corporate     | CustomerCDD | High            | 249.0     | 9000.0     | 0                    |
     And I logout
 
     Examples:
@@ -83,10 +91,10 @@ Feature: Regression testing CDD
     And I navigate to "CDD Risk" tab on Customer Details Page
     And I submit customer for rescore with "Customer data modified" reason and "<comment>" comment on Customer Details Page
     Then I assert that last rescore appeared on Customer Details Page
-    When I get the Risk Model Currently in Production
-    And I get number of configuration currently in Production
-    And I make sure that customer has the same risk model than currently in production on Customer Details Page
-    And I make sure that customer has the same configuration than currently in production on Customer Details Page
+    #When I get the Risk Model Currently in Production
+    #And I get number of configuration currently in Production
+    #And I make sure that customer has the same risk model than currently in production on Customer Details Page
+    #And I make sure that customer has the same configuration than currently in production on Customer Details Page
     And I logout
 
     Examples:
@@ -135,8 +143,8 @@ Feature: Regression testing CDD
       | user  | messageName           |
       | admin | Customer_MBv9-937.txt |
 
-  #@MetroBaseRegression_CDD_Action
-    @MetroBatchLoading_CDD_BaseRegression
+  @MetroBaseRegression_CDD_Action
+  @MetroBatchLoading_CDD_BaseRegression
     @MetroBaseRegression_CDD_CustLoading
   Scenario Outline: Batch Rescore
     # Prerequirements
@@ -163,27 +171,27 @@ Feature: Regression testing CDD
       | directory | fileName  |
       | MBv9-937  | CUSTOMERS |
 
-  @MetroBaseRegression_CDD_PreValidation_Batch
-  Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)
-    When I check & store CURRENTDAY date in NetReveal DB
-    And I set connection with 1 BATCH server
-    And I set SFTP Channel connection with connected REMOTE server
-    Then I assert that file with name "envelope_success" and format "zip.flag" is present on Feedback Batch Directory
-    When I check if there are no undeleted calendar signals to proceed batch processing
-    Then I assert that file with name "acq_success" and format "flag" is present on Feedback Batch Directory
-    And I assert that file with name "wlm_success" and format "flag" is present on Feedback Batch Directory
-    And I assert that file with name "cdd_success" and format "flag" is present on Feedback Batch Directory
-    And I assert that file with name "aml_success" and format "flag" is present on Feedback Batch Directory
-    But I assert that file with name "acq_bad" and format "zip" is not present on Feedback Batch Directory
-
-  @MetroBaseRegression_CDD_PreValidation_Batch
-  Scenario: Check if proper signals were started in Calendar signal table
-    When I check & store CURRENTDAY date in NetReveal DB
-    And I assert that calendar_signal with name "WLM Full" has started for the currentday
-    And I assert that calendar_signal with name "AMLDET_SmbdProcessing" has started for the currentday
-    But I assert that calendar_signal with name "SUSPICIOUS_ACTIVITY_AGS_READY" has not started for the currentday
-    And I assert that calendar_signal with name "AMLIET_SmbdProcessing" has not started for the currentday
-    And I assert that calendar_signal with name "AMLIET_AGS" has not started for the currentday
+#  @MetroBaseRegression_CDD_PreValidation_Batch
+#  Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)
+#    When I check & store CURRENTDAY date in NetReveal DB
+#    And I set connection with 1 BATCH server
+#    And I set SFTP Channel connection with connected REMOTE server
+#    Then I assert that file with name "envelope_success" and format "zip.flag" is present on Feedback Batch Directory
+#    When I check if there are no undeleted calendar signals to proceed batch processing
+#    Then I assert that file with name "acq_success" and format "flag" is present on Feedback Batch Directory
+#    And I assert that file with name "wlm_success" and format "flag" is present on Feedback Batch Directory
+#    And I assert that file with name "cdd_success" and format "flag" is present on Feedback Batch Directory
+#    And I assert that file with name "aml_success" and format "flag" is present on Feedback Batch Directory
+#    But I assert that file with name "acq_bad" and format "zip" is not present on Feedback Batch Directory
+#
+#  @MetroBaseRegression_CDD_PreValidation_Batch
+#  Scenario: Check if proper signals were started in Calendar signal table
+#    When I check & store CURRENTDAY date in NetReveal DB
+#    And I assert that calendar_signal with name "WLM Full" has started for the currentday
+#    And I assert that calendar_signal with name "AMLDET_SmbdProcessing" has started for the currentday
+#    But I assert that calendar_signal with name "SUSPICIOUS_ACTIVITY_AGS_READY" has not started for the currentday
+#    And I assert that calendar_signal with name "AMLIET_SmbdProcessing" has not started for the currentday
+#    And I assert that calendar_signal with name "AMLIET_AGS" has not started for the currentday
 
   @MetroBaseRegression_CDD_Validation
     @MetroBatchValidation_CDD

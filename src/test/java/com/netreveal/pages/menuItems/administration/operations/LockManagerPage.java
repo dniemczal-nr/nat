@@ -67,7 +67,7 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
         waits.waitForElementVisibility(lockedEntityIdFilterField);
         utils.filterResultsByColumnAndValue("Locked Entity Id", customerId);
         try {
-            waits.waitForElementVisibility(recordFoundInfoText);
+            waits.waitForElementVisibility(recordFoundInfoText, 5);
             waits.waitForElementToBeClickableAndClick(firstEntityCheckbox);
             waits.waitForElementToBeClickableAndClick(deleteLockButton);
         } catch (TimeoutException | ElementClickInterceptedException e) {

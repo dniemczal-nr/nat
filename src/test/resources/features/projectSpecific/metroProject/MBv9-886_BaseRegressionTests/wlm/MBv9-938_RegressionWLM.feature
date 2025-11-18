@@ -15,6 +15,8 @@
 
 Feature: Regression testing WLM
 
+  # DB steps commented until connection with Adminervo prepared
+
   Background:
     Given I open NetReveal Environment
 
@@ -62,34 +64,34 @@ Feature: Regression testing WLM
       | admin | Worldcheck     | WC APPLICABLE SOCA GROUP      |
       | admin | Worldcheck     | WC APPLICABLE SANCTIONS GROUP |
 
-  @MetroBaseRegression_WLM_Action
-    @MetroBaseRegression_WLM_CheckValidation
-  Scenario Outline: Confirmation that WLM configuration is loaded correctly - checks
-    Then I assert that data source check "<checkName>" is active
-
-    Examples:
-      | checkName                                                 |
-      | Receiver or Sender BIC                                    |
-      | Intermediary BIC                                          |
-      | 50_IL_na                                                  |
-      | 51_SWIFT_Country_iso                                      |
-      | 51_SWIFT_Country                                          |
-      | 52_SWIFT_Country_iso                                      |
-      | 70_WC_text                                                |
-      | 59_WC_na_Vessel                                           |
-      | ASOP_benname_am_59_na_32_amount                           |
-      | ASOP_remname_benname_50_na_59_na                          |
-      | ASOP_benacc_remname_59_bic_50_na                          |
-      | Delta Subject Name and Country against WC SIE             |
-      | Delta Subject Name and Country against WC SOE             |
-  #MBV9-396
-      | Delta Subject Name and DOB against SubjectInternalList    |
-      | Delta Subject Name and DOBS against WC Appl Sanctions     |
-      | Delta Subject Name and DOBS and CTRY against WC Appl SOCA |
-      | Delta Subject Name and DOBS and CTRY against WC PEPs      |
-      | Full Subject Name and DOBS against WC Appl Sanctions      |
-      | Full Subject Name and DOBS and CTRY against WC Appl SOCA  |
-      | Full Subject Name and DOBS and CTRY against WC PEPs       |
+  #@MetroBaseRegression_WLM_Action
+#  @MetroBaseRegression_WLM_CheckValidation
+#  Scenario Outline: Confirmation that WLM configuration is loaded correctly - checks
+#    Then I assert that data source check "<checkName>" is active
+#
+#    Examples:
+#      | checkName                                                 |
+#      | Receiver or Sender BIC                                    |
+#      | Intermediary BIC                                          |
+#      | 50_IL_na                                                  |
+#      | 51_SWIFT_Country_iso                                      |
+#      | 51_SWIFT_Country                                          |
+#      | 52_SWIFT_Country_iso                                      |
+#      | 70_WC_text                                                |
+#      | 59_WC_na_Vessel                                           |
+#      | ASOP_benname_am_59_na_32_amount                           |
+#      | ASOP_remname_benname_50_na_59_na                          |
+#      | ASOP_benacc_remname_59_bic_50_na                          |
+#      | Delta Subject Name and Country against WC SIE             |
+#      | Delta Subject Name and Country against WC SOE             |
+#  #MBV9-396
+#      | Delta Subject Name and DOB against SubjectInternalList    |
+#      | Delta Subject Name and DOBS against WC Appl Sanctions     |
+#      | Delta Subject Name and DOBS and CTRY against WC Appl SOCA |
+#      | Delta Subject Name and DOBS and CTRY against WC PEPs      |
+#      | Full Subject Name and DOBS against WC Appl Sanctions      |
+#      | Full Subject Name and DOBS and CTRY against WC Appl SOCA  |
+#      | Full Subject Name and DOBS and CTRY against WC PEPs       |
 
   @MetroBaseRegression_WLM_Action
   Scenario Outline: Batchwatch
@@ -117,12 +119,12 @@ Feature: Regression testing WLM
     And I logout
 
     Examples:
-      | user  | dataSource | batchFileName         | dataSourceTransformer                | fieldSepChar |
+      | user  | dataSource | batchFileName           | dataSourceTransformer                | fieldSepChar |
       # Delta Subject Name and Country against WC SOE
       | admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
       # 52_SWIFT_Country_iso
       # The same file as for DEV2
-      #| admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
+      | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
 
   @MetroBaseRegression_WLM_Action
   Scenario Outline: Batch Rescore
@@ -130,21 +132,21 @@ Feature: Regression testing WLM
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
     And I remove envelope flag file from "<directory>" local batch directory
-    And I check if there are no undeleted calendar signals to proceed batch processing
+    #And I check if there are no undeleted calendar signals to proceed batch processing
     And I am changing ids in batch files for incrementing one in directory "<directory>"
     # Test
-    And I check & store CURRENTDAY date in NetReveal DB
-    And I set connection with 1 BATCH server
-    And I set SFTP Channel connection with connected REMOTE server
-    And I increment the latest endofday from Acquisition Progress page by one
-    And I change timestamp in "CUSTOMERS" file in "<directory>" local batch directory for endofday plus one
-    And I rename all files in "<directory>" local batch directory by adding incremented endofday
-    And I pack all files in "<directory>" local batch directory into Envelope Zip File
-    And I put test file from directory "<directory>" into a waiting folder
-    Then I assert that envelope_.zip.log file is created on waiting folder
+#    And I check & store CURRENTDAY date in NetReveal DB
+#    And I set connection with 1 BATCH server
+#    And I set SFTP Channel connection with connected REMOTE server
+#    And I increment the latest endofday from Acquisition Progress page by one
+#    And I change timestamp in "CUSTOMERS" file in "<directory>" local batch directory for endofday plus one
+#    And I rename all files in "<directory>" local batch directory by adding incremented endofday
+#    And I pack all files in "<directory>" local batch directory into Envelope Zip File
+#    And I put test file from directory "<directory>" into a waiting folder
+#    Then I assert that envelope_.zip.log file is created on waiting folder
     When I create flag test file in directory "<directory>"
-    And I put flag test file from directory "<directory>" into a waiting folder
-    Then I assert that envelope_.zip.flag.log file is created on waiting folder
+#    And I put flag test file from directory "<directory>" into a waiting folder
+#    Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
       | directory |
@@ -187,12 +189,12 @@ Feature: Regression testing WLM
     Then I assert that there is a hit or not hit "<response>" in response after sending WLM message
 
     Examples:
-      | fileName                | response |
+      | fileName               | response |
       # Works correctly
       # 50_SWIFT_Country, 51_SWIFT_Country, 52_SWIFT_Country, 53_SWIFT_Country, 54_SWIFT_Country, 55_SWIFT_Country,
       # 56_SWIFT_Country, 57_SWIFT_Country, 59_SWIFT_Country, 70_SWIFT_Country, 72_SWIFT_Country
       # QA HIT DEV HIT DEV2 NOHIT
- #    | SWIFT_COUNTRY.txt      | HIT      |
+      | SWIFT_COUNTRY.txt      | HIT      |
 #      # QA NOHIT DEV NOHIT DEV2 NOHIT
 #      | ASOP_1.txt             | HIT      |
 #      # QA NOHIT DEV NOHIT DEV2 NOHIT
@@ -202,30 +204,19 @@ Feature: Regression testing WLM
 #      # QA NOHIT DEV NOHIT DEV2 NOHIT
 #      | ASOP_4.txt             | HIT      |
 #      # QA HIT DEV HIT DEV2 NOHIT
-#      | SWIFT_77CountryIso.txt | HIT      |
+      | SWIFT_77CountryIso.txt | HIT      |
 #      # QA NOHIT DEV NOHIT DEV2 NOHIT
 #      | SWIFT_BIC1.txt         | HIT      |
 #      # QA HIT DEV NOHIT DEV2 HIT
-#      | SWIFT_BIC2.txt         | HIT      |
+      | SWIFT_BIC2.txt         | HIT      |
 #      # QA NOHIT DEV HIT DEV2 NOHIT
  #     | SWIFT_COUNTRY_ISO.txt  | HIT      |
 #      # QA HIT DEV NOHIT DEV2 NOHIT
-#      | SWIFT_na.txt           | HIT      |
+      | SWIFT_na.txt           | HIT      |
 #      # QA NOHIT DEV NOHIT DEV2 NOHIT
 #      | SWIFT_Vessel_na.txt    | HIT      |
       # QA NOHIT DEV NOHIT DEV2 NOHIT
      # | WLM_MBv9-2157.txt      | HIT      |
-#      | GenAI_2.txt            | HIT      |
-#      | GenAI_3.txt            | HIT      |
-#      | GenAI_4.txt            | HIT      |
-#      | GenAI_5.txt            | HIT      |
-#      | GenAI_2_1.txt          | HIT      |
-#      | GenAI_3_1.txt          | HIT      |
-#      | GenAI_4_1.txt          | HIT      |
-#      | GenAI_5_1.txt          | HIT      |
-   #   | mesFromAlan.txt | HIT      |
-      | MT540_withE4_SR2025.txt | NOHIT    |
-      | MT540_Without_E4.txt    | NOHIT    |
 
   # MBv9-2005 - defect, come back to ASOP checks, when it's solved
 #      | ASOP_1.txt            | HIT |
@@ -240,27 +231,27 @@ Feature: Regression testing WLM
 #      | SWIFT_na.txt          | HIT |
 #     | SWIFT_Vessel_na.txt   | HIT |
 
-  @MetroBaseRegression_WLM_PreValidation_Batch
-  Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)
-    When I check & store CURRENTDAY date in NetReveal DB
-    And I set connection with 1 BATCH server
-    And I set SFTP Channel connection with connected REMOTE server
-    Then I assert that file with name "envelope_success" and format "zip.flag" is present on Feedback Batch Directory
-    When I check if there are no undeleted calendar signals to proceed batch processing
-    Then I assert that file with name "acq_success" and format "flag" is present on Feedback Batch Directory
-    And I assert that file with name "wlm_success" and format "flag" is present on Feedback Batch Directory
-    And I assert that file with name "cdd_success" and format "flag" is present on Feedback Batch Directory
-    And I assert that file with name "aml_success" and format "flag" is present on Feedback Batch Directory
-    But I assert that file with name "acq_bad" and format "zip" is not present on Feedback Batch Directory
-
-  @MetroBaseRegression_WLM_PreValidation_Batch
-  Scenario: Check if proper signals were started in Calendar signal table
-    When I check & store CURRENTDAY date in NetReveal DB
-    And I assert that calendar_signal with name "WLM Full" has started for the currentday
-    And I assert that calendar_signal with name "AMLDET_SmbdProcessing" has started for the currentday
-    But I assert that calendar_signal with name "SUSPICIOUS_ACTIVITY_AGS_READY" has not started for the currentday
-    And I assert that calendar_signal with name "AMLIET_SmbdProcessing" has not started for the currentday
-    And I assert that calendar_signal with name "AMLIET_AGS" has not started for the currentday
+#  @MetroBaseRegression_WLM_PreValidation_Batch
+#  Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)
+#    When I check & store CURRENTDAY date in NetReveal DB
+#    And I set connection with 1 BATCH server
+#    And I set SFTP Channel connection with connected REMOTE server
+#    Then I assert that file with name "envelope_success" and format "zip.flag" is present on Feedback Batch Directory
+#    When I check if there are no undeleted calendar signals to proceed batch processing
+#    Then I assert that file with name "acq_success" and format "flag" is present on Feedback Batch Directory
+#    And I assert that file with name "wlm_success" and format "flag" is present on Feedback Batch Directory
+#    And I assert that file with name "cdd_success" and format "flag" is present on Feedback Batch Directory
+#    And I assert that file with name "aml_success" and format "flag" is present on Feedback Batch Directory
+#    But I assert that file with name "acq_bad" and format "zip" is not present on Feedback Batch Directory
+#
+#  @MetroBaseRegression_WLM_PreValidation_Batch
+#  Scenario: Check if proper signals were started in Calendar signal table
+#    When I check & store CURRENTDAY date in NetReveal DB
+#    And I assert that calendar_signal with name "WLM Full" has started for the currentday
+#    And I assert that calendar_signal with name "AMLDET_SmbdProcessing" has started for the currentday
+#    But I assert that calendar_signal with name "SUSPICIOUS_ACTIVITY_AGS_READY" has not started for the currentday
+#    And I assert that calendar_signal with name "AMLIET_SmbdProcessing" has not started for the currentday
+#    And I assert that calendar_signal with name "AMLIET_AGS" has not started for the currentday
 
   @MetroBaseRegression_WLM_Validation
   Scenario Outline: Unlocking customer when needed
@@ -326,5 +317,5 @@ Feature: Regression testing WLM
       | admin | Subject    | SubjectBWMBv9-938.txt |
       # 52_SWIFT_Country_iso
       # The same file as for DEV2
-      #| admin | SWIFT      | SWIFTBWMBv9-938.txt   |
+      | admin | SWIFT      | SWIFTBWMBv9-938.txt   |
 

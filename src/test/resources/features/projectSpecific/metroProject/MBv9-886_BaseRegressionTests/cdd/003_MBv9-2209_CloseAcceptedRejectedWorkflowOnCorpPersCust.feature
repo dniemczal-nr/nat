@@ -9,6 +9,8 @@
   # Rebuilding this feature to do it by API marked as TODO task.
 @MBv9-2209
 
+  # DB steps commented until connection with Adminervo prepared
+
 Feature: CDD Alert Adjudication
 
   Background:
@@ -22,19 +24,19 @@ Feature: CDD Alert Adjudication
       | fileName               |
       | Customer_MBv9-2209.txt |
 
-  Scenario Outline: Checking Metro Cdd Adjudication table
-    Then I assert that entry with given custId "<baseCustId>" from file "<fileName>", metroMessageId "<messageId>" and sentFlag "<sentFlag>" appeared in MetroCddAdjudication table
-
-    Examples:
-      | baseCustId  | fileName               | messageId | sentFlag |
-      | TA_RTA_CA_P | Customer_MBv9-2209.txt | 2209001   | N        |
-      | TA_RTR_CA_P | Customer_MBv9-2209.txt | 2209002   | N        |
-      | TA_RTR_CR_P | Customer_MBv9-2209.txt | 2209003   | N        |
-      | TA_RTA_CR_P | Customer_MBv9-2209.txt | 2209004   | N        |
-      | TA_RTA_CA_C | Customer_MBv9-2209.txt | 2209005   | N        |
-      | TA_RTR_CA_C | Customer_MBv9-2209.txt | 2209006   | N        |
-      | TA_RTR_CR_C | Customer_MBv9-2209.txt | 2209007   | N        |
-      | TA_RTA_CR_C | Customer_MBv9-2209.txt | 2209008   | N        |
+#  Scenario Outline: Checking Metro Cdd Adjudication table
+#    Then I assert that entry with given custId "<baseCustId>" from file "<fileName>", metroMessageId "<messageId>" and sentFlag "<sentFlag>" appeared in MetroCddAdjudication table
+#
+#    Examples:
+#      | baseCustId  | fileName               | messageId | sentFlag |
+#      | TA_RTA_CA_P | Customer_MBv9-2209.txt | 2209001   | N        |
+#      | TA_RTR_CA_P | Customer_MBv9-2209.txt | 2209002   | N        |
+#      | TA_RTR_CR_P | Customer_MBv9-2209.txt | 2209003   | N        |
+#      | TA_RTA_CR_P | Customer_MBv9-2209.txt | 2209004   | N        |
+#      | TA_RTA_CA_C | Customer_MBv9-2209.txt | 2209005   | N        |
+#      | TA_RTR_CA_C | Customer_MBv9-2209.txt | 2209006   | N        |
+#      | TA_RTR_CR_C | Customer_MBv9-2209.txt | 2209007   | N        |
+#      | TA_RTA_CR_C | Customer_MBv9-2209.txt | 2209008   | N        |
 
   Scenario Outline: Performing workflows: Recommend To ... and Close on Alerts
     When I log into NetReveal as "<user>"
@@ -75,16 +77,16 @@ Feature: CDD Alert Adjudication
       | admin | TA_RTR_CR_C | Customer_MBv9-2209.txt | Recommend to Reject | Close Reject   | Closed - Rejected |
       | admin | TA_RTA_CR_C | Customer_MBv9-2209.txt | Recommend to Accept | Close Accept   | Closed - Accepted |
 
-  Scenario Outline: Checking Metro Cdd Adjudication table
-    Then I assert that entry with given custId "<baseCustId>" from file "<fileName>", metroMessageId "<messageId>" and sentFlag "<sentFlag>" appeared in MetroCddAdjudication table
-
-    Examples:
-      | baseCustId  | fileName               | messageId | sentFlag |
-      | TA_RTA_CA_P | Customer_MBv9-2209.txt | 2209001   | Y        |
-      | TA_RTR_CA_P | Customer_MBv9-2209.txt | 2209002   | Y        |
-      | TA_RTR_CR_P | Customer_MBv9-2209.txt | 2209003   | Y        |
-      | TA_RTA_CR_P | Customer_MBv9-2209.txt | 2209004   | Y        |
-      | TA_RTA_CA_C | Customer_MBv9-2209.txt | 2209005   | Y        |
-      | TA_RTR_CA_C | Customer_MBv9-2209.txt | 2209006   | Y        |
-      | TA_RTR_CR_C | Customer_MBv9-2209.txt | 2209007   | Y        |
-      | TA_RTA_CR_C | Customer_MBv9-2209.txt | 2209008   | Y        |
+#  Scenario Outline: Checking Metro Cdd Adjudication table
+#    Then I assert that entry with given custId "<baseCustId>" from file "<fileName>", metroMessageId "<messageId>" and sentFlag "<sentFlag>" appeared in MetroCddAdjudication table
+#
+#    Examples:
+#      | baseCustId  | fileName               | messageId | sentFlag |
+#      | TA_RTA_CA_P | Customer_MBv9-2209.txt | 2209001   | Y        |
+#      | TA_RTR_CA_P | Customer_MBv9-2209.txt | 2209002   | Y        |
+#      | TA_RTR_CR_P | Customer_MBv9-2209.txt | 2209003   | Y        |
+#      | TA_RTA_CR_P | Customer_MBv9-2209.txt | 2209004   | Y        |
+#      | TA_RTA_CA_C | Customer_MBv9-2209.txt | 2209005   | Y        |
+#      | TA_RTR_CA_C | Customer_MBv9-2209.txt | 2209006   | Y        |
+#      | TA_RTR_CR_C | Customer_MBv9-2209.txt | 2209007   | Y        |
+#      | TA_RTA_CR_C | Customer_MBv9-2209.txt | 2209008   | Y        |

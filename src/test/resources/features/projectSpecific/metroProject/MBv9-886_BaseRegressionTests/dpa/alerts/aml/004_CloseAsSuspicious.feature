@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@11_CloseAsSuspiciousDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Dpa_alerts
+@Dpa_closing
 @11_CloseAsSuspiciousDpa
 
 Feature: AML - 011 - Alert - Close an Alert as suspicious using Key Action on Alert Details Page

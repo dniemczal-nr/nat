@@ -7,6 +7,8 @@
   # Zephyr Test
 @MBv9-729
 
+  # DB steps commented until connection with Adminervo prepared
+
 Feature: Test: Migrate v8 CDD scenarios Personal Customer Low Risk + High Risk Connected Party
 
   Background:
@@ -24,8 +26,8 @@ Feature: Test: Migrate v8 CDD scenarios Personal Customer Low Risk + High Risk C
     And I navigate to "CDD Risk" tab on Customer Details Page
     #Then I assert that customer has a proper risk with exclusion of connected party on Customer Details Page
     When I navigate to "Subjects" tab on Customer Details Page
-    # Overwritten by MBV9-1839
-    Then I assert that party with id from message: "<messageName>" and incremented number and risk: "Medium" is linked to the customer on Customer Details Page
+    # Repaired with core upgrade 9.4.0.24
+    Then I assert that party with id from message: "<messageName>" and incremented number and risk: "High" is linked to the customer on Customer Details Page
     And I logout
 
     Examples:
