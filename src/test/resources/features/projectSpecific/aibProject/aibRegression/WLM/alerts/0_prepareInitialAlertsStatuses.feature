@@ -10,11 +10,19 @@ Feature: WLM - 0 - Alert - Prepare initial alerts statuses
 
   Scenario Outline: "<user>" perform <action> action to get "<toStatus>" Alert
     When I log into NetReveal as "<user>"
+    And I search in DB and store not locked AlertCheckEntry Id that meets the following conditions:
+      | field                       | value      |
+      | Status                      | New        |
+      | Assigned To (full username) | null       |
+      | Created after date          | 10/11/2022 |
+      | Source System               | BATCH      |
+      | Type/Sub-Type               | WLM        |
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
+      | Alert ID        | remembered |
       | Date From       | 10/11/2022 |
       | Active/Inactive | Active     |
       | Type/Sub-Type   | WLM        |

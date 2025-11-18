@@ -42,6 +42,12 @@ public class DatabaseStepDefs {
         databaseDataHandler.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
     }
 
+    @When("I search in DB and store not locked AlertCheckEntry Id that meets the following conditions:")
+    public void iSearchInDbAndStoreNotLockedAlertsThatMeetsTheFollowingConditions(DataTable dataTable) {
+        List<Map<String, String>> listOfConditionMaps = dataTable.asMaps(String.class, String.class);
+        databaseDataHandler.getAndStoreNotLockedAlertIdThatMeetsConditions(listOfConditionMaps);
+    }
+
     @When("I get from DB and store alerts that have just been generated from RT messages")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromRtMessages() {
         testDataHandler.getAndStoreListOfAtTransactionGroupIdsFromResponseInfo();

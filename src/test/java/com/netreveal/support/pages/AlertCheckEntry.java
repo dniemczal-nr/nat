@@ -6,10 +6,12 @@ import java.util.List;
 public class AlertCheckEntry {
 
     private String alertId;
+    private String createdAfterDate;
     private String autoTestId;
     private String status;
     private String numberOfMatches;
     private String typeSubType;
+    private String assignedToFullUsername;
     private String actionInAuditLog;
     private String actionNotInAuditLog;
     private String matchScore;
@@ -30,6 +32,7 @@ public class AlertCheckEntry {
         this.alertId = alertId;
         this.status = status;
         this.numberOfMatches = numberOfMatches;
+        this.assignedToFullUsername = numberOfMatches;
     }
 
     public AlertCheckEntry(String alertId, String status, String numberOfMatches, String actionInAuditLog,
@@ -77,6 +80,10 @@ public class AlertCheckEntry {
         return alertId;
     }
 
+    public String getCreatedAfterDate() {
+        return createdAfterDate;
+    }
+
     public String getStatus() {
         return status;
     }
@@ -87,6 +94,10 @@ public class AlertCheckEntry {
 
     public String getTypeSubType() {
         return typeSubType;
+    }
+
+    public String getAssignedToFullUsername() {
+        return assignedToFullUsername;
     }
 
     public String getActionInAuditLog() {
@@ -158,8 +169,8 @@ public class AlertCheckEntry {
             case "Alert Id":
                 alertId = value;
                 break;
-            case "AutoTest Id":
-                autoTestId = value;
+            case "Created after date":
+                createdAfterDate = value;
                 break;
             case "Status":
                 status = value;
@@ -167,8 +178,11 @@ public class AlertCheckEntry {
             case "Number Of Matches":
                 numberOfMatches = value;
                 break;
-            case "Type/SubType":
+            case "Type/Sub-Type":
                 typeSubType = value;
+                break;
+            case "Assigned To (full username)":
+                assignedToFullUsername = value;
                 break;
             case "Action In AuditLog":
                 actionInAuditLog = value;
