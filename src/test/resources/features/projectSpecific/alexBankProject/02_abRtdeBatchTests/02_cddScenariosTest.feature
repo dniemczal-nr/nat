@@ -61,7 +61,6 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | AB_P_SOURCEFUNDS_N01   | Source Of Funds Risk                                      | 0       |
       | AB_P_POSITION_HELD_P01 | Position Held Risk                                        | 1500    |
       | AB_P_POSITION_HELD_P02 | Position Held Risk                                        | 1       |
-      | AB_C_POSITION_HELD_N01 | Position Held Risk                                        | 0       |
       | AB_P_POSITION_HELD_N01 | Position Held Risk                                        | 0       |
       | AB_P_PREPAID_P01       | Number of prepaid cards Risk                              | 0       |
       | AB_P_PREPAID_P02       | Number of prepaid cards Risk                              | 1       |
@@ -91,9 +90,9 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | AB_C_SAFEDEPOSIT_P03   | Number of safe deposit boxes Risk                         | 250     |
       | AB_C_SAFEDEPOSIT_P04   | Number of safe deposit boxes Risk                         | 250     |
       | AB_P_SAFEDEPOSIT_N01   | Number of safe deposit boxes Risk                         | 0       |
-      | AB_C_COUNTRYINCORP_P01 | Country of incorporation  Risk                            | 1500    |
-      | AB_P_COUNTRYINCORP_N01 | Country of incorporation  Risk                            | 0       |
-      | AB_C_COUNTRYINCORP_N01 | Country of incorporation  Risk                            | 0       |
+      | AB_C_COUNTRYINCORP_P01 | Country of Incorporation  Risk                            | 1500    |
+      | AB_P_COUNTRYINCORP_N01 | Country of Incorporation  Risk                            | 0       |
+      | AB_C_COUNTRYINCORP_N01 | Country of Incorporation  Risk                            | 0       |
       | AB_C_LEGALADRESS_P01   | Country of legal address Risk                             | 55000   |
       | AB_P_LEGALADRESS_N01   | Country of legal address Risk                             | 0       |
       | AB_C_LEGALADRESS_N01   | Country of legal address Risk                             | 0       |
