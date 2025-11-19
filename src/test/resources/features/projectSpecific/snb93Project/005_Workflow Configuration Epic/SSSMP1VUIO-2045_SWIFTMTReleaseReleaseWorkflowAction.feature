@@ -53,7 +53,7 @@
      And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
      And I click radio button with label: "Stay on this alert"
      And I click button with label: "Save"
-     #And I click button with label: "Confirm"
+     And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
      And I confirm there is no second response on queue "BESS.OUT.2"
 
@@ -95,7 +95,7 @@
      And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
      And I click radio button with label: "Stay on this alert"
      And I click button with label: "Save"
-     #And I click button with label: "Confirm"
+     And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
 
 
