@@ -16,9 +16,9 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
 
     Examples:
-      | customerREF             | customerID          | checkName      | ctFlag | value |
-      | P_WLMCRIME_P01_ABCB_REF | P_WLMCRIME_P01_ABCB | WLM Crime Risk | Yes    | 55000 |
-      | C_WLMCRIME_P01_ABCB_REF | C_WLMCRIME_P01_ABCB | WLM Crime Risk | Yes    | 55000 |
+      | customerREF           | customerID        | checkName      | ctFlag | value |
+      | AB_P_WLMCRIME_P01_REF | AB_P_WLMCRIME_P01 | WLM Crime Risk | Yes    | 55000 |
+      | AB_C_WLMCRIME_P01_REF | AB_C_WLMCRIME_P01 | WLM Crime Risk | Yes    | 55000 |
 
   Scenario Outline: Verify On other watchlist scenario through batch
     When I open NetReveal Environment
@@ -33,9 +33,9 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
 
     Examples:
-      | customerREF                 | customerID              | checkName                  | oowFlag | value |
-      | P_ONOTHERWATCH_P01_ABCB_REF | P_ONOTHERWATCH_P01_ABCB | On Other Watch List 1 Risk | Yes     | 55000 |
-      | C_ONOTHERWATCH_P01_ABCB_REF | C_ONOTHERWATCH_P01_ABCB | On Other Watch List 1 Risk | Yes     | 55000 |
+      | customerREF               | customerID            | checkName                  | oowFlag | value |
+      | AB_P_ONOTHERWATCH_P01_REF | AB_P_ONOTHERWATCH_P01 | On Other Watch List 2 Risk | Yes     | 55000 |
+      | AB_C_ONOTHERWATCH_P01_REF | AB_C_ONOTHERWATCH_P01 | On Other Watch List 2 Risk | Yes     | 55000 |
 
   Scenario Outline: Verify PEP Type scenario through batch
     When I open NetReveal Environment
@@ -51,8 +51,8 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
 
     Examples:
-      | customerREF               | customerID            | checkName         | pepType       | value |
-      | P_PEPTYPEWLM_P01_ABCB_REF | P_PEPTYPEWLM_P01_ABCB | WLM PEP Type Risk | International | 55000 |
+      | customerREF             | customerID          | checkName         | pepType       | value |
+      | AB_P_PEPTYPEWLM_P01_REF | AB_P_PEPTYPEWLM_P01 | WLM PEP Type Risk | International | 55000 |
 
   Scenario Outline: Verify WLM Sanctioned Risk scenario through batch
     When I open NetReveal Environment
@@ -66,9 +66,9 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
 #    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
     Examples:
-      | customerREF                | customerID             | checkName           | sncFlag | value |
-      | P_WLMSANCTION_P01_ABCB_REF | P_WLMSANCTION_P01_ABCB | WLM Sanctioned Risk | Yes     | 55000 |
-      | C_WLMSANCTION_P01_ABCB_REF | C_WLMSANCTION_P01_ABCB | WLM Sanctioned Risk | Yes     | 55000 |
+      | customerREF              | customerID           | checkName           | sncFlag | value |
+      | AB_P_WLMSANCTION_P01_REF | AB_P_WLMSANCTION_P01 | WLM Sanctioned Risk | Yes     | 55000 |
+      | AB_C_WLMSANCTION_P01_REF | AB_C_WLMSANCTION_P01 | WLM Sanctioned Risk | Yes     | 55000 |
 
   Scenario Outline: Verify WLM PEP Status scenario through batch
     When I open NetReveal Environment
@@ -82,8 +82,8 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
 #    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
     Examples:
-      | customerREF                 | customerID              | checkName           | pepFlag | value |
-      | P_WLMPEPSTATUS_P01_ABCB_REF | P_WLMPEPSTATUS_P01_ABCB | WLM PEP Status Risk | Yes     | 55000 |
+      | customerREF               | customerID            | checkName           | pepFlag | value |
+      | AB_P_WLMPEPSTATUS_P01_REF | AB_P_WLMPEPSTATUS_P01 | WLM PEP Status Risk | Yes     | 55000 |
 
   Scenario Outline: Verify Manual Risk Adjustment scenario through batch
     When I open NetReveal Environment

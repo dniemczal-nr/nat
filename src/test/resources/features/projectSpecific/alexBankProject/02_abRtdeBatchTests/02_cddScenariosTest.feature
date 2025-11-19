@@ -94,14 +94,12 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | AB_P_COUNTRYINCORP_N01 | Country of Incorporation  Risk                            | 0       |
       | AB_C_COUNTRYINCORP_N01 | Country of Incorporation  Risk                            | 0       |
       | AB_C_LEGALADRESS_P01   | Country of legal address Risk                             | 55000   |
-      | AB_P_LEGALADRESS_N01   | Country of legal address Risk                             | 0       |
       | AB_C_LEGALADRESS_N01   | Country of legal address Risk                             | 0       |
       | AB_P_ORIGIN_P01        | Country of Origin Risk                                    | 1500    |
       | AB_P_ORIGIN_N01        | Country of Origin Risk                                    | 0       |
-      | AB_C_ORIGIN_N02        | Country of Origin Risk                                    | 0       |
-      | AB_P_CRIMTERROR_P01    | Criminal Terrorism Allegation Risk                        | 55000   |
-      | AB_C_CRIMTERROR_N01    | Criminal Terrorism Allegation Risk                        | 0       |
-      | AB_P_CRIMTERROR_N01    | Criminal Terrorism Allegation Risk                        | 0       |
+      | AB_P_CRIMTERROR_P01    | Criminal/Terrorism Allegation Risk                        | 55000   |
+      | AB_C_CRIMTERROR_N01    | Criminal/Terrorism Allegation Risk                        | 0       |
+      | AB_P_CRIMTERROR_N01    | Criminal/Terrorism Allegation Risk                        | 0       |
       | AB_P_EMPLOYMENT_P01    | Employment Status Risk                                    | 1       |
       | AB_C_EMPLOYMENT_P01    | Employment Status Risk                                    | 1       |
       | AB_P_EMPLOYMENT_N01    | Employment Status Risk                                    | 0       |
@@ -112,28 +110,23 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | AB_C_HIGHSECTOR_P01    | Links to high risk sectors Risk                           | 200     |
       | AB_C_HIGHSECTOR_P02    | Links to high risk sectors Risk                           | 200     |
       | AB_C_HIGHSECTOR_P03    | Links to high risk sectors Risk                           | 1       |
-      | AB_P_HIGHSECTOR_N01    | Links to high risk sectors Risk                           | 0       |
-      | AB_P_NATIONALITY_P01   | Nationality Risk                                          | 5000    |
-      | AB_C_NATIONALITY_N01   | Nationality Risk                                          | 0       |
+      | AB_P_NATIONALITY_P01   | Nationality Risk                                          | 1500    |
       | AB_P_RESIDENCE_P01     | Residence Risk                                            | 55000   |
-      | AB_C_RESIDENCE_N01     | Residence Risk                                            | 0       |
-      | AB_P_AFC_P01           | AFC analysis Legal proceedings Risk                       | 5000    |
-      | AB_C_AFC_P01           | AFC analysis Legal proceedings Risk                       | 5000    |
-      | AB_P_AFC_N01           | AFC analysis Legal proceedings Risk                       | 0       |
+      | AB_P_AFC_P01           | AFC analysis (Legal proceedings) Risk                     | 5000    |
+      | AB_C_AFC_P01           | AFC analysis (Legal proceedings) Risk                     | 5000    |
+      | AB_P_AFC_N01           | AFC analysis (Legal proceedings) Risk                     | 0       |
       | AB_P_SOURCEWEALTH_P01  | Source of Wealth Risk                                     | 300     |
       | AB_C_SOURCEWEALTH_P01  | Source of Wealth Risk                                     | 300     |
-      | AB_P_SOURCEWEALTH_N01  | Source of Wealth Risk                                     | 300     |
+      | AB_P_SOURCEWEALTH_N01  | Source of Wealth Risk                                     | 0       |
       | AB_C_BEARER_P01        | Companies issuing bearer shares risk                      | 55000   |
       | AB_C_BEARER_N01        | Companies issuing bearer shares risk                      | 0       |
       | AB_C_ARMAMENTS_P01     | Armaments Flag Risk                                       | 5000    |
       | AB_C_ARMAMENTS_N01     | Armaments Flag Risk                                       | 0       |
-      | AB_P_ARMAMENTS_N02     | Armaments Flag Risk                                       | 0       |
       | AB_P_TRUSTEE_P01       | Trustee Risk                                              | 5000    |
       | AB_C_TRUSTEE_P01       | Trustee Risk                                              | 5000    |
       | AB_P_TRUSTEE_N01       | Trustee Risk                                              | 0       |
       | AB_C_COMPANYFORM_P01   | Company Form Risk                                         | 5000    |
       | AB_C_COMPANYFORM_N01   | Company Form Risk                                         | 0       |
-      | AB_P_COMPANYFORM_N01   | Company Form Risk                                         | 0       |
       | AB_P_COMPLIANCE_P01    | Compliance Risk                                           | 0       |
       | AB_C_COMPLIANCE_P01    | Compliance Risk                                           | 0       |
       | AB_P_COMPLIANCE1_P01   | Compliance Risk 1                                         | 5000    |
@@ -157,10 +150,9 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | AB_C_CUSTSEGMENT_P01   | Customer Segment Risk                                     | 5000    |
       | AB_P_CUSTSEGMENT_N01   | Customer Segment Risk                                     | 0       |
       | AB_P_RESIDENCYFLAG_P01 | Residency Flag Risk                                       | 1500    |
-      | AB_C_RESIDENCYFLAG_N01 | Residency Flag Risk                                       | 0       |
       | AB_P_RESIDENCYFLAG_N01 | Residency Flag Risk                                       | 0       |
       | AB_P_ECONOMIC_P01      | Economic Group Risk (a.k.a. Economic Group Contamination) | 80      |
       | AB_C_ECONOMIC_P01      | Economic Group Risk (a.k.a. Economic Group Contamination) | 80      |
       | AB_P_ECONOMIC_N01      | Economic Group Risk (a.k.a. Economic Group Contamination) | 0       |
-      | AB_P_ACTIVEWLM_P01     | Active WLM Alert Risk                                     | 55000   |
-      | AB_C_ACTIVEWLM_P01     | Active WLM Alert Risk                                     | 55000   |
+      | AB_P_ACTIVEWLM_P01     | Active WLM Alert                                          | 55000   |
+      | AB_C_ACTIVEWLM_P01     | Active WLM Alert                                          | 55000   |
