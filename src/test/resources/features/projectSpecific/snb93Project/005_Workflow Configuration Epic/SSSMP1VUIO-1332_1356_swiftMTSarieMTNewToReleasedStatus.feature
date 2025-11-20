@@ -83,9 +83,9 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
     Examples:
-      | users | username | comment              | name        | dataSource |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+      | users | username | dataSource |
+      | admin | %System% | SARIE      |
+      | admin | %System% | SWIFT      |
 
   Scenario: 2-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
@@ -104,6 +104,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "AML" value
+    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -174,9 +175,9 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
     Examples:
-      | users | username | comment              | name        | dataSource |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+      | users | username | dataSource |
+      | admin | %System% | SARIE      |
+      | admin | %System% | SWIFT      |
 
   Scenario: 3-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
@@ -195,6 +196,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "AML" value
+    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -265,9 +267,9 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
     Examples:
-      | users | username | comment              | name        | dataSource |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+      | users | username | dataSource |
+      | admin | %System% | SARIE      |
+      | admin | %System% | SWIFT      |
 
   Scenario: 4-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
@@ -286,6 +288,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
       #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -329,9 +332,9 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     Examples:
-      | users | username | comment              | name        | dataSource |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+      | users | username | dataSource |
+      | admin | %System% | SARIE      |
+      | admin | %System% | SWIFT      |
 
   Scenario: 5-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
@@ -350,6 +353,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -420,9 +424,9 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     Examples:
-      | users | username | comment              | name        | dataSource |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+      | users | username | dataSource |
+      | admin | %System% | SARIE      |
+      | admin | %System% | SWIFT      |
 
   Scenario: 6-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
@@ -441,6 +445,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -511,9 +516,9 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     Examples:
-      | users | username | comment              | name        | dataSource |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+      | users | username | dataSource |
+      | admin | %System% | SARIE      |
+      | admin | %System% | SWIFT      |
 
   Scenario: 7-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
@@ -532,6 +537,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -601,9 +607,9 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     Examples:
-      | users | username | comment              | name        | dataSource |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+      | users | username | dataSource |
+      | admin | %System% | SARIE      |
+      | admin | %System% | SWIFT      |
 
   Scenario: 8-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
@@ -622,6 +628,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -718,9 +725,9 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     Examples:
-      | users | username | comment              | name        | dataSource |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+      | users | username | dataSource |
+      | admin | %System% | SARIE      |
+      | admin | %System% | SWIFT      |
 
   Scenario: 9-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
@@ -739,6 +746,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -835,6 +843,6 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     Examples:
-      | users | username | comment              | name        | dataSource |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+      | users | username | dataSource |
+      | admin | %System% | SARIE      |
+      | admin | %System% | SWIFT      |
