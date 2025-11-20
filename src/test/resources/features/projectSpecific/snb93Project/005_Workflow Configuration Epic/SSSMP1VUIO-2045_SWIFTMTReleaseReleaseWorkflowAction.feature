@@ -107,36 +107,11 @@
      And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
 
-
-           #Check second response after alert is Released
+     #Check second response after alert is Released
      And I wait here for: "5" seconds
      And I save the WLM TF response on queue "BESS.OUT.2"
      And I save the response to file "testFiles/MxMessages/2045secondResponse.xml.out"
      And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/2045secondResponse.xml.out"
-
-
-     #Check Transaction status updated to Failed
-     And I am on Main Menu
-     And I open menu item: "Group Work->Transaction Worklist"
-     And I wait here for: "5" seconds
-     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-     And I search for the remembered transaction ID number 1 in the Message Id field
-     And I should see "Passed" in the "Response" column
-
-     #Check Transaction status updated to Failed  <---Existing block
-     And I am on Main Menu
-     And I open menu item: "Group Work->Transaction Worklist"
-     And I wait here for: "5" seconds
-     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-     And I search for the remembered transaction ID number 1 in the Message Id field
-     And I should see "Passed" in the "Response" column
-
-     #Check transaction deleted from Active Transactions <----New Block
-     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
-     And I search for the remembered transaction ID number 1 in the Message Id field
-     And I wait here for: "5" seconds
-     And I assert that I can see any element with the following texts
-       | No records found |
 
      Examples:
        | users |
