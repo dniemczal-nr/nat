@@ -191,6 +191,16 @@ public class DatabaseStepDefs {
         databaseDataHandler.iCheckAndStoreCurrentDayDateInDb();
     }
 
+    @When("I check ENDOFDAY date in NetReveal DB & store it")
+    public void iCheckEndOfDayDateInNetRevealDbAndStoreIt() {
+        databaseDataHandler.iCheckAndStoreEndOfDayDateInDb();
+    }
+
+    @When("I check last date of {string} process in CALENDAR_SIGNAL table NetReveal DB & store it")
+    public void iCheckLastDateOfProcessInNetRevealDbAndStoreIt(String processName) {
+        databaseDataHandler.iCheckAndStoreLastDateOfProcessInCalendarSignalInDb(processName);
+    }
+
     //zurichonly
     @When("I run an sql script to change some flags for the purposes of screening process")
     public void iRunSqlScriptToChangeSomeFlagsForThePurposesOfBatchProcessing() {

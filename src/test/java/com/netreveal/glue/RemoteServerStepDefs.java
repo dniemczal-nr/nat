@@ -238,10 +238,29 @@ public class RemoteServerStepDefs {
 
     @When("I change endofday value to stored CURRENTDAY value, increment it by {int} days and store")
     public void iChangeEndofdayValueToStoredCurrentDayValueIncrementItByDaysAndStore(int days) {
-        String endOfDay = scenarioDataContainer.getValue("CURRENTDAY");
-        String newEndOfDay = utils.addDaysToDate(endOfDay.trim(), days, "yyyyMMdd");
+        String currentDay = scenarioDataContainer.getValue("CURRENTDAY");
+        String newEndOfDay = utils.addDaysToDate(currentDay.trim(), days, "yyyyMMdd");
         scenarioDataContainer.putValue("endofday", newEndOfDay);
     }
+
+    @When("I change endofday value based on the stored ENDOFDAY, CURRENTDAY and date from CALENDAR_SIGNAL and store it")
+    public void iChangeEndofdayValueBasedOnStoredCurrentdayAndDateFromCalendarSignalAndStoreIt() {
+        String endOfDay = scenarioDataContainer.getValue("ENDOFDAY");
+        String currentDay = scenarioDataContainer.getValue("CURRENTDAY");
+        String lastProcessCalendarSignalDate = scenarioDataContainer.getValue("lastCalendarSignalDate");
+        int lastProcessVsCurrentDay = utils.compareTwoStringDates(lastProcessCalendarSignalDate, "yyyyMMdd",
+                currentDay, "yyyyMMdd");
+        int currentDayVsEndOfDay = utils.compareTwoStringDates(currentDay, "yyyyMMdd",
+                lastProcessCalendarSignalDate, "yyyyMMdd");
+        String newEndOfDay = null;
+        if (lastProcessVsCurrentDay >= 0) {
+            newEndOfDay = utils.addDaysToDate(currentDay.trim(), 1, "yyyyMMdd");
+        } else {
+            newEndOfDay = currentDay;
+        }
+        scenarioDataContainer.putValue("endofday", newEndOfDay);
+    }
+
 
     @When("I get file {string} from {string} REMOTE server directory and save it in local {string} test "
             + "files directory")

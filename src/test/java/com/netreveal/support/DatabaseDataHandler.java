@@ -377,6 +377,25 @@ public class DatabaseDataHandler {
         scenarioDataContainer.putValue("CURRENTDAY", currentDay);
     }
 
+    public void iCheckAndStoreEndOfDayDateInDb() {
+        netRevealDatabase.loadQueryResultSet("select ENDOFDAY from calendar_state");
+        String endOfDay = netRevealDatabase.getSingleColumnValuesFromResultSet("ENDOFDAY").get(0);
+        logger.info("ENDOFDAY: " + endOfDay);
+        scenarioDataContainer.putValue("ENDOFDAY", endOfDay);
+    }
+
+    public void iCheckAndStoreLastDateOfProcessInCalendarSignalInDb(String processName) {
+        String query = "SELECT BUSINESS_DAY FROM CALENDAR_SIGNAL cs \n"
+                + "WHERE SIGNAL_GROUP_NAME = '" + processName + "'\n"
+                + "AND DELETED = 'Y'\n"
+                + "ORDER BY BUSINESS_DAY desc \n"
+                + "FETCH FIRST 1 ROWS ONLY\n";
+        netRevealDatabase.loadQueryResultSet(query);
+        String lastCalendarSignalDate = netRevealDatabase.getSingleColumnValuesFromResultSet("BUSINESS_DAY").get(0);
+        logger.info("lastCalendarSignalDate_" + processName + ": " + lastCalendarSignalDate);
+        scenarioDataContainer.putValue("lastCalendarSignalDate", lastCalendarSignalDate);
+    }
+
     public void getRiskModelCurrentlyInProduction() {
         String query = "SELECT ID FROM RISK_MODEL WHERE CURRENT_PRODUCTION = 1";
         scenarioDataContainer.putValue("riskModelCurrentlyInProduction", String.valueOf(
