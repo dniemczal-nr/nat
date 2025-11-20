@@ -12,6 +12,15 @@
    Background:
      Given I open NetReveal Environment
 
+#    Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
+#      When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-2045_SWIFTMTtestmessage_e2e_2alerts.xml"
+#      And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#      And I wait here for: "5" seconds
+#      And I save the WLM TF response on queue "BESS.OUT.1"
+#      And I save the response to file "testFiles/MxMessages/sanity/messages/2045mxMessage.xml.out"
+#      And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/2045mxMessage.xml.out"
+#      And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/2045mxMessage.xml.out"
+
 
    Scenario: Prepare test message
      When I clear the message queue "BESS.OUT.2"
@@ -113,6 +122,21 @@
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
      And I search for the remembered transaction ID number 1 in the Message Id field
      And I should see "Passed" in the "Response" column
+
+     #Check Transaction status updated to Failed  <---Existing block
+     And I am on Main Menu
+     And I open menu item: "Group Work->Transaction Worklist"
+     And I wait here for: "5" seconds
+     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
+     And I search for the remembered transaction ID number 1 in the Message Id field
+     And I should see "Passed" in the "Response" column
+
+     #Check transaction deleted from Active Transactions <----New Block
+     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
+     And I search for the remembered transaction ID number 1 in the Message Id field
+     And I wait here for: "5" seconds
+     And I assert that I can see any element with the following texts
+       | No records found |
 
      Examples:
        | users |
