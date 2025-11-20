@@ -82,11 +82,13 @@ Feature: SSSMP1VUIO-264-AML Supervisor Menu permissions
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I see page with title: "Standard List Manager"
     Then I see the following values in field-value pairs in Lists section
-      | Expected Key                        | Expected Value |
-      | AML Monitoring Exclusion List-SARIE | Generic List   |
-      | AML Monitoring Exclusion List-SWIFT | Generic List   |
-      | AML Monitoring List - SARIE         | Generic List   |
-      | AML Monitoring List - SWIFT         | Generic List   |
+      | Expected Key                            | Expected Value |
+      | AML Monitoring Exclusion List-SARIE     | Generic List   |
+      | AML Monitoring Exclusion List-SWIFT     | Generic List   |
+      | AML Monitoring Exclusion List-MoneyGram | Generic List   |
+      | AML Monitoring List - SARIE             | Generic List   |
+      | AML Monitoring List - SWIFT             | Generic List   |
+      | AML Monitoring List-MoneyGram           | Generic List   |
 #Check HomePage and Get Next TF Alert
     And I am on Main Menu
     And I assert that menu item: "My Work->Home" "is" available
