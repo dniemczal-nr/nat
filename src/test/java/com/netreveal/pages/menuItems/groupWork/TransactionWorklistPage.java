@@ -308,7 +308,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
         if (matcher.find()) {
             String trxId = matcher.group(1).trim();
-            scenarioDataContainer.putValue("transactionId", trxId);
+            scenarioDataContainer.putValue("currentTransactionId", trxId);
             System.out.println("Transaction ID remembered: " + trxId);
         } else {
             throw new AssertionError("No trxId found after <key><![CDATA[trxId]]></key> in response file.");
@@ -364,7 +364,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void insertRememberedTransactionIdIntoMessageId() {
-        String txnId = scenarioDataContainer.getValue("transactionId");
+        String txnId = scenarioDataContainer.getValue("currentTransactionId");
         if (txnId == null || txnId.isEmpty()) {
             throw new AssertionError("No remembered transaction ID to insert.");
         }
