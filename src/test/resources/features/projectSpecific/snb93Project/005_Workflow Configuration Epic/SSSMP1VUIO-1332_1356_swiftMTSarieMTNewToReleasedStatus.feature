@@ -1,48 +1,49 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1332 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev2.ui.1.fs.caws.local -Dapplication.port=9080 -Dapplication.environment=snb_dev293
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1332_1356 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080 -Dapplication.environment=snb_dev93
+
 
 @Background
-
-@snb_apps_93
 @SSSMP1VUIO-1332
+@SSSMP1VUIO-1356
+@snb_apps_93
 @snb_apps_93_1.9.0
 @snb_apps_93_005
 
-  #SNB 1: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Release Requested > Released)
-  #SNB 2: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
-  #SNB 3: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
-  #SNB 4: Workflow for Payment Operations (New > Under Investigation > Release Requested > Released)
-  #SNB 5: Workflow for Payment Operations (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
-  #SNB 6: Workflow for Payment Operations (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
-  #SNB 7: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
-  #SNB 8: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
-  #SNB 9: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
+  #SNB 1: Workflow for AML/SSU/Compliance SWIFT MT & SARIE MT (New > Under Investigation > Release Requested > Released)
+  #SNB 2: Workflow for AML/SSU/Compliance SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
+  #SNB 3: Workflow for AML/SSU/Compliance SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
+  #SNB 4: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Release Requested > Released)
+  #SNB 5: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
+  #SNB 6: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
+  #SNB 7: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
+  #SNB 8: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
+  #SNB 9: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
 
-Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
+Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Released status
 
   Background:
     Given I open NetReveal Environment
     # there are already alerts in the correct domain
 
+  Scenario: 1-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1356-SARIEMTMessageForAMLDomain.xml |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForAMLDomain.xml |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
+
   #SCENARIO 1
-  Scenario Outline:  SNB 1: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Release Requested > Released)
+  Scenario Outline:  SNB 1: Workflow for AML /SSU/Compliance SWIFT MT & SARIE MT (New > Under Investigation > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForAMLDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value         |
-      | Date From                | 01/05/2009    |
       | Alert ID                 | %W%           |
-      | Active/Inactive          | Active        |
-      | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1332 |
-
+      | Unique Message Reference | SMT#1332#1356 |
+      | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "AML" value
+    And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-#    And I wait here for: "10" seconds
-        #Execute ASSIGN ACTION (New > Under Investigation)
+    #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME |
@@ -51,13 +52,12 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Under Investigation"
-      # ASSIGN Audit Log
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "Assign" is present on Alert Audit Log page
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-      #Execute REQUEST RELEASE ACTION (Under Investigation > Request Release)
+    #Execute Request Release
     When I hove over Key Actions button
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -65,50 +65,47 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     And I search and select for "<username>" user in "AML Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Release Requested"
-      # REQUEST RELEASE Audit Log
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "Request Release" is present on Alert Audit Log page
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Release Requested" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-      #Execute RELEASE ACTION (Release Requested > Release)
+    #Execute Release
     When I hove over Key Actions button
     And I select key action type: "Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"
     And I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Released"
-      # REQUEST RELEASE Audit Log
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "Release" is present on Alert Audit Log page
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User |
+      | users | username | comment              | name        | dataSource |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+
+  Scenario: 2-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1356-SARIEMTMessageForAMLDomain.xml |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForAMLDomain.xml |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
     #SCENARIO 2:
-  Scenario Outline:  SNB 2: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
+  Scenario Outline:  SNB 2: Workflow for AML /SSU/Compliance SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForAMLDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value         |
-      | Date From                | 01/05/2009    |
       | Alert ID                 | %W%           |
-      | Active/Inactive          | Active        |
-      | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1332 |
-
+      | Unique Message Reference | SMT#1332#1356 |
+      | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "AML" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-#    And I wait here for: "10" seconds
-        #Execute ASSIGN ACTION (New > Under Investigation)
+    #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME |
@@ -176,31 +173,30 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User |
+      | users | username | comment              | name        | dataSource |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+
+  Scenario: 3-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1356-SARIEMTMessageForAMLDomain.xml |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForAMLDomain.xml |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
     #SCENARIO 3:
-  Scenario Outline:  SNB 3: Workflow for AML /SSU/Compliance SWIFT MT (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
+  Scenario Outline:  SNB 3: Workflow for AML /SSU/Compliance SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForAMLDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value         |
-      | Date From                | 01/05/2009    |
       | Alert ID                 | %W%           |
-      | Active/Inactive          | Active        |
-      | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1332 |
-
+      | Unique Message Reference | SMT#1332#1356 |
+      | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "AML" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-#    And I wait here for: "5" seconds
-        #Execute ASSIGN ACTION (New > Under Investigation)
+    #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     And I see following values in dropdown field
       | VALUE                         | DROPDOWN FIELD NAME |
@@ -268,30 +264,29 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User |
+      | users | username | comment              | name        | dataSource |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+
+  Scenario: 4-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
     #SCENARIO 4:
-  Scenario Outline: SNB 4: Workflow for Payment Operations (New > Under Investigation > Release Requested > Released)
+  Scenario Outline: SNB 4: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Release Requested > Released)
     When I log into NetReveal as "<users>"
-  And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
-  And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-  #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value         |
-      | Date From                | 01/05/2009    |
       | Alert ID                 | %W%           |
-      | Active/Inactive          | Active        |
-      | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1332 |
-
+      | Unique Message Reference | SMT#1332#1356 |
+      | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-#    And I wait here for: "10" seconds
       #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
@@ -333,30 +328,29 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User |
+      | users | username | comment              | name        | dataSource |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+
+  Scenario: 5-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
     #SCENARIO 5:
-  Scenario Outline:  SNB 5: Workflow for Payment Operations (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
+  Scenario Outline:  SNB 5: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value         |
-      | Date From                | 01/05/2009    |
       | Alert ID                 | %W%           |
-      | Active/Inactive          | Active        |
-      | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1332 |
-
+      | Unique Message Reference | SMT#1332#1356 |
+      | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-#    And I wait here for: "10" seconds
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
@@ -425,32 +419,30 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User |
+      | users | username | comment              | name        | dataSource |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+
+  Scenario: 6-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
     #SCENARIO 6:
-  Scenario Outline:  SNB 6: Workflow for Payment Operations (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
+  Scenario Outline:  SNB 6: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value         |
-      | Date From                | 01/05/2009    |
       | Alert ID                 | %W%           |
-      | Active/Inactive          | Active        |
-      | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1332 |
-
+      | Unique Message Reference | SMT#1332#1356 |
+      | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-#    And I wait here for: "10" seconds
-
-        #Execute ASSIGN ACTION (New > Under Investigation)
+    #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
       | VALUE                         | DROPDOWN FIELD NAME |
@@ -518,31 +510,30 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User |
+      | users | username | comment              | name        | dataSource |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+
+  Scenario: 7-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
     #SCENARIO 7:
-  Scenario Outline:  SNB 7: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
+  Scenario Outline:  SNB 7: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value         |
-      | Date From                | 01/05/2009    |
       | Alert ID                 | %W%           |
-      | Active/Inactive          | Active        |
-      | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1332 |
-
+      | Unique Message Reference | SMT#1332#1356 |
+      | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-#    And I wait here for: "5" seconds
-        #Execute ASSIGN ACTION (New > Under Investigation)
+    #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
       | VALUE                         | DROPDOWN FIELD NAME |
@@ -609,30 +600,29 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User |
+      | users | username | comment              | name        | dataSource |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+
+  Scenario: 8-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
     #SCENARIO 8:
-  Scenario Outline:  SNB 8: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
+  Scenario Outline:  SNB 8: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value         |
-      | Date From                | 01/05/2009    |
       | Alert ID                 | %W%           |
-      | Active/Inactive          | Active        |
-      | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1332 |
-
+      | Unique Message Reference | SMT#1332#1356 |
+      | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-#    And I wait here for: "10" seconds
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -727,30 +717,29 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User |
+      | users | username | comment              | name        | dataSource |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
+
+  Scenario: 9-Prepare test message
+    When I send messages via SOAP API from files and return with "HIT"
+      | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml |
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
     #SCENARIO 9:
-  Scenario Outline:  SNB 9: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
+  Scenario Outline:  SNB 9: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
     When I log into NetReveal as "<users>"
-    And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1332_MTMessageForPaymentOperationDomain.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    #And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value         |
-      | Date From                | 01/05/2009    |
       | Alert ID                 | %W%           |
-      | Active/Inactive          | Active        |
-      | Status                   | New           |
-      | Unique Message Reference | #1#1#1#1#1332 |
-
+      | Unique Message Reference | SMT#1332#1356 |
+      | Data Source              | <dataSource>  |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-#    And I wait here for: "5" seconds
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
@@ -845,7 +834,7 @@ Feature: SSSMP1VUIO-1332-Testing - Workflow - SWIFT MT New to Released status
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
-
     Examples:
-      | users | username | comment              | name        |
-      | admin | %System% | Test SSSMP1VUIO-1332 | System User |
+      | users | username | comment              | name        | dataSource |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SARIE      |
+      | admin | %System% | Test SSSMP1VUIO-1332 | System User | SWIFT      |
