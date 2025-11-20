@@ -591,7 +591,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click button with label: \"([^\"]*)\" in popup section$")
     public void iClickButtonWithLabelinPopup(String label) throws Throwable {
         WebElement section = utils.getPopupSectionByName("");
-        String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
+        String xpath = String.format("//button[(@title='%s') or (normalize-space(text())='%s')]", label, label);
         waits.waitForElementVisibility(By.xpath(xpath));
         try {
             section.findElement(By.xpath(xpath)).click();
@@ -1775,6 +1775,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 utils.iSeeFieldLabeled(valueRow.get("FIELD LABEL"), valueRow.get("SECTION NAME"));
             } catch (StaleElementReferenceException ex) {
                 utils.iSeeFieldLabeled(valueRow.get("FIELD LABEL"), valueRow.get("SECTION NAME"));
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
+    @Then("^I see following fields in popup section$")
+    public void iSeeFollowingFieldsInPopupSection(List<Map<String, String>> valueList) throws Throwable {
+        WebElement popupSection = driver.findElement(By.id("screenPopupContainer"));
+        waits.waitForElementVisibility(By.id("screenPopupContainer"));
+        for (Map<String, String> valueRow : valueList) {
+            String fieldLabel = valueRow.get("FIELD LABEL");
+            try {
+                utils.iSeeFieldLabeledInSection(fieldLabel, popupSection);
+            } catch (StaleElementReferenceException ex) {
+                utils.iSeeFieldLabeledInSection(fieldLabel, popupSection);
             }
         }
         iWaitForProcessingEnd();
