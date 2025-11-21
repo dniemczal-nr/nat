@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-262
-@snb_apps_93_2.00.0
+@snb_apps_93_2.02.0
 @snb_apps_93_006
 
 
@@ -45,6 +45,7 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | payment_ops_supervisor | W%     | Payment Operations | SarieMX     |
       | payment_ops_supervisor | W%     | Payment Operations | SWIFT       |
       | payment_ops_supervisor | W%     | Payment Operations | SARIE       |
+      | payment_ops_supervisor | W%     | Payment Operations | QuickPay    |
 
   Scenario Outline: 2 - Negative test for Payment Ops Supervisor from Information Requested status
     When I log into NetReveal as "admin"
@@ -104,6 +105,7 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | payment_ops_supervisor | W%     | Payment Operations | SarieMX     |
       | payment_ops_supervisor | W%     | Payment Operations | SWIFT       |
       | payment_ops_supervisor | W%     | Payment Operations | SARIE       |
+      | payment_ops_supervisor | W%     | Payment Operations | QuickPay    |
 
   Scenario Outline: 3 - Negative test for Payment Ops Supervisor from No Response status
     When I log into NetReveal as "admin"
@@ -177,6 +179,7 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | payment_ops_supervisor | W%     | Payment Operations | SarieMX     |
       | payment_ops_supervisor | W%     | Payment Operations | SWIFT       |
       | payment_ops_supervisor | W%     | Payment Operations | SARIE       |
+      | payment_ops_supervisor | W%     | Payment Operations | QuickPay    |
 
 
   Scenario Outline: 4 - Positive test Investigation Required for Payment Ops Supervisor from Reject Requested, Release Requested status
@@ -238,6 +241,8 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | payment_ops_supervisor | Request Reject  | Reject Requested  | W%     | Payment Operations | SWIFT       |
       | payment_ops_supervisor | Request Release | Release Requested | W%     | Payment Operations | SARIE       |
       | payment_ops_supervisor | Request Reject  | Reject Requested  | W%     | Payment Operations | SARIE       |
+      | payment_ops_supervisor | Request Release | Release Requested | W%     | Payment Operations | QuickPay    |
+      | payment_ops_supervisor | Request Reject  | Reject Requested  | W%     | Payment Operations | QuickPay    |
 
 
   Scenario Outline: 5 - Positive test Reject,Release for Payment Ops Supervisor from Reject Requested, Release Requested status
@@ -294,6 +299,8 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | payment_ops_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Payment Operations | SWIFT       |
       | payment_ops_supervisor | Request Release | Release Requested | Release     | W%     | Payment Operations | SARIE       |
       | payment_ops_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Payment Operations | SARIE       |
+      | payment_ops_supervisor | Request Release | Release Requested | Release     | W%     | Payment Operations | QuickPay    |
+      | payment_ops_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Payment Operations | QuickPay    |
 
   Scenario Outline: 6 - Positive test for Payment Ops Supervisor execute Investigation Required from Escalation Requested status
     When I log into NetReveal as "admin"
@@ -353,6 +360,7 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | payment_ops_supervisor | W%     | Payment Operations | SarieMX     |
       | payment_ops_supervisor | W%     | Payment Operations | SWIFT       |
       | payment_ops_supervisor | W%     | Payment Operations | SARIE       |
+      | payment_ops_supervisor | W%     | Payment Operations | QuickPay    |
 
   Scenario Outline: 7 - Positive test Reject for Payment Ops Supervisor from Reject Requested status
     When I log into NetReveal as "admin"
@@ -413,6 +421,7 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | payment_ops_supervisor | Request Reject | Reject Requested | W%     | Payment Operations | SarieMX     |
       | payment_ops_supervisor | Request Reject | Reject Requested | W%     | Payment Operations | SWIFT       |
       | payment_ops_supervisor | Request Reject | Reject Requested | W%     | Payment Operations | SARIE       |
+      | payment_ops_supervisor | Request Reject | Reject Requested | W%     | Payment Operations | QuickPay    |
 
 
   Scenario Outline: 8 - Positive test Release for Payment Ops Supervisor from Release Requested status
@@ -469,6 +478,7 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | payment_ops_supervisor | Request Release | Release Requested | Payment Operations | SarieMX     |
       | payment_ops_supervisor | Request Release | Release Requested | Payment Operations | SWIFT       |
       | payment_ops_supervisor | Request Release | Release Requested | Payment Operations | SARIE       |
+      | payment_ops_supervisor | Request Release | Release Requested | Payment Operations | QuickPay    |
 
   Scenario Outline: 9 - Escalated Alert - Positive test for Payment Ops Supervisor to perform Escalate to Compliance
     When I log into NetReveal as "admin"
@@ -524,3 +534,4 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | payment_ops_supervisor    | SarieMX     |
       | payment_ops_supervisor    | SWIFT       |
       | payment_ops_supervisor    | SARIE       |
+      | payment_ops_supervisor    | QuickPay    |
