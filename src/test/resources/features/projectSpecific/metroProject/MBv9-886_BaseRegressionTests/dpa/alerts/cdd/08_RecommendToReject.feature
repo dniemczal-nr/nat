@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@08_RecommendedToRejectDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@Dpa_preclosing
 @08_RecommendedToRejectDpa
 
 Feature: CDD - 008 - Customer - Recommend to Reject

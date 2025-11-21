@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@01_CreateAlertDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Dpa_alerts
+@Dpa_creation
 @01_CreateAlertDpa
 
 Feature: AML - 001 - Alert - Create an Alert
@@ -25,16 +26,21 @@ Feature: AML - 001 - Alert - Create an Alert
 
     Examples:
       | user  | type                      | status              |
-      # Linked to customer
+      # Positive - Linked to customer - date > 10 years
       | admin | AML - Suspicious Activity | Triage              |
-      # Closed as suspicious
+      # Negative - Linked to customer - date < 10 years
       | admin | AML - Suspicious Activity | Triage              |
-      # Closed as non suspicious
+      # Positive - Closed as suspicious
       | admin | AML - Suspicious Activity | Triage              |
+      # Positive - Closed as non suspicious
       | admin | AML - Suspicious Activity | Triage              |
-      # Linked to customer
+      # Negative - Closed as suspicious with date < 10 years
+      | admin | AML - Suspicious Activity | Triage              |
+      # Positive - Linked to customer - date > 10 years
       | admin | CDD - ODD                 | Under Investigation |
-      # Close Accept
+      # Negative - Linked to customer - date < 10 years
       | admin | CDD - ODD                 | Under Investigation |
-      # Close Reject
+      # Positive - Close Accept
+      | admin | CDD - ODD                 | Under Investigation |
+      # Positive - Close Reject
       | admin | CDD - ODD                 | Under Investigation |

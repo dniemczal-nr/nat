@@ -11,6 +11,8 @@ Feature: Test for AML detection
   # This is a continuation of 001_AmlManual_LoadingTestDataAndValidateTheProcess.feature
   # Checking V_SM_TRANSACTIONS table, detections, alerts
 
+  # DB steps commented until connection with Adminervo prepared
+
   Scenario Outline: Checking transactions
     When I store iteration number in batch file from directory "<directory>" in scenario data container
     Then I assert that there are at least one transaction in file "AmlDetection_<fileName>.csv"
@@ -20,57 +22,57 @@ Feature: Test for AML detection
       | positive | MBv9-932  |
       | negative | MBv9-932  |
 
-  Scenario Outline: Checking transactions and detections for SS001 negative (OOTB customer)
-    Then I assert that there is proper amount of transactions for SS001 scenario negative for ootb customer "<customerId>"
-    And I assert that there are no detections for SS001 scenario negative for ootb customer "<customerId>"
+#  Scenario Outline: Checking transactions and detections for SS001 negative (OOTB customer)
+#    Then I assert that there is proper amount of transactions for SS001 scenario negative for ootb customer "<customerId>"
+#    And I assert that there are no detections for SS001 scenario negative for ootb customer "<customerId>"
+#
+#    Examples:
+#      | customerId       |
+#      # Commercial Customer with Cheque Debit Count Below Lower Threshold
+#      | CUST-UNIQ-000085 |
+#      # Personal Customer with Cash Debit Count Below Lower Threshold
+#      | CUST-UNIQ-000013 |
+#      # Personal Customer with Cash Credit Count Below Lower Threshold
+#      | CUST-UNIQ-000010 |
+#      # Commercial Customer with Cash Credit Count Below Lower Threshold
+#      | CUST-UNIQ-000092 |
 
-    Examples:
-      | customerId       |
-      # Commercial Customer with Cheque Debit Count Below Lower Threshold
-      | CUST-UNIQ-000085 |
-      # Personal Customer with Cash Debit Count Below Lower Threshold
-      | CUST-UNIQ-000013 |
-      # Personal Customer with Cash Credit Count Below Lower Threshold
-      | CUST-UNIQ-000010 |
-      # Commercial Customer with Cash Credit Count Below Lower Threshold
-      | CUST-UNIQ-000092 |
-
-  Scenario Outline: Checking detections
-    Then I check AML detections amount with file "AmlDetection_<fileName>.csv"
-
-    Examples:
-      | fileName |
-      | positive |
-      | negative |
-
-  Scenario: Checking if ready_to_output flag is set for all detections from last smbd run
-    Then I assert that ready_to_output flag is set to D or N for all records in last smdb run
-
-  Scenario Outline: Checking alert generation - positive
-    Then I assert that alert is generated based on file "<fileName>" with positive cases
-
-    Examples:
-      | fileName                  |
-      | AmlDetection_positive.csv |
-
-  Scenario: Checking alert generation - negative
-    Then I assert that alert is not generated based on file AmlDetection_negative.csv
-
-  Scenario: Checking if alert were generated with correct texts
-    Then I assert that aml alerts have correct alert text
-
-  Scenario Outline: Checking alert visibility on the UI mechanism
-    When I am getting first aml alert identifier which is visible on UI
-    And I open NetReveal Environment
-    And I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
-    And I search first AML Alert which was on UI on All Alerts Page
-    And I select the first not locked alert on All Alerts Page
-    Then I see page with title: "AML - Suspicious Activity Alert"
-    And I logout
-
-    Examples:
-      | user  |
-      | admin |
+#  Scenario Outline: Checking detections
+#    Then I check AML detections amount with file "AmlDetection_<fileName>.csv"
+#
+#    Examples:
+#      | fileName |
+#      | positive |
+#      | negative |
+#
+#  Scenario: Checking if ready_to_output flag is set for all detections from last smbd run
+#    Then I assert that ready_to_output flag is set to D or N for all records in last smdb run
+#
+#  Scenario Outline: Checking alert generation - positive
+#    Then I assert that alert is generated based on file "<fileName>" with positive cases
+#
+#    Examples:
+#      | fileName                  |
+#      | AmlDetection_positive.csv |
+#
+#  Scenario: Checking alert generation - negative
+#    Then I assert that alert is not generated based on file AmlDetection_negative.csv
+#
+#  Scenario: Checking if alert were generated with correct texts
+#    Then I assert that aml alerts have correct alert text
+#
+#  Scenario Outline: Checking alert visibility on the UI mechanism
+#    When I am getting first aml alert identifier which is visible on UI
+#    And I open NetReveal Environment
+#    And I log into NetReveal as "<user>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I change search view to "Generic" on All Alerts Page
+#    And I search first AML Alert which was on UI on All Alerts Page
+#    And I select the first not locked alert on All Alerts Page
+#    Then I see page with title: "AML - Suspicious Activity Alert"
+#    And I logout
+#
+#    Examples:
+#      | user  |
+#      | admin |

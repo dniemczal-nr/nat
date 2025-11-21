@@ -15,6 +15,8 @@
 
 Feature: Regression testing WLM
 
+  # Feature created for checking model without Name Screening, not used in regression testing on daily basis
+
   Background:
     Given I open NetReveal Environment
 
@@ -61,7 +63,7 @@ Feature: Regression testing WLM
       | admin | Worldcheck     | WC APPLICABLE SOCA GROUP      |
       | admin | Worldcheck     | WC APPLICABLE SANCTIONS GROUP |
 
-  @MetroBaseRegression_WLM_Action
+  @MetroBaseRegression_WLM_Action_TFOnly
     @MetroBaseRegression_WLM_CheckValidation_TFOnly
   Scenario Outline: Confirmation that WLM configuration is loaded correctly - checks
     Then I assert that data source check "<checkName>" is active
@@ -80,7 +82,7 @@ Feature: Regression testing WLM
       | ASOP_remname_benname_50_na_59_na                          |
       | ASOP_benacc_remname_59_bic_50_na                          |
 
-  @MetroBaseRegression_WLM_Action
+  @MetroBaseRegression_WLM_Action_TFOnly
     @MetroBaseRegression_WLM_CheckValidation_TFOnly
   Scenario Outline: Confirmation that WLM configuration is loaded correctly - checks
     Then I assert that data source check "<checkName>" is inactive
@@ -130,7 +132,7 @@ Feature: Regression testing WLM
       # The same file as for DEV2
       | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
 
-  @MetroBaseRegression_WLM_Action
+  @MetroBaseRegression_WLM_Action_TFOnly
   Scenario Outline: Batch Rescore
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday

@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_165_CreateMinorGroupDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@Dpa_creation
 @MinorGroupDpa
 @GEN_165_CreateMinorGroupDpa
 
@@ -17,7 +18,7 @@ Feature: Permissions - 165 - Minor Groups - Create Minor Group
 
     Examples:
       | user  |
+      # Positive - Date > 10 years
       | admin |
-      | admin |
-      | admin |
+      # Negative - Date < 10 years
       | admin |

@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@09_CloseAsNonSuspiciousDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Dpa_alerts
+@Dpa_closing
 @09_CloseAsNonSuspiciousDpa
 
 Feature: AML - 009 - Alert - Close an Alert as non suspicious using Key Action on Alert Details Page
@@ -24,7 +25,8 @@ Feature: AML - 009 - Alert - Close an Alert as non suspicious using Key Action o
     And I select key action "Close as Non Suspicious" on AML Alert Details Page
     And I continue closing as non suspicious action with action on save "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Closed Non Suspicious" on Alert Details Page
+    When I change ww_latest_action_timestamp for closed alert for dpa purposes and set year <year>
 
     Examples:
-      | user  |
-      | admin |
+      | user  | year |
+      | admin | 2010 |

@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_224_DeleteAssociatedPartyDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@Dpa_closing
 @GEN_224_DeleteAssociatedPartyDpa
 
 Feature: Permissions - 224 - Associated Party - Delete Associated Party
@@ -30,7 +31,11 @@ Feature: Permissions - 224 - Associated Party - Delete Associated Party
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search remembered Associated Party on Associated Parties Page
     Then I assert that remembered Associated Party is not present on Associated Parties Page
+    When I change last_updated_timestamp for deleted associated party for dpa purposes and set year <year>
 
     Examples:
-      | user  |
-      | admin |
+      | user  | year |
+      | admin | 2010 |
+      | admin | 2023 |
+
+    # TO DO: How to handle link to the customer?

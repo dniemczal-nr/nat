@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@09_CloseAcceptDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@Dpa_closing
 @09_CloseAcceptDpa
 @CloseAcceptRecommendToAcceptDpa
 
@@ -20,14 +21,17 @@ Feature: CDD - 009 - Customer - Close Accept the CDD Alert with Recommended To A
       | Type/Sub-Type        | CDD - ODD           |
       | Status               | Recommend to Accept |
     And I select the first not locked alert on All Alerts Page
-    When I select key action "Close Accept" on CDD Alert Details Page
+    And I get Alert ID from main content on Alert Details Page
+    And I select key action "Close Accept" on CDD Alert Details Page
     Then I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page
     When I select Audit button on the CDD Alert Details screen
     Then I assert that Audit log contains the following data on the Alert Details Page:
       | Action       | Status Before       | Status After      | Reason            |
       | Close Accept | Recommend to Accept | Closed - Accepted | Client identified |
+    When I change ww_latest_action_timestamp for closed alert for dpa purposes and set year <year>
 
     Examples:
-      | user  |
-      | admin |
+      | user  | year |
+      | admin | 2010 |
+      #| admin | 2023 | TO DO

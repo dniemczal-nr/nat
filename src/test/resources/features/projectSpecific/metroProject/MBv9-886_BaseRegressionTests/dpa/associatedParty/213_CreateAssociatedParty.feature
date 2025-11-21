@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_213_CreateAssociatedPartyDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@Dpa_creation
 @GEN_213_CreateAssociatedPartyDpa
 
 Feature: Permissions - 213 - Associated Party - Create Associated Party
@@ -18,4 +19,9 @@ Feature: Permissions - 213 - Associated Party - Create Associated Party
 
     Examples:
       | user  |
+      # Positive - empty Associated party date > 10 years
+      | admin |
+      # Positive - Associated party linked to customer, date > 10 years
+      | admin |
+      # Negative - Associated party date < 10 years
       | admin |

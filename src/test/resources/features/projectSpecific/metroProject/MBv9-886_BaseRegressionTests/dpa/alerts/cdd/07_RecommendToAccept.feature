@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@07_RecommendedToAcceptDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@Dpa_preclosing
 @07_RecommendedToAcceptDpa
 
 Feature: CDD - 007 - Customer - Recommend to Accept
@@ -18,6 +19,7 @@ Feature: CDD - 007 - Customer - Recommend to Accept
       | Active/Inactive      | Active              |
       | Type/Sub-Type        | CDD - ODD           |
       | Status               | Under Investigation |
+      | Main Customer ID     | <customerId>        |
     Then I assert that first alert status is "Under Investigation" on the All Alerts Page
     And I select the first not locked CDD Alert on the All Alerts Page
     And I select key action "Recommend to Accept" on CDD Alert Details Page
@@ -29,5 +31,6 @@ Feature: CDD - 007 - Customer - Recommend to Accept
       | Recommend to Accept | Under Investigation | Recommend to Accept | Client identified |
 
     Examples:
-      | user  |
-      | admin |
+      | user  | customerId                 |
+      | admin | TA_DPA_CustCddAlertMan_P-1 |
+      #| admin | TA_DPA_CustCddAlertMan_N-1 | TO DO

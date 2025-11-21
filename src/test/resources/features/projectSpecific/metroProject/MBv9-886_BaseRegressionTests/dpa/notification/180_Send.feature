@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_180_SendNotificationDpa" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@Dpa_creation
 @NotificationDpa
 @GEN_180_SendNotificationDpa
 
@@ -20,4 +21,7 @@ Feature:  Permissions - 180 - Notifications - Send
 
     Examples:
       | user                 | actionUser           |
+      # Positive - date > 10 years
+      | admin                | System User          |
+      # Negative - date < 10 years
       | admin                | System User          |
