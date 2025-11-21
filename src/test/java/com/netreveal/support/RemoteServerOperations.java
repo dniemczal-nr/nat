@@ -295,7 +295,11 @@ public class RemoteServerOperations {
                     listOfFiles.add(entry.getFilename());
                 }
             } catch (SftpException e) {
-                e.printStackTrace();
+                if (e.toString().contains("No such file")) {
+                    logger.info(e.getMessage());
+                } else {
+                    e.printStackTrace();
+                }
             }
             if (listOfFiles.contains(fileName)) {
                 logger.info("Remote Server Connection: {}", "Checking if the file exists: "
