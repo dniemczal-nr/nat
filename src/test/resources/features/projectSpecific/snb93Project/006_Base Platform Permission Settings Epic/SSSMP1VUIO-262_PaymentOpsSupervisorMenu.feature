@@ -90,6 +90,7 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
       | SNB Internal Exclusion List         | Generic List   |
       | SNB Internal list                   | Generic List   |
       | Worldcheck SARIE Exclusion List     | Generic List   |
+      | Worldcheck SWIFT Exclusion List     | Generic List   |
       | Worldcheck MoneyGram Exclusion List | Generic List   |
       | High Risk Countries List-QPMG       | Generic List   |
     And I am on Main Menu
