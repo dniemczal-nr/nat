@@ -11,6 +11,13 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     Given I set connection with 1 BATCH server using username and password
     And I set SFTP Channel connection with connected REMOTE server
 
+    And I replace "" with "|" in file "CUSTOMERS_11111111.txt" from local "CUSTOMERS" test files directory
+
+    And I remember string value as "CUSTOMERS_11111111.txt" with key "newTestFileName"
+    And I change SubjectIds values in remembered CUSTOMERS file
+    
+    And I put file "CUSTOMERS_11111111.txt" from "CUSTOMERS" local test files to SVN "Automation Tests Workspace" folder if it does not exist there
+
     And I check last date of "WLM Full" process in CALENDAR_SIGNAL table NetReveal DB & store it
     And I check ENDOFDAY date in NetReveal DB & store it
     And I check CURRENTDAY date in NetReveal DB & store it

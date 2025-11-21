@@ -95,9 +95,17 @@ public class TestDataHandler {
     public LinkedHashMap<String, LinkedHashMap<String, String>> mapSpecFileColumnNamesWithTestFileData(
             EntityType entityType,
             String fileName) {
+
         LinkedHashMap<String, LinkedHashMap<String, String>> mappedData = new LinkedHashMap<>();
         NodeList specFileNodeList;
         specFileNodeList = readEntityTypeSpecFile(entityType);
+        boolean delimiterDifferentThanPipe = !specFileNodeList.item(0).getAttributes().getNamedItem("fieldDelimiter")
+                .getNodeValue().equals("|");
+        if (delimiterDifferentThanPipe) {
+            logger.warn("Check delimiter in filespec for EntityType: " + entityType.name()
+                    + " and use step 'I replace {string} with {string} in file {string} from local {string} "
+                    + "test files directory' if needed");
+        }
         LinkedHashMap<String, String[]> dataReadFromFile = readEntityTypeTestFile(entityType, fileName);
 
         for (Map.Entry<String, String[]> singleRowData : dataReadFromFile.entrySet()) {
@@ -2449,6 +2457,38 @@ public class TestDataHandler {
                 if (!listOfIdsToVerify.get(i).equals(subjectIdForPotentialUpdate)) {
                     logger.info(">>> SubjectId: '" + listOfIdsToVerify.get(i) + "' from file: '" + customerTestFileName
                             + "'was already used and has been UPDATED to: '" + subjectIdForPotentialUpdate + "' <<<");
+                }
+            }
+            createNewTextFile(customersPath, customerTestFileName,
+                    utils.getListAsSingleMultilineValue(finalFileContent));
+        } else {
+            logger.error(" >>> File: '" + customerTestFileName + "' is EMPTY <<<");
+            throw new Exception(" >>> File: ' + customerTestFileName + ' is EMPTY <<< ");
+        }
+    }
+
+    public void changeSubjectsIdsChangingTheirLastTwoDigits(String customerTestFileName)
+            throws Exception {
+        String customersPath = Config.getCustomerTestFilesPath();
+        List<String> listOfIdsToVerify = getListOfCustomersIdsFromCustomersFile(customerTestFileName);
+
+        if (listOfIdsToVerify.size() > 0) {
+            List<String> finalFileContent = new ArrayList<>();
+
+            for (int i = 0; i < listOfIdsToVerify.size(); i++) {
+                String subjectIdForPotentialUpdate = listOfIdsToVerify.get(i);
+                subjectIdForPotentialUpdate = utils.incrementLastTwoDigits(subjectIdForPotentialUpdate);
+                LinkedHashMap<String, String> singleRow = getRowFromTestFile(i, EntityType.CUSTOMER,
+                        customerTestFileName);
+                singleRow = changeColumnValueInRowAndGetUpdatedOne(singleRow, "CustomerSourceUniqueId",
+                        subjectIdForPotentialUpdate);
+                singleRow = changeColumnValueInRowAndGetUpdatedOne(singleRow, "CustomerSourceRefId",
+                        subjectIdForPotentialUpdate);
+                String singleRowAfterPotentialUpdate = buildTestFileRowFromMappedData(singleRow);
+                finalFileContent.add(singleRowAfterPotentialUpdate);
+                if (!listOfIdsToVerify.get(i).equals(subjectIdForPotentialUpdate)) {
+                    logger.info(">>> SubjectId: '" + listOfIdsToVerify.get(i) + "' from file: '" + customerTestFileName
+                            + "'has been UPDATED to: '" + subjectIdForPotentialUpdate + "' <<<");
                 }
             }
             createNewTextFile(customersPath, customerTestFileName,

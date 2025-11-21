@@ -113,6 +113,21 @@ public class Utils extends BasePage<Utils> {
         return newDate.format(formatter);
     }
 
+    public String incrementLastTwoDigits(String input) {
+        if (input == null || input.length() < 2) {
+            throw new IllegalArgumentException("Input must have at least 2 characters");
+        }
+        String lastTwo = input.substring(input.length() - 2);
+
+        if (!lastTwo.matches("\\d{2}")) {
+            throw new IllegalArgumentException("Last two characters must be digits");
+        }
+        int value = Integer.parseInt(lastTwo);
+        value++;
+        String newLastTwo = String.format("%02d", value);
+        return input.substring(0, input.length() - 2) + newLastTwo;
+    }
+
     public String getCurrentDateFormatted(String pattern) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Calendar c = Calendar.getInstance();
@@ -120,7 +135,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public File takeScreenshotAndReturnFile() {
-        return ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+        return ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
     }
 
     public void saveFile(File file, String destinationPath) {

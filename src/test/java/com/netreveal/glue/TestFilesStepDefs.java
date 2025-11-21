@@ -278,6 +278,13 @@ public class TestFilesStepDefs {
                 "subjectsIdsAlreadyEnteredByBatch.txt");
     }
 
+    @When("I change SubjectIds values in remembered CUSTOMERS file")
+    public void iChangeSubjectIdsValuesInRememberedCustomersFile()
+            throws Exception {
+        String rememberedName = scenarioDataContainer.getValue("newTestFileName");
+        testDataHandler.changeSubjectsIdsChangingTheirLastTwoDigits(rememberedName);
+    }
+
     @When("I clear file that stores CustomersIDs already entered by batch, "
             + "if it is just after new QA build and old alerts do not exist in DB")
     public void iClearFileThatStoresCustomersIdsAlreadyEnteredByBatchIfLastQaBuildWasAfterLastCustomersLoadByBatch() {
@@ -453,6 +460,11 @@ public class TestFilesStepDefs {
     @When("I remember just used CUSTOMER file as {string}")
     public void iRememberJustUsedCustomerFileAs(String keyToRemember) {
         scenarioDataContainer.putValue(keyToRemember, scenarioDataContainer.getValue("newTestFileName"));
+    }
+
+    @When("I remember string value as {string} with key {string}")
+    public void iRememberStringValueAsWithKey(String value,String keyToRemember) {
+        scenarioDataContainer.putValue(keyToRemember, value);
     }
 
     @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put "
