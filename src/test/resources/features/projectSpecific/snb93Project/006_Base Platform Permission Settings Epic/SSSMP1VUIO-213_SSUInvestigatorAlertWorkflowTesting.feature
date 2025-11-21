@@ -1,10 +1,10 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-263 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-213 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa.ui.1.fs.caws.local -Dapplication.port=9080
 
 @Background
 
 @snb_apps_93
 @SSSMP1VUIO-213
-@snb_apps_93_2.00.0
+@snb_apps_93_2.02.0
 @snb_apps_93_006
 
 
@@ -53,6 +53,8 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SWIFT       |
       | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | SARIE       |
       | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SARIE       |
+    #  | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | QuickPay    |
+    #  | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | QuickPay    |
 
   Scenario Outline: Verify if SSU Investigator can Request Release and Request Reject from No Response
     When I log into NetReveal as "<users>"
@@ -111,6 +113,8 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | SWIFT       |
       | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Release       | SSU Supervisor Group | Release Requested | SARIE       |
       | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | SARIE       |
+    #  | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Release       | SSU Supervisor Group | Release Requested | QuickPay    |
+    #  | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | QuickPay    |
 
   Scenario Outline: Verify if SSU Investigator can Request Information from No Response
     When I log into NetReveal as "<users>"
@@ -172,6 +176,7 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | SarieMX     |
       | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | SWIFT       |
       | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | SARIE       |
+    #  | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | QuickPay    |
 
 
 

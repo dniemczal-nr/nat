@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-263
-@snb_apps_93_2.00.0
+@snb_apps_93_2.02.0
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
@@ -59,6 +59,8 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | SWIFT      |
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Reject  | Reject Requested  | SARIE      |
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | SARIE      |
+    #  | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Reject  | Reject Requested  | QuickPay   |
+    #  | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | QuickPay   |
 
 
   Scenario Outline: Verify if AML Investigator can Request Release and Request Reject from No Response
@@ -125,6 +127,8 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | SWIFT      |
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Release       | AML Supervisor Group | Release Requested | SARIE      |
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | SARIE      |
+    #  | W%     | aml_investigator | AML Investigator Group | AML    | Request Release       | AML Supervisor Group | Release Requested | QuickPay   |
+    #  | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | QuickPay   |
 
   Scenario Outline: Verify if AML Investigator can Request Information from No Response
     When I log into NetReveal as "<users>"
@@ -193,6 +197,7 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | W%     | aml_investigator | New    | AML Investigator Group | AML    | SarieMX     |
       | W%     | aml_investigator | New    | AML Investigator Group | AML    | SWIFT       |
       | W%     | aml_investigator | New    | AML Investigator Group | AML    | SARIE       |
+    #  | W%     | aml_investigator | New    | AML Investigator Group | AML    | QuickPay    |
 
 
 
