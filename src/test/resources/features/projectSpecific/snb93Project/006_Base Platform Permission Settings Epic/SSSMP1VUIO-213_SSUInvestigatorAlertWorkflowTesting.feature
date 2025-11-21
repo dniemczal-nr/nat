@@ -47,12 +47,12 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
 
     Examples:
       | alerts | users            | GroupName              | GroupName2           | Domain | Action1         | Status2           | DataSource  |
-    #  | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | SarieMX     |
-    #  | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SarieMX     |
-    #  | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | SWIFT       |
-    #  | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SWIFT       |
-    #  | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | SARIE       |
-    #  | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SARIE       |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | SarieMX     |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SarieMX     |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | SWIFT       |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SWIFT       |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | SARIE       |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SARIE       |
       | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | QuickPay    |
       | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | QuickPay    |
 
