@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-262 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-262Menu -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
 @Background
 
@@ -90,7 +90,7 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
       | SNB Internal Exclusion List         | Generic List   |
       | SNB Internal list                   | Generic List   |
       | Worldcheck SARIE Exclusion List     | Generic List   |
-      | Worldcheck SWIFT Exclusion List     | Generic List   |
+      | Worldcheck SWIFT Exclusion list     | Generic List   |
       | Worldcheck MoneyGram Exclusion List | Generic List   |
       | High Risk Countries List-QPMG       | Generic List   |
     And I am on Main Menu
