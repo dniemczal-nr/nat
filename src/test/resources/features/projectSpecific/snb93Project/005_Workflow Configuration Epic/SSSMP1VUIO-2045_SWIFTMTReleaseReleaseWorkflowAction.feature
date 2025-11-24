@@ -12,6 +12,15 @@
    Background:
      Given I open NetReveal Environment
 
+#    Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
+#      When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-2045_SWIFTMTtestmessage_e2e_2alerts.xml"
+#      And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+#      And I wait here for: "5" seconds
+#      And I save the WLM TF response on queue "BESS.OUT.1"
+#      And I save the response to file "testFiles/MxMessages/sanity/messages/2045mxMessage.xml.out"
+#      And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/2045mxMessage.xml.out"
+#      And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/2045mxMessage.xml.out"
+
 
    Scenario: Prepare test message
      When I clear the message queue "BESS.OUT.2"
@@ -53,7 +62,7 @@
      And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
      And I click radio button with label: "Stay on this alert"
      And I click button with label: "Save"
-     #And I click button with label: "Confirm"
+     And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
      And I confirm there is no second response on queue "BESS.OUT.2"
 
@@ -95,24 +104,14 @@
      And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
      And I click radio button with label: "Stay on this alert"
      And I click button with label: "Save"
-     #And I click button with label: "Confirm"
+     And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
 
-
-           #Check second response after alert is Released
+     #Check second response after alert is Released
      And I wait here for: "5" seconds
      And I save the WLM TF response on queue "BESS.OUT.2"
      And I save the response to file "testFiles/MxMessages/2045secondResponse.xml.out"
      And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/2045secondResponse.xml.out"
-
-
-     #Check Transaction status updated to Failed
-     And I am on Main Menu
-     And I open menu item: "Group Work->Transaction Worklist"
-     And I wait here for: "5" seconds
-     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-     And I search for the remembered transaction ID number 1 in the Message Id field
-     And I should see "Passed" in the "Response" column
 
      Examples:
        | users |

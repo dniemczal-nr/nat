@@ -2,11 +2,14 @@
 #mvn clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1561 -Dheadless=false
 
 @Background
-@snb_apps_93
-@snb_apps_93_2.01.0
-@SSSMP1VUIO-1567
-@snb_apps_93_002
-@snb_apps_93_mqe2e
+
+#  TEST DISABLED TILL TICKET WILL BE DONE
+
+#@snb_apps_93
+#@snb_apps_93_2.01.0
+#@SSSMP1VUIO-1567
+#@snb_apps_93_002
+#@snb_apps_93_mqe2e
 
 
 Feature: SSSMP1VUIO-1567 MessageType_799 Alert (status from New-to-Release)

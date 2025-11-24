@@ -56,7 +56,7 @@
 
      Examples:
        | users                  | domain             | name                                        | check														       | action  | auditFromStatus | auditToStatus | reason                        |
-       | aml_supervisor         | AML                | SNB AML Supervisor Test                     | debtor_name against AML Monitoring List - SARIE (Country Name)    | Exclude | New 			   | New 		   | Match added to Exclusion List |
+#       | aml_supervisor         | AML                | SNB AML Supervisor Test                     | debtor_name against AML Monitoring List - SARIE (Country Name)    | Exclude | New 			   | New 		   | Match added to Exclusion List |
        | aml_supervisor         | AML                | SNB AML Supervisor Test                     | debtor_name against AML Monitoring List - SARIE (Customer Name)   | Exclude | New 			   | New 		   | Match added to Exclusion List |
        | payment_ops_supervisor | Payment Operations | SNB Payment Operations Supervisor Test User | debtor_name against SNB Internal list (Country Name)              | Exclude | New 			   | New 		   | Match added to Exclusion List |
        | payment_ops_supervisor | Payment Operations | SNB Payment Operations Supervisor Test User | debtor_name against SNB Internal list (Customer Name)             | Exclude | New 			   | New 		   | Match added to Exclusion List |

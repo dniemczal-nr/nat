@@ -150,6 +150,12 @@
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
      And I search for the remembered transaction ID in the Message Id field
      And I should see "Failed" in the "Response" column
+     #Check transaction deleted from Active Transactions
+     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
+     And I search for the remembered transaction ID in the Message Id field
+     And I wait here for: "5" seconds
+     And I assert that I can see any element with the following texts
+       | No records found |
      #Check second response after alert is Rejected
      And I wait here for: "5" seconds
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"

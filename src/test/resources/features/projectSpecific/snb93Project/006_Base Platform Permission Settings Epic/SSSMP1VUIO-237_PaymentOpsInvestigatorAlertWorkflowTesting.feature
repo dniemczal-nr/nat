@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-237
-@snb_apps_93_2.00.0
+@snb_apps_93_2.02.0
 @snb_apps_93_006
 
 
@@ -175,6 +175,7 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
       | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SarieMX     |
       | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SWIFT       |
       | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SARIE       |
+    #  | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | QuickPay    |
 
   Scenario Outline: Verify if Payment Operations Investigator can perform Request Information from Under Investigation and No Response, and No response from Information Received.
     When I log into NetReveal as "<users>"
@@ -277,6 +278,7 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
       | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
       | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
       | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SARIE       |
+    #  | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | QuickPay    |
 
 
   Scenario Outline: Verify if Payment Operations Investigator can perform Request Escalation from Under Investigation and No Response.
@@ -365,3 +367,4 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
       | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
       | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
       | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SARIE       |
+    #  | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | QuickPay    |
