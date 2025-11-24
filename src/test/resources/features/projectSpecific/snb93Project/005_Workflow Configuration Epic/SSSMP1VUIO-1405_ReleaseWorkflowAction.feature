@@ -70,7 +70,6 @@
 
      And I am providing and submitting a search criteria in WLM view on All Alerts:
        | field           | value      |
-       | Alert ID        | W%         |
        | Active/Inactive | Active     |
        | Status          | New        |
        | Date From       | 01/05/2009 |
