@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.FileReaderSupport;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.netreveal.support.pages.TransactionWorklist;
 import org.openqa.selenium.*;
@@ -295,6 +296,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void rememberTrxIdFromResponseFile(String responseFile) {
+        ScenarioDataContainer.clear();
         String xmlContent = FileReaderSupport.read(responseFile);
 
         // Debug: print the file content
@@ -320,6 +322,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void rememberAllTrxIdsFromResponseFile(String responseFile) {
+        ScenarioDataContainer.clear();
         String xmlContent = FileReaderSupport.read(responseFile);
         Pattern pattern = Pattern.compile(
                 "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
