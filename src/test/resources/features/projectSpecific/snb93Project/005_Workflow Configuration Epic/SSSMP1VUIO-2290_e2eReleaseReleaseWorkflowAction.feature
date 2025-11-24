@@ -23,8 +23,8 @@
 
 Examples:
      | XML File                                                 | Output Path                                     | 2nd Response Queue  | 1st Response Queue  |
-     | SSSMP1VUIO-2045_SWIFTMTtestmessage_e2e_2alerts.xml       | testFiles/e2eMessages/SWIFTMTMessage.xml.out    | BESS.OUT.2          | BESS.OUT.1          |
-#     | SSSMP1VUIO-2266_MONEYGRAMtestmessage_e2e_2alerts.xml     | testFiles/e2eMessages/MONEYGRAMINMessage.xml.out  | BESS.OUT.2          | BESS.OUT.1          |
+     | SSSMP1VUIO-2045_SWIFTMTtestmessage_e2e_2alerts.xml       | testFiles/MxMessages/SWIFTMTMessage.xml.out    | BESS.OUT.2          | BESS.OUT.1          |
+#     | SSSMP1VUIO-2266_MONEYGRAMtestmessage_e2e_2alerts.xml     | testFiles/MxMessages/MONEYGRAMINMessage.xml.out  | BESS.OUT.2          | BESS.OUT.1          |
 
   Scenario Outline: 2-Test transaction status on All alerts matching screen - Released status
     When I log into NetReveal as "admin"
@@ -120,7 +120,7 @@ Examples:
    And I assert that I can see any element with the following texts
      | No records found |
 
-     #Check Transaction status updated to Failed  <---Existing block
+     #Check Transaction status updated to Passed  <---Existing block
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I wait here for: "5" seconds
@@ -136,5 +136,5 @@ Examples:
 
     Examples:
       | 2nd Response Queue  | Output Path                                     |
-      | BESS.OUT.2          | testFiles/e2eMessages/SWIFTMTMessage.xml.out    |
-#      | BESS.OUT.2          | testFiles/e2eMessages/MONEYGRAMINMessage.xml.out  |
+      | BESS.OUT.2          | testFiles/MxMessages/SWIFTMTMessage.xml.out    |
+#      | BESS.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out  |
