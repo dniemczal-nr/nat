@@ -5,7 +5,6 @@
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-1404
  @snb_apps_93_005
- @POLIGON5
 
  Feature: SSSMP1VUIO-1404 Test final actions Reject for transactions with multiple alerts
 

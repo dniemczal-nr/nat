@@ -5,7 +5,6 @@
  @snb_apps_93_1.9.0
  @SSSMP1VUIO-1405
  @snb_apps_93_005
- @POLIGON5
 
  Feature: SSSMP1VUIO-1405 Second Response From New to Released on two alerts from the same transaction
 

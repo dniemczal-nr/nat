@@ -5,7 +5,6 @@
  @snb_apps_93_2.1.0
  @SSSMP1VUIO-2290
  @snb_apps_93_005
- @POLIGON5
 
  Feature: SSSMP1VUIO-2045 SWIFT MT Second Response From New to Released on two alerts from the same transaction
 
