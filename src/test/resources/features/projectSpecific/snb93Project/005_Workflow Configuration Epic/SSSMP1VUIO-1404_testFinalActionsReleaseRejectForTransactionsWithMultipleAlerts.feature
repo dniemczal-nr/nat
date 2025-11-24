@@ -5,6 +5,7 @@
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-1404
  @snb_apps_93_005
+ @POLIGON5
 
  Feature: SSSMP1VUIO-1404 Test final actions Reject for transactions with multiple alerts
 
@@ -19,6 +20,7 @@
      And I save the response to file "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
      And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
      And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
+     And I remember the transactions IDs from the response file "<string>"
 
    Scenario Outline: Move First Alert To Released And Check No Second Response Is Sent
      When I log into NetReveal as "<users>"
