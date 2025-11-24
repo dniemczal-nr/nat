@@ -99,11 +99,13 @@ public class TestDataHandler {
         LinkedHashMap<String, LinkedHashMap<String, String>> mappedData = new LinkedHashMap<>();
         NodeList specFileNodeList;
         specFileNodeList = readEntityTypeSpecFile(entityType);
-        boolean delimiterDifferentThanPipe = !specFileNodeList.item(0).getAttributes().getNamedItem("fieldDelimiter")
-                .getNodeValue().equals("|");
+        String delimiter = specFileNodeList.item(0).getAttributes().getNamedItem("fieldDelimiter").getNodeValue();
+        boolean delimiterDifferentThanPipe = !delimiter.equals("|");
         if (delimiterDifferentThanPipe) {
             logger.warn("Check delimiter in filespec for EntityType: " + entityType.name()
-                    + " and use step 'I replace {string} with {string} in file {string} from local {string} "
+                    + ". Now it is : " + delimiter
+                    + " Should be | ."
+                    + " Use step 'I replace {string} with {string} in file {string} from local {string} "
                     + "test files directory' if needed");
         }
         LinkedHashMap<String, String[]> dataReadFromFile = readEntityTypeTestFile(entityType, fileName);
