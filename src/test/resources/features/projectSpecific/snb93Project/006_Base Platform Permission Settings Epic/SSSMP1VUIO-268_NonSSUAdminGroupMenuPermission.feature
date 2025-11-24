@@ -23,10 +23,13 @@ Feature: SSSMP1VUIO-268-Verify Non SSU Admin user
     | Expected Key                                   | Expected Value          |
     | AML Monitoring Exclusion List-SARIE            |  Generic List           |
     | AML Monitoring Exclusion List-SWIFT            |  Generic List           |
+    | AML Monitoring Exclusion List-MoneyGram        |  Generic List           |
     | AML Monitoring List - SARIE                    |  Generic List           |
     | AML Monitoring List - SWIFT                    |  Generic List           |
+    | AML Monitoring List-MoneyGram                  |  Generic List           |
     | High Risk Countries List                       |  Generic List           |
     | Internal BIC Codes List                        |  Generic List           |
+    | High Risk Countries List-QPMG                  |  Generic List           |
     | Internal Currency list                         |  Generic List           |
     | Internal Keywords list                         |  Generic List           |
     | OFAC Country List                              |  Generic List           |
@@ -34,6 +37,7 @@ Feature: SSSMP1VUIO-268-Verify Non SSU Admin user
     | SNB Internal list                              |  Generic List           |
     | Worldcheck SARIE Exclusion List                |  Generic List           |
     | Worldcheck SWIFT Exclusion list                |  Generic List           |
+    | Worldcheck MoneyGram Exclusion List            |  Generic List           |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I filter results by "List Name" column with "WC_SANCTIONS" value

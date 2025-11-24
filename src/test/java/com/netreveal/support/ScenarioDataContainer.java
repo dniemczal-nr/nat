@@ -27,6 +27,7 @@ public class ScenarioDataContainer {
     private Map<String, Map<String, String>> mapOfMaps = new HashMap<>();
     private Map<String, String> map = new LinkedHashMap<>();
     private StringBuilder testFinalMessage = new StringBuilder();
+    private static final Map<String, Object> featureData = new HashMap<>();
 
     public void putValue(String key, String value) {
         Thread currentThread = Thread.currentThread();
@@ -102,4 +103,11 @@ public class ScenarioDataContainer {
     public List<String> getList(String listName) {
         return listContainer.get(listName);
     }
+
+    public static void clearTransactionIds() {
+        ScenarioDataContainer instance = getInstance();
+        instance.removeValue("transactionIds");
+        instance.removeValue("currentTransactionId");
+    }
+
 }

@@ -1807,7 +1807,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void selectRememberedTransaction() {
         String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("transactionId") + "')]";
+                + scenarioDataContainer.getValue("currentTransactionId") + "')]";
         waits.waitForElementVisibility(firstAlertEntitiesRow);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }

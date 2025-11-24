@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.FileReaderSupport;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.netreveal.support.pages.TransactionWorklist;
 import org.openqa.selenium.*;
@@ -295,6 +296,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void rememberTrxIdFromResponseFile(String responseFile) {
+        ScenarioDataContainer.clearTransactionIds();
         String xmlContent = FileReaderSupport.read(responseFile);
 
         // Debug: print the file content
@@ -308,7 +310,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
         if (matcher.find()) {
             String trxId = matcher.group(1).trim();
-            scenarioDataContainer.putValue("transactionId", trxId);
+            scenarioDataContainer.putValue("currentTransactionId", trxId);
             System.out.println("Transaction ID remembered: " + trxId);
         } else {
             throw new AssertionError("No trxId found after <key><![CDATA[trxId]]></key> in response file.");
@@ -320,6 +322,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void rememberAllTrxIdsFromResponseFile(String responseFile) {
+        ScenarioDataContainer.clearTransactionIds();
         String xmlContent = FileReaderSupport.read(responseFile);
         Pattern pattern = Pattern.compile(
                 "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
@@ -364,7 +367,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void insertRememberedTransactionIdIntoMessageId() {
-        String txnId = scenarioDataContainer.getValue("transactionId");
+        String txnId = scenarioDataContainer.getValue("currentTransactionId");
         if (txnId == null || txnId.isEmpty()) {
             throw new AssertionError("No remembered transaction ID to insert.");
         }
