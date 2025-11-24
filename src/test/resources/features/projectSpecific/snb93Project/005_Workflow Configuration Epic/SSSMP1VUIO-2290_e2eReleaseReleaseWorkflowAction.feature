@@ -6,7 +6,7 @@
  @SSSMP1VUIO-2290
  @snb_apps_93_005
 
- Feature: SSSMP1VUIO-2290 SWIFT MT Second Response From New to Released on two alerts from the same transaction
+ Feature: SSSMP1VUIO-2290 Second Response From New to Released on two alerts from the same transaction
 
    Background:
      Given I open NetReveal Environment
@@ -22,8 +22,9 @@
      And I remember the transaction ID from the response file "<Output Path>"
 
 Examples:
-     | XML File                                                 | Output Path                                                | 2nd Response Queue  | 1st Response Queue |
-     | SSSMP1VUIO-2045_SWIFTMTtestmessage_e2e_2alerts.xml       | testFiles/e2eMessages/SWIFTMTMessage.xml.out | BESS.OUT.2          | BESS.OUT.1         |
+     | XML File                                                 | Output Path                                     | 2nd Response Queue  | 1st Response Queue  |
+     | SSSMP1VUIO-2045_SWIFTMTtestmessage_e2e_2alerts.xml       | testFiles/e2eMessages/SWIFTMTMessage.xml.out    | BESS.OUT.2          | BESS.OUT.1          |
+#     | SSSMP1VUIO-2266_MONEYGRAMtestmessage_e2e_2alerts.xml     | testFiles/e2eMessages/MONEYGRAMINMessage.xml.out  | BESS.OUT.2          | BESS.OUT.1          |
 
   Scenario Outline: 2-Test transaction status on All alerts matching screen - Released status
     When I log into NetReveal as "admin"
@@ -71,6 +72,7 @@ Examples:
     Examples:
       | 2nd Response Queue  |
       | BESS.OUT.2          |
+#      | BESS.OUT.2          |
 
 
   Scenario Outline: 3-Test transaction status on All alerts matching screen - Released status
@@ -133,5 +135,6 @@ Examples:
      And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "<Output Path>"
 
     Examples:
-      | 2nd Response Queue  | Output Path                                                |
-      | BESS.OUT.2          | testFiles/e2eMessages/SWIFTMTMessage.xml.out |
+      | 2nd Response Queue  | Output Path                                     |
+      | BESS.OUT.2          | testFiles/e2eMessages/SWIFTMTMessage.xml.out    |
+#      | BESS.OUT.2          | testFiles/e2eMessages/MONEYGRAMINMessage.xml.out  |
