@@ -104,8 +104,10 @@ public class ScenarioDataContainer {
         return listContainer.get(listName);
     }
 
-    public static void clear() {
-        featureData.clear();
+    public static void clearTransactionIds() {
+        ScenarioDataContainer instance = getInstance();
+        instance.removeValue("transactionIds");
+        instance.removeValue("currentTransactionId");
     }
 
 }

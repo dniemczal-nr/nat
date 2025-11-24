@@ -296,7 +296,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void rememberTrxIdFromResponseFile(String responseFile) {
-        ScenarioDataContainer.clear();
+        ScenarioDataContainer.clearTransactionIds();
         String xmlContent = FileReaderSupport.read(responseFile);
 
         // Debug: print the file content
@@ -322,7 +322,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void rememberAllTrxIdsFromResponseFile(String responseFile) {
-        ScenarioDataContainer.clear();
+        ScenarioDataContainer.clearTransactionIds();
         String xmlContent = FileReaderSupport.read(responseFile);
         Pattern pattern = Pattern.compile(
                 "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",

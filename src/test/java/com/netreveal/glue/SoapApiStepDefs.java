@@ -129,7 +129,7 @@ public class SoapApiStepDefs {
 
     @When("I send messages via SOAP API from files and return with {string} and remember transaction IDs")
     public void iSendMessagesViaSOAPApiFromFilesAndRememberTrxIds(String HitNoHit, io.cucumber.datatable.DataTable dataTable) throws Exception {
-        ScenarioDataContainer.clear();
+        ScenarioDataContainer.clearTransactionIds();
         ScenarioDataContainer.getInstance().putValue("transactionIds", "");
 
         List<String> files = dataTable.asList();
