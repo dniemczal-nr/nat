@@ -78,7 +78,7 @@ Feature: Regression testing AML
 
 #  @AmlMan_LoadingData_Stage1
 #  Scenario Outline: Adding necessary transaction types if there are no already added
-#    When I insert txnTypeCode: "<txnTypeCode>", txnTypeDesc: "<txnTypeDesc>", scope: "<scope>", instrument: "<instrument>", region: "<region>" into Transaction type table if there is no such txnTypeCode
+    #When I insert txnTypeCode: "<txnTypeCode>", txnTypeDesc: "<txnTypeDesc>", scope: "<scope>", instrument: "<instrument>", region: "<region>" into Transaction type table if there is no such txnTypeCode
 #    Then I assert that txnTypeCode: "<txnTypeCode>" was added to Transaction Type table
 #
 #    Examples:
@@ -134,18 +134,23 @@ Feature: Regression testing AML
 
     Examples:
       | user  | process              | date       | saveAs           | notes                     |
-      | admin | Profiling            | 31-05-2014 | Regression check | TA_Profiling_31/05/2014   |
-      | admin | Profiling            | 30-09-2014 | Regression check | TA_Profiling_30/09/2014   |
-      | admin | Profiling            | 30-11-2014 | Regression check | TA_Profiling_30/11/2014   |
-      | admin | Profiling            | 15-02-2015 | Regression check | TA_Profiling_15/02/2015   |
-      | admin | Profiling            | 22-02-2015 | Regression check | TA_Profiling_22/02/2015   |
-      | admin | Profiling            | 30-04-2015 | Regression check | TA_Profiling_30/04/2015   |
-      | admin | Profiling            | 13-05-2015 | Regression check | TA_Profiling_13/05/2015   |
-      | admin | Profiling            | 15-05-2015 | Regression check | TA_Profiling_15/05/2015   |
-      | admin | Profiling            | 24-05-2015 | Regression check | TA_Profiling_24/05/2015   |
-      | admin | Profiling            | 25-05-2015 | Regression check | TA_Profiling_25/05/2015   |
-      | admin | Profiling            | 27-05-2015 | Regression check | TA_Profiling_27/05/2015   |
-      | admin | Complete AML process | 31-05-2015 | Regression check | TA_CompleteAml_31/05/2015 |
+#      | admin | Profiling            | 31-05-2014 | Regression check | TA_Profiling_31/05/2014   |
+#      | admin | Profiling            | 30-09-2014 | Regression check | TA_Profiling_30/09/2014   |
+#      | admin | Profiling            | 30-11-2014 | Regression check | TA_Profiling_30/11/2014   |
+#      | admin | Profiling            | 15-02-2015 | Regression check | TA_Profiling_15/02/2015   |
+#      | admin | Profiling            | 22-02-2015 | Regression check | TA_Profiling_22/02/2015   |
+#      | admin | Profiling            | 30-04-2015 | Regression check | TA_Profiling_30/04/2015   |
+#      | admin | Profiling            | 13-05-2015 | Regression check | TA_Profiling_13/05/2015   |
+#      | admin | Profiling            | 15-05-2015 | Regression check | TA_Profiling_15/05/2015   |
+#      | admin | Profiling            | 24-05-2015 | Regression check | TA_Profiling_24/05/2015   |
+#      | admin | Profiling            | 25-05-2015 | Regression check | TA_Profiling_25/05/2015   |
+#      | admin | Profiling            | 27-05-2015 | Regression check | TA_Profiling_27/05/2015   |
+#      | admin | Complete AML process | 31-05-2015 | Regression check | TA_CompleteAml_31/05/2015 |
+      | admin | Complete AML process | 08-01-2016 | Regression check | TA_CompleteAml_08/01/2016 |
+      | admin | Complete AML process | 10-01-2016 | Regression check | TA_CompleteAml_10/01/2016 |
+      | admin | Complete AML process | 13-01-2016 | Regression check | TA_CompleteAml_13/01/2016 |
+      | admin | Complete AML process | 17-01-2016 | Regression check | TA_CompleteAml_17/01/2016 |
+      | admin | Complete AML process | 31-01-2016 | Regression check | TA_CompleteAml_31/01/2016 |
 
 #  @AmlMan_LoadingData_Stage3
 #  Scenario Outline: AML Manual - process validation: AML_Detection

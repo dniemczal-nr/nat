@@ -79,7 +79,7 @@ Feature: Test for AML Auto Functionality
 #  @AMLAuto_Stage2
 #  Scenario Outline: Inserting account into Account Monitoring List table
 #    When I store iteration number in batch file from directory "<directory>" in scenario data container
-#    And I insert value into ACCOUNT_MONITORING_LIST table
+    #And I insert value into ACCOUNT_MONITORING_LIST table
 #
 #    Examples:
 #      | directory                     |
