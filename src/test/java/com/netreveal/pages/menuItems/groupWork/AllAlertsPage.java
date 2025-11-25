@@ -726,6 +726,27 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 .perform();
     }
 
+    public boolean isColumnOptionNotAccessibleInPanel(String column) throws InterruptedException {
+        // Open the plusMinusColumns panel
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
+        waits.waitForSeconds("1");
+
+        // Check if the column option is present in the panel
+        String checkboxPath = "//a[.//span[normalize-space(.)=\"" + column + "\"]]";
+        boolean notPresent = !utils.isElementPresent(By.xpath(checkboxPath));
+
+        // Close the plusMinusColumns panel
+        new Actions(driver).moveToElement(plusMinusColumns)
+                .moveByOffset(-300, 0)
+                .pause(1000)
+                .click()
+                .pause(2000)
+                .build()
+                .perform();
+
+        return notPresent;
+    }
+
     public void selectColumnToBeInvisible(String column) {
         String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
