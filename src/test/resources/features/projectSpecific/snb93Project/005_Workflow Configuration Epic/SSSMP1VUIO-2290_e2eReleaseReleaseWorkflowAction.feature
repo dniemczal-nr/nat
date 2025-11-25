@@ -6,24 +6,27 @@
  @SSSMP1VUIO-2290
  @snb_apps_93_005
 
- Feature: SSSMP1VUIO-2290 SWIFT MT Second Response From New to Released on two alerts from the same transaction
+ Feature: SSSMP1VUIO-2290 Second Response From New to Released on two alerts from the same transaction
 
    Background:
      Given I open NetReveal Environment
 
-   Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
-     When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-2045_SWIFTMTtestmessage_e2e_2alerts.xml"
-     And I clear the message queue "BESS.OUT.2"
+   Scenario Outline: A test to check if RT messages sent from file are properly processed to generate alerts
+     When I prepare a raw WLM TF message from SVN file "<XML File>"
+     And I clear the message queue "<2nd Response Queue>"
      And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
      And I wait here for: "5" seconds
-     And I save the WLM TF response on queue "BESS.OUT.1"
-     And I save the response to file "testFiles/MxMessages/sanity/messages/2290mxMessage.xml.out"
-     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/2290mxMessage.xml.out"
-     And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/2290mxMessage.xml.out"
+     And I save the WLM TF response on queue "<1st Response Queue>"
+     And I save the response to file "<Output Path>"
+     And I read the checks from the response file and confirm HIT for first <value> tags "<Output Path>"
+     And I remember the transaction ID from the response file "<Output Path>"
 
+Examples:
+     | XML File                                                 | Output Path                                     | 2nd Response Queue  | 1st Response Queue  |
+     | SSSMP1VUIO-2045_SWIFTMTtestmessage_e2e_2alerts.xml       | testFiles/MxMessages/SWIFTMTMessage.xml.out    | BESS.OUT.2          | BESS.OUT.1          |
+#     | SSSMP1VUIO-2266_MONEYGRAMtestmessage_e2e_2alerts.xml     | testFiles/MxMessages/MONEYGRAMINMessage.xml.out  | BESS.OUT.2          | BESS.OUT.1          |
 
-
-  Scenario: 2-Test transaction status on All alerts matching screen - Released status
+  Scenario Outline: 2-Test transaction status on All alerts matching screen - Released status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -35,7 +38,7 @@
       | Message ID      | remembered |
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I clear the message queue "BESS.OUT.2"
+    And I clear the message queue "<2nd Response Queue>"
    #MAKING ASSIGN ACTION ON ALERT
     When I select key action type: "Assign"
     And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
@@ -57,7 +60,7 @@
     And I click button with label: "Save"
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
-    And I confirm there is no second response on queue "BESS.OUT.2"
+    And I confirm there is no second response on queue "<2nd Response Queue>"
          #Check Transaction status not updated
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
@@ -66,9 +69,13 @@
     And I search for the remembered transaction ID in the Message Id field
     And I should see "Open" in the "Response" column
 
+    Examples:
+      | 2nd Response Queue  |
+      | BESS.OUT.2          |
+#      | BESS.OUT.2          |
 
 
-  Scenario: 3-Test transaction status on All alerts matching screen - Released status
+  Scenario Outline: 3-Test transaction status on All alerts matching screen - Released status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -113,7 +120,7 @@
    And I assert that I can see any element with the following texts
      | No records found |
 
-     #Check Transaction status updated to Failed  <---Existing block
+     #Check Transaction status updated to Passed  <---Existing block
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I wait here for: "5" seconds
@@ -123,6 +130,11 @@
 
      #Check second response after alert is Released
      And I wait here for: "5" seconds
-     And I save the WLM TF response on queue "BESS.OUT.2"
-     And I save the response to file "testFiles/MxMessages/2290secondResponse.xml.out"
-     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/2290secondResponse.xml.out"
+     And I save the WLM TF response on queue "<2nd Response Queue>"
+     And I save the response to file "<Output Path>"
+     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "<Output Path>"
+
+    Examples:
+      | 2nd Response Queue  | Output Path                                     |
+      | BESS.OUT.2          | testFiles/MxMessages/SWIFTMTMessage.xml.out    |
+#      | BESS.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out  |
