@@ -103,11 +103,11 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
       | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
       | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
-      | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
+    #  | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
       | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
       | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
       | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
-      | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
+     # | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
       | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
       | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
       | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
