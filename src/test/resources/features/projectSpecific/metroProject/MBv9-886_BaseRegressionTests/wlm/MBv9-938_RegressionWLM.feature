@@ -179,7 +179,7 @@ Feature: Regression testing WLM
       | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET            |
       # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
       # Data for DEV2
-      | Subject     | delta_record_flag:Y,subject_country:CHINA,subject_name:Jicheng ZHANG,subject_dob:12/11/1973 |
+      | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:Petr Olegovich AVEN,subject_dob:16/03/1955 |
 
     # TO DO
 
