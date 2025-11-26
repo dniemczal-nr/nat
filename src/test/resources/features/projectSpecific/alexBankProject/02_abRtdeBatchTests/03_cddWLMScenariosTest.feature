@@ -52,7 +52,7 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
 
     Examples:
       | customerREF             | customerID          | checkName         | pepType       | value |
-      | AB_P_PEPTYPEWLM_P01_REF | AB_P_PEPTYPEWLM_P01 | WLM PEP Type Risk | International | 55000 |
+      | AB_P_PEPTYPEWLM_P01_REF | AB_P_PEPTYPEWLM_P01 | WLM PEP Type Risk | International | 60    |
 
   Scenario Outline: Verify WLM Sanctioned Risk scenario through batch
     When I open NetReveal Environment
@@ -83,7 +83,7 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
     Examples:
       | customerREF               | customerID            | checkName           | pepFlag | value |
-      | AB_P_WLMPEPSTATUS_P01_REF | AB_P_WLMPEPSTATUS_P01 | WLM PEP Status Risk | Yes     | 55000 |
+      | AB_P_WLMPEPSTATUS_P01_REF | AB_P_WLMPEPSTATUS_P01 | WLM PEP Status Risk | Yes     | 1000  |
 
   Scenario Outline: Verify Manual Risk Adjustment scenario through batch
     When I open NetReveal Environment
