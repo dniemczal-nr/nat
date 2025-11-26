@@ -356,6 +356,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 if (!results.isEmpty()) {
                     return results;
                 }
+                waits.waitForSeconds("2");
             } catch (Exception e) {
                 System.out.println("Exception: " + e);
                 waits.waitForSeconds("2");
