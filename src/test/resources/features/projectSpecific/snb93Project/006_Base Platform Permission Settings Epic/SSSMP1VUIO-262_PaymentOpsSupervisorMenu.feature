@@ -92,6 +92,7 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
       | Worldcheck SARIE Exclusion List     | Generic List   |
       | Worldcheck SWIFT Exclusion list     | Generic List   |
       | Worldcheck MoneyGram Exclusion List | Generic List   |
+      | Worldcheck QuickPay Exclusion List  | Generic List   |
       | High Risk Countries List-QPMG       | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"

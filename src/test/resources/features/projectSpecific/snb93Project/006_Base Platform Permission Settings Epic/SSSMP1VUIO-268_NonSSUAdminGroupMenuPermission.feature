@@ -27,6 +27,7 @@ Feature: SSSMP1VUIO-268-Verify Non SSU Admin user
     | AML Monitoring List - SARIE                    |  Generic List           |
     | AML Monitoring List - SWIFT                    |  Generic List           |
     | AML Monitoring List-MoneyGram                  |  Generic List           |
+    | AML Monitoring List-QuickPay                   |  Generic List           |
     | High Risk Countries List                       |  Generic List           |
     | Internal BIC Codes List                        |  Generic List           |
     | High Risk Countries List-QPMG                  |  Generic List           |
