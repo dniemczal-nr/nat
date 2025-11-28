@@ -236,15 +236,6 @@ public class TestDataHandler {
     }
 
     public void renameAllFilesInDirectoryByRemovingEnvelopEndOfDayPlusOne(String directoryName) {
-        //        String attachFileButtonXpath = "//input[contains(@type,'file')][contains(@name, 'FILE_PATH')]";
-        //        scenarioDataContainer.putValue("batchfileName", uniqueText);
-        //        RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
-        //                By.xpath(attachFileButtonXpath));
-        //        uploadInputElement.setFileDetector(new LocalFileDetector());
-        //        File file = new File(Config.getBatchwatchTestFilesFolderPath() + File.separator + fileName);
-        //        String usersConfigFilePath = file.getAbsolutePath();
-        //        uploadInputElement.sendKeys(usersConfigFilePath);
-
         String path = Config.getBatchTestFilesPath() + File.separator + directoryName;
         File directory = new File(path);
         File[] files = directory.listFiles();
@@ -706,8 +697,7 @@ public class TestDataHandler {
                         // Stricts, because maximum customerId and accountId is 32 and transaction is 40 characters
                         if ((newString.length() > 31 && !(newString.contains("TXN"))) || (newString.length() > 39
                                 && newString.contains("TXN"))) {
-                            newNumber = 0;
-                            newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
+                            newString = matchedString.replaceAll("-(\\d+)", "-" + 0);
                             logger.info("Due to exceeding of 32 characters for customer id or account id "
                                     + "or 40 characters for transaction id, incremented number has been reseted to 0. "
                                     + "Please clean database");

@@ -17,6 +17,9 @@ Feature: Regression testing WLM
 
   # DB steps commented until connection with Adminervo prepared
 
+  # TODO When DB connection is working again - changing logic for incrementation ids. Getting ids from db and add +1 to
+  # them. It removes skipping numbers for environments and removes Jenkins/local files mismatch problem
+
   Background:
     Given I open NetReveal Environment
 
@@ -127,7 +130,6 @@ Feature: Regression testing WLM
       | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
 
   @MetroBaseRegression_WLM_Action
-    @test2
   Scenario Outline: Batch Rescore
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
@@ -143,7 +145,7 @@ Feature: Regression testing WLM
 #    And I change timestamp in "CUSTOMERS" file in "<directory>" local batch directory for endofday plus one
 #    And I rename all files in "<directory>" local batch directory by adding incremented endofday
 #    And I pack all files in "<directory>" local batch directory into Envelope Zip File
-#    And I put test file from directory "<directory>" into a waiting folder
+ #   And I put test file from directory "<directory>" into a waiting folder
 #    Then I assert that envelope_.zip.log file is created on waiting folder
     When I create flag test file in directory "<directory>"
 #    And I put flag test file from directory "<directory>" into a waiting folder
