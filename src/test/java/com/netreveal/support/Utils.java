@@ -1036,4 +1036,14 @@ public class Utils extends BasePage<Utils> {
         }
         Assert.assertTrue(foundValueOrInput, "Field '" + fieldLabel + "' (visible value or input) not found in section '" + sectionTitle + "'");
     }
+
+    public void iSeeFieldLabeledInSection(String fieldLabel, WebElement sectionElement) {
+        String xpath = String.format(".//label[normalize-space(text())='%s']", fieldLabel);
+        WebElement labelElement = sectionElement.findElement(By.xpath(xpath));
+        if (!labelElement.isDisplayed()) {
+            throw new AssertionError("Field label '" + fieldLabel + "' not visible in popup section.");
+        }
+    }
+
 }
+

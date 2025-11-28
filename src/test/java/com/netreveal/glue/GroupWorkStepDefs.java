@@ -175,6 +175,12 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
     }
 
+    @Then("^I verify the \"(.*)\" column cannot be re-added in the plusMinusColumns list$")
+    public void iVerifyColumnCannotBeReaddedInPlusMinusColumnsList(String column) throws InterruptedException {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isColumnOptionNotAccessibleInPanel(column)).isTrue();
+    }
+
     @Then("^I add the \"(.*)\" column to the result section on Alerting Subjects if not visible$")
     public void iAddTheColumnToTheResultSectionOnAlertingSubjectsIfNotVisible(String column) throws InterruptedException {
         alertingSubjectsPage = AlertingSubjectsPage.initAlertingSubjectsPage();
