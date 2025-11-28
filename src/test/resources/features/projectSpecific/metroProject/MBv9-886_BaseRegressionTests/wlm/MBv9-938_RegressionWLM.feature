@@ -94,7 +94,6 @@ Feature: Regression testing WLM
 #      | Full Subject Name and DOBS and CTRY against WC PEPs       |
 
   @MetroBaseRegression_WLM_Action
-    @test2
   Scenario Outline: Batchwatch
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -128,6 +127,7 @@ Feature: Regression testing WLM
       | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
 
   @MetroBaseRegression_WLM_Action
+    @test2
   Scenario Outline: Batch Rescore
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday

@@ -6,6 +6,9 @@ import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.json.JSONObject;
+import org.openqa.selenium.By;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -236,6 +239,15 @@ public class TestDataHandler {
     }
 
     public void renameAllFilesInDirectoryByRemovingEnvelopEndOfDayPlusOne(String directoryName) {
+        //        String attachFileButtonXpath = "//input[contains(@type,'file')][contains(@name, 'FILE_PATH')]";
+        //        scenarioDataContainer.putValue("batchfileName", uniqueText);
+        //        RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
+        //                By.xpath(attachFileButtonXpath));
+        //        uploadInputElement.setFileDetector(new LocalFileDetector());
+        //        File file = new File(Config.getBatchwatchTestFilesFolderPath() + File.separator + fileName);
+        //        String usersConfigFilePath = file.getAbsolutePath();
+        //        uploadInputElement.sendKeys(usersConfigFilePath);
+
         String path = Config.getBatchTestFilesPath() + File.separator + directoryName;
         File directory = new File(path);
         File[] files = directory.listFiles();

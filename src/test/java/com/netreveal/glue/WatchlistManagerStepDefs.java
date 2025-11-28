@@ -46,7 +46,7 @@ public class WatchlistManagerStepDefs {
     }
 
     @When("^I attach batchwatch file with name \"(.*)\" on Batch Processing First Page$")
-    public void iAttachBatchwatchFileWithNameOnBatchProcessingFirstPage(String fileName) throws IOException {
+    public void iAttachBatchwatchFileWithNameOnBatchProcessingFirstPage(String fileName) {
         batchProcessingFirstPage = BatchProcessingFirstPage.initBatchProcessingFirstPage();
         batchProcessingFirstPage.addFileForBatchProcessing(fileName);
     }

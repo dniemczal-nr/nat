@@ -15,7 +15,7 @@ public class BatchProcessingFirstPage extends CommonNetRevealPage<BatchProcessin
         return new BatchProcessingFirstPage().get();
     }
 
-    public void addFileForBatchProcessing(String fileName) throws IOException {
+    public void addFileForBatchProcessing(String fileName) {
         waits.waitForProcessingToFinish(processingTable);
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         String attachFileButtonXpath = "//input[contains(@type,'file')][contains(@name, 'FILE_PATH')]";
@@ -26,8 +26,5 @@ public class BatchProcessingFirstPage extends CommonNetRevealPage<BatchProcessin
         File file = new File(Config.getBatchwatchTestFilesFolderPath() + File.separator + fileName);
         String usersConfigFilePath = file.getAbsolutePath();
         uploadInputElement.sendKeys(usersConfigFilePath);
-        //        String fullPath = new File(Config.getBatchwatchTestFilesFolderPath() + File.separator + fileName)
-        //                .getCanonicalPath();
-        //        attachFileButton.sendKeys(fullPath);
     }
 }
