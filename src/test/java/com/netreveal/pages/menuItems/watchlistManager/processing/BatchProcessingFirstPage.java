@@ -7,7 +7,6 @@ import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebElement;
 
 import java.io.File;
-import java.io.IOException;
 
 public class BatchProcessingFirstPage extends CommonNetRevealPage<BatchProcessingFirstPage> {
 
