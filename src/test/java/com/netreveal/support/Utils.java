@@ -684,18 +684,18 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
-        waitForTableProcessingToFinish(); // Only at the start
+        waitForTableProcessingToFinish();
+        WebDriverWait wait = new WebDriverWait(driver, 5);
 
-        WebElement filter = null;
-        // Try input
         List<WebElement> inputs = driver.findElements(By.xpath("//input[@title='" + columnName + "' and not(ancestor::span[contains(@class,'ui-combobox')])]"));
+        WebElement filter = null;
         for (WebElement input : inputs) {
             if (input.isDisplayed()) {
                 filter = input;
                 break;
             }
         }
-        // Try combo input
+
         if (filter == null) {
             List<WebElement> comboInputs = driver.findElements(By.xpath("//span[contains(@class,'ui-combobox')]//input[@title='" + columnName + "']"));
             for (WebElement comboInput : comboInputs) {
@@ -705,28 +705,39 @@ public class Utils extends BasePage<Utils> {
                 }
             }
         }
-        // Try select
+
         if (filter == null) {
             List<WebElement> selects = driver.findElements(By.xpath("//select[@title='" + columnName + "']"));
             for (WebElement select : selects) {
                 if (select.isDisplayed()) {
                     new Select(select).selectByVisibleText(filterValue);
-                    waitForTableProcessingToFinish(); // Only if select triggers table update
+                    waitForTableProcessingToFinish();
+                    return;
+                } else {
+                    ((JavascriptExecutor) driver).executeScript(
+                            "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                            select, filterValue
+                    );
+                    waitForTableProcessingToFinish();
                     return;
                 }
             }
         }
-        // Input found
+
         if (filter != null) {
             ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filter);
+            filter.click();
             filter.clear();
-            filter.sendKeys(filterValue);
+            String trimmedValue = filterValue == null ? "" : filterValue.trim();
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('input', { bubbles: true })); arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                    filter, trimmedValue
+            );
             filter.sendKeys(Keys.ENTER);
+            waitForTableProcessingToFinish();
         } else {
             throw new NoSuchElementException("No filter input/select found for column: " + columnName);
         }
-
-        waitForTableProcessingToFinish(); // Only at the end
     }
 
     public void clearFilterByColumn(String columnName) {
