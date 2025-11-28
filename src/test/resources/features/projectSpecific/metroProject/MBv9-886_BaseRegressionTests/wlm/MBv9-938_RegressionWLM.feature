@@ -153,7 +153,7 @@ Feature: Regression testing WLM
 
     Examples:
       | directory |
-      | MBv9-932  |
+      | MBv9-938  |
 
   @MetroBaseRegression_WLM_Action
   Scenario Outline: Generating alerts using Ad hoc lookup
