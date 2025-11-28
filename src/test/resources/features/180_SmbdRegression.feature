@@ -20,7 +20,7 @@ Feature: 180 Smbd regression
       | CHECK_NAME   | VIEW_ID   | CHECK_TIME_PERIOD   | VALID   | DATASOURCE_ID   | EVENT_TIMESTAMP   | CHECK_GROUP   |
       | <CHECK_NAME> | <VIEW_ID> | <CHECK_TIME_PERIOD> | <VALID> | <DATASOURCE_ID> | <EVENT_TIMESTAMP> | <CHECK_GROUP> |
     When I open menu item: "Back Office->Subjects->Customers"
-    And I provide and submit a search criteria on EIM Search Subjects screen:
+    And I provide and submit a delta search criteria on EIM Search Subjects screen:
       | field        | value    |
       | Customer Id  | <Id>     |
       | Subject Type | Customer |
@@ -218,7 +218,7 @@ Feature: 180 Smbd regression
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I provide and submit a search criteria on EIM Search Subjects screen:
+    And I provide and submit a delta search criteria on EIM Search Subjects screen:
       | field        | value    |
       | Customer Id  | <Id>     |
       | Subject Type | Customer |
@@ -270,7 +270,7 @@ Feature: 180 Smbd regression
       | CHECK_NAME       | VIEW_ID       | CHECK_TIME_PERIOD       | VALID       | DATASOURCE_ID       | EVENT_TIMESTAMP       | CHECK_GROUP       |
       | <NOT_CHECK_NAME> | <NOT_VIEW_ID> | <NOT_CHECK_TIME_PERIOD> | <NOT_VALID> | <NOT_DATASOURCE_ID> | <NOT_EVENT_TIMESTAMP> | <NOT_CHECK_GROUP> |
     And I open menu item: "Back Office->Subjects->Customers"
-    And I provide and submit a search criteria on EIM Search Subjects screen:
+    And I provide and submit a delta search criteria on EIM Search Subjects screen:
       | field        | value    |
       | Customer Id  | <Id>     |
       | Subject Type | Customer |
