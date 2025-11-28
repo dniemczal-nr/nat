@@ -59,7 +59,7 @@ public class Queries {
 
     public static String getElementWithAttentionToPrefix(String entityId) {
         if (getIsCurrentIterationDelta()) {
-            entityId = entityId;
+            entityId = messagePrefix + entityId;
         }
         return entityId;
     }

@@ -227,7 +227,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     public Object getElementWithAttentionToPrefix(String entityId) {
         if (getIsCurrentIterationDelta()) {
-            entityId = entityId;
+            entityId = messagePrefix + entityId;
         }
         return entityId;
     }
