@@ -103,7 +103,6 @@ Feature: Regression testing CDD
 
   @MetroBaseRegression_CDD_Action
     @MetroBaseRegression_CDD_CustLoading
-    @test2
   Scenario Outline: Running RT message with High risk PROSPECT data
     When I am changing customer id in xml message for incrementing one in file "<messageName>"
     And I send xml RT messages via REST API from file "<messageName>" and store Response Info

@@ -6,8 +6,8 @@ Feature: Post regression actions
 
   # DB steps commented until connection with Adminervo prepared
 
-#  Scenario Outline: Checking if param value for AML is equal with endofday
-#    Then I assert that param value from batch process with name "<process>" is equal to endofday
+  #Scenario Outline: Checking if param value for AML is equal with endofday
+  #  Then I assert that param value from batch process with name "<process>" is equal to endofday
 #
 #    Examples:
 #      | process                       |
