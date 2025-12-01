@@ -53,4 +53,15 @@ public class RestApiStepDefs {
                     scenarioDataContainer.getList("hitOrNotList").get(0), expectedResponse));
         }
     }
+
+    @When("I send json Caas messages via REST API from file {string} and validate success Respone")
+    public void iSendJsonCaasMessagesViaRestApiFromFileAndValidateSuccessResponse(String messagesFileName) {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        String strResponse = restApiOperations.sendCaaSMessagesFileViaRestAssuredAndGetResponse(messagesFileName);
+        System.out.println(strResponse);
+        if (!strResponse.contains("200"))
+        {
+            Assert.fail("Message does not have 200 in Response");
+        }
+    }
 }
