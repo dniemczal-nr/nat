@@ -4,7 +4,7 @@
  @snb_apps_93
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-101Access
- @snb_apps_93_005
+# @snb_apps_93_005 - disabling until ticket 2140 is done
 
  Feature: SSSMP1VUIO-101-Verify Access To Exclude Action
 
