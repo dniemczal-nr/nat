@@ -389,6 +389,27 @@ public class RealtimeStepDefs {
                 }
             }
             mqHandler.closeConnectionResources();
+            String brokers = "kafka.hub.ispwlm.fs.caws.local:9092";
+            String topic = "SDH_QA3_TNNF0_WLMAGS_0";
+            String consumerGroup = "WLM-ALERT-GENERATION_QA3_TNNF0";
+
+            KafkaLagChecker checker = new KafkaLagChecker(brokers, topic, consumerGroup);
+
+            // Get initial lag
+            long initialLag = checker.getCombinedLag();
+            System.out.println("Initial combined consumer lag: " + initialLag);
+
+            // Poll until lag is zero to continue async process
+            while (true) {
+                long lag = checker.getCombinedLag();
+                System.out.println("Current lag: " + lag);
+                if (lag == 0) {
+                    System.out.println("All messages consumed, proceeding...");
+                    break;
+                }
+                Thread.sleep(2000); // Sleep before checking again
+            }
+
             // DUMP TO CSV FILE
             boolean matchFound;
             boolean anyFails = false;
@@ -408,7 +429,7 @@ public class RealtimeStepDefs {
                 DatabaseDataHandler dbHandler = DatabaseDataHandler.initDatabaseDataHandler();
                 dbHandler.connectionResourcesAllocation();
                 for (MxMessage msg : mxMessages) {
-                    matchFound = dbHandler.isMatchFoundNoRsrcReallocation(msg.getTransactionId(), msg.getExpectedMatch());
+                    matchFound = dbHandler.isMatchFoundNoRsrcReallocationId(msg.getUniqueId(), msg.getExpectedMatch());
                     if (!matchFound) {
                         String errorMessage = "No match found for message file: %s, uniqueId: %s, transactionId: %s, expectedMatch: %s"
                                 .formatted(msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(), msg.getExpectedMatch());
@@ -435,7 +456,7 @@ public class RealtimeStepDefs {
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }

@@ -114,7 +114,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             alertList.add(new Alert(alertIdList.get(i), statusesList.get(i), numberOfMatchesList.get(i)));
         }
 
-        String alertId = alertList.size() > 0 ? alertList.get(0).getAlertId() : "ALERT NOT FOUND";
+        String alertId = !alertList.isEmpty() ? alertList.get(0).getAlertId() : "ALERT NOT FOUND";
         logger.info("--- ALERT ID THAT WAS FOUND: " + alertId + " ----");
         scenarioDataContainer.putValue("alertId", alertId);
     }
@@ -423,10 +423,22 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 tw.AT_TRANSACTION_GROUP_ID ='%s')
                 AND reason_group = '%s'
                 """.formatted(transactionId, expectedMatch);
+        logger.debug(query);
         return Integer.parseInt(netRevealDatabase.loadQueryAndGetColumn(query, "count(1)")) > 0;
-//        netRevealDatabase.loadQueryResultSetOnExistingConnection(query);
-//        return Integer.parseInt(
-//                netRevealDatabase.getSingleColumnValuesFromResultSet("count(1)").get(0)) > 0;
+    }
+    
+    public boolean isMatchFoundNoRsrcReallocationId(String entityRefId, String expectedMatch) {
+        if (entityRefId == null || entityRefId.isEmpty()) {
+            return false;
+        }
+        String query = """
+                SELECT count(1) FROM
+                alert_reasons
+                WHERE reason_entity_ref_id = '%s'
+                AND reason_group = '%s'
+                """.formatted(entityRefId, expectedMatch);
+        logger.debug(query);
+        return Integer.parseInt(netRevealDatabase.loadQueryAndGetColumn(query, "count(1)")) > 0;
     }
 
     public void closeConnectionResources() {
