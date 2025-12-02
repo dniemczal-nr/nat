@@ -17,10 +17,10 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I get file "TRANSACTIONS_20160201.txt" from SVN "Batch Acquisition" folder and put it locally in "TRANSACTIONS" test files
     And I check CURRENTDAY date in NetReveal DB & store it
     And I change endofday value to stored CURRENTDAY value, increment it by 2 days and store
-    And I copy file "CUSTOMERS_20160201.txt" with EntityType CUSTOMER, name it using stored endofday date and remember it
-    And I copy file "ACCOUNTS_20160201.txt" with EntityType ACCOUNT, name it using stored endofday date and remember it
-    And I copy file "CUSTOMER_ACCOUNT_LINK_20160201.txt" with EntityType CUSTOMER_ACCOUNT_LINK, name it using stored endofday date and remember it
-    And I copy file "TRANSACTIONS_20160201.txt" with EntityType TRANSACTION, name it using stored endofday date and remember it
+    And I copy file "CUSTOMERS_20160111.txt" with EntityType CUSTOMER, name it using stored endofday date and remember it
+    And I copy file "ACCOUNTS_20160111.txt" with EntityType ACCOUNT, name it using stored endofday date and remember it
+    And I copy file "CUSTOMER_ACCOUNT_LINK_20160111.txt" with EntityType CUSTOMER_ACCOUNT_LINK, name it using stored endofday date and remember it
+    And I copy file "CUSTOMER_CUSTOMER_LINK_20160110.txt" with EntityType CUSTOMER_CUSTOMER_LINK, name it using stored endofday date and remember it
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
     And I store current datetime in file "lastCustomersPutDate.txt" in "CUSTOMERS" test files directory
     And I put remembered test file with ACCOUNT Entity Type into waiting folder if it does not exist in Done folder

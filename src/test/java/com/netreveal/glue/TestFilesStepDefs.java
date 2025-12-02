@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.jcraft.jsch.JSchException;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
@@ -45,6 +46,21 @@ public class TestFilesStepDefs {
 
         testDataHandler.copyFile(entityType, fileName, newFileName);
         scenarioDataContainer.putValue(entityType.getGenericFileDescription(), newFileName);
+    }
+
+    @Then("I check WLM Shared mount on \\\"([^\\\"]*)\\\" host$")
+    public void iCheckWlmSharedMountOnHost(String host) throws JSchException {
+        remoteServerOperations.checkWlmShared(host);
+    }
+
+    @Then("I check if configuration is deployed$")
+    public void iCheckifConfigIsDeployed() throws JSchException {
+        remoteServerOperations.checkifConfigIsDeployed();
+    }
+
+    @Then("I check Application.Log on \\\"([^\\\"]*)\\\" for errors$")
+    public void iCheckApplicationLog(String node) throws JSchException {
+        remoteServerOperations.checkApplicationLogErrors(node ,"check_swiftmt_error.sh");
     }
 
     @When("I pack all files in {string} local batch directory into Envelope Zip File")
