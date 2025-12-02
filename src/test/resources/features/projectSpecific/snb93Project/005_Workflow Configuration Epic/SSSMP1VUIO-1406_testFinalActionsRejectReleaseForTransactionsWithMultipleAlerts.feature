@@ -2,7 +2,7 @@
 
  @Background
  @snb_apps_93
- @snb_apps_93_1.2.0
+ @snb_apps_93_2.02.0
  @SSSMP1VUIO-1406
  @snb_apps_93_005
 
