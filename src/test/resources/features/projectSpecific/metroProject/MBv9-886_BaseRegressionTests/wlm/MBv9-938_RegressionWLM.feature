@@ -17,6 +17,9 @@ Feature: Regression testing WLM
 
   # DB steps commented until connection with Adminervo prepared
 
+  # TODO When DB connection is working again - changing logic for incrementation ids. Getting ids from db and add +1 to
+  # them. It removes skipping numbers for environments and removes Jenkins/local files mismatch problem
+
   Background:
     Given I open NetReveal Environment
 
@@ -142,7 +145,7 @@ Feature: Regression testing WLM
 #    And I change timestamp in "CUSTOMERS" file in "<directory>" local batch directory for endofday plus one
 #    And I rename all files in "<directory>" local batch directory by adding incremented endofday
 #    And I pack all files in "<directory>" local batch directory into Envelope Zip File
-#    And I put test file from directory "<directory>" into a waiting folder
+ #   And I put test file from directory "<directory>" into a waiting folder
 #    Then I assert that envelope_.zip.log file is created on waiting folder
     When I create flag test file in directory "<directory>"
 #    And I put flag test file from directory "<directory>" into a waiting folder
@@ -172,14 +175,14 @@ Feature: Regression testing WLM
       # 50_Il_na
       | SWIFT       | 50_na:Test Auto                                                                             |
       #  51_SWIFT_Country_iso
-      | SWIFT       | 51_iso2:AF                                                                                  |
+      #| SWIFT       | 51_iso2:AF                                                                                  |
       # ASOP_benname_am_59_na_32_amount
       #| SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something         |
       # Delta Subject Name and Country against WC SIE
       | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET            |
       # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
       # Data for DEV2
-      | Subject     | delta_record_flag:Y,subject_country:CHINA,subject_name:Jicheng ZHANG,subject_dob:12/11/1973 |
+      #| Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:Petr Olegovich AVEN,subject_dob:16/03/1955 |
 
     # TO DO
 

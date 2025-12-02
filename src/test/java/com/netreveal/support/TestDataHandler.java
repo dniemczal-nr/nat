@@ -697,8 +697,7 @@ public class TestDataHandler {
                         // Stricts, because maximum customerId and accountId is 32 and transaction is 40 characters
                         if ((newString.length() > 31 && !(newString.contains("TXN"))) || (newString.length() > 39
                                 && newString.contains("TXN"))) {
-                            newNumber = 0;
-                            newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
+                            newString = matchedString.replaceAll("-(\\d+)", "-" + 0);
                             logger.info("Due to exceeding of 32 characters for customer id or account id "
                                     + "or 40 characters for transaction id, incremented number has been reseted to 0. "
                                     + "Please clean database");
