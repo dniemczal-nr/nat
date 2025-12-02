@@ -28,7 +28,8 @@
      When I log into NetReveal as "<users>"
      And I am on Main Menu
      And I open menu item: "Group Work->Transaction Worklist"
-     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
+    #Check Transaction is present in Active Transactions and open it
+     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
      And I search for the remembered transaction ID number 1 in the Message Id field
      And I open first Active Transaction on Transaction Worklist Page
      And I open Alert number "1" on Transaction Worklist Page
