@@ -477,7 +477,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I click button with label: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
     And I wait here for: "3" seconds
-    And And I select value: "Yes" from dropdown list name: "SNB_PRIORITY_FLAG" in the popup with id: "SNB_WLM_Priority_Popup"
+    And I select value: "Yes" from dropdown list name: "SNB_PRIORITY_FLAG" in the popup with id: "SNB_WLM_Priority_Popup"
     And I click element by id: "SNB_WLM_Priority_PopupSNB_WLM_Priority_Popup_Save0"
     #Preparation of alert in the New status, that will be easily visible on Alert Search screen
     And I am on Main Menu
