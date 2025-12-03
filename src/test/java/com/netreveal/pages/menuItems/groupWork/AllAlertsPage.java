@@ -1410,8 +1410,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (index < 1 || index > alertIds.size()) {
             throw new IllegalArgumentException("Alert index out of bounds: " + index);
         }
+        String valueToPaste = alertIds.get(index - 1);
+        System.out.println("DEBUG: Pasting value into searchAlertId: " + valueToPaste);
         searchAlertId.clear();
-        searchAlertId.sendKeys(alertIds.get(index - 1));
+        searchAlertId.sendKeys(valueToPaste);
     }
 
     public void searchRememberedAlertByMessageId() {
