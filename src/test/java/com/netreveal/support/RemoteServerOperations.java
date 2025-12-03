@@ -315,7 +315,7 @@ public class RemoteServerOperations {
         switch (nodename) {
             case "UI":
                 tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
-                        Config.getAppServerHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
+                        Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
                         Config.getAppHostUserPassword(),2);
                 break;
             case "RT":
@@ -434,7 +434,7 @@ public class RemoteServerOperations {
 
     public Boolean checkifConfigIsDeployed() throws JSchException {
         tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
-                Config.getAppServerHostName(), Integer.parseInt(Config.getAppPort()),
+                Config.getAppHostName(), Integer.parseInt(Config.getAppPort()),
                 Config.getAppHostUserPassword(),2);
         try {
             sftpChannel = (ChannelSftp) session.openChannel("sftp");

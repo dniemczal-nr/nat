@@ -283,10 +283,6 @@ public class Config {
     }
 
     public static String getAppHostName() {
-        return appHostName != null ? appHostName : getProperty(appHostName, false);
-    }
-
-    public static String getAppServerHostName() {
         return appHostName != null ? appHostName : getProperty(sAppHostName, false);
     }
 
