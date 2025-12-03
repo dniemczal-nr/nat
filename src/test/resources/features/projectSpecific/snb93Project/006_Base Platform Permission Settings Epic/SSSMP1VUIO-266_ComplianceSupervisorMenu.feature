@@ -80,11 +80,13 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
       | AML Monitoring Exclusion List-SARIE            |  Generic List           |
       | AML Monitoring Exclusion List-SWIFT            |  Generic List           |
       | AML Monitoring Exclusion List-MoneyGram        |  Generic List           |
+      | AML Monitoring Exclusion List-QuickPay         |  Generic List           |
       | AML Monitoring List - SARIE                    |  Generic List           |
       | AML Monitoring List - SWIFT                    |  Generic List           |
       | AML Monitoring List-MoneyGram                  |  Generic List           |
+      | AML Monitoring List-QuickPay                   |  Generic List           |
       | High Risk Countries List                       |  Generic List           |
-      | High Risk Countries List-QPMG                        |  Generic List           |
+      | High Risk Countries List-QPMG                  |  Generic List           |
       | Internal BIC Codes List                        |  Generic List           |
       | Internal Currency list                         |  Generic List           |
       | Internal Keywords list                         |  Generic List           |
@@ -94,6 +96,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
       | Worldcheck SARIE Exclusion List                |  Generic List           |
       | Worldcheck SWIFT Exclusion list                |  Generic List           |
       | Worldcheck MoneyGram Exclusion List            |  Generic List           |
+      | Worldcheck QuickPay Exclusion List             |  Generic List           |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I see page with title: "Worldcheck List Manager"

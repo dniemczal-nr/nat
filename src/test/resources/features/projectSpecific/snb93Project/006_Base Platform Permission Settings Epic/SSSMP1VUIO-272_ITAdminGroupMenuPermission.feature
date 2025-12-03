@@ -25,6 +25,7 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
       | AML Monitoring Exclusion List-SWIFT     | Generic List   |
       | AML Monitoring Exclusion List-MoneyGram | Generic List   |
       | AML Monitoring List - SARIE             | Generic List   |
+      | AML Monitoring List-QuickPay            | Generic List   |
       | AML Monitoring List-MoneyGram           | Generic List   |
       | AML Monitoring List - SWIFT             | Generic List   |
       | High Risk Countries List-QPMG           | Generic List   |

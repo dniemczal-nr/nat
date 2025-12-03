@@ -2,7 +2,7 @@
 
  @Background
  @snb_apps_93
- @snb_apps_93_1.2.0
+ @snb_apps_93_2.02.0
  @SSSMP1VUIO-1404
  @snb_apps_93_005
 
@@ -14,7 +14,6 @@
    Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
      When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1404_testMessage.xml"
      And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-     And I wait here for: "5" seconds
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
      And I save the response to file "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
      And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
@@ -24,10 +23,9 @@
      When I log into NetReveal as "<users>"
      And I am on Main Menu
      And I open menu item: "Group Work->Transaction Worklist"
-     And I wait here for: "5" seconds
-     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
+    #Check Transaction is present in Active Transactions and open it
+     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
      And I search for the remembered transaction ID in the Message Id field
-     And I wait here for: "15" seconds
      And I open first Active Transaction on Transaction Worklist Page
      And I open Alert number "1" on Transaction Worklist Page
     #Execute Assign action
@@ -76,7 +74,6 @@
      And I search for the remembered transaction ID in the Message Id field
      And I should see "Open" in the "Response" column
      #Check no second response after alert is Released
-     And I wait here for: "5" seconds
      And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
      And I save the response which can be empty to file "testFiles/MxMessages/1404noSecondResponse.xml.out"
      And I check the Id tag in the response file "testFiles/MxMessages/1404noSecondResponse.xml.out" should not be "SSSMP1VUIO-1404_tstmsg001" for unexpected second response
@@ -89,10 +86,8 @@
      When I log into NetReveal as "<users>"
      And I am on Main Menu
      And I open menu item: "Group Work->Transaction Worklist"
-     And I wait here for: "5" seconds
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
      And I search for the remembered transaction ID in the Message Id field
-     And I wait here for: "5" seconds
      And I open first Active Transaction on Transaction Worklist Page
      And I open Alert number "2" on Transaction Worklist Page
     #Execute Assign action
@@ -132,7 +127,6 @@
      And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
      And I click radio button with label: "Stay on this alert"
      And I click button with label: "Save"
-     And I wait here for: "5" seconds
      And I click button with label: "Confirm"
      And I assert that Alert status is "Rejected"
      #Audit log verification
@@ -146,18 +140,16 @@
      #Check Transaction status updated to Failed
      And I am on Main Menu
      And I open menu item: "Group Work->Transaction Worklist"
-     And I wait here for: "5" seconds
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
      And I search for the remembered transaction ID in the Message Id field
      And I should see "Failed" in the "Response" column
      #Check transaction deleted from Active Transactions
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
      And I search for the remembered transaction ID in the Message Id field
-     And I wait here for: "5" seconds
+     And I wait here for: "3" seconds
      And I assert that I can see any element with the following texts
        | No records found |
      #Check second response after alert is Rejected
-     And I wait here for: "5" seconds
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
      And I save the response to file "testFiles/MxMessages/1404secondResponse.xml.out"
      And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/1404secondResponse.xml.out"
