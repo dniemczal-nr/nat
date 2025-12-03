@@ -434,7 +434,7 @@ public class RemoteServerOperations {
 
     public Boolean checkifConfigIsDeployed() throws JSchException {
         tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
-                Config.getAppHostName(), Integer.parseInt(Config.getAppPort()),
+                Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
                 Config.getAppHostUserPassword(),2);
         try {
             sftpChannel = (ChannelSftp) session.openChannel("sftp");
