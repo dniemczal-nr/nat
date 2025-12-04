@@ -98,6 +98,7 @@
      And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
      And I assert that Alert status is "Release Requested"
      #Execute Release action
+     And  I clear the message queue "BESS.OUT.2"
      And I hove over Key Actions button
      And I select key action type: "Release"
     # And I select value: "Part of Beneficiary Name" from dropdown list with name: "REASON_CODE"

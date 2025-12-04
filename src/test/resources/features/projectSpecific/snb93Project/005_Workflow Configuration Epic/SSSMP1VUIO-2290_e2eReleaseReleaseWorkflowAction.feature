@@ -27,7 +27,8 @@ Examples:
 #     | SSSMP1VUIO-2266_MONEYGRAMtestmessage_e2e_2alerts.xml     | testFiles/MxMessages/MONEYGRAMINMessage.xml.out  | BESS.OUT.2          | BESS.OUT.1          |
 
   Scenario Outline: 2-Test transaction status on All alerts matching screen - Released status
-    When I log into NetReveal as "admin"
+    When I clear the message queue "<2nd Response Queue>"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -76,7 +77,8 @@ Examples:
 
 
   Scenario Outline: 3-Test transaction status on All alerts matching screen - Released status
-    When I log into NetReveal as "admin"
+    When I clear the message queue "<2nd Response Queue>"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
