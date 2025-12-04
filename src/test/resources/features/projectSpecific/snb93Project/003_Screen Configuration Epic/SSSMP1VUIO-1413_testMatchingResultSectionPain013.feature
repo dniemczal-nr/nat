@@ -30,7 +30,7 @@ Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section
       | Alert ID                        | W%                                                                                                                 |
     And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PAIN013_MAP_00112" value
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Message Type" column with "CdtrPmtActvtnReq" value
     #SNB Attributes CHECK
     And I see value: "PAIN01311" in column: "Ref 20" in row: "1" in section name: "Matching Alerts"
@@ -49,7 +49,7 @@ Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section
     And I wait here for: "5" seconds
     #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
-    And I search and select for "%System User%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
