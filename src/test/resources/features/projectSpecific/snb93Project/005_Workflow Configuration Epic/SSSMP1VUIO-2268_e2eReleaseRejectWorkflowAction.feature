@@ -37,6 +37,7 @@ Feature: SSSMP1VUIO-2268 Release Reject Process Alerts via SOAP only
       | Status          | New        |
       | Date From       | 01/05/2009 |
       | Message ID      | remembered |
+
     And I filter results by "Type/Sub-Type" column with "Compliance" value
     And I select the first not locked Wlm Alert on the All Alerts Page
    #MAKING ASSIGN ACTION ON ALERT
@@ -72,11 +73,12 @@ Feature: SSSMP1VUIO-2268 Release Reject Process Alerts via SOAP only
     Examples:
       | Transaction Number | 2nd Response Queue  |
       | 1                  | QPMG.OUT.2          |
+
 ########################################################################
 # REJECT SECOND ALERT
 ########################################################################
   Scenario Outline: Reject second Alert
-    When And I clear the message queue "<2nd Response Queue>"
+    When I clear the message queue "<2nd Response Queue>"
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
