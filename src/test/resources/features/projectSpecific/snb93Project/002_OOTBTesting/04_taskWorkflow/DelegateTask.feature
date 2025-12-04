@@ -54,3 +54,4 @@ Feature:  Permissions - 179 - Tasks - Delegate
       | compliance_supervisor   |
       | ssu_investigator        |
       | ssu_supervisor          |
+      | legal_supervisor        |
