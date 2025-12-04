@@ -391,7 +391,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @When("^And I select value: \"([^\"]*)\" from dropdown list name: \"([^\"]*)\" in the popup with id: \"([^\"]*)\"$")
+    @When("^I select value: \"([^\"]*)\" from dropdown list name: \"([^\"]*)\" in the popup with id: \"([^\"]*)\"$")
     public void iSelectValueFromPopupDropdownListWithName(String value, String listName, String popupId) throws Throwable {
         waits.waitForElementVisibility(By.id(popupId));
 

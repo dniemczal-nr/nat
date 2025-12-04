@@ -307,7 +307,9 @@ public class DatabaseDataHandler {
 
     public ArrayList<String> getAlertHeaderSNBM() {
         netRevealDatabase.loadQueryResultSet("select * from ALERT_HEADER");
-        return netRevealDatabase.getSingleColumnValuesFromResultSet("WW_ORGUNIT_ID");
+        ArrayList<String> orgUnitIds = netRevealDatabase.getSingleColumnValuesFromResultSet("WW_ORGUNIT_ID");
+        System.out.println("Number of records gathered by the query: " + orgUnitIds.size());
+        return orgUnitIds;
     }
 
 
