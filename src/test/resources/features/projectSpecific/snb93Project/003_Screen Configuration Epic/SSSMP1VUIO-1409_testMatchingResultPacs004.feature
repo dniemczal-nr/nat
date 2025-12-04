@@ -16,6 +16,9 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
     When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1410_Pacs004MessageSearchCriteria.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I save the responses to file "testFiles/MxMessages/sanity/messages/mxMessage1410.xml.out"
+    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/mxMessage1410.xml.out"
+    Then I remember the transactions IDs from the response file "testFiles/MxMessages/sanity/messages/mxMessage1410.xml.out"
 
   Scenario Outline: 1-SNB Attributes test on Group Work All Alerts
     When I log into NetReveal as "<users>"
@@ -30,12 +33,8 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
       | Active/Inactive          | Active       |
       | Status                   | New          |
       | Alert ID                 | W%           |
-#    And I enter value: "PACS00400111" to text field: "SNB_TXN_REF_20"
-#    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-#    And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PACS004_MAP_00111" value
-#    And I filter results by "Status" column with "New" value
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     #SNB Attributes CHECK
     #SNB Attributes in Matching Alerts section CHECK
     And I see value: "PACS00400111" in column: "Ref 20" in row: "1" in section name: "Matching Alerts"
@@ -54,7 +53,7 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
     And I wait here for: "5" seconds
     #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
-    And I search and select for "%System User%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
@@ -78,9 +77,6 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
       | Sender BIC               | DEBTBICX           |
       | Receiver BIC             | CREDTICX           |
       | ALert ID                 | W%                 |
-#    And I enter value: "PACS00400111" to text field: "SNB_TXN_REF_20"
-#    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-#    And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PACS004_MAP_00111" value
     And I see value: "PACS00400111" in column: "Ref 20" in row: "1" in section name: "My Alerts"
     And I see value: "FIToFIPmtRtr" in column: "Message Type" in row: "1" in section name: "My Alerts"
