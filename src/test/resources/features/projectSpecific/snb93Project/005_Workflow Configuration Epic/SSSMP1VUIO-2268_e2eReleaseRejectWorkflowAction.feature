@@ -2,7 +2,7 @@
 
 @Background
 @snb_apps_93
-@snb_apps_93_2.1.0
+@snb_apps_93_2.2.0
 @SSSMP1VUIO-2268
 @snb_apps_93_005
 
@@ -20,14 +20,13 @@ Feature: SSSMP1VUIO-2268 Release Reject Process Alerts via SOAP only
       | <XML SOAP File> |
 
     Examples:
-      | XML SOAP File                       | 2nd Response Queue  |
-      | MONEYGRAM_2ALERTS_TESTDATA_SOAP.xml | QPMG.OUT.2          |
-    #| SWIFT_MT_2ALERTS_TESTDATA_SOAP.xml  | BESS.OUT.2          |
+      | XML SOAP File                            | 2nd Response Queue  |
+      | MONEYGRAM_2ALERTS_TESTDATA_2268_SOAP.xml | QPMG.OUT.2          |
 
 ########################################################################
-# RELEASE ALERT FIRST
+# RELEASE FIRST ALERT
 ########################################################################
-  Scenario Outline: Release Alert first
+  Scenario Outline: Release first Alert
     When I clear the message queue "<2nd Response Queue>"
     And I log into NetReveal as "admin"
     And I am on Main Menu
@@ -73,12 +72,12 @@ Feature: SSSMP1VUIO-2268 Release Reject Process Alerts via SOAP only
     Examples:
       | Transaction Number | 2nd Response Queue  |
       | 1                  | QPMG.OUT.2          |
-      #| 2                  | BESS.OUT.2          |
 ########################################################################
-# RELEASE ALERT SECOND
+# REJECT SECOND ALERT
 ########################################################################
-  Scenario Outline: Reject Alert second
-    When I log into NetReveal as "admin"
+  Scenario Outline: Reject second Alert
+    When And I clear the message queue "<2nd Response Queue>"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -90,7 +89,7 @@ Feature: SSSMP1VUIO-2268 Release Reject Process Alerts via SOAP only
       | Message ID      | remembered |
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I clear the message queue "<2nd Response Queue>"
+
    #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
     And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
@@ -141,4 +140,3 @@ Feature: SSSMP1VUIO-2268 Release Reject Process Alerts via SOAP only
     Examples:
       | Transaction Number  | 2nd Response Queue  | Output Path                                     |
       | 1                   | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out |
-      #| 2                   | BESS.OUT.2          | testFiles/MxMessages/SWIFTINMessage.xml.out     |
