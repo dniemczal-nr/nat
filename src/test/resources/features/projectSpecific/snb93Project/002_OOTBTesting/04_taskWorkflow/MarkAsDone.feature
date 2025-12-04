@@ -41,3 +41,4 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
       | compliance_supervisor   |
       | ssu_investigator        |
       | ssu_supervisor          |
+      | legal_supervisor        |
