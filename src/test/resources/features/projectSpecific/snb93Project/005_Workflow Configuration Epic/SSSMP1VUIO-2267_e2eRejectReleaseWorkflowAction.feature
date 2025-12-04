@@ -77,7 +77,8 @@ Feature: SSSMP1VUIO-2267 e2e NAT TC (Reject + Release Use Case) 2nd resp for MG 
 
 
   Scenario Outline: 3-Test transaction status on All alerts matching screen - Released status
-    When I log into NetReveal as "admin"
+    When I clear the message queue "<2nd Response Queue>"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
