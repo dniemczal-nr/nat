@@ -67,8 +67,8 @@ public class NetRevealDatabase {
             setConnection();
             Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
                     ResultSet.CONCUR_UPDATABLE);
-            statement.setMaxRows(10000);
-            statement.setFetchSize(10000);
+            statement.setMaxRows(40000);
+            statement.setFetchSize(40000);
             resultSet = statement.executeQuery(query);
             logger.info("loadQueryResultSet() -> LOADED QUERY: \n" + query);
         } catch (Exception e) {
