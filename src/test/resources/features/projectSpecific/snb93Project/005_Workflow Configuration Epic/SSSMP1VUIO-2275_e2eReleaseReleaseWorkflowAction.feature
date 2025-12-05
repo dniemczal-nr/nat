@@ -11,14 +11,14 @@ Feature: SSSMP1VUIO-2275 Second Response From New to Released on two alerts from
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts
+  Scenario Outline: A test to check if RT messages sent from SOAP (QUICKPAY-RMT-IN-SNB sequence) are properly processed to generate alerts
     When I clear the message queue "<2nd Response Queue>"
     And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
 
     Examples:
       | XML SOAP File                       | 2nd Response Queue  |
-      | QuickPay_2ALERTS_TESTDATA_SOAP.xml | QPMG.OUT.2          |
+      | QuickPay_2ALERTS_TESTDATA_SOAP.xml  | QPMG.OUT.2          |
 
 
   Scenario Outline: 2-Test transaction status on All alerts matching screen - Released status
