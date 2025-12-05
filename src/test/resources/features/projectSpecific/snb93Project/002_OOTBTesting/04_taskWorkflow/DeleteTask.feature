@@ -44,3 +44,4 @@ Feature:  Permissions - 175 - Tasks - Delete Task
       | compliance_supervisor   |
       | ssu_investigator        |
       | ssu_supervisor          |
+      | legal_supervisor        |

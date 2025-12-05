@@ -23,7 +23,7 @@ Feature: SSSMP1VUIO-2266 Second Response From New to Released on two alerts from
 
 
   Scenario Outline: 2-Test transaction status on All alerts matching screen - Released status
-    When I clear the message queue "QPMG.OUT.2"
+    When I clear the message queue "<2nd Response Queue>"
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -74,7 +74,8 @@ Feature: SSSMP1VUIO-2266 Second Response From New to Released on two alerts from
 
 
   Scenario Outline: 3-Test transaction status on All alerts matching screen - Released status
-    When I log into NetReveal as "admin"
+    When I clear the message queue "<2nd Response Queue>"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:

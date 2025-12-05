@@ -30,7 +30,7 @@ Feature: SSSMP1VUIO-1415-Ensure Camt 029 details alert in mathcing result sectio
       | Alert ID                        | W%                                                                                                                 |
     And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "CAMT029_MAP_00109" value
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Message Type" column with "CstmrPmtCxlReq" value
     #SNB Attributes CHECK
     And I do not see any value in column name: "Ref 20" in section: "Matching Alerts"
@@ -49,7 +49,7 @@ Feature: SSSMP1VUIO-1415-Ensure Camt 029 details alert in mathcing result sectio
     And I wait here for: "5" seconds
     #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
-    And I search and select for "%System User%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 

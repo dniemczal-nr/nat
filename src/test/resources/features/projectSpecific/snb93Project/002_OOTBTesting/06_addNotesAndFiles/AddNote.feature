@@ -44,3 +44,4 @@ Feature:  OOTB - Notes and Files - Add Note
       | compliance_supervisor    | Compliance         |
       | ssu_investigator         | SSU                |
       | ssu_supervisor           | SSU                |
+      | legal_supervisor         | Legal              |
