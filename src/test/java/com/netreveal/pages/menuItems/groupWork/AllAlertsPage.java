@@ -100,6 +100,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement linkedSubjectRefIdInput;
     @FindBy(xpath = "//input[contains(@id,'EIM_AlertsSearch__EIM_SearchAlertsCustomerSourceRefId')]")
     private WebElement customerSourceRefId;
+    @FindBy(xpath = "//select[contains(@id, 'WLM_AlertsSearch__ORGUNIT_ID')]")
+    private WebElement organizationUnitInput;
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_AllAlerts_EmployeeName')]")
@@ -275,6 +277,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(customerSourceRefId);
                         customerSourceRefId.clear();
                         customerSourceRefId.sendKeys(allAlerts.getCustomerRefId());
+                    }
+                    case "Organization Unit" -> {
+                        waits.waitForElementVisibility(organizationUnitInput);
+                        utils.chooseValueFromSelectDropdown(organizationUnitInput, allAlerts.getOrganizationUnit());
                     }
                     default -> {
                     }
