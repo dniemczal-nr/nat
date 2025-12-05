@@ -1,28 +1,28 @@
-#SSSMP1VUIO-2266_e2eReleaseReleaseWorkflowAction.feature#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-2266 -Dheadless=false
+#SSSMP1VUIO-2266_e2eReleaseReleaseWorkflowAction.feature#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-e2eRejectRelease -Dheadless=false
 
 @Background
 @snb_apps_93
 @snb_apps_93_2.2.0
-@SSSMP1VUIO-2275
+@SSSMP1VUIO-e2eReleaseRelease
 @snb_apps_93_005
 
-Feature: SSSMP1VUIO-2275 Second Response From New to Released on two alerts from the same transaction
+  #THIS FEATURES COVERS TICKETS:
+  # 2045: MVP Create e2e NAT TC (Release + Release Use Case) 2nd resp for SwiftMT message (SWIFT-IN sequence) for transactions with multiple alerts
+  # 2266: MVP Create e2e NAT TC (Release + Release Use Case) 2nd resp for MG message (MONEYGRAM-IN-SNB sequence) for transactions with multiple alerts
+  # 2274: MVP Create e2e NAT TC (Release + Release Use Case) 2nd resp for QP msg (QUICKPAY-IN-SNB sequence) for transactions with multiple alerts
+  # 2275: MVP Create e2e NAT TC (Release + Release Use Case) 2nd resp for QP msg (QUICKPAY-RMT-IN-SNB sequence) for transactions with multiple alerts
+
+Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the same transaction (SOAP API)
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: A test to check if RT messages sent from SOAP (QUICKPAY-RMT-IN-SNB sequence) are properly processed to generate alerts
+  Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts, send to final status and send 2nd Response message
     When I clear the message queue "<2nd Response Queue>"
     And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
 
-    Examples:
-      | XML SOAP File                       | 2nd Response Queue  |
-      | QuickPay_2ALERTS_TESTDATA_SOAP.xml  | QPMG.OUT.2          |
-
-
-  Scenario Outline: 2-Test transaction status on All alerts matching screen - Released status
-    When I clear the message queue "QPMG.OUT.2"
+    When I clear the message queue "<2nd Response Queue>"
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -63,16 +63,10 @@ Feature: SSSMP1VUIO-2275 Second Response From New to Released on two alerts from
     And I open menu item: "Group Work->Transaction Worklist"
     And I wait here for: "5" seconds
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
-    And I search for the remembered transaction ID number <Transaction Number> in the Message Id field
+    And I search for the remembered transaction ID number 1 in the Message Id field
     And I should see "Open" in the "Response" column
 
-    Examples:
-      | Transaction Number | 2nd Response Queue  |
-      | 1                  | QPMG.OUT.2          |
-
-
-  Scenario Outline: 3-Test transaction status on All alerts matching screen - Released status
-    When I log into NetReveal as "admin"
+    When I clear the message queue "<2nd Response Queue>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -111,7 +105,7 @@ Feature: SSSMP1VUIO-2275 Second Response From New to Released on two alerts from
     And I open menu item: "Group Work->Transaction Worklist"
     And I wait here for: "5" seconds
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
-    And I search for the remembered transaction ID number <Transaction Number> in the Message Id field
+    And I search for the remembered transaction ID number 1 in the Message Id field
     And I wait here for: "5" seconds
     And I assert that I can see any element with the following texts
       | No records found |
@@ -121,7 +115,7 @@ Feature: SSSMP1VUIO-2275 Second Response From New to Released on two alerts from
     And I open menu item: "Group Work->Transaction Worklist"
     And I wait here for: "5" seconds
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-    And I search for the remembered transaction ID number <Transaction Number> in the Message Id field
+    And I search for the remembered transaction ID number 1 in the Message Id field
     And I should see "Passed" in the "Response" column
 
     #Check second response after alert is Released
@@ -131,5 +125,8 @@ Feature: SSSMP1VUIO-2275 Second Response From New to Released on two alerts from
     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "<Output Path>"
 
     Examples:
-      | Transaction Number | 2nd Response Queue  | Output Path                                     |
-      | 1                  | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out  |
+      | XML SOAP File                                             | 2nd Response Queue  | Output Path                                        |
+      | SSSMP1VUIO-2045_SWIFTMTtestmessage_e2e_2alerts_SOAP.xml   | BESS.OUT.2          | testFiles/MxMessages/SWIFTMTINMessage.xml.out      |
+      | MONEYGRAM_2ALERTS_TESTDATA_SOAP.xml                       | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out    |
+      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml                 | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out     |
+      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml             | QPMG.OUT.2          | testFiles/MxMessages/QuickPayRMBINMessage.xml.out  |
