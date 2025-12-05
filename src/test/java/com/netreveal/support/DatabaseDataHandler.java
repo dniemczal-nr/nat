@@ -1177,4 +1177,26 @@ public class DatabaseDataHandler {
         logger.info("is imported with errors: " + isImportedWithErrors);
         return isImportedWithErrors;
     }
+
+    public void getPaymentsResults(String query) throws SQLException {
+
+        netRevealDatabase.loadQueryResultSet(query);
+        ResultSet resultSet = netRevealDatabase.getQueryResultSet();
+        resultSet.beforeFirst();
+        while (resultSet.next()) {
+            System.out.println(resultSet.getString(1));
+        }
+    }
+
+    public void validatePaymentsResults(String tableName, String columnName, String CaaSRefId,String expectedResult) throws SQLException {
+
+        netRevealDatabase.loadQueryResultSet("select " + columnName + " from " + tableName + " where caas_ref_id " + " = '" + CaaSRefId + "'");
+        ResultSet resultSet = netRevealDatabase.getQueryResultSet();
+        resultSet.beforeFirst();
+        while (resultSet.next()) {
+            if (resultSet.getString(1) != expectedResult) {
+                Assert.fail("Expected result is " + expectedResult + " but actual is " + resultSet.getString(1));
+            }
+        }
+    }
 }

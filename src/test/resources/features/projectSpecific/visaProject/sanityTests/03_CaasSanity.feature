@@ -10,8 +10,10 @@ Feature: Test for CaaSSanity
   # Caas Message
 
   Scenario Outline: Sanity test to check Caas Process Message
-    When I send json Caas messages via REST API from file "<fileName>" and validate success Respone
+    When I send json Caas messages via REST API from file "<fileName>" and validate success Response
+    When I get and validate payment data from DB for "<TableName>" and "<ColumnName>" with "<CaasRefId>" is "<ExpectedValue>"
 
     Examples:
-      | fileName              |
-      | CaasSanityRequest.txt |
+      | fileName              | TableName | ColumnName        | ExpectedValue | CaasRefId        |
+      | CaasSanityRequest.txt | Payments  | ORG_UNIT_CODE     | VBC           | [RND]_3025120414 |
+      |                       | Payments  | PAYMENT_TYPE_CODE | P2B           | [RND]_3025120414 |
