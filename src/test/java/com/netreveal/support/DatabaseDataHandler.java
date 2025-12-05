@@ -1,13 +1,14 @@
 package com.netreveal.support;
 
+import com.netreveal.support.helperRecords.Group;
+import com.netreveal.support.helperRecords.Orgunit;
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.netreveal.support.pages.User;
-import com.netreveal.support.helperRecords.*;
+import com.util.Config;
 import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.Assert;
-import com.util.Config;
 
 import java.io.File;
 import java.io.IOException;
@@ -25,6 +26,10 @@ public class DatabaseDataHandler {
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private HashSet<Orgunit> orgunits;
 
+
+    public static DatabaseDataHandler initDatabaseDataHandler() {
+        return getInstance();
+    }
 
     public static DatabaseDataHandler getInstance() {
         if (instance == null) {
@@ -58,21 +63,21 @@ public class DatabaseDataHandler {
 
     public void storeExampleWlmAlertsData() {
         netRevealDatabase.loadQueryResultSet("with mrcte as(\n"
-                + "select * from (\n"
-                + "select count(distinct ar.REASON_RAISED_ON_REF_ID) as wl_counts\n"
-                + ",ar.ALERT_KEY\n"
-                + "from alert_reasons ar\n"
-                + "group by ar.alert_key)arcte\n"
-                + "where arcte.wl_counts > 0\n"
-                + ")\n"
-                + "select "
-                + "mrcte.*\n"
-                + ",ah.alert_identifier\n"
-                + ",ws.name as alert_status\n"
-                + "from mrcte\n"
-                + "join alert_header ah on mrcte.alert_key = ah.alerT_key\n"
-                + "join workflow_statuses ws on ws.id = ah.ww_status_id\n"
-                + "where ww_domain_code = 'WLM_PEP' limit 5000");
+                                             + "select * from (\n"
+                                             + "select count(distinct ar.REASON_RAISED_ON_REF_ID) as wl_counts\n"
+                                             + ",ar.ALERT_KEY\n"
+                                             + "from alert_reasons ar\n"
+                                             + "group by ar.alert_key)arcte\n"
+                                             + "where arcte.wl_counts > 0\n"
+                                             + ")\n"
+                                             + "select "
+                                             + "mrcte.*\n"
+                                             + ",ah.alert_identifier\n"
+                                             + ",ws.name as alert_status\n"
+                                             + "from mrcte\n"
+                                             + "join alert_header ah on mrcte.alert_key = ah.alerT_key\n"
+                                             + "join workflow_statuses ws on ws.id = ah.ww_status_id\n"
+                                             + "where ww_domain_code = 'WLM_PEP' limit 5000");
 
         ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "wl_counts");
@@ -101,9 +106,9 @@ public class DatabaseDataHandler {
 
     public LinkedHashMap<String, String> getMapOfCountryCodesAndNamesFromDb() {
         String query = "SELECT \n"
-                + "  c.country_code as country_code,\n"
-                + "  c.country_name as country_name\n"
-                + "FROM country c\n";
+                       + "  c.country_code as country_code,\n"
+                       + "  c.country_name as country_name\n"
+                       + "FROM country c\n";
         netRevealDatabase.loadQueryResultSet(query);
 
         ArrayList<String> countryCodeList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -125,55 +130,64 @@ public class DatabaseDataHandler {
 
         String withs = "";
         withs = phantomAlertCheckEntry.getActionNotInAuditLog() != null ? withs
-                + ", alerts_with_action_in_audit_log as(\n"
-                + "        select ah.alert_key from alert_header ah\n"
-                + "        join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
-                + "        join workflow_actions wa on wa.id = wal.workflow_action_id\n"
-                + "        where ww_domain_code = 'WLM_PEP'\n"
-                + "        and wal.entity_name = 'WL AlertCheckEntry'\n"
-                + "        and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionNotInAuditLog() + "%'\n"
-                + "        )\n" : withs;
+                                                                          + ", alerts_with_action_in_audit_log as(\n"
+                                                                          + "        select ah.alert_key from " +
+                                                                          "alert_header ah\n"
+                                                                          + "        join workflow_action_log wal on " +
+                                                                          "wal.entity_key = ah.alert_key\n"
+                                                                          + "        join workflow_actions wa on wa" +
+                                                                          ".id = wal.workflow_action_id\n"
+                                                                          + "        where ww_domain_code = 'WLM_PEP'\n"
+                                                                          + "        and wal.entity_name = 'WL " +
+                                                                          "AlertCheckEntry'\n"
+                                                                          + "        and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionNotInAuditLog() + "%'\n"
+                                                                          + "        )\n" : withs;
 
         String joins = "";
         joins = phantomAlertCheckEntry.getActionInAuditLog() != null ? joins
-                + "join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
-                + "join workflow_actions wa on wa.id = wal.workflow_action_id\n" : joins;
+                                                                       + "join workflow_action_log wal on wal" +
+                                                                       ".entity_key = ah.alert_key\n"
+                                                                       + "join workflow_actions wa on wa.id = wal" +
+                                                                       ".workflow_action_id\n" : joins;
 
         String conditions = "";
         conditions = phantomAlertCheckEntry.getAlertId() != null ? conditions + " and alert_identifier = '"
-                + phantomAlertCheckEntry.getAlertId() + "'\n" :
+                                                                   + phantomAlertCheckEntry.getAlertId() + "'\n" :
                 conditions;
         conditions = phantomAlertCheckEntry.getStatus() != null ? conditions + " and ws.name = '"
-                + phantomAlertCheckEntry.getStatus() + "'\n" :
+                                                                  + phantomAlertCheckEntry.getStatus() + "'\n" :
                 conditions;
         conditions = phantomAlertCheckEntry.getNumberOfMatches() != null ? conditions + " and wl_counts = "
-                + phantomAlertCheckEntry.getNumberOfMatches() + "\n" : conditions;
+                                                                           + phantomAlertCheckEntry.getNumberOfMatches() + "\n" : conditions;
         conditions = phantomAlertCheckEntry.getActionInAuditLog() != null ? conditions
-                + "and wal.entity_name = 'WL AlertCheckEntry'\n"
-                + "and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionInAuditLog() + "%'\n" : conditions;
+                                                                            + "and wal.entity_name = 'WL " +
+                                                                            "AlertCheckEntry'\n"
+                                                                            + "and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionInAuditLog() + "%'\n" : conditions;
         conditions = phantomAlertCheckEntry.getActionNotInAuditLog() != null ? conditions + "and ah.alert_key not in "
-                + "(select alert_key from alerts_with_action_in_audit_log)\n" : conditions;
+                                                                               + "(select alert_key from " +
+                                                                               "alerts_with_action_in_audit_log)\n" :
+                conditions;
 
         String query = "with mrcte as(\n"
-                + "select * from (\n"
-                + "select count(distinct ar.REASON_RAISED_ON_REF_ID) as wl_counts\n"
-                + ",ar.ALERT_KEY\n"
-                + "from alert_reasons ar\n"
-                + "group by ar.alert_key)arcte\n"
-                + "where arcte.wl_counts > 0\n"
-                + ")\n"
-                + withs
-                + "select "
-                + "mrcte.*\n"
-                + ",ah.alert_identifier\n"
-                + ",ws.name as alert_status\n"
-                + "from mrcte\n"
-                + "join alert_header ah on mrcte.alert_key = ah.alert_key\n"
-                + "join workflow_statuses ws on ws.id = ah.ww_status_id\n"
-                + joins
-                + "where ww_domain_code = 'WLM_PEP'\n"
-                + conditions
-                + "limit 1\n";
+                       + "select * from (\n"
+                       + "select count(distinct ar.REASON_RAISED_ON_REF_ID) as wl_counts\n"
+                       + ",ar.ALERT_KEY\n"
+                       + "from alert_reasons ar\n"
+                       + "group by ar.alert_key)arcte\n"
+                       + "where arcte.wl_counts > 0\n"
+                       + ")\n"
+                       + withs
+                       + "select "
+                       + "mrcte.*\n"
+                       + ",ah.alert_identifier\n"
+                       + ",ws.name as alert_status\n"
+                       + "from mrcte\n"
+                       + "join alert_header ah on mrcte.alert_key = ah.alert_key\n"
+                       + "join workflow_statuses ws on ws.id = ah.ww_status_id\n"
+                       + joins
+                       + "where ww_domain_code = 'WLM_PEP'\n"
+                       + conditions
+                       + "limit 1\n";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
         ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -200,23 +214,23 @@ public class DatabaseDataHandler {
         for (String atTransactionGroupId : aTTransactionGroupIdList) {
             atTransactionGroupId = atTransactionGroupId.equals("") ? "0" : atTransactionGroupId;
             inCondition = inCondition == null ? "'" + atTransactionGroupId + "'" : inCondition + ",'"
-                    + atTransactionGroupId + "'";
+                                                                                   + atTransactionGroupId + "'";
         }
         String query = "SELECT \n"
-                + "  AH.alert_identifier as alert_id,\n"
-                + "  AR.reason_score as match_score,\n"
-                + "  AH.subject_name as subject_name,\n"
-                + "  AH.subject_source_ref_id as subject_id,\n"
-                + "  AR.reason_raised_on_list_name as list_name,\n"
-                + "  AR.reason_group AS check_name,\n"
-                + "  ARC.context as all_match_data,\n"
-                + "  AH.source_system as source_system,\n"
-                + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
-                + "  AR.reason_check_reason as match_reason\n"
-                + "FROM alert_reasons AR\n"
-                + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
-                + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
-                + "where AH.at_transaction_group_id in (" + inCondition + ")";
+                       + "  AH.alert_identifier as alert_id,\n"
+                       + "  AR.reason_score as match_score,\n"
+                       + "  AH.subject_name as subject_name,\n"
+                       + "  AH.subject_source_ref_id as subject_id,\n"
+                       + "  AR.reason_raised_on_list_name as list_name,\n"
+                       + "  AR.reason_group AS check_name,\n"
+                       + "  ARC.context as all_match_data,\n"
+                       + "  AH.source_system as source_system,\n"
+                       + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
+                       + "  AR.reason_check_reason as match_reason\n"
+                       + "FROM alert_reasons AR\n"
+                       + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
+                       + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
+                       + "where AH.at_transaction_group_id in (" + inCondition + ")";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -283,7 +297,7 @@ public class DatabaseDataHandler {
 
     public void getCddConfigurationCurrentlyInProduction() {
         String query = "SELECT ID FROM SCENARIO_MODEL WHERE CURRENT_PRODUCTION = 1 AND APPLICATION_DOMAIN_ID = "
-                + "(SELECT ID FROM apps.domains WHERE NAME = 'CDD - Customer Acceptance')\n";
+                       + "(SELECT ID FROM apps.domains WHERE NAME = 'CDD - Customer Acceptance')\n";
         scenarioDataContainer.putValue("cddConfCurrentlyInProdNum", String.valueOf(
                 executeSelectStatementAndGetSpecificColumn(query, "id")));
     }
@@ -292,7 +306,7 @@ public class DatabaseDataHandler {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + fileName);
+                                                    + File.separator + fileName);
 
         for (String[] dataRow : data) {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
@@ -300,10 +314,11 @@ public class DatabaseDataHandler {
             String txnId = "%" + scenarioName + "%" + scenarioVariant + "%";
             String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
             int numberOfTransactions = getNumberOfRowsInTable("v_sm_transactions v \n"
-                            + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code \n",
+                                                              + "join transaction_type tt on tt.txn_type_code =v" +
+                                                              ".txn_source_type_code \n",
                     String.format("v.source_txn_unique_id like '%s' and tt.last_updated_timestamp between %s('%s') "
-                            + "and current_date", txnId, dateFunction, getDateOfLastSmbdRun()));
-            String[] errorMessage = new String[] {
+                                  + "and current_date", txnId, dateFunction, getDateOfLastSmbdRun()));
+            String[] errorMessage = new String[]{
                     scenarioName,
                     scenarioVariant,
             };
@@ -315,7 +330,7 @@ public class DatabaseDataHandler {
             String[] headerColumns = {"scenarioName", "scenarioVariant"};
             simpleSupport = new SimpleSupport();
             Assert.fail("No transactions found (V_SM_TRANSACTIONS table): \n"
-                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }
     }
 
@@ -328,7 +343,8 @@ public class DatabaseDataHandler {
         String queryForCustType = String.format("SELECT CUSTOMER_TYPE_CODE FROM CUSTOMERS WHERE CUSTOMER_ID ='%s'",
                 customerId);
         String queryForRisk = String.format("SELECT RISK_LEVEL FROM RISK_LEVEL WHERE ID = "
-                + "(SELECT CALCULATED_RISK_ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);
+                                            + "(SELECT CALCULATED_RISK_ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID =" +
+                                            " '%s')", customerId);
 
         //Getting values from queries
         try {
@@ -340,7 +356,7 @@ public class DatabaseDataHandler {
                     .toLowerCase();
 
             List<String[]> riskModel = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                    + File.separator + "RiskModel.csv");
+                                                             + File.separator + "RiskModel.csv");
             return simpleSupport.findRiskModelEntry(riskModel, orgUnitCode, custType, actualRisk);
         } catch (IndexOutOfBoundsException e) {
             return null;
@@ -375,7 +391,7 @@ public class DatabaseDataHandler {
     public void checkIfRiskModelWasAssignedCorrectly(String inputType) throws IOException {
         simpleSupport = new SimpleSupport();
         List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
+                                                       + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
         List<String[]> errorMessages = new ArrayList<>();
         for (String[] dataRow : cddData) {
             String customerId = dataRow[0].replaceAll("\"", "").trim();
@@ -410,12 +426,13 @@ public class DatabaseDataHandler {
 
         //It's irrelevant if we give here file for batch or realtime, because those files should have the same customers
         List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + "CddDetection_realtime.csv");
+                                                       + File.separator + "CddDetection_realtime.csv");
         for (String[] dataRow : cddData) {
             String customerId = dataRow[0].replaceAll("\"", "").trim();
             String cddAlertId = "CDDRT%";
             int numberOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("ALERT_IDENTIFIER "
-                    + "LIKE '%s' AND CUSTOMER_ID = '%s'", cddAlertId, customerId));
+                                                                                      + "LIKE '%s' AND CUSTOMER_ID = " +
+                                                                                      "'%s'", cddAlertId, customerId));
 
             if (numberOfAlerts == 1) {
                 listOfCustomersWithCddAlerts.add(customerId);
@@ -431,7 +448,7 @@ public class DatabaseDataHandler {
     public void checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(String inputType) throws IOException {
         simpleSupport = new SimpleSupport();
         List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
+                                                       + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
         List<String[]> errorMessages = new ArrayList<>();
         for (String[] dataRow : cddData) {
             String customerId = dataRow[0].replaceAll("\"", "").trim();
@@ -441,7 +458,9 @@ public class DatabaseDataHandler {
                 String generateAlertFlag = riskModelEntry[5];
                 String cddAlertId = "CDDRT%";
                 int numberOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("ALERT_IDENTIFIER "
-                        + "LIKE '%s' AND CUSTOMER_ID = '%s'", cddAlertId, customerId));
+                                                                                          + "LIKE '%s' AND " +
+                                                                                          "CUSTOMER_ID = '%s'",
+                        cddAlertId, customerId));
                 String reason;
                 if (generateAlertFlag.equals("Y") && numberOfAlerts == 0) {
                     reason = "Alert should have been generated but it was not";
@@ -476,7 +495,7 @@ public class DatabaseDataHandler {
 
     public int getCustomersCddContributions(String customerId) {
         String query = String.format("SELECT SUM(Contribution) FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
-                + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);
+                                     + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);
         // Different column naming for Oracle and Postgres
         String col = (Config.getDBDriverName().contains("oracle")) ? "SUM(CONTRIBUTION)" : "SUM";
         return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, col));
@@ -484,7 +503,8 @@ public class DatabaseDataHandler {
 
     public int getCustomerCddContributionForDesiredCheckName(String customerId, String checkName) {
         String query = String.format("SELECT CONTRIBUTION FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
-                        + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME = '%s'",
+                                     + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME =" +
+                                     " '%s'",
                 customerId, checkName);
         try {
             return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, "contribution"));
@@ -495,7 +515,8 @@ public class DatabaseDataHandler {
 
     public String getTextForDesiredCddCheckNameForCustomer(String customerId, String checkName) {
         String query = String.format("SELECT INFO FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
-                        + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME = '%s'",
+                                     + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME =" +
+                                     " '%s'",
                 customerId, checkName);
         try {
             return executeSelectStatementAndGetSpecificColumn(query, "info");
@@ -508,7 +529,7 @@ public class DatabaseDataHandler {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
+                                                    + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
 
         for (String[] dataRow : data) {
             String customerId = dataRow[0];
@@ -548,13 +569,13 @@ public class DatabaseDataHandler {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
+                                                    + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
 
         for (String[] dataRow : data) {
             String customerId = dataRow[0];
             String cddAlertId = "CDDRT%";
             String query = String.format("SELECT ww_domain_code FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
-                    + "AND CUSTOMER_ID = '%s'", cddAlertId, customerId);
+                                         + "AND CUSTOMER_ID = '%s'", cddAlertId, customerId);
             String actualDomain;
             try {
                 actualDomain = executeSelectStatementAndGetSpecificColumn(query, "ww_domain_code");
@@ -583,7 +604,7 @@ public class DatabaseDataHandler {
             //Here we consider only domain mismatch. If alert is not generated, but it should be, it's examined in
             //alert validation method. Here we want to only catch exception for that.
             if (!(expectedDomain.equalsIgnoreCase(actualDomain))
-                    && !(actualDomain.equalsIgnoreCase("No alert generated"))) {
+                && !(actualDomain.equalsIgnoreCase("No alert generated"))) {
                 errorMessages.add(errorMessage);
             }
         }
@@ -599,7 +620,7 @@ public class DatabaseDataHandler {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
+                                                    + File.separator + returnFileNameAndDomainForSpecificInputTypeForCdd(inputType).get(0));
 
         for (String[] dataRow : data) {
             String customerId = dataRow[0];
@@ -639,7 +660,7 @@ public class DatabaseDataHandler {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + fileName);
+                                                    + File.separator + fileName);
 
         for (String[] dataRow : data) {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
@@ -648,17 +669,22 @@ public class DatabaseDataHandler {
             String viewIdCond = checkNameCond + scenarioVariant + "%";
             String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
             int numberOfDetections = getNumberOfRowsInTable("SMBD_DETECTION", String.format(""
-                    + "VIEW_ID LIKE '%s'\n"
-                    + "  AND check_name LIKE '%s'\n"
-                    + "AND DETECTION_TIMESTAMP BETWEEN %s('%s')\n"
-                    + "              AND CURRENT_DATE", viewIdCond, checkNameCond, dateFunction,
+                                                                                            + "VIEW_ID LIKE '%s'\n"
+                                                                                            + "  AND check_name LIKE " +
+                                                                                            "'%s'\n"
+                                                                                            + "AND " +
+                                                                                            "DETECTION_TIMESTAMP " +
+                                                                                            "BETWEEN %s('%s')\n"
+                                                                                            + "              AND " +
+                                                                                            "CURRENT_DATE",
+                    viewIdCond, checkNameCond, dateFunction,
                     getDateOfLastSmbdRun()));
-            String[] errorMessage = new String[] {
+            String[] errorMessage = new String[]{
                     scenarioName,
                     scenarioVariant,
             };
             if ((numberOfDetections < 1 && fileName.equalsIgnoreCase("AmlDetection_positive.csv"))
-                    || (numberOfDetections > 0 && fileName.equalsIgnoreCase("AmlDetection_negative.csv"))) {
+                || (numberOfDetections > 0 && fileName.equalsIgnoreCase("AmlDetection_negative.csv"))) {
                 errorMessages.add(errorMessage);
             }
         }
@@ -667,10 +693,10 @@ public class DatabaseDataHandler {
             simpleSupport = new SimpleSupport();
             if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
                 Assert.fail("No detections found (SMBD_DETECTION table): \n"
-                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+                            + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
             } else {
                 Assert.fail("Detection found for negative cases (SMBD_DETECTION table): \n"
-                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+                            + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
             }
         }
     }
@@ -679,62 +705,76 @@ public class DatabaseDataHandler {
                                                                                       String endTimestamp,
                                                                                       String processName) {
         String updateUniqueKeysQuery = "UPDATE UNIQUE_KEYS\n"
-                + "SET NEXT_ID = NEXT_ID + 1\n"
-                + "WHERE TABLE_NAME='AMLORCH_JOB_RUN'";
+                                       + "SET NEXT_ID = NEXT_ID + 1\n"
+                                       + "WHERE TABLE_NAME='AMLORCH_JOB_RUN'";
         String insertAmlorchJobRunBaseQuery = String.format("INSERT INTO AMLORCH_JOB_RUN (ID, START_DATE, END_DATE, "
-                + "BATCH_ID, BATCH_STATUS, STATUS, ORGUNIT_CODE, DOMAIN_CODE, DATASOURCE, SMBD_HOME, "
-                + "EXTERNAL_CONNECTOR_NAME, SERVER_NAME, CREATED_TIMESTAMP, LAST_UPDATED_TIMESTAMP, "
-                + "START_PROCESSING_TS, END_PROCESSING_TS, PROCESS_NAME, BATCH_APP_ID) values "
-                + "((SELECT NEXT_ID FROM UNIQUE_KEYS WHERE TABLE_NAME = 'AMLORCH_JOB_RUN'), \n"
-                + "to_timestamp('%s', 'YYYY-MM-DD HH24:MI:SS' ), \n"
-                + "to_timestamp ('%s', 'YYYY-MM-DD HH24:MI:SS' ),'0',NULL,'NEW',null,"
-                + "'SUSPICIOUS_ACTIVITY','N/A','/opt/netreveal/amlsmbd','AMLORCHSparkOperatorCallSmbdProcessingJob',"
-                + "'Standalone',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,null,null,\n"
-                + "'%s',null)", startTimestamp, endTimestamp, processName);
+                                                            + "BATCH_ID, BATCH_STATUS, STATUS, ORGUNIT_CODE, " +
+                                                            "DOMAIN_CODE, DATASOURCE, SMBD_HOME, "
+                                                            + "EXTERNAL_CONNECTOR_NAME, SERVER_NAME, " +
+                                                            "CREATED_TIMESTAMP, LAST_UPDATED_TIMESTAMP, "
+                                                            + "START_PROCESSING_TS, END_PROCESSING_TS, PROCESS_NAME, " +
+                                                            "BATCH_APP_ID) values "
+                                                            + "((SELECT NEXT_ID FROM UNIQUE_KEYS WHERE TABLE_NAME = " +
+                                                            "'AMLORCH_JOB_RUN'), \n"
+                                                            + "to_timestamp('%s', 'YYYY-MM-DD HH24:MI:SS' ), \n"
+                                                            + "to_timestamp ('%s', 'YYYY-MM-DD HH24:MI:SS' ),'0'," +
+                                                            "NULL,'NEW',null,"
+                                                            + "'SUSPICIOUS_ACTIVITY','N/A','/opt/netreveal/amlsmbd'," +
+                                                            "'AMLORCHSparkOperatorCallSmbdProcessingJob',"
+                                                            + "'Standalone',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,null," +
+                                                            "null,\n"
+                                                            + "'%s',null)", startTimestamp, endTimestamp, processName);
         executeUpdateStatementAndCommit(updateUniqueKeysQuery);
         executeUpdateStatementAndCommit(insertAmlorchJobRunBaseQuery);
     }
 
     public int getNotSuccessfulSmbdRecords() {
         return getNumberOfRowsInTable("AMLORCH_JOB_RUN", String.format("STATUS != 'SUCCEEDED' "
-                + "AND TO_CHAR(CREATED_TIMESTAMP, 'yyyy-MM-dd') = '%s'", getDateOfLastSmbdRun()));
+                                                                       + "AND TO_CHAR(CREATED_TIMESTAMP, " +
+                                                                       "'yyyy-MM-dd') = '%s'", getDateOfLastSmbdRun()));
     }
 
     public int getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariantOnlyFromLastSmbdRun(String scenarioName,
                                                                                                           String scenarioVariant) {
         String firstReason = "%" + scenarioName + "%";
-        String customerSourceRefId =  firstReason + scenarioVariant + "%";
+        String customerSourceRefId = firstReason + scenarioVariant + "%";
         return getNumberOfRowsInTable("ALERT_HEADER", String.format("FIRST_REASON LIKE '%s' "
-                + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'"
-                + "AND WW_CREATION_TIMESTAMP BETWEEN (\n"
-                + "                     SELECT DATE(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
-                + "                     FROM AMLORCH_JOB_RUN\n"
-                + "                     ORDER BY LAST_UPDATED_TIMESTAMP DESC\n"
-                + "                     LIMIT 1\n"
-                + "                 ) AND CURRENT_DATE", firstReason, customerSourceRefId));
+                                                                    + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'"
+                                                                    + "AND WW_CREATION_TIMESTAMP BETWEEN (\n"
+                                                                    + "                     SELECT DATE" +
+                                                                    "(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
+                                                                    + "                     FROM AMLORCH_JOB_RUN\n"
+                                                                    + "                     ORDER BY " +
+                                                                    "LAST_UPDATED_TIMESTAMP DESC\n"
+                                                                    + "                     LIMIT 1\n"
+                                                                    + "                 ) AND CURRENT_DATE",
+                firstReason, customerSourceRefId));
     }
 
     public void checkNumberOfGeneratedAlertsForSmbd(String fileName) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + fileName);
+                                                    + File.separator + fileName);
 
         for (String[] dataRow : data) {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String firstReason = "%" + scenarioName + "%";
-            String customerSourceRefId =  firstReason + scenarioVariant + "%";
+            String customerSourceRefId = firstReason + scenarioVariant + "%";
             String alertIdentifier = "A%";
             String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
 
             //Standard situation: Alert is generated for the desired scenario
             int numOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
-                            + "LIKE '%s' "
-                            + "AND WW_CREATION_TIMESTAMP BETWEEN %s('%s') AND CURRENT_DATE\n"
-                            + "                AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
+                                                                                   + "LIKE '%s' "
+                                                                                   + "AND WW_CREATION_TIMESTAMP " +
+                                                                                   "BETWEEN %s('%s') AND CURRENT_DATE\n"
+                                                                                   + "                AND " +
+                                                                                   "SOURCE_SYSTEM = 'SM' AND " +
+                                                                                   "ALERT_IDENTIFIER LIKE '%s'",
                     customerSourceRefId, dateFunction, getDateOfLastSmbdRun(), alertIdentifier));
-            String[] errorMessage = new String[] {
+            String[] errorMessage = new String[]{
                     scenarioName,
                     scenarioVariant,
             };
@@ -743,8 +783,10 @@ public class DatabaseDataHandler {
                 // if alert is generated for the same scenario i.e. SSOO1 cust with SS001 scenario,
                 // we add it to error table
                 if (getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' "
-                                + "AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
-                                + "                AND SOURCE_SYSTEM = 'SM' AND FIRST_REASON NOT LIKE '%s'",
+                                                                         + "AND WW_CREATION_TIMESTAMP BETWEEN DATE" +
+                                                                         "('%s') AND CURRENT_DATE\n"
+                                                                         + "                AND SOURCE_SYSTEM = 'SM' " +
+                                                                         "AND FIRST_REASON NOT LIKE '%s'",
                         customerSourceRefId, getDateOfLastSmbdRun(), firstReason)) < 1) {
                     errorMessages.add(errorMessage);
                 }
@@ -758,10 +800,10 @@ public class DatabaseDataHandler {
             simpleSupport = new SimpleSupport();
             if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
                 Assert.fail("No alerts found (ALERT_HEADER table): \n"
-                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+                            + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
             } else {
                 Assert.fail("Alert found for negative cases (ALERT_HEADER table): \n"
-                        +  simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+                            + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
             }
         }
     }
@@ -770,7 +812,7 @@ public class DatabaseDataHandler {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + "AmlDetection_positive.csv");
+                                                    + File.separator + "AmlDetection_positive.csv");
 
         for (String[] dataRow : data) {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
@@ -782,16 +824,18 @@ public class DatabaseDataHandler {
             //Standard situation: Alert is generated for the desired scenario
             int numOfAlertsWithDesiredCheck = getNumberOfRowsInTable("ALERT_HEADER", String
                     .format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
-                                    + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s' "
-                                    + "AND FIRST_REASON LIKE '%s'", customerSourceRefId, getDateOfLastSmbdRun(),
-                                alertIdentifier, firstReason));
+                            + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s' "
+                            + "AND FIRST_REASON LIKE '%s'", customerSourceRefId, getDateOfLastSmbdRun(),
+                            alertIdentifier, firstReason));
 
             String errorReason = "";
             // Scenario: Alert is not generated for a given check
             if (numOfAlertsWithDesiredCheck < 1) {
                 // Checking if alert is generated for a different check
-                String conditionForAlert = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') "
-                                + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
+                String conditionForAlert = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP " +
+                                                         "BETWEEN DATE('%s') "
+                                                         + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND " +
+                                                         "ALERT_IDENTIFIER LIKE '%s'",
                         customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier);
                 int numOfAlertsWithDifferentChecks = getNumberOfRowsInTable("ALERT_HEADER", conditionForAlert);
                 // if no, we add it to error table
@@ -802,7 +846,7 @@ public class DatabaseDataHandler {
                     // if yes, we check if our check is included in alert_reasons table
                     int numOfReasonsWithDesiredCheckInAlertReasonsTable = getNumberOfRowsInTable("ALERT_REASONS",
                             String.format("ALERT_KEY = (SELECT ALERT_KEY FROM ALERT_HEADER WHERE %s) "
-                                    + "AND REASON_NAME LIKE '%s'", conditionForAlert, firstReason));
+                                          + "AND REASON_NAME LIKE '%s'", conditionForAlert, firstReason));
                     // if no, we add it to error table
                     if (numOfReasonsWithDesiredCheckInAlertReasonsTable < 1) {
                         errorReason = "Generated alert doesn't return a hit for this check";
@@ -815,7 +859,7 @@ public class DatabaseDataHandler {
             String[] headerColumns = {"scenarioName", "scenarioVariant", "errorReason"};
             simpleSupport = new SimpleSupport();
             Assert.fail("No alerts found (ALERT_HEADER table): \n"
-                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }
     }
 
@@ -823,28 +867,29 @@ public class DatabaseDataHandler {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
         List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + "AmlDetection_positive.csv");
+                                                    + File.separator + "AmlDetection_positive.csv");
 
         for (String[] dataRow : data) {
             String scenarioName = dataRow[0].replaceAll("\"", "").trim();
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String alertTextExpected = dataRow[2].replaceAll("\"", "").trim();
             String firstReason = "%" + scenarioName + "%";
-            String customerSourceRefId =  firstReason + scenarioVariant + "%";
+            String customerSourceRefId = firstReason + scenarioVariant + "%";
             String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
             String query = String.format("SELECT DISTINCT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s'\n"
-                    + "                AND CUSTOMER_SOURCE_REF_ID LIKE '%s'\n"
-                    + "                AND WW_CREATION_TIMESTAMP BETWEEN %s('%s')\n"
-                    + "                AND CURRENT_DATE", firstReason, customerSourceRefId, dateFunction,
+                                         + "                AND CUSTOMER_SOURCE_REF_ID LIKE '%s'\n"
+                                         + "                AND WW_CREATION_TIMESTAMP BETWEEN %s('%s')\n"
+                                         + "                AND CURRENT_DATE", firstReason, customerSourceRefId,
+                    dateFunction,
                     getDateOfLastSmbdRun());
             String alertTextActual;
             try {
-                alertTextActual  = executeSelectStatementAndGetSpecificColumn(query, "alert_text").trim();
+                alertTextActual = executeSelectStatementAndGetSpecificColumn(query, "alert_text").trim();
             } catch (IndexOutOfBoundsException e) {
                 alertTextActual = "none";
             }
 
-            String[] errorMessage = new String[] {
+            String[] errorMessage = new String[]{
                     scenarioName,
                     scenarioVariant,
                     alertTextActual,
@@ -861,15 +906,15 @@ public class DatabaseDataHandler {
             String[] headerColumns = {"scenarioName", "scenarioVariant", "alertTextActual", "alertTextExpected"};
             simpleSupport = new SimpleSupport();
             Assert.fail("Alert text is not proper for given scenarios: \n"
-                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }
     }
 
     public String getDateOfLastSmbdRun() {
         String dateFormat = (Config.getDBDriverName().contains("oracle")) ? "DD-MON-RR" : "YYYY-MM-DD";
         String query = String.format("SELECT TO_CHAR(DETECTION_TIMESTAMP, '%s') as detTimestamp FROM SMBD_DETECTION "
-                + "ORDER BY "
-                + "DETECTION_TIMESTAMP DESC",dateFormat);
+                                     + "ORDER BY "
+                                     + "DETECTION_TIMESTAMP DESC", dateFormat);
         return executeSelectStatementAndGetSpecificColumn(query, "detTimestamp");
     }
 
@@ -881,28 +926,28 @@ public class DatabaseDataHandler {
         fullOrDelta = fullOrDelta.equals("full") ? "fullsubject" : "deltasubject";
         for (String subjectId : subjectIdSourceList) {
             inCondition = inCondition == null ? "'" + subjectId + "'" : inCondition + ",'"
-                    + subjectId + "'";
+                                                                        + subjectId + "'";
         }
         String query = "SELECT \n"
-                + "  AH.alert_identifier as alert_id,\n"
-                + "  AR.reason_score as match_score,\n"
-                + "  AH.subject_name as subject_name,\n"
-                + "  AH.subject_id as subject_id,\n"
-                + "  AR.reason_raised_on_list_name as list_name,\n"
-                + "  AR.reason_group AS check_name,\n"
-                + "  ARC.context as all_match_data,\n"
-                + "  AH.source_system as source_system,\n"
-                + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
-                + "  AR.reason_check_reason as match_reason\n"
-                + "FROM alert_reasons AR\n"
-                + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
-                + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
-                + "where AH.subject_id in (" + inCondition + ")\n"
-                + "and source_system = 'WLM BATCH'\n"
-                + "and lower(ah.batch_name) not like '%batchwatch%'\n"
-                + "and lower(ah.batch_name) like '%" + fullOrDelta + "%'\n"
-                + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate
-                + "'";
+                       + "  AH.alert_identifier as alert_id,\n"
+                       + "  AR.reason_score as match_score,\n"
+                       + "  AH.subject_name as subject_name,\n"
+                       + "  AH.subject_id as subject_id,\n"
+                       + "  AR.reason_raised_on_list_name as list_name,\n"
+                       + "  AR.reason_group AS check_name,\n"
+                       + "  ARC.context as all_match_data,\n"
+                       + "  AH.source_system as source_system,\n"
+                       + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
+                       + "  AR.reason_check_reason as match_reason\n"
+                       + "FROM alert_reasons AR\n"
+                       + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
+                       + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
+                       + "where AH.subject_id in (" + inCondition + ")\n"
+                       + "and source_system = 'WLM BATCH'\n"
+                       + "and lower(ah.batch_name) not like '%batchwatch%'\n"
+                       + "and lower(ah.batch_name) like '%" + fullOrDelta + "%'\n"
+                       + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate
+                       + "'";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
@@ -953,27 +998,27 @@ public class DatabaseDataHandler {
 
         for (String subjectId : subjectIdSourceList) {
             inCondition = inCondition == null ? "'" + subjectId + "'" : inCondition + ",'"
-                    + subjectId + "'";
+                                                                        + subjectId + "'";
         }
         String query = "SELECT \n"
-                + "  AH.alert_identifier as alert_id,\n"
-                + "  AR.reason_score as match_score,\n"
-                + "  AH.subject_name as subject_name,\n"
-                + "  AH.subject_id as subject_id,\n"
-                + "  AR.reason_raised_on_list_name as list_name,\n"
-                + "  AR.reason_group AS check_name,\n"
-                + "  ARC.context as all_match_data,\n"
-                + "  AH.source_system as source_system,\n"
-                + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
-                + "  AR.reason_check_reason as match_reason\n"
-                + "FROM alert_reasons AR\n"
-                + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
-                + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
-                + "where AH.subject_id in (" + inCondition + ")\n"
-                + "and source_system = 'WLM BATCH'\n"
-                + "and lower(ah.batch_name) like '%batchwatch%'\n"
-                + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate
-                + "'";
+                       + "  AH.alert_identifier as alert_id,\n"
+                       + "  AR.reason_score as match_score,\n"
+                       + "  AH.subject_name as subject_name,\n"
+                       + "  AH.subject_id as subject_id,\n"
+                       + "  AR.reason_raised_on_list_name as list_name,\n"
+                       + "  AR.reason_group AS check_name,\n"
+                       + "  ARC.context as all_match_data,\n"
+                       + "  AH.source_system as source_system,\n"
+                       + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
+                       + "  AR.reason_check_reason as match_reason\n"
+                       + "FROM alert_reasons AR\n"
+                       + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
+                       + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
+                       + "where AH.subject_id in (" + inCondition + ")\n"
+                       + "and source_system = 'WLM BATCH'\n"
+                       + "and lower(ah.batch_name) like '%batchwatch%'\n"
+                       + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate
+                       + "'";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
@@ -1030,32 +1075,32 @@ public class DatabaseDataHandler {
 
     public String getCurrentlyUsedWlmModelId() {
         String query = "select id from wlm_model wm \n"
-                + "where wm.status = '-4'";
+                       + "where wm.status = '-4'";
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("id").get(0);
     }
 
     public String getLastDateTimeWorldcheckWatchlistWasPut() {
         String query = "select wlr.import_completed_timestamp \n"
-                + "from wlm_list_report wlr \n"
-                + "where wlr.list_name = 'WORLDCHECK'\n"
-                + "order by wlr.import_completed_timestamp desc";
+                       + "from wlm_list_report wlr \n"
+                       + "where wlr.list_name = 'WORLDCHECK'\n"
+                       + "order by wlr.import_completed_timestamp desc";
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("import_completed_timestamp").get(0);
     }
 
     public boolean isExampleZurichOrgUnitFlagSetToYes() {
         netRevealDatabase.loadQueryResultSet("select \n"
-                + "SANC_FLAG from ZIC_ORGUNITS_FLAGS\n"
-                + "WHERE ORGUNIT_CODE IN\n"
-                + "      (\n"
-                + "          SELECT ouc.ORGUNIT_CODE\n"
-                + "            FROM ORGANIZATION_UNITS ouc\n"
-                + "            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID\n"
-                + "            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID\n"
-                + "           WHERE oup.ORGUNIT_CODE='ITA'\n"
-                + "      )\n"
-                + "limit 1; ");
+                                             + "SANC_FLAG from ZIC_ORGUNITS_FLAGS\n"
+                                             + "WHERE ORGUNIT_CODE IN\n"
+                                             + "      (\n"
+                                             + "          SELECT ouc.ORGUNIT_CODE\n"
+                                             + "            FROM ORGANIZATION_UNITS ouc\n"
+                                             + "            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID\n"
+                                             + "            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID\n"
+                                             + "           WHERE oup.ORGUNIT_CODE='ITA'\n"
+                                             + "      )\n"
+                                             + "limit 1; ");
         return netRevealDatabase.getSingleColumnValuesFromResultSet("SANC_FLAG").get(0).equals("Y");
     }
 
@@ -1067,7 +1112,7 @@ public class DatabaseDataHandler {
         idQueryCondition.replace(idQueryCondition.lastIndexOf(","), idQueryCondition.lastIndexOf(",") + 1, "")
                 .append(")");
         String query = "select c.CUSTOMER_SOURCE_REF_ID from CUSTOMERS c "
-                + "\n where c.customer_source_ref_id in " + idQueryCondition;
+                       + "\n where c.customer_source_ref_id in " + idQueryCondition;
         logger.info("I get CUSTOMERS ids from DB using the query:\n" + query);
         netRevealDatabase.loadQueryResultSet(query);
         List<String> customerIdsFoundInDb
@@ -1091,7 +1136,7 @@ public class DatabaseDataHandler {
             areListsEqual = utils.compareListsAndShowDifferences(customerIdsToFindInDb, customerIdsFoundInDb);
             if (!areListsEqual) {
                 message = "Waiting to find expected CUSTOMERs entries in DB. " + --attempts
-                        + " attempts left.";
+                          + " attempts left.";
                 logger.info(message);
             }
         }
@@ -1124,11 +1169,11 @@ public class DatabaseDataHandler {
     public boolean isListImportedLately(String listName) {
         String queryImported = String.format(
                 "select "
-                        + "case when count(1) <> '0' then 'True' else 'False' end as IS_IMPORTED "
-                        + "from list_definition "
-                        + "where list_definition_name = '%s' "
-                        + "and import_start_timestamp > current_timestamp - 0.15 "
-                        + "and import_completed_timestamp > import_start_timestamp",
+                + "case when count(1) <> '0' then 'True' else 'False' end as IS_IMPORTED "
+                + "from list_definition "
+                + "where list_definition_name = '%s' "
+                + "and import_start_timestamp > current_timestamp - 0.15 "
+                + "and import_completed_timestamp > import_start_timestamp",
                 listName);
         boolean isImportedLately = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported,
                 "IS_IMPORTED"));
@@ -1139,19 +1184,19 @@ public class DatabaseDataHandler {
     public HashSet<Group> getRolesFromResults(String orgunit) throws SQLException {
         String query = String.format(
                 "select gr.name groupname, d.name domainname, org.orgunit_code orgname, rl.name rolename "
-                        + "from grp_org_dom_role_relations rela, "
-                        + "groups gr, "
-                        + "roles rl, "
-                        + "domains d, "
-                        + "organization_units org "
-                        + "where gr.id = rela.group_id "
-                        + "and rl.id = rela.role_id "
-                        + "and org.id = rela.organization_id "
-                        + "and gr.deleted = 'N' "
-                        + "and rl.deleted = 'N' "
-                        + "and org.orgunit_code = '%s' "
-                        + "and ldap_sync = 'Y' "
-                        + "and d.id = rela.domain_id", orgunit);
+                + "from grp_org_dom_role_relations rela, "
+                + "groups gr, "
+                + "roles rl, "
+                + "domains d, "
+                + "organization_units org "
+                + "where gr.id = rela.group_id "
+                + "and rl.id = rela.role_id "
+                + "and org.id = rela.organization_id "
+                + "and gr.deleted = 'N' "
+                + "and rl.deleted = 'N' "
+                + "and org.orgunit_code = '%s' "
+                + "and ldap_sync = 'Y' "
+                + "and d.id = rela.domain_id", orgunit);
         HashSet<Group> configuredGroups = new HashSet<>();
         netRevealDatabase.loadQueryResultSet(query);
         ResultSet resultSet = netRevealDatabase.getQueryResultSet();
@@ -1166,15 +1211,58 @@ public class DatabaseDataHandler {
     public boolean isListImportedWithErrors(String listName) {
         String queryForError = String.format(
                 "select "
-                        + "case when count(1) <> '0' then 'True' else 'False' end as ERROR "
-                        + "from list_definition "
-                        + "where list_definition_name = '%s' "
-                        + "and import_state <> '-5'",
+                + "case when count(1) <> '0' then 'True' else 'False' end as ERROR "
+                + "from list_definition "
+                + "where list_definition_name = '%s' "
+                + "and import_state <> '-5'",
                 listName);
         boolean isImportedWithErrors = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryForError,
                 "ERROR"));
         logger.info("is imported with errors: " + isImportedWithErrors);
         logger.info("is imported with errors: " + isImportedWithErrors);
         return isImportedWithErrors;
+    }
+
+    public void connectionResourcesAllocation() {
+        netRevealDatabase.setConnection();
+    }
+
+    public boolean isMatchFoundNoRsrcReallocation(String transactionId, String expectedMatch) {
+        if (transactionId == null || transactionId.isEmpty()) {
+            return false;
+        }
+        String query = String.format(
+                "SELECT count(1) FROM\n" +
+                "alert_reasons\n" +
+                "WHERE DATASOURCE_RECORD_ID\n" +
+                "IN (SELECT at_id\n" +
+                "FROM TRANSACTION_WORKLIST tw\n" +
+                "WHERE\n" +
+                "tw.AT_TRANSACTION_GROUP_ID ='%s')\n" +
+                "AND reason_group = '%s'\n",
+                transactionId, expectedMatch
+        );
+        logger.debug(query);
+        return Integer.parseInt(netRevealDatabase.loadQueryAndGetColumn(query, "count(1)")) > 0;
+    }
+
+    public boolean isMatchFoundNoRsrcReallocationId(String entityRefId, String expectedMatch) {
+        if (entityRefId == null || entityRefId.isEmpty()) {
+            return false;
+        }
+        String query = String.format(
+                "SELECT count(1) FROM\n" +
+                "alert_reasons\n" +
+                "WHERE reason_entity_ref_id = '%s'\n" +
+                "AND reason_group = '%s'\n",
+                entityRefId, expectedMatch
+        );
+        logger.debug(query);
+        logger.debug(query);
+        return Integer.parseInt(netRevealDatabase.loadQueryAndGetColumn(query, "count(1)")) > 0;
+    }
+
+    public void closeConnectionResources() {
+        netRevealDatabase.closeConnection();
     }
 }

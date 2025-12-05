@@ -65,6 +65,10 @@ public class Config {
         }
         return value;
     }
+    
+    public static String getProperty(String s) {
+        return getProperty(s, false);
+    }
 
     public static String getLoginURL() {
         String loginURL = "https://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
@@ -428,8 +432,28 @@ public class Config {
         return getProperty(sMqServerHost, false);
     }
 
-    public static String getMqPort() {
-        return getProperty(sMqPort, false);
+    public static String getWlmImiCibInputQueueName() {
+        return null;
+    }
+
+    public static String getWlmImiCibInputIsoQueueName() {
+        return null;
+    }
+
+    public static String getWlmImiCibOutputOneIsoQueueName() {
+        return null;
+    }
+
+    public static String getWlmImiCibOutputTwoIsoQueueName() {
+        return null;
+    }
+
+    public static String getWlmHoInputQueueName() {
+        return null;
+    }
+
+    public static String getCusSloOneQueueName() {
+        return null;
     }
 
     public static String getWlmImiCibOutputOneQueueName() {
@@ -456,7 +480,11 @@ public class Config {
         return getProperty(sMqUserPassword, false);
     }
 
-    public static String getWlmImiCibInputQueueName() {
-        return getProperty(sWlmImiCibInputQueueName, false);
+    public static String getMqPort() {
+        return null;
+    }
+
+    public static String getMessageEnvelope() {
+        return null;
     }
 }
