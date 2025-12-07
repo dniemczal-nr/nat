@@ -32,6 +32,30 @@ public class SvnStepDefs {
         CommonDataHolder.getInstance().setWlmTfRawMessage(message); // Store in shared holder
     }
 
+    @When("^I prepare an unique WLM TF message from SVN file \"(.*)\"$")
+    public void iPrepareUniqueWlmTfMessageFromSvn(String fileName) {
+        // Step 1: Read XML from SVN
+        String rawMessage = svnClient.getFileContentFromSvnRepository(
+                Config.getSvnRealTimeTestMessagesDirectory(), fileName
+        );
+
+        // Step 2: Generate unique ID
+        String uniqueId = "AUTOTEST-" + java.util.UUID.randomUUID();
+
+        // Step 3: Replace <Id>...</Id> value
+        rawMessage = rawMessage.replaceAll(
+                "(<Id>)(.*?)(</Id>)",
+                "$1" + uniqueId + "$3"
+        );
+
+        // Step 4: Store message and unique ID
+        message = rawMessage;
+        System.out.println("Prepared WLM TF Message: " + message);
+        CommonDataHolder.getInstance().setWlmTfRawMessage(message);
+        CommonDataHolder.getInstance().setWlmTfRawMessageId(uniqueId);
+        System.out.println("Unique MessageId Value: " + uniqueId);// You need to add this setter/getter
+    }
+
 
     @When("^I prepare a raw WLM TF messages from SVN file \"(.*)\"$")
     public void iPrepareRawAWlmTfMessagesFromSvn(String fileName) {
