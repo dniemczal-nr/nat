@@ -104,7 +104,6 @@ public class Constants {
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
     public static final String sBatchTestFilesFolderPath = sTestDataFolderPath + "/batch";
-
     public static final String sAquisitionFeedbackFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
             + "feedback";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";

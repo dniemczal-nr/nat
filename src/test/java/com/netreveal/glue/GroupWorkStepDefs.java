@@ -1168,7 +1168,6 @@ public class GroupWorkStepDefs {
         assertThat(allScreeningBatchesPage.allBatchAlertsTabHasAtLeastOneRecord(dataSource)).isFalse();
     }
 
-
     @Then("^I assert that Card is linked to Case in Cards Tab on Case Details Page$")
     public void iAssertThatCardIsLinkedToCaseInCardsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
