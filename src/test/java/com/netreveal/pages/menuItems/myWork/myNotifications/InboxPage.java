@@ -16,6 +16,9 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
     @FindBy(xpath = "//a[contains(@title, 'Go To Next Page')]")
     private WebElement goToNextPage;
 
+    @FindBy(xpath = "//a[@type='button' and @title='Delete']")
+    private WebElement deleteButtonWithoutTrashIcon;
+
     public static InboxPage initInboxPage() {
         return new InboxPage().get();
     }
@@ -46,6 +49,10 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
 
     public void getFirstAvailableNotificationText() {
         scenarioDataContainer.putValue("firstNotificationText", firstAvailableNotification.getText());
+    }
+
+    public void clickDeleteButtonWithoutTrashIcon() {
+        waits.waitForElementToBeClickableAndClick(deleteButtonWithoutTrashIcon);
     }
 
     public boolean isNotificationReadable() {

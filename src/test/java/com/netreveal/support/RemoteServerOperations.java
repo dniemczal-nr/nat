@@ -77,6 +77,12 @@ public class RemoteServerOperations {
                 3);
     }
 
+    public boolean isFileWithNameEndofdayAndFormatPresentOnFeedbackBatchDirectory(String fileName, String format) {
+        return waitForFileInRemoteDirectory(Config.getAcquisitionFeedbackFolderOnBatchServerPath(),
+                fileName + "_" + scenarioDataContainer.getValue("CURRENTDAY") + "." + format,
+                3);
+    }
+
     public boolean isEnvelopeZipFlagLogFilePresentOnBatchServer() throws SftpException {
         return waitForFileInRemoteDirectory(Config.getAcquisitionWaitingFolderOnBatchServerPath(),
                 "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip.flag.log",

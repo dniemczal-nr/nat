@@ -104,6 +104,9 @@ public class Constants {
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
     public static final String sBatchTestFilesFolderPath = sTestDataFolderPath + "/batch";
+
+    public static final String sAquisitionFeedbackFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
+            + "feedback";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
     public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";
 
@@ -113,6 +116,7 @@ public class Constants {
     public static final String sAttachmentsTestFilesFolderPath = sTestDataFolderPath + "/attachments";
     public static final String sRealTimeMessagesFolderPath = sTestDataFolderPath + "/realTimeMessages";
     public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";
+    public static final String sBatchwatchTestFilesFolderPath = sTestDataFolderPath + "/batchwatch";
 
     //ENVIRONMENT DEPENDENT DATA
     public static final String sTestDataAcquisitionFolderPath = "/testDataAcquisition";

@@ -14,6 +14,8 @@ import java.io.IOException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class DatabaseDataHandler {
     private static final Logger logger = LogManager.getLogger();
@@ -94,6 +96,326 @@ public class DatabaseDataHandler {
         String col = (Config.getDBDriverName().contains("oracle")) ? "COUNT(*)" : "count";
         return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, col));
     }
+
+    public String getEndofdayFromCalendarSignal() {
+        return executeSelectStatementAndGetSpecificColumn("select endofday from calendar_state",
+                "endofday");
+    }
+
+    public String getParamValueFromAcqGroupRunParamForGroupName(String groupName) {
+        return executeSelectStatementAndGetSpecificColumn(String.format("select param_value from "
+                + "acq_batch_group_run_param where batch_group_name = '%s'", groupName), "param_value");
+    }
+
+    public String getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries() {
+        String currentDateQuery = "SELECT CURRENT_DATE";
+        return "%" + executeSelectStatementAndGetSpecificColumn(currentDateQuery,
+                "current_date") + "%";
+    }
+
+    //WLM
+    public boolean isExpectedCheckHittedForAnAlert(String subjectId) throws Exception {
+        //get check id in db from subject id in WLM message
+        Pattern pattern = Pattern.compile("_(\\d+)-");
+        Matcher matcher = pattern.matcher(subjectId);
+        String checkId = matcher.find() ? matcher.group(1) : "-1";
+        if (checkId.equals("-1")) {
+            throw new Exception("Check ID not found in subject ID: " + subjectId);
+        }
+        String condition = String.format("reason_entity_id = '%s'\n"
+                        + "and TO_CHAR(event_timestamp, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '%s'\n"
+                        + "and reason_group_def_id = '%s'", subjectId, getCurrentDateFromDbInFormatYyyyMmDdForLikeQueries(),
+                checkId);
+        return getNumberOfRowsInTable("ALERT_REASONS", condition) > 0;
+    }
+
+    //WLM
+    public int checkIfGivenDataSourceCheckExistInDbAndItIsActive(String checkName) {
+        return getNumberOfRowsInTable("CHECK_DEFINITION", String.format("IS_DELETED=0 AND ACTIVE = -2"
+                + " AND CHECK_NAME = '%s'", checkName));
+    }
+
+    //DPA
+    public void updateWwLatestActionTimestampForClosedAlert(int year) {
+        String query = String.format("UPDATE ALERT_HEADER SET ww_latest_action_timestamp "
+                        + "= make_timestamp(%d, EXTRACT(MONTH FROM ww_latest_action_timestamp)::int, "
+                        + "EXTRACT(DAY FROM ww_latest_action_timestamp)::int, "
+                        + "EXTRACT(HOUR FROM ww_latest_action_timestamp)::int, "
+                        + "EXTRACT(MINUTE FROM ww_latest_action_timestamp)::int, "
+                        + "EXTRACT(SECOND FROM ww_latest_action_timestamp)) WHERE alert_identifier = '%s'",
+                year, scenarioDataContainer.getValue("alertId"));
+        executeUpdateStatementAndCommit(query);
+    }
+
+    //DPA
+    public void updateLastUpdatedTimestampForDeletedAssociatedParty(int year) {
+        String query = String.format("UPDATE ASSOCIATED_NAMES SET last_updated_timestamp "
+                + "= make_timestamp(%d, EXTRACT(MONTH FROM last_updated_timestamp)::int, "
+                + "EXTRACT(DAY FROM last_updated_timestamp)::int, "
+                + "EXTRACT(HOUR FROM last_updated_timestamp)::int, "
+                + "EXTRACT(MINUTE FROM last_updated_timestamp)::int, "
+                + "EXTRACT(SECOND FROM last_updated_timestamp)) WHERE associated_names = '%s'"
+                + "and deleted_flag = 'Y'", year, scenarioDataContainer.getValue("associatedPartyName"));
+        executeUpdateStatementAndCommit(query);
+    }
+
+    //DPA
+    public void updateClosedTimestampForClosedCase(int year) {
+        String query = String.format("UPDATE CASES SET closed_timestamp "
+                        + "= make_timestamp(%d, EXTRACT(MONTH FROM closed_timestamp)::int, "
+                        + "EXTRACT(DAY FROM closed_timestamp)::int, "
+                        + "EXTRACT(HOUR FROM closed_timestamp)::int, "
+                        + "EXTRACT(MINUTE FROM closed_timestamp)::int, "
+                        + "EXTRACT(SECOND FROM closed_timestamp)) WHERE case_identifier = '%s'",
+                year, scenarioDataContainer.getValue("caseId"));
+        executeUpdateStatementAndCommit(query);
+    }
+
+    //DPA
+    public void updateLatestActionTimestampForDeletedNotification(int year) {
+        String queryFromNotificationTable = String.format("SELECT ID FROM NOTIFICATION WHERE DESCRIPTION = '%s'",
+                scenarioDataContainer.getValue("firstNotificationText"));
+        String query = String.format("UPDATE WORKFLOW_WORKITEM SET latest_action_timestamp "
+                        + "= make_timestamp(%d, EXTRACT(MONTH FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(DAY FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(HOUR FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(MINUTE FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(SECOND FROM latest_action_timestamp)) WHERE entity_key = '%s'",
+                year, executeSelectStatementAndGetSpecificColumn(queryFromNotificationTable, "ID"));
+        executeUpdateStatementAndCommit(query);
+    }
+
+    //DPA
+    public int checkNumberOfRecordsForDpa(String table) {
+        String query;
+        switch (table.toLowerCase()) {
+            case "customers":
+                query = "SELECT\n"
+                        + "count(*)\n"
+                        + "FROM\n"
+                        + "    CUSTOMERS cs\n"
+                        + "WHERE\n"
+                        + "    cs.CUSTOMER_STATUS_CODE IN ('CLOSED', 'DECEASED', 'INACTIVE', 'REJECTED')\n"
+                        + "    AND cs.CANCELLED_DATE <= CURRENT_DATE - interval '3650 days'";
+                break;
+            case "alerts":
+                query = "SELECT count(*)\n"
+                        + "FROM (\n"
+                        + "    SELECT\n"
+                        + "        alert_key,\n"
+                        + "        alert_identifier,\n"
+                        + "        case\n"
+                        + "            WHEN (num_cust = 0 OR ww_domain_code = 'WLM_TRA') "
+                        + "THEN ww_latest_action_timestamp\n"
+                        + "            ELSE max_cancelled\n"
+                        + "        END AS RETENTION_VALUE,\n"
+                        + "        case\n"
+                        + "            WHEN (num_cust = 0 OR ww_domain_code = 'WLM_TRA') "
+                        + "THEN 'LATEST_ACTION_TIMESTAMP'\n"
+                        + "            ELSE 'CANCELLED DATE'\n"
+                        + "        END AS RETENTION_FIELD,\n"
+                        + "        ww_status_id,\n"
+                        + "        ww_domain_code\n"
+                        + "    FROM (\n"
+                        + "        SELECT\n"
+                        + "            ALERT_KEY,\n"
+                        + "            ALERT_IDENTIFIER,\n"
+                        + "            COUNT(*) AS number_of_rows,\n"
+                        + "            COUNT(customer_id) AS num_cust,\n"
+                        + "            COUNT(CANCELLED_DATE) AS num_closed_cust,\n"
+                        + "            CASE\n"
+                        + "                WHEN COUNT(*) = COUNT(CANCELLED_DATE) THEN MAX(CANCELLED_DATE)\n"
+                        + "                ELSE NULL\n"
+                        + "            END AS max_cancelled,\n"
+                        + "            ww_latest_action_timestamp,\n"
+                        + "            ww_status_id,\n"
+                        + "            ww_domain_code\n"
+                        + "        FROM (\n"
+                        + "            SELECT\n"
+                        + "                alh.*,\n"
+                        + "                cust.cancelled_date\n"
+                        + "            FROM (\n"
+                        + "                SELECT\n"
+                        + "                    ah.ALERT_KEY,\n"
+                        + "                    ah.ALERT_IDENTIFIER,\n"
+                        + "                    ah.WW_DOMAIN_CODE,\n"
+                        + "                    COALESCE(wwl.linked_entity_key, NULLIF(ah.customer_id, '-1')) "
+                        + "AS CUSTOMER_ID,\n"
+                        + "                    ah.WW_LATEST_ACTION_TIMESTAMP,\n"
+                        + "                    ah.WW_STATUS_ID,\n"
+                        + "                    ah.WW_ORGUNIT_CODE,\n"
+                        + "                    ah.WW_CREATION_TIMESTAMP\n"
+                        + "                FROM\n"
+                        + "                    ALERT_HEADER ah\n"
+                        + "                    LEFT OUTER JOIN WORKFLOW_WORKITEM_LINK wwl ON wwl.ENTITY_KEY_NUM "
+                        + "= ah.ALERT_KEY\n"
+                        + "                        AND wwl.ENTITY_NAME "
+                        + "IN ('Manual Alert', 'SM Alert', 'WL Alert', 'Ext Alert')\n"
+                        + "                        AND wwl.TO_TIMESTAMP "
+                        + "= TO_TIMESTAMP('31/12/9999 00:00:00', 'DD/MM/YYYY HH24:MI:SS')\n"
+                        + "                        AND wwl.LINKED_ENTITY_NAME = 'Customer'\n"
+                        + "                WHERE\n"
+                        + "                    ah.WW_STATUS_ACTIVE_FLAG = 'N'\n"
+                        + "                    AND ah.CASE_KEY IS NULL\n"
+                        + "            ) alh\n"
+                        + "            LEFT OUTER JOIN CUSTOMERS cust ON alh.customer_id = cust.CUSTOMER_ID\n"
+                        + "        ) ahc\n"
+                        + "        GROUP BY\n"
+                        + "            ahc.alert_key,\n"
+                        + "            ahc.alert_identifier,\n"
+                        + "            ahc.ww_latest_action_timestamp,\n"
+                        + "            ahc.ww_status_id,\n"
+                        + "            ahc.ww_domain_code\n"
+                        + "    )\n"
+                        + "    WHERE\n"
+                        + "        ((num_cust = num_closed_cust AND num_cust = number_of_rows AND num_cust > 0) "
+                        + "OR num_cust = 0)\n"
+                        + ")\n"
+                        + "WHERE\n"
+                        + "    RETENTION_VALUE <= CURRENT_TIMESTAMP - interval '3650 days'";
+                break;
+            case "associated parties":
+                query = "SELECT\n"
+                        + "    count(*)\n"
+                        + "FROM\n"
+                        + "    ASSOCIATED_NAMES an\n"
+                        + "WHERE\n"
+                        + "    an.DELETED_FLAG = 'Y'\n"
+                        + "    AND an.LAST_UPDATED_TIMESTAMP <= CURRENT_TIMESTAMP - interval '3650 days'";
+                break;
+            case "cases":
+                query = "SELECT count(*)\n"
+                        + "FROM (\n"
+                        + "    SELECT\n"
+                        + "        case_key,\n"
+                        + "        case_identifier,\n"
+                        + "        CASE\n"
+                        + "            WHEN num_cust = 0 THEN CLOSED_TIMESTAMP\n"
+                        + "            ELSE max_cancelled\n"
+                        + "        END AS RETENTION_VALUE,\n"
+                        + "        CASE\n"
+                        + "            WHEN num_cust = 0 THEN 'CLOSED TIMESTAMP'\n"
+                        + "            ELSE 'CANCELLED DATE'\n"
+                        + "        END AS RETENTION_FIELD\n"
+                        + "    FROM (\n"
+                        + "        SELECT\n"
+                        + "            c.CASE_KEY,\n"
+                        + "            c.CASE_IDENTIFIER,\n"
+                        + "            c.CLOSED_TIMESTAMP,\n"
+                        + "            COUNT(*) AS number_of_rows,\n"
+                        + "            COUNT(cust.customer_id) AS num_cust,\n"
+                        + "            COUNT(cust.CANCELLED_DATE) AS num_closed_cust,\n"
+                        + "            CASE\n"
+                        + "                WHEN COUNT(*) = COUNT(cust.CANCELLED_DATE) THEN MAX(cust.CANCELLED_DATE)\n"
+                        + "                ELSE NULL\n"
+                        + "            END AS max_cancelled\n"
+                        + "        FROM\n"
+                        + "            CASES c\n"
+                        + "            LEFT JOIN WORKFLOW_WORKITEM_LINK wwl\n"
+                        + "                ON wwl.ENTITY_KEY_NUM = c.case_key\n"
+                        + "                AND wwl.ENTITY_NAME = 'Case'\n"
+                        + "                AND wwl.TO_TIMESTAMP = TO_TIMESTAMP('31/12/9999 00:00:00', "
+                        + "'DD/MM/YYYY HH24:MI:SS')\n"
+                        + "            LEFT JOIN CUSTOMERS cust\n"
+                        + "                ON wwl.LINKED_ENTITY_KEY = cust.CUSTOMER_ID\n"
+                        + "                AND wwl.LINKED_ENTITY_NAME = 'Customer'\n"
+                        + "        WHERE\n"
+                        + "            c.closed_timestamp IS NOT NULL\n"
+                        + "        GROUP BY\n"
+                        + "            c.case_key\n"
+                        + "    )\n"
+                        + "    WHERE\n"
+                        + "        ((num_cust = num_closed_cust AND num_cust = number_of_rows AND num_cust > 0) "
+                        + "OR num_cust = 0)\n"
+                        + ")\n"
+                        + "WHERE\n"
+                        + "RETENTION_VALUE <= CURRENT_TIMESTAMP - interval '3650 days'";
+                break;
+            case "tasks":
+                query = "SELECT\n"
+                        + "    count(*)\n"
+                        + "FROM\n"
+                        + "    WORKFLOW_WORKITEM ww\n"
+                        + "WHERE\n"
+                        + "    ww.entity_name = 'Task'\n"
+                        + "    AND ww.entity_key_num NOT IN (\n"
+                        + "        SELECT\n"
+                        + "            ww.entity_key_num\n"
+                        + "        FROM\n"
+                        + "            WORKFLOW_WORKITEM ww\n"
+                        + "            INNER JOIN WORKFLOW_WORKITEM_LINK wwl\n"
+                        + "                ON ww.entity_key_num = wwl.LINKED_ENTITY_KEY_NUM\n"
+                        + "        WHERE\n"
+                        + "            wwl.LINKED_ENTITY_NAME = ww.ENTITY_NAME\n"
+                        + "            AND wwl.LINKED_ENTITY_NAME = 'Task'\n"
+                        + "    )\n"
+                        + "    AND ww.LATEST_ACTION_TIMESTAMP <= CURRENT_TIMESTAMP - interval '3650 days'";
+                break;
+            case "minor groups":
+                query = "SELECT\n"
+                        + "    count(*)\n"
+                        + "FROM\n"
+                        + "    MINORGROUP mg\n"
+                        + "WHERE\n"
+                        + "    mg.CLOSED_TIMESTAMP <= CURRENT_TIMESTAMP - interval '3650 days'";
+                break;
+            case "notifications":
+                query = "SELECT\n"
+                        + "    count(*)\n"
+                        + "FROM\n"
+                        + "    WORKFLOW_WORKITEM ww\n"
+                        + "WHERE\n"
+                        + "    ww.entity_name = 'Notification'\n"
+                        + "    AND ww.entity_key_num NOT IN (\n"
+                        + "        SELECT\n"
+                        + "            ww.entity_key_num\n"
+                        + "        FROM\n"
+                        + "            WORKFLOW_WORKITEM ww\n"
+                        + "            INNER JOIN WORKFLOW_WORKITEM_LINK wwl\n"
+                        + "                ON ww.entity_key_num = wwl.LINKED_ENTITY_KEY_NUM\n"
+                        + "        WHERE\n"
+                        + "            wwl.LINKED_ENTITY_NAME = ww.ENTITY_NAME\n"
+                        + "            AND wwl.LINKED_ENTITY_NAME = 'Notification'\n"
+                        + "    )\n"
+                        + "    AND ww.LATEST_ACTION_TIMESTAMP <= CURRENT_TIMESTAMP - interval '3650 days'";
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown table: " + table);
+        }
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, "count"));
+    }
+
+    public void updateLatestActionTimestampForDeletedTask(int year) {
+        String queryFromNotificationTable = String.format("SELECT ID FROM TASK WHERE DESCRIPTION = '%s'",
+                scenarioDataContainer.getValue("taskDescription"));
+        String query = String.format("UPDATE WORKFLOW_WORKITEM SET latest_action_timestamp "
+                        + "= make_timestamp(%d, EXTRACT(MONTH FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(DAY FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(HOUR FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(MINUTE FROM latest_action_timestamp)::int, "
+                        + "EXTRACT(SECOND FROM latest_action_timestamp)) WHERE entity_key = '%s'",
+                year, executeSelectStatementAndGetSpecificColumn(queryFromNotificationTable, "ID"));
+        executeUpdateStatementAndCommit(query);
+    }
+
+    //DPA
+    public void updateClosedTimestampForClosedMinorGroup(int year) {
+        String query = String.format("UPDATE MINORGROUP SET closed_timestamp "
+                        + "= make_timestamp(%d, EXTRACT(MONTH FROM closed_timestamp)::int, "
+                        + "EXTRACT(DAY FROM closed_timestamp)::int, "
+                        + "EXTRACT(HOUR FROM closed_timestamp)::int, "
+                        + "EXTRACT(MINUTE FROM closed_timestamp)::int, "
+                        + "EXTRACT(SECOND FROM closed_timestamp)) WHERE minorgroup_name = '%s'",
+                year, scenarioDataContainer.getValue("minorGroupName"));
+        executeUpdateStatementAndCommit(query);
+    }
+
+    public int getNumberOfCalendarSignalsWithNameForTheCurrentDay(String calendarSignalName) {
+        return getNumberOfRowsInTable("calendar_signal", String.format("business_day = '%s' "
+                        + "AND signal_group_name = '%s'",
+                scenarioDataContainer.getValue("CURRENTDAY"), calendarSignalName));
+    }
+
 
     public int getNumberUndeletedCalendarSignals() {
         return getNumberOfRowsInTable("CALENDAR_SIGNAL", "DELETED='N'");

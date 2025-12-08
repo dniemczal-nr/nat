@@ -63,6 +63,18 @@ public class RemoteServerStepDefs {
         assertWithMessage("File " + fileName + " does not EXIST.").that(fileAppeared).isTrue();
     }
 
+    @Then("I assert that file with name {string} and format {string} is present on Feedback Batch Directory")
+    public void iAssertThatFileWithNameAndFormatIsPresentOnFeedbackBatchDirectory(String fileName, String format) {
+        assertThat(remoteServerOperations.isFileWithNameEndofdayAndFormatPresentOnFeedbackBatchDirectory(fileName,
+                format)).isTrue();
+    }
+
+    @Then("I assert that file with name {string} and format {string} is not present on Feedback Batch Directory")
+    public void iAssertThatFileWithNameAndFormatIsNotPresentOnFeedbackBatchDirectory(String fileName, String format) {
+        assertThat(remoteServerOperations.isFileWithNameEndofdayAndFormatPresentOnFeedbackBatchDirectory(fileName,
+                format)).isFalse();
+    }
+
     @When("I put test file {string} with Entity Type {} into a waiting folder")
     public void iPutTestFileWithEntityTypeIntoWaitingFolder(String fileName, EntityType entity) throws
             SftpException {

@@ -29,6 +29,7 @@ public class GroupWorkStepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
     private Utils utils;
+    private AllScreeningBatchesPage allScreeningBatchesPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DisclosureDetailsPage disclosureDetailsPage;
 
@@ -67,6 +68,30 @@ public class GroupWorkStepDefs {
     public void iClickOnEditDisclosureActionButtonRelatedToCaseIdOnFintracStrHomePage(String caseId) {
         fintracStrHomePage = FintracStrHomePage.initFintracStrHomePage();
         fintracStrHomePage.clickEditDisclosureButtonRelatedToCaseId(caseId);
+    }
+
+    @When("^I am sending today's date in Start From Date field on All Screening Batches Page$")
+    public void iAmSendingTodaysDateInStartFromDateFieldOnAllScreeningBatchesPage() {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        allScreeningBatchesPage.setTodaysDateInStartFromDateInput();
+    }
+
+    @When("I link Customer {string} To current Alert in Customers tab on Alert Details Page")
+    public void iLinkCustomerToCurrentAlertInCustomersTabOnAlertDetailsPage(String customerId) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkCustomerToAlertArrow();
+        alertDetailsManualPage.findCustomerById(customerId);
+        alertDetailsManualPage.getFirstAvailableCustomerName();
+        alertDetailsManualPage.selectFirstAvailableCustomer();
+    }
+
+    @When("^I link Customer To current Alert in Customers tab on Alert Details Page$")
+    public void iLinkCustomerToCurrentAlertInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkCustomerToAlertArrow();
+        alertDetailsManualPage.findCustomerById("%C%");
+        alertDetailsManualPage.getFirstAvailableCustomerName();
+        alertDetailsManualPage.selectFirstAvailableCustomer();
     }
 
     @When("^I click on first edit starting action for transaction on Disclosure Details Page$")
@@ -1121,6 +1146,29 @@ public class GroupWorkStepDefs {
         assertThat(minorGroupDetailsPage.isAnyUnlinkIconVisible()).isTrue();
     }
 
+    @When("I click first available batch on All Screening Batches Page")
+    public void iClickFirstAvailableBatchOnAllScreeningBatchesPage() {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        allScreeningBatchesPage.openFirstAvailableBatch();
+    }
+
+    @Then("I assert that there is at least one record for datasource \"(.*)\" in All Batches Alerts tab on All "
+            + "Screening Batches Page$")
+    public void iAssertThatThereIsAtLeastOneRecordForDataSourceInAllBatchesAlertsTabOnAllScreeningBatchesPage(
+            String dataSource) {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        assertThat(allScreeningBatchesPage.allBatchAlertsTabHasAtLeastOneRecord(dataSource)).isTrue();
+    }
+
+    @Then("I assert that there are no records for datasource \"(.*)\" in All Batches Alerts tab on All "
+            + "Screening Batches Page$")
+    public void iAssertThatThereAreNoRecordsForDataSourceInAllBatchesAlertsTabOnAllScreeningBatchesPage(
+            String dataSource) {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        assertThat(allScreeningBatchesPage.allBatchAlertsTabHasAtLeastOneRecord(dataSource)).isFalse();
+    }
+
+
     @Then("^I assert that Card is linked to Case in Cards Tab on Case Details Page$")
     public void iAssertThatCardIsLinkedToCaseInCardsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -1281,15 +1329,6 @@ public class GroupWorkStepDefs {
     public void iSelectRememberedCustomerOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectRememberedCustomer();
-    }
-
-    @When("^I link Customer To current Alert in Customers tab on Alert Details Page$")
-    public void iLinkCustomerToCurrentAlertInCustomersTabOnAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickLinkCustomerToAlertArrow();
-        alertDetailsManualPage.findCustomerById("%C%");
-        alertDetailsManualPage.getFirstAvailableCustomerName();
-        alertDetailsManualPage.selectFirstAvailableCustomer();
     }
 
     @When("^I navigate to \"(.*)\" Tab in Entities Tab on Alert Details Page$")
