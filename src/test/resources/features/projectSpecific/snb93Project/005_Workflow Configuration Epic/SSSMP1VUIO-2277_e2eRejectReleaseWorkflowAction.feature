@@ -56,7 +56,6 @@ Feature: SSSMP1VUIO-2277 e2e NAT TC (Reject + Release Use Case) 2nd resp for QP 
     And I hove over Key Actions button
     And I select key action type: "Reject"
     And I wait here for: "5" seconds
-   #And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
     And I click button with label: "Confirm"
@@ -106,7 +105,7 @@ Feature: SSSMP1VUIO-2277 e2e NAT TC (Reject + Release Use Case) 2nd resp for QP 
     #Execute Release action
     And I hove over Key Actions button
     And I select key action type: "Release"
-    #And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I wait here for: "5" seconds
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
     And I click button with label: "Confirm"
@@ -119,7 +118,7 @@ Feature: SSSMP1VUIO-2277 e2e NAT TC (Reject + Release Use Case) 2nd resp for QP 
     And I search for the remembered transaction ID number <Transaction Number> in the Message Id field
     And I wait here for: "5" seconds
     And I assert that I can see any element with the following texts
-    | No records found |
+      | No records found |
    #Check Transaction status updated to Failed  <---Existing block
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
