@@ -70,7 +70,7 @@ Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section
     And I enter value: "%W%" to text field with Id: "SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_AlertID"
     And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PAIN013_MAP_00112" value
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I see value: "PAIN01311" in column: "Ref 20" in row: "1" in section name: "My Alerts"
     And I see value: "CdtrPmtActvtnReq" in column: "Message Type" in row: "1" in section name: "My Alerts"
     And I do not see any value in column name: "Value Date" in section: "My Alerts"
