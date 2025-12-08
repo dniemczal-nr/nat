@@ -416,7 +416,6 @@ public class DatabaseDataHandler {
                 scenarioDataContainer.getValue("CURRENTDAY"), calendarSignalName));
     }
 
-
     public int getNumberUndeletedCalendarSignals() {
         return getNumberOfRowsInTable("CALENDAR_SIGNAL", "DELETED='N'");
     }
