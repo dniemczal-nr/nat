@@ -56,7 +56,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Compliance_supervisor | W%     | Compliance | SarieMX     |
       | Compliance_supervisor | W%     | Compliance | SWIFT       |
       | Compliance_supervisor | W%     | Compliance | SARIE       |
-    #  | Compliance_supervisor | W%     | Compliance | QuickPay    |
+      | Compliance_supervisor | W%     | Compliance | QuickPay    |
 
   Scenario Outline: 2 - Negative test for Compliance Supervisor from Information Requested status
     When I log into NetReveal as "admin"
