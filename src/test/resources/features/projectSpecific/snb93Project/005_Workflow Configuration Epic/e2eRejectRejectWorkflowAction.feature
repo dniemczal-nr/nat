@@ -18,11 +18,9 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
     Given I open NetReveal Environment
 
   Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts
-    When I clear the message queue "<2nd Response Queue>"
-    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
-
-    When I clear the message queue "<2nd Response Queue>"
+    And I clear the message queue "<2nd Response Queue>"
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -125,7 +123,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
 
     Examples:
       | XML SOAP File                                   | 2nd Response Queue  | Output Path                                       |
-      #| SWIFT_MT_2ALERTS_TESTDATA_SOAP.xml              | BESS.OUT.2          | testFiles/MxMessages/SWIFTMTINMessage.xml.out     |
+#      | SWIFT_MT_2ALERTS_TESTDATA_SOAP.xml              | BESS.OUT.2          | testFiles/MxMessages/SWIFTMTINMessage.xml.out     |
       | MONEYGRAM_2ALERTS_TESTDATA_SOAP.xml             | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out   |
-      #| QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml       | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out    |
-      #| QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml   | QPMG.OUT.2          | testFiles/MxMessages/QuickPayRMTINMessage.xml.out |
+#      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml       | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out    |
+#      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml   | QPMG.OUT.2          | testFiles/MxMessages/QuickPayRMTINMessage.xml.out |
