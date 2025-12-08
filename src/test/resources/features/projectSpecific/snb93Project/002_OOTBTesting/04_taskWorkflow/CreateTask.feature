@@ -38,3 +38,4 @@ Feature:  OOTB - Tasks - Create Task
       | compliance_supervisor   |
       | ssu_investigator        |
       | ssu_supervisor          |
+      | legal_supervisor        |

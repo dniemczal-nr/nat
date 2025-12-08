@@ -1,28 +1,33 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-2269 -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-e2eRejectRelease -Dheadless=false
 
 @Background
 @snb_apps_93
-@snb_apps_93_2.1.0
-@SSSMP1VUIO-2269
+@snb_apps_93_2.2.0
+@SSSMP1VUIO-e2eRejectRelease
 @snb_apps_93_005
 
-Feature: SSSMP1VUIO-2269 Second Response From New to Rejected on two alerts from the same transaction
+Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the same transaction (MQ Queue)
+  #THIS FEATURES COVERS TICKETS:
+  # 2267: MVP Create e2e NAT TC (Reject + Release Use Case) 2nd resp for MG message (MONEYGRAM-IN-SNB sequence) for transactions with multiple alerts
+  # 2276: MVP Create e2e NAT TC (Reject + Release Use Case) 2nd resp for QP msg (QUICKPAY-IN-SNB sequence) for transactions with multiple alerts
+  # 2277: MVP Create e2e NAT TC (Reject + Release Use Case) 2nd resp for QP msg (QUICKPAY-RMT-IN-SNB sequence) for transactions with multiple alerts
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts
+    Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts, send to final status and send 2nd Response message
+      When I clear the message queue "<2nd Response Queue>"
+      And I prepare a raw WLM TF message from SVN file "<XML File>"
+      And I send the prepared WLM TF message for IMI CIB on queue "<Incoming Queue>"
+      And I wait here for: "5" seconds
+      And I save the WLM TF response on queue "<1st Response Queue>"
+      And I save the response to file "<Output Path>"
+      And I read the checks from the response file and confirm HIT for first <value> tags "<Output Path>"
+      And I remember the transaction ID from the response file "<Output Path>"
+
+
+  #REJECT FIRST ALERT
     When I clear the message queue "<2nd Response Queue>"
-    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | <XML SOAP File> |
-
-    Examples:
-      | XML SOAP File                       | 2nd Response Queue  |
-      | MONEYGRAM_2ALERTS_TESTDATA_SOAP.xml | QPMG.OUT.2          |
-    #| SWIFT_MT_2ALERTS_TESTDATA_SOAP.xml  | BESS.OUT.2          |
-
-  Scenario Outline: 2-Test transaction status on All alerts matching screen - Released status
-    When I clear the message queue "QPMG.OUT.2"
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -62,17 +67,12 @@ Feature: SSSMP1VUIO-2269 Second Response From New to Rejected on two alerts from
     And I open menu item: "Group Work->Transaction Worklist"
     And I wait here for: "5" seconds
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
-    And I search for the remembered transaction ID number <Transaction Number> in the Message Id field
+    And I search for the remembered transaction ID in the Message Id field
     And I should see "Open" in the "Response" column
 
-    Examples:
-      | Transaction Number | 2nd Response Queue  |
-      | 1                  | QPMG.OUT.2          |
-      #| 2                  | BESS.OUT.2          |
 
-
-  Scenario Outline: 3-Test transaction status on All alerts matching screen - Released status
-    When I log into NetReveal as "admin"
+  #RELEASE SECOND ALERT
+    When I clear the message queue "<2nd Response Queue>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -88,30 +88,30 @@ Feature: SSSMP1VUIO-2269 Second Response From New to Rejected on two alerts from
     And I select key action type: "Assign"
     And I search and select for "%System User%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    And I assert that Workflow completion success message is visible on Alert Details Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
    #MAKING Request Release ON ALERT
-    And I select key action type: "Request Reject"
+    And I select key action type: "Request Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
-    And I assert that Alert status is "Reject Requested"
+    And I assert that Alert status is "Release Requested"
     #Execute Release action
     And I hove over Key Actions button
-    And I select key action type: "Reject"
-    And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I select key action type: "Release"
+    And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
     And I click button with label: "Confirm"
-    And I assert that Alert status is "Rejected"
+    And I assert that Alert status is "Released"
 
    #Check transaction deleted from Active Transactions
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I wait here for: "5" seconds
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
-    And I search for the remembered transaction ID number <Transaction Number> in the Message Id field
+    And I search for the remembered transaction ID in the Message Id field
     And I wait here for: "5" seconds
     And I assert that I can see any element with the following texts
       | No records found |
@@ -121,7 +121,7 @@ Feature: SSSMP1VUIO-2269 Second Response From New to Rejected on two alerts from
     And I open menu item: "Group Work->Transaction Worklist"
     And I wait here for: "5" seconds
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-    And I search for the remembered transaction ID number <Transaction Number> in the Message Id field
+    And I search for the remembered transaction ID in the Message Id field
     And I should see "Failed" in the "Response" column
 
      #Check second response after alert is Released
@@ -131,6 +131,8 @@ Feature: SSSMP1VUIO-2269 Second Response From New to Rejected on two alerts from
     And I read the checks from the response file and confirm APPROVED for second <value> tags "<Output Path>"
 
     Examples:
-      | Transaction Number  | 2nd Response Queue  | Output Path                                     |
-      | 1                   | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out |
-      #| 2                   | BESS.OUT.2          | testFiles/MxMessages/SWIFTINMessage.xml.out     |
+      | XML File                                  | Incoming Queue  | 1st Response Queue | 2nd Response Queue   | Output Path                                       |
+      #| SWIFT_MT_2ALERTS_TESTDATA.xml             | BESS.IN         | BESS.OUT.1         | BESS.OUT.2           | testFiles/MxMessages/SWIFTMTINMessage.xml.out     |
+      | MONEYGRAM_2ALERTS_TESTDATA.xml            | QPMG.IN         | QPMG.OUT.1         | QPMG.OUT.2           | testFiles/MxMessages/MONEYGRAMINMessage.xml.out   |
+      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA.xml      | QPMG.IN         | QPMG.OUT.1         | QPMG.OUT.2           | testFiles/MxMessages/QUICKPAYINMessage.xml.out    |
+      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA.xml  | QPMG.IN         | QPMG.OUT.1         | QPMG.OUT.2           | testFiles/MxMessages/QUICKPAYRMTINMessage.xml.out |

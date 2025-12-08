@@ -40,3 +40,4 @@ Feature:  Permissions - 181 - Notifications - Read
       | compliance_supervisor    | SNB Compliance Supervisor Test User         |  %Compliance%          |
       | ssu_investigator         | SSU Investigator Testing                    |  %SSU%                 |
       | ssu_supervisor           | SSU Supervisor Test User                    |  %SSU%                 |
+      | legal_supervisor         | SNB Legal Supervisor Test                   |  %Legal%               |

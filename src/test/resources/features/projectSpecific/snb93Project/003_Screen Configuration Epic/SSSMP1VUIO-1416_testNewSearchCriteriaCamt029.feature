@@ -16,6 +16,9 @@ Feature: SSSMP1VUIO-1416-Ensure Camt 029 search criteria are added and mapped co
     When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1416_Camt029MessageSearchCriteria.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I save the responses to file "testFiles/MxMessages/sanity/messages/mxMessage1416.xml.out"
+    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/mxMessage1416.xml.out"
+    Then I remember the transactions IDs from the response file "testFiles/MxMessages/sanity/messages/mxMessage1416.xml.out"
 
   Scenario Outline: 1-SNB Attributes test on Group Work All Alerts
     When I log into NetReveal as "<users>"
@@ -36,7 +39,6 @@ Feature: SSSMP1VUIO-1416-Ensure Camt 029 search criteria are added and mapped co
       | Alert ID                        | W%                                                                                                                 |
     And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "CAMT029_MAP_00109" value
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     #SNB Attributes CHECK
     And I assert that I can see any element with text "SNB Attributes"
     And I assert that I can see any element with the following texts

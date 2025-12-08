@@ -46,3 +46,4 @@ Feature:  OOTB - Mass Actions - Add Note, Task, Email, Notification and Export C
       | compliance_supervisor     |
       | ssu_investigator          |
       | ssu_supervisor            |
+      | legal_supervisor          |

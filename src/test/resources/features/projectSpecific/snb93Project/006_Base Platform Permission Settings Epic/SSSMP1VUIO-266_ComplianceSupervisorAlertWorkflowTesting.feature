@@ -5,7 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-266
 @snb_apps_93_2.02.0
-@snb_apps_93_006
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
 

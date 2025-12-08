@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.FileReaderSupport;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
@@ -315,6 +316,49 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         } else {
             throw new AssertionError("No trxId found after <key><![CDATA[trxId]]></key> in response file.");
         }
+    }
+
+    public void rememberUniqueTrxIdFromResponseFile(String responseFile) {
+        ScenarioDataContainer.clearTransactionIds();
+        String xmlContent = FileReaderSupport.read(responseFile);
+
+        // Get the remembered MessageID (adjust source as needed)
+        String rememberedMessageId = CommonDataHolder.getInstance().getWlmTfRawMessageId();
+
+        // Debug: print the file content
+        System.out.println("DEBUG: Content of response file [" + responseFile + "]:\n" + xmlContent);
+        System.out.println("DEBUG: Remembered MessageID: " + rememberedMessageId);
+
+        // Find <Message> blocks
+        Pattern messagePattern = Pattern.compile("<Message>(.*?)</Message>", Pattern.DOTALL);
+        Matcher messageMatcher = messagePattern.matcher(xmlContent);
+
+        while (messageMatcher.find()) {
+            String messageBlock = messageMatcher.group(1);
+
+            // Find <Id> in this block
+            Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>");
+            Matcher idMatcher = idPattern.matcher(messageBlock);
+
+            if (idMatcher.find() && rememberedMessageId.equals(idMatcher.group(1).trim())) {
+                // Find trxId in this block
+                Pattern trxIdPattern = Pattern.compile(
+                        "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
+                        Pattern.DOTALL
+                );
+                Matcher trxIdMatcher = trxIdPattern.matcher(messageBlock);
+
+                if (trxIdMatcher.find()) {
+                    String trxId = trxIdMatcher.group(1).trim();
+                    scenarioDataContainer.putValue("currentTransactionId", trxId);
+                    System.out.println("Transaction ID remembered: " + trxId);
+                    return;
+                } else {
+                    throw new AssertionError("No trxId found for remembered MessageID in response file.");
+                }
+            }
+        }
+        throw new AssertionError("No <Message> block found with remembered MessageID: " + rememberedMessageId);
     }
 
     public void removeValue(String key) {

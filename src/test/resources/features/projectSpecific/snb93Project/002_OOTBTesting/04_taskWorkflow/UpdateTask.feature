@@ -44,3 +44,4 @@ Feature:  Permissions - 178 - Tasks - Update
       | compliance_supervisor    | SNB Compliance Supervisor Test User          |
       | ssu_investigator         | SSU Investigator Testing                     |
       | ssu_supervisor           | SSU Supervisor Test User                     |
+      | legal_supervisor         | SNB Legal Supervisor Test                    |
