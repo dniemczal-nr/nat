@@ -1188,13 +1188,13 @@ public class DatabaseDataHandler {
         }
     }
 
-    public void validatePaymentsResults(String tableName, String columnName, String CaaSRefId,String expectedResult) throws SQLException {
+    public void validatePaymentsResults(String tableName, String columnName, String filterColumnName, String filterColumnValue,String expectedResult) throws SQLException {
 
-        netRevealDatabase.loadQueryResultSet("select " + columnName + " from " + tableName + " where caas_ref_id " + " = '" + CaaSRefId + "'");
+        netRevealDatabase.loadQueryResultSet("select " + columnName + " from " + tableName + " where " + filterColumnName + " = '" + filterColumnValue + "'");
         ResultSet resultSet = netRevealDatabase.getQueryResultSet();
         resultSet.beforeFirst();
         while (resultSet.next()) {
-            if (resultSet.getString(1) != expectedResult) {
+            if (!Objects.equals(resultSet.getString(1), expectedResult)) {
                 Assert.fail("Expected result is " + expectedResult + " but actual is " + resultSet.getString(1));
             }
         }

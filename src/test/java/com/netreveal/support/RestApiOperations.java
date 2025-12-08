@@ -221,7 +221,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             }
             Random rand = new Random();
             String randomNum = String.valueOf(rand.nextInt(1000));
-            String response = sendRestAssuredRequestToProcessCaasMessage(jsonContent.toString().replace("RND",randomNum));
+            String response = sendRestAssuredRequestToProcessCaasMessage(jsonContent.toString().replace("[RND]",randomNum));
             return randomNum + "-" + response;
         } catch (IOException e) {
             e.printStackTrace();

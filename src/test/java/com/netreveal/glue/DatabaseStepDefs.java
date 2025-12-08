@@ -42,10 +42,10 @@ public class DatabaseStepDefs {
         databaseDataHandler.getPaymentsResults(query);
     }
 
-    @When("I get and validate payment data from DB for {string} and {string} with {string} is {string}")
-    public void iGetAndValidatePaymentDataFromDBForAndWithIs(String tableName, String ColumnName, String CaasRefId,String ExpectedValue) throws SQLException {
+    @When("I get and validate payment data from DB for {string} and {string} with {string} {string} is {string}")
+    public void iGetAndValidatePaymentDataFromDBForAndWithIs(String tableName, String ColumnName, String FilterColumn, String FilterColumnValue,String ExpectedValue) throws SQLException {
         String randomnumber = scenarioDataContainer.getValue("caasResponseInfo").split("-")[0];
-        databaseDataHandler.validatePaymentsResults(tableName, ColumnName,CaasRefId.replace("[RND]",randomnumber),ExpectedValue);
+        databaseDataHandler.validatePaymentsResults(tableName, ColumnName,FilterColumn,FilterColumnValue.replace("[RND]",randomnumber),ExpectedValue);
     }
 
     @When("I search in DB and store an AlertCheckEntry Id that meets the following conditions:")
