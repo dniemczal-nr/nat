@@ -7,6 +7,7 @@ import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
 import com.netreveal.support.*;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
@@ -234,6 +235,12 @@ public class AlertStepDefs {
     public void iClickOnAuditButtonOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickAuditButton();
+    }
+
+    @And("^I click on assign link on Alert details page$")
+    public void iClickOnAssignLinkOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAssignLink();
     }
 
     @When("I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page")
