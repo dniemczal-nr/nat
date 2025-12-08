@@ -217,7 +217,7 @@ public class RealtimeStepDefs {
         if (message == null) {
             message = CommonDataHolder.getInstance().getWlmTfRawMessage();
         }
-        System.out.println("Sending message to queue [" + arg0 + "]:\n" + message);
+        // System.out.println("Sending message to queue [" + arg0 + "]:\n" + message);
         mqHandler = new MqHandler(hostname, port, channel, queueManager, arg0, userId, userPwd);
         try {
             mqHandler.send(message);
@@ -310,6 +310,49 @@ public class RealtimeStepDefs {
         }
         throw new AssertionError(
                 "No new (fresh) message found on queue %s after %d attempts."
+                        .formatted(outputQueue, maxAttempts));
+    }
+
+    @When("^I save all WLM TF responses on queue \"(.*)\"$")
+    public void iSaveAllWlmTfResponsesOnQueue(String queueName) {
+        outputQueue = queueName;
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
+
+        JMSException lastException = null;
+        int maxAttempts = 10;
+
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+                List<String> all = mqHandler.getAllMessages(outputQueue);
+
+                if (all != null && !all.isEmpty()) {
+                    responses.clear();
+                    responses.addAll(all);
+                    response = all.get(all.size() - 1);
+                    System.out.printf("Saved %d WLM TF responses from queue [%s] on attempt %d.%n",
+                            all.size(), outputQueue, attempt);
+                    return;
+                } else {
+                    System.out.printf("Attempt %d: queue [%s] is empty.%n", attempt, outputQueue);
+                }
+            } catch (JMSException e) {
+                lastException = e;
+                System.out.printf("Attempt %d failed with JMSException: %s%n", attempt, e.getMessage());
+            }
+
+            if (attempt < maxAttempts) {
+                waits.waitForMilliseconds(1000);
+            }
+        }
+
+        if (lastException != null) {
+            throw new AssertionError(
+                    "Failed to obtain messages from queue: %s after %d attempts."
+                            .formatted(outputQueue, maxAttempts),
+                    lastException);
+        }
+        throw new AssertionError(
+                "No messages found on queue %s after %d attempts."
                         .formatted(outputQueue, maxAttempts));
     }
 
@@ -412,6 +455,13 @@ public class RealtimeStepDefs {
         FileWriterSupport.write(arg0, response, false); // overwrite
     }
 
+    @When("^I save all responses to file \"(.*)\"$")
+    public void iSaveAllResponsesToFile(String arg0) {
+        System.out.println("Saving response to file: " + arg0);
+        System.out.println("Response content:\n" + responses);
+        FileWriterSupport.write(arg0, responses, false); // overwrite
+    }
+
     @When("^I confirm the second response is null$")
     public void iConfirmTheSecondResponseIsNull() {
         if (response == null) {
@@ -507,6 +557,46 @@ public class RealtimeStepDefs {
         }
     }
 
+    @When("^I read the checks from the response file and confirm HIT for unique message Id in file \"(.*)\"$")
+    public void iReadTheChecksFromTheResponseFileAndConfirmHITForUniqueId(String responseFile) {
+        String expectedId = CommonDataHolder.getInstance().getWlmTfRawMessageId();
+        String xmlContent = FileReaderSupport.read(responseFile);
+        System.out.println("DEBUG: Content of response file [" + responseFile + "]:\n" + xmlContent);
+
+        Pattern messagePattern = Pattern.compile("<Message>(.*?)</Message>", Pattern.DOTALL);
+        Matcher messageMatcher = messagePattern.matcher(xmlContent);
+
+        boolean found = false;
+        while (messageMatcher.find()) {
+            String messageBlock = messageMatcher.group(1);
+            Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>");
+            Matcher idMatcher = idPattern.matcher(messageBlock);
+
+            if (idMatcher.find() && expectedId.equals(idMatcher.group(1).trim())) {
+                found = true;
+                Pattern valuePattern = Pattern.compile("<value><!\\[CDATA\\[(.*?)\\]\\]></value>");
+                Matcher valueMatcher = valuePattern.matcher(messageBlock);
+
+                if (valueMatcher.find()) {
+                    String valueContent = valueMatcher.group(1).trim();
+                    if (!"HIT".equals(valueContent)) {
+                        throw new AssertionError("First <value> tag for Id " + expectedId + " is not HIT. Found: " + valueContent);
+                    } else {
+                        System.out.println("Validation passed: First <value> tag for Id " + expectedId + " is HIT.");
+                    }
+                } else {
+                    throw new AssertionError("No <value> tag found for Id: " + expectedId);
+                }
+                // Stop after first match
+                return;
+            }
+        }
+
+        if (!found) {
+            throw new AssertionError("No <Message> block found with Id: " + expectedId);
+        }
+    }
+
 
     @When("^I read the checks from the response file and confirm APPROVED for second <value> tags \"(.*)\"$")
     public void iReadTheChecksFromTheResponseFileAndConfirmApproved(String responseFile) {
@@ -529,6 +619,47 @@ public class RealtimeStepDefs {
 
         if (!allCorrect) {
             throw new AssertionError("One or more <resultItem> blocks failed validation for APPROVED in the second <value> tag.");
+        }
+    }
+
+    @When("^I read the checks from the response file and confirm (APPROVED|DISAPPROVED) for second <value> tags for unique message Id in file \"(.*)\"$")
+    public void iReadTheChecksFromTheResponseFileAndConfirmApprovedOrDisapprovedForUniqueId(String expectedCode, String responseFile) {
+        String expectedId = CommonDataHolder.getInstance().getWlmTfRawMessageId();
+        String xmlContent = FileReaderSupport.read(responseFile);
+
+        Pattern messagePattern = Pattern.compile("<Message>(.*?)</Message>", Pattern.DOTALL);
+        Matcher messageMatcher = messagePattern.matcher(xmlContent);
+
+        boolean found = false;
+        while (messageMatcher.find()) {
+            String messageBlock = messageMatcher.group(1);
+            Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>");
+            Matcher idMatcher = idPattern.matcher(messageBlock);
+
+            if (idMatcher.find() && expectedId.equals(idMatcher.group(1).trim())) {
+                found = true;
+                Pattern resultItemPattern = Pattern.compile(
+                        "<resultItem.*?>.*?<id><!\\[CDATA\\[2\\]\\]></id>.*?<property>\\s*<key><!\\[CDATA\\[code\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>\\s*</property>",
+                        Pattern.DOTALL
+                );
+                Matcher resultItemMatcher = resultItemPattern.matcher(messageBlock);
+
+                if (resultItemMatcher.find()) {
+                    String codeValue = resultItemMatcher.group(1).trim();
+                    if (!expectedCode.equals(codeValue)) {
+                        throw new AssertionError("Second <value> tag for Id " + expectedId + " is not " + expectedCode + ". Found: " + codeValue);
+                    } else {
+                        System.out.println("Validation passed: Second <value> tag for Id " + expectedId + " is " + expectedCode + ".");
+                    }
+                } else {
+                    throw new AssertionError("No <resultItem> with <id>2</id> and <code> found for Id: " + expectedId);
+                }
+                return;
+            }
+        }
+
+        if (!found) {
+            throw new AssertionError("No <Message> block found with Id: " + expectedId);
         }
     }
 
@@ -579,9 +710,39 @@ public class RealtimeStepDefs {
         }
     }
 
+    @When("^I check the Id tag in the response file \"([^\"]*)\" should not be remembered unique message id for unexpected second response$")
+    public void iCheckTheIdTagForUnexpectedSecondResponseUnique(String responseFile) {
+        String xmlContent = FileReaderSupport.read(responseFile);
+        String uniqueMessageId = CommonDataHolder.getInstance().getWlmTfRawMessageId();
+
+        Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>", Pattern.DOTALL);
+        Matcher idMatcher = idPattern.matcher(xmlContent);
+        boolean found = false;
+
+        while (idMatcher.find()) {
+            String id = idMatcher.group(1).trim();
+            if (uniqueMessageId.equals(id)) {
+                found = true;
+                break;
+            }
+        }
+
+        if (found) {
+            System.out.println("Validation failed: <Id> with remembered unique message id found, indicating unexpected second response.");
+            throw new AssertionError("Second response was sent when it should NOT have been. <Id>: " + uniqueMessageId);
+        } else {
+            System.out.println("Validation passed: <Id> with remembered unique message id not found. No second response sent.");
+        }
+    }
+
     @When("^I remember the transaction ID from the response file \"([^\"]*)\"$")
     public void rememberTransactionId(String responseFile) {
         transactionWorklistPage.rememberTrxIdFromResponseFile(responseFile);
+    }
+
+    @When("^I remember the transaction ID associated with unique message ID from the response file \"([^\"]*)\"$")
+    public void rememberTransactionIdUniqueId(String responseFile) {
+        transactionWorklistPage.rememberUniqueTrxIdFromResponseFile(responseFile);
     }
 
     @When("^I remember the transactions IDs from the response file \"([^\"]*)\"$")

@@ -21,7 +21,8 @@
 #     And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
 
    Scenario: Prepare test message
-     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+     When I clear the message queue "SNB.FROM.NETREVEAL.1"
+     And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
        | SSSMP1VUIO-1406_testMessage_SOAP.xml |
 
    Scenario Outline: Move First Alert To Rejected And Check No Second Response Is Sent
