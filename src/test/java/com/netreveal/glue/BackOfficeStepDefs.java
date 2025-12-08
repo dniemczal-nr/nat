@@ -72,6 +72,42 @@ public class BackOfficeStepDefs {
         customersPage.assureThatInOpenAMLAlertsTabHasAtLeastOneRecord();
     }
 
+    @Then("^I assert that in Open CDD/KYC Alerts Tab has at least one record on Customer Page$")
+    public void iAssertThatInOpenCddKycAlertsTabHasAtLeastOneRecordOnCustomerPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
+    }
+
+    @When("I am searching for customer with id {string} on Customers Page")
+    public void iAmSearchingForCustomerWithIdOnCustomersPage(String customerId) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerById(customerId);
+    }
+
+    @Then("^I assert that in All Alerts Tab has at least one record on Customer Page$")
+    public void iAssertThatInAllAlertsTabHasAtLeastOneRecordOnCustomerPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
+    }
+
+    @Then("^I assert that in Open WLM Alerts Tab has at least one record on Customer Page$")
+    public void iAssertThatInOpenWlmAlertsTabHasAtLeastOneRecordOnCustomerPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
+    }
+
+    @Then("^I assert that in Open WLM Alerts Tab there are not records on Customer Page$")
+    public void iAssertThatInOpenWlmAlertsTabThereAreNoRecordsOnCustomerPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isFalse();
+    }
+
+    @Then("^I assert that in Open AML Alerts Tab has at least one record on Customer Page$")
+    public void iAssertThatInOpenAmlAlertsTabHasAtLeastOneRecordOnCustomerPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
+    }
+
     @When("^I select alert and choose icon Assign To Me \\(Mass Action\\) on Customers Page$")
     public void iSelectAlertAndChooseIconAssignToMeMassActionOnCustomersPage() {
         customersPage = CustomersPage.initCustomersPage();

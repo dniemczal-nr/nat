@@ -4,13 +4,18 @@ import com.google.common.base.Splitter;
 import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.pages.menuItems.watchlistManager.Lists.ListsPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
+import com.netreveal.pages.menuItems.watchlistManager.processing.BatchProcessingFirstPage;
+import com.netreveal.pages.menuItems.watchlistManager.processing.BatchProcessingSecondPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.util.Config;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
+import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -19,6 +24,8 @@ public class WatchlistManagerStepDefs {
 
     private AdHocLookupPage adHocLookupPage;
     private ModelRepositoryPage modelRepositoryPage;
+    private BatchProcessingFirstPage batchProcessingFirstPage;
+    private BatchProcessingSecondPage batchProcessingSecondPage;
 
     private ListsPage listsPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -79,6 +86,20 @@ public class WatchlistManagerStepDefs {
         modelRepositoryPage.fillProcessingGroupDescriptionTextField("Processing group for 2nd node (created by "
                 + testText + ")");
         modelRepositoryPage.clickSaveButtonInCreationPopup();
+    }
+
+    @When("^I attach batchwatch file with name \"(.*)\" on Batch Processing First Page$")
+    public void iAttachBatchwatchFileWithNameOnBatchProcessingFirstPage(String fileName) throws IOException {
+        batchProcessingFirstPage = BatchProcessingFirstPage.initBatchProcessingFirstPage();
+        batchProcessingFirstPage.addFileForBatchProcessing(fileName);
+    }
+
+    @Then("^I assert that batchwatch data is loaded correctly using datatable on Batch Processing Second Page$")
+    public void iAssertThatBatchwatchDataIsLoadedCorrectlyUsingDatatableOnBatchProcessingSecondPage(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        batchProcessingSecondPage = BatchProcessingSecondPage.initBatchProcessingSecondPage();
+        batchProcessingSecondPage.presentValuesOfBatchProcessing(list);
     }
 
     @Then("I publish first Processing Group choosing remembered model on Model Repository Page")
