@@ -726,6 +726,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//tr[contains(@id, 'Resultsrow0')]//a")
     private WebElement firstUserFromList;
 
+    //Added for demo
+    @FindBy(xpath = "//tr[contains(@id, 'Resultsrow2')]//a")
+    private WebElement thirdUserFromList;
+
     @FindBy(xpath = "//span[contains(text(), 'System User')]")
     private WebElement systemUser;
 
@@ -798,6 +802,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(@id,'udit')]")
     private WebElement auditButton;
+
+    @FindBy(xpath = "//a[@id='AML__uAssingAlert(Triage)']")
+    private WebElement assignLink;
 
     @FindBy(xpath = "//td[contains(@class,'ACTION_RESOURCE_KEY')][1]")
     private WebElement auditAction;
@@ -2755,6 +2762,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
 
+    public void clickOnAssignLink() {
+        waits.waitForElementToBeClickableAndClick(assignLink);
+    }
+
     public boolean goToNextPageIfExists() {
         boolean disableNextPageButtonNotExists = !utils.isElementPresent(disabledNextPageButton);
         if (disableNextPageButtonNotExists) {
@@ -3004,7 +3015,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         groupDropdown.selectByVisibleText(group);
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
         waits.waitForProcessingToFinish(processingTable);
-        waits.waitForElementToBeClickableAndClick(firstUserFromList);
+        waits.waitForElementToBeClickableAndClick(thirdUserFromList);
     }
 
     public void leaveAndSaveComment() {

@@ -2497,6 +2497,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I enter value: \"([^\"]*)\" to alert text field with ValueName: \"([^\"]*)\"$")
+    public void iEnterValueToalertTextFieldWithValueName(String value, String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+        driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
+    }
+
+
     @When("I click on supplementary attributes : \"(.*)\"$")
     public void iClickOnSupplementaryAttributes(String title) {
         By elementXpath = By.xpath("(//table[contains(@class,'" + title + "')]//a)[3]");
