@@ -18,11 +18,10 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     Given I open NetReveal Environment
 
   Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts, send to final status and send 2nd Response message
-    When I clear the message queue "<2nd Response Queue>"
-    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
 
-    When I clear the message queue "<2nd Response Queue>"
+    And I clear the message queue "<2nd Response Queue>"
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
