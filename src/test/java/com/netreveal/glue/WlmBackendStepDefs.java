@@ -1,11 +1,16 @@
 package com.netreveal.glue;
 
-import com.netreveal.support.*;
-import io.cucumber.java.en.*;
+import com.netreveal.support.CommonDataHolder;
+import com.netreveal.support.Waits;
+import com.netreveal.support.WlmBackendSupport;
+import com.util.Constants;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.junit.jupiter.api.Assertions;
 
-import java.util.*;
+import java.util.List;
 
-import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public final class WlmBackendStepDefs {
     private final CommonDataHolder commonDataHolder = CommonDataHolder.getInstance();
@@ -32,6 +37,35 @@ public final class WlmBackendStepDefs {
         WlmBackendSupport wlmBackendSupport = new WlmBackendSupport(listName);
         wlmBackendSupport.iterateCheckingToCheckImportResults(waitFor);
         wlmBackendSupport.assertInternalListImportWasFine();
+    }
+
+    @When("I check the number of successful batches and store it")
+    public void iCheckTheNumberOfSuccessfulBatchesAndStoreIt() {
+        WlmBackendSupport wlmBackendSupport = new WlmBackendSupport();
+        int numberOfSuccessfulBatches = wlmBackendSupport.getNumberOfSuccessfulBatches();
+        commonDataHolder.setNumberOfSuccessfulBatches(numberOfSuccessfulBatches);
+    }
+
+    @When("^I wait for the number of successful batches to increase by at least \"(.*)\"$")
+    public void iWaitForTheNumberOfSuccessfulBatchesToIncreaseByAtLeast(String numberOfBatches) throws InterruptedException {
+        int timeoutSeconds = Constants.BATCHWATCH_TIMEOUT_SECONDS;
+        int numberOfBatchesExpectedInt =
+                CommonDataHolder.getInstance().getNumberOfSuccessfulBatches() + Integer.parseInt(numberOfBatches);
+        WlmBackendSupport wlmBackendSupport = new WlmBackendSupport();
+        long endTime = System.currentTimeMillis() + timeoutSeconds * 1000;
+        boolean increased = false;
+        Waits waits = new Waits();
+        while (System.currentTimeMillis() < endTime) {
+            if (wlmBackendSupport.getNumberOfSuccessfulBatches() >= numberOfBatchesExpectedInt) {
+                increased = true;
+                break;
+            }
+            waits.waitForSeconds("1");
+        }
+        Assertions.assertTrue(increased, String.format(
+                "The number of successful batches has not increased by at least %s within %d seconds.",
+                numberOfBatches, timeoutSeconds
+        ));
     }
 
     @When("I fetch the number of reasons for customers and reason groups and check they have at least one")

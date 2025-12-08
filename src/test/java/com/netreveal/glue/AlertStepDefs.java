@@ -396,13 +396,21 @@ public class AlertStepDefs {
     @When("^I fill the comment, reason and hit save on \"(.*)\" and Comment screen$")
     public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen(String reason) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
-        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
+        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflowAndStayOnThisAlert();
     }
 
     @When("^I fill the comment, reason and hit save on Reason and Comment screen not providing reason$")
     public void iFillTheCommentReasonAndHitSaveReasonAndCommentScreenNotProvidingReason() {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
-        reasonAndCommentPage.writeComment().submitWorkflow();
+        reasonAndCommentPage.writeComment().submitWorkflowAndStayOnThisAlert();
+    }
+    
+    @When("I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen")
+    public void iFillTheCommentReasonSaveNotProvidingReasonOrChoosingRadioOnReasonAndCommentScreen() {
+        ReasonAndCommentPage
+                .initAlertDetailsManualPage()
+                .writeComment()
+                .submitWorkflowAndStayOnThisAlert();
     }
     
     @When("^I fill the comment, reason and go to next alert from Reason and Comment screen$")
@@ -426,7 +434,7 @@ public class AlertStepDefs {
     public void iFillTheCommentReasonFlagAndHitSaveOnReasonAndCommentScreen(String flag, String reason) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
         reasonAndCommentPage.selectFlag(flag);
-        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
+        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflowAndStayOnThisAlert();
     }
     
     @When("^I fill the comment, reason, flag \"(.*)\" and hit save on \"(.*)\" and Comment screen, hitting get next alert$")
@@ -445,7 +453,7 @@ public class AlertStepDefs {
     public void iFillTheCommentReasonAndHitSaveOnAndCommentScreenStayingOnTheAlert(String reason) {
         AlertDetailsManualPage.initAlertDetailsManualPage();
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
-        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
+        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflowAndStayOnThisAlert();
     }
 
     @When("I search for the first remembered alert on All alerts screen and open it")
@@ -490,7 +498,7 @@ public class AlertStepDefs {
         var commonDataHolder = CommonDataHolder.getInstance();
         var page = AlertDetailsManualPage.initAlertDetailsManualPage();
         page.clickOnAlertManagementTabPage();
-        commonDataHolder.setFirstAlertId(page.getAlertIdFromAlertManagement());
+        commonDataHolder.setCurrentAlertId(page.getAlertIdFromAlertManagement());
     }
     
     @Then("I assert that the alert changed")

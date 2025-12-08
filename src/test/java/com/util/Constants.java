@@ -4,6 +4,7 @@ public class Constants {
 
     public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
+    public static final int BATCHWATCH_TIMEOUT_SECONDS = 1200;
     public static final String appPortKey = "application.port";
     public static final String appTestEnvironmentKey = "application.environment";
     public static final String sAppHostname = "ui-lb.qa3.ispfb.fs.caws.local";
@@ -72,12 +73,15 @@ public class Constants {
     public static final String sQManager = "qManager";
     public static final String sCustomerInputQueueName = "customerInputQueueName";
     public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
+    public static final String sWlmImiCibInputIsoQueueName = "wlmImiCibInputIsoQueueName";
+    public static final String sWlmImiCibOutputOneIsoQueueName = "wlmImiCibOutputOneIsoQueueName";
+    public static final String sWlmImiCibOutputTwoIsoQueueName = "wlmImiCibOutputTwoIsoQueueName";
     public static final String sWlmHoInputQueueName = "wlmHoInputQueueName";
     public static final String sWlmImiCibOutputOneQueueName = "wlmImiCibOutputOneQueueName";
     public static final String sWlmHoOutputOneQueueName = "wlmHoOutputOneQueueName";
     public static final String sWlmImiCibOutputTwoQueueName = "wlmImiCibOutputTwoQueueName";
     public static final String sCusSloOneQueueName = "cusSloOneQueueName";
-    public static final String sCustomerTemplateBatch = "20220701000000|NAT_W_sanity_001|0306900000|NAT_W_sanity_001||||||JOINT STOCK COMPANY ALFA-BANK||||||||||||||||FR|FR|FR||||||||||||C|ACTIVE||||||||||||||||||||||||123456789||||||||||||||||||||||||||||||||||||||||||||||BdT||||||||||||||||||||||||Y|Y||||||\n";
+    public static final String sCustomerTemplateBatch = "20220701000000|NAT_W_sanity_001|0306900000|NAT_W_sanity_001||||||JOINT STOCK COMPANY ALFA-BANK||||||||||||||||FR|FR|FR||||||||||||C|ACTIVE||||||||||||||||||||||||123456789||||||||||||||||||||||||||||||||||||||||||||||BdT||||||||||||||||||||||||Y|Y||||||||||||\n";
     public static final String sAccountTemplateBatch = "_ACC|_ACC|_ACC||ACTIVE|D|EUR|20200531||1666.65||||000003|EMPLOYEE_ID||||||||||||||||||||||||||||||||||||||||||||||||||||||||||20200830||\n";
     public static final String sCusRomOneQueueName = "cusRomOneQueueName";
     public static final String sMqUserId = "mqUserId";
@@ -85,5 +89,16 @@ public class Constants {
     public static final String sMqPort = "mqPort";
     public static final String sAppTestEnvironment = "application.environment";
     public static final String sApplicationHostName = "application.hostname";
-    public static final int DEFAULT_WAIT_INTERVAL_IN_SECONDS = 30;
+    public static final int DEFAULT_WAIT_INTERVAL_IN_SECONDS = 6;
+    public static String sMxMessageEnvelope = """
+            <Message> 
+                <Id>idplaceholder</Id> 
+                <Type>SWIFT-MX</Type> 
+                <Sequence>WLMAGS_GenericTransaction_RT_JMS</Sequence> 
+            <Data><![CDATA[ 
+            QWERTY 
+            ]]>   
+            </Data> 
+            </Message> 
+            """;
 }

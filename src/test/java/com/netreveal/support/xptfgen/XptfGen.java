@@ -1,6 +1,7 @@
 package com.netreveal.support.xptfgen;
 
 import com.netreveal.support.FileReaderSupport;
+import com.netreveal.support.FileWriterSupport;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -11,8 +12,6 @@ import javax.xml.transform.Transformer;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -20,7 +19,7 @@ import java.util.HashMap;
 import java.util.Optional;
 
 public class XptfGen {
-    public String generateFromFiles(String xpathSpecFile, String envelopeTemplateFile, String outputFile) {
+    public void generateFromFiles(String xpathSpecFile, String envelopeTemplateFile, String outputFile) {
         String data = FileReaderSupport.read(xpathSpecFile);
         XpathIterator xpathIterator = new XpathIterator(data);
         xpathIterator.generateXml();
@@ -28,13 +27,8 @@ public class XptfGen {
         String envelope = FileReaderSupport.read(envelopeTemplateFile);
         assert xml != null : "xml is null";
         String result = envelope.replace("<foo></foo>", xml);
-        try (FileWriter fileWriter = new FileWriter(outputFile)) {
-            fileWriter.write(result);
-            return result;
-        } catch (IOException e) {
-            e.printStackTrace();
-            return null;
-        } 
+        result = result.replace("<?xml version=\"1.0\" encoding=\"UTF-8\"?>", "");
+        FileWriterSupport.write(outputFile, result);
     }
 
     private static class XpathIterator {

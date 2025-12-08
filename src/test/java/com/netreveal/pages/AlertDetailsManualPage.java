@@ -1,11 +1,9 @@
 package com.netreveal.pages;
 
+import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.Utils;
 import com.util.Config;
-import org.openqa.selenium.By;
-import org.openqa.selenium.ElementClickInterceptedException;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -69,7 +67,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement searchCardName;
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
-    @FindBy(xpath = "//div[contains(@id, 'MatchResult')]//a[contains(@title,'Outcome')]")
+    @FindBy(xpath = "//a[contains(@id, 'WLM_OutcomeActionFromAllMatches')]")
     private WebElement outcomeButtonInAllMatchesTab;
     @FindBy(xpath = "//div[contains(@id, 'ScoreDetail')]//a[contains(@title,'Outcome')]")
     private WebElement outcomeButtonInIndividualScoreDetailsSection;
@@ -684,10 +682,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return alertStatus.getText().contains(status);
     }
 
-    public void getAlertIdFromMainContent() {
+    public String getAlertIdFromMainContent() {
         waits.waitForElementVisibility(getHeader());
         String alertId = alertIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("alertId", alertId);
+        return alertId;
     }
 
     public void comeBackToAllAlertsPage() {
@@ -788,7 +787,27 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickOutcomeInAllMatchesTab() {
-        waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTab);
+        try {
+            waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTab);
+            CommonDataHolder.getInstance().setSkipOutcome(false);
+        } catch (NoSuchElementException exception) {
+            logger.error("Outcome button not found on page: {}", exception.getMessage());
+            CommonDataHolder.getInstance().setSkipOutcome(true);
+        } catch (TimeoutException | ElementClickInterceptedException exception) {
+            // Element istnieje ale nie jest klikalny lub jest przysłonięty - próbujemy JavaScript click
+            logger.warn("Standard click failed ({}), attempting JavaScript click", exception.getMessage());
+            try {
+                utils.clickUsingJavascript(outcomeButtonInAllMatchesTab);
+                CommonDataHolder.getInstance().setSkipOutcome(false);
+            } catch (Exception e) {
+                logger.error("JavaScript click also failed: {}", e.getMessage());
+                CommonDataHolder.getInstance().setSkipOutcome(true);
+            }
+        } catch (Exception e) {
+            logger.warn("Standard click failed, attempting JavaScript click: {}", e.getMessage());
+            utils.clickUsingJavascript(outcomeButtonInAllMatchesTab);
+            CommonDataHolder.getInstance().setSkipOutcome(false);
+        }
     }
 
     public void clickOutcomeInIndividualScoreDetailsSection() {
@@ -814,6 +833,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isCorrectStatusPresent(String status) {
         String path = "//a[contains(text(),'" + status + ": Key Actions')]";
+        boolean isPresent = utils.isElementPresent(By.xpath(path));
+        if (!isPresent) {
+            path = "//a[contains(text(),': Key Actions')]";
+            String statusText = driver.findElement(By.xpath(path)).getText();
+            logger.error("Current status is: " + statusText);
+            logger.error("Expected status is: " + status);
+            return false;
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 

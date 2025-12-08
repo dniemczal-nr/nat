@@ -3,46 +3,37 @@ package com.netreveal.pages.menuItems.myWork.myCases;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.CreateCase;
 import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
+    @FindBy(xpath = "//input[contains(@id,'NameCreateCase')]")
+    private WebElement name;
+    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateCase')]")
+    private WebElement description;
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
+    private WebElement domainType;
+    @FindBy(xpath = "//select[contains(@name,'CASE_RISK')]")
+    private WebElement riskDropdown;
+    @FindBy(xpath = "//select[contains(@id,'ORGANIZATION_UNIT')]")
+    private WebElement orgUnit;
+    @FindBy(xpath = "//select[contains(@id,'CASE_RISK')]")
+    private WebElement risk;
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButton;
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
+    @FindBy(xpath = "//input[contains(@id,'DueDate')]")
+    private WebElement dueDate;
+    @FindBy(xpath = "//div[contains(@id,'datepicker')]//button[contains(text(),'Today')]")
+    private WebElement todayButton;
+    @FindBy(xpath = "(//td[contains(@class, 'datepicker-today')])[1]")
+    private WebElement todayHighlightedCalendarDayButton;
+
     public static CreateCasePage initCreateCasePage() {
         return new CreateCasePage().get();
     }
-
-    @FindBy(xpath = "//input[contains(@id,'NameCreateCase')]")
-    private WebElement name;
-
-    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateCase')]")
-    private WebElement description;
-
-    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
-    private WebElement domainType;
-
-    @FindBy(xpath = "//select[contains(@name,'CASE_RISK')]")
-    private WebElement riskDropdown;
-
-    @FindBy(xpath = "//select[contains(@id,'ORGANIZATION_UNIT')]")
-    private WebElement orgUnit;
-
-    @FindBy(xpath = "//select[contains(@id,'CASE_RISK')]")
-    private WebElement risk;
-
-    @FindBy(xpath = "//span[contains(@id,'Continue')]")
-    private WebElement continueButton;
-
-    @FindBy(xpath = "//span[contains(@id,'Save')]")
-    private WebElement saveButton;
-
-    @FindBy(xpath = "//input[contains(@id,'DueDate')]")
-    private WebElement dueDate;
-
-    @FindBy(xpath = "//div[contains(@id,'datepicker')]//button[contains(text(),'Today')]")
-    private WebElement todayButton;
-
-    @FindBy(xpath = "(//td[contains(@class, 'datepicker-today')])[1]")
-    private WebElement todayHighlightedCalendarDayButton;
 
     public void fillCreateCaseFieldsAml(CreateCase createCase) {
         waits.waitForElementVisibility(name);
@@ -79,12 +70,12 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
             try {
                 waits.waitForElementToBeClickableAndClick(todayHighlightedCalendarDayButton);
                 i = 5;
-            } catch (ElementClickInterceptedException e) {
+                waits.waitForElementInvisibility(todayHighlightedCalendarDayButton);
+                waits.waitForElementToBeClickableAndClick(saveButton);
+            } catch (TimeoutException | ElementClickInterceptedException e) {
                 i++;
             }
         }
-        waits.waitForElementInvisibility(todayHighlightedCalendarDayButton);
-        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public void linkToNewCaseCreateWLM(CreateCase createCase) {

@@ -1,0 +1,11 @@
+<urn:EimHdr xmlns:urn="urn:norkom:xsd:EimHdr">
+  <urn:CustomeValues>
+    <urn:AssignedUnit>string</urn:AssignedUnit>
+    <!--Optional:-->
+    <urn:CutOff>string</urn:CutOff>
+  </urn:CustomeValues>
+  <urn:MessageValues>
+    <!--Optional:-->
+    <urn:Direction>string</urn:Direction>
+  </urn:MessageValues>
+</urn:EimHdr>

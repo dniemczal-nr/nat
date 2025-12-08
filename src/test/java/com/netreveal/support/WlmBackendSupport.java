@@ -94,4 +94,12 @@ public class WlmBackendSupport {
     public void verifyNumberOfReasonsForDetectionForCustomerGroup(List<List<String>> inputData) {
         verifyNumberOfReasonsForDetectionForCustomerGroup(inputData, true);
     }
+
+    public int getNumberOfSuccessfulBatches() {
+        String query = """
+                select count(1) as BATCHES from batch_info
+                where batch_state = '-5'
+                """;
+        return Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(query, "BATCHES"));
+    }
 }

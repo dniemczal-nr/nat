@@ -8,6 +8,7 @@ import com.netreveal.support.pages.User;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -71,18 +72,21 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         Alert phantomAlert = simpleSupport.getPhantomAlert();
 
         String withs = "";
-        withs = phantomAlert.getActionNotInAuditLog() != null ? new StringBuilder().append(withs).append(", ").append("alerts_with_action_in_audit_log as(\n").append("        select ah.alert_key from alert_header "
-                + "ah\n").append("        join workflow_action_log wal on wal").append(".entity_key = ah.alert_key\n").append("        join workflow_actions wa on wa.id = wal").append(".workflow_action_id\n").append("        where ww_domain_code = 'WLM_PEP'\n").append("        and wal.entity_name").append(" = 'WL Alert'\n").append("        and wa.name like '%ZIC%").append(phantomAlert.getActionNotInAuditLog()).append("%'\n").append("        )\n").toString() : withs;
+        withs = phantomAlert.getActionNotInAuditLog() != null ?
+                new StringBuilder().append(withs).append(", ").append("alerts_with_action_in_audit_log as(\n").append("        select ah.alert_key from alert_header "
+                                                                                                                      + "ah\n").append("        join workflow_action_log wal on wal").append(".entity_key = ah.alert_key\n").append("        join workflow_actions wa on wa.id = wal").append(".workflow_action_id\n").append("        where ww_domain_code = 'WLM_PEP'\n").append("        and wal.entity_name").append(" = 'WL Alert'\n").append("        and wa.name like '%ZIC%").append(phantomAlert.getActionNotInAuditLog()).append("%'\n").append("        )\n").toString() : withs;
 
         String joins = "";
         joins = phantomAlert.getActionInAuditLog() != null ? joins + "join workflow_action_log wal on wal.entity_key "
-                + "= ah.alert_key\n" + "join workflow_actions wa on wa.id = wal.workflow_action_id\n" : joins;
+                                                             + "= ah.alert_key\n" + "join workflow_actions wa on wa" +
+                                                             ".id = wal.workflow_action_id\n" : joins;
 
         String conditions = "";
         if (phantomAlert.getAlertId() != null) {
             conditions = conditions + " and alert_identifier = '" + phantomAlert.getAlertId() + "'\n";
         }
-        conditions = phantomAlert.getStatus() != null ? new StringBuilder().append(conditions).append(" and ws.name =").append(" '").append(phantomAlert.getStatus()).append("'\n").toString() : conditions;
+        conditions = phantomAlert.getStatus() != null ? new StringBuilder().append(conditions).append(" and ws.name " +
+                                                                                                      "=").append(" '").append(phantomAlert.getStatus()).append("'\n").toString() : conditions;
         if (phantomAlert.getNumberOfMatches() != null) {
             conditions = conditions + " and wl_counts = " + phantomAlert.getNumberOfMatches() + "\n";
         }
@@ -95,7 +99,11 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
 
 
         String query = "with mrcte as(\n" + "select * from (\n" + "select count(distinct ar.REASON_RAISED_ON_REF_ID) "
-                + "as wl_counts\n" + ",ar.ALERT_KEY\n" + "from alert_reasons ar\n" + "group by ar.alert_key)arcte\n" + "where arcte.wl_counts > 0\n" + ")\n" + withs + "select " + "mrcte.*\n" + ",ah.alert_identifier\n" + ",ws.name as alert_status\n" + "from mrcte\n" + "join alert_header ah on mrcte.alert_key = ah" + ".alert_key\n" + "join workflow_statuses ws on ws.id = ah.ww_status_id\n" + joins + "where " + "ww_domain_code = 'WLM_PEP'\n" + conditions + "limit 1\n";
+                       + "as wl_counts\n" + ",ar.ALERT_KEY\n" + "from alert_reasons ar\n" + "group by ar.alert_key)" +
+                       "arcte\n" + "where arcte.wl_counts > 0\n" + ")\n" + withs + "select " + "mrcte.*\n" + ",ah" +
+                       ".alert_identifier\n" + ",ws.name as alert_status\n" + "from mrcte\n" + "join alert_header ah " +
+                       "on mrcte.alert_key = ah" + ".alert_key\n" + "join workflow_statuses ws on ws.id = ah" +
+                       ".ww_status_id\n" + joins + "where " + "ww_domain_code = 'WLM_PEP'\n" + conditions + "limit 1\n";
         netRevealDatabase.loadQueryResultSet(query);
 
         ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet("wl_counts");
@@ -106,7 +114,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             alertList.add(new Alert(alertIdList.get(i), statusesList.get(i), numberOfMatchesList.get(i)));
         }
 
-        String alertId = alertList.size() > 0 ? alertList.get(0).getAlertId() : "ALERT NOT FOUND";
+        String alertId = !alertList.isEmpty() ? alertList.get(0).getAlertId() : "ALERT NOT FOUND";
         logger.info("--- ALERT ID THAT WAS FOUND: " + alertId + " ----");
         scenarioDataContainer.putValue("alertId", alertId);
     }
@@ -179,8 +187,65 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public String executeSelectStatementAndGetSpecificColumn(String query, String col) {
-        netRevealDatabase.loadQueryResultSet(query);
-        return netRevealDatabase.getSingleColumnValuesFromResultSet(col).get(0);
+        String result = "0";
+        ResultSet rs = null;
+        Statement stmt = null;
+
+        try {
+            netRevealDatabase.setConnection();
+            stmt = netRevealDatabase.getConnection().createStatement();
+            rs = stmt.executeQuery(query);
+
+            if (rs.next()) {
+                result = rs.getString(col);
+                if (result == null) {
+                    result = "0";
+                }
+            }
+        } catch (SQLException e) {
+            logger.error("Error executing query: {}", e.getMessage());
+        } finally {
+            try {
+                if (rs != null) {
+                    rs.close();
+                }
+                if (stmt != null) {
+                    stmt.close();
+                }
+                netRevealDatabase.closeConnection();
+            } catch (SQLException e) {
+                logger.error("Error closing database resources: {}", e.getMessage());
+            }
+        }
+
+        return result;
+    }
+
+    /**
+     * Checks the number of completed batches for Subjects Full Screening after the last WorldCheck import.
+     * Only counts batches that:
+     * - Were started today
+     * - Started after the last successful WorldCheck import
+     * - Have completed successfully (END_TIME is not null and BATCH_STATE = -5)
+     *
+     * @return number of completed batches
+     */
+    public int getCompletedFullScreeningBatches() {
+        String query = """
+                SELECT COUNT(1) as batch_count
+                FROM BATCH_INFO
+                WHERE BUSINESS_AREA_NAME = 'Subjects Full Screening'
+                AND TO_CHAR(START_TIME, 'YYYYMMDD') = TO_CHAR(CURRENT_DATE, 'YYYYMMDD')
+                AND START_TIME > (
+                    SELECT max(IMPORT_COMPLETED_TIMESTAMP)
+                    FROM LIST_DEFINITION
+                    WHERE LIST_DEFINITION_NAME = 'WORLDCHECK'
+                    AND IMPORT_STATE = -5
+                    AND IS_DELETED = 0)
+                AND END_TIME IS NOT NULL
+                AND BATCH_STATE = -5""";
+
+        return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, "batch_count"));
     }
 
     public void executeUpdateStatementAndCommit(String query) {
@@ -204,7 +269,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 where list_definition_name = '%s'
                 and import_state <> '-5'
                 """.formatted(listName);
-        boolean isImportedWithErrors = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryForError, "ERROR"));
+        boolean isImportedWithErrors = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryForError,
+                "ERROR"));
         logger.info("is imported with errors: " + isImportedWithErrors);
         return isImportedWithErrors;
     }
@@ -218,7 +284,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 and import_start_timestamp > current_timestamp - 0.15
                 and import_completed_timestamp > import_start_timestamp
                 """.formatted(listName);
-        boolean isImportedLately = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported, "IS_IMPORTED"));
+        boolean isImportedLately = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported,
+                "IS_IMPORTED"));
         logger.info("is imported lately: " + isImportedLately);
         return isImportedLately;
     }
@@ -267,5 +334,114 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             e.printStackTrace();
         }
         return orgunits;
+    }
+
+    public ArrayList<String> getAlertIdentifierForResponseTxnId(String transactionId) throws InterruptedException {
+        String query = """
+                select alert_identifier from alert_header
+                where alert_key in (
+                select alert_key from alert_reasons
+                where DATASOURCE_RECORD_ID in
+                (select at_id from transaction_worklist
+                where at_transaction_group_id = '%s'
+                ))
+                """.formatted(transactionId);
+        ArrayList<String> results = new ArrayList<>();
+
+        for (int i = 0; i < 50; i++) {
+            try {
+                netRevealDatabase.setConnection();
+                netRevealDatabase.loadQueryResultSet(query);
+                results = netRevealDatabase.getSingleColumnValuesFromResultSet("alert_identifier");
+                if (!results.isEmpty()) {
+                    return results;
+                }
+                waits.waitForSeconds("2");
+            } catch (Exception e) {
+                System.out.println("Exception: " + e);
+                waits.waitForSeconds("2");
+            } finally {
+                netRevealDatabase.closeConnection();
+            }
+        }
+        return results;
+    }
+
+    public ArrayList<String> getCheckListForAlertIdentifier(String alertIdentifier) {
+        String query = """
+                SELECT DISTINCT reason_group
+                FROM alert_reasons
+                WHERE alert_key IN (
+                    SELECT alert_key
+                    FROM alert_header
+                    WHERE alert_identifier = '%s'
+                )
+                """.formatted(alertIdentifier);
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("reason_group");
+    }
+
+    public boolean isMatchFoundForTransactionIdAndCheckName(String transactionId, String expectedMatch) {
+        if (transactionId == null || transactionId.isEmpty()) {
+            return false;
+        }
+        String query = """
+                SELECT count(1) FROM
+                alert_reasons
+                WHERE DATASOURCE_RECORD_ID
+                IN (SELECT at_id
+                FROM TRANSACTION_WORKLIST tw
+                WHERE
+                tw.AT_TRANSACTION_GROUP_ID ='%s')
+                AND reason_group = '%s'
+                """.formatted(transactionId, expectedMatch);
+        try {
+            netRevealDatabase.setConnection();
+            netRevealDatabase.loadQueryResultSet(query);
+            return Integer.parseInt(
+                    netRevealDatabase.getSingleColumnValuesFromResultSet("count(1)").get(0)) > 0;
+        } finally {
+            netRevealDatabase.closeConnection();
+        }
+    }
+
+    public void connectionResourcesAllocation() {
+        netRevealDatabase.setConnection();
+    }
+
+    public boolean isMatchFoundNoRsrcReallocation(String transactionId, String expectedMatch) {
+        if (transactionId == null || transactionId.isEmpty()) {
+            return false;
+        }
+        String query = """
+                SELECT count(1) FROM
+                alert_reasons
+                WHERE DATASOURCE_RECORD_ID
+                IN (SELECT at_id
+                FROM TRANSACTION_WORKLIST tw
+                WHERE
+                tw.AT_TRANSACTION_GROUP_ID ='%s')
+                AND reason_group = '%s'
+                """.formatted(transactionId, expectedMatch);
+        logger.debug(query);
+        return Integer.parseInt(netRevealDatabase.loadQueryAndGetColumn(query, "count(1)")) > 0;
+    }
+    
+    public boolean isMatchFoundNoRsrcReallocationId(String entityRefId, String expectedMatch) {
+        if (entityRefId == null || entityRefId.isEmpty()) {
+            return false;
+        }
+        String query = """
+                SELECT count(1) FROM
+                alert_reasons
+                WHERE reason_entity_ref_id = '%s'
+                AND reason_group = '%s'
+                """.formatted(entityRefId, expectedMatch);
+        logger.debug(query);
+        return Integer.parseInt(netRevealDatabase.loadQueryAndGetColumn(query, "count(1)")) > 0;
+    }
+
+    public void closeConnectionResources() {
+        netRevealDatabase.closeConnection();
     }
 }

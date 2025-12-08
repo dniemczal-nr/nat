@@ -26,6 +26,17 @@ public class WlmXmlHandler {
         this.name = "JOINT STOCK COMPANY ALFA-BANK";
     }
 
+    public String getTagValue(String tagName, String message) {
+        loadXml(message);
+        Element rootElement = this.xmlObject.getRoot();
+        NodeList nodeList = rootElement.getElementsByTagName(tagName);
+        if (nodeList.getLength() > 0) {
+            Element element = (Element) nodeList.item(0);
+            return element.getTextContent();
+        }
+        return null;
+    }
+
     public String xmlToString() {
         try {
             Document document = this.xmlObject.getRoot().getOwnerDocument();

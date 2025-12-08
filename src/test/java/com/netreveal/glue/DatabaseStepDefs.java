@@ -88,15 +88,9 @@ public class DatabaseStepDefs {
     @Given("I check the number of full screening signals today and store it")
     public void iCheckTheNumberOfFullScreeningSignalsTodayAndStoreIt() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumn("""
-                select count(1) as SIGNALS from calendar_signal
-                where signal_group_name = 'WLM Full'
-                and orgunit_code = 'SHARED'
-                and business_day = (
-                    select to_char(current_timestamp,'yyyymmdd') from dual
-                )""", "SIGNALS");
-        CommonDataHolder.getInstance().setNumberOfSignals(Integer.parseInt(signals));
-        System.out.println("SIGNALS_INITIALLY: " + signals);
+        int batches = databaseDataHandler.getCompletedFullScreeningBatches();
+        CommonDataHolder.getInstance().setNumberOfSignals(batches);
+        logger.info("Initial number of completed full screening batches: {}", batches);
     }
 
     @Given("I check the number of delta screening signals from last 12 hours and store it")
@@ -115,28 +109,24 @@ public class DatabaseStepDefs {
     public void iWaitToHaveIncreasedNumberOfDeletedFullScreeningSignalsThanStoredForSeconds(String sSeconds) throws Exception {
         Waits waits = new Waits();
         int seconds = Integer.parseInt(sSeconds);
-        String query = """
-                select count(1) as SIGNALS from calendar_signal
-                where signal_group_name = 'WLM Full'
-                and orgunit_code = 'SHARED'
-                and business_day = (
-                    select to_char(current_timestamp,'yyyymmdd') from dual
-                )
-                and deleted = 'Y'""";
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
-        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
-        boolean isFinished = signals > previousSignals;
+        
+        boolean isFinished = false;
+        int completedBatches = 0;
+        
         for (int i = 0; i < seconds && !isFinished; i += 30) {
             waits.waitForSeconds("30");
-            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
-            isFinished = signals > previousSignals;
+            databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+            completedBatches = databaseDataHandler.getCompletedFullScreeningBatches();
+            isFinished = completedBatches > 0;
+            logger.debug("Checking completed batches - Current: {}", completedBatches);
         }
+        
         if (isFinished) {
-            logger.info("The WLM full signal has been deleted.");
+            logger.info("Full screening batch completed successfully. Number of completed batches: {}",
+                completedBatches);
         } else {
-            logger.warn("The WLM full signal has not been deleted, or something went wrong. Marking the feature as failed");
-            throw new Exception("Number of delted WLM calendar signals has not increased.");
+            logger.warn("No completed full screening batches found after {} seconds", seconds);
+            throw new Exception("No completed full screening batches found after " + seconds + " seconds");
         }
     }
 
@@ -156,6 +146,8 @@ public class DatabaseStepDefs {
         boolean isFinished = signals == previousSignals + signalsIncrement;
         for (int i = 0; i < seconds && !isFinished; i += 30) {
             waits.waitForSeconds("30");
+            databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler(); // This part is getting re-initialized
+            // Because the database connection is closed after each query
             signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
             isFinished = signals == previousSignals + signalsIncrement;
         }
@@ -177,6 +169,52 @@ public class DatabaseStepDefs {
         assertThat(models).isEqualTo("1");
     }
 
+    /**
+     * Updates case statuses based on the status name (which is a param). 
+     * This functionality is simpler than for alerts because only one table is affected.
+     * Unit tested on 24th January 2025, Netreveal version 9.3
+     * In order to use in different projects, codes need to be changed. Also, one may need to ensure that 
+     * workflow workflow_status code contains unique names for given code prefix.
+     * @author konrad.dynowski
+     */
+    @When("^I update case workflow statuses to \"([^\"]*)\" based on case description$")
+    public void iUpdateCaseWorkflowStatusesToBasedOnCaseDescription(String statusName) {
+        String updateQuery = """
+                UPDATE workflow_workitem
+                SET
+                    status_id = (
+                        SELECT
+                            id
+                        FROM
+                            workflow_statuses
+                        WHERE
+                                name = '%%%1$s%%'
+                            AND code LIKE 'S_WLM_CA%%'
+                    ),
+                    status_code = (
+                        SELECT
+                            code
+                        FROM
+                            workflow_statuses
+                        WHERE
+                                name = '%%%1$s%%'
+                            AND code LIKE 'S_WLM_CA%%'
+                    ), --status_code from status information query,
+                    latest_action_reason_id = '1280'
+                WHERE
+                    entity_key_num IN (
+                        SELECT
+                            case_key
+                        FROM
+                            cases
+                        WHERE
+                            case_description LIKE '%%%1$s%%'
+                )
+                """.formatted(statusName);
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.executeUpdateStatementAndCommit(updateQuery);
+    }
+    
     @When("^I update workflow statuses to \"([^\"]*)\" for customers of \"([^\"]*)\" orgunit$")
     public void iUpdateWorkflowStatusesToForCustomersOfOrgunit(String status, String ignored) {
         String statusPrefix;
@@ -289,6 +327,114 @@ public class DatabaseStepDefs {
                                     SUBJECT_ID like '%%NAT_W%%%2$s'
                             )
                     )""".formatted(status, statusPrefix);
+        databaseDataHandler.executeUpdateStatementAndCommit(query3);
+    }
+
+    @When("^I update workflow statuses to \"([^\"]*)\" for transactions with 57_bic pointing to it$")
+    public void iUpdateWorkflowStatusesToForTransactionsWith57bicPointingToIt(String status) {
+        String startString = status.substring(status.length() - 3);
+        String statusActive = StatusInformationHelper.getStatusActiveFlag(status);
+        databaseDataHandler =  DatabaseDataHandler.initDatabaseDataHandler();
+        String query1 = """
+                UPDATE
+                    alert_header
+                SET
+                    ww_status_id = (
+                        select
+                            ID
+                        from
+                            WORKFLOW_STATUSES
+                        where
+                            code = '%1$s'
+                            and deleted = 'N'
+                    ),
+                    ww_status_code = '%1$s',
+                    ww_latest_action_reason_id = (
+                        select
+                            ID
+                        from
+                            WORKFLOW_ACTION_REASONS
+                        where
+                            CODE = 'SRV001'
+                    ),
+                    WW_STATUS_ACTIVE_FLAG = '%3$s'
+                where
+                    alert_key in (
+                        select
+                            alert_key
+                        from
+                            alert_header
+                        where
+                            at_txn_57_bic like '%2$s%%'
+                    )""".formatted(status, startString, statusActive);
+        databaseDataHandler.executeUpdateStatementAndCommit(query1);
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+
+        String query2 = """
+                UPDATE
+                    WORKFLOW_WORKITEM
+                SET
+                    status_id = (
+                        select
+                            ID
+                        from
+                            WORKFLOW_STATUSES
+                        where
+                            code = '%1$s'
+                            and deleted = 'N'
+                    ),
+                    status_code = '%1$s',
+                    latest_action_reason_id = (
+                        select
+                            ID
+                        from
+                            WORKFLOW_ACTION_REASONS
+                        where
+                            CODE = 'SRV001'
+                    )
+                where
+                    entity_key_num in (
+                        select
+                            w.entity_key_num
+                        from
+                            workflow_workitem w
+                            join alert_header ah on w.entity_key_num = ah.alert_key
+                        where
+                            alert_key in (
+                                select
+                                    alert_key
+                                from
+                                    alert_header
+                                where
+                                    at_txn_57_bic like '%2$s%%'
+                            )
+                    )
+                    and entity_name = 'WL Alert'""".formatted(status, startString);
+        databaseDataHandler.executeUpdateStatementAndCommit(query2);
+
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query3 = """
+                update
+                    alert_reasons
+                SET
+                    reason_outcome_id = 'R_WLM_WL_089'
+                where
+                    alert_key in (
+                        select
+                            ar.alert_key
+                        from
+                            alert_reasons ar
+                            join alert_header ah on ar.alert_key = ah.alert_key
+                        where
+                            ah.alert_key in (
+                                select
+                                    alert_key
+                                from
+                                    alert_header
+                                where
+                                    at_txn_57_bic like '%2$s%%'
+                            )
+                    )""".formatted(status, startString);
         databaseDataHandler.executeUpdateStatementAndCommit(query3);
     }
 

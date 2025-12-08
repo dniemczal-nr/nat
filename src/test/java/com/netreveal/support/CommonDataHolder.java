@@ -28,6 +28,10 @@ public class CommonDataHolder {
     private HashSet<Orgunit> orgunits;
     private HashMap<String, String> parsedFields;
     private String currentAlertId;
+    private String mxResponse;
+    private int setNumberOfSuccessfulBatches;
+    private boolean skipOutcome;
+    private HashMap<String, HashSet<String>> parsedFieldsAlert;
 
     private CommonDataHolder() {
         customerId = "";
@@ -39,6 +43,7 @@ public class CommonDataHolder {
     }
 
     public void setParsedFields(HashMap<String, String> parsedFields) {
+        logger.trace("Setting parsed fields to: %s".formatted(parsedFields));
         this.parsedFields = parsedFields;
     }
 
@@ -51,6 +56,7 @@ public class CommonDataHolder {
     }
 
     public String getMtMessage() {
+        logger.trace("Fetching mt message as: %s".formatted(mtMessage));
         return mtMessage;
     }
 
@@ -134,29 +140,29 @@ public class CommonDataHolder {
     }
 
     public void setNumberOfMatchingReasons(int numberOfMatchingReasons) {
-        logger.info("""
+        logger.trace("""
                 Number of reasons related to this customer for specified check found: %d
                 """.formatted(numberOfMatchingReasons));
         this.numberOfMatchingReasons = numberOfMatchingReasons;
     }
 
     public void setSecondAlertId(String secondAlertId) {
-        logger.info("Setting second alert id to: %s".formatted(secondAlertId));
+        logger.trace("Setting second alert id to: %s".formatted(secondAlertId));
         this.secondAlertId = secondAlertId;
     }
 
     public void setFirstAlertId(String firstAlertId) {
-        logger.info("Setting first alert id to: %s".formatted(firstAlertId));
+        logger.trace("Setting first alert id to: %s".formatted(firstAlertId));
         this.firstAlertId = firstAlertId;
     }
 
     public String getSecondAlertId() {
-        logger.info("Fetching second alert id as: %s".formatted(secondAlertId));
+        logger.trace("Fetching second alert id as: %s".formatted(secondAlertId));
         return secondAlertId;
     }
 
     public String getFirstAlertId() {
-        logger.info("Fetching first alert id as: %s".formatted(firstAlertId));
+        logger.trace("Fetching first alert id as: %s".formatted(firstAlertId));
         return firstAlertId;
     }
 
@@ -169,32 +175,32 @@ public class CommonDataHolder {
     }
 
     public String getAssignedToUser() {
-        logger.info("Fetching alert assignee to: %s".formatted(firstAlertId));
+        logger.trace("Fetching alert assignee to: %s".formatted(firstAlertId));
         return assignedToUser;
     }
 
     public String getAssignedByUser() {
-        logger.info("Fetching alert assigner as: %s".formatted(firstAlertId));
+        logger.trace("Fetching alert assigner as: %s".formatted(firstAlertId));
         return assignedByUser;
     }
 
     public void setAlertStatus(String alertStatus) {
-        logger.info("Setting alert status to: %s".formatted(firstAlertId));
+        logger.trace("Setting alert status to: %s".formatted(firstAlertId));
         this.alertStatus = alertStatus;
     }
 
     public String getAlertStatus() {
-        logger.info("Fetching alert status: %s".formatted(alertStatus));
+        logger.trace("Fetching alert status: %s".formatted(alertStatus));
         return alertStatus;
     }
 
     public void setSecondAlertAssignee(String text) {
-        logger.info("Setting second alert assignee to: %s".formatted(firstAlertId));
+        logger.trace("Setting second alert assignee to: %s".formatted(firstAlertId));
         this.secondAlertAssignee = text;
     }
 
     public String getSecondAlertAssignee() {
-        logger.info("Fetching second alert assignee to: %s".formatted(firstAlertId));
+        logger.trace("Fetching second alert assignee to: %s".formatted(firstAlertId));
         return secondAlertAssignee;
     }
 
@@ -211,6 +217,40 @@ public class CommonDataHolder {
     }
 
     public String getCurrentAlertId() {
+        logger.info("Fetching current alert id as: %s".formatted(currentAlertId));
         return currentAlertId;
+    }
+
+    public void setMxResponse(String msgContaining) {
+        logger.info("Setting mx response to: %s".formatted(msgContaining));
+        this.mxResponse = msgContaining;
+    }
+
+    public String getMxResponse() {
+        return mxResponse;
+    }
+
+    public void setNumberOfSuccessfulBatches(int numberOfSuccessfulBatches) {
+        this.setNumberOfSuccessfulBatches = numberOfSuccessfulBatches;
+    }
+
+    public int getNumberOfSuccessfulBatches() {
+        return setNumberOfSuccessfulBatches;
+    }
+
+    public void setSkipOutcome(boolean skipOutcome) {
+        this.skipOutcome = skipOutcome;
+    }
+
+    public boolean isSkipOutcome() {
+        return skipOutcome;
+    }
+
+    public void setParsedFieldsAlert(HashMap<String, HashSet<String>> parsedFieldsAlert) {
+        this.parsedFieldsAlert = parsedFieldsAlert;
+    }
+
+    public HashMap<String, HashSet<String>> getParsedFieldsAlert() {
+        return parsedFieldsAlert;
     }
 }

@@ -34,8 +34,9 @@ public class SendTestMessageWlmPage extends CommonNetRevealPage<SendTestMessageW
     }
 
     public void clickSubmitButton() {
-        waits.waitForElementToBeClickable(submitButton);
-        submitButton.click();
+        // waits.waitForElementToBeClickable(submitButton);
+        utils.clickUsingJavascript(submitButton);
+        // submitButton.click();
     }
 
     public void readAndRememberAllParsedFields() {
@@ -52,5 +53,21 @@ public class SendTestMessageWlmPage extends CommonNetRevealPage<SendTestMessageW
             }
         }
         CommonDataHolder.getInstance().setParsedFields(parsedFields);
+    }
+
+    public void readAndPrintAllParsedFields() {
+        HashMap<String, String> parsedFields = new HashMap<>();
+        List<WebElement> rows = parsedFieldsTable.findElements(By.xpath(".//tr"));
+        for (WebElement row : rows) {
+            List<WebElement> cells = row.findElements(By.xpath(".//td"));
+            String key = cells.get(0).getText();
+            String value = cells.get(1).getText();
+            if (parsedFields.containsKey(key)) {
+                parsedFields.put(key, parsedFields.get(key) + value);
+            } else {
+                parsedFields.put(key, value);
+            }
+        }
+        System.out.println(parsedFields);
     }
 }

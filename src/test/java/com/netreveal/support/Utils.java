@@ -7,8 +7,8 @@ import com.ibm.msg.client.wmq.WMQConstants;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
 import org.apache.commons.io.FileUtils;
-import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebElement;
@@ -21,14 +21,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
-import java.nio.file.Path;
-import java.sql.Timestamp;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.util.*;
-import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -40,6 +32,14 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.io.*;
+import java.nio.file.Path;
+import java.sql.Timestamp;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static java.lang.Thread.sleep;
 
@@ -100,10 +100,31 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void clickElement(WebElement element) {
+        try {
+            waits.waitForElementToBeClickableAndClick(element);
+        } catch (ElementClickInterceptedException e) {
+            logger.info("ElementClickInterceptedException caught. Trying to click with JS.");
+            clickUsingJavascript(element);
+        }
+    }
+
     public void putTextIntoField(WebElement element, String text) {
-        waits.waitForElementVisibility(element);
-        element.clear();
-        element.sendKeys(text);
+        // waits.waitForElementVisibility(element);
+        // element.sendKeys(text);
+        try {
+            waits.waitForSeconds("3");
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        if (!element.getText().contains(text)) {
+            putTextIntoFieldUsingJavascript(element, text);
+        }
+    }
+    
+    private void putTextIntoFieldUsingJavascript(WebElement element, String text) {
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].value= arguments[1];", element, text);
     }
 
     public String getCurrentDateFormatted(String pattern) {
@@ -543,6 +564,15 @@ public class Utils extends BasePage<Utils> {
     public void clickUsingJavascript(WebElement element) {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", element);
+    }
+
+    public String getTextUsingJavascript(String xpath) {
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        return (String) executor.executeScript(
+                "var xpath = arguments[0];" +
+                "var result = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);" +
+                "return result.singleNodeValue ? result.singleNodeValue.textContent : null;",
+                xpath);
     }
 
     private List<Integer> splitDate(String date) {

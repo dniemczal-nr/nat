@@ -187,8 +187,8 @@ public class TestFilesStepDefs {
 
     @When("I get & store {string} column value from a test file {string} from row {int} with EntityType {}")
     public void iGetAndStoreColumnValueFromATestFileFromRowWithEntityType(String columnName) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(
-                utils.getVariable("newTestFileName")));
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(utils.getVariable(
+                "newTestFileName")));
     }
 
     @When("I get & store {string} column value from row {int} from new created test file with EntityType {}")
@@ -316,10 +316,8 @@ public class TestFilesStepDefs {
         testDataHandler.createNewFile(".", filename, "\n");
     }
 
-    @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put "
-            + "it into the file$")
-    public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String orgunit,
-                                                                              String edit) {
+    @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put it into the file$")
+    public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String orgunit, String edit) {
         CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(Config.getCustomersTemplateBatch());
         batchGenerator.generateRowFromTemplate(edit);
         batchGenerator.randomizeIds(prefix);
@@ -342,6 +340,11 @@ public class TestFilesStepDefs {
 
     @When("^I copy file \"([^\"]*)\" into remote directory \"([^\"]*)\"$")
     public void iCopyFileIntoRemoteDirectory(String inputFile, String outputPath) {
+        LogManager.getLogger().info("Copying file: '%s' into remote directory: '%s'".formatted(inputFile, outputPath));
+        if (inputFile.contains("definition.properties")) {
+            LogManager.getLogger().info("Creating backup of definition.properties file before copying the new one.");
+            remoteServerConnection.createBackupFileInRemoteDirectory(outputPath + "/definition.properties");
+        }
         remoteServerConnection.putFileInRemoteDirectory(inputFile, outputPath);
     }
 
@@ -387,5 +390,12 @@ public class TestFilesStepDefs {
                     received: %s
                     """.formatted(filename, Arrays.toString(alertAttributes)));
         }
+    }
+
+    @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with into \"([^\"]*)\" directory$")
+    public void iInsertFileFromWithIntoDirectory(String filename, String filepath, String path) {
+        String outputPath = filepath + filename;
+        testDataHandler.copyExplicitFile(filepath + filename, outputPath);
+        remoteServerConnection.putFileInRemoteDirectory(outputPath, path);
     }
 }

@@ -230,4 +230,38 @@ public class RemoteServerConnection {
             return null;
         }
     }
+
+    public void createBackupFileInRemoteDirectory(String outputPath) {
+        try {
+            int lastSlash = outputPath.lastIndexOf('/');
+            String remoteDir = outputPath.substring(0, lastSlash);
+            String fileName = outputPath.substring(lastSlash + 1);
+    
+            String backupFileName = fileName + ".bak";
+            String backupPath = remoteDir + "/" + backupFileName;
+    
+            logger.info("Tworzenie kopii zapasowej pliku: {} w katalogu: {}", fileName, remoteDir);
+    
+            sftpChannel.cd(remoteDir);
+            logger.info("Zmieniono katalog na: {}", remoteDir);
+    
+            logger.info("Pobieranie pliku zdalnego: {}", fileName);
+            File tempFile = File.createTempFile("remote_backup_", null);
+            try (InputStream inputStream = sftpChannel.get(fileName)) {
+                FileUtils.copyInputStreamToFile(inputStream, tempFile);
+                logger.info("Plik pobrany do pliku tymczasowego: {}", tempFile.getAbsolutePath());
+            }
+    
+            logger.info("Przesyłanie pliku tymczasowego jako kopii: {}", backupFileName);
+            sftpChannel.put(tempFile.getAbsolutePath(), backupFileName);
+            logger.info("Przesyłanie zakończone.");
+    
+            logger.info("Kopia zapasowa utworzona: {}", backupPath);
+    
+            tempFile.delete();
+    
+        } catch (SftpException | IOException e) {
+            logger.error("Błąd podczas tworzenia kopii zapasowej pliku {}: {}", outputPath, e.getMessage(), e);
+        }
+    }
 }

@@ -11,4 +11,12 @@ public class FileWriterSupport {
             e.printStackTrace();
         }
     }
+
+    public static void appendToFile(String outputFileName, String s) {
+        try (FileWriter fw = new FileWriter(outputFileName, true)) {
+            fw.append("\n").append(s);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }

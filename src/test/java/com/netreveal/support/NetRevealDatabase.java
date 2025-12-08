@@ -25,16 +25,6 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
     }
 
     public void executeSqlUpdateQuery(String[] a) {
-        //        try {
-        //            setConnection();
-        //            Statement statement = connection.createStatement();
-        //            for (int i = 0; i < a.length; i++) {
-        //                statement.executeUpdate(a[i]);
-        //            }
-        //            connection.close();
-        //        } catch (Exception e) {
-        //            ErrHandler.handleErr(e);
-        //        }
         Statement statement = null;
         try {
             setConnection();
@@ -60,13 +50,17 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
 
     public void setConnection() {
         loadDbDriver();
-        if (connection == null) {
-            try {
-                connection = DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
-                        Config.getDBPassword());
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
+        try {
+            if (connection == null || connection.isClosed()) {
+                try {
+                    connection = DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
+                            Config.getDBPassword());
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
+                }
             }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -83,6 +77,20 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
             setConnection();
             Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
                     ResultSet.CONCUR_UPDATABLE);
+            resultSet = statement.executeQuery(query);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    
+    public void loadQueryResultSetOnExistingConnection(String query) {
+        try {
+            try {
+                resultSet.close();
+            } catch (NullPointerException ignored) {}
+            Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
+                    ResultSet.CONCUR_UPDATABLE);
+            statement.closeOnCompletion();
             resultSet = statement.executeQuery(query);
         } catch (Exception e) {
             e.printStackTrace();
@@ -106,5 +114,50 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
 
     public ResultSet getQueryResultSet() {
         return resultSet;
+    }
+
+    /**
+     * Returns an active database connection.
+     * If the connection doesn't exist or is closed, creates a new one.
+     * @return active database connection
+     * @throws SQLException if connection cannot be established
+     */
+    public Connection getConnection() throws SQLException {
+        if (connection == null || connection.isClosed()) {
+            setConnection();
+        }
+        return connection;
+    }
+
+    public String loadQueryAndGetColumn(String query, String s) {
+        Statement statement = null;
+        try {
+            statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
+                    ResultSet.CONCUR_UPDATABLE);
+            resultSet = statement.executeQuery(query);
+            ArrayList<String> resultList = new ArrayList<>();
+            if (resultSet.isAfterLast()) {
+                resultSet.beforeFirst();
+            }
+            while (resultSet.next()) {
+                resultList.add(resultSet.getString(s));
+            }
+            return resultList.get(0);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+        finally {
+            try {
+                if (resultSet != null && !resultSet.isClosed()) {
+                    resultSet.close();
+                }
+                if (statement != null && !statement.isClosed()) {
+                    statement.close();
+                }
+            } catch (SQLException e) {
+                ErrHandler.handleErr(e);
+            }
+        }
     }
 }

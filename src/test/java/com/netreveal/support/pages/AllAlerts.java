@@ -21,6 +21,7 @@ public class AllAlerts {
     private String createdBetweenFrom;
     private String customerRefId;
     private String customerName;
+    private String organizationUnit;
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -83,6 +84,9 @@ public class AllAlerts {
                 break;
             case "Created Between/From":
                 createdBetweenFrom = value;
+                break;
+            case "Organization Unit":
+                organizationUnit = value;
                 break;
             default:
                 break;
@@ -167,5 +171,9 @@ public class AllAlerts {
 
     public String getCustomerName() {
         return customerName;
+    }
+
+    public String getOrganizationUnit() {
+        return organizationUnit;
     }
 }

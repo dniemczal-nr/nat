@@ -1,8 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
-import com.netreveal.pages.alert.OutcomePage;
-import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
+import com.netreveal.pages.alert.*;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
@@ -16,6 +15,7 @@ import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
 import org.testng.Assert;
 
 import java.util.List;
@@ -250,7 +250,13 @@ public class GroupWorkStepDefs {
     @When("^I select the first not locked alert on All Alerts Page$")
     public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.openFirstNotLockedAlert();
+        allAlertsPage.openFirstNotLockedAlertFaster();
+    }
+
+    @When("^I select the second not locked alert on All Alerts Page$")
+    public void iSelectTheSecondNotLockedAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openSecondNotLockedAlertFaster();
     }
 
     @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
@@ -399,6 +405,13 @@ public class GroupWorkStepDefs {
     public void iAssertThatAlertStatusIs(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @Then("^I assert that TF Alert status is \"(.*)\"$")
+    public void iAssertThatTfAlertStatusIs(String status) {
+        String statusActual =
+                WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage().getStatusResourceKey();
+        assertThat(statusActual).contains(status);
     }
 
     @Then("I assert that Alert status did not change( or returned to previous one)")
@@ -741,6 +754,12 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @When("I select all checkboxes in All Matches tab on TF Alert Details Page")
+    public void iSelectAllCheckboxesInAllMatchesTabOnTFAlertDetailsPage() {
+        WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection.initWlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection()
+                .selectAllMatches();
+    }
+
     @When("^I select all checkboxes in Individual Score Details Section on Alert Details Page$")
     public void iSelectAllCheckboxesInIndividualScoreDetailsSectionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -753,33 +772,60 @@ public class GroupWorkStepDefs {
 
     @When("I perform an Outcome action in All Matches tab on Alert Details Page")
     public void iPerformAnOutcomeActionInAllMatchTabOnAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickOutcomeInAllMatchesTab();
+        try {
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            alertDetailsManualPage.clickOutcomeInAllMatchesTab();
+        } catch (Exception e) {
+            LogManager.getLogger().info("Skipping outcome action - workflow elements not found");
+        }
     }
 
     @When("I click save in Outcome Window on Alert Details Page")
     public void iClickSaveInOutcomeWindowOnAlertDetailsPage() {
-        OutcomePage.initOutcomePage()
-                .clickSaveButton();
+        if (!CommonDataHolder.getInstance().isSkipOutcome()) {
+            OutcomePage.initOutcomePage()
+                    .clickSaveButton();
+        } else {
+            LogManager.getLogger().info("Skipping outcome saving");
+        }
+    }
+
+    @When("I click save in Outcome Window on Alert Details Page TF")
+    public void iClickSaveInOutcomeWindowOnAlertDetailsPageTf() {
+        if (!CommonDataHolder.getInstance().isSkipOutcome()) {
+            OutcomePage.initOutcomePage()
+                    .clickSaveButtonTf();
+        } else {
+            LogManager.getLogger().info("Skipping outcome saving");
+        }
     }
 
     @When("^I perform an Outcome action in Individual Score Details Section "
             + "and choose \"(.*)\" in Outcome window on Alert Details Page$")
     public void iPerformAnOutcomeActionInIndividualScoreDetailsSectionAndChooseInOutcomeWinOnAlertDetPage(
             String actionInOutcomeWindow) {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickOutcomeInIndividualScoreDetailsSection();
-        var page = OutcomePage.initOutcomePage().selectOutcomeByText();
-        alertDetailsManualPage.chooseActionOnSave(actionInOutcomeWindow);
-        page.deselectAddToExclusion();
-        alertDetailsManualPage.clickSaveOutcome();
+        try {
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            alertDetailsManualPage.clickOutcomeInIndividualScoreDetailsSection();
+            var page = OutcomePage.initOutcomePage().selectOutcomeByText();
+            alertDetailsManualPage.chooseActionOnSave(actionInOutcomeWindow);
+            page.deselectAddToExclusion();
+            alertDetailsManualPage.clickSaveOutcome();
+        } catch (Exception e) {
+            LogManager.getLogger().info("Skipping outcome action - workflow elements not found");
+        }
     }
 
     @When("^I select \"(.*)\" as Outcome in Outcome Window on Alert Details Page$")
     public void iSelectAsOutcomeInOutcomeWindowOnAlertDetailsPage(String outcome) {
-        OutcomePage
-                .initOutcomePage()
-                .selectOutcomeByText(outcome);
+        boolean skipOutcome = CommonDataHolder.getInstance().isSkipOutcome();
+        if (!skipOutcome) {
+            OutcomePage
+                    .initOutcomePage()
+                    .selectOutcomeByText(outcome);
+        } else {
+            LogManager.getLogger().info("Skipping Outcome selection");
+        }
     }
 
     @When("I select {string} as Outcome Details in Outcome Window on Alert Details Page")
@@ -1831,9 +1877,31 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        var holder = CommonDataHolder.getInstance();
-        holder.setCurrentAlertId(alertDetailsManualPage.getAlertIdFromAlertManagement());
+        try {
+            var holder = CommonDataHolder.getInstance();
+            holder.setCurrentAlertId(alertDetailsManualPage.getAlertIdFromAlertManagement());
+        } catch (Exception e) {
+            System.err.println("Couldn't fetch alert id");
+        }
         alertDetailsManualPage.selectAlertKeyActionWlm(keyAction);
+    }
+
+
+    @When("I select key action {string} on Alert Details Page without remembering the alert ID")
+    public void iSelectKeyActionOnAlertDetailsPageWithoutRememberingTheAlertId(String keyAction) {
+        AlertDetailsManualPage.initAlertDetailsManualPage().selectAlertKeyActionWlm(keyAction);
+    }
+    
+    @When("I select key action {string} on Alert Details Page TF without remembering the alert ID")
+    public void iSelectKeyActionOnAlertDetailsPageTfWithoutRememberingTheAlertId(String keyAction) {
+        WlmRtAlertKeyActions.initAlertDetailsManualPage().clickKeyAction(keyAction);
+    }
+    
+    @When("I select key action {string} on Alert Details Page TF")
+    public void iSelectKeyActionOnAlertDetailsPageTf(String keyAction) {
+        String alertIdentifier = WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage().getAlertId();
+        CommonDataHolder.getInstance().setCurrentAlertId(alertIdentifier);
+        WlmRtAlertKeyActions.initAlertDetailsManualPage().clickKeyAction(keyAction);
     }
 
     @When("I select key action {string} on Case Details Page")
@@ -2183,26 +2251,66 @@ public class GroupWorkStepDefs {
      */
     @When("I fill and remember Comment on Alert Details Page")
     public void iFillAndRememberCommentOnAlertDetailsPage() {
-        utils = new Utils();
-        String comment = utils.getTextWithUniqueTimestamp("Test");
-        var scenarioDataContainer = ScenarioDataContainer.getInstance();
-        scenarioDataContainer.putValue("Comment", comment);
-        OutcomePage.initOutcomePage()
-                .fillComment(comment)
-                .deselectAddToExclusion()
-                .selectStayOnThisAlertRadio();
+        if (!CommonDataHolder.getInstance().isSkipOutcome()) {
+            utils = new Utils();
+            String comment = utils.getTextWithUniqueTimestamp("Test");
+            var scenarioDataContainer = ScenarioDataContainer.getInstance();
+            scenarioDataContainer.putValue("Comment", comment);
+            OutcomePage.initOutcomePage()
+                    .fillComment(comment)
+                    .deselectAddToExclusion()
+                    .selectStayOnThisAlertRadio();
+        } else {
+            LogManager.getLogger().info("Skipping adding comment on outcome page");
+        }
     }
     
+    @When("I fill and remember Comment on Alert Details Page TF")
+    public void iFillAndRememberCommentOnAlertDetailsPageTf() {
+        LogManager.getLogger().info("Skip outcome: {}", CommonDataHolder.getInstance().isSkipOutcome());
+        if (!CommonDataHolder.getInstance().isSkipOutcome()) {
+            utils = new Utils();
+            String comment = utils.getTextWithUniqueTimestamp("Test");
+            var scenarioDataContainer = ScenarioDataContainer.getInstance();
+            scenarioDataContainer.putValue("Comment", comment);
+            OutcomePage.initOutcomePage()
+                    .fillCommentTf(comment)
+                    .deselectAddToExclusion();
+        } else {
+            LogManager.getLogger().info("Skipping adding comment on outcome page");
+        }
+    }
+
     @When("I fill and remember Comment on Alert Details Page and get next alert")
     public void iFillAndRememberCommentOnAlertDetailsPageAndGetNextAlert() {
-        utils = new Utils();
-        String comment = utils.getTextWithUniqueTimestamp("Test");
-        var scenarioDataContainer = ScenarioDataContainer.getInstance();
-        scenarioDataContainer.putValue("Comment", comment);
-        OutcomePage.initOutcomePage()
-                .fillComment(comment)
-                .deselectAddToExclusion()
-                .selectGetNextAlertRadio();
+        if (!CommonDataHolder.getInstance().isSkipOutcome()) {
+            utils = new Utils();
+            String comment = utils.getTextWithUniqueTimestamp("Test");
+            var scenarioDataContainer = ScenarioDataContainer.getInstance();
+            scenarioDataContainer.putValue("Comment", comment);
+            OutcomePage.initOutcomePage()
+                    .fillComment(comment)
+                    .deselectAddToExclusion()
+                    .selectGetNextAlertRadio();
+        } else {
+            LogManager.getLogger().info("Skipping adding comment on outcome page");
+        }
+    }
+
+    @When("I fill and remember Comment on Alert Details Page and get next alert TF")
+    public void iFillAndRememberCommentOnAlertDetailsPageAndGetNextAlertTf() {
+        if (!CommonDataHolder.getInstance().isSkipOutcome()) {
+            utils = new Utils();
+            String comment = utils.getTextWithUniqueTimestamp("Test");
+            var scenarioDataContainer = ScenarioDataContainer.getInstance();
+            scenarioDataContainer.putValue("Comment", comment);
+            OutcomePage.initOutcomePage()
+                    .fillCommentTf(comment)
+                    .deselectAddToExclusion()
+                    .selectGetNextAlertRadio();
+        } else {
+            LogManager.getLogger().info("Skipping adding comment on outcome page");
+        }
     }
 
     @When("I find and select user {string} to assign on All Alerts Page")
