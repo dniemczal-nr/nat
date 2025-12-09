@@ -54,6 +54,8 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SWIFT      |
       | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | SARIE      |
       | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SARIE      |
+      | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | MoneyGram  |
+      | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | MoneyGram  |
     #  | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | QuickPay   |
     #  | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | QuickPay   |
 
@@ -120,6 +122,8 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SWIFT      |
       | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | SARIE      |
       | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SARIE      |
+      | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | MoneyGram  |
+      | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | MoneyGram  |
     #  | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | QuickPay   |
     #  | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | QuickPay   |
 

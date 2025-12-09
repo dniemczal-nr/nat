@@ -1,12 +1,12 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-2269 -Dheadless=false
 
-@Background
-@snb_apps_93
-@snb_apps_93_2.1.0
-@SSSMP1VUIO-2269
-@snb_apps_93_005
+  @Background
+  @snb_apps_93
+  @snb_apps_93_2.1.0
+  @SSSMP1VUIO-2269
+  @snb_apps_93_005
 
-Feature: SSSMP1VUIO-2269 Second Response From New to Rejected on two alerts from the same transaction
+  Feature: SSSMP1VUIO-2269 Second Response From New to Rejected on two alerts from the same transaction
 
   Background:
     Given I open NetReveal Environment

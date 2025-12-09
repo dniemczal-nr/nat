@@ -104,6 +104,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | SarieMX    |
       | SWIFT      |
       | SARIE      |
+      | MoneyGram  |
 
 
 
@@ -172,6 +173,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | SarieMX    |
       | SWIFT      |
       | SARIE      |
+      | MoneyGram  |
 
 
   Scenario Outline: Non-compliance Alert - Test No Response from Information Requested
@@ -233,6 +235,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | SarieMX    |
       | SWIFT      |
       | SARIE      |
+      | MoneyGram  |
 
 
   Scenario Outline: Non-compliance Alert - Test Information Received from Information Requested
@@ -294,6 +297,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | SarieMX    |
       | SWIFT      |
       | SARIE      |
+      | MoneyGram  |
 
 
 
