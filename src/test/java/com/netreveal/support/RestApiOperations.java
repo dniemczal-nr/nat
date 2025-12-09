@@ -219,8 +219,10 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             while ((line = br.readLine()) != null) {
                 jsonContent.append(line).append(System.lineSeparator());
             }
-            String response = sendRestAssuredRequestToProcessCaasMessage(jsonContent.toString());
-            return response;
+            Random rand = new Random();
+            String randomNum = String.valueOf(rand.nextInt(1000));
+            String response = sendRestAssuredRequestToProcessCaasMessage(jsonContent.toString().replace("[RND]",randomNum));
+            return randomNum + "-" + response;
         } catch (IOException e) {
             e.printStackTrace();
             return null;

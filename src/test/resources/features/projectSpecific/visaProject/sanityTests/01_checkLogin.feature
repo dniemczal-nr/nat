@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealLogin" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 @Visa_Sanity
-
+@Visa_Login
 Feature: NetReveal login permission procedure tests per user
 
   Background:
