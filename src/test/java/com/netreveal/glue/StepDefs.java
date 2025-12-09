@@ -1,15 +1,21 @@
 package com.netreveal.glue;
 
+import com.google.common.base.Splitter;
 import com.netreveal.pages.*;
+import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.*;
 import com.netreveal.support.pages.*;
 import io.cucumber.java.en.*;
 import io.qameta.allure.Step;
-
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import com.netreveal.support.*;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.*;
 import java.util.stream.*;
-
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
@@ -19,6 +25,11 @@ public class StepDefs {
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
+    private AdHocLookupPage  adHocLookupPage;
+    private Utils utils = new Utils();
+    private Waits waits = new Waits();
+    protected WebDriver driver ;
+    private  ScenarioDataContainer scenarioDataContainer;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -147,5 +158,63 @@ public class StepDefs {
         boolean areExpectedPresent = menuHelper.checkForMenuItemsPresence(expectedMenuItemsSet);
         boolean areUnexpectedAbsent = menuHelper.checkForMenuItemsAbsence(unexpectedMenuItemsSet);
         assertThat(areExpectedPresent && areUnexpectedAbsent).isTrue();
+    }
+
+    @When("^I perform the complete NetReveal login and alert creation process for user: \"([^\"]*)\" with fields: \"([^\"]*)\"$")
+    public void iPerformCompleteNetRevealProcess(String user, String fieldsValues) throws Throwable {
+        // Log into NetReveal
+        simpleSupport = new SimpleSupport();
+        homePage = HomePage.initHomePage();
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        simpleSupport.getLoginHelper().iLogIntoNetRevealAs(user, loginPage);
+
+
+        // Assert Home header is available
+        assertThat(homePage.isHomeSpanAvailable());
+
+        // Navigate to Main Menu
+        mainMenuPage.goToMainMenuSection();
+
+        // Open menu item
+        commonNetRevealPage = mainMenuPage.goToPage("Watchlist Manager->Ad hoc Lookup");
+
+        // Change Processing Group
+        adHocLookupPage.changeProcessingGroupTo("WLM Processing Group");
+
+        // Change Data Source
+        adHocLookupPage.changeDataSourceTo("Subject");
+
+        // Enter values to datasource fields
+
+        Map<String, String> fieldsValue = Splitter.on(",").withKeyValueSeparator(":").split(fieldsValues);
+        adHocLookupPage.enterValuesToDataSourceFields(fieldsValue);
+
+        // Process values with storing alerts
+        adHocLookupPage.selectStoreAlertOptionAndPerform("Yes");
+
+        // Assert at least one alert was created
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
+
+        // Click first Alert Icon in result table
+        adHocLookupPage.openFirstGeneratedAlertPopUp();
+
+        // Store text from element in variable
+        By locator = By.xpath("//td[contains(@class, 'AlertsListPopUp_AlertIdentifier')]/a");
+        String text = utils.getTextFromElement(locator);
+        //System.out.println("Extracted Text: " + text);
+
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        scenarioDataContainer.putValue("adhocAlertId", text);
+        //scenarioDataContainer.getValue("adhocAlertId");
+
+    }
+
+    // Example usage in a step definition
+    @Then("^I use the alert ID$")
+    public void iUseTheAlertId() {
+        String alertId =  scenarioDataContainer.getValue("adhocAlertId");
+        System.out.println("Using Alert ID: " + alertId);
     }
 }
