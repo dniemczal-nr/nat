@@ -3,12 +3,12 @@
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8-2757_CheckCustomerStatuses
 
-Feature: SNBV8-2757 - Verification Customer Statuses in Administration tab
+Feature: SNBV8-2757 - Verification of Customer Statuses in Administration tab
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline:
+  Scenario Outline: GUI validation of Customer Statuses table
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Maintenance->Customer Statuses"

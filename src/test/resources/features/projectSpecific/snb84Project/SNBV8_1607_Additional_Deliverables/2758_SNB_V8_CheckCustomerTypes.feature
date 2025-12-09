@@ -3,12 +3,12 @@
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8-2758_CheckCustomerTypes
 
-Feature: SNBV8-2758 - Verification Customer Types in Administration tab
+Feature: SNBV8-2758 - Verification of Customer Types in Administration tab
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline:
+  Scenario Outline: GUI validation of Customer Types table
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Maintenance->Customer Types"

@@ -25,7 +25,7 @@ Feature: SNBV8-2287 - Historical Customer data acquisition
       | admin | SNBV8-2287_Ezedin_Abdel_Aziz_KHALIL.txt |
       | admin | SNBV8-2287_Jorge_Test.txt               |
 
-  Scenario Outline: Send test messages
+  Scenario Outline: Verify if Customers are acquired
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
