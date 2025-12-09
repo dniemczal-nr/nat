@@ -52,12 +52,16 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Legal  | Request Release | Release Requested | Legal Supervisor Group | SWIFT      |
       | Legal  | Request Reject  | Reject Requested  | Legal Supervisor Group | SARIE      |
       | Legal  | Request Release | Release Requested | Legal Supervisor Group | SARIE      |
+      | Legal  | Request Reject  | Reject Requested  | Legal Supervisor Group | QuickPay   |
+      | Legal  | Request Release | Release Requested | Legal Supervisor Group | QuickPay   |
       | Legal  | Request Reject  | Reject Requested  | Legal Supervisor Group | SarieMX    |
       | Legal  | Request Release | Release Requested | Legal Supervisor Group | SarieMX    |
       | Legal  | Request Reject  | Reject Requested  | Legal Supervisor Group | SWIFT      |
       | Legal  | Request Release | Release Requested | Legal Supervisor Group | SWIFT      |
       | Legal  | Request Reject  | Reject Requested  | Legal Supervisor Group | SARIE      |
       | Legal  | Request Release | Release Requested | Legal Supervisor Group | SARIE      |
+      | Legal  | Request Reject  | Reject Requested  | Legal Supervisor Group | QuickPay   |
+      | Legal  | Request Release | Release Requested | Legal Supervisor Group | QuickPay   |
 
 
 
@@ -94,16 +98,19 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
     Then I am logging out
 
     Examples:
-      | Domain | Action              | Status                | Group            | DataSource |
+      | Domain   | Action              | Status                | Group            | DataSource |
       | Legal    | Request Information | Information Requested | Query Team Group | SarieMX    |
       | Legal    | Request Information | Information Requested | Query Team Group | SWIFT      |
       | Legal    | Request Information | Information Requested | Query Team Group | SARIE      |
+      | Legal    | Request Information | Information Requested | Query Team Group | QuickPay   |
       | Legal    | Request Information | Information Requested | Query Team Group | SarieMX    |
       | Legal    | Request Information | Information Requested | Query Team Group | SWIFT      |
       | Legal    | Request Information | Information Requested | Query Team Group | SARIE      |
+      | Legal    | Request Information | Information Requested | Query Team Group | QuickPay   |
       | Legal    | Request Information | Information Requested | Query Team Group | SarieMX    |
       | Legal    | Request Information | Information Requested | Query Team Group | SWIFT      |
       | Legal    | Request Information | Information Requested | Query Team Group | SARIE      |
+      | Legal    | Request Information | Information Requested | Query Team Group | QuickPay   |
 
 
   Scenario Outline: Preparing No Response alert
@@ -134,6 +141,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | SarieMX    |
       | SWIFT      |
       | SARIE      |
+      | QuickPay   |
 
   Scenario Outline: Verify if AML Supervisor can perform Assign action from the New and any other statuses
  #1 Searching new alerts as Supervisor
@@ -179,6 +187,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Legal  | SarieMX    |
       | Legal  | SWIFT      |
       | Legal  | SARIE      |
+      | Legal  | QuickPay   |
 
 
   Scenario Outline: Verify if AML Supervisor can see Reject and Release actions and can perform Investigation Required action
@@ -213,6 +222,8 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Legal  | Release Requested | Release | SWIFT      |
       | Legal  | Reject Requested  | Reject  | SARIE      |
       | Legal  | Release Requested | Release | SARIE      |
+      | Legal  | Reject Requested  | Reject  | QuickPay   |
+      | Legal  | Release Requested | Release | QuickPay   |
 
 
   Scenario Outline: Verify if AML Supervisor can't see any actions on "Information Requested" and "No Response" alerts
@@ -257,6 +268,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | SarieMX    |
       | SWIFT      |
       | SARIE      |
+      | QuickPay   |
 
 
   Scenario Outline: Verify if AML Supervisor can perform Reject actions
@@ -289,6 +301,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Legal  | Reject Requested | SarieMX    |
       | Legal  | Reject Requested | SWIFT      |
       | Legal  | Reject Requested | SARIE      |
+      | Legal  | Reject Requested | QuickPay   |
 
   Scenario Outline: - Positive test Release for AML Supervisor from Release Requested status
     When I log into NetReveal as "admin"
@@ -341,6 +354,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | legal_supervisor | Request Release | Release Requested | Release     | Legal  | Others | Released    | SarieMX    |
       | legal_supervisor | Request Release | Release Requested | Release     | Legal  | Others | Released    | SWIFT      |
       | legal_supervisor | Request Release | Release Requested | Release     | Legal  | Others | Released    | SARIE      |
+      | legal_supervisor | Request Release | Release Requested | Release     | Legal  | Others | Released    | QuickPay   |
 
 
 
