@@ -11,7 +11,7 @@ Feature: Test for CaaSSanity
 
   Scenario Outline: Sanity test to check Caas Process Message
     When I send json Caas messages via REST API from file "<fileName>" and validate success Response
-    When I get and validate payment data from DB for "<tableName>" and "<columnName>" with "<filterColumn>" "<filterColumnValue>" is "<expectedValue>"
+    And  I get and validate payment data from DB for "<tableName>" and "<columnName>" with "<filterColumn>" "<filterColumnValue>" is "<expectedValue>"
 
     Examples:
       | fileName              | tableName        | columnName        | expectedValue | filterColumn   | filterColumnValue |

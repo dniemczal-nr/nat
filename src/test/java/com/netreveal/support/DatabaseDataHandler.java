@@ -1179,7 +1179,6 @@ public class DatabaseDataHandler {
     }
 
     public void getPaymentsResults(String query) throws SQLException {
-
         netRevealDatabase.loadQueryResultSet(query);
         ResultSet resultSet = netRevealDatabase.getQueryResultSet();
         resultSet.beforeFirst();
@@ -1189,7 +1188,6 @@ public class DatabaseDataHandler {
     }
 
     public void validatePaymentsResults(String tableName, String columnName, String filterColumnName, String filterColumnValue,String expectedResult) throws SQLException {
-
         netRevealDatabase.loadQueryResultSet("select " + columnName + " from " + tableName + " where " + filterColumnName + " = '" + filterColumnValue + "'");
         ResultSet resultSet = netRevealDatabase.getQueryResultSet();
         resultSet.beforeFirst();
