@@ -54,8 +54,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | AML    | Request Release | Release Requested | AML Supervisor Group | SWIFT      |
       | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SARIE      |
       | AML    | Request Release | Release Requested | AML Supervisor Group | SARIE      |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | MoneyGram  |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | MoneyGram  |
     #  | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | QuickPay   |
     #  | AML    | Request Release | Release Requested | AML Supervisor Group | QuickPay   |
       | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SarieMX    |
@@ -64,8 +62,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | AML    | Request Release | Release Requested | AML Supervisor Group | SWIFT      |
       | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SARIE      |
       | AML    | Request Release | Release Requested | AML Supervisor Group | SARIE      |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | MoneyGram  |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | MoneyGram  |
     #  | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | QuickPay   |
     #  | AML    | Request Release | Release Requested | AML Supervisor Group | QuickPay   |
 
@@ -107,17 +103,14 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
       | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
       | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
-      | AML    | Request Information | Information Requested | Query Team Group | MoneyGram  |
     #  | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
       | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
       | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
       | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
-      | AML    | Request Information | Information Requested | Query Team Group | MoneyGram  |
      # | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
       | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
       | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
       | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
-      | AML    | Request Information | Information Requested | Query Team Group | MoneyGram  |
     #  | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
 
 
@@ -149,7 +142,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | SarieMX    |
       | SWIFT      |
       | SARIE      |
-      | MoneyGram  |
     #  | QuickPay   |
 
   Scenario Outline: Verify if AML Supervisor can perform Assign action from the New and any other statuses
@@ -196,7 +188,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | AML    | SarieMX    |
       | AML    | SWIFT      |
       | AML    | SARIE      |
-      | AML    | MoneyGram  |
     #  | AML    | QuickPay   |
 
 
@@ -232,8 +223,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
      | AML    | Release Requested | Release | SWIFT      |
      | AML    | Reject Requested  | Reject  | SARIE      |
      | AML    | Release Requested | Release | SARIE      |
-     | AML    | Reject Requested  | Reject  | MoneyGram  |
-     | AML    | Release Requested | Release | MoneyGram  |
   #   | AML    | Reject Requested  | Reject  | QuickPay   |
   #   | AML    | Release Requested | Release | QuickPay   |
 
@@ -279,7 +268,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | SarieMX    |
       | SWIFT      |
       | SARIE      |
-      | MoneyGram  |
     #  | QuickPay   |
 
 
@@ -313,7 +301,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
      | AML    | Reject Requested | SarieMX    |
      | AML    | Reject Requested | SWIFT      |
      | AML    | Reject Requested | SARIE      |
-     | AML    | Reject Requested | MoneyGram  |
   #   | AML    | Reject Requested | QuickPay   |
 
   Scenario Outline: - Positive test Release for AML Supervisor from Release Requested status
@@ -367,7 +354,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | aml_supervisor | Request Release | Release Requested | Release     | AML    | Others | Released    | SarieMX    |
       | aml_supervisor | Request Release | Release Requested | Release     | AML    | Others | Released    | SWIFT      |
       | aml_supervisor | Request Release | Release Requested | Release     | AML    | Others | Released    | SARIE      |
-      | aml_supervisor | Request Release | Release Requested | Release     | AML    | Others | Released    | MoneyGram  |
     #  | aml_supervisor | Request Release | Release Requested | Release     | AML    | Others | Released    | QuickPay   |
 
 

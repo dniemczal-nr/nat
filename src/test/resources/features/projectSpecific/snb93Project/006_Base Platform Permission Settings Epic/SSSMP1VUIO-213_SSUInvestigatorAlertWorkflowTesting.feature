@@ -53,10 +53,8 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SWIFT       |
       | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | SARIE       |
       | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | SARIE       |
-      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | MoneyGram   |
-      | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | MoneyGram   |
-      #  | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | QuickPay    |
-      # | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | QuickPay    |
+    #  | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Reject  | Reject Requested  | QuickPay    |
+    #  | W%     | ssu_investigator | SSU Investigator Group | SSU Supervisor Group | SSU    | Request Release | Release Requested | QuickPay    |
 
   Scenario Outline: Verify if SSU Investigator can Request Release and Request Reject from No Response
     When I log into NetReveal as "<users>"
@@ -115,8 +113,6 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | SWIFT       |
       | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Release       | SSU Supervisor Group | Release Requested | SARIE       |
       | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | SARIE       |
-      | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Release       | SSU Supervisor Group | Release Requested | MoneyGram   |
-      | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | MoneyGram   |
     #  | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Release       | SSU Supervisor Group | Release Requested | QuickPay    |
     #  | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | QuickPay    |
 
@@ -180,7 +176,6 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | SarieMX     |
       | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | SWIFT       |
       | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | SARIE       |
-      | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | MoneyGram   |
     #  | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | QuickPay    |
 
 

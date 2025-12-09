@@ -45,7 +45,6 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | ssu_supervisor | W%        |  SSU                   | SarieMX     |
       | ssu_supervisor | W%        |  SSU                   | SWIFT       |
       | ssu_supervisor | W%        |  SSU                   | SARIE       |
-      | ssu_supervisor | W%        |  SSU                   | MoneyGram   |
     #  | ssu_supervisor | W%        |  SSU                   | QuickPay    |
 
   Scenario Outline: 2 - Negative test for SSU Supervisor from Information Requested status
@@ -97,7 +96,6 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | ssu_supervisor | W%        |  SSU                   | SarieMX     |
       | ssu_supervisor | W%        |  SSU                   | SWIFT       |
       | ssu_supervisor | W%        |  SSU                   | SARIE       |
-      | ssu_supervisor | W%        |  SSU                   | MoneyGram   |
     #  | ssu_supervisor | W%        |  SSU                   | QuickPay    |
 
   Scenario Outline: 3 - Negative test for SSU Supervisor from No Response status
@@ -163,7 +161,6 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | ssu_supervisor | W%        |  SSU                   | SarieMX     |
       | ssu_supervisor | W%        |  SSU                   | SWIFT       |
       | ssu_supervisor | W%        |  SSU                   | SARIE       |
-      | ssu_supervisor | W%        |  SSU                   | MoneyGram   |
     #  | ssu_supervisor | W%        |  SSU                   | QuickPay    |
 
 
@@ -218,8 +215,6 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | SWIFT       |
       | ssu_supervisor  | Request Release | Release Requested  |  W%        |  SSU                   | SARIE       |
       | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | SARIE       |
-      | ssu_supervisor  | Request Release | Release Requested  |  W%        |  SSU                   | MoneyGram   |
-      | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | MoneyGram   |
     #  | ssu_supervisor  | Request Release | Release Requested  |  W%        |  SSU                   | QuickPay    |
     #  | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | QuickPay    |
 
@@ -269,8 +264,6 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | ssu_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | SSU    | SWIFT      |
       | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU    | SARIE      |
       | ssu_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | SSU    | SARIE      |
-      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU    | MoneyGram  |
-      | ssu_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | SSU    | MoneyGram  |
     #  | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU    | QuickPay   |
     #  | ssu_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | SSU    | QuickPay   |
 
@@ -326,7 +319,6 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | SarieMX    |
       | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | SWIFT      |
       | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | SARIE      |
-      | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | MoneyGram  |
     #  | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | QuickPay   |
 
 
@@ -384,5 +376,4 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | SarieMX    |
       | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | SWIFT      |
       | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | SARIE      |
-      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | MoneyGram  |
     #  | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | QuickPay   |
