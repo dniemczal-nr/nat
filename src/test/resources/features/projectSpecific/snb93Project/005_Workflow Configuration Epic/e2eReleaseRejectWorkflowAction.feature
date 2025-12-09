@@ -21,8 +21,7 @@ Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the sa
 # PRE-REQUISITE: Transaction creates alerts via SOAP
 ########################################################################
   Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts
-    When I clear the message queue "<2nd Response Queue>"
-    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
 
   #  Examples:
@@ -33,7 +32,7 @@ Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the sa
 # RELEASE FIRST ALERT
 ########################################################################
   #Scenario Outline: Release first Alert
-    When I clear the message queue "<2nd Response Queue>"
+    And I clear the message queue "<2nd Response Queue>"
     #And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

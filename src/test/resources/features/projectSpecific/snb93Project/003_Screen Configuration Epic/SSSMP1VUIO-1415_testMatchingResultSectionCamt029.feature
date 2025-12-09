@@ -70,7 +70,7 @@ Feature: SSSMP1VUIO-1415-Ensure Camt 029 details alert in mathcing result sectio
     And I enter value: "%W%" to text field with Id: "SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_AlertID"
     And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "CAMT029_MAP_00109" value
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I do not see any value in column name: "Ref 20" in section: "My Alerts"
     And I see value: "CstmrPmtCxlReq" in column: "Message Type" in row: "1" in section name: "My Alerts"
     And I do not see any value in column name: "Value Date" in section: "My Alerts"

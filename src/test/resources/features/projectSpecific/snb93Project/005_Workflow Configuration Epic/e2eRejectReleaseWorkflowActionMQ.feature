@@ -16,15 +16,12 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
     Given I open NetReveal Environment
 
     Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts, send to final status and send 2nd Response message
-      When I clear the message queue "<2nd Response Queue>"
-      And I prepare a raw WLM TF message from SVN file "<XML File>"
+      When I prepare an unique WLM TF message from SVN file "<XML File>"
       And I send the prepared WLM TF message for IMI CIB on queue "<Incoming Queue>"
-      And I wait here for: "5" seconds
-      And I save the WLM TF response on queue "<1st Response Queue>"
-      And I save the response to file "<Output Path>"
-      And I read the checks from the response file and confirm HIT for first <value> tags "<Output Path>"
-      And I remember the transaction ID from the response file "<Output Path>"
-
+      And I save all WLM TF responses on queue "<1st Response Queue>"
+      And I save all responses to file "<Output Path>"
+      And I read the checks from the response file and confirm HIT for unique message Id in file "<Output Path>"
+      And I remember the transaction ID associated with unique message ID from the response file "<Output Path>"
 
   #REJECT FIRST ALERT
     When I clear the message queue "<2nd Response Queue>"
@@ -132,7 +129,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
 
     Examples:
       | XML File                                  | Incoming Queue  | 1st Response Queue | 2nd Response Queue   | Output Path                                       |
-      #| SWIFT_MT_2ALERTS_TESTDATA.xml             | BESS.IN         | BESS.OUT.1         | BESS.OUT.2           | testFiles/MxMessages/SWIFTMTINMessage.xml.out     |
+#      | SWIFT_MT_2ALERTS_TESTDATA.xml             | BESS.IN         | BESS.OUT.1         | BESS.OUT.2           | testFiles/MxMessages/SWIFTMTINMessage.xml.out     |
       | MONEYGRAM_2ALERTS_TESTDATA.xml            | QPMG.IN         | QPMG.OUT.1         | QPMG.OUT.2           | testFiles/MxMessages/MONEYGRAMINMessage.xml.out   |
       | QUICKPAY_IN_SNB_2ALERTS_TESTDATA.xml      | QPMG.IN         | QPMG.OUT.1         | QPMG.OUT.2           | testFiles/MxMessages/QUICKPAYINMessage.xml.out    |
       | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA.xml  | QPMG.IN         | QPMG.OUT.1         | QPMG.OUT.2           | testFiles/MxMessages/QUICKPAYRMTINMessage.xml.out |
