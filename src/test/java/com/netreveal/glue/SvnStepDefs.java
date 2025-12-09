@@ -39,21 +39,23 @@ public class SvnStepDefs {
                 Config.getSvnRealTimeTestMessagesDirectory(), fileName
         );
 
-        // Step 2: Generate unique ID
-        String uniqueId = "AUTOTEST-" + java.util.UUID.randomUUID();
+        // Step 2: Extract original <Id> value
+        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("<Id>(.*?)</Id>").matcher(rawMessage);
+        String originalId = matcher.find() ? matcher.group(1) : "AUTOTEST";
 
-        // Step 3: Replace <Id>...</Id> value
-        rawMessage = rawMessage.replaceAll(
-                "(<Id>)(.*?)(</Id>)",
-                "$1" + uniqueId + "$3"
-        );
+        // Step 3: Generate unique 4-char alphanumeric ID
+        String uniqueSuffix = java.util.UUID.randomUUID().toString().replaceAll("[^A-Za-z0-9]", "").substring(0, 4);
 
-        // Step 4: Store message and unique ID
+        // Step 4: Build new ID and replace in message
+        String uniqueId = originalId + "_" + uniqueSuffix;
+        rawMessage = rawMessage.replaceAll("(<Id>)(.*?)(</Id>)", "$1" + uniqueId + "$3");
+
+        // Step 5: Store message and unique ID
         message = rawMessage;
         System.out.println("Prepared WLM TF Message: " + message);
         CommonDataHolder.getInstance().setWlmTfRawMessage(message);
         CommonDataHolder.getInstance().setWlmTfRawMessageId(uniqueId);
-        System.out.println("Unique MessageId Value: " + uniqueId);// You need to add this setter/getter
+        System.out.println("Unique MessageId Value: " + uniqueId);
     }
 
 
