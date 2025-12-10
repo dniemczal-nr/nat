@@ -13,7 +13,7 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+    When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | SSSMP1VUIO-793_head.001_testMessage_SOAP.xml |
 
   Scenario Outline: Test Alert from Hit New to Rejected
@@ -21,31 +21,32 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value                                                      |
-      | Date From       | <today>                                                    |
-      | Active/Inactive | Active                                                     |
-      | Status          | New                                                        |
-      | Data Source     | SarieMX                                                    |
-      | Type/Sub-Type   | Payment Operations                                         |
+      | field           | value                                                                      |
+      | Date From       | <today>                                                                    |
+      | Active/Inactive | Active                                                                     |
+      | Status          | New                                                                        |
+      | Data Source     | SarieMX                                                                    |
+      | Type/Sub-Type   | Payment Operations                                                         |
       | Detection Check | app_header_other_field_values against Internal Keyword list (SNB Keywords) |
-    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO-793%" value
+      | Message ID      | remembered                                                                 |
+#    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO-793%" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Check the Parsed Field section
     And I click element by id: "WLM_SwiftMessageInfo_EimInt_GTtab"
     Then I see the following values in field-value pairs in table with id "WLM_SwiftMessageInfo_EimInt_GT_listTable"
-      | Expected Key                 | Expected Value                                                                               |
-      | header_msg_id                | SSSMP1VUIO-793-MSG001                                                                       |
-      | app_header_other_field_values | head.001.001.02                                                                             |
-      | app_header_other_field_values | 2025-05-12T15:46:00Z                                                                        |
+      | Expected Key                  | Expected Value                                                                                       |
+      | header_msg_id                 | SSSMP1VUIO-793-MSG001                                                                                |
+      | app_header_other_field_values | head.001.001.02                                                                                      |
+      | app_header_other_field_values | 2025-05-12T15:46:00Z                                                                                 |
       | app_header_other_field_values | IKSrKeywordYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY |
-      | receiver_bic11               | NCBKSAJEXXX                                                                                 |
-      | receiver_bic6                | NCBKSA                                                                                      |
-      | receiver_bic8                | NCBKSAJE                                                                                    |
-      | receiver_iso2                | SA                                                                                          |
-      | sender_bic11                 | RJHISARIXXX                                                                                 |
-      | sender_bic6                  | RJHISA                                                                                      |
-      | sender_bic8                  | RJHISARI                                                                                    |
-      | sender_iso2                  | SA                                                                                          |
+      | receiver_bic11                | NCBKSAJEXXX                                                                                          |
+      | receiver_bic6                 | NCBKSA                                                                                               |
+      | receiver_bic8                 | NCBKSAJE                                                                                             |
+      | receiver_iso2                 | SA                                                                                                   |
+      | sender_bic11                  | RJHISARIXXX                                                                                          |
+      | sender_bic6                   | RJHISA                                                                                               |
+      | sender_bic8                   | RJHISARI                                                                                             |
+      | sender_iso2                   | SA                                                                                                   |
 
     #Execute Assign action
 
@@ -128,10 +129,9 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
      #Check second response after alert is Rejected
-    And I wait here for: "5" seconds
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-    And I save the response to file "testFiles/MxMessages/793secondResponse.xml.out"
-    And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/793secondResponse.xml.out"
+    And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+    And I save all responses to file "testFiles/MxMessages/793secondResponse.xml.out"
+    Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/793secondResponse.xml.out"
 
     Examples:
       | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain     |
