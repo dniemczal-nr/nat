@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.menuItems.groupWork.TransactionWorklistPage;
+import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SvnClient;
 import com.util.Config;
@@ -181,6 +182,99 @@ public class SoapApiStepDefs {
                         ex.printStackTrace();
                     }
                 }
+            }
+        }
+        transactionWorklistPage.scenarioDataContainer.putValue("transactionIds", String.join(",", allTrxIds));
+        System.out.println("DEBUG: All remembered transaction IDs so far: " + allTrxIds);
+    }
+
+    @When("I send unique messages via SOAP API from files and return with {string} and remember transaction IDs")
+    public void iSendUniqueMessagesViaSOAPApiFromFilesAndRememberTrxIds(String HitNoHit, io.cucumber.datatable.DataTable dataTable) throws Exception {
+        ScenarioDataContainer.clearTransactionIds();
+        ScenarioDataContainer.getInstance().putValue("transactionIds", "");
+
+        List<String> files = dataTable.asList();
+        TransactionWorklistPage transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        List<String> allTrxIds = new ArrayList<>();
+        SvnClient svnClient = new SvnClient();
+
+        for (String messagesFileName : files) {
+            String fileContent = svnClient.getFileContentFromSvnRepository(
+                    Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim()
+            );
+
+            // Split into individual <Message> blocks
+            java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("<Message>.*?</Message>", java.util.regex.Pattern.DOTALL | java.util.regex.Pattern.CASE_INSENSITIVE);
+            java.util.regex.Matcher matcher = pattern.matcher(fileContent);
+            List<String> messageBlocks = new ArrayList<>();
+            while (matcher.find()) {
+                messageBlocks.add(matcher.group());
+            }
+            if (messageBlocks.isEmpty()) {
+                messageBlocks.add(fileContent);
+            }
+
+            for (String rawMessage : messageBlocks) {
+                String uniqueSuffix = java.util.UUID.randomUUID().toString().replaceAll("[^A-Za-z0-9]", "").substring(0, 4);
+                String uniqueId = null;
+
+                // Try to extract <soap:messageId>
+                java.util.regex.Matcher msgIdMatcher = java.util.regex.Pattern.compile("<soap:messageId>(.*?)</soap:messageId>").matcher(rawMessage);
+                if (msgIdMatcher.find()) {
+                    String originalMsgId = msgIdMatcher.group(1);
+                    String newMsgId = originalMsgId + "_" + uniqueSuffix;
+                    rawMessage = rawMessage.replaceFirst("(<soap:messageId>)(.*?)(</soap:messageId>)", "$1" + newMsgId + "$3");
+                    uniqueId = newMsgId;
+                } else {
+                    // Fallback to <Id>
+                    java.util.regex.Matcher idMatcher = java.util.regex.Pattern.compile("<Message>\\s*<Id>(.*?)</Id>").matcher(rawMessage);
+                    String originalId = idMatcher.find() ? idMatcher.group(1) : "AUTOTEST";
+                    uniqueId = originalId + "_" + uniqueSuffix;
+                    rawMessage = rawMessage.replaceFirst("(<Message>\\s*<Id>)(.*?)(</Id>)", "$1" + uniqueId + "$3");
+                }
+
+                CommonDataHolder.getInstance().setWlmTfRawMessage(rawMessage);
+                CommonDataHolder.getInstance().setWlmTfRawMessageId(uniqueId);
+
+                SOAPMessage soapMessage = createSOAPRequest(rawMessage);
+                addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
+                SOAPConnection soapConnection = null;
+                try {
+                    soapConnection = SOAPConnectionFactory.newInstance().createConnection();
+                    String url = Config.getSoapServerHost();
+                    SOAPMessage soapResponse = soapConnection.call(soapMessage, url);
+                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                    soapResponse.writeTo(baos);
+                    String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
+                    System.out.println(message);
+
+                    String responseFile = "./soap_response_" + System.currentTimeMillis() + ".xml";
+                    Files.write(Paths.get(responseFile), message.getBytes());
+
+                    List<String> trxIds = transactionWorklistPage.extractTrxIdsFromResponseFile(responseFile);
+                    if (trxIds.isEmpty()) {
+                        trxIds = extractTrxIdsFromPipeDelimited(message);
+                    }
+                    allTrxIds.addAll(trxIds);
+
+                    if (Objects.equals(HitNoHit, "HIT")) {
+                        assertThat(containsHit(message)).isTrue();
+                    } else {
+                        assertThat(containsNoHit(message)).isTrue();
+                    }
+                } catch (Exception e) {
+                    System.err.println("Error occurred: " + e.getMessage());
+                    e.printStackTrace();
+                } finally {
+                    if (soapConnection != null) {
+                        try {
+                            soapConnection.close();
+                        } catch (Exception ex) {
+                            ex.printStackTrace();
+                        }
+                    }
+                }
+                System.out.println("Unique MessageId Value: " + uniqueId);
             }
         }
         transactionWorklistPage.scenarioDataContainer.putValue("transactionIds", String.join(",", allTrxIds));
