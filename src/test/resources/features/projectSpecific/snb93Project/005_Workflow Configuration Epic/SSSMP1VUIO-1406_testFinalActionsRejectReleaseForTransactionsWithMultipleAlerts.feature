@@ -11,19 +11,13 @@
    Background:
      Given I open NetReveal Environment
 
-#   Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
-#     When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1406_testMessage.xml"
-#     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-#     And I wait here for: "5" seconds
-#     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-#     And I save the response to file "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
-#     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
-#     And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
-
-   Scenario: Prepare test message
-     When I clear the message queue "SNB.FROM.NETREVEAL.1"
-     And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-       | SSSMP1VUIO-1406_testMessage_SOAP.xml |
+   Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
+     When I prepare an unique WLM TF message from SVN file "SSSMP1VUIO-1406_testMessage.xml"
+     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+     And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+     And I save all responses to file "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
+     And I read the checks from the response file and confirm HIT for unique message Id in file "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
+     And I remember the transaction ID associated with unique message ID from the response file "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
 
    Scenario Outline: Move First Alert To Rejected And Check No Second Response Is Sent
      When I log into NetReveal as "<users>"
@@ -31,7 +25,7 @@
      And I open menu item: "Group Work->Transaction Worklist"
     #Check Transaction is present in Active Transactions and open it
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
-     And I search for the remembered transaction ID number 1 in the Message Id field
+     And I search for the remembered transaction ID in the Message Id field
      And I open first Active Transaction on Transaction Worklist Page
      And I open Alert number "1" on Transaction Worklist Page
     #Execute Assign action
@@ -49,7 +43,6 @@
      And I search and select for "%System%" user in "SSU Supervisor Group" group on the Search EIM User Page
      And I assert that Alert status is "Reject Requested"
     #Execute Reject action
-     And I clear the message queue "SNB.FROM.NETREVEAL.1"
      And I hove over Key Actions button
      And I select key action type: "Reject"
      And I see following values in dropdown field
@@ -86,10 +79,12 @@
      And I am on Main Menu
      And I open menu item: "Group Work->Transaction Worklist"
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-     And I search for the remembered transaction ID number 1 in the Message Id field
+     And I search for the remembered transaction ID in the Message Id field
      And I should see "Open" in the "Response" column
-     #Check no second response after alert is Rejected
-     And I confirm there is no second response on queue "SNB.FROM.NETREVEAL.1"
+     #Check no second response after alert is Released
+     And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+     And I save all responses to file "testFiles/MxMessages/1406noSecondResponse.xml.out"
+     Then I confirm there is no second response for remembered unique message id in file "testFiles/MxMessages/1406noSecondResponse.xml.out"
      Examples:
        | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain |
        | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | SSU    |
@@ -101,7 +96,7 @@
      And I am on Main Menu
      And I open menu item: "Group Work->Transaction Worklist"
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-     And I search for the remembered transaction ID number 1 in the Message Id field
+     And I search for the remembered transaction ID in the Message Id field
      And I open first Active Transaction on Transaction Worklist Page
      And I open Alert number "2" on Transaction Worklist Page
     #Execute Assign action
@@ -145,18 +140,18 @@
      And I am on Main Menu
      And I open menu item: "Group Work->Transaction Worklist"
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-     And I search for the remembered transaction ID number 1 in the Message Id field
+     And I search for the remembered transaction ID in the Message Id field
      And I should see "Failed" in the "Response" column
      #Check transaction deleted from Active Transactions
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
-     And I search for the remembered transaction ID number 1 in the Message Id field
+     And I search for the remembered transaction ID in the Message Id field
      And I wait here for: "3" seconds
      And I assert that I can see any element with the following texts
      | No records found |
-     #Check second response after alert is Released
-     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-     And I save the response to file "testFiles/MxMessages/1406secondResponse.xml.out"
-     And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/1406secondResponse.xml.out"
+#Check second response after alert is Rejected
+     And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+     And I save all responses to file "testFiles/MxMessages/1406secondResponse.xml.out"
+     Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/1406secondResponse.xml.out"
 
 
      Examples:
