@@ -175,6 +175,7 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
       | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SarieMX     |
       | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SWIFT       |
       | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SARIE       |
+      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | MoneyGram   |
     #  | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | QuickPay    |
 
   Scenario Outline: Verify if Payment Operations Investigator can perform Request Information from Under Investigation and No Response, and No response from Information Received.
@@ -278,6 +279,7 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
       | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
       | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
       | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SARIE       |
+      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | MoneyGram   |
     #  | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | QuickPay    |
 
 
@@ -367,4 +369,5 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
       | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
       | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
       | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SARIE       |
+      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | MoneyGram   |
     #  | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | QuickPay    |
