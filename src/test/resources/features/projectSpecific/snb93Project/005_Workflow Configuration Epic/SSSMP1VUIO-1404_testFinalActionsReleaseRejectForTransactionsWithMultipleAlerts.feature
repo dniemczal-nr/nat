@@ -12,13 +12,12 @@
      Given I open NetReveal Environment
 
    Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
-     When I clear the message queue "SNB.FROM.NETREVEAL.1"
-     And I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1404_testMessage.xml"
+     When I prepare an unique WLM TF message from SVN file "SSSMP1VUIO-1404_testMessage.xml"
      And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-     And I save the response to file "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
-     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
-     And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
+     And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+     And I save all responses to file "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
+     And I read the checks from the response file and confirm HIT for unique message Id in file "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
+     And I remember the transaction ID associated with unique message ID from the response file "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
 
    Scenario Outline: Move First Alert To Released And Check No Second Response Is Sent
      When I log into NetReveal as "<users>"
@@ -76,8 +75,8 @@
      And I should see "Open" in the "Response" column
      #Check no second response after alert is Released
      And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
-     And I save the response which can be empty to file "testFiles/MxMessages/1404noSecondResponse.xml.out"
-     And I check the Id tag in the response file "testFiles/MxMessages/1404noSecondResponse.xml.out" should not be "SSSMP1VUIO-1404_tstmsg001" for unexpected second response
+     And I save all responses to file "testFiles/MxMessages/1404noSecondResponse.xml.out"
+     Then I confirm there is no second response for remembered unique message id in file "testFiles/MxMessages/1404noSecondResponse.xml.out"
 
      Examples:
        | users | Action  | Comment          | AuditFromStatus   | AuditToStatus | Reason | Domain |
@@ -151,9 +150,9 @@
      And I assert that I can see any element with the following texts
        | No records found |
      #Check second response after alert is Rejected
-     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-     And I save the response to file "testFiles/MxMessages/1404secondResponse.xml.out"
-     And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/1404secondResponse.xml.out"
+     And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+     And I save all responses to file "testFiles/MxMessages/1404secondResponse.xml.out"
+     Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/1404secondResponse.xml.out"
 
 
      Examples:
