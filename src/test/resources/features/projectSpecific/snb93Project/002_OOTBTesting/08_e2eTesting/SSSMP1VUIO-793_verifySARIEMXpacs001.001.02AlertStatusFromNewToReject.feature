@@ -49,17 +49,13 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
       | sender_iso2                   | SA                                                                                                   |
 
     #Execute Assign action
-
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
-
      # Request Escalation action
-
     And I hove over Key Actions button
-    And I wait here for: "2" seconds
     And I select key action type: "Request Escalation"
     And I select value: "Require Compliance Investigation" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -67,11 +63,8 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Escalation Requested"
-
     # Compliance Confirmation action
-
     And I hove over Key Actions button
-    And I wait here for: "2" seconds
     And I select key action type: "Escalate to Compliance"
     And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -79,11 +72,8 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
-
     # Compliance Request Reject action
-
     And I hove over Key Actions button
-    And I wait here for: "2" seconds
     And I select key action type: "Compliance Request Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -91,11 +81,8 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
-
     # Reject action
-
     And I hove over Key Actions button
-    And I wait here for: "2" seconds
     And I select key action type: "Reject"
     And I see following values in dropdown field
       | VALUE                                  | DROPDOWN FIELD NAME |
@@ -117,7 +104,6 @@ Feature: SSSMP1VUIO-793 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
-    And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
        #Audit log verification
