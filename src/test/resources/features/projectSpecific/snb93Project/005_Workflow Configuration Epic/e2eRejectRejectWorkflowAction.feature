@@ -30,21 +30,21 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
       | Status          | New        |
       | Date From       | 01/05/2009 |
       | Message ID      | remembered |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+    And I filter results by "Type/Sub-Type" column with "<1st Alert Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I clear the message queue "<2nd Response Queue>"
    #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
-    And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System User%" user in "<1st Alert Domain Investigator Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Workflow completion success message is visible on Alert Details Page
    #MAKING Request Release ON ALERT
     And I select key action type: "Request Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "AML Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I select value: "<1st Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I search and select for "%System%" user in "AML Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "<1st Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
     #Execute Release action
     And I hove over Key Actions button
@@ -73,20 +73,20 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
       | Status          | New        |
       | Date From       | 01/05/2009 |
       | Message ID      | remembered |
-    And I filter results by "Type/Sub-Type" column with "Compliance" value
+    And I filter results by "Type/Sub-Type" column with "<2nd Alert Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
    #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
-    And I search and select for "%System User%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System User%" user in "<2nd Alert Domain Investigator Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Workflow completion success message is visible on Alert Details Page
    #MAKING Request Release ON ALERT
     And I select key action type: "Request Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I select value: "<2nd Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "<2nd Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
     #Execute Release action
     And I hove over Key Actions button
@@ -122,8 +122,8 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
     And I read the checks from the response file and confirm APPROVED for second <value> tags "<Output Path>"
 
     Examples:
-      | XML SOAP File                                   | 2nd Response Queue  | Output Path                                       |
-#      | SWIFT_MT_2ALERTS_TESTDATA_SOAP.xml              | BESS.OUT.2          | testFiles/MxMessages/SWIFTMTINMessage.xml.out     |
-      | MONEYGRAM_2ALERTS_TESTDATA_SOAP.xml             | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out   |
-#      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml       | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out    |
-#      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml   | QPMG.OUT.2          | testFiles/MxMessages/QuickPayRMTINMessage.xml.out |
+      | XML SOAP File                                   | 2nd Response Queue  | Output Path                                        | 1st Alert Domain    | 1st Alert Domain Investigator Group    |  1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group  | 2nd Alert Domain Supervisor Group |
+      #| SWIFT_IN_2ALERTS_TESTDATA_SOAP.xml              | BESS.OUT.2          | testFiles/MxMessages/SWIFTINMessage.xml.out        | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+      | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA_SOAP.xml      | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out    | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml       | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out     | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml   | QPMG.OUT.2          | testFiles/MxMessages/QuickPayRMBINMessage.xml.out  | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
