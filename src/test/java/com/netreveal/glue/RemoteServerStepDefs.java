@@ -28,9 +28,11 @@ public class RemoteServerStepDefs {
 
     @Given("I set connection with {int} BATCH server")
     public void iSetConnectionWithBatchServer(int batchServerNo) {
+        String authValue = (Config.getProjectName().contains("SAAS")) ? Config.getBatchServerPassword() :
+                Config.getBatchServerPrivateKeyLocalPath(batchServerNo);
         remoteServerOperations.setConnection(Config.getBatchServerUserName(batchServerNo),
                 Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                authValue);
     }
 
     @Given("I set connection with SMBD server")

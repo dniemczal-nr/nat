@@ -109,6 +109,7 @@ public class Constants {
     public static final String sBatchTestFilesFolderPath = sTestDataFolderPath + "/batch";
     public static final String sAquisitionFeedbackFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
             + "feedback";
+    public static final String sBatchServerPassword = "batchServerPassword";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
     public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";
 
@@ -160,13 +161,13 @@ public class Constants {
     public static final String sApplicationHostName = "application.hostname";
     public static final int DEFAULT_WAIT_INTERVAL_IN_SECONDS = 6;
     public static String sMxMessageEnvelope =
-            "<Message>\n" +
-            "    <Id>idplaceholder</Id>\n" +
-            "    <Type>SWIFT-MX</Type>\n" +
-            "    <Sequence>WLMAGS_GenericTransaction_RT_JMS</Sequence>\n" +
-            "    <Data><![CDATA[\n" +
-            "    QWERTY\n" +
-            "    ]]>\n" +
-            "    </Data>\n" +
-            "</Message>\n";
+            "<Message>\n"
+                    + "    <Id>idplaceholder</Id>\n"
+                    + "    <Type>SWIFT-MX</Type>\n"
+                    + "    <Sequence>WLMAGS_GenericTransaction_RT_JMS</Sequence>\n"
+                    + "    <Data><![CDATA[\n"
+                    + "    QWERTY\n"
+                    + "    ]]>\n"
+                    + "    </Data>\n"
+                    + "</Message>\n";
 }

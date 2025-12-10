@@ -24,7 +24,7 @@ public class MqHandler {
 
     private Connection connection;
     private Session session;
-    private MessageProducer mProducer;
+    private MessageProducer messageProducer;
 
     public MqHandler(String hostname, int port, String channel, String queueManager, String queueName, String userId,
                      String userPwd) {
@@ -47,7 +47,7 @@ public class MqHandler {
             connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
             connection = connectionFactory.createConnection(userId, userPwd);
             session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
-            mProducer = session.createProducer(session.createQueue(queueName));
+            messageProducer = session.createProducer(session.createQueue(queueName));
         } catch (JMSException e) {
             throw new RuntimeException(e);
         }
@@ -55,7 +55,7 @@ public class MqHandler {
 
     public void closeConnectionResources() {
         try {
-            mProducer.close();
+            messageProducer.close();
             session.close();
             connection.close();
         } catch (JMSException e) {
@@ -65,7 +65,7 @@ public class MqHandler {
 
     public void sendWithoutResourceReallocation(String message) throws JMSException {
         try {
-            mProducer.send(session.createTextMessage(message));
+            messageProducer.send(session.createTextMessage(message));
         } catch (Exception e) {
             logger.error("Failed to send message to queue: {}", queueName, e);
             throw e;
@@ -119,20 +119,26 @@ public class MqHandler {
             logger.error("Failed to send message to queue: {}", queueName, e);
             throw e;
         } finally {
-            if (mProducer != null) try {
-                mProducer.close();
-            } catch (JMSException e) {
-                logger.warn("Failed to close producer", e);
+            if (mProducer != null) {
+                try {
+                    mProducer.close();
+                } catch (JMSException e) {
+                    logger.warn("Failed to close producer", e);
+                }
             }
-            if (session != null) try {
-                session.close();
-            } catch (JMSException e) {
-                logger.warn("Failed to close session", e);
+            if (session != null) {
+                try {
+                    session.close();
+                } catch (JMSException e) {
+                    logger.warn("Failed to close session", e);
+                }
             }
-            if (connection != null) try {
-                connection.close();
-            } catch (JMSException e) {
-                logger.warn("Failed to close connection", e);
+            if (connection != null) {
+                try {
+                    connection.close();
+                } catch (JMSException e) {
+                    logger.warn("Failed to close connection", e);
+                }
             }
         }
     }
@@ -168,8 +174,8 @@ public class MqHandler {
                 Message message = (Message) enumeration.nextElement();
                 if (message instanceof TextMessage) {
                     String payload = ((TextMessage) message).getText();
-                    if (payload.contains(contained)
-                        && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
+                    if (payload.contains(contained) && Math.abs(System.currentTimeMillis() - message
+                            .getJMSTimestamp()) < 86400000) {
                         latestMessageContaining = payload;
                     }
                 }
@@ -296,8 +302,8 @@ public class MqHandler {
             Message message = (Message) enumeration.nextElement();
             if (message instanceof TextMessage) {
                 String payload = ((TextMessage) message).getText();
-                if (payload.contains(contained)
-                    && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
+                if (payload.contains(contained) && Math.abs(System.currentTimeMillis() - message
+                        .getJMSTimestamp()) < 86400000) {
                     latestMessageContaining = payload;
                 }
             }

@@ -71,15 +71,21 @@ public class Config {
     }
 
     public static String getLoginURL() {
-        String loginURL = "https://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
+        String loginURL = (Config.getProjectName().contains("SAAS")) ? "https://" + getAppHostName() + appsLoginURL
+                :  "https://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
         return loginURL;
     }
 
     public static String getLogoutURL() {
-        String logoutURL = "https://" + getAppHostName() + ":" + getAppPort() + appsLogoutURL;
+        String logoutURL = (Config.getProjectName().contains("SAAS")) ? "https://" + getAppHostName() + appsLogoutURL
+                :  "https://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
         System.out.println("Logout URL: " + logoutURL);
         return logoutURL;
+    }
+
+    public static String getBatchServerPassword() {
+        return getProperty(sBatchServerPassword, false);
     }
 
     public static String getAcquisitionFolderOnBatchServerPath() {

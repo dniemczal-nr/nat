@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 public class CsvReader {
     private static final Logger logger = LoggerFactory.getLogger(CsvReader.class);
     private static final int EXPECTED_COLUMNS = 16;
+
     public ArrayList<MessageCsvRow> read(String filename) {
         ArrayList<MessageCsvRow> messageCsvRows = new ArrayList<>();
         String fileContent = FileReaderSupport.read(filename);

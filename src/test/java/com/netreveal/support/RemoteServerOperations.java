@@ -39,14 +39,24 @@ public class RemoteServerOperations {
         return instance;
     }
 
-    public void setConnection(String username, String host, int port, String privKeyPath) {
+    public void setConnection(String username, String host, int port, String privKeyPathOrPassword) {
         try {
-            jsch.addIdentity(privKeyPath);
-            session = jsch.getSession(username, host, port);
-            session.setConfig("PreferredAuthentications", "publickey");
-            java.util.Properties config = new java.util.Properties();
-            config.put("StrictHostKeyChecking", "no");
-            session.setConfig(config);
+            // In SAAS login for batch is via login/password, otherwise via private key
+            if (Config.getProjectName().contains("SAAS")) {
+                session = jsch.getSession(username, host, port);
+                session.setConfig("PreferredAuthentications", "password");
+                session.setPassword(privKeyPathOrPassword);
+                java.util.Properties config = new java.util.Properties();
+                config.put("StrictHostKeyChecking", "no");
+                session.setConfig(config);
+            } else {
+                jsch.addIdentity(privKeyPathOrPassword);
+                session = jsch.getSession(username, host, port);
+                session.setConfig("PreferredAuthentications", "publickey");
+                java.util.Properties config = new java.util.Properties();
+                config.put("StrictHostKeyChecking", "no");
+                session.setConfig(config);
+            }
         } catch (JSchException e) {
             throw new RuntimeException("Failed to create Jsch Session object.", e);
         }
