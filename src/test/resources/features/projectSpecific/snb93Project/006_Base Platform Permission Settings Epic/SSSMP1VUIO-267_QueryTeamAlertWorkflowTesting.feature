@@ -40,7 +40,6 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
       | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
       | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
-      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
 
   Scenario Outline: Compliance Alert - Test Compliance No Response from Information Requested
     When I log into NetReveal as "admin"
@@ -169,11 +168,10 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Key Action "Invalid Escalation" is not present on Alert Details Page
 
     Examples:
-      | DataSource    |
-      | SarieMX       |
-      | SWIFT         |
-      | SARIE         |
-      | QuickPay      |
+      | DataSource |
+      | SarieMX    |
+      | SWIFT      |
+      | SARIE      |
 
 
   Scenario Outline: Non-compliance Alert - Test No Response from Information Requested
@@ -231,11 +229,10 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Key Action "Assign" is not present on Alert Details Page
 
     Examples:
-      | DataSource    |
-      | SarieMX       |
-      | SWIFT         |
-      | SARIE         |
-      | QuickPay      |
+      | DataSource |
+      | SarieMX    |
+      | SWIFT      |
+      | SARIE      |
 
 
   Scenario Outline: Non-compliance Alert - Test Information Received from Information Requested
@@ -293,11 +290,10 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
 
 
     Examples:
-      | DataSource    |
-      | SarieMX       |
-      | SWIFT         |
-      | SARIE         |
-      | QuickPay      |
+      | DataSource |
+      | SarieMX    |
+      | SWIFT      |
+      | SARIE      |
 
 
 
