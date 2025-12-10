@@ -439,7 +439,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void openTransactionNew() {
-        String path = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[1]";
+        String path = "//td[contains(@class,'NO_OF_ALERTS')]/a[@convert-to-form and starts-with(@href, '/netreveal/screen/view.do') and @title]";
         By linkBy = By.xpath(path);
 
         // Wait for overlays before searching for and clicking link
@@ -466,7 +466,10 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             } catch (ElementClickInterceptedException e) {
                 waits.waitForProcessingToFinish(processingTable);
                 // optionally sleep a tiny bit before retrying
-                try { Thread.sleep(300); } catch (InterruptedException ignored) { }
+                try {
+                    Thread.sleep(300);
+                } catch (InterruptedException ignored) {
+                }
             }
         }
         if (!clicked) {
