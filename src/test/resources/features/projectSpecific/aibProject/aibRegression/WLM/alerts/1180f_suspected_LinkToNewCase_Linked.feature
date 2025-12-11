@@ -12,7 +12,7 @@ Feature: WLM - 1180f - Alert - User can perform "Link to New Case" action on "Su
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value        |
       | Date From       | 10/11/2022   |

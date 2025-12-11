@@ -12,7 +12,7 @@ Feature: WLM - 1171e - Alert - User can perform "Assign" action on Alert Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value        |
       | Date From       | 10/11/2022   |
@@ -43,7 +43,7 @@ Feature: WLM - 1171e - Alert - User can perform "Assign" action on Alert Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value        |
       | Date From       | 10/11/2022   |

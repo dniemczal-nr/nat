@@ -3,16 +3,16 @@
 @AIB_WLM_Screens_Regression
 @EAUV9-1191
 
-Feature: WLM - 1191 - Alert - Admin can perform "Match" and "Confirm" action on Alert Page
+Feature: WLM - 1191 - Alert - User can perform "Match" and "Confirm" action on Alert Page
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Admin can perform "Match" and "Confirm" action on Alert Page
+  Scenario Outline: "<user>" can perform "Match" and "Confirm" action on Alert Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
       | Date From       | 10/05/2025 |

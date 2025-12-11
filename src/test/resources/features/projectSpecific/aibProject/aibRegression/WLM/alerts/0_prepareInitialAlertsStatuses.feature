@@ -19,7 +19,7 @@ Feature: WLM - 0 - Alert - Prepare initial alerts statuses
       | Type/Sub-Type               | WLM        |
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
       | Alert ID        | remembered |
