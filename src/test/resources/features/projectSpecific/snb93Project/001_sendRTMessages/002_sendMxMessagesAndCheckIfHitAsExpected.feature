@@ -12,11 +12,11 @@ Feature: 00 Sanity - 10 - Verification of MX message processing in real-time
     Given I open NetReveal Environment
 
   Scenario: Sending an MX message using MQ, and checking the WLM response
-    When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-739_Pain001.xml"
+    When I prepare an unique WLM TF message from SVN file "SSSMP1VUIO-739_Pain001.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-    And I save the response to file "testFiles/MxMessages/sanity/messages/sanitymxMessage.xml.out"
-    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/sanitymxMessage.xml.out"
+    And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+    And I save all responses to file "testFiles/MxMessages/sanity/messages/sanitymxMessage.xml.out"
+    And I read the checks from the response file and confirm HIT for unique message Id in file "testFiles/MxMessages/sanity/messages/sanitymxMessage.xml.out"
 
   Scenario: Sending an MT message using SOAP, and checking the WLM response
     When I send messages via SOAP API from files and return with "HIT"
