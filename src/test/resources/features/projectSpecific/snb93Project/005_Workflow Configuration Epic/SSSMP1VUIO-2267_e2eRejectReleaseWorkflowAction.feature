@@ -4,7 +4,9 @@
 @snb_apps_93
 @snb_apps_93_2.2.0
 @SSSMP1VUIO-2267
-@snb_apps_93_005
+
+# Disabling as this test will be covered by SSSMP1VUIO-e2eRejectRelease
+#@snb_apps_93_005
 
 Feature: SSSMP1VUIO-2267 e2e NAT TC (Reject + Release Use Case) 2nd resp for MG message (MONEYGRAM-IN-SNB sequence) for transactions with multiple alerts
 

@@ -4,7 +4,9 @@
 @snb_apps_93
 @snb_apps_93_2.2.0
 @SSSMP1VUIO-2266
-@snb_apps_93_005
+
+# Disabling as this test will be covered by SSSMP1VUIO-e2eReleaseRelease
+# @snb_apps_93_005
 
 Feature: SSSMP1VUIO-2266 e2e (Release + Release Use Case) 2nd resp for MG message (MONEYGRAM-IN-SNB sequence) for transactions with multiple alerts (SOAP API)
 
