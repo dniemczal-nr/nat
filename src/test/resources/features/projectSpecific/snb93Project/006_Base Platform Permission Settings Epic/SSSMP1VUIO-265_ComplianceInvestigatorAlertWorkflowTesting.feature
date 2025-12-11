@@ -54,6 +54,8 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SWIFT      |
       | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | SARIE      |
       | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SARIE      |
+      | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | MoneyGram  |
+      | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | MoneyGram  |
     #  | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | QuickPay   |
     #  | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | QuickPay   |
 
@@ -120,6 +122,8 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SWIFT      |
       | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | SARIE      |
       | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SARIE      |
+      | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | MoneyGram  |
+      | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | MoneyGram  |
     #  | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | QuickPay   |
     #  | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | QuickPay   |
 
@@ -186,6 +190,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator |  Compliance            | SarieMX     |
       | compliance_investigator |  Compliance            | SWIFT       |
       | compliance_investigator |  Compliance            | SARIE       |
+      | compliance_investigator |  Compliance            | MoneyGram   |
     #  | compliance_investigator |  Compliance            | QuickPay    |
 
 
@@ -258,6 +263,8 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Reject  | Reject Requested  | Reject      | SWIFT      |
       | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Release | Release Requested | Release     | SARIE      |
       | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Reject  | Reject Requested  | Reject      | SARIE      |
+      | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Release | Release Requested | Release     | MoneyGram  |
+      | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Reject  | Reject Requested  | Reject      | MoneyGram  |
     #  | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Release | Release Requested | Release     | QuickPay   |
     #  | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Reject  | Reject Requested  | Reject      | QuickPay   |
 
@@ -334,6 +341,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SarieMX     |
       | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SWIFT       |
       | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SARIE       |
+      | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | MoneyGram   |
     #  | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | QuickPay    |
 
   Scenario Outline: 6 - Escalated Alert - Positive test for Compliance Investigator to execute Invalid Escalation
@@ -396,4 +404,5 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SarieMX     |
       | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SWIFT       |
       | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SARIE       |
+      | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | MoneyGram   |
     #  | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | QuickPay    |
