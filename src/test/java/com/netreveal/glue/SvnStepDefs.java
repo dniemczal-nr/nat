@@ -58,6 +58,37 @@ public class SvnStepDefs {
         System.out.println("Unique MessageId Value: " + uniqueId);
     }
 
+    @When("^I prepare an unique WLM TF messages from SVN file \"(.*)\"$")
+    public void iPrepareUniqueWlmTfMessagesFromSvn(String fileName) {
+        // Step 1: Read XML from SVN
+        String rawMessage = svnClient.getFileContentFromSvnRepository(
+                Config.getSvnRealTimeTestMessagesDirectory(), fileName
+        );
+
+        // Step 2: Find all <Id> tags and replace with unique values
+        java.util.regex.Pattern idPattern = java.util.regex.Pattern.compile("<Id>(.*?)</Id>");
+        java.util.regex.Matcher matcher = idPattern.matcher(rawMessage);
+        StringBuffer sb = new StringBuffer();
+        java.util.List<String> uniqueIds = new java.util.ArrayList<>();
+
+        while (matcher.find()) {
+            String originalId = matcher.group(1);
+            String uniqueSuffix = java.util.UUID.randomUUID().toString().replaceAll("[^A-Za-z0-9]", "").substring(0, 4);
+            String uniqueId = originalId + "_" + uniqueSuffix;
+            matcher.appendReplacement(sb, "<Id>" + uniqueId + "</Id>");
+            uniqueIds.add(uniqueId);
+        }
+        matcher.appendTail(sb);
+        String updatedMessage = sb.toString();
+
+        // Step 3: Store message and all unique IDs
+        message = updatedMessage;
+        System.out.println("Prepared WLM TF Message: " + message);
+        CommonDataHolder.getInstance().setWlmTfRawMessage(message);
+        CommonDataHolder.getInstance().setWlmTfRawMessageIds(uniqueIds); // You may need to add this method
+        System.out.println("Unique MessageId Values: " + uniqueIds);
+    }
+
     @When("^I prepare an unique WLM TF message from path \"(.*)\"$")
     public void iPrepareRawAWlmTfMessageFromPath(String filePath) {
         // Step 1: Read XML from local file
