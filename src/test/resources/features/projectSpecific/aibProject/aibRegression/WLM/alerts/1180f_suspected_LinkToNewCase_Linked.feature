@@ -22,7 +22,7 @@ Feature: WLM - 1180f - Alert - User can perform "Link to New Case" action on "Su
     And I remember and log in console First Not Locked Alert Id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     When I select key action "<action>" on Alert Details Page
-    And I enter the comment on Action Comment Section and stay on this alert on Alert Details Page
+    And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
     Then I assert that Alert status is "<toStatus>" on Alert Details Page
     When I click on Audit button on Alert Details Page
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page

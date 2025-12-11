@@ -497,7 +497,6 @@ public class GroupWorkStepDefs {
     @When("I enter the comment on Action Comment Section and stay on this alert on Alert Details Page")
     public void iEnterTheCommentOnActionCommentSectionAndStayOnThisAlertOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.chooseCheckbox("On PEP List");
         alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.chooseActionOnSave("stay on this alert");
         alertDetailsManualPage.clickSave();

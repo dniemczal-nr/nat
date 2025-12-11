@@ -454,7 +454,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void applyFiltersToWlmResultView(List<Map<String, String>> mapList) {
-        resetResultView();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -769,7 +768,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void openFirstNotLockedAlert() {
-        resetResultView();
         waits.waitForProcessingToFinish(processingTable);
         goToNextPageIfNotLockedAlertIsNotPresent();
         waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
@@ -905,7 +903,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void getFirstNotLockedAlertId() {
-        resetResultView();
         waits.waitForProcessingToFinish(processingTable);
         String alertId = firstNotLockedAlert.getText();
         scenarioDataContainer.putValue("alertId", alertId);

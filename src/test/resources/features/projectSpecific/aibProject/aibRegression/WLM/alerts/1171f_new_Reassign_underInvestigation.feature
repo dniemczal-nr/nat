@@ -39,5 +39,5 @@ Feature: WLM - 1191 - Alert - Admin can perform "Match" and "Confirm" action on 
       | To Status    | <toStatus>     |
 
     Examples:
-      | user                   | userFullName            | action | initStatus | toStatus            |
-      | autotest_wlmsupervisor | autotest wlm supervisor | Assign | New        | Under Investigation |
+      | user                    | userFullName            | action | initStatus | toStatus            |
+      | autotests_wlmsupervisor | autotest wlm supervisor | Assign | New        | Under Investigation |

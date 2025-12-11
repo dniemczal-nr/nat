@@ -12,13 +12,17 @@ Feature: WLM - 1180c - Alert - User can perform "Disprove" action on "Suspected"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value        |
       | Date From       | 10/11/2022   |
       | Active/Inactive | Active       |
       | Type/Sub-Type   | WLM          |
       | Status          | <initStatus> |
+    And I apply the following filters in WLM result view on All Alerts:
+      | field                      | value |
+      | NumberOfMatchesFrom Filter | 1     |
+      | NumberOfMatchesTo Filter   | 1     |
     And I remember and log in console First Not Locked Alert Id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     When I select key action "<action>" on Alert Details Page

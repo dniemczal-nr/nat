@@ -73,5 +73,5 @@ Feature: WLM - 1171e - Alert - User can perform "Assign" action on Alert Page
       | To Status    | <toStatus>     |
 
     Examples:
-      | user                   | userFullName            | action | initStatus | toStatus |
-      | autotest_wlmsupervisor | autotest wlm supervisor | Assign | New        | New      |
+      | user                    | userFullName            | action | initStatus | toStatus |
+      | autotests_wlmsupervisor | autotest wlm supervisor | Assign | New        | New      |
