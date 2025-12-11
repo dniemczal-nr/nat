@@ -1419,6 +1419,55 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
+    @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section by name: \"([^\"]*)\"$")
+    public void iSeeValueInFieldInRowInSectionByName(
+            String expectedValue, String fieldName, String rowNumber, String sectionName) throws Throwable {
+        WebElement section = null;
+        Exception lastError = null;
+        try {
+            section = driver.findElement(By.id(sectionName));
+        } catch (Exception e) {
+            lastError = e;
+        }
+        if (section == null) {
+            try {
+                section = driver.findElement(By.id("sectionContent-" + sectionName));
+            } catch (Exception e) {
+                lastError = e;
+            }
+        }
+        if (section == null) {
+            try {
+                section = driver.findElement(By.xpath("//table[contains(@id,'" + sectionName + "')]"));
+            } catch (Exception e) {
+                lastError = e;
+            }
+        }
+        if (section == null) {
+            throw new NoSuchElementException("Section not found for name: " + sectionName, lastError);
+        }
+        int finalRowNumber = Integer.parseInt(rowNumber);
+        List<WebElement> rows = section.findElements(By.xpath(".//tbody/tr"));
+        if (rows.size() < finalRowNumber) {
+            throw new AssertionError("Row " + finalRowNumber + " does not exist in section " + sectionName);
+        }
+        WebElement row = rows.get(finalRowNumber - 1);
+        String value = "";
+        try {
+            value = row.findElement(By.xpath(
+                    String.format(".//td[contains(@class,'%s')]//span", fieldName)
+            )).getText().trim();
+        } catch (NoSuchElementException e) {
+            value = row.findElement(By.xpath(
+                    String.format(".//td[contains(@class,'%s')]", fieldName)
+            )).getText().trim();
+        }
+        if (!value.contains(expectedValue)) {
+            throw new AssertionError(String.format("Expected value '%s' in row %d, field '%s', section '%s', but found '%s'",
+                    expectedValue, finalRowNumber, fieldName, sectionName, value));
+        }
+    }
+
     @Then("^I do not see any value in field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
     public void iDoNotSeeValueInFieldInRowInSection(String fieldName, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
@@ -1822,11 +1871,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeFollowingValuesInTable(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
             try {
-                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")),
-                        valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
+                iSeeValueInFieldInRowInSectionByName(
+                        utils.getOrConvertValue(valueRow.get("VALUE")),
+                        valueRow.get("FIELD NAME"),
+                        valueRow.get("ROW NUMBER"),
+                        valueRow.get("SECTION NAME"));
             } catch (StaleElementReferenceException ex) {
-                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")),
-                        valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
+                iSeeValueInFieldInRowInSectionByName(
+                        utils.getOrConvertValue(valueRow.get("VALUE")),
+                        valueRow.get("FIELD NAME"),
+                        valueRow.get("ROW NUMBER"),
+                        valueRow.get("SECTION NAME"));
             }
         }
     }
