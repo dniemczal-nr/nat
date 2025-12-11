@@ -12,10 +12,9 @@ import org.xml.sax.SAXException;
 
 import javax.jms.JMSException;
 import javax.xml.parsers.ParserConfigurationException;
+import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -460,6 +459,10 @@ public class RealtimeStepDefs {
     public void iSaveAllResponsesToFile(String arg0) {
         System.out.println("Saving response to file: " + arg0);
         System.out.println("Response content:\n" + responses);
+        File file = new File(arg0);
+        if (file.exists()) {
+            file.delete();
+        }
         FileWriterSupport.write(arg0, responses, false); // overwrite
     }
 
@@ -598,6 +601,64 @@ public class RealtimeStepDefs {
         }
     }
 
+    @When("^I read the checks from the response file and confirm HIT for unique messages Id in file \"(.*)\"$")
+    public void iReadTheChecksFromTheResponseFileAndConfirmHITForUniqueIds(String responseFile) {
+        List<String> expectedIds = CommonDataHolder.getInstance().getWlmTfRawMessageIds();
+        if (expectedIds == null || expectedIds.isEmpty()) {
+            // Fallback to single ID for backward compatibility
+            expectedIds = new ArrayList<>();
+            String singleId = CommonDataHolder.getInstance().getWlmTfRawMessageId();
+            if (singleId != null) {
+                expectedIds.add(singleId);
+            }
+        }
+        String xmlContent = FileReaderSupport.read(responseFile);
+        System.out.println("DEBUG: Content of response file [" + responseFile + "]:\n" + xmlContent);
+
+        Pattern messagePattern = Pattern.compile("<Message>(.*?)</Message>", Pattern.DOTALL);
+        Matcher messageMatcher = messagePattern.matcher(xmlContent);
+
+        Map<String, Boolean> foundMap = new HashMap<>();
+        for (String id : expectedIds) {
+            foundMap.put(id, false);
+        }
+
+        while (messageMatcher.find()) {
+            String messageBlock = messageMatcher.group(1);
+            Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>");
+            Matcher idMatcher = idPattern.matcher(messageBlock);
+
+            if (idMatcher.find()) {
+                String currentId = idMatcher.group(1).trim();
+                if (foundMap.containsKey(currentId)) {
+                    foundMap.put(currentId, true);
+                    Pattern valuePattern = Pattern.compile("<value><!\\[CDATA\\[(.*?)\\]\\]></value>");
+                    Matcher valueMatcher = valuePattern.matcher(messageBlock);
+
+                    if (valueMatcher.find()) {
+                        String valueContent = valueMatcher.group(1).trim();
+                        if (!"HIT".equals(valueContent)) {
+                            throw new AssertionError(
+                                    "First <value> tag for Id " + currentId + " is not HIT. Found: " + valueContent
+                            );
+                        } else {
+                            System.out.println(
+                                    "Validation passed: First <value> tag for Id " + currentId + " is HIT."
+                            );
+                        }
+                    } else {
+                        throw new AssertionError("No <value> tag found for Id: " + currentId);
+                    }
+                }
+            }
+        }
+
+        for (Map.Entry<String, Boolean> entry : foundMap.entrySet()) {
+            if (!entry.getValue()) {
+                throw new AssertionError("No <Message> block found with Id: " + entry.getKey());
+            }
+        }
+    }
 
     @When("^I read the checks from the response file and confirm APPROVED for second <value> tags \"(.*)\"$")
     public void iReadTheChecksFromTheResponseFileAndConfirmApproved(String responseFile) {
