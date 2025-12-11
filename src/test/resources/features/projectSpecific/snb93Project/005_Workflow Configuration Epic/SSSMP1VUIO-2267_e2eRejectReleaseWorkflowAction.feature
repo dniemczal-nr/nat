@@ -1,8 +1,8 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-2269 -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-2267 -Dheadless=false
 
 @Background
 @snb_apps_93
-@snb_apps_93_2.1.0
+@snb_apps_93_2.2.0
 @SSSMP1VUIO-2267
 @snb_apps_93_005
 
@@ -21,12 +21,7 @@ Feature: SSSMP1VUIO-2267 e2e NAT TC (Reject + Release Use Case) 2nd resp for MG 
       And I read the checks from the response file and confirm HIT for first <value> tags "<Output Path>"
       And I remember the transaction ID from the response file "<Output Path>"
 
-    Examples:
-      | XML File                        | Incoming Queue  | 1st Response Queue | 2nd Response Queue   | Output Path                                     |
-      | MONEYGRAM_2ALERTS_TESTDATA.xml  | QPMG.IN         | QPMG.OUT.1         | QPMG.OUT.2           | testFiles/MxMessages/MONEYGRAMINMessage.xml.out |
-      #| SWIFT_MT_2ALERTS_TESTDATA.xml  | BESS.OUT.1      | BESS.OUT.1         | BESS.OUT.2           | testFiles/MxMessages/SWIFTINMessage.xml.out     |
-
-  Scenario Outline: 2-Test transaction status on All alerts matching screen - Released status
+  #REJECT FIRST ALERT
     When I clear the message queue "<2nd Response Queue>"
     And I log into NetReveal as "admin"
     And I am on Main Menu
@@ -70,15 +65,8 @@ Feature: SSSMP1VUIO-2267 e2e NAT TC (Reject + Release Use Case) 2nd resp for MG 
     And I search for the remembered transaction ID in the Message Id field
     And I should see "Open" in the "Response" column
 
-    Examples:
-      | 2nd Response Queue  |
-      | QPMG.OUT.2          |
-      #| BESS.OUT.2          |
-
-
-  Scenario Outline: 3-Test transaction status on All alerts matching screen - Released status
-    When I clear the message queue "<2nd Response Queue>"
-    And I log into NetReveal as "admin"
+ #REJECT FIRST ALERT
+     When I clear the message queue "<2nd Response Queue>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -137,6 +125,5 @@ Feature: SSSMP1VUIO-2267 e2e NAT TC (Reject + Release Use Case) 2nd resp for MG 
     And I read the checks from the response file and confirm APPROVED for second <value> tags "<Output Path>"
 
     Examples:
-      | 2nd Response Queue  | Output Path                                     |
-#      | BESS.OUT.2          | testFiles/MxMessages/SWIFTMTMessage.xml.out    |
-      | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out  |
+      | XML File                                | Incoming Queue  | 1st Response Queue | 2nd Response Queue   | Output Path                                     |
+      | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA.xml   | QPMG.IN         | QPMG.OUT.1         | QPMG.OUT.2           | testFiles/MxMessages/MONEYGRAMINMessage.xml.out |

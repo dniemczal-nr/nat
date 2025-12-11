@@ -17,8 +17,8 @@ Feature: SSSMP1VUIO-2274 Second Response From New to Rejected on two alerts from
     And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XMLSOAPFile> |
     Examples:
-      | XMLSOAPFile                           | SecondResponseQueue |
-      | QuickPay_2ALERTS_TESTDATA_SOAP_2274.xml | QPMG.OUT.2        |
+      | XMLSOAPFile                                     | SecondResponseQueue |
+      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP_2274.xml  | QPMG.OUT.2        |
 
   Scenario Outline: 1 - Release First Alert
     When I clear the message queue "<SecondResponseQueue>"
