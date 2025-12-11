@@ -179,7 +179,7 @@ public class Config {
     }
 
     public static String getTempFilesPath() {
-        return getEnvironmentFolderPath() + sTempFilesPath;
+        return getEnvironmentDependentDataFolderPath() + File.separator + appTestEnvironment + sTempFilesPath;
     }
 
     public static String getHomePath() {
