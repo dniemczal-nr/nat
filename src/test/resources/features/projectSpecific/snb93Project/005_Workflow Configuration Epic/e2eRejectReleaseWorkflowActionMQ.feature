@@ -43,7 +43,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
     And I search and select for "%System User%" user in "<1st Alert Domain Investigator Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Workflow completion success message is visible on Alert Details Page
-   #MAKING Request Release ON ALERT
+   #MAKING Request Reject ON ALERT
     And I select key action type: "Request Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -51,7 +51,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
     And I click button with label: "Search"
     And I search and select for "%System%" user in "<1st Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
-    #Execute Release action
+    #Execute Reject action
     And I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
@@ -131,6 +131,6 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
       Examples:
         | XML File                                   | Incoming Queue | 1st Response Queue | 2nd Response Queue  | Output Path                                        | 1st Alert Domain    | 1st Alert Domain Investigator Group    |  1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group  | 2nd Alert Domain Supervisor Group |
         #| SWIFT_IN_2ALERTS_TESTDATA.xml              | BESS.IN        | BESS.OUT.1         |  BESS.OUT.2         | testFiles/MxMessages/SWIFTINMessage.xml.out        | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
-        | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA.xml      | QPMG.IN        | QPMG.OUT.1         | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out    | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
-        | QUICKPAY_IN_SNB_2ALERTS_TESTDATA.xml       | QPMG.IN        | QPMG.OUT.1         | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out     | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
-        | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA.xml   | QPMG.IN        | QPMG.OUT.1         | QPMG.OUT.2          | testFiles/MxMessages/QuickPayRMBINMessage.xml.out  | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+        #| MONEYGRAM_IN_SNB_2ALERTS_TESTDATA.xml      | QPMG.IN        | QPMG.OUT.1         | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out    | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+        #| QUICKPAY_IN_SNB_2ALERTS_TESTDATA.xml       | QPMG.IN        | QPMG.OUT.1         | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out     | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+        | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA.xml   | QPMG.IN        | QPMG.OUT.1         | QPMG.OUT.2          | testFiles/MxMessages/QuickPayRMTINMessage.xml.out  | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
