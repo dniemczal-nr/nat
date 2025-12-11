@@ -334,12 +334,6 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstAvailableAlert();
     }
 
-    @When("^I select the given first available alert on All Alerts Page$")
-    public void iSelectTheFirstAvailableAlertOnAllAlertsPage1() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.selectFirstAvailableAlert1();
-    }
-
     @When("^I will remember First Available Alert Id on All Alerts Page$")
     public void iwillRememberFirstAvailableAlertIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -367,7 +361,11 @@ public class GroupWorkStepDefs {
     @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
     public void iFilterResultsByColumnWithValue(String columnName, String filterValue) {
         Utils utils = new Utils();
-        utils.filterResultsByColumnAndValue(columnName, filterValue);
+        if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
+            utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
+        } else {
+            utils.filterResultsByColumnAndValue(columnName, filterValue);
+        }
     }
 
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
@@ -685,7 +683,7 @@ public class GroupWorkStepDefs {
     @When("^I am searching for all alerts on All Alerts Page$")
     public void iAmSearchingForAllAlertsOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillDateFromField("30/11/2025");
+        allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.clickSearch();
     }
 
@@ -1595,6 +1593,14 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("I navigate and attach document on Alert Details Page if {string} is true")
+    public void iAttachDocumentOnAlertDetailsPage(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            iNavigateToTabOnTfAlertDetailsPage("Documents");
+            iAttachDocumentOnAlertDetailsPage();
+        }
+    }
+
     @When("^I attach document with name \"(.*)\" on Alert Details Page$")
     public void iAttachDocumentWithNameOnAlertDetailsPage(String fileName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1612,6 +1618,13 @@ public class GroupWorkStepDefs {
     public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isRememberedDocumentPresentOnAlertPage()).isTrue();
+    }
+
+    @Then("I assert that remembered document is present on Alert Details Page if {string} is true")
+    public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage();
+        }
     }
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
@@ -2526,5 +2539,19 @@ public class GroupWorkStepDefs {
         assertThat(
                 alertDetailsManualPage.isKeyActionAbsentOrNotClickable(keyAction)
         ).isTrue();
+    }
+
+    @When("I perform an outcome action if {string} is true")
+    public void iNavigateOutComeTabAndPerformOutComeAction(String outcomeActions) {
+        if (outcomeActions.equals("true")) {
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            int nextRow = 1;
+            while (alertDetailsManualPage.isRowDisplayedInAllMatchesTab(Integer.toString(nextRow))) {
+                alertDetailsManualPage.selectSpecifiedCheckboxInAllMatchesTab(Integer.toString(nextRow));
+                nextRow++;
+            }
+            alertDetailsManualPage.clickOutcomeInAllMatchesTab();
+            alertDetailsManualPage.clickSaveOutcome();
+        }
     }
 }

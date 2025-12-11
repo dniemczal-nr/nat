@@ -158,7 +158,7 @@ public class StepDefs {
         assertThat(areExpectedPresent && areUnexpectedAbsent).isTrue();
     }
 
-    @When("^I perform the complete NetReveal alert creation process with the following fields:$")
+    @When("^I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:$")
     public void iPerformCompleteNetRevealProcess(DataTable dataTable) throws Throwable {
         // Log into NetReveal
         simpleSupport = new SimpleSupport();
