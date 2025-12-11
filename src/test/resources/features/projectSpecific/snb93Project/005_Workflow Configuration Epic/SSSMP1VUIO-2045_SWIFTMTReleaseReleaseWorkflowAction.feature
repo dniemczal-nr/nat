@@ -5,7 +5,9 @@
  @snb_apps_93
  @snb_apps_93_2.1.0
  @SSSMP1VUIO-2045
- @snb_apps_93_005
+
+# Disabling as this test will be covered by SSSMP1VUIO-e2eReleaseRelease
+# @snb_apps_93_005
 
  Feature: SSSMP1VUIO-2045 SWIFT MT Second Response From New to Released on two alerts from the same transaction
 

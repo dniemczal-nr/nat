@@ -271,4 +271,14 @@ public class CommonDataHolder {
         return this.wlmTfRawMessageId;
     }
 
+    private List<String> wlmTfRawMessageIds;
+
+    public void setWlmTfRawMessageIds(List<String> ids) {
+        this.wlmTfRawMessageIds = ids;
+    }
+
+    public List<String> getWlmTfRawMessageIds() {
+        return this.wlmTfRawMessageIds;
+    }
+
 }

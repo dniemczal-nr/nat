@@ -18,10 +18,8 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     Given I open NetReveal Environment
 
   Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts, send to final status and send 2nd Response message
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+    When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
-
-    And I clear the message queue "<2nd Response Queue>"
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -32,9 +30,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
       | Date From       | 01/05/2009 |
       | Message ID      | remembered |
     And I filter results by "Type/Sub-Type" column with "<1st Alert Domain>" value
-    And I wait here for: "5" seconds
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I clear the message queue "<2nd Response Queue>"
     #MAKING ASSIGN ACTION ON ALERT
     When I select key action type: "Assign"
     And I search and select for "%System User%" user in "<1st Alert Domain Investigator Group>" group on the Search EIM User Page
@@ -56,7 +52,9 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     And I click button with label: "Save"
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
-    And I confirm there is no second response on queue "<2nd Response Queue>"
+    And I save all WLM TF responses on queue "<2nd Response Queue>"
+    And I save all responses to file "<Output Path>"
+    And I confirm there is no second response for remembered unique message id in file "<Output Path>"
        #Check Transaction status not updated
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
@@ -64,8 +62,6 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID number 1 in the Message Id field
     And I should see "Open" in the "Response" column
-
-    When I clear the message queue "<2nd Response Queue>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -118,10 +114,9 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     And I should see "Passed" in the "Response" column
 
     #Check second response after alert is Released
-    And I wait here for: "5" seconds
-    And I save the WLM TF response on queue "<2nd Response Queue>"
-    And I save the response to file "<Output Path>"
-    And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "<Output Path>"
+    And I save all WLM TF responses on queue "<2nd Response Queue>"
+    And I save all responses to file "<Output Path>"
+    And I read the checks from the response file and confirm DISAPPROVED for second <value> tags for unique message Id in file "<Output Path>"
 
     Examples:
       | XML SOAP File                                   | 2nd Response Queue  | Output Path                                        | 1st Alert Domain    | 1st Alert Domain Investigator Group    |  1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group  | 2nd Alert Domain Supervisor Group |

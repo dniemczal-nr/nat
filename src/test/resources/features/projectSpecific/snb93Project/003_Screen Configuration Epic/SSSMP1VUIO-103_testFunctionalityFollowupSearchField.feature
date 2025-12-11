@@ -177,7 +177,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I assert that Alert status is "Information Requested"
     #Change the Follow-up Flag value to "Y"
     And I click element by id: "popup_null__SNB_WLM_AlertDetails_FollowUpFlag__SNB_WLM_FollowUp_Popup"
-    And And I select value: "Yes" from dropdown list name: "SNB_FOLLOW_UP_FLAG" in the popup with id: "SNB_WLM_FollowUp_Popup"
+    And I select value: "Yes" from dropdown list name: "SNB_FOLLOW_UP_FLAG" in the popup with id: "SNB_WLM_FollowUp_Popup"
     And I input text: "Inf_Req_FollowUp_Y" into comment field with id: "SNB_WLM_FollowUp_Popup__SNB_WLM_FollowUp_Comment" in popup with id: "SNB_WLM_FollowUp_Popup"
     And I click element by id: "SNB_WLM_FollowUp_PopupSNB_WLM_FollowUp_Popup_Save0"
     #And I click on tab with label: "Audit Log"
@@ -211,7 +211,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Change the Follow-up Flag value back to "Y" so it can be reused in the next Scenario
     And I click element by id: "popup_null__SNB_WLM_AlertDetails_FollowUpFlag__SNB_WLM_FollowUp_Popup"
-    And And I select value: "Yes" from dropdown list name: "SNB_FOLLOW_UP_FLAG" in the popup with id: "SNB_WLM_FollowUp_Popup"
+    And I select value: "Yes" from dropdown list name: "SNB_FOLLOW_UP_FLAG" in the popup with id: "SNB_WLM_FollowUp_Popup"
     And I input text: "Inf_Req_FollowUp_Y" into comment field with id: "SNB_WLM_FollowUp_Popup__SNB_WLM_FollowUp_Comment" in popup with id: "SNB_WLM_FollowUp_Popup"
     And I click element by id: "SNB_WLM_FollowUp_PopupSNB_WLM_FollowUp_Popup_Save0"
     Then I am logging out
