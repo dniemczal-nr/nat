@@ -58,14 +58,14 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | AML    | Request Release | Release Requested | AML Supervisor Group | MoneyGram  |
     #  | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | QuickPay   |
     #  | AML    | Request Release | Release Requested | AML Supervisor Group | QuickPay   |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SarieMX    |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | SarieMX    |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SWIFT      |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | SWIFT      |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SARIE      |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | SARIE      |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | MoneyGram  |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | MoneyGram  |
+#      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SarieMX    |
+#      | AML    | Request Release | Release Requested | AML Supervisor Group | SarieMX    |
+#      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SWIFT      |
+#      | AML    | Request Release | Release Requested | AML Supervisor Group | SWIFT      |
+#      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SARIE      |
+#      | AML    | Request Release | Release Requested | AML Supervisor Group | SARIE      |
+#      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | MoneyGram  |
+#      | AML    | Request Release | Release Requested | AML Supervisor Group | MoneyGram  |
     #  | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | QuickPay   |
     #  | AML    | Request Release | Release Requested | AML Supervisor Group | QuickPay   |
 
@@ -108,17 +108,17 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
       | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
       | AML    | Request Information | Information Requested | Query Team Group | MoneyGram  |
-    #  | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
-      | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
-      | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
-      | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
-      | AML    | Request Information | Information Requested | Query Team Group | MoneyGram  |
-     # | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
-      | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
-      | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
-      | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
-      | AML    | Request Information | Information Requested | Query Team Group | MoneyGram  |
-    #  | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
+#    #  | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
+#      | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
+#      | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
+#      | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
+#      | AML    | Request Information | Information Requested | Query Team Group | MoneyGram  |
+#     # | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
+#      | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
+#      | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
+#      | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
+#      | AML    | Request Information | Information Requested | Query Team Group | MoneyGram  |
+#    #  | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
 
 
   Scenario Outline: Preparing No Response alert
