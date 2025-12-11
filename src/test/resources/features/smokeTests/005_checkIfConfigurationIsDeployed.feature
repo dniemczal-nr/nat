@@ -7,7 +7,7 @@ Feature: 005 - Smoke - Check if configuration is deployed
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if two files with .deployed are existing on UI
+  Scenario Outline: Check if file with proper version are existing on UI
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I check and remember core version from SVN

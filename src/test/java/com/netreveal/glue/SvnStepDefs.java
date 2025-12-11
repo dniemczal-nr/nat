@@ -28,6 +28,7 @@ public class SvnStepDefs {
         String sourceSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath("Version Properties");
         String destinationPath = testDataHandler.getSpecifiedTestFilesLocalPath("Temp");
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(sourceSvnDirectory, "version.properties", destinationPath);
+        logger.info("Downloading version.properties file");
         String versionFilePath = testDataHandler.getSpecifiedTestFilesLocalPath("Temp") + "/version.properties";
         try (BufferedReader br = new BufferedReader(new FileReader(versionFilePath))) {
             String line;
