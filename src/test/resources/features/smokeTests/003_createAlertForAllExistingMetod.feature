@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@SmokeTest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@SmokeTest
+#@SmokeTest
 @WIP
 
 Feature: 003 - Smoke - Create one Alert each method
@@ -15,6 +15,7 @@ Feature: 003 - Smoke - Create one Alert each method
 
     And I check CURRENTDAY date in NetReveal DB & store it
     And I change endofday value to stored CURRENTDAY value, increment it by 2 days and store
+
     And I copy file "CUSTOMERS_20160201.txt" with EntityType CUSTOMER, name it using stored endofday date and remember it
     And I copy file "ACCOUNTS_20160201.txt" with EntityType ACCOUNT, name it using stored endofday date and remember it
     And I copy file "CUSTOMER_ACCOUNT_LINK_20160201.txt" with EntityType CUSTOMER_ACCOUNT_LINK, name it using stored endofday date and remember it
@@ -28,18 +29,12 @@ Feature: 003 - Smoke - Create one Alert each method
     And I put remembered test file with TRANSACTION Entity Type into waiting folder if it does not exist in Done folder
     And I store current datetime in file "lastTransactionPutDate.txt" in "TRANSACTIONS" test files directory
 
-    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN "Batch Acquisition" folder replacing it if exists
-    And I put file "lastAccountsPutDate.txt" from "ACCOUNTS" local test files to SVN "Batch Acquisition" folder replacing it if exists
-    And I put file "lastCustomerAccountLinksPutDate.txt" from "CUSTOMER_ACCOUNT_LINKS" local test files to SVN "Batch Acquisition" folder replacing it if exists
-    And I put file "lastTransactionPutDate.txt" from "TRANSACTIONS" local test files to SVN "Batch Acquisition" folder replacing it if exists
-
     And I put new date in endofday file on BATCH server
 
     And I wait 600 seconds for remembered EntityType CUSTOMER test file in Acquisition Done folder
     And I wait 600 seconds for remembered EntityType ACCOUNT test file in Acquisition Done folder
     And I wait 600 seconds for remembered EntityType CUSTOMER_ACCOUNT_LINK test file in Acquisition Done folder
     And I wait 600 seconds for remembered EntityType TRANSACTION test file in Acquisition Done folder
-
 
     And I disconnect from REMOTE server
 

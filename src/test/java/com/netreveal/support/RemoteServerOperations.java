@@ -280,34 +280,30 @@ public class RemoteServerOperations {
 
     public boolean waitForFileInRemoteDirectory(String remoteDirectoryPath, String fileName, int maxWaitTimeInSeconds) {
         String fullPath = remoteDirectoryPath + "/" + fileName;
+        try {
+            sftpChannel.cd(remoteDirectoryPath);
+        } catch (SftpException dirEx) {
+            logger.error("Remote directory not found: {}", remoteDirectoryPath, dirEx);
+            return false;
+        }
         for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
-            List<String> listOfFiles = new ArrayList<>();
             try {
-                sftpChannel.cd(remoteDirectoryPath);
-                logger.info("Found file size: " + sftpChannel.lstat(fullPath).getSize() + " B");
-                count = maxWaitTimeInSeconds + 1;
-                Vector<ChannelSftp.LsEntry> fileList = sftpChannel.ls(remoteDirectoryPath);
-                for (ChannelSftp.LsEntry entry : fileList) {
-                    listOfFiles.add(entry.getFilename());
-                }
-            } catch (SftpException e) {
-                e.printStackTrace();
-            }
-            if (listOfFiles.contains(fileName)) {
-                logger.info("Remote Server Connection: {}", "Checking if the file exists: "
-                        + fullPath + "\n        waitForFileInRemoteDirectory() -> file EXISTS");
+                sftpChannel.lstat(fullPath);
+                logger.info("File found: {}", fullPath);
                 return true;
-            } else {
-                if (count == maxWaitTimeInSeconds) {
-                    logger.warn("Remote Server Connection: {}", "Checking if the file exists: "
-                            + fullPath + "      waitForFileInRemoteDirectory() -> file NOT FOUND");
-                } else {
-                    logger.info("Remote Server Connection: {}", "Checking if the file exists: "
-                            + fullPath + " - attempt No: " + count);
+            } catch (SftpException e) {
+                logger.info("File not found... Retry in: 1 sec");
+            }
+            if (count < maxWaitTimeInSeconds) {
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    return false;
                 }
-                utils.waitFor("1");
             }
         }
+        logger.warn("File not found after waiting: {}", fullPath);
         return false;
     }
 

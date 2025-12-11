@@ -88,6 +88,26 @@ public class RemoteServerStepDefs {
 
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
+        System.out.print("step 1");
+        if (!remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                scenarioDataContainer.getValue(entityType.getGenericFileDescription()), 1)) {
+            System.out.print("step 2");
+            String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
+                    scenarioDataContainer.getValue(entityType.getGenericFileDescription())).getPath();
+            System.out.print("step 3");
+            remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
+                    Config.getAcquisitionWaitingFolderOnBatchServerPath());
+            scenarioDataContainer.putValue("filePutWithSuccess", "true");
+        } else {
+            scenarioDataContainer.putValue("filePutWithSuccess", "false");
+        }
+    }
+
+    @When("I put {string} test file with {} Entity Type into waiting folder if it does not exist in Done folder")
+    public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(String fileName, EntityType entityType) {
+        String newFileName = fileName.replaceAll("\\d{8}", scenarioDataContainer.getValue("endofday"));
+        testDataHandler.copyFile(entityType, fileName, newFileName);
+
         if (!remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 scenarioDataContainer.getValue(entityType.getGenericFileDescription()), 1)) {
             String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
@@ -163,8 +183,8 @@ public class RemoteServerStepDefs {
     @When("I wait {int} seconds for remembered EntityType {} test file in Acquisition Done folder")
     public void iWaitSecondsForRememberedEntityTypeTestFileInAcquisitionDoneFolder(int seconds, EntityType entityType) {
         String testFileName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
-        remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
-                testFileName, seconds);
+        assertThat(remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                testFileName, seconds));
     }
 
     @When("I add {string} suffix to file with remembered name in Done folder if exists")
