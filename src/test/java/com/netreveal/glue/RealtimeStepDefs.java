@@ -222,6 +222,7 @@ public class RealtimeStepDefs {
         try {
             mqHandler.send(message);
             System.out.println("Message sent successfully.");
+            waits.waitForMilliseconds(2000); // Wait for 3 seconds after sending the message
         } catch (JMSException e) {
             throw new RuntimeException(e);
         }
