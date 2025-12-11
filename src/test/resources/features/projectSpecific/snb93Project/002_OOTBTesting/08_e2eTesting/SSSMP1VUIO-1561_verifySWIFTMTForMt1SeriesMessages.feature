@@ -13,7 +13,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
     Given I open NetReveal Environment
 
   Scenario: Prepare test message for MessageType_103 Alert
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+    When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | SSSMP1VUIO-1561_MessageType_103_SOAP.xml |
 
   Scenario Outline: SSSMP1VUIO-1561 MessageType_103 Alert (status from New-to-Reject)
@@ -181,7 +181,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
 
     # Reject action
 
-    And I clear the message queue "SNB.FROM.NETREVEAL.1"
+#    And I clear the message queue "SNB.FROM.NETREVEAL.1"
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Reject"
@@ -217,10 +217,9 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
      #Check second response after alert is Rejected
-    And I wait here for: "5" seconds
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-    And I save the response to file "testFiles/MxMessages/1561secondResponse.xml.out"
-    And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/1561secondResponse.xml.out"
+    And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+    And I save all responses to file "testFiles/MxMessages/1561secondResponse.xml.out"
+    And I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/1561secondResponse.xml.out"
 
     Examples:
       | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain     |
@@ -228,7 +227,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
 
 
   Scenario: Prepare test message for MessageType_199 Alert
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+    When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | SSSMP1VUIO-1561_MessageType_199_SOAP.xml |
 
   Scenario Outline: SSSMP1VUIO-1561 MessageType_199 Alert (status from New-to-Release)
@@ -422,9 +421,9 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
     # Check second response after alert is Released
 
     And I wait here for: "5" seconds
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-    And I save the response to file "testFiles/MxMessages/1561secondResponse.xml.out"
-    And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/1561secondResponse.xml.out"
+    And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+    And I save all responses to file "testFiles/MxMessages/1561secondResponse.xml.out"
+    And I read the checks from the response file and confirm DISAPPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/1561secondResponse.xml.out"
 
     Examples:
       | users | Action  | Comment          | AuditFromStatus   | AuditToStatus | Reason | Domain     |
