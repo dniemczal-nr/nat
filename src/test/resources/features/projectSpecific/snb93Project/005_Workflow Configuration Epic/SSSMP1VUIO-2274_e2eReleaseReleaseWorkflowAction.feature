@@ -18,7 +18,7 @@ Feature: SSSMP1VUIO-2274 Second Response From New to Rejected on two alerts from
       | <XMLSOAPFile> |
     Examples:
       | XMLSOAPFile                                     | SecondResponseQueue |
-      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP_2274.xml  | QPMG.OUT.2        |
+      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml  | QPMG.OUT.2        |
 
   Scenario Outline: 1 - Release First Alert
     When I clear the message queue "<SecondResponseQueue>"
