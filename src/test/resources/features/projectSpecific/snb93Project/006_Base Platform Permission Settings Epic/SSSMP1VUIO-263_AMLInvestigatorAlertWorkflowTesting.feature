@@ -59,6 +59,8 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | SWIFT      |
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Reject  | Reject Requested  | SARIE      |
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | SARIE      |
+      | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | MoneyGram  |
+      | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | MoneyGram  |
     #  | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Reject  | Reject Requested  | QuickPay   |
     #  | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | QuickPay   |
 
@@ -127,6 +129,8 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | SWIFT      |
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Release       | AML Supervisor Group | Release Requested | SARIE      |
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | SARIE      |
+      | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | MoneyGram  |
+      | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | MoneyGram  |
     #  | W%     | aml_investigator | AML Investigator Group | AML    | Request Release       | AML Supervisor Group | Release Requested | QuickPay   |
     #  | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | QuickPay   |
 
@@ -197,6 +201,7 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | W%     | aml_investigator | New    | AML Investigator Group | AML    | SarieMX     |
       | W%     | aml_investigator | New    | AML Investigator Group | AML    | SWIFT       |
       | W%     | aml_investigator | New    | AML Investigator Group | AML    | SARIE       |
+      | W%     | aml_investigator | New    | AML Investigator Group | AML    | MoneyGram   |
     #  | W%     | aml_investigator | New    | AML Investigator Group | AML    | QuickPay    |
 
 

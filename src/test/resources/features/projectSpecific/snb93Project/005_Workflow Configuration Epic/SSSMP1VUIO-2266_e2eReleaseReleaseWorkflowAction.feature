@@ -2,11 +2,11 @@
 
 @Background
 @snb_apps_93
-@snb_apps_93_2.1.0
+@snb_apps_93_2.2.0
 @SSSMP1VUIO-2266
 @snb_apps_93_005
 
-Feature: SSSMP1VUIO-2266 Second Response From New to Released on two alerts from the same transaction
+Feature: SSSMP1VUIO-2266 e2e (Release + Release Use Case) 2nd resp for MG message (MONEYGRAM-IN-SNB sequence) for transactions with multiple alerts (SOAP API)
 
   Background:
     Given I open NetReveal Environment
@@ -17,9 +17,9 @@ Feature: SSSMP1VUIO-2266 Second Response From New to Released on two alerts from
       | <XML SOAP File> |
 
     Examples:
-      | XML SOAP File                       | 2nd Response Queue  |
-      | MONEYGRAM_2ALERTS_TESTDATA_SOAP.xml | QPMG.OUT.2          |
-       #| SWIFT_MT_2ALERTS_TESTDATA_SOAP.xml  | BESS.OUT.2          |
+      | XML SOAP File                               | 2nd Response Queue  |
+      | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA_SOAP.xml  | QPMG.OUT.2          |
+       #| SWIFT_MT_2ALERTS_TESTDATA_SOAP.xml        | BESS.OUT.2          |
 
 
   Scenario Outline: 2-Test transaction status on All alerts matching screen - Released status
