@@ -429,7 +429,7 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
       | payment_ops_supervisor | Request Reject | Reject Requested | W%     | Payment Operations | SarieMX     |
       | payment_ops_supervisor | Request Reject | Reject Requested | W%     | Payment Operations | SWIFT       |
       | payment_ops_supervisor | Request Reject | Reject Requested | W%     | Payment Operations | SARIE       |
-      | payment_ops_supervisor | Request Reject | Reject Requested | W%     | Payment Operations | MoneuGram   |
+      | payment_ops_supervisor | Request Reject | Reject Requested | W%     | Payment Operations | MoneyGram   |
    #   | payment_ops_supervisor | Request Reject | Reject Requested | W%     | Payment Operations | QuickPay    |
 
 
