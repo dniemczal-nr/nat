@@ -5,7 +5,8 @@
 @snb_apps_93
 @SSSMP1VUIO-264Workflow
 @snb_apps_93_2.02.0
-@snb_apps_93_006
+#Moving to @snb_apps_93_005 for time saving purposes
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
 

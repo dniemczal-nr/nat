@@ -455,6 +455,8 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
 
   Scenario: Verify if Alerts with 2 different statuses will have different reasons
     #Preparation of alert different then New status, that will be easily visible on Alert Search screen
+    When I prepare an unique WLM TF messages from SVN file "1107_testdata.xml"
+    And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -464,7 +466,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | Active/Inactive | Active  |
       | Status          | New     |
       | Data Source     | SarieMX |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO#SARIEMX#PayOps#2201" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I search and select for "System User" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -489,7 +491,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | Active/Inactive | Active  |
       | Status          | New     |
       | Data Source     | SarieMX |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO#SARIEMX#PayOps#2201" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I click button with label: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
@@ -504,7 +506,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
       | Priority?       | Yes        |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO#SARIEMX#PayOps#2201" value
     And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
       | Information Requested |
       | New                   |
