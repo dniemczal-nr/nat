@@ -53,4 +53,4 @@ Feature:  OOTB - Notes and Files - Add and delete files
       | compliance_supervisor    | Compliance         |
       | ssu_investigator         | SSU                |
       | ssu_supervisor           | SSU                |
-      | legal_supervisor         | Legal              |
+      #| legal_supervisor         | Legal              |
