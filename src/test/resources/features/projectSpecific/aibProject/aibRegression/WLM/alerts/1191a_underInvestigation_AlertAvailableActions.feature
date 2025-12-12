@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@04_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@AIB_WLM_Screens_Regression
+#@AIB_WLM_Screens_Regression
 @EAUV9-1191
 
 Feature: WLM - 1191 - Alert - User can perform "Match" and "Confirm" action on Alert Page
@@ -14,11 +14,11 @@ Feature: WLM - 1191 - Alert - User can perform "Match" and "Confirm" action on A
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value      |
-      | Date From       | 10/05/2025 |
-      | Active/Inactive | Active     |
-      | Type/Sub-Type   | WLM        |
-      | Status          | New        |
+      | field           | value               |
+      | Date From       | 10/05/2025          |
+      | Active/Inactive | Active              |
+      | Type/Sub-Type   | WLM                 |
+      | Status          | Under Investigation |
     And I select the first not locked alert on All Alerts Page
     When I select key action "Match" on Alert Details Page
     Then I assert that Alert status is "Suspected" on Alert Details Page

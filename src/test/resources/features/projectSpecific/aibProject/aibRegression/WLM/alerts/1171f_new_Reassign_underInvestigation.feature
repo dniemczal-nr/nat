@@ -22,8 +22,9 @@ Feature: WLM - 1171f - Alert - User can perform "Reassign" action on Alert Page
     And I remember and log in console First Not Locked Alert Id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     When I select key action "Assign" on Alert Details Page
+    And I continue Assign action to user "<userFullName>" from group "WLM Supervisor Group"
     Then I assert that Alert status is "<action>" on Alert Details Page
-    Then I assert that Key Action "Recommend to Accept" is present on Alert Details Page
+    And I assert that Key Action "Recommend to Accept" is present on Alert Details Page
     And I assert that Key Action "Recommend to Reject" is present on Alert Details Page
     And I assert that there are 3 Key Actions on Alert Details Page
     When I select key action "<action>" on Alert Details Page

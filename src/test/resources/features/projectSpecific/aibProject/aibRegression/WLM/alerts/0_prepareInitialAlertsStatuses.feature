@@ -36,3 +36,6 @@ Feature: WLM - 0 - Alert - Prepare initial alerts statuses
       | user  | action | toStatus  |
       | admin | Match  | Suspected |
       | admin | Match  | Suspected |
+      | admin | Match  | Suspected |
+      | admin | Match  | Suspected |
+      | admin | Match  | Suspected |
