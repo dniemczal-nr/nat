@@ -24,7 +24,7 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     private WebElement dateFrom;
     @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[1]/span")
     private WebElement lastReason;
-    @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[2]/span")
+    @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[1]/span")
     private WebElement secondLastReason;
     @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[3]/span")
     private WebElement thirdLastReason;

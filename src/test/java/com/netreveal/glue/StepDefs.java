@@ -1,15 +1,18 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.*;
 import com.netreveal.support.pages.*;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 import io.qameta.allure.Step;
-
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import com.netreveal.support.*;
 import java.util.*;
 import java.util.stream.*;
-
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
@@ -19,6 +22,11 @@ public class StepDefs {
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
+    private AdHocLookupPage  adHocLookupPage;
+    private Utils utils = new Utils();
+    private Waits waits = new Waits();
+    protected WebDriver driver ;
+    private  ScenarioDataContainer scenarioDataContainer;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -147,5 +155,29 @@ public class StepDefs {
         boolean areExpectedPresent = menuHelper.checkForMenuItemsPresence(expectedMenuItemsSet);
         boolean areUnexpectedAbsent = menuHelper.checkForMenuItemsAbsence(unexpectedMenuItemsSet);
         assertThat(areExpectedPresent && areUnexpectedAbsent).isTrue();
+    }
+
+    @When("^I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:$")
+    public void iPerformCompleteNetRevealProcess(DataTable dataTable) throws Throwable {
+        simpleSupport = new SimpleSupport();
+        homePage = HomePage.initHomePage();
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        if (scenarioDataContainer.getValue("adhocAlertId") == null) {
+            mainMenuPage.goToMainMenuSection();
+            commonNetRevealPage = mainMenuPage.goToPage("Watchlist Manager->Ad hoc Lookup");
+            adHocLookupPage.changeProcessingGroupTo("WLM Processing Group");
+            adHocLookupPage.changeDataSourceTo("Subject");
+            Map<String, String> fieldsValue = dataTable.asMap(String.class, String.class);
+            adHocLookupPage.enterValuesToDataSourceFields(fieldsValue);
+            adHocLookupPage.selectStoreAlertOptionAndPerform("Yes");
+            adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+            assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
+            adHocLookupPage.openFirstGeneratedAlertPopUp();
+            By locator = By.xpath("//td[contains(@class, 'AlertsListPopUp_AlertIdentifier')]/a");
+            String text = utils.getTextFromElement(locator);
+            scenarioDataContainer.putValue("adhocAlertId", text);
+        }
     }
 }

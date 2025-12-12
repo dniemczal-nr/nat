@@ -361,7 +361,11 @@ public class GroupWorkStepDefs {
     @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
     public void iFilterResultsByColumnWithValue(String columnName, String filterValue) {
         Utils utils = new Utils();
-        utils.filterResultsByColumnAndValue(columnName, filterValue);
+        if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
+            utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
+        } else {
+            utils.filterResultsByColumnAndValue(columnName, filterValue);
+        }
     }
 
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
@@ -1589,6 +1593,14 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("I navigate and attach document on Alert Details Page if {string} is true")
+    public void iAttachDocumentOnAlertDetailsPage(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            iNavigateToTabOnTfAlertDetailsPage("Documents");
+            iAttachDocumentOnAlertDetailsPage();
+        }
+    }
+
     @When("^I attach document with name \"(.*)\" on Alert Details Page$")
     public void iAttachDocumentWithNameOnAlertDetailsPage(String fileName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1606,6 +1618,13 @@ public class GroupWorkStepDefs {
     public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isRememberedDocumentPresentOnAlertPage()).isTrue();
+    }
+
+    @Then("I assert that remembered document is present on Alert Details Page if {string} is true")
+    public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage();
+        }
     }
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
@@ -2520,5 +2539,20 @@ public class GroupWorkStepDefs {
         assertThat(
                 alertDetailsManualPage.isKeyActionAbsentOrNotClickable(keyAction)
         ).isTrue();
+    }
+
+    @When("I perform an outcome action with outcome value {string} if required")
+    public void iNavigateOutComeTabAndPerformOutComeAction(String outcome) {
+        if (!outcome.isEmpty()) {
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            int nextRow = 1;
+            while (alertDetailsManualPage.isRowDisplayedInAllMatchesTab(Integer.toString(nextRow))) {
+                alertDetailsManualPage.selectSpecifiedCheckboxInAllMatchesTab(Integer.toString(nextRow));
+                nextRow++;
+            }
+            alertDetailsManualPage.clickOutcomeInAllMatchesTab();
+            alertDetailsManualPage.selectOutcomeInOutcomeWindow(outcome);
+            alertDetailsManualPage.clickSaveOutcome();
+        }
     }
 }

@@ -886,6 +886,19 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//select[contains(@name,'GROUP_ID')]")
     private WebElement inGroupDropdown;
 
+    @FindBy(xpath = "//span[@id='VISA_WLM_B2BC_ES_FP(Ready)_spanicon']")
+    private WebElement falsePositiveKeyActionButton;
+
+    @FindBy(xpath = "//span[@id='VISA_WLM_B2BC_ES_2ndL(Ready)_spanicon']")
+    private WebElement secondLevelReviewActionButton;
+
+    @FindBy(xpath = "//span[@id='VISA_WLM_B2BC_ES_Closed(2ndL)_spanicon']")
+    private WebElement closedActionButton;
+
+    @FindBy(xpath = "//span[@id='VISA_WLM_B2BC_ES_CompReview(2ndL)_spanicon']")
+    private WebElement underComplianceReviewActionButton;
+
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -2516,6 +2529,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Escalate To Sanctions":
                 keyAction(escalateToSanctionsKeyActionButton);
+                break;
+            case "False Positive":
+                keyAction(falsePositiveKeyActionButton);
+                break;
+            case "2nd Level Review":
+                keyAction(secondLevelReviewActionButton);
+                break;
+            case "Under Compliance Review":
+                keyAction(underComplianceReviewActionButton);
                 break;
             default:
                 System.out.println("Action not found");
