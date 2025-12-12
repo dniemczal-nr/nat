@@ -432,7 +432,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Compliance_supervisor | Compliance Request Release | Release Requested | SARIE      |
       | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | SARIE      |
       | Compliance_supervisor | Compliance Request Release | Release Requested | MoneyGram  |
-      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | MoenyGram  |
+      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | MoneyGram  |
 
     #  | Compliance_supervisor | Compliance Request Release | Release Requested | QuickPay   |
     #  | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | QuickPay   |
