@@ -1,6 +1,5 @@
 package com.netreveal.glue;
 
-
 import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.support.*;
@@ -160,64 +159,25 @@ public class StepDefs {
 
     @When("^I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:$")
     public void iPerformCompleteNetRevealProcess(DataTable dataTable) throws Throwable {
-        // Log into NetReveal
         simpleSupport = new SimpleSupport();
         homePage = HomePage.initHomePage();
         mainMenuPage = MainMenuPage.initMainMenuPage();
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        //simpleSupport.getLoginHelper().iLogIntoNetRevealAs(user, loginPage);
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         if (scenarioDataContainer.getValue("adhocAlertId") == null) {
-
-            // Assert Home header is available
-            assertThat(homePage.isHomeSpanAvailable());
-
-            // Navigate to Main Menu
             mainMenuPage.goToMainMenuSection();
-
-            // Open menu item
             commonNetRevealPage = mainMenuPage.goToPage("Watchlist Manager->Ad hoc Lookup");
-
-            // Change Processing Group
             adHocLookupPage.changeProcessingGroupTo("WLM Processing Group");
-
-            // Change Data Source
             adHocLookupPage.changeDataSourceTo("Subject");
-
-            // Enter values to datasource fields
-
-            //Map<String, String> fieldsValue = Splitter.on(",").withKeyValueSeparator(":").split(fieldsValues);
-
             Map<String, String> fieldsValue = dataTable.asMap(String.class, String.class);
             adHocLookupPage.enterValuesToDataSourceFields(fieldsValue);
-
-            // Process values with storing alerts
             adHocLookupPage.selectStoreAlertOptionAndPerform("Yes");
-
-            // Assert at least one alert was created
             adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
             assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
-
-            // Click first Alert Icon in result table
             adHocLookupPage.openFirstGeneratedAlertPopUp();
-
-            // Store text from element in variable
             By locator = By.xpath("//td[contains(@class, 'AlertsListPopUp_AlertIdentifier')]/a");
             String text = utils.getTextFromElement(locator);
-            //System.out.println("Extracted Text: " + text);
-
-
             scenarioDataContainer.putValue("adhocAlertId", text);
-            //scenarioDataContainer.getValue("adhocAlertId");
-
         }
-
-    }
-
-    // Example usage in a step definition
-    @Then("^I use the alert ID$")
-    public void iUseTheAlertId() {
-        String alertId =  scenarioDataContainer.getValue("adhocAlertId");
-        System.out.println("Using Alert ID: " + alertId);
     }
 }

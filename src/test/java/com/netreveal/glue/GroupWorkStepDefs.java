@@ -2541,16 +2541,18 @@ public class GroupWorkStepDefs {
         ).isTrue();
     }
 
-    @When("I perform an outcome action if {string} is true")
-    public void iNavigateOutComeTabAndPerformOutComeAction(String outcomeActions) {
-        if (outcomeActions.equals("true")) {
+    @When("I perform an outcome action with outcome value {string} if required")
+    public void iNavigateOutComeTabAndPerformOutComeAction(String outcome) {
+        if (!outcome.isEmpty()) {
             alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
             int nextRow = 1;
             while (alertDetailsManualPage.isRowDisplayedInAllMatchesTab(Integer.toString(nextRow))) {
                 alertDetailsManualPage.selectSpecifiedCheckboxInAllMatchesTab(Integer.toString(nextRow));
                 nextRow++;
             }
+
             alertDetailsManualPage.clickOutcomeInAllMatchesTab();
+            alertDetailsManualPage.selectOutcomeInOutcomeWindow(outcome);
             alertDetailsManualPage.clickSaveOutcome();
         }
     }
