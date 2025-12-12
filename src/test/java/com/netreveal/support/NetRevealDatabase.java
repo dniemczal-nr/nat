@@ -100,11 +100,14 @@ public class NetRevealDatabase {
             ErrHandler.handleErr(e);
         }
     }
+
     public void loadQueryResultSetOnExistingConnection(String query) {
         try {
             try {
                 resultSet.close();
-            } catch (NullPointerException ignored) {}
+            } catch (NullPointerException ignored) {
+
+            }
             Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
                     ResultSet.CONCUR_UPDATABLE);
             statement.closeOnCompletion();
@@ -163,8 +166,7 @@ public class NetRevealDatabase {
         } catch (Exception e) {
             e.printStackTrace();
             return null;
-        }
-        finally {
+        } finally {
             try {
                 if (resultSet != null && !resultSet.isClosed()) {
                     resultSet.close();

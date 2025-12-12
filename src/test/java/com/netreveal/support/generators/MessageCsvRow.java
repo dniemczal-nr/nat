@@ -108,25 +108,29 @@ public final class MessageCsvRow {
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) return true;
-        if (obj == null || obj.getClass() != this.getClass()) return false;
+        if (obj == this) {
+            return true;
+        }
+        if (obj == null || obj.getClass() != this.getClass()) {
+            return false;
+        }
         var that = (MessageCsvRow) obj;
-        return Objects.equals(this.id, that.id) &&
-               Objects.equals(this.dsFieldName, that.dsFieldName) &&
-               Objects.equals(this.suffix, that.suffix) &&
-               Objects.equals(this.hittingValue, that.hittingValue) &&
-               Objects.equals(this.messageType, that.messageType) &&
-               Objects.equals(this.xpath, that.xpath) &&
-               Objects.equals(this.additionalFieldValue, that.additionalFieldValue) &&
-               Objects.equals(this.additionalXpath, that.additionalXpath) &&
-               Objects.equals(this.checkName, that.checkName) &&
-               Objects.equals(this.emptyJColumn, that.emptyJColumn) &&
-               Objects.equals(this.relatedJiraDefects, that.relatedJiraDefects) &&
-               Objects.equals(this.xpathId, that.xpathId) &&
-               Objects.equals(this.realXpath, that.realXpath) &&
-               Objects.equals(this.filePath, that.filePath) &&
-               Objects.equals(this.filename, that.filename) &&
-               Objects.equals(this.present, that.present);
+        return Objects.equals(this.id, that.id)
+                && Objects.equals(this.dsFieldName, that.dsFieldName)
+                && Objects.equals(this.suffix, that.suffix)
+                && Objects.equals(this.hittingValue, that.hittingValue)
+                && Objects.equals(this.messageType, that.messageType)
+                && Objects.equals(this.xpath, that.xpath)
+                && Objects.equals(this.additionalFieldValue, that.additionalFieldValue)
+                && Objects.equals(this.additionalXpath, that.additionalXpath)
+                && Objects.equals(this.checkName, that.checkName)
+                && Objects.equals(this.emptyJColumn, that.emptyJColumn)
+                && Objects.equals(this.relatedJiraDefects, that.relatedJiraDefects)
+                && Objects.equals(this.xpathId, that.xpathId)
+                && Objects.equals(this.realXpath, that.realXpath)
+                && Objects.equals(this.filePath, that.filePath)
+                && Objects.equals(this.filename, that.filename)
+                && Objects.equals(this.present, that.present);
     }
 
     @Override
@@ -136,23 +140,23 @@ public final class MessageCsvRow {
 
     @Override
     public String toString() {
-        return "MessageCsvRow[" +
-               "id=" + id + ", " +
-               "dsFieldName=" + dsFieldName + ", " +
-               "suffix=" + suffix + ", " +
-               "hittingValue=" + hittingValue + ", " +
-               "messageType=" + messageType + ", " +
-               "xpath=" + xpath + ", " +
-               "additionalFieldValue=" + additionalFieldValue + ", " +
-               "additionalXpath=" + additionalXpath + ", " +
-               "checkName=" + checkName + ", " +
-               "emptyJColumn=" + emptyJColumn + ", " +
-               "relatedJiraDefects=" + relatedJiraDefects + ", " +
-               "xpathId=" + xpathId + ", " +
-               "realXpath=" + realXpath + ", " +
-               "filePath=" + filePath + ", " +
-               "filename=" + filename + ", " +
-               "present=" + present + ']';
+        return "MessageCsvRow["
+                + "id=" + id + ", "
+                + "dsFieldName=" + dsFieldName + ", "
+                + "suffix=" + suffix + ", "
+                + "hittingValue=" + hittingValue + ", "
+                + "messageType=" + messageType + ", "
+                + "xpath=" + xpath + ", "
+                + "additionalFieldValue=" + additionalFieldValue + ", "
+                + "additionalXpath=" + additionalXpath + ", "
+                + "checkName=" + checkName + ", "
+                + "emptyJColumn=" + emptyJColumn + ", "
+                + "relatedJiraDefects=" + relatedJiraDefects + ", "
+                + "xpathId=" + xpathId + ", "
+                + "realXpath=" + realXpath + ", "
+                + "filePath=" + filePath + ", "
+                + "filename=" + filename + ", "
+                + "present=" + present + ']';
     }
 
 }

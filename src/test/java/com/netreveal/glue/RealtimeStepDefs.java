@@ -155,10 +155,10 @@ public class RealtimeStepDefs {
         // Basically we want to have a list of rows containing: number (id), unique id, expected match, transaction id
         // To improve performance we send messages in batches of 50
         // We iterate until the list is over
-        final int BATCH_SIZE = 50;
-        final String MESSAGE_FILE_PATH = "testFiles/mxMessagesCheck/";
-        final String MESSAGE_FILE_EXTENSION = ".xml";
-        final String CSV_FILE_PATH = "msgGenerationTemplate.csv";
+        final int batchSize = 50;
+        final String messageFilePath = "testFiles/mxMessagesCheck/";
+        final String messageFileExtension = ".xml";
+        final String csvFilePath = "msgGenerationTemplate.csv";
         Logger logger = LogManager.getLogger();
 
         // This will contain all the mxMessages. What's done in batches is taking transaction ids from the output queue
@@ -174,7 +174,7 @@ public class RealtimeStepDefs {
                     userId, userPwd);
             mqHandler.setUpConnectionResources();
             CsvReader csvReader = new CsvReader();
-            ArrayList<MessageCsvRow> messageCsvRowArrayList = csvReader.read(CSV_FILE_PATH);
+            ArrayList<MessageCsvRow> messageCsvRowArrayList = csvReader.read(csvFilePath);
             while ((line = reader.readLine()) != null) {
                 mxMessage = new MxMessage();
                 for (MessageCsvRow messageCsvRow : messageCsvRowArrayList) {
@@ -185,7 +185,7 @@ public class RealtimeStepDefs {
                         break;
                     }
                 }
-                mxMessage.setFilePath(MESSAGE_FILE_PATH + line.strip() + MESSAGE_FILE_EXTENSION);
+                mxMessage.setFilePath(messageFilePath + line.strip() + messageFileExtension);
                 messageToSend = FileReaderSupport.read(mxMessage.getFilePath());
                 messageToSend = messageEnvelope.replace("QWERTY", messageToSend);
                 uniqueId = "id" + System.currentTimeMillis();
@@ -198,8 +198,8 @@ public class RealtimeStepDefs {
                     throw new RuntimeException(e);
                 }
 
-                if (counter == BATCH_SIZE - 1) {
-                    logger.info("Sent batch of {} messages, total sent: {}", BATCH_SIZE, totalCounter + 1);
+                if (counter == batchSize - 1) {
+                    logger.info("Sent batch of {} messages, total sent: {}", batchSize, totalCounter + 1);
                     MqHandler batchMqHandler = new MqHandler(hostname, port, channel, queueManager,
                             Config.getWlmImiCibOutputOneIsoQueueName(), userId, userPwd);
                     Map<String, String> idsAndTrxIds = batchMqHandler.getMessagesIdsAndTrxIds();
@@ -219,7 +219,7 @@ public class RealtimeStepDefs {
                     }
                 }
                 totalCounter += 1;
-                counter = (counter + 1) % BATCH_SIZE;
+                counter = (counter + 1) % batchSize;
             }
             if (counter != 0) {
                 logger.info("Sent batch of {} messages, total sent: {}", counter, totalCounter + 1);
@@ -269,7 +269,9 @@ public class RealtimeStepDefs {
             try (BufferedWriter writer = Files.newBufferedWriter(Paths.get("mxMessagesWithTrxIds.csv"))) {
                 // Helper function for CSV escaping, defined as a lambda
                 java.util.function.Function<String, String> csvEscape = s -> {
-                    if (s == null) return "";
+                    if (s == null) {
+                        return "";
+                    }
                     if (s.contains(",") || s.contains("\"") || s.contains("\n")) {
                         s = s.replace("\"", "\"\"");
                         return "\"" + s + "\"";
@@ -284,14 +286,14 @@ public class RealtimeStepDefs {
                 for (MxMessage msg : mxMessages) {
                     matchFound = dbHandler.isMatchFoundNoRsrcReallocationId(msg.getUniqueId(), msg.getExpectedMatch());
                     if (!matchFound) {
-                        String errorMessage = String.format("No match found for message file: %s, uniqueId: %s, " +
-                                                            "transactionId: %s, expectedMatch: %s",
+                        String errorMessage = String.format("No match found for message file: %s, uniqueId: %s, "
+                                        + "transactionId: %s, expectedMatch: %s",
                                 msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(), msg.getExpectedMatch());
                         logger.error(errorMessage);
                         anyFails = true;
                     } else {
-                        logger.info("Match found for message file: {}, uniqueId: {}, transactionId: {}, " +
-                                    "expectedMatch: {}",
+                        logger.info("Match found for message file: {}, uniqueId: {}, transactionId: {}, "
+                                        + "expectedMatch: {}",
                                 msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(), msg.getExpectedMatch());
                     }
                     line = String.join(",",

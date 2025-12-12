@@ -10,7 +10,7 @@ Feature: Post regression actions
     Examples:
       | process                       |
       | AML Batch Processing Response |
-
+    
   Scenario: Check if batch data were load properly (check flags on Aquisition/Feedback directory)
     When I check & store CURRENTDAY date in NetReveal DB
     And I set connection with 1 BATCH server
