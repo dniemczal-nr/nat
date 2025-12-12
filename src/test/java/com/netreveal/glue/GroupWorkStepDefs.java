@@ -2550,7 +2550,6 @@ public class GroupWorkStepDefs {
                 alertDetailsManualPage.selectSpecifiedCheckboxInAllMatchesTab(Integer.toString(nextRow));
                 nextRow++;
             }
-
             alertDetailsManualPage.clickOutcomeInAllMatchesTab();
             alertDetailsManualPage.selectOutcomeInOutcomeWindow(outcome);
             alertDetailsManualPage.clickSaveOutcome();
