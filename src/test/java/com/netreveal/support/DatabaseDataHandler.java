@@ -451,25 +451,28 @@ public class DatabaseDataHandler {
 
         String withs = "";
         withs = phantomAlertCheckEntry.getActionNotInAuditLog() != null ? withs
-                                                                          + ", alerts_with_action_in_audit_log as(\n"
-                                                                          + "        select ah.alert_key from " +
-                                                                          "alert_header ah\n"
-                                                                          + "        join workflow_action_log wal on " +
-                                                                          "wal.entity_key = ah.alert_key\n"
-                                                                          + "        join workflow_actions wa on wa" +
-                                                                          ".id = wal.workflow_action_id\n"
-                                                                          + "        where ww_domain_code = 'WLM_PEP'\n"
-                                                                          + "        and wal.entity_name = 'WL " +
-                                                                          "AlertCheckEntry'\n"
-                                                                          + "        and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionNotInAuditLog() + "%'\n"
-                                                                          + "        )\n" : withs;
+                + ", alerts_with_action_in_audit_log as(\n"
+                + "        select ah.alert_key from "
+                + "alert_header ah\n"
+                + "        join workflow_action_log wal on "
+                + "wal.entity_key = ah.alert_key\n"
+                + "        join workflow_actions wa on wa"
+                + ".id = wal.workflow_action_id\n"
+                + "        where ww_domain_code = 'WLM_PEP'\n"
+                + "        and wal.entity_name = 'WL "
+                + "AlertCheckEntry'\n"
+                + "        and wa.name like '%ZIC%"
+                + phantomAlertCheckEntry
+                .getActionNotInAuditLog()
+                + "%'\n"
+                + "        )\n" : withs;
 
         String joins = "";
         joins = phantomAlertCheckEntry.getActionInAuditLog() != null ? joins
-                                                                       + "join workflow_action_log wal on wal" +
-                                                                       ".entity_key = ah.alert_key\n"
-                                                                       + "join workflow_actions wa on wa.id = wal" +
-                                                                       ".workflow_action_id\n" : joins;
+                + "join workflow_action_log wal on wal"
+                + ".entity_key = ah.alert_key\n"
+                + "join workflow_actions wa on wa.id = wal"
+                + ".workflow_action_id\n" : joins;
 
         String conditions = "";
         conditions = phantomAlertCheckEntry.getAlertId() != null ? conditions + " and alert_identifier = '"
@@ -479,15 +482,14 @@ public class DatabaseDataHandler {
                                                                   + phantomAlertCheckEntry.getStatus() + "'\n" :
                 conditions;
         conditions = phantomAlertCheckEntry.getNumberOfMatches() != null ? conditions + " and wl_counts = "
-                                                                           + phantomAlertCheckEntry.getNumberOfMatches() + "\n" : conditions;
+                + phantomAlertCheckEntry.getNumberOfMatches() + "\n" : conditions;
         conditions = phantomAlertCheckEntry.getActionInAuditLog() != null ? conditions
-                                                                            + "and wal.entity_name = 'WL " +
-                                                                            "AlertCheckEntry'\n"
-                                                                            + "and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionInAuditLog() + "%'\n" : conditions;
+                                                                            + "and wal.entity_name = 'WL "
+                + "AlertCheckEntry'\n" + "and wa.name like '%ZIC%" + phantomAlertCheckEntry
+                .getActionInAuditLog() + "%'\n" : conditions;
         conditions = phantomAlertCheckEntry.getActionNotInAuditLog() != null ? conditions + "and ah.alert_key not in "
-                                                                               + "(select alert_key from " +
-                                                                               "alerts_with_action_in_audit_log)\n" :
-                conditions;
+                                                                               + "(select alert_key from "
+                + "alerts_with_action_in_audit_log)\n" : conditions;
 
         String query = "with mrcte as(\n"
                        + "select * from (\n"
@@ -635,10 +637,10 @@ public class DatabaseDataHandler {
             String txnId = "%" + scenarioName + "%" + scenarioVariant + "%";
             String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
             int numberOfTransactions = getNumberOfRowsInTable("v_sm_transactions v \n"
-                                                              + "join transaction_type tt on tt.txn_type_code =v" +
-                                                              ".txn_source_type_code \n",
-                    String.format("v.source_txn_unique_id like '%s' and tt.last_updated_timestamp between %s('%s') "
-                                  + "and current_date", txnId, dateFunction, getDateOfLastSmbdRun()));
+                    + "join transaction_type tt on tt.txn_type_code =v"
+                    + ".txn_source_type_code \n", String.format("v.source_txn_unique_id like '%s' "
+                    + "and tt.last_updated_timestamp between %s('%s') "
+                    + "and current_date", txnId, dateFunction, getDateOfLastSmbdRun()));
             String[] errorMessage = new String[]{
                     scenarioName,
                     scenarioVariant,
@@ -664,8 +666,8 @@ public class DatabaseDataHandler {
         String queryForCustType = String.format("SELECT CUSTOMER_TYPE_CODE FROM CUSTOMERS WHERE CUSTOMER_ID ='%s'",
                 customerId);
         String queryForRisk = String.format("SELECT RISK_LEVEL FROM RISK_LEVEL WHERE ID = "
-                                            + "(SELECT CALCULATED_RISK_ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID =" +
-                                            " '%s')", customerId);
+                                            + "(SELECT CALCULATED_RISK_ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID ="
+                + " '%s')", customerId);
 
         //Getting values from queries
         try {
@@ -752,8 +754,8 @@ public class DatabaseDataHandler {
             String customerId = dataRow[0].replaceAll("\"", "").trim();
             String cddAlertId = "CDDRT%";
             int numberOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("ALERT_IDENTIFIER "
-                                                                                      + "LIKE '%s' AND CUSTOMER_ID = " +
-                                                                                      "'%s'", cddAlertId, customerId));
+                                                                                      + "LIKE '%s' AND CUSTOMER_ID = "
+                    + "'%s'", cddAlertId, customerId));
 
             if (numberOfAlerts == 1) {
                 listOfCustomersWithCddAlerts.add(customerId);
@@ -779,9 +781,9 @@ public class DatabaseDataHandler {
                 String generateAlertFlag = riskModelEntry[5];
                 String cddAlertId = "CDDRT%";
                 int numberOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("ALERT_IDENTIFIER "
-                                                                                          + "LIKE '%s' AND " +
-                                                                                          "CUSTOMER_ID = '%s'",
-                        cddAlertId, customerId));
+                                                                                          + "LIKE '%s' AND "
+                                +
+                                "CUSTOMER_ID = '%s'", cddAlertId, customerId));
                 String reason;
                 if (generateAlertFlag.equals("Y") && numberOfAlerts == 0) {
                     reason = "Alert should have been generated but it was not";
@@ -824,9 +826,8 @@ public class DatabaseDataHandler {
 
     public int getCustomerCddContributionForDesiredCheckName(String customerId, String checkName) {
         String query = String.format("SELECT CONTRIBUTION FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
-                                     + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME =" +
-                                     " '%s'",
-                customerId, checkName);
+                                     + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME ="
+                        + " '%s'", customerId, checkName);
         try {
             return Integer.parseInt(executeSelectStatementAndGetSpecificColumn(query, "contribution"));
         } catch (IndexOutOfBoundsException e) {
@@ -836,9 +837,8 @@ public class DatabaseDataHandler {
 
     public String getTextForDesiredCddCheckNameForCustomer(String customerId, String checkName) {
         String query = String.format("SELECT INFO FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
-                                     + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME =" +
-                                     " '%s'",
-                customerId, checkName);
+                                     + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME ="
+                        + " '%s'", customerId, checkName);
         try {
             return executeSelectStatementAndGetSpecificColumn(query, "info");
         } catch (IndexOutOfBoundsException e) {
@@ -924,8 +924,8 @@ public class DatabaseDataHandler {
             };
             //Here we consider only domain mismatch. If alert is not generated, but it should be, it's examined in
             //alert validation method. Here we want to only catch exception for that.
-            if (!(expectedDomain.equalsIgnoreCase(actualDomain))
-                && !(actualDomain.equalsIgnoreCase("No alert generated"))) {
+            if (!(expectedDomain.equalsIgnoreCase(actualDomain)) && !(actualDomain
+                    .equalsIgnoreCase("No alert generated"))) {
                 errorMessages.add(errorMessage);
             }
         }
@@ -990,14 +990,14 @@ public class DatabaseDataHandler {
             String viewIdCond = checkNameCond + scenarioVariant + "%";
             String dateFunction = (Config.getDBDriverName().contains("oracle")) ? "TO_DATE" : "DATE";
             int numberOfDetections = getNumberOfRowsInTable("SMBD_DETECTION", String.format(""
-                                                                                            + "VIEW_ID LIKE '%s'\n"
-                                                                                            + "  AND check_name LIKE " +
-                                                                                            "'%s'\n"
-                                                                                            + "AND " +
-                                                                                            "DETECTION_TIMESTAMP " +
-                                                                                            "BETWEEN %s('%s')\n"
-                                                                                            + "              AND " +
-                                                                                            "CURRENT_DATE",
+                            + "VIEW_ID LIKE '%s'\n"
+                            + "  AND check_name LIKE "
+                            + "'%s'\n"
+                            + "AND "
+                            + "DETECTION_TIMESTAMP "
+                            + "BETWEEN %s('%s')\n"
+                            + "              AND "
+                            + "CURRENT_DATE",
                     viewIdCond, checkNameCond, dateFunction,
                     getDateOfLastSmbdRun()));
             String[] errorMessage = new String[]{
@@ -1005,7 +1005,7 @@ public class DatabaseDataHandler {
                     scenarioVariant,
             };
             if ((numberOfDetections < 1 && fileName.equalsIgnoreCase("AmlDetection_positive.csv"))
-                || (numberOfDetections > 0 && fileName.equalsIgnoreCase("AmlDetection_negative.csv"))) {
+                    || (numberOfDetections > 0 && fileName.equalsIgnoreCase("AmlDetection_negative.csv"))) {
                 errorMessages.add(errorMessage);
             }
         }
@@ -1029,30 +1029,30 @@ public class DatabaseDataHandler {
                                        + "SET NEXT_ID = NEXT_ID + 1\n"
                                        + "WHERE TABLE_NAME='AMLORCH_JOB_RUN'";
         String insertAmlorchJobRunBaseQuery = String.format("INSERT INTO AMLORCH_JOB_RUN (ID, START_DATE, END_DATE, "
-                                                            + "BATCH_ID, BATCH_STATUS, STATUS, ORGUNIT_CODE, " +
-                                                            "DOMAIN_CODE, DATASOURCE, SMBD_HOME, "
-                                                            + "EXTERNAL_CONNECTOR_NAME, SERVER_NAME, " +
-                                                            "CREATED_TIMESTAMP, LAST_UPDATED_TIMESTAMP, "
-                                                            + "START_PROCESSING_TS, END_PROCESSING_TS, PROCESS_NAME, " +
-                                                            "BATCH_APP_ID) values "
-                                                            + "((SELECT NEXT_ID FROM UNIQUE_KEYS WHERE TABLE_NAME = " +
-                                                            "'AMLORCH_JOB_RUN'), \n"
-                                                            + "to_timestamp('%s', 'YYYY-MM-DD HH24:MI:SS' ), \n"
-                                                            + "to_timestamp ('%s', 'YYYY-MM-DD HH24:MI:SS' ),'0'," +
-                                                            "NULL,'NEW',null,"
-                                                            + "'SUSPICIOUS_ACTIVITY','N/A','/opt/netreveal/amlsmbd'," +
-                                                            "'AMLORCHSparkOperatorCallSmbdProcessingJob',"
-                                                            + "'Standalone',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,null," +
-                                                            "null,\n"
-                                                            + "'%s',null)", startTimestamp, endTimestamp, processName);
+                + "BATCH_ID, BATCH_STATUS, STATUS, ORGUNIT_CODE, "
+                + "DOMAIN_CODE, DATASOURCE, SMBD_HOME, "
+                + "EXTERNAL_CONNECTOR_NAME, SERVER_NAME, "
+                + "CREATED_TIMESTAMP, LAST_UPDATED_TIMESTAMP, "
+                + "START_PROCESSING_TS, END_PROCESSING_TS, PROCESS_NAME, "
+                + "BATCH_APP_ID) values "
+                + "((SELECT NEXT_ID FROM UNIQUE_KEYS WHERE TABLE_NAME = "
+                + "'AMLORCH_JOB_RUN'), \n"
+                + "to_timestamp('%s', 'YYYY-MM-DD HH24:MI:SS' ), \n"
+                + "to_timestamp ('%s', 'YYYY-MM-DD HH24:MI:SS' ),'0',"
+                + "NULL,'NEW',null,"
+                + "'SUSPICIOUS_ACTIVITY','N/A','/opt/netreveal/amlsmbd',"
+                + "'AMLORCHSparkOperatorCallSmbdProcessingJob',"
+                + "'Standalone',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,null,"
+                + "null,\n"
+                + "'%s',null)", startTimestamp, endTimestamp, processName);
         executeUpdateStatementAndCommit(updateUniqueKeysQuery);
         executeUpdateStatementAndCommit(insertAmlorchJobRunBaseQuery);
     }
 
     public int getNotSuccessfulSmbdRecords() {
         return getNumberOfRowsInTable("AMLORCH_JOB_RUN", String.format("STATUS != 'SUCCEEDED' "
-                                                                       + "AND TO_CHAR(CREATED_TIMESTAMP, " +
-                                                                       "'yyyy-MM-dd') = '%s'", getDateOfLastSmbdRun()));
+                                                                       + "AND TO_CHAR(CREATED_TIMESTAMP, "
+                + "'yyyy-MM-dd') = '%s'", getDateOfLastSmbdRun()));
     }
 
     public int getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariantOnlyFromLastSmbdRun(String scenarioName,
@@ -1060,15 +1060,15 @@ public class DatabaseDataHandler {
         String firstReason = "%" + scenarioName + "%";
         String customerSourceRefId = firstReason + scenarioVariant + "%";
         return getNumberOfRowsInTable("ALERT_HEADER", String.format("FIRST_REASON LIKE '%s' "
-                                                                    + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'"
-                                                                    + "AND WW_CREATION_TIMESTAMP BETWEEN (\n"
-                                                                    + "                     SELECT DATE" +
-                                                                    "(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
-                                                                    + "                     FROM AMLORCH_JOB_RUN\n"
-                                                                    + "                     ORDER BY " +
-                                                                    "LAST_UPDATED_TIMESTAMP DESC\n"
-                                                                    + "                     LIMIT 1\n"
-                                                                    + "                 ) AND CURRENT_DATE",
+                        + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'"
+                        + "AND WW_CREATION_TIMESTAMP BETWEEN (\n"
+                        + "                     SELECT DATE"
+                        + "(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
+                        + "                     FROM AMLORCH_JOB_RUN\n"
+                        + "                     ORDER BY "
+                        + "LAST_UPDATED_TIMESTAMP DESC\n"
+                        + "                     LIMIT 1\n"
+                        + "                 ) AND CURRENT_DATE",
                 firstReason, customerSourceRefId));
     }
 
@@ -1088,12 +1088,12 @@ public class DatabaseDataHandler {
 
             //Standard situation: Alert is generated for the desired scenario
             int numOfAlerts = getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID "
-                                                                                   + "LIKE '%s' "
-                                                                                   + "AND WW_CREATION_TIMESTAMP " +
-                                                                                   "BETWEEN %s('%s') AND CURRENT_DATE\n"
-                                                                                   + "                AND " +
-                                                                                   "SOURCE_SYSTEM = 'SM' AND " +
-                                                                                   "ALERT_IDENTIFIER LIKE '%s'",
+                            + "LIKE '%s' "
+                            + "AND WW_CREATION_TIMESTAMP "
+                            + "BETWEEN %s('%s') AND CURRENT_DATE\n"
+                            + "                AND "
+                            + "SOURCE_SYSTEM = 'SM' AND "
+                            + "ALERT_IDENTIFIER LIKE '%s'",
                     customerSourceRefId, dateFunction, getDateOfLastSmbdRun(), alertIdentifier));
             String[] errorMessage = new String[]{
                     scenarioName,
@@ -1104,10 +1104,10 @@ public class DatabaseDataHandler {
                 // if alert is generated for the same scenario i.e. SSOO1 cust with SS001 scenario,
                 // we add it to error table
                 if (getNumberOfRowsInTable("ALERT_HEADER", String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' "
-                                                                         + "AND WW_CREATION_TIMESTAMP BETWEEN DATE" +
-                                                                         "('%s') AND CURRENT_DATE\n"
-                                                                         + "                AND SOURCE_SYSTEM = 'SM' " +
-                                                                         "AND FIRST_REASON NOT LIKE '%s'",
+                                + "AND WW_CREATION_TIMESTAMP BETWEEN DATE"
+                                + "('%s') AND CURRENT_DATE\n"
+                                + "                AND SOURCE_SYSTEM = 'SM' "
+                                + "AND FIRST_REASON NOT LIKE '%s'",
                         customerSourceRefId, getDateOfLastSmbdRun(), firstReason)) < 1) {
                     errorMessages.add(errorMessage);
                 }
@@ -1153,10 +1153,10 @@ public class DatabaseDataHandler {
             // Scenario: Alert is not generated for a given check
             if (numOfAlertsWithDesiredCheck < 1) {
                 // Checking if alert is generated for a different check
-                String conditionForAlert = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP " +
-                                                         "BETWEEN DATE('%s') "
-                                                         + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND " +
-                                                         "ALERT_IDENTIFIER LIKE '%s'",
+                String conditionForAlert = String.format("CUSTOMER_SOURCE_REF_ID LIKE '%s' AND WW_CREATION_TIMESTAMP "
+                                + "BETWEEN DATE('%s') "
+                                + "AND CURRENT_DATE AND SOURCE_SYSTEM = 'SM' AND "
+                                + "ALERT_IDENTIFIER LIKE '%s'",
                         customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier);
                 int numOfAlertsWithDifferentChecks = getNumberOfRowsInTable("ALERT_HEADER", conditionForAlert);
                 // if no, we add it to error table
@@ -1553,14 +1553,14 @@ public class DatabaseDataHandler {
             return false;
         }
         String query = String.format(
-                "SELECT count(1) FROM\n" +
-                "alert_reasons\n" +
-                "WHERE DATASOURCE_RECORD_ID\n" +
-                "IN (SELECT at_id\n" +
-                "FROM TRANSACTION_WORKLIST tw\n" +
-                "WHERE\n" +
-                "tw.AT_TRANSACTION_GROUP_ID ='%s')\n" +
-                "AND reason_group = '%s'\n",
+                "SELECT count(1) FROM\n"
+                        + "alert_reasons\n"
+                        + "WHERE DATASOURCE_RECORD_ID\n"
+                        + "IN (SELECT at_id\n"
+                        + "FROM TRANSACTION_WORKLIST tw\n"
+                        + "WHERE\n"
+                        + "tw.AT_TRANSACTION_GROUP_ID ='%s')\n"
+                        + "AND reason_group = '%s'\n",
                 transactionId, expectedMatch
         );
         logger.debug(query);
@@ -1572,10 +1572,10 @@ public class DatabaseDataHandler {
             return false;
         }
         String query = String.format(
-                "SELECT count(1) FROM\n" +
-                "alert_reasons\n" +
-                "WHERE reason_entity_ref_id = '%s'\n" +
-                "AND reason_group = '%s'\n",
+                "SELECT count(1) FROM\n"
+                        + "alert_reasons\n"
+                        + "WHERE reason_entity_ref_id = '%s'\n"
+                        + "AND reason_group = '%s'\n",
                 entityRefId, expectedMatch
         );
         logger.debug(query);
