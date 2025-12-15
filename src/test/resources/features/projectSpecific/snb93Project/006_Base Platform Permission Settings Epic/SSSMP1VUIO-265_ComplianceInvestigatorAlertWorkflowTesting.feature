@@ -56,8 +56,8 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SARIE      |
       | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | MoneyGram  |
       | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | MoneyGram  |
-    #  | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | QuickPay   |
-    #  | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | QuickPay   |
+      | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | QuickPay   |
+      | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | QuickPay   |
 
   Scenario Outline: 2 - Compliance Alert - Testing from Information Requested status and from No Response to Release/Reject Requested statuses
     When I log into NetReveal as "<users>"
@@ -124,8 +124,8 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | SARIE      |
       | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | MoneyGram  |
       | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | MoneyGram  |
-    #  | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | QuickPay   |
-    #  | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | QuickPay   |
+      | compliance_investigator |  Compliance            |  Request Release   | Release Requested     | Release           | QuickPay   |
+      | compliance_investigator |  Compliance            |  Request Reject    | Reject Requested      | Reject            | QuickPay   |
 
   Scenario Outline: 3 - Compliance Alert - Positive Test Request Information from No Response status
     When I log into NetReveal as "<users>"
@@ -191,7 +191,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator |  Compliance            | SWIFT       |
       | compliance_investigator |  Compliance            | SARIE       |
       | compliance_investigator |  Compliance            | MoneyGram   |
-    #  | compliance_investigator |  Compliance            | QuickPay    |
+      | compliance_investigator |  Compliance            | QuickPay    |
 
 
   Scenario Outline: 4 - Escalated alert - Positive test Compliance Request Release, Compliance Request Reject for Compliance Investigator from Compliance Confirmation status and Negative test after the alert is moved to Release/Reject Requested statuses
@@ -265,8 +265,8 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Reject  | Reject Requested  | Reject      | SARIE      |
       | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Release | Release Requested | Release     | MoneyGram  |
       | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Reject  | Reject Requested  | Reject      | MoneyGram  |
-    #  | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Release | Release Requested | Release     | QuickPay   |
-    #  | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Reject  | Reject Requested  | Reject      | QuickPay   |
+      | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Release | Release Requested | Release     | QuickPay   |
+      | compliance_investigator | Compliance Confirmation | W%     | Compliance | Compliance Request Reject  | Reject Requested  | Reject      | QuickPay   |
 
   Scenario Outline: 5 - Escalated alert - Test Compliance Request Information from Compliance Confirmation
     When I log into NetReveal as "admin"
@@ -342,7 +342,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SWIFT       |
       | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SARIE       |
       | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | MoneyGram   |
-    #  | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | QuickPay    |
+      | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | QuickPay    |
 
   Scenario Outline: 6 - Escalated Alert - Positive test for Compliance Investigator to execute Invalid Escalation
     When I log into NetReveal as "admin"
@@ -405,4 +405,4 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SWIFT       |
       | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | SARIE       |
       | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | MoneyGram   |
-    #  | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | QuickPay    |
+      | compliance_investigator   | Compliance Confirmation  |  W%        |  Compliance    | QuickPay    |
