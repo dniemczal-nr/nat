@@ -15,6 +15,7 @@ Feature: SSSMP1VUIO-739-Generate MX message and check the response properties
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Test Message"
+    And I select value: "GenericTransaction" from dropdown list with name: "DATA_SOURCE"
     And I enter test file: "testFiles/MxMessages/SSSMP1VUIO-739_Pain001.xml" to text field with Id: "SYSWLMAP_TestMessage__SYSWLMAP_TestMessage_MessageInput"
     And I click element by id: "Submit"
     And I wait here for: "5" seconds
