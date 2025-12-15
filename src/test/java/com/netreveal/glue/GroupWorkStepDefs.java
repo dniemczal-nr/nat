@@ -1593,7 +1593,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
-    @When("I navigate and attach document on Alert Details Page if {string} is true")
+    @When("I navigate and attach document on Alert Details Page if document attach is required {string}")
     public void iAttachDocumentOnAlertDetailsPage(String isDocumentAttach) {
         if (isDocumentAttach.equalsIgnoreCase("true")) {
             iNavigateToTabOnTfAlertDetailsPage("Documents");
@@ -2554,5 +2554,18 @@ public class GroupWorkStepDefs {
             alertDetailsManualPage.selectOutcomeInOutcomeWindow(outcome);
             alertDetailsManualPage.clickSaveOutcome();
         }
+    }
+
+    @When("I assert that maker checker notification is coming on Alert Details Page")
+    public void iAssertMakerCheckerNotification() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.getMakerCheckerNotificationText().equalsIgnoreCase("WRN_001 - Maker-Checker principle: you cannot execute this action.")).isTrue();
+
+    }
+
+    @When("I select all matches tab on alert detail page")
+    public void iSelectAllMatchesTabOnAlertDetailPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAllMatchesTabOnAlertDetailPage();
     }
 }

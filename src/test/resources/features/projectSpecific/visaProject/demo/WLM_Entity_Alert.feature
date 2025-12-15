@@ -22,7 +22,7 @@ Feature: Verify Alert workflow
     When I filter results by "Alert Identifier" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
-    And I navigate and attach document on Alert Details Page if "<document attached>" is true
+    And I navigate and attach document on Alert Details Page if document attach is required "<document attached>"
     Then I assert that remembered document is present on Alert Details Page if "<document attached>" is true
     When I select key action "<To Status>" on Alert Details Page
     And I search and select for "" user in "WLM Investigation Group" group on the Search EIM User Page

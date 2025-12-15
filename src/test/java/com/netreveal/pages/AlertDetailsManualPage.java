@@ -898,6 +898,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[@id='VISA_WLM_B2BC_ES_CompReview(2ndL)_spanicon']")
     private WebElement underComplianceReviewActionButton;
 
+    @FindBy(xpath = "//span[@id='VISA_WLM_B2BC_ES_ClosedWithIssue(2ndL)_spanicon']")
+    private WebElement closedWithIssueKeyActionButton;
+
+    @FindBy(xpath = "//span[@id='VISA_WLM_B2BC_ES_EntRejected(2ndL)_spanicon']")
+    private WebElement entityRejectedKeyActionButton;
+
+    @FindBy(css = "#ab-notification-description")
+    private WebElement makerCheckerPopup;
+
+    @FindBy(css = "#WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47tab")
+    private WebElement allMatchesTabOnAlertDetailsPage;
+
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2539,6 +2551,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Under Compliance Review":
                 keyAction(underComplianceReviewActionButton);
                 break;
+            case "Closed With Issue":
+                keyAction(closedWithIssueKeyActionButton);
+                break;
+            case "Entity Rejected":
+                keyAction(entityRejectedKeyActionButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -2694,6 +2712,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isRowDisplayedInAllMatchesTab(String row) {
         String rowXpath = "(//tr[contains(@id,'ListMatches')]//input[(contains(@id,'listrow'))])[" + row + "]";
+        waits.waitForElementVisibility(By.cssSelector("#sort3643_HeaderRow"));
         return utils.isElementPresent(By.xpath(rowXpath));
     }
 
@@ -2943,6 +2962,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectOutcomeInOutcomeWindow(String outcome) {
+        waits.waitForElementToBeClickableAndClick(outcomeDropdown);
         utils.chooseValueFromSelectDropdown(outcomeDropdown, outcome);
     }
 
@@ -3091,5 +3111,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public String getLastUpdatedUser() {
         return lastUpdatedBy.getText();
+    }
+
+    public String getMakerCheckerNotificationText() {
+        waits.waitForElementVisibility(makerCheckerPopup);
+        return makerCheckerPopup.getText();
+
+    }
+
+    public void clickOnAllMatchesTabOnAlertDetailPage() {
+        waits.waitForElementToBeClickableAndClick(allMatchesTabOnAlertDetailsPage);
+        makerCheckerPopup.click();
     }
 }
