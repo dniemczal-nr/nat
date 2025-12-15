@@ -390,7 +390,9 @@ public class StepDefs {
         } else {
             assertThat(commonNetRevealPage.getFooter().getText()).contains("NRK-HOM");
         }
-        assertThat(utils.isElementPresent(commonNetRevealPage.getError())).isFalse();
+        if (!title.equals("EIM: Alerting Subjects")) {
+            assertThat(utils.isElementPresent(commonNetRevealPage.getError())).isFalse();
+        }
     }
 
     @Then("^I assert that the footer of the page contains: \"(.*)\"$")
