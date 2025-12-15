@@ -148,19 +148,18 @@ public class StepDefs {
 
     @Then("I compare the actual menu items with expected")
     public void iCompareTheActualMenuItemsWithExpected(List<List<String>> givenMenuItems) {
-
-        HashSet<NrMenuItem> expectedMenuItemsSet = givenMenuItems.stream()
+        Set<NrMenuItem> expectedMenuItems = givenMenuItems.stream()
                 .filter(n -> Boolean.parseBoolean(n.get(1)))
                 .map(NrMenuItem::new)
-                .collect(Collectors.toCollection(HashSet::new));
-        HashSet<NrMenuItem> unexpectedMenuItemsSet = givenMenuItems.stream()
+                .collect(Collectors.toSet());
+        Set<NrMenuItem> unexpectedMenuItems = givenMenuItems.stream()
                 .filter(n -> !Boolean.parseBoolean(n.get(1)))
                 .map(NrMenuItem::new)
-                .collect(Collectors.toCollection(HashSet::new));
+                .collect(Collectors.toSet());
 
         MenuItemHelper menuHelper = MenuItemHelper.initMenuItemHelper();
-        boolean areExpectedPresent = menuHelper.checkForMenuItemsPresence(expectedMenuItemsSet);
-        boolean areUnexpectedAbsent = menuHelper.checkForMenuItemsAbsence(unexpectedMenuItemsSet);
-        assertThat(areExpectedPresent && areUnexpectedAbsent).isTrue();
+        boolean allPresent = menuHelper.checkForMenuItemsPresence(new HashSet<>(expectedMenuItems));
+        boolean allAbsent = menuHelper.checkForMenuItemsAbsence(new HashSet<>(unexpectedMenuItems));
+        assertThat(allPresent && allAbsent).isTrue();
     }
 }

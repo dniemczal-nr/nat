@@ -3,8 +3,9 @@
  @Background
  @snb_apps_93
  @snb_apps_93_2.1.0
+#  Disabled as its covered by SSSMP1VUIO-e2eReleaseRelease
  @SSSMP1VUIO-2290
- @snb_apps_93_005
+# @snb_apps_93_005
 
  Feature: SSSMP1VUIO-2290 Second Response From New to Released on two alerts from the same transaction
 
