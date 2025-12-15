@@ -13,7 +13,7 @@ Feature: SSSMP1VUIO-796 SARIEMX pacs.008.001.09 Alert (status from New-to-Releas
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+    When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | SSSMP1VUIO-796_pacs.008_testMessage_SOAP.xml |
 
   Scenario Outline: Test Alert from Hit New to Releaseed
@@ -309,10 +309,15 @@ Feature: SSSMP1VUIO-796 SARIEMX pacs.008.001.09 Alert (status from New-to-Releas
 
     #Check second response after alert is Released
 
-    And I wait here for: "5" seconds
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-    And I save the response to file "testFiles/MxMessages/796secondResponse.xml.out"
-    And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/796secondResponse.xml.out"
+#    And I wait here for: "5" seconds
+#    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+#    And I save the response to file "testFiles/MxMessages/796secondResponse.xml.out"
+#    And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/796secondResponse.xml.out"
+
+    And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+    And I save all responses to file "testFiles/MxMessages/796secondResponse.xml.out"
+    And I read the checks from the response file and confirm DISAPPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/796secondResponse.xml.out"
+
     Examples:
       | users | Action  | Comment          | AuditFromStatus   | AuditToStatus | Reason | Domain     |
       | admin | Release | Autotest Comment | Release Requested | Released      | Others | Compliance |
