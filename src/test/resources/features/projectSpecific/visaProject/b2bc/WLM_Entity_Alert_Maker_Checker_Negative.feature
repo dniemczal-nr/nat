@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@Visa_Sanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
 @Visa_Sanity
-Feature: Verify Alert workflow
+Feature: Verify maker checker neagtive test case for Entity alert workflow
 
   Background:
     Given I open NetReveal Environment
