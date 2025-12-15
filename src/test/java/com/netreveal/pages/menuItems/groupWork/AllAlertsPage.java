@@ -17,6 +17,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.function.Consumer;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
@@ -417,7 +420,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
-            waits.waitForProcessingToFinish(processingTable);
+            waits.waitForElementVisibility(processingTable, 3);
+            waits.waitForElementInvisibility(processingTable, 3);
         }
     }
 
@@ -745,6 +749,85 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         System.out.println("DEBUG: Completed filling WLM view search criteria");
     }
 
+    public void fillWlmViewSearchCriteriaFaster(AllAlerts allAlerts, List<Map<String, String>> mapList) {
+        expandSupplementaryAttributesLabel();
+        expandAssignmentAttributesLabel();
+        expandLinkedToLabel();
+
+        Map<String, Consumer<String>> fieldActions = new HashMap<>();
+        fieldActions.put("Alert ID", v -> setTextField(searchAlertId, v));
+        fieldActions.put("Message ID", v -> setTextField(messageId, v));
+        fieldActions.put("Unique Message Reference", v -> setTextField(uniqueMessageReferenceInput, v));
+        fieldActions.put("Transaction Reference 20", v -> setTextField(transactionReference20, v));
+        fieldActions.put("Transaction Reference 21", v -> setTextField(transactionReference21, v));
+        fieldActions.put("Date From", v -> setTextField(dateFrom, resolveToday(v)));
+        fieldActions.put("Date To", v -> setTextField(dateTo, resolveToday(v)));
+        fieldActions.put("Message Direction", v -> utils.chooseValueFromSelectDropdown(txnDirectionDropDown, v));
+        fieldActions.put("Assigned To", v -> setTextField(assignedToField, v));
+        fieldActions.put("Assigned By", v -> setTextField(assignedByField, v));
+        fieldActions.put("Active/Inactive", v -> utils.chooseValueFromSelectDropdown(activeFlag, allAlerts.getActiveInactive()));
+        fieldActions.put("Status", v -> utils.chooseValueFromSelectDropdown(alertStatus, allAlerts.getStatus()));
+        fieldActions.put("Type/Sub-Type", v -> utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, v));
+        fieldActions.put("Data Source", v -> utils.chooseValueFromSelectDropdown(dataSourceDropDown, v));
+        fieldActions.put("Detection Check", v -> utils.chooseValueFromSelectDropdown(detectionCheckDropDown, v));
+        fieldActions.put("Amount Between", v -> setTextField(amountBetween, v));
+        fieldActions.put("Currency", v -> utils.chooseValueFromSelectDropdown(currencyValue, v));
+        fieldActions.put("Requester Account Number - IBAN", v -> setTextField(requesterAccountNumberIban, v));
+        fieldActions.put("Requester Account - IBAN", v -> setTextField(requesterAccountNumberIban, v));
+        fieldActions.put("Receiver Account Number - IBAN", v -> setTextField(receiverAccountNumberIban, v));
+        fieldActions.put("Receiver Account - IBAN", v -> setTextField(receiverAccountNumberIban, v));
+        fieldActions.put("Requester Name", v -> setTextField(requesterName, v));
+        fieldActions.put("Receiver Name", v -> setTextField(receiverName, v));
+        fieldActions.put("Receiver BIC", v -> setTextField(receiverBic, v));
+        fieldActions.put("Sender BIC", v -> setTextField(senderBic, v));
+        fieldActions.put("Third Party BIC", v -> setTextField(thirdpartyBic, v));
+        fieldActions.put("Information Requested?", v -> utils.chooseValueFromSelectDropdown(informationRequested, v));
+        fieldActions.put("Follow-up", v -> utils.chooseValueFromSelectDropdown(followUp, v));
+        fieldActions.put("Value Date", v -> setTextField(valueDate, v));
+        fieldActions.put("Priority?", v -> utils.chooseValueFromSelectDropdown(priorityField, v));
+
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+
+            if (value == null) {
+                continue;
+            }
+
+            if ("remembered".equalsIgnoreCase(value)) {
+                value = resolveRememberedValue(field);
+                if (value == null) {
+                    continue;
+                }
+            }
+
+            Consumer<String> action = fieldActions.get(field);
+            if (action != null) {
+                try {
+                    action.accept(value);
+                } catch (Exception e) {
+                    throw new RuntimeException("Error setting field " + field + ": " + e.getMessage(), e);
+                }
+            } else {
+                throw new IllegalArgumentException("Unsupported field: " + field);
+            }
+        }
+    }
+
+    // Helper methods
+    private void setTextField(WebElement element, String value) {
+        waits.waitForElementVisibility(element);
+        element.clear();
+        element.sendKeys(value);
+    }
+
+    private String resolveToday(String value) {
+        if ("<today>".equalsIgnoreCase(value)) {
+            return java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        }
+        return value;
+    }
+
     public void applyFiltersToWlmResultView(List<Map<String, String>> mapList) {
         resetResultView();
 
@@ -873,7 +956,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void changeSearchView(String view) {
         // Simple waiter: wait up to 10 seconds for the dropdown to be visible
-        int timeout = 10;
+        int timeout = 5;
         int waited = 0;
         while (waited < timeout && !chooseViewDropdown.isDisplayed()) {
             try {
