@@ -420,8 +420,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
-            waits.waitForElementVisibility(processingTable, 3);
-            waits.waitForElementInvisibility(processingTable, 3);
+            waits.waitForProcessingToFinish(processingTable);
         }
     }
 
