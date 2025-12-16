@@ -742,7 +742,9 @@ public class Utils extends BasePage<Utils> {
                 return;
             } catch (StaleElementReferenceException e) {
                 // retry
-                if (retries == 0) throw e;
+                if (retries == 0) {
+                    throw e;
+                }
             }
         }
     }
