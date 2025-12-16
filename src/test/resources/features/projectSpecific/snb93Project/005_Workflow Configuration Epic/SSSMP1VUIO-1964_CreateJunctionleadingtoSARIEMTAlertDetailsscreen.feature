@@ -7,7 +7,7 @@
 @snb_apps_93_2.01.0
 @snb_apps_93_003
 
-Feature:: SSSMP1VUIO-1964 - Check junction behavior in main alert search screens for MT DataSources only
+Feature: SSSMP1VUIO-1964 - Check junction behavior in main alert search screens for MT DataSources only
 
   Background:
     Given I open NetReveal Environment
