@@ -2560,7 +2560,6 @@ public class GroupWorkStepDefs {
     public void iAssertMakerCheckerNotification() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.getMakerCheckerNotificationText().equalsIgnoreCase("WRN_001 - Maker-Checker principle: you cannot execute this action.")).isTrue();
-
     }
 
     @When("I select all matches tab on alert detail page")
