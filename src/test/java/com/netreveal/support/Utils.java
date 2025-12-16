@@ -685,7 +685,7 @@ public class Utils extends BasePage<Utils> {
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
         //waitForTableProcessingToFinish();
-        //WebDriverWait wait = new WebDriverWait(driver, 5);
+        WebDriverWait wait = new WebDriverWait(driver, 5);
 
         List<WebElement> inputs = driver.findElements(By.xpath("//input[@title='" + columnName + "' and not(ancestor::span[contains(@class,'ui-combobox')])]"));
         WebElement filter = null;
