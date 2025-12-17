@@ -380,7 +380,7 @@ public class GroupWorkStepDefs {
         }
     }
 
-    @When("^I filter results by Alert Id column with multiple values$")
+    @When("^I select multiple Alerts raised by Mass Action on All Alerts$")
     public void iFilterResultsByAlertIdColumnWithMultipleValues() {
         Utils utils = new Utils();
         scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -392,27 +392,25 @@ public class GroupWorkStepDefs {
         }
     }
 
-    @Then("I assert that Alert statuses are \"(.*)\" on Alert Details Page after Mass Action$")
+    @Then("I assert that Alert statuses are \"(.*)\" on All Alerts Page after Mass Action$")
     public void iAssertAlertStatusonAlertDetailsPage(String status) {
         Utils utils = new Utils();
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
         for (String alertId : adhocAlertIds) {
-            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(@title,'" + alertId + "')]/parent::*/parent::*/td[contains(text(),'" + status + "'))]");
+            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(@title,'" + alertId + "')]/parent::*/parent::*/td[contains(text(),'" + status + "')]");
         }
     }
 
-    @When("^I click appropriate Mass Action for \"(.*)\" and \"(.*)\"$")
+    @When("^I click appropriate Mass Action for \"(.*)\" and \"(.*)\" on All Alerts$")
     public void iClickAppropriateMassAction(String Organization, String AlertType) {
         allAlertsPage.clickMenuToSelectAppropriateMassAction(Organization, AlertType);
     }
 
-    @When("^I enter Mass Action details \"(.*)\" \"(.*)\" and \"(.*)\"$")
+    @When("^I enter Mass Action details \"(.*)\" \"(.*)\" and \"(.*)\" on All Alerts$")
     public void iEnterMassActionDetails(String Action, String Reason, String Comments) {
-        allAlertsPage.enterMassActionDetails(Action, Reason,Comments);
+        allAlertsPage.enterMassActionDetails(Action, Reason, Comments);
     }
-
-
 
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
     public void iAmSearchingForAllAlertsInStatusAndTypeOnAllAlertsPage(String status, String type) {

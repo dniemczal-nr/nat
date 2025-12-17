@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@Visa_Sanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Sanity @sam
-Feature: Verify Alert workflow
+@Visa_Sanity
+Feature: Verify Alert workflow with Mass Action
 
   Background:
     Given I open NetReveal Environment
@@ -18,10 +18,10 @@ Feature: Verify Alert workflow
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am searching default alerts
-    And I filter results by Alert Id column with multiple values
-    And I click appropriate Mass Action for "<Organization>" and "<AlertType>"
-    And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>"
-    Then I assert that Alert statuses are "<To Status>" on Alert Details Page after Mass Action
+    And I select multiple Alerts raised by Mass Action on All Alerts
+    And I click appropriate Mass Action for "<Organization>" and "<AlertType>" on All Alerts
+    And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
+    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
 
     Examples:
       | user                  | From Status | To Status        | Organization | AlertType         | Action                | Reason                            | Comment      |
