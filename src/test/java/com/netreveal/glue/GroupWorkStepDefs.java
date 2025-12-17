@@ -381,7 +381,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I select multiple Alerts raised by Mass Action on All Alerts$")
-    public void iFilterResultsByAlertIdColumnWithMultipleValues() {
+    public void iSelectMultipleAlertsRaisedByMassActionOnAllAlerts() {
         Utils utils = new Utils();
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
@@ -393,7 +393,7 @@ public class GroupWorkStepDefs {
     }
 
     @Then("I assert that Alert statuses are \"(.*)\" on All Alerts Page after Mass Action$")
-    public void iAssertAlertStatusonAlertDetailsPage(String status) {
+    public void iAssertAlertStatusOnAllAlertsPageAfterMassAction(String status) {
         Utils utils = new Utils();
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
@@ -403,12 +403,12 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I click appropriate Mass Action for \"(.*)\" and \"(.*)\" on All Alerts$")
-    public void iClickAppropriateMassAction(String Organization, String AlertType) {
+    public void iClickAppropriateMassActionOnAllAlerts(String Organization, String AlertType) {
         allAlertsPage.clickMenuToSelectAppropriateMassAction(Organization, AlertType);
     }
 
     @When("^I enter Mass Action details \"(.*)\" \"(.*)\" and \"(.*)\" on All Alerts$")
-    public void iEnterMassActionDetails(String Action, String Reason, String Comments) {
+    public void iEnterMassActionDetailsOnAllAlerts(String Action, String Reason, String Comments) {
         allAlertsPage.enterMassActionDetails(Action, Reason, Comments);
     }
 
