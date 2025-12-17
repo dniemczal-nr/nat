@@ -89,6 +89,7 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
         waits.waitForElementToBeClickable(dataSourceDropdown);
         utils.chooseValueFromSelectDropdown(dataSourceDropdown, dataSourceName);
         waits.waitForElementToBeClickableAndClick(changeDataSourceButton);
+        waits.waitForElementToBeClickable(changeDataSourceButton);
     }
 
     public void changeProcessingGroupTo(String processingGroupName) {

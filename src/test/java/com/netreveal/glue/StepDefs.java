@@ -180,4 +180,33 @@ public class StepDefs {
             scenarioDataContainer.putValue("adhocAlertId", text);
         }
     }
+
+    @When("^I perform the complete alert creation for \"(.*)\" alerts using adhoc lookup with the following fields:$")
+    public void iPerformCompleteNetRevealAlertGenerationProcessMultipleAlerts(String numberofalerts, DataTable dataTable) throws Throwable {
+        simpleSupport = new SimpleSupport();
+        homePage = HomePage.initHomePage();
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
+        if (adhocAlertIds == null) {
+            adhocAlertIds = new ArrayList<>();
+            for (int i = 0; i < Integer.parseInt(numberofalerts); i++) {
+                mainMenuPage.goToMainMenuSection();
+                commonNetRevealPage = mainMenuPage.goToPage("Watchlist Manager->Ad hoc Lookup");
+                adHocLookupPage.changeProcessingGroupTo("WLM Processing Group");
+                adHocLookupPage.changeDataSourceTo("Subject");
+                Map<String, String> fieldsValue = dataTable.asMap(String.class, String.class);
+                adHocLookupPage.enterValuesToDataSourceFields(fieldsValue);
+                adHocLookupPage.selectStoreAlertOptionAndPerform("Yes");
+                adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+                assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
+                adHocLookupPage.openFirstGeneratedAlertPopUp();
+                By locator = By.xpath("//td[contains(@class, 'AlertsListPopUp_AlertIdentifier')]/a");
+                String text = utils.getTextFromElement(locator);
+                adhocAlertIds.add(text);
+            }
+            scenarioDataContainer.putList("adhocAlertIds", adhocAlertIds);
+        }
+    }
 }

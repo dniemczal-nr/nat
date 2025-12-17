@@ -5,12 +5,11 @@ import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.DisclosureDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
-import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.*;
 import org.testng.Assert;
 
 import java.util.List;
@@ -29,6 +28,7 @@ public class GroupWorkStepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
     private Utils utils;
+    public Waits waits;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DisclosureDetailsPage disclosureDetailsPage;
 
@@ -134,6 +134,18 @@ public class GroupWorkStepDefs {
     public void iAmProvidingAndSubmittingASearchCriteriaInWlmViewOnAllAlerts(DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.changeSearchView("Watch List Manager");
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.clickSearch();
+    }
+
+    @When("^I am providing and submitting a search criteria in Generic view on All Alerts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaInGenericViewOnAllAlerts(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeSearchView("Generic");
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
@@ -367,6 +379,40 @@ public class GroupWorkStepDefs {
             utils.filterResultsByColumnAndValue(columnName, filterValue);
         }
     }
+
+    @When("^I filter results by Alert Id column with multiple values$")
+    public void iFilterResultsByAlertIdColumnWithMultipleValues() {
+        Utils utils = new Utils();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
+        //utils.filterResultsByColumnAndValue("Alert Identifier", adhocAlertIds.get(0).substring(0, adhocAlertIds.get(0).length() - 1));
+        allAlertsPage.clickSortAlertIdentifierColumn();
+        for (String alertId : adhocAlertIds) {
+            allAlertsPage.selectSpecificAlertIdCheckboxes("//td[contains(@class,\"ALERT_IDENTIFIER\")]/a[contains(@title,\"" + alertId + "\")]/parent::*/parent::*/td[1]/label");
+        }
+    }
+
+    @Then("I assert that Alert statuses are \"(.*)\" on Alert Details Page after Mass Action$")
+    public void iAssertAlertStatusonAlertDetailsPage(String status) {
+        Utils utils = new Utils();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
+        for (String alertId : adhocAlertIds) {
+            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(@title,'" + alertId + "')]/parent::*/parent::*/td[contains(text(),'" + status + "'))]");
+        }
+    }
+
+    @When("^I click appropriate Mass Action for \"(.*)\" and \"(.*)\"$")
+    public void iClickAppropriateMassAction(String Organization, String AlertType) {
+        allAlertsPage.clickMenuToSelectAppropriateMassAction(Organization, AlertType);
+    }
+
+    @When("^I enter Mass Action details \"(.*)\" \"(.*)\" and \"(.*)\"$")
+    public void iEnterMassActionDetails(String Action, String Reason, String Comments) {
+        allAlertsPage.enterMassActionDetails(Action, Reason,Comments);
+    }
+
+
 
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
     public void iAmSearchingForAllAlertsInStatusAndTypeOnAllAlertsPage(String status, String type) {
