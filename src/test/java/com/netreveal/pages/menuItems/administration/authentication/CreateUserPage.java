@@ -33,6 +33,7 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
 
     public void fillAllUserDetails(List<Map<String, String>> mapList) {
         for (Map<String, String> aList : mapList) {
+            waits.waitForSeconds(1);
             String field = aList.get("field");
             String value = aList.get("value");
             if (value != null) {
