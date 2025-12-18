@@ -70,6 +70,16 @@ public class SvnStepDefs {
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(sourceSvnDirectory, fileName, destinationPath);
     }
 
+    @When("I get file {string} from SVN {string} folder, put it locally in {string} test files and store its name")
+    public void iGetFileFromSvnAutomationTestWorkspaceFolderPutItLocallyInTestFilesAndStoreItsName(String fileName,
+                                                                                                   String svnSource,
+                                                                                                   String destination) {
+        String sourceSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(svnSource);
+        String destinationPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        svnClient.getFileFromSvnRepositoryAndStoreItLocally(sourceSvnDirectory, fileName, destinationPath);
+        scenarioDataContainer.putValue("rememberedFileName", fileName);
+    }
+
     @When("I put file {string} from {string} local test files to SVN automationTestsWorkspace folder")
     public void iPutFileFromLocalTestFilesToSvnAutomationTestWorkspaceFolder(String fileName, String source) {
         String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);

@@ -288,7 +288,8 @@ public class TestFilesStepDefs {
     @When("I clear file that stores CustomersIDs already entered by batch, "
             + "if it is just after new QA build and old alerts do not exist in DB")
     public void iClearFileThatStoresCustomersIdsAlreadyEnteredByBatchIfLastQaBuildWasAfterLastCustomersLoadByBatch() {
-        boolean condition1 = testDataHandler.isLastQaBuildDateAfterLastPutCustomersByBatch();
+        boolean condition1 = testDataHandler.isLastQaBuildDateAfterLastPutFileByBatch(EntityType.CUSTOMER,
+                "lastCustomersPutDate.txt");
         boolean condition2 = scenarioDataContainer.getValue("doOldAlertsExists").equals("yes");
         if (condition1 && !condition2) {
             testDataHandler.createNewTextFile(Config.getCustomerTestFilesPath(),
@@ -463,7 +464,7 @@ public class TestFilesStepDefs {
     }
 
     @When("I remember string value as {string} with key {string}")
-    public void iRememberStringValueAsWithKey(String value,String keyToRemember) {
+    public void iRememberStringValueAsWithKey(String value, String keyToRemember) {
         scenarioDataContainer.putValue(keyToRemember, value);
     }
 
@@ -500,7 +501,7 @@ public class TestFilesStepDefs {
     public void iDeleteTheFileFrom(String name, String filename) {
         testDataHandler.removeFileFromLocalDirectory(filename, name);
     }
-    
+
     @Given("I set connection with BATCH server")
     public void iSetConnectionWithBatchServer() {
         remoteServerOperations.setConnectionUsingSshKey(Config.getBatchServerUserName(1), Config.getBatchServerHost(1),
@@ -511,12 +512,12 @@ public class TestFilesStepDefs {
     public void iSetSftpChannelConnectionWithBatchServer() {
         remoteServerOperations.setSftpChannelConnection();
     }
-    
+
     @When("^I copy file \"([^\"]*)\" into remote directory \"([^\"]*)\"$")
     public void iCopyFileIntoRemoteDirectory(String inputFile, String outputPath) {
         remoteServerOperations.putFileInRemoteDirectory(inputFile, outputPath);
     }
-    
+
     @When("^I create empty CCL file \"([^\"]*)\" and save it$")
     public void iCreateAnEmptyCCLFileAndSaveIt(String filename) {
         testDataHandler.createNewFile(".", filename, "\n");

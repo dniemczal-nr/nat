@@ -27,13 +27,9 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathExpressionException;
 import javax.xml.xpath.XPathFactory;
-import java.io.*;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import java.util.*;
-import java.util.regex.Pattern;
 
 public class TestDataHandler {
 
@@ -2372,11 +2368,11 @@ public class TestDataHandler {
         return result;
     }
 
-    public boolean isLastQaBuildDateAfterLastPutCustomersByBatch() {
+    public boolean isLastQaBuildDateAfterLastPutFileByBatch(EntityType entityTypeFile, String putDateFileName) {
         String lastQaBuildDate = scenarioDataContainer.getValue("dateOfLastQaBuild");
-        String lastCustomersPutDate = readLocalFile(Config.getCustomerTestFilesPath() + File.separator
-                + "lastCustomersPutDate.txt");
-        return utils.compareTwoStringDates(lastCustomersPutDate, "yyyy-MM-dd hh:mm",
+        String testFilesPath = entityTypeFile.getDefaultTestFilesPath();
+        String lastPutDate = readLocalFile(testFilesPath + File.separator + putDateFileName);
+        return utils.compareTwoStringDates(lastPutDate, "yyyy-MM-dd hh:mm",
                 lastQaBuildDate, "yyyy-MM-dd hh:mm") < 0;
     }
 

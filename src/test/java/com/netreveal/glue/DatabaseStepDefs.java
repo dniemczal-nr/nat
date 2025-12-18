@@ -82,6 +82,21 @@ public class DatabaseStepDefs {
                         saveDateFileSourcePath + File.separator + saveDateFileName), fullOrDelta);
     }
 
+    @When("I get from DB and store {string} WLM alerts generated from remembered CUSTOMERS file after date from "
+            + "{string} file located in {string} test files directory - if initial Batch Acquisition is done")
+    public void iGetFromDbAndStoreAlertsGeneratedFromRemCustFileAfterDateFromFileLocInTestFilesDirIfBatchDone(
+            String fullOrDelta,
+            String saveDateFileName,
+            String saveDateFileSource) {
+        if (scenarioDataContainer.getValue("acquisitionDone").equals("true")) {
+            String saveDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(saveDateFileSource);
+            String fileName = scenarioDataContainer.getValue("rememberedFileName");
+            databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
+                    testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
+                            saveDateFileSourcePath + File.separator + saveDateFileName), fullOrDelta);
+        }
+    }
+
     @When("I check if any alerts associated with remembered CustomersIds list still exist in DB")
     public void iGetFromDbAndStoreListOfAlertsAssociatedWithRememberedCustomersIdsListThatHaveEverBeenGenerated() {
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
@@ -186,20 +201,21 @@ public class DatabaseStepDefs {
                 .that(result).isTrue();
     }
 
-    @When("I check if the initial Batch Acquisition generating AML, CDD and WLM alerts has already been done after"
+    @When("I check if the initial {} Batch Acquisition with date saved in {string} has already been done after"
             + " the last QA build")
-    public void iCheckIfTheInitialBatchAcquisitionGeneratingAmlCddWlmAlertsHasAlreadyBeenDoneAfterTheLastQaBuild() {
+    public void iCheckIfTheInitialBatchAcquisitionWithDateSavedInHasAlreadyBeenDoneAfterTheLastQaBuild(
+            EntityType entityTypeFile, String putDateFileName) {
 
-        boolean isAcquisitionDone = !testDataHandler.isLastQaBuildDateAfterLastPutCustomersByBatch();
+        boolean isAcquisitionDone = !testDataHandler.isLastQaBuildDateAfterLastPutFileByBatch(entityTypeFile,
+                putDateFileName);
         if (isAcquisitionDone) {
             scenarioDataContainer.putValue("acquisitionDone", "true");
-            logger.info("Initial Batch Acquisition generating AML, CDD and WLM alerts has already been done"
+            logger.info("Initial Automatic " + entityTypeFile + " Batch Acquisition has already been done "
                     + "after last environment build. ");
         } else {
             scenarioDataContainer.putValue("acquisitionDone", "false");
-            logger.info("Initial Batch Acquisition is not done yet.");
+            logger.info("Initial Automatic " + entityTypeFile + " Batch Acquisition has NOT been done yet.");
         }
-
     }
 
     @When("I check CURRENTDAY date in NetReveal DB & store it")
