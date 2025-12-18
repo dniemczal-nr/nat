@@ -165,11 +165,10 @@ public class AdministrationStepDefs {
     public void iFindUserByLoginOnUsersPage(String userLogin) {
         String doesUserExist = String.valueOf(usersPage.doesUserExist(userLogin));
         scenarioDataContainer.putValue("doesUserExist", doesUserExist);
-
     }
 
-    @When("I click Create User if user login {string} does not exist on Users Page")
-    public void iCreateUserIfDoesNotExistForUserLoginOnUsersPage(String userLogin) {
+    @When("I click Create User if user login does not exist on Users Page")
+    public void iCreateUserIfDoesNotExistForUserLoginOnUsersPage() {
         if (scenarioDataContainer.getValue("doesUserExist").equals("false")) {
             usersPage.clickCreateUser();
         } else {

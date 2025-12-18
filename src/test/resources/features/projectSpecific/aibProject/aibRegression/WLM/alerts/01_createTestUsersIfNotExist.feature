@@ -14,7 +14,7 @@ Feature: Background - 01 - Users - Create Test User if it does not exist
     And I open menu item: "Administration->Authentication->Users"
     And I find user login "<userToCreate>" on Users Page
     And I check if user login "<userToCreate>" exists on the filtered Users List and save this information on Users Page
-    And I click Create User if user login "<userToCreate>" does not exist on Users Page
+    And I click Create User if user login does not exist on Users Page
     And I am providing and submitting created user details if user does not exist on Create User Page:
       | field           | value            |
       | Login           | <userToCreate>   |
