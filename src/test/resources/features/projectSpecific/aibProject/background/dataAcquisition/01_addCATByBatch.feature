@@ -7,7 +7,7 @@
 
 Feature: Put data to be processed by BatchBridge Data Acquisition
 
-  Scenario Outline: Put CUSTOMERS files to be processed by BatchBridge Data Acquisition
+  Scenario Outline: Put CAT files to be processed by BatchBridge Data Acquisition
     Given I set connection with 1 BATCH server using username and password
     And I set SFTP Channel connection with connected REMOTE server
 
@@ -18,7 +18,6 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I check last date of "WLM Full" process in CALENDAR_SIGNAL table NetReveal DB & store it
     And I check ENDOFDAY date in NetReveal DB & store it
     And I check CURRENTDAY date in NetReveal DB & store it
-    #And I change endofday value to stored CURRENTDAY value, increment it by 2 days and store
     And I change endofday value based on the stored ENDOFDAY, CURRENTDAY and date from CALENDAR_SIGNAL and store it
     And I copy file "CUSTOMERS_20160201.txt" with EntityType CUSTOMER, name it using stored endofday date and remember it
     And I copy file "ACCOUNTS_20160201.txt" with EntityType ACCOUNT, name it using stored endofday date and remember it

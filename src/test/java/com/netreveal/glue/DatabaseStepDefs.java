@@ -186,6 +186,22 @@ public class DatabaseStepDefs {
                 .that(result).isTrue();
     }
 
+    @When("I check if the initial Batch Acquisition generating AML, CDD and WLM alerts has already been done after"
+            + " the last QA build")
+    public void iCheckIfTheInitialBatchAcquisitionGeneratingAmlCddWlmAlertsHasAlreadyBeenDoneAfterTheLastQaBuild() {
+
+        boolean isAcquisitionDone = !testDataHandler.isLastQaBuildDateAfterLastPutCustomersByBatch();
+        if (isAcquisitionDone) {
+            scenarioDataContainer.putValue("acquisitionDone", "true");
+            logger.info("Initial Batch Acquisition generating AML, CDD and WLM alerts has already been done"
+                    + "after last environment build. ");
+        } else {
+            scenarioDataContainer.putValue("acquisitionDone", "false");
+            logger.info("Initial Batch Acquisition is not done yet.");
+        }
+
+    }
+
     @When("I check CURRENTDAY date in NetReveal DB & store it")
     public void iCheckCurrentDayDateInNetRevealDbAndStoreIt() {
         databaseDataHandler.iCheckAndStoreCurrentDayDateInDb();

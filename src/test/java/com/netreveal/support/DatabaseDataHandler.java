@@ -1144,9 +1144,9 @@ public class DatabaseDataHandler {
     }
 
     public String getDateTimeOfLastQaBuild() {
-        String query = "select max(last_updated_timestamp) from applications";
+        String query = "select max(last_updated_timestamp) AS last_build_date from applications";
         netRevealDatabase.loadQueryResultSet(query);
-        return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("last_build_date").get(0);
     }
 
     public String getCurrentlyUsedWlmModelId() {
