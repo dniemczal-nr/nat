@@ -29,6 +29,7 @@ public class UsersPage extends CommonNetRevealPage<UsersPage> {
 
     public void searchUserByLogin(String login) {
         waits.waitForElementToBeClickableAndClick(searchUsersLoginTextbox);
+        searchUsersLoginTextbox.clear();
         searchUsersLoginTextbox.sendKeys(login);
         waits.waitForProcessingToFinish(processingTable);
     }
