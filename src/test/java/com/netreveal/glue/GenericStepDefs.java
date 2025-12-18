@@ -582,10 +582,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I click popup field by id: \"([^\"]*)\"")
-    public void iClickPopUpFieldById(String fieldId) {
+    public void iClickPopUpFieldById(String fieldId) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_LINK_CONTAINING_ID"), fieldId);
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
+        iWaitHereForSeconds("2");
     }
 
     @When("^I click button with label: \"([^\"]*)\" in popup section$")
@@ -1045,6 +1046,40 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             if (!driver.findElement(By.xpath(".//input[@name='" + fieldName + "']/ancestor::span | .//span[@class='"
                     + fieldName + "' and text()='" + value + "'] ")).getText().contains(convertedValue)) {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue);
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
+    @Then("^I see values in customer summary section:$")
+    public void iSeeValuesInCustomerSummarySection(List<Map<String, String>> valueList) throws Throwable  {
+        for (Map<String, String> valueRow : valueList) {
+            String expectedValue = valueRow.get("VALUE");
+            String field = valueRow.get("FIELD");
+            boolean found = false;
+            List<WebElement> inputs = driver.findElements(By.xpath("//input[@type='hidden' and @name='" + field + "']"));
+            for (WebElement input : inputs) {
+                String actualValue = input.getAttribute("value");
+                actualValue = actualValue.replace('\u00A0', ' ').trim();
+                String normalizedExpected = expectedValue.replace('\u00A0', ' ').trim();
+                if (actualValue.equals(normalizedExpected)) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                List<WebElement> spans = driver.findElements(By.xpath("//input[@type='hidden' and @name='" + field + "']/preceding-sibling::span[contains(@class,'ab-value')]"));
+                for (WebElement span : spans) {
+                    String actualText = span.getText().replace('\u00A0', ' ').trim();
+                    String normalizedExpected = expectedValue.replace('\u00A0', ' ').trim();
+                    if (actualText.equals(normalizedExpected)) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            if (!found) {
+                throw new AssertionError("Value '" + expectedValue + "' for field '" + field + "' was not found in customer summary section.");
             }
         }
         iWaitForProcessingEnd();
@@ -1938,6 +1973,54 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 throw new AssertionError(
                         "Expected value '" + expectedValue + "' for field '" + fieldName
                                 + "' in section '" + sectionName + "', but found '" + actualValue + "'.");
+            }
+        }
+    }
+
+    @Then("^I see following values in fields in popup section with name: \"([^\"]*)\"$")
+    public void iSeeValuesInFieldsInPopupSectionWithName(String sectionName, List<Map<String, String>> valueList) throws Throwable {
+        // Wait for popup(s) to be present and visible if necessary
+        List<WebElement> dialogs = driver.findElements(By.cssSelector("div.ui-dialog[style*='display: block']"));
+        WebElement section = null;
+        for (WebElement dialog : dialogs) {
+            List<WebElement> forms = dialog.findElements(By.xpath(".//form[@name='" + sectionName + "']"));
+            if (!forms.isEmpty()) {
+                section = forms.get(0);
+                break;
+            }
+        }
+        if (section == null) {
+            throw new AssertionError("Popup section with form name '" + sectionName + "' not found!");
+        }
+        for (Map<String, String> row : valueList) {
+            String fieldName = row.get("FIELD NAME");
+            String expectedValue = row.get("VALUE");
+            boolean found = false;
+            // Find matching hidden input fields
+            List<WebElement> inputs = section.findElements(By.xpath(".//input[@name='" + fieldName + "']"));
+            for (WebElement input : inputs) {
+                String actualValue = input.getAttribute("value");
+                actualValue = actualValue != null ? actualValue.replace('\u00A0', ' ').trim() : "";
+                String normalizedExpected = expectedValue != null ? expectedValue.replace('\u00A0', ' ').trim() : "";
+                if (actualValue.equals(normalizedExpected)) {
+                    found = true;
+                    break;
+                }
+            }
+            // Optionally, also check visible span if needed
+            if (!found) {
+                List<WebElement> spans = section.findElements(By.xpath(".//input[@name='" + fieldName + "']/preceding-sibling::span[contains(@class,'ab-value')]"));
+                for (WebElement span : spans) {
+                    String actualText = span.getText().replace('\u00A0', ' ').trim();
+                    String normalizedExpected = expectedValue.replace('\u00A0', ' ').trim();
+                    if (actualText.equals(normalizedExpected)) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            if (!found) {
+                throw new AssertionError("Field '" + fieldName + "' in popup section '" + sectionName + "' not found with value '" + expectedValue + "'!");
             }
         }
     }
