@@ -35,8 +35,19 @@ public class UsersPage extends CommonNetRevealPage<UsersPage> {
 
     public boolean doesUserExist(String login) {
         By userLink = By.xpath("//a[contains(@title,'Login: " + login + "')]");
-        waits.waitForSeconds(5);
-        return utils.isElementPresent(userLink);
+        boolean result = false;
+        int i = 5;
+        while (i > 0) {
+            waits.waitForSeconds(1);
+            result = utils.isElementPresent(userLink);
+            i--;
+        }
+        if (result) {
+            logger.info("Login: " + login + " is visible.");
+        } else {
+            logger.warn("Login: " + login + " is NOT visible.");
+        }
+        return result;
     }
 
     public void clickCreateUser() {
