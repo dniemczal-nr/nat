@@ -127,6 +127,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("I take screenshot and save to {string} local files")
+    public void iTakeScreenshotAndSaveToLocalFiles(String destination) {
+        String directoryPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        String timestamp = new java.text.SimpleDateFormat("yyyyMMdd_HHmmss_SSS").format(new java.util.Date());
+        String screenshotFileName = "screenshot_" + timestamp + ".png";
+        String destinationFilePath = directoryPath + File.separator + screenshotFileName;
+
+        File screenshotFile = utils.takeScreenshotAndReturnFile();
+        utils.saveScreenshotFile(screenshotFile, destinationFilePath);
+    }
+
     @When("I store value selected in dropdown with name: {string}")
     public void iStoreValueSelectedInDropdownWithName(String dropdownName) {
         String xpath = String.format("//select[contains(@name, '%s')]", dropdownName);

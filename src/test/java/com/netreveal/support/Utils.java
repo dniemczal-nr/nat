@@ -138,10 +138,15 @@ public class Utils extends BasePage<Utils> {
         return ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
     }
 
-    public void saveFile(File file, String destinationPath) {
+    public void saveScreenshotFile(File file, String destinationPath) {
         try {
-            Files.copy(file.toPath(), new File(destinationPath).toPath(), StandardCopyOption.REPLACE_EXISTING);
-            logger.info("SCREENSHOT '" + file.getName() + "' have been saved TO: ");
+            File destFile = new File(destinationPath);
+            File parentDir = destFile.getParentFile();
+            if (!parentDir.exists()) {
+                parentDir.mkdirs();
+            }
+            Files.copy(file.toPath(), destFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            logger.info("SCREENSHOT '{}' has been saved TO: {}", file.getName(), destinationPath);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
