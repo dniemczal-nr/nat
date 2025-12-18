@@ -2372,8 +2372,8 @@ public class TestDataHandler {
         String lastQaBuildDate = scenarioDataContainer.getValue("dateOfLastQaBuild");
         String testFilesPath = entityTypeFile.getDefaultTestFilesPath();
         String lastPutDate = readLocalFile(testFilesPath + File.separator + putDateFileName);
-        return utils.compareTwoStringDates(lastPutDate, "yyyy-MM-dd hh:mm",
-                lastQaBuildDate, "yyyy-MM-dd hh:mm") < 0;
+        return utils.compareTwoStringDates(lastPutDate, "yyyy-MM-dd HH:mm",
+                lastQaBuildDate, "yyyy-MM-dd HH:mm") < 0;
     }
 
     public void mergeExistingFileWithNewContent(String filePath, String fileName, String contentToAdd) {

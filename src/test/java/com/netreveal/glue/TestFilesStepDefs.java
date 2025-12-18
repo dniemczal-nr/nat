@@ -354,7 +354,7 @@ public class TestFilesStepDefs {
     @When("I store current datetime in file {string} in {string} test files directory")
     public void iStoreCurrentDatetimeInFile(String datetimeFileName, String destination) {
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
-        String now = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm:ss");
+        String now = utils.getCurrentDateFormatted("YYYY-MM-dd HH:mm:ss");
         testDataHandler.createNewTextFile(localTestFilesPath, datetimeFileName, now);
     }
 

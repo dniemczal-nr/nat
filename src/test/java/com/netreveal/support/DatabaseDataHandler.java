@@ -387,7 +387,7 @@ public class DatabaseDataHandler {
     public void iCheckAndStoreLastDateOfProcessInCalendarSignalInDb(String processName) {
         String query = "SELECT BUSINESS_DAY FROM CALENDAR_SIGNAL cs \n"
                 + "WHERE SIGNAL_GROUP_NAME = '" + processName + "'\n"
-                + "AND DELETED = 'Y'\n"
+                //+ "AND DELETED = 'Y'\n"
                 + "ORDER BY BUSINESS_DAY desc \n"
                 + "FETCH FIRST 1 ROWS ONLY\n";
         netRevealDatabase.loadQueryResultSet(query);
