@@ -108,6 +108,18 @@ public class DatabaseStepDefs {
         }
     }
 
+    @Then("I check if any WLM alerts from DB are stored")
+    public void iCheckIfAnyAlertsAssociatedWithCustomersFileAndGeneratedAfterLastBatchAcquisitionExistInDb() {
+        if (scenarioDataContainer.getAlertCheckEntries().size() > 0) {
+            logger.info("There are " + scenarioDataContainer.getAlertCheckEntries().size()
+                    + " Alert Check Entries stored. \n"
+                    + " Example SubjectId: " + scenarioDataContainer.getAlertCheckEntries().get(0).getSubjectId()
+                    + "\n Example AlertId: " + scenarioDataContainer.getAlertCheckEntries().get(1).getAlertId());
+        } else {
+            logger.warn("No Alert Check Entries were found");
+        }
+    }
+
     @Then("I assert that CUSTOMERS required for BATCHWATCH processing exist in DB")
     public void iAssertThatCustomersRequiredForBatchwatchProcessingExistInDb() {
         List<String> customerIdsToFindInDb = testDataHandler.getListOfCustomersIdsFromStoredBatchwatchCustomersFile();
@@ -201,7 +213,7 @@ public class DatabaseStepDefs {
                 .that(result).isTrue();
     }
 
-    @When("I check if the initial {} Batch Acquisition with date saved in {string} has already been done after"
+    @Then("I check if the initial {} Batch Acquisition with date saved in {string} has already been done after"
             + " the last QA build")
     public void iCheckIfTheInitialBatchAcquisitionWithDateSavedInHasAlreadyBeenDoneAfterTheLastQaBuild(
             EntityType entityTypeFile, String putDateFileName) {

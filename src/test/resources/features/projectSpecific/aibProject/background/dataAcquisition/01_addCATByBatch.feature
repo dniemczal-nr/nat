@@ -3,7 +3,7 @@
 @Background
 @NetReveal
 @NetRevealSanity
-@NetRevealCustomersBatchAcquisitionAib
+@BatchAcquisitionAib
 
 Feature: Put data to be processed by BatchBridge Data Acquisition
 
@@ -46,6 +46,8 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
 
 
     And I disconnect from REMOTE server
+    And I delete file "initialCATBatchAcquisitionDONE.txt" from "Temporary data" test files directory
+    And I delete file "initialCATBatchAcquisitionUNDONE.txt" from "Temporary data" test files directory
 
     Examples:
       | user  |

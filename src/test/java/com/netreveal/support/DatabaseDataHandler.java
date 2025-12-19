@@ -370,6 +370,14 @@ public class DatabaseDataHandler {
         return currentDbTime;
     }
 
+    public String getAndStoreCurrentUtcDateTimeFromDb() {
+        netRevealDatabase.loadQueryResultSet("SELECT CURRENT_TIMESTAMP AT TIME ZONE 'UTC' AS UTC_TIMESTAMP FROM dual");
+        String currentDbTime = netRevealDatabase.getSingleColumnValuesFromResultSet("UTC_TIMESTAMP").get(0);
+        currentDbTime = utils.getDateFormatted(currentDbTime, "yyyy-MM-dd HH:mm", "yyyy-MM-dd HH:mm");
+        scenarioDataContainer.putValue("currentDbTime", currentDbTime);
+        return currentDbTime;
+    }
+
     public void iCheckAndStoreCurrentDayDateInDb() {
         netRevealDatabase.loadQueryResultSet("select CURRENTDAY from calendar_state");
         String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);

@@ -368,6 +368,31 @@ public class TestFilesStepDefs {
         testDataHandler.createNewTextFile(localTestFilesPath, fileName, content);
     }
 
+    @When("I create flag file {string} with content {string} in {string} test files directory if scenarioDataContainer "
+            + "value {string} is {string}")
+    public void iCreateTestFileWithContentInTestFilesDirectoryIfScenarioDataContainerValueIs(String fileName,
+                                                                                             String content,
+                                                                                             String destination,
+                                                                                             String containerName,
+                                                                                             String containerValue) {
+        if (scenarioDataContainer.getValue(containerName).equals(containerValue)) {
+            String now = utils.getCurrentDateFormatted("yyyy-MM-dd HH:mm");
+            content = content.equals("CURRENT DB TIME")
+                    ? databaseDataHandler.getAndStoreCurrentUtcDateTimeFromDb() : content;
+            content = content.equals("CURRENT LOCAL TIME") ? now : content;
+            String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+            testDataHandler.createNewTextFile(localTestFilesPath, fileName, content);
+            logger.info(">>> Flag file created: " + fileName + " <<<");
+        }
+    }
+
+    @When("I delete file {string} from {string} test files directory")
+    public void iDeleteFileFromTestFilesDirectory(String fileName,
+                                                  String destination) {
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        testDataHandler.removeFileFromLocalDirectory(fileName, localTestFilesPath);
+    }
+
     @When("I create new {string} directory with timestamp added in {string} test files directory")
     public void iCreateNewDirectoryInTestFilesDirectory(String directoryName, String destination) {
         String now = utils.getCurrentDateFormatted("yyyyMMddHHmm");
@@ -521,6 +546,15 @@ public class TestFilesStepDefs {
     @When("^I create empty CCL file \"([^\"]*)\" and save it$")
     public void iCreateAnEmptyCCLFileAndSaveIt(String filename) {
         testDataHandler.createNewFile(".", filename, "\n");
+    }
+
+    @When("I remove test file {string} from {string} local folder if exists")
+    public void iRemoveTestFileFromAcquisitionDoneFolderIfExists(String fileName) {
+        if (remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                fileName, 1)) {
+            remoteServerOperations.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                    fileName);
+        }
     }
 
 }

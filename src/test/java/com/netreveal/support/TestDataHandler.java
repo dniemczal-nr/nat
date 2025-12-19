@@ -98,9 +98,9 @@ public class TestDataHandler {
         String delimiter = specFileNodeList.item(0).getAttributes().getNamedItem("fieldDelimiter").getNodeValue();
         boolean delimiterDifferentThanPipe = !delimiter.equals("|");
         if (delimiterDifferentThanPipe) {
-            logger.warn("Check delimiter in filespec for EntityType: " + entityType.name()
+            logger.warn("Check proper delimiter in filespec for EntityType: " + entityType.name()
                     + ". Now it is : " + delimiter
-                    + " Should be | ."
+                    + " maybe should be | ."
                     + " Use step 'I replace {string} with {string} in file {string} from local {string} "
                     + "test files directory' if needed");
         }
@@ -383,12 +383,19 @@ public class TestDataHandler {
     public void removeFileFromLocalDirectory(String localPath, String fileName) {
         String fullPath = localPath + "/" + fileName;
         File fileToRemove = new File(fullPath);
+
+        if (!fileToRemove.exists()) {
+            logger.info(fileToRemove.getName() + " - FILE DOES NOT EXIST");
+            return;
+        }
+
         if (fileToRemove.delete()) {
-            System.out.println(fileToRemove.getName() + " - SUCCESSFULLY DELETED");
+            logger.info(fileToRemove.getName() + " - SUCCESSFULLY DELETED");
         } else {
-            System.out.println("Failed to delete the file.");
+            logger.info(fileToRemove.getName() + " - FAILED TO DELETE FILE");
         }
     }
+
 
     public String getElementTextFromXmlByXpath(String xmlData, String xpath) {
         try {
