@@ -167,9 +167,9 @@ public class StepDefs {
         if (scenarioDataContainer.getValue("adhocAlertId") == null) {
             mainMenuPage.goToMainMenuSection();
             commonNetRevealPage = mainMenuPage.goToPage("Watchlist Manager->Ad hoc Lookup");
-            adHocLookupPage.changeProcessingGroupTo("WLM Processing Group");
-            adHocLookupPage.changeDataSourceTo("Subject");
             Map<String, String> fieldsValue = dataTable.asMap(String.class, String.class);
+            adHocLookupPage.changeProcessingGroupTo(fieldsValue.get("Processing Group"));
+            adHocLookupPage.changeDataSourceTo(fieldsValue.get("Data Source"));
             adHocLookupPage.enterValuesToDataSourceFields(fieldsValue);
             adHocLookupPage.selectStoreAlertOptionAndPerform("Yes");
             adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();

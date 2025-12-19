@@ -7,8 +7,7 @@ import com.netreveal.pages.other.DisclosureDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
+import io.cucumber.java.en.*;
 import org.openqa.selenium.*;
 import org.testng.Assert;
 
@@ -2522,6 +2521,13 @@ public class GroupWorkStepDefs {
     public void iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(String user, String group) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchForUserAndGroupToAssignTo(user, group);
+    }
+
+    @When("^I search and select for \"([^\"]*)\" user in \"([^\"]*)\" group on the Search EIM User Page if \"([^\"]*)\" is not null$")
+    public void searchAndSelectUserIfAssignedToNotNull(String user, String group, String assignedTo) {
+        if (assignedTo != null && !assignedTo.trim().isEmpty()) {
+            iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(user, group);
+        }
     }
 
     @When("I add and save comment on the Reason and Comment page")
