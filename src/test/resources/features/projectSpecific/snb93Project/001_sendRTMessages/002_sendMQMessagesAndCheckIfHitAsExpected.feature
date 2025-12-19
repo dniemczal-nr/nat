@@ -194,7 +194,7 @@ Feature: 00 Sanity - 10 - Verification of MQ message processing in real-time
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_IN_2ALERTS_TESTDATA.xml
     When I prepare a unique WLM TF messages from SVN file "MULTIPLE_SWIFT_IN_2ALERTS_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "1" seconds
+    And I wait here for: "2" seconds
     And I save all WLM TF responses on queue "BESS.OUT.1"
     And I save all responses to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_IN_2ALERTS_TESTDATA.xml.out"
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_IN_2ALERTS_TESTDATA.xml.out"
@@ -202,7 +202,7 @@ Feature: 00 Sanity - 10 - Verification of MQ message processing in real-time
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MT_AML_TESTDATA.xml
     When I prepare a unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MT_AML_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "1" seconds
+    And I wait here for: "2" seconds
     And I save all WLM TF responses on queue "BESS.OUT.1"
     And I save all responses to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_AML_TESTDATA.xml.out"
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_AML_TESTDATA.xml.out"
@@ -210,7 +210,7 @@ Feature: 00 Sanity - 10 - Verification of MQ message processing in real-time
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MT_COMPLIANCE_TESTDATA.xml
     When I prepare a unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MT_COMPLIANCE_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "1" seconds
+    And I wait here for: "2" seconds
     And I save all WLM TF responses on queue "BESS.OUT.1"
     And I save all responses to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_COMPLIANCE_TESTDATA.xml.out"
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_COMPLIANCE_TESTDATA.xml.out"
@@ -218,7 +218,7 @@ Feature: 00 Sanity - 10 - Verification of MQ message processing in real-time
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MT_PAYOPS_TESTDATA.xml
     When I prepare a unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MT_PAYOPS_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "1" seconds
+    And I wait here for: "2" seconds
     And I save all WLM TF responses on queue "BESS.OUT.1"
     And I save all responses to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_PAYOPS_TESTDATA.xml.out"
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_PAYOPS_TESTDATA.xml.out"
@@ -226,7 +226,7 @@ Feature: 00 Sanity - 10 - Verification of MQ message processing in real-time
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MT_SSU_TESTDATA.xml
     When I prepare a unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MT_SSU_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "1" seconds
+    And I wait here for: "2" seconds
     And I save all WLM TF responses on queue "BESS.OUT.1"
     And I save all responses to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_SSU_TESTDATA.xml.out"
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_SSU_TESTDATA.xml.out"
