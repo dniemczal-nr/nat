@@ -1,5 +1,5 @@
-#@b2bc @Positive_Scenario @WFA_SINGLE @WFA_S&P&AM @JIRA-VSAML-39 @JIRA-VSAML-900
-@ScreeningWorkflow
+@b2bc @Positive_Scenario @WFA_SINGLE @WFA_S&P&AM @JIRA-VSAML-39 @JIRA-VSAML-900
+
 Feature: Verify WLM Payment Screening Alert workflows
 
   Background:
@@ -20,7 +20,7 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 17/12/2025 |
-    When I filter results by "Alert Identifier" column with "" value
+    And I filter results by "Alert Identifier" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
     And I navigate and attach document on Alert Details Page if document attach is required "<document attached>"
@@ -30,9 +30,6 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I navigate to "Audit Logs" tab on TF Alert Details Page
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
-
-
-
 
     Examples:
       | user                     | From Status            | To Status        | reason          | outcome                         | document attached |Assigned To|

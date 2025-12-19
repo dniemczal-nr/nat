@@ -2523,7 +2523,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.searchForUserAndGroupToAssignTo(user, group);
     }
 
-    @And("^I search and select for \"([^\"]*)\" user in \"([^\"]*)\" group on the Search EIM User Page if \"([^\"]*)\" is not null$")
+    @When("^I search and select for \"([^\"]*)\" user in \"([^\"]*)\" group on the Search EIM User Page if \"([^\"]*)\" is not null$")
     public void searchAndSelectUserIfAssignedToNotNull(String user, String group, String assignedTo) {
         if (assignedTo != null && !assignedTo.trim().isEmpty()) {
             iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(user, group);
