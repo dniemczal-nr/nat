@@ -273,7 +273,6 @@ Feature: 00 Sanity - 10 - Verification of MQ message processing in real-time
 
   Scenario: Clearing the MQ queues used in the tests
     When I clear the message queue "QPMG.OUT.1"
-    When I clear the message queue "QPMG.OUT.1"
     When I clear the message queue "BESS.OUT.1"
     When I clear the message queue "SNB.FROM.NETREVEAL.1"
 
