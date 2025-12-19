@@ -58,7 +58,7 @@ public class SvnStepDefs {
         System.out.println("Unique MessageId Value: " + uniqueId);
     }
 
-    @When("^I prepare an unique WLM TF messages from SVN file \"(.*)\"$")
+    @When("^I prepare a unique WLM TF messages from SVN file \"(.*)\"$")
     public void iPrepareUniqueWlmTfMessagesFromSvn(String fileName) {
         // Step 1: Read XML from SVN
         String rawMessage = svnClient.getFileContentFromSvnRepository(
