@@ -271,6 +271,11 @@ Feature: 00 Sanity - 10 - Verification of MQ message processing in real-time
     And I save all responses to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_SSU_TESTDATA.xml.out"
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_SSU_TESTDATA.xml.out"
 
+  Scenario: Clearing the MQ queues used in the tests
+    When I clear the message queue "QPMG.OUT.1"
+    When I clear the message queue "QPMG.OUT.1"
+    When I clear the message queue "BESS.OUT.1"
+    When I clear the message queue "SNB.FROM.NETREVEAL.1"
 
 #  Scenario: Sending all unique MT messages using SOAP, and checking the WLM response
 #    When I send messages via SOAP API from files and return with "HIT"
