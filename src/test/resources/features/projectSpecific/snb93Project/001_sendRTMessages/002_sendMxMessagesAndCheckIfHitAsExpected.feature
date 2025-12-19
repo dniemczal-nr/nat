@@ -12,7 +12,6 @@ Feature: 00 Sanity - 10 - Verification of MX message processing in real-time
     Given I open NetReveal Environment
 
   Scenario Outline: Sending a data message using MQ, and checking the WLM response
-    When I clear the message queue "<queue.out>"
     When I prepare an unique WLM TF messages from SVN file "<xml_file>"
     And I send the prepared WLM TF messages for IMI CIB on queue "<queue.in>"
     And I save all WLM TF responses on queue "<queue.out>"
