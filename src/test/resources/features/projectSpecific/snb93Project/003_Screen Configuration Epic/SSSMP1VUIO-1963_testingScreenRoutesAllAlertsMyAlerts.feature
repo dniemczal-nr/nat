@@ -59,11 +59,12 @@ Feature: SSSMP1VUIO-1963-Testing junction routing for GT Message and SWIFT MT me
     And I open menu item: "Group Work->All Alerts"
 #    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field       | value      |
-      | Date From   | 01/05/2009 |
-      | Alert ID    | %W%        |
-      | Data Source | SWIFT      |
-      | Status      | New        |
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Alert ID        | %W%        |
+      | Data Source     | SWIFT      |
+      | Active/Inactive | Active     |
+      | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "1" seconds
