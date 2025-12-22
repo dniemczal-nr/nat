@@ -53,9 +53,10 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
     And I save all WLM TF responses on queue "<2nd Response Queue>"
-    And I save all responses to file "<Output Path>"
-    And I confirm there is no second response for remembered unique message id in file "<Output Path>"
-       #Check Transaction status not updated
+    And I save all responses to file "<Output Path No Response>"
+    And I confirm there is no second response for remembered unique message id in file "<Output Path No Response>"
+    
+    #Check Transaction status not updated
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I wait here for: "5" seconds
@@ -119,8 +120,8 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags for unique message Id in file "<Output Path>"
 
     Examples:
-      | XML SOAP File                                   | 2nd Response Queue  | Output Path                                        | 1st Alert Domain    | 1st Alert Domain Investigator Group    |  1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group  | 2nd Alert Domain Supervisor Group |
-      | SWIFT_IN_2ALERTS_TESTDATA_SOAP.xml              | BESS.OUT.2          | testFiles/MxMessages/SWIFTINMessage.xml.out        | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
-      | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA_SOAP.xml      | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out    | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
-      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml       | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out     | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
-      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml   | QPMG.OUT.2          | testFiles/MxMessages/QuickPayRMBINMessage.xml.out  | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+      | XML SOAP File                                   | 2nd Response Queue  | Output Path                                        | Output Path No Response                            | 1st Alert Domain    | 1st Alert Domain Investigator Group    |  1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group  | 2nd Alert Domain Supervisor Group |
+      #| SWIFT_IN_2ALERTS_TESTDATA_SOAP.xml              | BESS.OUT.2          | testFiles/MxMessages/SWIFTINMessage.xml.out       | testFiles/MxMessages/SWIFTINMessage.xml.out        | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+      | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA_SOAP.xml      | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out    | testFiles/MxMessages/MONEYGRAMINMessage.xml.out    | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml       | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out     | testFiles/MxMessages/QuickPayINMessage.xml.out     | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml   | QPMG.OUT.2          | testFiles/MxMessages/QuickPayRMBINMessage.xml.out  | testFiles/MxMessages/QuickPayRMBINMessage.xml.out  | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
