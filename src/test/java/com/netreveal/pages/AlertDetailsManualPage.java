@@ -162,7 +162,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'AlertUpdateSave')]")
     private WebElement updateAlertDetailsButton;
 
-    @FindBy(xpath = "//img[contains(@alt,'Back')]")
+    @FindBy(xpath = "//a[@id='back']")
     private WebElement backButton;
 
     @FindBy(xpath = "//span[contains(@id,'AlertTasks_NewTask')]")
