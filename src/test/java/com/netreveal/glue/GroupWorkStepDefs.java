@@ -2017,7 +2017,12 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectWlmAlertKeyAction(keyAction);
+        if (keyAction.contains("->")) {
+            String[] keyActions = keyAction.split("->");
+            alertDetailsManualPage.selectWlmAlertKeyAction(keyActions[0].trim());
+        } else {
+            alertDetailsManualPage.selectWlmAlertKeyAction(keyAction);
+        }
     }
 
     @When("I select key action {string} on AML Alert Details Page")
@@ -2521,6 +2526,13 @@ public class GroupWorkStepDefs {
     public void iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(String user, String group) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchForUserAndGroupToAssignTo(user, group);
+    }
+
+    @When("I search and select for {string} user in {string} group on the Search EIM User Page if user assigned is required {string}")
+    public void iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(String user, String group, String isUserAssignRequired) {
+        if (isUserAssignRequired.equalsIgnoreCase("true")) {
+            iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(user, group);
+        }
     }
 
     @When("^I search and select for \"([^\"]*)\" user in \"([^\"]*)\" group on the Search EIM User Page if \"([^\"]*)\" is not null$")

@@ -886,22 +886,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//select[contains(@name,'GROUP_ID')]")
     private WebElement inGroupDropdown;
 
-    @FindBy(xpath = "//span[@id='VISA_WLM_B2BC_ES_FP(Ready)_spanicon']")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'False Positive')]")
     private WebElement falsePositiveKeyActionButton;
 
-    @FindBy(xpath = "//span[@id='VISA_WLM_B2BC_ES_2ndL(Ready)_spanicon']")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'2nd Level Review')]")
     private WebElement secondLevelReviewActionButton;
 
-    @FindBy(xpath = "//span[@id='VISA_WLM_B2BC_ES_Closed(2ndL)_spanicon']")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Closed')]")
     private WebElement closedActionButton;
 
-    @FindBy(xpath = "//span[@id='VISA_WLM_B2BC_ES_CompReview(2ndL)_spanicon']")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Under Compliance Review')]")
     private WebElement underComplianceReviewActionButton;
 
-    @FindBy(xpath = "//span[@id='VISA_WLM_B2BC_ES_ClosedWithIssue(2ndL)_spanicon']")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Closed with Issue')]")
     private WebElement closedWithIssueKeyActionButton;
 
-    @FindBy(xpath = "//span[@id='VISA_WLM_B2BC_ES_EntRejected(2ndL)_spanicon']")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Entity Rejected')]")
     private WebElement entityRejectedKeyActionButton;
 
     @FindBy(css = "#ab-notification-description")
@@ -909,6 +909,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(css = "#WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47tab")
     private WebElement allMatchesTabOnAlertDetailsPage;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'RFI Raised')]")
+    private WebElement rfiRaisedKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Enhanced Due Dilligence')]")
+    private WebElement enhancedDueDilligenceKeyActionButton;
 
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -2556,6 +2562,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Entity Rejected":
                 keyAction(entityRejectedKeyActionButton);
+                break;
+            case "RFI Raised":
+                keyAction(rfiRaisedKeyActionButton);
+                break;
+            case "Enhanced Due Dilligence":
+                keyAction(enhancedDueDilligenceKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
