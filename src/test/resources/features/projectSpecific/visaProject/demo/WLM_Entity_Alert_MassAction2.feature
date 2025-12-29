@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Sanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Sanity @Amit_123
+@Visa_Sanity
 Feature: Verify Alert workflow with Mass Actions
 
   Background:
@@ -28,7 +28,13 @@ Feature: Verify Alert workflow with Mass Actions
       | user                  | From Status             | To Status               | Organization | AlertType         | Action                       | Reason                                  | Comment      | Is Document Required |
       | test_admin_wfa_all_01 | Ready                   | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required       | Test Comment | false                |
       | test_admin_wfa_all_01 | 2nd Level Review        | RFI Raised              | B2BC         | SANCTIONS AND PEP | RFI Raised Mass              | Information Required                    | Test Comment | true                 |
-#      Below flow is not working due to defect VSAML-1382
+
+    @knownIssue @VSAML-1382
+    Examples:
+      | user                  | From Status             | To Status               | Organization | AlertType         | Action                       | Reason                                  | Comment      | Is Document Required |
       | test_admin_wfa_all_01 | RFI Raised              | Enhanced Due Dilligence | B2BC         | SANCTIONS AND PEP | Enhanced Due Diligence Mass  | Match, Enhanced Due Dilligence needed   | Test Comment | true                 |
-#      Below flow is not working due to defect VSAML-1384
+
+    @knownIssue @VSAML-1384
+    Examples:
+      | user                  | From Status             | To Status               | Organization | AlertType         | Action                       | Reason                                  | Comment      | Is Document Required |
       | test_admin_wfa_all_01 | Enhanced Due Dilligence | Under Compliance Review | B2BC         | SANCTIONS AND PEP | Under Compliance Review Mass | Compliance Review needed                | Test Comment | false                |
