@@ -139,7 +139,7 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I perform an outcome action with outcome value "<outcome>" if required
     And I navigate and attach document on Alert Details Page if document attach is required "<documentAttached>"
     Then I assert that remembered document is present on Alert Details Page if "<documentAttached>" is true
-    When I select key action "<to Status>" on Alert Details Page
+    When I select key action "<toStatus>" on Alert Details Page
     And I search and select for "" user in "WLM Investigation Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I navigate to "Audit Logs" tab on TF Alert Details Page
