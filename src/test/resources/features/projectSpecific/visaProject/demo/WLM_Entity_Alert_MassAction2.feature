@@ -29,12 +29,12 @@ Feature: Verify Alert workflow with Mass Actions
       | test_admin_wfa_all_01 | Ready                   | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required       | Test Comment | false                |
       | test_admin_wfa_all_01 | 2nd Level Review        | RFI Raised              | B2BC         | SANCTIONS AND PEP | RFI Raised Mass              | Information Required                    | Test Comment | true                 |
 
-    @knownIssue @VSAML-1382
+    @Visa_KnownIssue @VSAML-1382
     Examples:
       | user                  | From Status             | To Status               | Organization | AlertType         | Action                       | Reason                                  | Comment      | Is Document Required |
       | test_admin_wfa_all_01 | RFI Raised              | Enhanced Due Dilligence | B2BC         | SANCTIONS AND PEP | Enhanced Due Diligence Mass  | Match, Enhanced Due Dilligence needed   | Test Comment | true                 |
 
-    @knownIssue @VSAML-1384
+    @Visa_KnownIssue @VSAML-1384
     Examples:
       | user                  | From Status             | To Status               | Organization | AlertType         | Action                       | Reason                                  | Comment      | Is Document Required |
       | test_admin_wfa_all_01 | Enhanced Due Dilligence | Under Compliance Review | B2BC         | SANCTIONS AND PEP | Under Compliance Review Mass | Compliance Review needed                | Test Comment | false                |
