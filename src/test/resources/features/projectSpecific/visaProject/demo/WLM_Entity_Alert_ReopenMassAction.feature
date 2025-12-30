@@ -7,7 +7,7 @@ Feature: Verify Alert workflow with Mass Actions
     Given I open NetReveal Environment
     And I log into NetReveal as "test_admin_wfa_all_01"
     When I perform the complete alert creation for "2" alerts using adhoc lookup with the following fields:
-      | field             | value     |
+      | Field             | Value     |
       | delta_record_flag | Y         |
       | subject_name      | Yahya Abu |
       | organization      | B2BC      |
@@ -20,11 +20,11 @@ Feature: Verify Alert workflow with Mass Actions
 
   Scenario Outline: Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     When I perform "Ready" to "2nd Level Review" mass action on selected alerts
-      | key                   | value                         |
+      | Key                   | Value                         |
       | Organization          | <Organization>                |
       | Alert Type            | <AlertType>                   |
     And I change alert status from "2nd Level Review" to "<From Status>" on Alert Details page
-      | key                   | value                         |
+      | Key                   | Value                         |
       | IsMakerFor2ndLevel    | <IsMakerFor2ndLevel>                          |
       | Second User           | test_admin_wfa_all_02         |
       | Outcome               | <Outcome For Prerequisite>    |

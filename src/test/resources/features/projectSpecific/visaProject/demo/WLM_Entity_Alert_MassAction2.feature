@@ -7,9 +7,9 @@ Feature: Verify Alert workflow with Mass Actions
     Given I open NetReveal Environment
 
   Scenario Outline: Verify Alert workflow mass action from "<From Status>" to "<To Status>"
-    Given I log into NetReveal as "<user>"
+    Given I log into NetReveal as "<User>"
     When I perform the complete alert creation for "3" alerts using adhoc lookup with the following fields:
-      | field             | value     |
+      | Field             | Value     |
       | delta_record_flag | Y         |
       | subject_name      | Yahya Abu |
       | organization      | B2BC      |
@@ -25,16 +25,16 @@ Feature: Verify Alert workflow with Mass Actions
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
 
     Examples:
-      | user                  | From Status             | To Status               | Organization | AlertType         | Action                       | Reason                                  | Comment      | Is Document Required |
+      | User                  | From Status             | To Status               | Organization | AlertType         | Action                       | Reason                                  | Comment      | Is Document Required |
       | test_admin_wfa_all_01 | Ready                   | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required       | Test Comment | false                |
       | test_admin_wfa_all_01 | 2nd Level Review        | RFI Raised              | B2BC         | SANCTIONS AND PEP | RFI Raised Mass              | Information Required                    | Test Comment | true                 |
 
     @Visa_KnownIssue @VSAML-1382
     Examples:
-      | user                  | From Status             | To Status               | Organization | AlertType         | Action                       | Reason                                  | Comment      | Is Document Required |
+      | User                  | From Status             | To Status               | Organization | AlertType         | Action                       | Reason                                  | Comment      | Is Document Required |
       | test_admin_wfa_all_01 | RFI Raised              | Enhanced Due Dilligence | B2BC         | SANCTIONS AND PEP | Enhanced Due Diligence Mass  | Match, Enhanced Due Dilligence needed   | Test Comment | true                 |
 
     @Visa_KnownIssue @VSAML-1384
     Examples:
-      | user                  | From Status             | To Status               | Organization | AlertType         | Action                       | Reason                                  | Comment      | Is Document Required |
+      | User                  | From Status             | To Status               | Organization | AlertType         | Action                       | Reason                                  | Comment      | Is Document Required |
       | test_admin_wfa_all_01 | Enhanced Due Dilligence | Under Compliance Review | B2BC         | SANCTIONS AND PEP | Under Compliance Review Mass | Compliance Review needed                | Test Comment | false                |
