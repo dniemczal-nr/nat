@@ -1,6 +1,5 @@
 package com.netreveal.glue;
 
-
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.other.CaseDetailsPage;
@@ -2619,7 +2618,7 @@ public class GroupWorkStepDefs {
         }
     }
 
-    @When("I assert that maker checker notification is coming on Alert Details Page")
+    @Then("I assert that maker checker notification is coming on Alert Details Page")
     public void iAssertMakerCheckerNotification() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getMakerCheckerNotificationText(),"WRN_001 - Maker-Checker principle: you cannot execute this action.");
@@ -2631,7 +2630,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickOnAllMatchesTabOnAlertDetailPage();
     }
 
-    @When("I verify all soft asserts")
+    @Then("I verify all soft asserts")
     public void softAssertVerification() {
         SoftAssertManager.getInstance().assertAll();
     }
