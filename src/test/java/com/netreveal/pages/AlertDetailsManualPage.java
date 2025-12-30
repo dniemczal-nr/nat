@@ -557,6 +557,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Close')]")
     private WebElement closeKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='Closed']")
+    private WebElement closedKeyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Current Case')]")
     private WebElement linkToCurrentCaseKeyActionButton;
 
@@ -2499,6 +2502,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Close":
                 keyAction(closeKeyActionButton);
+                break;
+            case "Closed":
+                keyAction(closedKeyActionButton);
                 break;
             case "Reopen":
                 keyAction(reopenKeyActionButton);

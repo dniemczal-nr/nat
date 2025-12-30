@@ -30,6 +30,7 @@ public class GroupWorkStepDefs {
     public Waits waits;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DisclosureDetailsPage disclosureDetailsPage;
+    private StepDefs stepDefs;
 
     private FintracStrHomePage fintracStrHomePage;
 
@@ -2632,5 +2633,61 @@ public class GroupWorkStepDefs {
     public void iSelectAllMatchesTabOnAlertDetailPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOnAllMatchesTabOnAlertDetailPage();
+    }
+
+    @When("^I change alert status from \"2nd Level Review\" to \"([^\"]*)\" on Alert Details page$")
+    public void changeAlertStatus(String toStatus, DataTable dataTable) {
+        iAssertAlertStatusOnAllAlertsPageAfterMassAction("2nd Level Review");
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
+        Map<String, String> data = dataTable.asMap(String.class, String.class);
+        String IsMakerFor2ndLevel = data.get("IsMakerFor2ndLevel");
+        if (IsMakerFor2ndLevel.equalsIgnoreCase("true")) {
+            stepDefs = new StepDefs();
+            stepDefs.iLogOut();
+            String secondUser = data.get("Second User");
+            stepDefs.iLogIntoNetRevealAs(secondUser);
+            stepDefs.iAmOnMainMenu();
+            stepDefs.iOpenMenuItem("Group Work->All Alerts");
+            iChangeSearchViewToOnAllAlertsPage("Generic");
+            iAmSearchingDefaultAlerts();
+        }
+        for (String alertId : adhocAlertIds) {
+            Utils utils = new Utils();
+            utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
+            iSelectTheFirstAvailableAlertOnAllAlertsPage();
+            String outcome = data.get("Outcome");
+            if (!outcome.isEmpty()) {
+                iNavigateOutComeTabAndPerformOutComeAction(outcome);
+            }
+            String isDocumentRequired = data.get("Is Document Required");
+            if (isDocumentRequired.equalsIgnoreCase("true")) {
+                iNavigateToTabOnTfAlertDetailsPage("Documents");
+                iAttachDocumentOnAlertDetailsPage();
+            }
+            iSelectKeyActionOnAlertDetailsPage(toStatus);
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            allAlertsPage.provideActionComment();
+            comeBackToAllAlertsPage();
+        }
+    }
+
+    @When("I perform \"Ready\" to \"2nd Level Review\" mass action on selected alerts")
+    public void iPerformReadyTo2ndLevelReviewMassActionOnSelectedAlerts(DataTable dataTable) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        String alertStatus = scenarioDataContainer.getValue("alertStatus");
+        if (alertStatus.equalsIgnoreCase("Ready")) {
+            Map<String, String> data = dataTable.asMap(String.class, String.class);
+            String Organization = data.get("Organization");
+            String AlertType = data.get("Alert Type");
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            allAlertsPage.clickMenuToSelectAppropriateMassAction(Organization, AlertType);
+            String action = "2nd Level Review Mass";
+            String reason = "Additional Investigation Required";
+            String comment = "Automated Test - Ready to 2nd Level Review";
+            iEnterMassActionDetailsOnAllAlerts(action, reason, comment);
+            iAssertAlertStatusOnAllAlertsPageAfterMassAction("2nd Level Review");
+            scenarioDataContainer.putValue("alertStatus", "2nd Level Review");
+        }
     }
 }

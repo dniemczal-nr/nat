@@ -747,6 +747,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void provideActionComment() {
+        waits.waitForElementVisibility(commentField);
         commentField.sendKeys("Test comment");
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
