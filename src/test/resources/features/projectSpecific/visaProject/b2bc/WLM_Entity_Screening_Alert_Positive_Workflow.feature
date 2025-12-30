@@ -188,7 +188,3 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
       |         | test_admin_wfa_all    | Closed with Issue       | Reopen->2nd Level Review | Other                                      |                                    | false             | true          |
       |         | test_admin_wfa_all    | 2nd Level Review        | Enhanced Due Dilligence  | Match, Enhanced Due Dilligence needed      |                                    | false             | false         |
       |         | test_admin_wfa_all_02 | Enhanced Due Dilligence | Close                    | Client request                             | Name and country mismatch          | false             | false         |
-
-
-
-
