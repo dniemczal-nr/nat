@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Negative_Scenario" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Negative_Scenario @WFA_SINGLE @JIRA-VSAML-884 @JIRA-VSAML-886 @JIRA-VSAML-888
+@Negative_Scenario @WFA_SINGLE @JIRA-VSAML-879 @JIRA-VSAML-880
 Feature: Verify maker checker negative test case for Entity alert workflow from RFI Raised to closed and entity rejected
 
   Background:
@@ -34,3 +34,4 @@ Feature: Verify maker checker negative test case for Entity alert workflow from 
     And I perform an outcome action with outcome value "Name and country match" if required
     And  I select key action "Entity Rejected" on Alert Details Page
     Then  I assert that maker checker notification is coming on Alert Details Page
+    And I verify all soft asserts
