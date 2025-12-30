@@ -1,14 +1,14 @@
 #mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Positive_Scenario @WFA_SINGLE @JIRA-VSAML-871 @JIRA-VSAML-872  @JIRA-VSAML-874 @JIRA-VSAML-875  @JIRA-VSAML-877 @JIRA-VSAML-878 @JIRA-VSAML-879 @JIRA-VSAML-880
+@Positive_Scenario @Visa_Regression @WFA_SINGLE @JIRA-VSAML-871 @JIRA-VSAML-872  @JIRA-VSAML-874 @JIRA-VSAML-875  @JIRA-VSAML-877 @JIRA-VSAML-878 @JIRA-VSAML-879 @JIRA-VSAML-880
 @JIRA-VSAML-882 @JIRA-VSAML-883 @JIRA-VSAML-887 @JIRA-VSAML-888 @JIRA-VSAML-889 @JIRA-VSAML-890 @JIRA-VSAML-891 @JIRA-VSAML-886 @JIRA-VSAML-898 @JIRA-VSAML-881
 @JIRA-VSAML-893 @JIRA-VSAML-894 @JIRA-VSAML-895 @JIRA-VSAML-896 @JIRA-VSAML-873 @JIRA-VSAML-876 @JIRA-VSAML-885 @JIRA-VSAML-892 @JIRA-VSAML-884 @JIRA-VSAML-897 @JIRA-VSAML-897
-Feature: Verify Alert workflow
+Feature: Verify alert workflow for entity Screening for b2bc workflow.
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>" for jira ticket "<jiraid>"
+  Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "<user>"
     When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
       | field             | value                |
