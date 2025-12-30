@@ -20,12 +20,12 @@ Feature: Verify Alert workflow with Mass Actions
     And I am searching default alerts
     And I navigate and attach document to alerts for mass action if document attach is required "<Is Document Required>"
     And I select multiple Alerts raised by Mass Action on All Alerts
-    And I click appropriate Mass Action for "<Organization>" and "<AlertType>" on All Alerts
+    And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
 
     Examples:
-      | User                  | From Status             | To Status               | Organization | AlertType         | Action                       | Reason                                  | Comment      | Is Document Required |
+      | User                  | From Status             | To Status               | Organization | Alert Type        | Action                       | Reason                                  | Comment      | Is Document Required |
       | test_admin_wfa_all_01 | Ready                   | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required       | Test Comment | false                |
       | test_admin_wfa_all_01 | 2nd Level Review        | RFI Raised              | B2BC         | SANCTIONS AND PEP | RFI Raised Mass              | Information Required                    | Test Comment | true                 |
       | test_admin_wfa_all_01 | RFI Raised              | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required       | Test Comment | true                 |
@@ -34,5 +34,5 @@ Feature: Verify Alert workflow with Mass Actions
 
     @Visa_KnownIssue @VSAML-1386
     Examples:
-      | User                  | From Status             | To Status               | Organization | AlertType         | Action                       | Reason                                  | Comment      | Is Document Required |
+      | User                  | From Status             | To Status               | Organization | Alert Type        | Action                       | Reason                                  | Comment      | Is Document Required |
       | test_admin_wfa_all_01 | 2nd Level Review        | Under Compliance Review | B2BC         | SANCTIONS AND PEP | Under Compliance Review Mass | Compliance Review needed                | Test Comment | true                 |
