@@ -28,7 +28,6 @@ Feature: Verify maker checker negative test case for Entity alert workflow from 
     And I select key action "Enhanced Due Dilligence" on Alert Details Page
     And I fill the comment, reason and hit save on "Match, Enhanced Due Dilligence needed" and Comment screen
 
-
   Scenario: Verify maker checker Notification error msg come when same user mover alert from Enhanced Due Dilligence to closed and entity rejected
     When I select all matches tab on alert detail page
     And I perform an outcome action with outcome value "Close name match and country mismatch" if required

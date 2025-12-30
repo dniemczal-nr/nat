@@ -1,8 +1,8 @@
 #mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Positive_Scenario @WFA_SINGLE @VSAML-871 @VSAML-872  @VSAML-874 @VSAML-875  @VSAML-877 @VSAML-878 @VSAML-879 @VSAML-880
-@VSAML-882 @VSAML-883 @VSAML-887 @VSAML-888 @VSAML-889 @VSAML-890 @VSAML-891 @VSAML-886 @VSAML-898 @VSAML-881
-@VSAML-893 @VSAML-894 @VSAML-895 @VSAML-896 @VSAML-873 @VSAML-876 @VSAML-885 @VSAML-892 @VSAML-884 @VSAML-897 @VSAML-897
+@Positive_Scenario @WFA_SINGLE @JIRA-VSAML-871 @JIRA-VSAML-872  @JIRA-VSAML-874 @JIRA-VSAML-875  @JIRA-VSAML-877 @JIRA-VSAML-878 @JIRA-VSAML-879 @JIRA-VSAML-880
+@JIRA-VSAML-882 @JIRA-VSAML-883 @JIRA-VSAML-887 @JIRA-VSAML-888 @JIRA-VSAML-889 @JIRA-VSAML-890 @JIRA-VSAML-891 @JIRA-VSAML-886 @JIRA-VSAML-898 @JIRA-VSAML-881
+@JIRA-VSAML-893 @JIRA-VSAML-894 @JIRA-VSAML-895 @JIRA-VSAML-896 @JIRA-VSAML-873 @JIRA-VSAML-876 @JIRA-VSAML-885 @JIRA-VSAML-892 @JIRA-VSAML-884 @JIRA-VSAML-897 @JIRA-VSAML-897
 Feature: Verify Alert workflow
 
   Background:
@@ -10,7 +10,7 @@ Feature: Verify Alert workflow
 
   Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>" for jira ticket "<jiraid>"
     Given I log into NetReveal as "<user>"
-    And I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
+    When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
       | field             | value                |
       | Processing Group  | WLM Processing Group |
       | Data Source       | Subject              |
@@ -23,7 +23,7 @@ Feature: Verify Alert workflow
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/01/2000 |
-    When I filter results by "Alert Identifier" column with "" value
+    And I filter results by "Alert Identifier" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
     And I navigate and attach document on Alert Details Page if document attach is required "<document attached>"
@@ -54,7 +54,7 @@ Feature: Verify Alert workflow
 
   Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "<user>"
-    And I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
+    When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
       | field             | value                |
       | Processing Group  | WLM Processing Group |
       | Data Source       | Subject              |
@@ -67,7 +67,7 @@ Feature: Verify Alert workflow
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/01/2000 |
-    When I filter results by "Alert Identifier" column with "" value
+    And I filter results by "Alert Identifier" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
     And I navigate and attach document on Alert Details Page if document attach is required "<document attached>"
@@ -90,7 +90,7 @@ Feature: Verify Alert workflow
 
   Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "<user>"
-    And I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
+    When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
       | field             | value                |
       | Processing Group  | WLM Processing Group |
       | Data Source       | Subject              |
@@ -123,7 +123,7 @@ Feature: Verify Alert workflow
 
   Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "<user>"
-    And I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
+    When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
       | field             | value                |
       | Processing Group  | WLM Processing Group |
       | Data Source       | Subject              |
@@ -158,7 +158,7 @@ Feature: Verify Alert workflow
 
   Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "<user>"
-    And I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
+    When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
       | field             | value                |
       | Processing Group  | WLM Processing Group |
       | Data Source       | Subject              |
@@ -171,7 +171,7 @@ Feature: Verify Alert workflow
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/01/2000 |
-    When I filter results by "Alert Identifier" column with "" value
+    And I filter results by "Alert Identifier" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
     And I navigate and attach document on Alert Details Page if document attach is required "<document attached>"
