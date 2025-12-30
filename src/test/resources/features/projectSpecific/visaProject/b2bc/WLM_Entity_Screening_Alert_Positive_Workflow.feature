@@ -154,7 +154,6 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
       |         | test_admin_wfa_all    | 2nd Level Review | RFI Raised                 | Information Required              |                                         | true              | true          |
       |         | test_admin_wfa_all_02 | RFI Raised       | Entity Rejected            | Sanction Match                    | Name and country match                  | true              | false         |
 
-
   Scenario Outline: Verify Alert workflow from "<from Status>" to "<to Status>" for jira id "<jira Id>"
     Given I log into NetReveal as "<user>"
     When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
