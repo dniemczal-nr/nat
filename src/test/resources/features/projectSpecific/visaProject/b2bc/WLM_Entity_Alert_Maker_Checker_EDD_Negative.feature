@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Negative_Scenario" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Negative_Scenario @WFA_SINGLE @JIRA-VSAML-884 @JIRA-VSAML-893 @JIRA-VSAML-894
+@Negative_Scenario @WFA_SINGLE @JIRA-VSAML-893 @JIRA-VSAML-894
 Feature: Verify maker checker negative test case for Entity alert workflow from RFI Raised to closed and entity rejected
 
   Background:
@@ -27,6 +27,7 @@ Feature: Verify maker checker negative test case for Entity alert workflow from 
     And I navigate and attach document on Alert Details Page if document attach is required "true"
     And I select key action "Enhanced Due Dilligence" on Alert Details Page
     And I fill the comment, reason and hit save on "Match, Enhanced Due Dilligence needed" and Comment screen
+
 
   Scenario: Verify maker checker Notification error msg come when same user mover alert from Enhanced Due Dilligence to closed and entity rejected
     When I select all matches tab on alert detail page

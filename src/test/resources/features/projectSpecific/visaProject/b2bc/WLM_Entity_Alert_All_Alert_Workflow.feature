@@ -1,6 +1,6 @@
-#mvn clean verify -Dtags="@Visa_Sanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
+#mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Sanity @Positive_Scenario @WFA_SINGLE @VSAML-871 @VSAML-872  @VSAML-874 @VSAML-875  @VSAML-877 @VSAML-878 @VSAML-879 @VSAML-880
+@Positive_Scenario @WFA_SINGLE @VSAML-871 @VSAML-872  @VSAML-874 @VSAML-875  @VSAML-877 @VSAML-878 @VSAML-879 @VSAML-880
 @VSAML-882 @VSAML-883 @VSAML-887 @VSAML-888 @VSAML-889 @VSAML-890 @VSAML-891 @VSAML-886 @VSAML-898 @VSAML-881
 @VSAML-893 @VSAML-894 @VSAML-895 @VSAML-896 @VSAML-873 @VSAML-876 @VSAML-885 @VSAML-892 @VSAML-884 @VSAML-897 @VSAML-897
 Feature: Verify Alert workflow

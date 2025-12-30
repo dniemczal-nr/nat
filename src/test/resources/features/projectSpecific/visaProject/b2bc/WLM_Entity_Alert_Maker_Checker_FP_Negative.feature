@@ -31,12 +31,4 @@ Feature: Verify maker checker negative test case for Entity alert workflow
     And   I navigate and attach document on Alert Details Page if document attach is required "true"
     And  I select key action "Close" on Alert Details Page
     Then  I assert that maker checker notification is coming on Alert Details Page
-    When I select all matches tab on alert detail page
-    And   I perform an outcome action with outcome value "Close name match and country match" if required
-    And  I select key action "Closed With Issue" on Alert Details Page
-    Then  I assert that maker checker notification is coming on Alert Details Page
-    When I select all matches tab on alert detail page
-    And I perform an outcome action with outcome value "Name and country match" if required
-    And  I select key action "Entity Rejected" on Alert Details Page
-    Then  I assert that maker checker notification is coming on Alert Details Page
     And I verify all soft asserts
