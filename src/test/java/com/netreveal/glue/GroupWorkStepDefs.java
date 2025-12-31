@@ -2034,7 +2034,12 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectWlmAlertKeyAction(keyAction);
+        if (keyAction.contains("->")) {
+            String[] keyActions = keyAction.split("->");
+            alertDetailsManualPage.selectWlmAlertKeyAction(keyActions[0].trim());
+        } else {
+            alertDetailsManualPage.selectWlmAlertKeyAction(keyAction);
+        }
     }
 
     @When("I select key action {string} on AML Alert Details Page")
@@ -2540,6 +2545,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.searchForUserAndGroupToAssignTo(user, group);
     }
 
+    @When("I search and select for {string} user in {string} group on the Search EIM User Page if user assigned is required {string}")
+    public void iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(String user, String group, String isUserAssignRequired) {
+        if (isUserAssignRequired.equalsIgnoreCase("true")) {
+            iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(user, group);
+        }
+    }
+
     @When("^I search and select for \"([^\"]*)\" user in \"([^\"]*)\" group on the Search EIM User Page if \"([^\"]*)\" is not null$")
     public void searchAndSelectUserIfAssignedToNotNull(String user, String group, String assignedTo) {
         if (assignedTo != null && !assignedTo.trim().isEmpty()) {
@@ -2623,16 +2635,21 @@ public class GroupWorkStepDefs {
         }
     }
 
-    @When("I assert that maker checker notification is coming on Alert Details Page")
+    @Then("I assert that maker checker notification is coming on Alert Details Page")
     public void iAssertMakerCheckerNotification() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.getMakerCheckerNotificationText().equalsIgnoreCase("WRN_001 - Maker-Checker principle: you cannot execute this action.")).isTrue();
+        SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getMakerCheckerNotificationText(),"WRN_001 - Maker-Checker principle: you cannot execute this action.");
     }
 
     @When("I select all matches tab on alert detail page")
     public void iSelectAllMatchesTabOnAlertDetailPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOnAllMatchesTabOnAlertDetailPage();
+    }
+
+    @Then("I verify all soft asserts")
+    public void softAssertVerification() {
+        SoftAssertManager.getInstance().assertAll();
     }
 
     @When("^I change alert status from \"2nd Level Review\" to \"([^\"]*)\" on Alert Details page$")
@@ -2690,4 +2707,5 @@ public class GroupWorkStepDefs {
             scenarioDataContainer.putValue("alertStatus", "2nd Level Review");
         }
     }
+
 }

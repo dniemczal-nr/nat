@@ -1,17 +1,19 @@
 #mvn clean verify -Dtags="@Negative_Scenario" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Negative_Scenario @WFA_SINGLE @JIRA-VSAML-884 @JIRA-VSAML-886 @JIRA-VSAML-888
+@Negative_Scenario @Visa_Regression @WFA_SINGLE @JIRA-VSAML-884 @JIRA-VSAML-888 @JIRA-VSAML-886
 Feature: Verify maker checker negative test case for Entity alert workflow
 
   Background:
     Given I open NetReveal Environment
     When I log into NetReveal as "test_admin_wfa_all_02"
     And I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
-      | field             | value     |
-      | delta_record_flag | Y         |
-      | subject_name      | Yahya Abu |
-      | organization      | B2BC      |
-      | subject_type      | P         |
+      | field             | value                |
+      | Processing Group  | WLM Processing Group |
+      | Data Source       | Subject              |
+      | delta_record_flag | Y                    |
+      | subject_name      | Yahya Abu            |
+      | organization      | B2BC                 |
+      | subject_type      | P                    |
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -36,3 +38,4 @@ Feature: Verify maker checker negative test case for Entity alert workflow
     And I perform an outcome action with outcome value "Name and country match" if required
     And  I select key action "Entity Rejected" on Alert Details Page
     Then  I assert that maker checker notification is coming on Alert Details Page
+    And I verify all soft asserts
