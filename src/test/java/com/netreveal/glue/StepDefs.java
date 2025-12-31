@@ -207,6 +207,7 @@ public class StepDefs {
                 adhocAlertIds.add(text);
             }
             scenarioDataContainer.putList("adhocAlertIds", adhocAlertIds);
+            scenarioDataContainer.putValue("alertStatus", "Ready");
         }
     }
 }

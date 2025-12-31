@@ -747,6 +747,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void provideActionComment() {
+        waits.waitForElementVisibility(commentField);
         commentField.sendKeys("Test comment");
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -1114,8 +1115,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void validateSpecificAlertIdStatus(String xPath) {
+        waits.waitForElementVisibility(By.xpath(xPath), 5);
         WebElement alertStatus = driver.findElement(By.xpath(xPath));
-        waits.waitForElementVisibility(alertStatus);
     }
 
     public void clickMenuToSelectAppropriateMassAction(String Organization, String AlertType) {
