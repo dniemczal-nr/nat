@@ -2658,7 +2658,7 @@ public class GroupWorkStepDefs {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
         Map<String, String> data = dataTable.asMap(String.class, String.class);
-        String IsMakerFor2ndLevel = data.get("IsMakerFor2ndLevel");
+        String IsMakerFor2ndLevel = data.get("Is Maker For 2nd Level");
         if (IsMakerFor2ndLevel.equalsIgnoreCase("true")) {
             stepDefs = new StepDefs();
             stepDefs.iLogOut();

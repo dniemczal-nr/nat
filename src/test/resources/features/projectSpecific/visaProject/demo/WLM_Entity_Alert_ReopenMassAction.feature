@@ -7,7 +7,7 @@ Feature: Verify Alert workflow with Mass Actions
     Given I open NetReveal Environment
     And I log into NetReveal as "test_admin_wfa_all_01"
     When I perform the complete alert creation for "2" alerts using adhoc lookup with the following fields:
-      | Field             | Value     |
+      | field             | value     |
       | delta_record_flag | Y         |
       | subject_name      | Yahya Abu |
       | organization      | B2BC      |

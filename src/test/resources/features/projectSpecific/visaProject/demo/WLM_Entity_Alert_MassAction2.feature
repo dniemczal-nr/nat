@@ -9,7 +9,7 @@ Feature: Verify Alert workflow with Mass Actions
   Scenario Outline: Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "<User>"
     When I perform the complete alert creation for "3" alerts using adhoc lookup with the following fields:
-      | Field             | Value     |
+      | field             | value     |
       | delta_record_flag | Y         |
       | subject_name      | Yahya Abu |
       | organization      | B2BC      |
