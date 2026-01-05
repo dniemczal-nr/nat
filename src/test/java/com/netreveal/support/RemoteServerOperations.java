@@ -200,7 +200,7 @@ public class RemoteServerOperations {
             logger.info("Remote Server Connection: {}", "Put file in a remote directory - SUCCESS");
         } catch (SftpException e) {
             logger.warn("Possible solution -> check sAcquisitionFolderOnBatchServerPath variable in Constants.java");
-            throw new RuntimeException(e.getMessage());
+            throw new RuntimeException(e.getMessage(), e);
         }
     }
 

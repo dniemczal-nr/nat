@@ -84,7 +84,7 @@ public class Constants {
     public static final String sIgsServerPrivateKeyLocalPath = "igsServerPrivateKeyLocalPath";
     public static final String sIgsServerPort = "igsServerPort";
 
-    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition/";
+    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition";
     public static final String sFileSpecsOnBatchServerPath1 = "/opt/netreveal/ZURICH_BATCH/conf/acquisition/"
             + "BatchBridge-CAT";
 

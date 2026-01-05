@@ -557,4 +557,9 @@ public class TestFilesStepDefs {
         }
     }
 
+    @Given("I check if flag file exists in {string} local files directory and write info: {string} "
+             + "to be shown as step in Allure Report")
+    public void iCheckIfFlag() {
+        //todo
+    }
 }
