@@ -130,6 +130,10 @@ public class Config {
         return getEnvironmentFolderPath() + sCustomerAccountLinkTestFilesPath;
     }
 
+    public static String getCustomerCustomerLinkTestFilesPath() {
+        return getEnvironmentFolderPath() + sCustomerCustomerLinkTestFilesPath;
+    }
+
     public static String getTestDataAcquisitionFolderPath() {
         return getEnvironmentFolderPath() + sTestDataAcquisitionFolderPath;
     }
@@ -173,6 +177,17 @@ public class Config {
     public static String getInsuranceAmlDetectionFilesPath() {
         return getEnvironmentFolderPath() + sInsuranceAmlDetectionFolderPath;
     }
+
+    public static String getTempFilesPath() {
+        return getEnvironmentDependentDataFolderPath() + File.separator + appTestEnvironment + sTempFilesPath;
+    }
+
+    public static String getHomePath() {
+        return sHomeDir;
+    }
+
+
+
 
     public static String getSqlQueriesFolderPath() {
         return sSqlQueriesFolderPath;
@@ -259,6 +274,14 @@ public class Config {
         return getProperty(sRestApiUrlToProcessRtMessage, false);
     }
 
+    public static String getAppHostUserName() {
+        return getProperty(sAppServerUserName, false);
+    }
+
+    public static String getAppHostUserPassword() {
+        return getProperty(sAppServerPassword, false);
+    }
+
     public static String getAppHostName() {
         return appHostName != null ? appHostName : getProperty(sAppHostName, false);
     }
@@ -266,6 +289,11 @@ public class Config {
     public static String getAppPort() {
         return appPort != null ? appPort : getProperty(sAppPort, false);
     }
+
+    public static String getRtHostName() {
+        return getProperty(sRtServerHost, false);
+    }
+
 
     public static String getSvnTestDataUrl() {
         return getProperty(sSvnTestDataDirectory, false);
@@ -341,6 +369,12 @@ public class Config {
     public static String getSvnRunAmlScriptDirectory() {
         return sSvnRunAmlScriptDirectory;
     }
+
+    public static String getSvnVersionPropertiesDirectory() {
+        return sSvnVersionPropertiesDirectory;
+    }
+
+
 
     public static String getUserDataAdminUsername() {
         return getProperty(sUserDataAdminUsername, false);

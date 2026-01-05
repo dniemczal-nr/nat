@@ -10,6 +10,8 @@ public class Constants {
     public static final String appsLoginURL = "/netreveal/loginPerform.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
 
+    public static final String sAppServerUserName = "appServerUserName";
+    public static final String sAppServerPassword = "appServerPassword";
     public static final String sAppHostName = "appHostName";
     public static final String sAppPort = "appPort";
 
@@ -45,6 +47,7 @@ public class Constants {
     public static final String sSvnRtAlertsHistoryFilesFolder = "rtAlertsHistory";
     public static final String sSvnScreenshotsFolder = "errorsScreenshots";
     public static final String sSvnRunAmlScriptDirectory = sSvnTestDataDirectory + "/QA/AML_C4I/run_smbd_script/";
+    public static final String sSvnVersionPropertiesDirectory = "http://svn.nest.internal/svn/norkom/NEST/Projects/aib__compliance_v9jboss/trunk/ConfigRepository";
 
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
@@ -73,6 +76,8 @@ public class Constants {
     public static final String sBatchServerHost3 = "batchServerHost3";
     public static final String sBatchServerPrivateKeyLocalPath3 = "batchServerPrivateKeyLocalPath3";
     public static final String sBatchServerPort3 = "batchServerPort3";
+
+    public static final String sRtServerHost = "rtServerHost";
 
     public static final String sSmbdServerUserName = "smbdServerUserName";
     public static final String sSmbdServerHost = "smbdServerHost";
@@ -109,6 +114,10 @@ public class Constants {
     public static final String sBatchTestFilesFolderPath = sTestDataFolderPath + "/batch";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
     public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";
+    public static final String sTempFilesPath = "/Temporary";
+    public static final String sHomeDir = "/home/netreveal_user";
+
+
 
     //CROSS ENVIRONMENT DATA
     public static final String sGroupsTestFilesFolderPath = sTestDataFolderPath + "/userGroups";
@@ -126,6 +135,8 @@ public class Constants {
     public static final String sAccountTestFilesPath = sTestDataAcquisitionFolderPath + "/ACCOUNTS";
     public static final String sCustomerAccountLinkTestFilesPath = sTestDataAcquisitionFolderPath
             + "/CUSTOMER_ACCOUNT_LINKS";
+    public static final String sCustomerCustomerLinkTestFilesPath = sTestDataAcquisitionFolderPath
+            + "/CUSTOMER_CUSTOMER_LINKS";
     public static final String sBatchwatchCustomerTestFilesPath = sTestDataAcquisitionFolderPath
             + "/batchwatch/CUSTOMERS";
     public static final String sBatchAlertsHistoryFilesPath = "/batchAlertsHistory";

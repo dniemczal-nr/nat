@@ -243,6 +243,8 @@ public class SvnClient {
                 return Config.getSvnScreenshotsDirectory();
             case "Run AML script":
                 return Config.getSvnRunAmlScriptDirectory();
+            case "Version Properties":
+                return Config.getSvnVersionPropertiesDirectory();
             default:
                 return null;
         }

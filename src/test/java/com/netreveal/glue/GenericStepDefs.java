@@ -1993,6 +1993,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("^I can see any build time on index id row$")
+    public void iCanSeeAnyBuildTimeNnIndexIdRow() {
+        String xpath = "//tr[(child::td/child::span[contains(text(),'Id')])]"
+                + "/td[contains(@class,'cell_sys_wlm_field_LastBuildTime')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String elementText = element.getText();
+        assertThat(elementText != null && elementText.length() > 5);
+    }
+
     @When("^I see html attribute: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeeHtmlAttributeInField(String attribute, String fieldName) {
         String xpath = ".//input[@type='text' or @type='password'][@name='"

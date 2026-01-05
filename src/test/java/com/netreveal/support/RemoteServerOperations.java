@@ -9,11 +9,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.*;
 import java.nio.file.Files;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Scanner;
-import java.util.Vector;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -44,7 +40,7 @@ public class RemoteServerOperations {
             jsch.addIdentity(privKeyPath);
             session = jsch.getSession(username, host, port);
             session.setConfig("PreferredAuthentications", "publickey");
-            java.util.Properties config = new java.util.Properties();
+            Properties config = new Properties();
             config.put("StrictHostKeyChecking", "no");
             session.setConfig(config);
         } catch (JSchException e) {
@@ -63,7 +59,7 @@ public class RemoteServerOperations {
             session.setPassword(password);
             session.setConfig("PreferredAuthentications", "password");
 
-            java.util.Properties config = new java.util.Properties();
+            Properties config = new Properties();
             config.put("StrictHostKeyChecking", "no");
             session.setConfig(config);
         } catch (JSchException e) {
@@ -319,6 +315,168 @@ public class RemoteServerOperations {
         return false;
     }
 
+    public Boolean checkWlmShared(String nodename) throws JSchException {
+        switch (nodename) {
+            case "UI":
+                tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
+                        Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
+                        Config.getAppHostUserPassword(),2);
+                break;
+            case "RT":
+                tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
+                        Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
+                        Config.getAppHostUserPassword(),2);
+                break;
+            case "BATCH":
+                tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
+                        Config.getBatchServerHost(1), Integer.parseInt(Config.getBatchServerPort(1)),
+                        Config.getAppHostUserPassword(),2);
+                break;
+            case "SMBD":
+                tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
+                        Config.getSmbdServerHost(), Integer.parseInt(Config.getBatchServerPort(1)),
+                        Config.getAppHostUserPassword(),2);
+                break;
+            default:
+                logger.error("No host specified");
+                break;
+        }
+        try {
+            sftpChannel = (ChannelSftp) session.openChannel("sftp");
+            sftpChannel.connect();
+            logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+
+            channelExec.setCommand("df -h | grep \"/opt/wlm24_7_shared\" | wc -l");
+            BufferedReader reader = new BufferedReader(new InputStreamReader(channelExec.getInputStream()));
+            channelExec.connect();
+            String line = reader.readLine();
+            if (line != null) {
+                if (line.length() > 0) {
+
+                    if (line.contains("0")) {
+                        return false;
+                    }
+                    if (line.contains("1")) {
+                        return true;
+                    }
+                }
+            }
+        } catch (JSchException | IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (channelExec != null) {
+                channelExec.disconnect();
+            }
+            if (sftpChannel != null) {
+                sftpChannel.disconnect();
+            }
+        }
+        return null;
+    }
+
+    public Boolean checkApplicationLogErrors(String nodeName, String fileName) throws JSchException {
+        String nodeLoc = "";
+        switch (nodeName) {
+            case "RT":
+                tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
+                        Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
+                        Config.getAppHostUserPassword(),2);
+                nodeLoc = "NetReveal_RT_PROC_1";
+                break;
+            case "BATCH":
+                tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
+                        Config.getBatchServerHost(1), Integer.parseInt(Config.getBatchServerPort(1)),
+                        Config.getAppHostUserPassword(),2);
+                nodeLoc = "NetReveal_BATCH_1";
+                break;
+            default:
+                logger.error("No host specified");
+                break;
+        }
+        try {
+            sftpChannel = (ChannelSftp) session.openChannel("sftp");
+            sftpChannel.connect();
+            logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+            String filepathLst = getFilePathByFormat("./testFiles/scripts" + File.separator + fileName);
+
+            putFileInRemoteDirectory(filepathLst, Config.getHomePath());
+            channelExec.setCommand("/home/netreveal_user/check_swiftmt_error.log /opt/" + nodeLoc + "/logs");
+            BufferedReader reader = new BufferedReader(new InputStreamReader(channelExec.getInputStream()));
+            channelExec.connect();
+            String line = reader.readLine();
+            if (line != null) {
+                if (line.length() > 0) {
+                    if (line.contains("0")) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+            }
+        } catch (JSchException | IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (channelExec != null) {
+                channelExec.disconnect();
+            }
+            if (sftpChannel != null) {
+                sftpChannel.disconnect();
+            }
+        }
+        return null;
+    }
+
+    public Boolean checkifConfigIsDeployed() throws JSchException {
+        tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
+                Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
+                Config.getAppHostUserPassword(),2);
+        try {
+            sftpChannel = (ChannelSftp) session.openChannel("sftp");
+            sftpChannel.connect();
+            logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+            String version = scenarioDataContainer.getValue("version");
+            channelExec.setCommand("ls /home/netreveal_user/nds_installer/workspace/AIBV9JBOSS/ftp/STG/package | grep -E 'APP_CENTRAL_jboss7__.*__a9.5.0.0__enone__v" + version + ".ear' | wc -l\n");
+            BufferedReader reader = new BufferedReader(new InputStreamReader(channelExec.getInputStream()));
+            channelExec.connect();
+            String line = reader.readLine();
+            if (line != null) {
+                if (line.length() > 0) {
+                    if (line.contains("0")) {
+                        return false;
+                    }
+                    if (line.contains("1")) {
+                        return true;
+                    }
+                }
+            }
+        } catch (JSchException | IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (channelExec != null) {
+                channelExec.disconnect();
+            }
+            if (sftpChannel != null) {
+                sftpChannel.disconnect();
+            }
+        }
+        return null;
+    }
+
     public boolean tryToConnectWithRemoteServerInAttempts(String username, String host, int port, String privKeyPath,
                                                           int maxAttempts) {
         for (int count = 0; count <= maxAttempts; count++) {
@@ -337,6 +495,30 @@ public class RemoteServerOperations {
                 } else {
                     logger.info("Remote Server Connection: {}", "Trying to connect to the server: '"
                             + host + "' - attempt No: " + count);
+                }
+                utils.waitFor("1");
+            }
+        }
+        return false;
+    }
+
+    public boolean tryToConnectWithRemoteServerWithPasswordInAttempts(String username, String host, int port, String password,
+                                                          int maxAttempts) {
+        for (int count = 0; count <= maxAttempts; count++) {
+            try {
+                if (session != null && session.isConnected()) {
+                    session.disconnect();
+                }
+
+                setConnectionUsingPassword(username, host, port, password);
+                logger.info("Remote Server Connection: {}", "Connection attempt to '" + host
+                        + "' SUCCESSFULLY completed.");
+                return true;
+            } catch (Exception e) {
+                if (count == maxAttempts) {
+                    logger.warn("Remote Server Connection: Connection attempt to '{}' FAILED. Exception: {}", host, e.getMessage(), e);
+                } else {
+                    logger.info("Remote Server Connection: Trying to connect to the server: '{}' - attempt No: {}. Exception: {}", host, count, e.getMessage(), e);
                 }
                 utils.waitFor("1");
             }
@@ -386,6 +568,12 @@ public class RemoteServerOperations {
             }
         }
         return filesNameList;
+    }
+
+
+    public String getFilePathByFormat(String filePath) {
+        File file = new File(filePath);
+        return file.getAbsolutePath();
     }
 
     public String getSpecifiedRemoteServerPath(String directoryName) {

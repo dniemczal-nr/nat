@@ -56,6 +56,18 @@ public class DatabaseDataHandler {
         scenarioDataContainer.putUsers(usersList);
     }
 
+    public Boolean checkIfIndexationEnded() {
+        netRevealDatabase.loadQueryResultSet("SELECT * "
+                + "FROM SERVER_STATES WHERE CURRENT_STATE "
+                + "!= NEW_STATE AND TOPIC LIKE '%INDEX%'");
+        ArrayList<String> iDList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "ID");
+        if (iDList.size() > 0) {
+            return false;
+        }
+        return true;
+    }
+
     public void storeExampleWlmAlertsData() {
         netRevealDatabase.loadQueryResultSet("with mrcte as(\n"
                 + "select * from (\n"

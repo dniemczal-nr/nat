@@ -6,7 +6,7 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.io.File;
+import java.io.*;
 
 public class SvnStepDefs {
 
@@ -21,6 +21,27 @@ public class SvnStepDefs {
     public void iGetTestUsersXmlFileFromSvnAndPutItLocally() {
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnTestUsersDirectory(), "test_data-users.xml",
                 Config.getUsersTestFilesFolderPath());
+    }
+
+    @When("I check and remember core version from SVN")
+    public void iCheckAandRememberCoreVersionFromSVN() throws FileNotFoundException {
+        String sourceSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath("Version Properties");
+        String destinationPath = testDataHandler.getSpecifiedTestFilesLocalPath("Temporary");
+        logger.info("Downloading version.properties file");
+        svnClient.getFileFromSvnRepositoryAndStoreItLocally(sourceSvnDirectory, "version.properties", destinationPath);
+        String versionFilePath = testDataHandler.getSpecifiedTestFilesLocalPath("Temporary") + "/version.properties";
+        try (BufferedReader br = new BufferedReader(new FileReader(versionFilePath))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.startsWith("core.version=")) {
+                    String version =  line.substring("core.version=".length());
+                    scenarioDataContainer.putValue("version", version);
+                    return;
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @When("I get Real Time messages file {string} from SVN and put it locally")

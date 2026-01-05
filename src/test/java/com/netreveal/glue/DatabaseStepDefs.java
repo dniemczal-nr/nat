@@ -12,10 +12,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static com.google.common.truth.Truth.*;
 
@@ -34,6 +31,11 @@ public class DatabaseStepDefs {
     @Given("I get and store example WLM alerts from DB")
     public void iGetAndStoreExampleWlmAlertsFromDb() {
         databaseDataHandler.storeExampleWlmAlertsData();
+    }
+
+    @Given("I check if indexation has ended")
+    public void iCheckIfIndexationHasEnded() {
+        assertThat(databaseDataHandler.checkIfIndexationEnded()).isTrue();
     }
 
     @When("I search in DB and store an AlertCheckEntry Id that meets the following conditions:")
