@@ -1,8 +1,9 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealLogin" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@AIB_SmokeTests
 @AIB_NetRevealLogin
 
-Feature: 01 - Smoke - NetReveal admin user login check
+Feature: 01 - Smoke - NetReveal login check
 
   Background:
     Given I open NetReveal Environment
