@@ -272,6 +272,23 @@ public class AlertStepDefs {
         assertThat(alertAuditLogPage.getLastReason().contains(message)).isTrue();
     }
 
+    @Then("^I assert that following reason: \"(.*)\" is present on Alert Audit Log page for all alerts$")
+    public void iAssertThatFollowingReasonIsPresentOnAlertAuditLogPageForAllAlerts(String message) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
+        for (String alertId : adhocAlertIds) {
+            Utils utils = new Utils();
+            utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
+            GroupWorkStepDefs groupWorkStepDefs = new GroupWorkStepDefs();
+            groupWorkStepDefs.iSelectTheFirstAvailableAlertOnAllAlertsPage();
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            alertDetailsManualPage.navigateToWlmSlTab("Audit Logs");
+            alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+            assertThat(alertAuditLogPage.getLastReason().contains(message)).isTrue();
+            groupWorkStepDefs.comeBackToAllAlertsPage();
+        }
+    }
+
     @When("^I assign alert to \"(.*)\" using Mass Action Assign on All Alerts Page$")
     public void iAssignAlertToUsingMassActionAssignOnAllAlertsPage(String username) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();

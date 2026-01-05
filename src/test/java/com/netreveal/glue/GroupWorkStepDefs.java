@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.*;
+import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.DisclosureDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
@@ -347,7 +348,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I will remember First Available Alert Id on All Alerts Page$")
-    public void iwillRememberFirstAvailableAlertIdOnAllAlertsPage() {
+    public void iWillRememberFirstAvailableAlertIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.getFirstAvailableAlertId();
     }
@@ -390,6 +391,93 @@ public class GroupWorkStepDefs {
         for (String alertId : adhocAlertIds) {
             allAlertsPage.selectSpecificAlertIdCheckboxes("//td[contains(@class,\"ALERT_IDENTIFIER\")]/a[contains(@title,\"" + alertId + "\")]/parent::*/parent::*/td[1]/label");
         }
+    }
+
+    @When("^I click on Attach new Notes to Selected Alerts$")
+    public void iClickOnAttachNewNotesToSelectedAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickAddNoteButton();
+        allAlertsPage.fillRequiredToAddNoteFields();
+        allAlertsPage.clickSaveNote();
+    }
+
+    @When("^I click again on Attach new Notes to Selected Alerts$")
+    public void iClickAgainOnAttachNewNotesToSelectedAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickAddNoteButton();
+        allAlertsPage.clickSaveNote();
+    }
+
+    @Then("^I assert for warning when saving Attach new Notes option without providing any Notes$")
+    public void iAssertWarningMessageForNotes() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getTextFromWarningForNotes()).matches("CFG-10059 - There were validation errors, see below.\n"
+                + "CFG-10021 - Note is mandatory.");
+    }
+
+    @And("^I click on send notification for selected alerts$")
+    public void iClickOnSendNotificationForSelectedAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.sendNotification();
+    }
+
+    @And("^I try to send the Notification without entering Text$")
+    public void iTryToSendTheNotificationWithoutEnteringText() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickOnSendButton();
+    }
+
+    @Then("^I assert for warning when clicking on send button without providing any Notification message$")
+    public void iAssertWarningWhenClickOnSendButtonWithoutProvidingAnyNotificationMessage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getTextFromWarningForNotification()).matches("CFG-10059 - There were validation errors, see below.\n"
+                + "CFG-10021 - Notification is mandatory.");
+    }
+
+    @When("^I enter text on Send Notification screen$")
+    public void iEnterTextOnSendNotificationScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.enterNotificationText("testNotification");
+        allAlertsPage.clickOnSendButton();
+    }
+
+    @And("^I click on new notification received$")
+    public void iClickOnNewNotificationReceived() {
+        InboxPage inboxPage = InboxPage.initInboxPage();
+        inboxPage.newNotificationReceived();
+    }
+
+    @Then("I assert that new notification is received status is changed to {string}")
+    public void iAssertNewNotificationStatusIsChanged(String status) {
+        InboxPage inboxPage = InboxPage.initInboxPage();
+        inboxPage.clickOnNewNotificationInbox();
+        assertThat(inboxPage.getNotificationText().equalsIgnoreCase(status)).isTrue();
+    }
+
+    @And("^I click on create new task for selected alerts$")
+    public void iClickOnCreateNewTaskForSelectedAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.createNewTask();
+    }
+
+    @Then("^I assert for warning when saving Task without providing description and due date$")
+    public void iAssertForWarningWhenSavingTaskWithoutProvidingDescriptionAndDueDate() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.saveTask();
+        assertThat(allAlertsPage.getTextFromWarningForTask()).matches("CFG-10059 - There were validation errors, see below.\n"
+                + "CFG-10021 - Due Date Time is mandatory.\n"
+                + "CFG-10021 - Description is mandatory.");
+    }
+
+    @And("^I provide Description and Due Date also Reminder and Priority then hit on Save$")
+    public void iProvideDescriptionAndDueDateAlsoReminderAndPriorityThenHitOnSave() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.taskDescField();
+        allAlertsPage.taskDueDateField();
+        allAlertsPage.selectDatePickerDoneButton();
+        allAlertsPage.selectReminder("1 hour");
+        allAlertsPage.selectPriority("Medium");
+        allAlertsPage.saveTask();
     }
 
     @Then("I assert that Alert statuses are \"(.*)\" on All Alerts Page after Mass Action$")
