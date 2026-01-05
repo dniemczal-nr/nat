@@ -320,22 +320,22 @@ public class RemoteServerOperations {
             case "UI":
                 tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
                         Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
-                        Config.getAppHostUserPassword(),2);
+                        Config.getAppHostUserPassword(), 2);
                 break;
             case "RT":
                 tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
                         Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
-                        Config.getAppHostUserPassword(),2);
+                        Config.getAppHostUserPassword(), 2);
                 break;
             case "BATCH":
                 tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
                         Config.getBatchServerHost(1), Integer.parseInt(Config.getBatchServerPort(1)),
-                        Config.getAppHostUserPassword(),2);
+                        Config.getAppHostUserPassword(), 2);
                 break;
             case "SMBD":
                 tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
                         Config.getSmbdServerHost(), Integer.parseInt(Config.getBatchServerPort(1)),
-                        Config.getAppHostUserPassword(),2);
+                        Config.getAppHostUserPassword(), 2);
                 break;
             default:
                 logger.error("No host specified");
@@ -385,13 +385,13 @@ public class RemoteServerOperations {
             case "RT":
                 tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
                         Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
-                        Config.getAppHostUserPassword(),2);
+                        Config.getAppHostUserPassword(), 2);
                 nodeLoc = "NetReveal_RT_PROC_1";
                 break;
             case "BATCH":
                 tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
                         Config.getBatchServerHost(1), Integer.parseInt(Config.getBatchServerPort(1)),
-                        Config.getAppHostUserPassword(),2);
+                        Config.getAppHostUserPassword(), 2);
                 nodeLoc = "NetReveal_BATCH_1";
                 break;
             default:
@@ -439,7 +439,7 @@ public class RemoteServerOperations {
     public Boolean checkifConfigIsDeployed() throws JSchException {
         tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
                 Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
-                Config.getAppHostUserPassword(),2);
+                Config.getAppHostUserPassword(), 2);
         try {
             sftpChannel = (ChannelSftp) session.openChannel("sftp");
             sftpChannel.connect();
@@ -503,7 +503,7 @@ public class RemoteServerOperations {
     }
 
     public boolean tryToConnectWithRemoteServerWithPasswordInAttempts(String username, String host, int port, String password,
-                                                          int maxAttempts) {
+                                                                      int maxAttempts) {
         for (int count = 0; count <= maxAttempts; count++) {
             try {
                 if (session != null && session.isConnected()) {

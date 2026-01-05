@@ -1,0 +1,18 @@
+#mvn clean verify -Dcucumber.filter.tags="@SmokeTest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@SmokeTest
+
+Feature: 05 - Smoke - Check Application.Log for node errors
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Check if Application.Log have node registration errors
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    Then I check Application.Log on "RT" for errors
+    Then I check Application.Log on "BATCH" for errors
+
+    Examples:
+      | users |
+      | admin |

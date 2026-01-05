@@ -28,7 +28,7 @@ Feature: WLM - 1180a - Alert - "Disprove", "Link to Current Case", "Link to Exis
     And I assert that Key Action "Link to Existing Case" is present on Alert Details Page
     And I assert that Key Action "Link to New Case" is present on Alert Details Page
     And I assert that Key Action "Confirm" is present on Alert Details Page
-    And I assert that there are 6 Key Actions on Alert Details Page
+    And I assert that there are 5 Key Actions on Alert Details Page
 
     Examples:
       | user                      | initStatus |

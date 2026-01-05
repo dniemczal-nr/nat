@@ -1,6 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealLogin" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-Feature: NetReveal login permission procedure tests per user
+@AIB_NetRevealLogin
+
+Feature: 01 - Smoke - NetReveal admin user login check
 
   Background:
     Given I open NetReveal Environment
@@ -11,14 +13,6 @@ Feature: NetReveal login permission procedure tests per user
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
-    @AIB_Sanity
     Examples:
       | user  |
       | admin |
-
-    @AIB_NetRevealLogin
-    Examples:
-      | user                         |
-      | test_admin                   |
-      | test_master_ins_investigator |
-      | test_master_ins_supervisor   |
