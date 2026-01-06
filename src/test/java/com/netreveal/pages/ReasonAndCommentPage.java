@@ -40,6 +40,7 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     }
 
     public ReasonAndCommentPage selectReason(String reason) {
+        waits.waitForElementVisibility(reasonSelect);
         try {
             new Select(reasonSelect).selectByVisibleText(reason);
         } catch (NoSuchElementException e) {

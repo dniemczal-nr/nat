@@ -1645,6 +1645,14 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @And("I navigate and attach document on Alert Details Page for payment screening if document attach is required {string}")
+    public void iAttachDocumentOnpaymentScreenAlertDetailsPage(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            iNavigateToTabOnTfAlertDetailsPage("Attached Files");
+            iAttachDocumentOnAlertDetailsPage();
+        }
+    }
+
     @When("I navigate and attach document to alerts for mass action if document attach is required {string}")
     public void iAttachDocumentForMassAction(String isDocumentAttach) {
         if (isDocumentAttach.equalsIgnoreCase("true")) {
@@ -2635,6 +2643,19 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @And("I perform an outcome action with outcome value {string} if required for the payment screening alerts")
+    public void iNavigateOutComeTabAndPerformOutComeActionForPayementScreenings(String outcome) {
+        if (!outcome.isEmpty()) {
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            int nextRow = 1;
+            alertDetailsManualPage.isRowDisplayedInPSAllMatchesTab(Integer.toString(nextRow));
+            alertDetailsManualPage.selectSpecifiedCheckboxInPSAllMatchesTab(Integer.toString(nextRow));
+            alertDetailsManualPage.clickPaymentScreeningOutcomeInAllMatchesTab();
+            alertDetailsManualPage.selectOutcomeInpaymentScreenOutcomeWindow(outcome);
+            alertDetailsManualPage.clickSaveOutcomeBtnPaymentScreen();
+        }
+    }
+
     @Then("I assert that maker checker notification is coming on Alert Details Page")
     public void iAssertMakerCheckerNotification() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -2645,6 +2666,12 @@ public class GroupWorkStepDefs {
     public void iSelectAllMatchesTabOnAlertDetailPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOnAllMatchesTabOnAlertDetailPage();
+    }
+
+    @When("I select all matches tab on payement screen alert detail page")
+    public void iSelectAllMatchesTabOnPaymentScreenAlertDetailPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAllMatchesTabOnPaymentScreenAlertDetailPage();
     }
 
     @Then("I verify all soft asserts")
