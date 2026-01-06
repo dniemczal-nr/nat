@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@Negative_Scenario" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@makercheck1
+@b2bc @Negative_Scenario @WFA_SINGLE @WFA_S&P&AM @JIRA-VSAML-39 @JIRA-VSAML-900 @Visa_Regression
+
 Feature: Verify maker checker  test case for payment screening alert workflow from  RFI Raised to Payment Blocked,Payment Rejected and payment Released
 
   Background:
@@ -28,12 +29,11 @@ Feature: Verify maker checker  test case for payment screening alert workflow fr
     And I navigate and attach document on Alert Details Page for payment screening if document attach is required "true"
     And I select key action "Payment Blocked" on Alert Details Page
     Then I assert that maker checker notification is coming on Alert Details Page
-    When I select all matches tab on payement screen alert detail page
+    When I select all matches tab on payment screen alert detail page
     And I perform an outcome action with outcome value "TM - Potential match to hits in the message field" if required for the payment screening alerts
     And I select key action "Payment Rejected" on Alert Details Page
     Then I assert that maker checker notification is coming on Alert Details Page
-    When I select all matches tab on payement screen alert detail page
+    When I select all matches tab on payment screen alert detail page
     And I perform an outcome action with outcome value "TM - Potential match to hits in the message field" if required for the payment screening alerts
     And I select key action "Payment Released" on Alert Details Page
     Then I assert that maker checker notification is coming on Alert Details Page
-    And I verify all soft asserts

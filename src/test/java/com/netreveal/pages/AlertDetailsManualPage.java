@@ -101,7 +101,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement saveButton;
 
 
-
     @FindBy(xpath = "//span[contains(@id,'SaveOutcome')]")
     private WebElement saveOutcomeButton;
 
@@ -1097,8 +1096,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickOutcomeInIndividualScoreDetailsSection() {
         waits.waitForElementToBeClickableAndClick(outcomeButtonInIndividualScoreDetailsSection);
     }
-
-
 
     public void selectFirstAvailableCard() {
         waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCard);

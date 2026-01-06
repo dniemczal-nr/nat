@@ -2644,7 +2644,7 @@ public class GroupWorkStepDefs {
     }
 
     @And("I perform an outcome action with outcome value {string} if required for the payment screening alerts")
-    public void iNavigateOutComeTabAndPerformOutComeActionForPayementScreenings(String outcome) {
+    public void iNavigateOutComeTabAndPerformOutComeActionForPaymentScreenings(String outcome) {
         if (!outcome.isEmpty()) {
             alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
             int nextRow = 1;
@@ -2659,7 +2659,7 @@ public class GroupWorkStepDefs {
     @Then("I assert that maker checker notification is coming on Alert Details Page")
     public void iAssertMakerCheckerNotification() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getMakerCheckerNotificationText(),"WRN_001 - Maker-Checker principle: you cannot execute this action.");
+        SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getMakerCheckerNotificationText(), "WRN_001 - Maker-Checker principle: you cannot execute this action.");
     }
 
     @When("I select all matches tab on alert detail page")
@@ -2668,7 +2668,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickOnAllMatchesTabOnAlertDetailPage();
     }
 
-    @When("I select all matches tab on payement screen alert detail page")
+    @When("I select all matches tab on payment screen alert detail page")
     public void iSelectAllMatchesTabOnPaymentScreenAlertDetailPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOnAllMatchesTabOnPaymentScreenAlertDetailPage();

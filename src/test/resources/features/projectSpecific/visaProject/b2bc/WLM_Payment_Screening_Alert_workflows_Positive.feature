@@ -1,13 +1,12 @@
-#@b2bc @Positive_Scenario @WFA_SINGLE @WFA_S&P&AM @JIRA-VSAML-39 @JIRA-VSAML-900
-@ScreeningWorkflow
-Feature: Verify WLM Payment Screening Alert workflows
+#mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
+@b2bc @Positive_Scenario @WFA_SINGLE @WFA_S&P&AM @JIRA-VSAML-39 @JIRA-VSAML-900 @Visa_Regression
+
+Feature: Verify WLM Payment Screening Alert workflows
 
   Background:
     Given I open NetReveal Environment
 
-  #@From2ndLevelReview
-  @DemoTest
   Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "<user>"
     When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
@@ -43,9 +42,6 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_admin_wfa_all_01 | Payment Rejected | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
       | test_admin_wfa_all_01 | 2nd Level Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
 
-
-   @DemoTest
-  #@UnderCompilanceReview
   Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "<user>"
     When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
@@ -70,21 +66,17 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
 
-     Examples:
-       | user                  | From Status             | To Status                  | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
-       | test_admin_wfa_all_01 | Ready                   | 2nd Level Review           | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | false            | true         |
-       | test_admin_wfa_all_01 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed                                                                                         |                                                                                         | false            | true         |
-       | test_admin_wfa_all_02 | Under Compliance Review | Payment Blocked            | Other                                                                                                            | TM - Potential match to hits in the message field                                       | true             | false        |
-       | test_admin_wfa_all_01 | Payment Blocked         | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
-       | test_admin_wfa_all_02 | 2nd Level Review        | Payment Rejected           | Match, Payment Rejected – Insufficient Data                                                                      |                                                                                         | false            | false        |
-       | test_admin_wfa_all_01 | Payment Rejected        | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
-       | test_admin_wfa_all_02 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed                                                                                         |                                                                                         | false            | true         |
-       | test_admin_wfa_all_02 | Under Compliance Review | Under Compliance Review    | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | true         |
+    Examples:
+      | user                  | From Status             | To Status                  | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
+      | test_admin_wfa_all_01 | Ready                   | 2nd Level Review           | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | false            | true         |
+      | test_admin_wfa_all_01 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed                                                                                         |                                                                                         | false            | true         |
+      | test_admin_wfa_all_02 | Under Compliance Review | Payment Blocked            | Other                                                                                                            | TM - Potential match to hits in the message field                                       | true             | false        |
+      | test_admin_wfa_all_01 | Payment Blocked         | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
+      | test_admin_wfa_all_02 | 2nd Level Review        | Payment Rejected           | Match, Payment Rejected – Insufficient Data                                                                      |                                                                                         | false            | false        |
+      | test_admin_wfa_all_01 | Payment Rejected        | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
+      | test_admin_wfa_all_02 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed                                                                                         |                                                                                         | false            | true         |
+      | test_admin_wfa_all_02 | Under Compliance Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | true         |
 
-
-
-  @DemoTest
-  #@RFIRaised
   Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "<user>"
     When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
@@ -123,10 +115,6 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_admin_wfa_all_02 | 2nd Level Review | RFI Raised                 | Information Required                        |                                                                                         | false            | true         |
       | test_admin_wfa_all_01 | RFI Raised       | Under Compliance Review    | Compliance Review needed                    | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | true         |
 
-
-
-  @DemoTest
-  #@Ready
   Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "<user>"
     When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
@@ -156,9 +144,6 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_admin_wfa_all_01 | Ready          | False Positive   | False Positive . | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | true         |
       | test_admin_wfa_all_02 | False Positive | Payment Released | False Positive   |                                                                                         | false            | false        |
 
-
-  @DemoTest
-  #@Ready
   Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "<user>"
     When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
@@ -185,7 +170,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
     Examples:
       | user                  | From Status | To Status        | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
-      | test_admin_wfa_all_01 | Ready       | RFI Raised       | Information Required                                                                                             | FM - Hits in the message field, no other parts of the message relate to the hit content | true            | true         |
+      | test_admin_wfa_all_01 | Ready       | RFI Raised       | Information Required                                                                                             | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | true         |
       | test_admin_wfa_all_02 | RFI Raised  | 2nd Level Review | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | true             | true         |
 
 
