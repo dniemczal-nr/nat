@@ -224,9 +224,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAvailableAlert;
 
-    @FindBy(xpath = "//label[text()='Select Row']")
-    private WebElement firstAvailableAlert1;
-
     @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
             + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]")
     private WebElement firstAvailableNotLockedAlertCheckbox;
@@ -757,10 +754,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectFirstAvailableAlert() {
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
-    }
-
-    public void selectFirstAvailableAlert1() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableAlert1);
     }
 
     public void selectFirstAvailableAlertWaitingForSeconds(int seconds) {

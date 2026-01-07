@@ -346,12 +346,6 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstAvailableAlert();
     }
 
-    @When("^I select the given first available alert on All Alerts Page$")
-    public void iSelectTheFirstAvailableAlertOnAllAlertsPage1() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.selectFirstAvailableAlert1();
-    }
-
     @When("^I will remember First Available Alert Id on All Alerts Page$")
     public void iwillRememberFirstAvailableAlertIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -733,7 +727,7 @@ public class GroupWorkStepDefs {
     @When("^I am searching for all alerts on All Alerts Page$")
     public void iAmSearchingForAllAlertsOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillDateFromField("30/11/2025");
+        allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.clickSearch();
     }
 
