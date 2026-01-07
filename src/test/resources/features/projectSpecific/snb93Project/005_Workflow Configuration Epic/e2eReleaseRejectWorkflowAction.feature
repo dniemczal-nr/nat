@@ -13,14 +13,14 @@
     # 2294: MVP Create e2e NAT TC 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts (Release + Reject Use Case)
 
 Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the same transaction (SOAP API)
-
+  
   Background:
     Given I open NetReveal Environment
-
+  
   Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts, send to final status and send 2nd Response message
     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
-
+    
     And I clear the message queue "<2nd Response Queue>"
     And I log into NetReveal as "admin"
     And I am on Main Menu
@@ -56,9 +56,7 @@ Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the sa
     And I click button with label: "Save"
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
-    And I save all WLM TF responses on queue "<2nd Response Queue>"
-    And I save all responses to file "<Output Path No Response>"
-    And I confirm there is no second response for remembered unique message id in file "<Output Path No Response>"
+    And I confirm there is no second response on queue "<2nd Response Queue>"
        #Check Transaction status not updated
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
@@ -66,7 +64,7 @@ Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the sa
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID number 1 in the Message Id field
     And I should see "Open" in the "Response" column
-
+    
     When I clear the message queue "<2nd Response Queue>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -124,10 +122,10 @@ Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the sa
     And I save the WLM TF response on queue "<2nd Response Queue>"
     And I save the response to file "<Output Path>"
     And I read the checks from the response file and confirm APPROVED for second <value> tags "<Output Path>"
-
+    
     Examples:
-      | XML SOAP File                                   | 2nd Response Queue  | Output Path                                        | 1st Alert Domain    | 1st Alert Domain Investigator Group    |  1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group  | 2nd Alert Domain Supervisor Group | Output Path No Response                            |
-      #| SWIFT_IN_2ALERTS_TESTDATA_SOAP.xml              | BESS.OUT.2          | testFiles/MxMessages/SWIFTINMessage.xml.out        | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              | testFiles/MxMessages/SWIFTINMessage.xml.out       |
-      | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA_SOAP.xml      | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out    | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              | testFiles/MxMessages/MONEYGRAMINMessage.xml.out    |
-      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml       | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out     | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              | testFiles/MxMessages/QuickPayINMessage.xml.out     |
-      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml   | QPMG.OUT.2          | testFiles/MxMessages/QuickPayRMBINMessage.xml.out  | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              | testFiles/MxMessages/QuickPayRMBINMessage.xml.out  |
+      | XML SOAP File                                   | 2nd Response Queue  | Output Path                                        | 1st Alert Domain    | 1st Alert Domain Investigator Group    |  1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group  | 2nd Alert Domain Supervisor Group |
+      #| SWIFT_IN_2ALERTS_TESTDATA_SOAP.xml              | BESS.OUT.2          | testFiles/MxMessages/SWIFTINMessage.xml.out        | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+      | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA_SOAP.xml      | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out    | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml       | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out     | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml   | QPMG.OUT.2          | testFiles/MxMessages/QuickPayRMBINMessage.xml.out  | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
