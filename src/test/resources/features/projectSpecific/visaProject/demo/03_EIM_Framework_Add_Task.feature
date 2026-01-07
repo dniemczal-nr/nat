@@ -19,6 +19,6 @@ Feature: Verify Mass Action for adding Task to selected Alerts
     And I select multiple Alerts raised by Mass Action on All Alerts
     And I click on create new task for selected alerts
     Then I assert for warning when saving Task without providing description and due date
-    And I provide Description and Due Date also Reminder and Priority then hit on Save
+    And I provide Description, Due Date, Reminder as "2 hours" and Priority as "Medium" then hit on Save
     And I am searching default alerts
-    Then I assert that following reason: "Task required" is present on Alert Audit Log page for all alerts
+    Then I assert that following reason: "Task required" is present on Alert Audit Log page for all alerts for Mass Action

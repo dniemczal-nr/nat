@@ -19,11 +19,10 @@ Feature: Verify Mass Action for Sending Notification to EIM User for selected Al
     And I select multiple Alerts raised by Mass Action on All Alerts
     And I click on send notification for selected alerts
     And I search and select for "Admin (WFA all) 02 Test" user in "WLM Investigation Group" group on the Search EIM User Page
-    And I try to send the Notification without entering Text
     Then I assert for warning when clicking on send button without providing any Notification message
     When I enter text on Send Notification screen
     And I am logging out
-    When I log into NetReveal as "<user2>"
+    And I log into NetReveal as "<user2>"
     And I click on new notification received
     Then I assert that new notification is received status is changed to "Read"
 

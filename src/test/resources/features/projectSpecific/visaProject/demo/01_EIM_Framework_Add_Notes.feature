@@ -17,10 +17,9 @@ Feature: Verify Mass Action for Attaching new Notes to Alerts
     And I change search view to "Generic" on All Alerts Page
     And I am searching default alerts
     And I select multiple Alerts raised by Mass Action on All Alerts
-    And I click again on Attach new Notes to Selected Alerts
     Then I assert for warning when saving Attach new Notes option without providing any Notes
     And I select multiple Alerts raised by Mass Action on All Alerts
     And I click on Attach new Notes to Selected Alerts
     And I select multiple Alerts raised by Mass Action on All Alerts
     And I am searching default alerts
-    Then I assert that following reason: "Other" is present on Alert Audit Log page for all alerts
+    Then I assert that following reason: "Other" is present on Alert Audit Log page for all alerts for Mass Action

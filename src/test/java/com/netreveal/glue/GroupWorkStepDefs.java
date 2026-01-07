@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.ErrorMessages;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
@@ -401,18 +402,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSaveNote();
     }
 
-    @When("^I click again on Attach new Notes to Selected Alerts$")
-    public void iClickAgainOnAttachNewNotesToSelectedAlerts() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.clickAddNoteButton();
-        allAlertsPage.clickSaveNote();
-    }
-
     @Then("^I assert for warning when saving Attach new Notes option without providing any Notes$")
     public void iAssertWarningMessageForNotes() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.getTextFromWarningForNotes()).matches("CFG-10059 - There were validation errors, see below.\n"
-                + "CFG-10021 - Note is mandatory.");
+        allAlertsPage.clickAddNoteButton();
+        allAlertsPage.clickSaveNote();
+        assertThat(allAlertsPage.getTextFromWarningForNotes()).matches(ErrorMessages.EMPTY_NOTES_WARNING);
     }
 
     @And("^I click on send notification for selected alerts$")
@@ -421,17 +416,11 @@ public class GroupWorkStepDefs {
         allAlertsPage.sendNotification();
     }
 
-    @And("^I try to send the Notification without entering Text$")
-    public void iTryToSendTheNotificationWithoutEnteringText() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.clickOnSendButton();
-    }
-
     @Then("^I assert for warning when clicking on send button without providing any Notification message$")
     public void iAssertWarningWhenClickOnSendButtonWithoutProvidingAnyNotificationMessage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.getTextFromWarningForNotification()).matches("CFG-10059 - There were validation errors, see below.\n"
-                + "CFG-10021 - Notification is mandatory.");
+        allAlertsPage.clickOnSendButton();
+        assertThat(allAlertsPage.getTextFromWarningForNotification()).matches(ErrorMessages.NOTIFICATION_MANDATORY);
     }
 
     @When("^I enter text on Send Notification screen$")
@@ -464,19 +453,17 @@ public class GroupWorkStepDefs {
     public void iAssertForWarningWhenSavingTaskWithoutProvidingDescriptionAndDueDate() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.saveTask();
-        assertThat(allAlertsPage.getTextFromWarningForTask()).matches("CFG-10059 - There were validation errors, see below.\n"
-                + "CFG-10021 - Due Date Time is mandatory.\n"
-                + "CFG-10021 - Description is mandatory.");
+        assertThat(allAlertsPage.getTextFromWarningForTask()).matches(ErrorMessages.EMPTY_TASK_WARNING);
     }
 
-    @And("^I provide Description and Due Date also Reminder and Priority then hit on Save$")
-    public void iProvideDescriptionAndDueDateAlsoReminderAndPriorityThenHitOnSave() {
+    @When("^I provide Description, Due Date, Reminder as \"(.*)\" and Priority as \"(.*)\" then hit on Save$")
+    public void iProvideDescriptionAndDueDateAlsoReminderAndPriorityThenHitOnSave(String reminder, String priority) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.taskDescField();
         allAlertsPage.taskDueDateField();
         allAlertsPage.selectDatePickerDoneButton();
-        allAlertsPage.selectReminder("1 hour");
-        allAlertsPage.selectPriority("Medium");
+        allAlertsPage.selectReminder(reminder);
+        allAlertsPage.selectPriority(priority);
         allAlertsPage.saveTask();
     }
 

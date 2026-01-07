@@ -272,7 +272,7 @@ public class AlertStepDefs {
         assertThat(alertAuditLogPage.getLastReason().contains(message)).isTrue();
     }
 
-    @Then("^I assert that following reason: \"(.*)\" is present on Alert Audit Log page for all alerts$")
+    @Then("^I assert that following reason: \"(.*)\" is present on Alert Audit Log page for all alerts for Mass Action$")
     public void iAssertThatFollowingReasonIsPresentOnAlertAuditLogPageForAllAlerts(String message) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");

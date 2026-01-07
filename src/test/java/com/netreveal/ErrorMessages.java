@@ -1,0 +1,15 @@
+package com.netreveal;
+
+public class ErrorMessages {
+
+    public static final String NOTIFICATION_MANDATORY = "CFG-10059 - There were validation errors, see below.\n"
+            + "CFG-10021 - Notification is mandatory.";
+
+    public static final String EMPTY_TASK_WARNING = "CFG-10059 - There were validation errors, see below.\n"
+            + "CFG-10021 - Due Date Time is mandatory.\n"
+            + "CFG-10021 - Description is mandatory.";
+
+    public static final String EMPTY_NOTES_WARNING = "CFG-10059 - There were validation errors, see below.\n"
+            + "CFG-10021 - Note is mandatory.";
+
+}
