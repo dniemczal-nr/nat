@@ -114,7 +114,6 @@ public class Constants {
     public static final String sBatchTestFilesFolderPath = sTestDataFolderPath + "/batch";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
     public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";
-    public static final String sTempFilesPath = "/Temporary";
     public static final String sHomeDir = "/home/netreveal_user";
 
 

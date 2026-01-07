@@ -178,15 +178,9 @@ public class Config {
         return getEnvironmentFolderPath() + sInsuranceAmlDetectionFolderPath;
     }
 
-    public static String getTempFilesPath() {
-        return getEnvironmentDependentDataFolderPath() + File.separator + appTestEnvironment + sTempFilesPath;
-    }
-
     public static String getHomePath() {
         return sHomeDir;
     }
-
-
 
 
     public static String getSqlQueriesFolderPath() {
@@ -373,7 +367,6 @@ public class Config {
     public static String getSvnVersionPropertiesDirectory() {
         return sSvnVersionPropertiesDirectory;
     }
-
 
 
     public static String getUserDataAdminUsername() {

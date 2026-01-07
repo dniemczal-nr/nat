@@ -26,10 +26,10 @@ public class SvnStepDefs {
     @When("I check and remember core version from SVN")
     public void iCheckAandRememberCoreVersionFromSVN() throws FileNotFoundException {
         String sourceSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath("Version Properties");
-        String destinationPath = testDataHandler.getSpecifiedTestFilesLocalPath("Temporary");
+        String destinationPath = testDataHandler.getSpecifiedTestFilesLocalPath("Temporary data");
         logger.info("Downloading version.properties file");
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(sourceSvnDirectory, "version.properties", destinationPath);
-        String versionFilePath = testDataHandler.getSpecifiedTestFilesLocalPath("Temporary") + "/version.properties";
+        String versionFilePath = testDataHandler.getSpecifiedTestFilesLocalPath("Temporary data") + "/version.properties";
         try (BufferedReader br = new BufferedReader(new FileReader(versionFilePath))) {
             String line;
             while ((line = br.readLine()) != null) {
