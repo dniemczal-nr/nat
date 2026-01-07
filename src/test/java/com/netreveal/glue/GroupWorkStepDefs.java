@@ -539,7 +539,6 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.fillCaseNameFieldAndRememberIt();
         alertDetailsManualPage.fillDescriptionField();
-        alertDetailsManualPage.fillDueDateWithTodayDate();
         alertDetailsManualPage.clickContinue();
     }
 
