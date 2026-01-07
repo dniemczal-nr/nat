@@ -172,12 +172,3 @@ Feature: Verify WLM Payment Screening Alert workflows
       | user                  | From Status | To Status        | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
       | test_admin_wfa_all_01 | Ready       | RFI Raised       | Information Required                                                                                             | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | true         |
       | test_admin_wfa_all_02 | RFI Raised  | 2nd Level Review | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | true             | true         |
-
-
-
-
-
-
-
-
-

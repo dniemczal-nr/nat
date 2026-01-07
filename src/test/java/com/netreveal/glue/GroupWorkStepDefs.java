@@ -1645,7 +1645,7 @@ public class GroupWorkStepDefs {
         }
     }
 
-    @And("I navigate and attach document on Alert Details Page for payment screening if document attach is required {string}")
+    @When("I navigate and attach document on Alert Details Page for payment screening if document attach is required {string}")
     public void iAttachDocumentOnpaymentScreenAlertDetailsPage(String isDocumentAttach) {
         if (isDocumentAttach.equalsIgnoreCase("true")) {
             iNavigateToTabOnTfAlertDetailsPage("Attached Files");
