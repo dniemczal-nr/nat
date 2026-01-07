@@ -15,7 +15,7 @@ Feature: WLM - 1191 - Alert - User can perform "Match" and "Confirm" action on A
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value               |
-      | Date From       | 10/05/2025          |
+      | Date From       | 01/12/2025          |
       | Active/Inactive | Active              |
       | Type/Sub-Type   | WLM                 |
       | Status          | Under Investigation |
