@@ -937,4 +937,15 @@ public class Utils extends BasePage<Utils> {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", element);
     }
+
+    public String getTextFromElement(By locator) {
+        try {
+            waits.waitForElementVisibility(locator);
+            WebElement element = driver.findElement(locator);
+            return element.getText();
+        } catch (NoSuchElementException e) {
+            Assert.fail(String.format("Element with locator %s was not found", locator.toString()));
+            return null;
+        }
+    }
 }

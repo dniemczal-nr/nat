@@ -12,6 +12,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -34,6 +35,17 @@ public class DatabaseStepDefs {
     @Given("I get and store example WLM alerts from DB")
     public void iGetAndStoreExampleWlmAlertsFromDb() {
         databaseDataHandler.storeExampleWlmAlertsData();
+    }
+
+    @When("I get and store payment data from DB for \"(.*)\"$")
+    public void iGetAndStorePaymentDataFromDB(String query) throws SQLException {
+        databaseDataHandler.getPaymentsResults(query);
+    }
+
+    @When("I get and validate payment data from DB for {string} and {string} with {string} {string} is {string}")
+    public void iGetAndValidatePaymentDataFromDBForAndWithIs(String tableName, String ColumnName, String FilterColumn, String FilterColumnValue,String ExpectedValue) throws SQLException {
+        String randomnumber = scenarioDataContainer.getValue("caasResponseInfo").split("-")[0];
+        databaseDataHandler.validatePaymentsResults(tableName, ColumnName,FilterColumn,FilterColumnValue.replace("[RND]",randomnumber),ExpectedValue);
     }
 
     @When("I search in DB and store an AlertCheckEntry Id that meets the following conditions:")

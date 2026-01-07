@@ -25,10 +25,16 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     private final XmlMapper xmlMapper = new XmlMapper();
     private final TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private String token;
+    private String caastoken;
 
     public String getToken() {
         token = token == null ? sendPostRequestToGetToken() : token;
         return token;
+    }
+
+    public String getCaasToken() {
+        caastoken = caastoken == null ? sendCaasPostRequestToGetToken() : caastoken;
+        return caastoken;
     }
 
     public String sendPostRequestToGetToken() {
@@ -161,5 +167,65 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             e.printStackTrace();
         }
         return null;
+    }
+
+    public String sendCaasPostRequestToGetToken() {
+
+        String keys = Config.getRestCaasApiLoginName() + ":" + Config.getRestCaasApiPassword();
+
+        String encodedKeys = Base64.getEncoder().encodeToString(keys.getBytes());
+        HttpClient httpClient = HttpClient.newHttpClient();
+
+        HttpRequest request = HttpRequest.newBuilder().uri(URI.create(Config.getRestCaasApiUrlToGetToken()))
+                .headers("Content-Type", "application/json", "Authorization", "Basic " + encodedKeys)
+                .POST(HttpRequest.BodyPublishers.noBody()).build();
+        HttpResponse<?> response = null;
+        JsonNode root = null;
+        try {
+            response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+            root = jsonMapper.readTree(response.body().toString());
+            if (root.has("error")) {
+                throw new RuntimeException("Response ERROR description:" + root.get("error_description").asText());
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return root.get("access_token").asText();
+    }
+
+    public String sendRestAssuredRequestToProcessCaasMessage(String jsonMessage) {
+        try {
+            Response response = RestAssured.given()
+                    .baseUri(Config.getRestCaasApiUrlToProcessRtMessage())
+                    .header("Content-Type", "application/json")
+                    .header("Accept", "*/*")
+                    .header("Accept-Encoding", "gzip, deflate, br")
+                    .header("Authorization", "Bearer " + getCaasToken())
+                    .body(jsonMessage)
+                    .post();
+            return response.getBody().asString();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public String sendCaaSMessagesFileViaRestAssuredAndGetResponse(String jsonMessagesFileName) {
+        String filePath = Config.getCaasMessagesFolderPath()
+                + File.separator + jsonMessagesFileName;
+        StringBuilder jsonContent = new StringBuilder();
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                jsonContent.append(line).append(System.lineSeparator());
+            }
+            Random rand = new Random();
+            String randomNum = String.valueOf(rand.nextInt(1000));
+            String response = sendRestAssuredRequestToProcessCaasMessage(jsonContent.toString().replace("[RND]",randomNum));
+            return randomNum + "-" + response;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 }

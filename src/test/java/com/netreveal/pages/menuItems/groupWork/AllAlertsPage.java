@@ -329,6 +329,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'EIM_searchEIMUser')]")
     private WebElement searchEimUserInput;
 
+    @FindBy(xpath = "//th[contains(@class,'ALERT_IDENTIFIER')]")
+    private WebElement alertIdentifierSearchResultSortButton;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -747,6 +750,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void provideActionComment() {
+        waits.waitForElementVisibility(commentField);
         commentField.sendKeys("Test comment");
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -1102,10 +1106,84 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     public void selectReassignUserCheckbox() {
         waits.waitForElementToBeClickableAndClick(reassignUserCheckbox);
+    }
+
+    public void selectSpecificAlertIdCheckboxes(String xPath) {
+        WebElement alertcbx = driver.findElement(By.xpath(xPath));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", alertcbx);
+        waits.waitForElementVisibility(alertcbx);
+        waits.waitForElementToBeClickableAndClick(alertcbx);
+    }
+
+    public void validateSpecificAlertIdStatus(String xPath) {
+        waits.waitForElementVisibility(By.xpath(xPath), 5);
+        WebElement alertStatus = driver.findElement(By.xpath(xPath));
+    }
+
+    public void clickMenuToSelectAppropriateMassAction(String Organization, String AlertType) {
+        String mAction1id = "";
+        String mAction2id = "";
+        switch (Organization.toUpperCase()) {
+            case "B2BC":
+                mAction1id = "EIM_AlertsSearchResultsVISA_WLM_B2BC_MassActionWorkflows90";
+                switch (AlertType.toUpperCase()) {
+                    case "FILTERING TRANSACTIONS":
+                        mAction2id = "EIM_AlertsSearchResultsVISA_WLM_MassActionWorkflowRTVISA_WLM_B2BC_MassActionWorkflows10";
+                        break;
+                    case "SANCTIONS AND PEP":
+                        mAction2id = "EIM_AlertsSearchResultsVISA_WLM_MassActionWorkflowBatchVISA_WLM_B2BC_MassActionWorkflows20_spanicon";
+                        break;
+                    case "PAYMENTS":
+                        mAction2id = "EIM_AlertsSearchResultsVISA_WLM_MassActionWorkflowPFVISA_WLM_B2BC_MassActionWorkflows30";
+                        break;
+                    default:
+                        logger.info("\"" + AlertType + "\"" + " - NO SUCH ALERT TYPE IMPLEMENTED");
+                }
+                break;
+            case "VPL":
+                mAction1id = "EIM_AlertsSearchResultsVISA_WLM_VPL_MassActionWorkflows100_spanicon";
+                switch (AlertType.toUpperCase()) {
+                    case "FILTERING TRANSACTIONS":
+                        mAction2id = "EIM_AlertsSearchResultsVISA_VPL_TF_WLM_MassActionWorkflowVISA_WLM_VPL_MassActionWorkflows10_spanicon";
+                        break;
+                    case "SANCTIONS AND PEP ON":
+                        mAction2id = "EIM_AlertsSearchResultsVISA_VPL_WLM_ON_ES_MassActionWorkflowBatchVISA_WLM_VPL_MassActionWorkflows20_spanicon";
+                        break;
+                    case "SANCTIONS AND PEP":
+                        mAction2id = "EIM_AlertsSearchResultsWLM_VPL_RT_MassActionWorkflowVISA_WLM_VPL_MassActionWorkflows30_spanicon";
+                        break;
+                    case "PAYMENTS":
+                        mAction2id = "EIM_AlertsSearchResultsVISA_VPL_LM_MassActionWorkflowPFVISA_WLM_VPL_MassActionWorkflows40_spanicon";
+                        break;
+                    default:
+                        logger.info("\"" + AlertType + "\"" + " - NO SUCH ALERT TYPE IMPLEMENTED");
+                }
+                break;
+            default:
+                logger.info("\"" + Organization + "\"" + " - NO SUCH ORGANIZATION IMPLEMENTED");
+        }
+        WebElement mAction = driver.findElement(By.xpath("//a[@id='" + mAction1id + "']"));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", mAction);
+        waits.waitForElementVisibility(mAction);
+        waits.waitForElementToBeClickableAndClick(mAction);
+        WebElement mAction2 = driver.findElement(By.xpath("//span[@id='" + mAction2id + "']"));
+        executor.executeScript("arguments[0].scrollIntoView(true);", mAction2);
+        waits.waitForElementVisibility(mAction2);
+        waits.waitForElementToBeClickableAndClick(mAction2);
+    }
+
+    public void enterMassActionDetails(String action, String reason, String comment) {
+        selectActionOnMassActionPopup(action);
+        selectReasonOnMassActionPopup(reason);
+        fillAndRememberCommentFieldOnMassActionPopup(comment);
+        saveMassActionButton.click();
     }
 
     public ArrayList<String> getMatchingUsersNamesList() {
@@ -1211,5 +1289,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void fillSearchMainCustomerIdField(String id) {
         mainCustomerId.clear();
         mainCustomerId.sendKeys(id);
+    }
+
+    public void clickSortAlertIdentifierColumn() {
+        resetResultView();
+        waits.waitForSeconds(30);
+        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", alertIdentifierSearchResultSortButton);
+        waits.waitForElementToBeClickableAndClick(alertIdentifierSearchResultSortButton);
+        waits.waitForProcessingToFinish(processingTable);
     }
 }
