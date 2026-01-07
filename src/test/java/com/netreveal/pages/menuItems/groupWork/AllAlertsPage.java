@@ -1181,7 +1181,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 mAction1id = "EIM_AlertsSearchResultsVISA_WLM_B2BC_MassActionWorkflows90";
                 switch (AlertType.toUpperCase()) {
                     case "FILTERING TRANSACTIONS":
-                        mAction2id = "EIM_AlertsSearchResultsVISA_WLM_MassActionWorkflowRTVISA_WLM_B2BC_MassActionWorkflows10";
+                        mAction2id = "EIM_AlertsSearchResultsVISA_WLM_MassActionWorkflowRTVISA_WLM_B2BC_MassActionWorkflows10_spanicon";
                         break;
                     case "SANCTIONS AND PEP":
                         mAction2id = "EIM_AlertsSearchResultsVISA_WLM_MassActionWorkflowBatchVISA_WLM_B2BC_MassActionWorkflows20_spanicon";
