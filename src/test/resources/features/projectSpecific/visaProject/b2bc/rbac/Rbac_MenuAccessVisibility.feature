@@ -26,12 +26,12 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_sm_02  | My Work->Home                                                           | Home Page                                | is              | is not       |
                   # My Alerts
     # | test_b2bc_sm_02 | My Work->My Alerts                                                       |                                          | is              | is not       |
-     | test_b2bc_sm_02 | My Work->My Alerts->My Active Alerts                                     | My Alerts - Generic View                                | is              | is           |
-     | test_b2bc_sm_02 | My Work->My Alerts->Create Alert                                         | Create Alert                             | is              | is           |
+      | test_b2bc_sm_02 | My Work->My Alerts->My Active Alerts                                     | My Alerts - Generic View                                | is              | is           |
+      | test_b2bc_sm_02 | My Work->My Alerts->Create Alert                                         | Create Alert                             | is              | is           |
                    # My Tasks
      # | test_b2bc_sm_02 | My Work->My Tasks                                                        |                                          | is              | is not       |
-     | test_b2bc_sm_02 | My Work->My Tasks->Daily View                                            | My Tasks - Daily View                                 | is              | is           |
-     | test_b2bc_sm_02 | My Work->My Tasks->Weekly View                                           | My Tasks - Weekly View                                | is              | is           |
+      | test_b2bc_sm_02 | My Work->My Tasks->Daily View                                            | My Tasks - Daily View                                 | is              | is           |
+      | test_b2bc_sm_02 | My Work->My Tasks->Weekly View                                           | My Tasks - Weekly View                                | is              | is           |
       | test_b2bc_sm_02 | My Work->My Tasks->Overdue                                              | My Tasks - Overdue View                                 | is              | is           |
                       # My Notifications
      # | test_b2bc_sm_02 | My Work->My Notifications                                                |                                          | is              | is not       |
