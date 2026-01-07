@@ -15,7 +15,7 @@ Feature: WLM - 1180a - Alert - "Disprove", "Link to Current Case", "Link to Exis
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value        |
-      | Date From       | 10/11/2022   |
+      | Date From       | 10/05/2025   |
       | Active/Inactive | Active       |
       | Type/Sub-Type   | WLM          |
       | Status          | <initStatus> |

@@ -14,7 +14,7 @@ Feature: WLM - 0 - Alert - Prepare initial alerts statuses
       | field                       | value      |
       | Status                      | New        |
       | Assigned To (full username) | null       |
-      | Created after date          | 10/11/2022 |
+      | Created after date          | 10/05/2025 |
       | Source System               | BATCH      |
       | Type/Sub-Type               | WLM        |
     And I am on Main Menu
@@ -23,7 +23,7 @@ Feature: WLM - 0 - Alert - Prepare initial alerts statuses
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value      |
       | Alert ID        | remembered |
-      | Date From       | 10/11/2022 |
+      | Date From       | 10/05/2025 |
       | Active/Inactive | Active     |
       | Type/Sub-Type   | WLM        |
       | Status          | New        |
