@@ -410,7 +410,7 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.getTextFromWarningForNotes()).matches(ErrorMessages.EMPTY_NOTES_WARNING);
     }
 
-    @And("^I click on send notification for selected alerts$")
+    @When("^I click on send notification for selected alerts$")
     public void iClickOnSendNotificationForSelectedAlerts() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.sendNotification();
@@ -443,7 +443,7 @@ public class GroupWorkStepDefs {
         assertThat(inboxPage.getNotificationText().equalsIgnoreCase(status)).isTrue();
     }
 
-    @And("^I click on create new task for selected alerts$")
+    @When("^I click on create new task for selected alerts$")
     public void iClickOnCreateNewTaskForSelectedAlerts() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.createNewTask();
