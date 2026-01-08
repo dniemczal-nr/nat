@@ -298,10 +298,6 @@ public class RealtimeStepDefs {
 
     @When("^I send the mxMessages with numbers in batches file \"(.*)\"$")
     public void iSendTheMxMessagesWithNumbersInBatchesFile(String numbersFile) {
-        // Each line of the file represents a file name containing an mxMessage. It will be an id for further use.
-        // Basically we want to have a list of rows containing: number (id), unique id, expected match, transaction id
-        // To improve performance we send messages in batches of 50
-        // We iterate until the list is over
         final int BATCH_SIZE = 50;
         final String MESSAGE_FILE_PATH = "testFiles/mxMessagesCheck/";
         final String MESSAGE_FILE_EXTENSION = ".xml";
@@ -390,14 +386,15 @@ public class RealtimeStepDefs {
             }
             mqHandler.closeConnectionResources();
             String brokers = "kafka.hub.ispwlm.fs.caws.local:9092";
-            String topic = "SDH_QA3_TNNF0_WLMAGS_0";
-            String consumerGroup = "WLM-ALERT-GENERATION_QA3_TNNF0";
+            String env = System.getProperty("application.environment");
+            String topic = "SDH_" + env + "_TNNF0_WLMAGS_0";
+            String consumerGroup = "WLM-ALERT-GENERATION_" + env + "_TNNF0";
 
             KafkaLagChecker checker = new KafkaLagChecker(brokers, topic, consumerGroup);
 
             // Get initial lag
             long initialLag = checker.getCombinedLag();
-            System.out.println("Initial combined consumer lag: " + initialLag);
+            logger.info("Initial combined consumer lag: " + initialLag);
 
             // Poll until lag is zero to continue async process
             while (true) {

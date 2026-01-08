@@ -64,39 +64,38 @@ Feature: 05 TF Alert HO Workflows - 010 - Outcome on any active TF alert
     And I click save in Outcome Window on Alert Details Page TF
     Then I assert that Alert status is "<status>"
 
-    # TODO: Update user to match HO environment
     Examples:
-      | user                                    | status                            |
-      | 0100871_tf_l1_analyst_maker             | New                               |
-      | 0100871_tf_l1_analyst_maker             | Assigned                          |
-      | 0100871_tf_l1_analyst_checker           | Pending                           |
-      | 0100871_tf_l1_supervisor                | Pending Review L3 (C) (FL 2)      |
-      | 0100871_tf_l2_fiuac_ho_maker            | Stop Investigation AMLO From L1   |
-      | 0100871_tf_l2_fiuac_ho_checker          | Stop Investigation L3             |
-      | 0100871_tf_l1_local_aml_officer_maker   | Pending L3 From L1                |
-      | 0100871_tf_l1_local_aml_officer_checker | Release Proposed L2 (M)           |
-      | 0100871_tf_l3_aml_function              | Under Investigation L1            |
-      | 0100871_tf_l1_analyst_maker             | Linked                            |
-      | 0100871_tf_l1_analyst_checker           | QA Review (WLM TF)                |
-      | 0100871_tf_l1_supervisor                | QA Review (WLM TF) (M)            |
-      | 0100871_tf_l2_fiuac_ho_maker            | QA Review (WLM TF) (AMLO)         |
-      | 0100871_tf_l2_fiuac_ho_checker          | QA Review (WLM TF) (L2)           |
-      | 0100871_tf_l1_local_aml_officer_maker   | QA Review (WLM TF) (L3)           |
-      | 0100871_tf_l1_local_aml_officer_checker | QA Review (WLM TF) (L3 From L1)   |
-      | 0100871_tf_l3_aml_function              | To Be Escalated To L2             |
-      | 0100871_tf_l1_analyst_maker             | To Be Escalated From L1 To L3     |
-      | 0100871_tf_l1_analyst_checker           | To Be Escalated To L2 (S)         |
-      | 0100871_tf_l1_supervisor                | Under Investigation L2            |
-      | 0100871_tf_l2_fiuac_ho_maker            | Under Investigation L3 From L1    |
-      | 0100871_tf_l2_fiuac_ho_checker          | Under Investigation L3 (M) (FL 2) |
-      | 0100871_tf_l1_local_aml_officer_maker   | Under Investigation AMLO From L1  |
-      | 0100871_tf_l1_local_aml_officer_checker | Under Investigation AMLO L3       |
-      | 0100871_tf_l3_aml_function              | False Positive                    |
-      | 0100871_tf_l1_analyst_maker             | False Positive L3 From L1         |
-      | 0100871_tf_l1_analyst_checker           | False Positive L3 (M) (FL 2)      |
-      | 0100871_tf_l1_supervisor                | Possible True Hit                 |
-      | 0100871_tf_l2_fiuac_ho_maker            | Possible True Hit L3 From L1      |
-      | 0100871_tf_l2_fiuac_ho_checker          | Possible True Hit L3 (M)          |
-      | 0100871_tf_l1_local_aml_officer_maker   | Stop Proposed L2 (M)              |
-      | 0100871_tf_l1_local_aml_officer_checker | Stop Proposed L2 (C)              |
-      | 0100871_tf_l3_aml_function              | To Be Escalated To L3             |
+      | user                           | status                            |
+      | 0101800_tf_l1_analyst_maker    | New                               |
+      | 0101800_tf_l1_analyst_checker  | Assigned                          |
+      | 0101800_tf_l1_supervisor       | Pending                           |
+      | 0101800_tf_l2_fiuac_ho_maker   | Pending Review L3 (C) (FL 2)      |
+      | 0101800_tf_l2_fiuac_ho_checker | Stop Investigation AMLO From L1   |
+      | 0101800_tf_l1_analyst_maker    | Stop Investigation L3             |
+      | 0101800_tf_l1_analyst_checker  | Pending L3 From L1                |
+      | 0101800_tf_l1_supervisor       | Release Proposed L2 (M)           |
+      | 0101800_tf_l2_fiuac_ho_maker   | Under Investigation L1            |
+      | 0101800_tf_l2_fiuac_ho_checker | Linked                            |
+      | 0101800_tf_l1_analyst_maker    | QA Review (WLM TF)                |
+      | 0101800_tf_l1_analyst_checker  | QA Review (WLM TF) (M)            |
+      | 0101800_tf_l1_supervisor       | QA Review (WLM TF) (AMLO)         |
+      | 0101800_tf_l2_fiuac_ho_maker   | QA Review (WLM TF) (L2)           |
+      | 0101800_tf_l2_fiuac_ho_checker | QA Review (WLM TF) (L3)           |
+      | 0101800_tf_l1_analyst_maker    | QA Review (WLM TF) (L3 From L1)   |
+      | 0101800_tf_l1_analyst_checker  | To Be Escalated To L2             |
+      | 0101800_tf_l1_supervisor       | To Be Escalated From L1 To L3     |
+      | 0101800_tf_l2_fiuac_ho_maker   | To Be Escalated To L2 (S)         |
+      | 0101800_tf_l2_fiuac_ho_checker | Under Investigation L2            |
+      | 0101800_tf_l1_supervisor       | Under Investigation L3 From L1    |
+      | 0101800_tf_l2_fiuac_ho_maker   | Under Investigation L3 (M) (FL 2) |
+      | 0101800_tf_l2_fiuac_ho_checker | Under Investigation AMLO From L1  |
+      | 0101800_tf_l1_analyst_maker    | Under Investigation AMLO L3       |
+      | 0101800_tf_l1_analyst_checker  | False Positive                    |
+      | 0101800_tf_l1_supervisor       | False Positive L3 From L1         |
+      | 0101800_tf_l2_fiuac_ho_maker   | False Positive L3 (M) (FL 2)      |
+      | 0101800_tf_l2_fiuac_ho_checker | Possible True Hit                 |
+      | 0101800_tf_l1_analyst_maker    | Possible True Hit L3 From L1      |
+      | 0101800_tf_l1_analyst_checker  | Possible True Hit L3 (M)          |
+      | 0101800_tf_l1_supervisor       | Stop Proposed L2 (M)              |
+      | 0101800_tf_l2_fiuac_ho_maker   | Stop Proposed L2 (C)              |
+      | 0101800_tf_l2_fiuac_ho_checker | To Be Escalated To L3             |

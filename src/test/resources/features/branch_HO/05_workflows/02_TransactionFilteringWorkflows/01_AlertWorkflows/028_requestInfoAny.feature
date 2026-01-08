@@ -17,11 +17,11 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                 |
-      | Type/Sub-Type   | Transaction Filtering |
-      | Alert ID        | WS%                   |
-      | Active/Inactive | Active                |
-      | Status          | Pending               |
+      | field             | value                 |
+      | Type/Sub-Type     | Transaction Filtering |
+      | Alert ID          | WS%                   |
+      | Active/Inactive   | Active                |
+      | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the first not locked alert on All Alerts Page
     And I select all checkboxes in All Matches tab on TF Alert Details Page
@@ -66,11 +66,11 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                 |
-      | Type/Sub-Type   | Transaction Filtering |
-      | Alert ID        | WS%                   |
-      | Active/Inactive | Active                |
-      | Status          | <status>              |
+      | field             | value                 |
+      | Type/Sub-Type     | Transaction Filtering |
+      | Alert ID          | WS%                   |
+      | Active/Inactive   | Active                |
+      | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the first not locked alert on All Alerts Page
     And I select all checkboxes in All Matches tab on TF Alert Details Page
@@ -86,52 +86,52 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     And I assert that Alert status is "<status>"
 
     Examples:
-      | user                                    | status                            |
-      | 0100871_tf_l1_analyst_maker             | New                               |
-      | 0100871_tf_l1_analyst_checker           | Assigned                          |
-      | 0100871_tf_l1_supervisor                | Pending                           |
-      | 0100871_tf_l2_fiuac_ho_maker            | Pending Review L3 (C) (FL2)       |
-      | 0100871_tf_l2_fiuac_ho_checker          | Stop Investigation AMLO From L1   |
-      | 0100871_tf_l1_local_aml_officer_maker   | Stop Investigation L3             |
-      | 0100871_tf_l1_local_aml_officer_checker | Pending L3 From L1                |
-      | 0100871_tf_l1_analyst_maker             | Release Proposed L2 (M)           |
-      | 0100871_tf_l1_analyst_maker             | Under Investigation L1            |
-      | 0100871_tf_l1_analyst_maker             | Linked                            |
-      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF)                |
-      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (M)            |
-      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (AMLO)         |
-      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (L2)           |
-      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (L3)           |
-      | 0100871_tf_l1_analyst_maker             | QA Review (WLM TF) (L3 From L1)   |
-      | 0100871_tf_l1_analyst_maker             | To Be Escalated To L2             |
-      | 0100871_tf_l1_analyst_maker             | To Be Escalated From L1 To L3     |
-      | 0100871_tf_l1_analyst_maker             | To Be Escalated To L2 (S)         |
-      | 0100871_tf_l1_analyst_maker             | Under Investigation L2            |
-      | 0100871_tf_l1_analyst_maker             | Under Investigation L3 From L1    |
-      | 0100871_tf_l1_analyst_maker             | Under Investigation L3 (M) (FL 2) |
-      | 0100871_tf_l1_analyst_maker             | Under Investigation AMLO From L1  |
-      | 0100871_tf_l1_analyst_maker             | Under Investigation AMLO L3       |
-      | 0100871_tf_l1_analyst_maker             | False Positive                    |
-      | 0100871_tf_l1_analyst_maker             | False Positive L3 From L1         |
-      | 0100871_tf_l1_analyst_maker             | False Positive L3 (M) (FL 2)      |
-      | 0100871_tf_l1_analyst_maker             | Possible True Hit                 |
-      | 0100871_tf_l1_analyst_maker             | Possible True Hit L3 From L1      |
-      | 0100871_tf_l1_analyst_maker             | Possible True Hit L3 (M)          |
-      | 0100871_tf_l1_analyst_maker             | Stop Proposed L2 (M)              |
-      | 0100871_tf_l1_analyst_maker             | Stop Proposed L2 (C)              |
-      | 0100871_tf_l1_analyst_maker             | To Be Escalated To L3             |
+      | user                                 | status                            |
+      | 0101800_tf_l1_analyst_maker          | New                               |
+      | 0101800_tf_l1_analyst_checker        | Assigned                          |
+      | 0101800_tf_l1_supervisor             | Pending                           |
+      | 0101800_tf_l2_fiuac_ho_maker         | Pending Review L3 (C) (FL2)       |
+      | 0101800_tf_l2_fiuac_ho_checker       | Stop Investigation AMLO From L1   |
+      | tf_first_level_control               | Stop Investigation L3             |
+      | tf_second_level_control              | Pending L3 From L1                |
+      | tf_third_level_control               | Release Proposed L2 (M)           |
+      | tf_governance_2                      | Under Investigation L1            |
+      | 0101800_tf_compliance_audit          | Linked                            |
+      | tf_compliance_audit                  | QA Review (WLM TF)                |
+      | 0101800_tf_qa_team                   | QA Review (WLM TF) (M)            |
+      | 0101800_tf_competence_center_manager | QA Review (WLM TF) (AMLO)         |
+      | 0101800_tf_l1_analyst_maker          | QA Review (WLM TF) (L2)           |
+      | 0101800_tf_l1_analyst_checker        | QA Review (WLM TF) (L3)           |
+      | 0101800_tf_l1_supervisor             | QA Review (WLM TF) (L3 From L1)   |
+      | 0101800_tf_l2_fiuac_ho_maker         | To Be Escalated To L2             |
+      | 0101800_tf_l2_fiuac_ho_checker       | To Be Escalated From L1 To L3     |
+      | tf_first_level_control               | To Be Escalated To L2 (S)         |
+      | tf_second_level_control              | Under Investigation L2            |
+      | tf_third_level_control               | Under Investigation L3 From L1    |
+      | tf_governance_2                      | Under Investigation L3 (M) (FL 2) |
+      | 0101800_tf_compliance_audit          | Under Investigation AMLO From L1  |
+      | tf_compliance_audit                  | Under Investigation AMLO L3       |
+      | 0101800_tf_qa_team                   | False Positive                    |
+      | 0101800_tf_competence_center_manager | False Positive L3 From L1         |
+      | tf_second_level_control              | False Positive L3 (M) (FL 2)      |
+      | tf_third_level_control               | Possible True Hit                 |
+      | tf_governance_2                      | Possible True Hit L3 From L1      |
+      | 0101800_tf_compliance_audit          | Possible True Hit L3 (M)          |
+      | tf_compliance_audit                  | Stop Proposed L2 (M)              |
+      | 0101800_tf_qa_team                   | Stop Proposed L2 (C)              |
+      | 0101800_tf_competence_center_manager | To Be Escalated To L3             |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
   Scenario Outline: Checking if user with enough permissions cannot perform Request Information on an inactive TF Alert (initial status test, negative)
-    When I log in as "0100871_tf_l1_analyst_maker" and navigate to All alerts page
+    When I log in as "0100800_tf_l1_analyst_maker" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value                 |
-      | Type/Sub-Type   | Transaction Filtering |
-      | Alert ID        | WS%                   |
-      | Active/Inactive | <active>              |
-      | Status          | <status>              |
+      | field             | value                 |
+      | Type/Sub-Type     | Transaction Filtering |
+      | Alert ID          | WS%                   |
+      | Active/Inactive   | <active>              |
+      | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Request Info Sanctions" action is absent or not clickable
@@ -160,11 +160,11 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value                 |
-      | Type/Sub-Type   | Transaction Filtering |
-      | Alert ID        | WS%                   |
-      | Active/Inactive | Active                |
-      | Status          | Pending               |
+      | field             | value                 |
+      | Type/Sub-Type     | Transaction Filtering |
+      | Alert ID          | WS%                   |
+      | Active/Inactive   | Active                |
+      | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the first not locked alert on All Alerts Page
     And I select all checkboxes in All Matches tab on TF Alert Details Page
@@ -175,13 +175,7 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     And I assert that "Request Info Sanctions" action is absent or not clickable
 
     Examples:
-      | user                                 |
-      | 0100871_tf_l3_aml_function           |
-      | tf_first_level_control               |
-      | tf_second_level_control              |
-      | tf_third_level_control               |
-      | tf_governance_2                      |
-      | tf_compliance_audit                  |
-      | 0100871_tf_compliance_audit          |
-      | 0100871_tf_qa_team                   |
-      | 0100871_tf_competence_center_manager |
+      | user        |
+      | isp_am      |
+      | me_approver |
+      | me_creator  |

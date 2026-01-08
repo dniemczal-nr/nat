@@ -70,10 +70,9 @@ Feature: 05 TF Alert HO Workflows - 049 - Block and Freeze L2 on Release Propose
     Then I assert that Alert status is "Blocked and Freezed L2"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-    # TODO: Update user to match HO environment
     Examples:
-      | user                        |
-      | 0100871_tf_l1_analyst_maker |
+      | user                           |
+      | 0101800_tf_l2_fiuac_ho_checker |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
@@ -95,21 +94,21 @@ Feature: 05 TF Alert HO Workflows - 049 - Block and Freeze L2 on Release Propose
     And I click save in Outcome Window on Alert Details Page TF
     And I assert that "Block and Freeze L2" action is absent or not clickable
 
-    # TODO: Update user to match HO environment
     Examples:
-      | user                                    |
-      | 0100871_tf_l1_analyst_checker           |
-      | 0100871_tf_l1_supervisor                |
-      | 0100871_tf_l2_fiuac_ho_maker            |
-      | 0100871_tf_l2_fiuac_ho_checker          |
-      | 0100871_tf_l1_local_aml_officer_maker   |
-      | 0100871_tf_l1_local_aml_officer_checker |
-      | 0100871_tf_l3_aml_function              |
-      | tf_first_level_control                  |
-      | tf_second_level_control                 |
-      | tf_third_level_control                  |
-      | tf_governance_2                         |
-      | tf_compliance_audit                     |
-      | 0100871_tf_compliance_audit             |
-      | 0100871_tf_qa_team                      |
-      | 0100871_tf_competence_center_manager    |
+      | user                                 |
+      | 0101800_tf_l1_analyst_maker          |
+      | 0101800_tf_competence_center_manager |
+      | 0101800_tf_compliance_audit          |
+      | 0101800_tf_l1_analyst_checker        |
+      | 0101800_tf_l1_supervisor             |
+      | 0101800_tf_l2_fiuac_ho_maker         |
+      | 0101800_tf_qa_team                   |
+      | isp_am                               |
+      | me_approver                          |
+      | me_creator                           |
+      | nm_governance_2                      |
+      | tf_compliance_audit                  |
+      | tf_first_level_control               |
+      | tf_governance_2                      |
+      | tf_second_level_control              |
+      | tf_third_level_control               |

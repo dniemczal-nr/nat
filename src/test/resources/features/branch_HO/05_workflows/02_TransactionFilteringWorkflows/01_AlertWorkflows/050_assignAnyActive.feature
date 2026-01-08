@@ -70,25 +70,24 @@ Feature: 05 TF Alert IC Workflows - 050 - Assign on any active TF alert
     Then I assert that Alert status is "<status>"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-    #TODO UPDATE USERS
     Examples:
-      | user                       | status   |
-      | user_placeholder_fillemall | Assigned                  |
-      | user_placeholder_fillemall | Block Investigation L2    |
-      | user_placeholder_fillemall | Block Proposed L2 (M)     |
-      | user_placeholder_fillemall | False Positive            |
-      | user_placeholder_fillemall | Linked                    |
-      | user_placeholder_fillemall | Pending                   |
-      | user_placeholder_fillemall | Pending RFI               |
-      | user_placeholder_fillemall | Possible True Hit         |
-      | user_placeholder_fillemall | QA Review (WLM TF)        |
-      | user_placeholder_fillemall | QA Review (WLM TF) (L2)   |
-      | user_placeholder_fillemall | QA Review (WLM TF) (M)    |
-      | user_placeholder_fillemall | Release Proposed L2 (M)   |
-      | user_placeholder_fillemall | To Be Escalated To L2     |
-      | user_placeholder_fillemall | To Be Escalated To L2 (S) |
-      | user_placeholder_fillemall | Under Investigation L1    |
-      | user_placeholder_fillemall | Under Investigation L2    |
+      | user                           | status                    |
+      | 0101800_tf_l1_analyst_maker    | Assigned                  |
+      | 0101800_tf_l1_analyst_checker  | Block Investigation L2    |
+      | 0101800_tf_l1_supervisor       | Block Proposed L2 (M)     |
+      | 0101800_tf_l2_fiuac_ho_maker   | False Positive            |
+      | 0101800_tf_l2_fiuac_ho_checker | Linked                    |
+      | 0101800_tf_qa_team             | Pending                   |
+      | 0101800_tf_l1_analyst_maker    | Pending RFI               |
+      | 0101800_tf_l1_analyst_checker  | Possible True Hit         |
+      | 0101800_tf_l1_supervisor       | QA Review (WLM TF)        |
+      | 0101800_tf_l2_fiuac_ho_maker   | QA Review (WLM TF) (L2)   |
+      | 0101800_tf_l2_fiuac_ho_checker | QA Review (WLM TF) (M)    |
+      | 0101800_tf_qa_team             | Release Proposed L2 (M)   |
+      | 0101800_tf_l1_supervisor       | To Be Escalated To L2     |
+      | 0101800_tf_l2_fiuac_ho_maker   | To Be Escalated To L2 (S) |
+      | 0101800_tf_l2_fiuac_ho_checker | Under Investigation L1    |
+      | 0101800_tf_qa_team             | Under Investigation L2    |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
@@ -138,15 +137,16 @@ Feature: 05 TF Alert IC Workflows - 050 - Assign on any active TF alert
     And I select the first not locked alert on All Alerts Page
     And I assert that "Assign" action is absent or not clickable
 
-    # TODO ADJUST USERS
     Examples:
       | user                                 |
+      | 0101800_tf_competence_center_manager |
+      | 0101800_tf_compliance_audit          |
+      | isp_am                               |
+      | me_approver                          |
+      | me_creator                           |
+      | nm_governance_2                      |
+      | tf_compliance_audit                  |
       | tf_first_level_control               |
+      | tf_governance_2                      |
       | tf_second_level_control              |
       | tf_third_level_control               |
-      | tf_governance_2                      |
-      | tf_compliance_audit                  |
-      | 0100871_tf_compliance_audit          |
-      | 0100871_tf_competence_center_manager |
-
-
