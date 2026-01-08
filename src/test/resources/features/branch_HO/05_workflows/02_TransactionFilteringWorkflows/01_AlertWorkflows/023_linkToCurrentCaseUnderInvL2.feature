@@ -93,7 +93,7 @@ Feature: 05 TF Alert HO Workflows - 023 - Link to Current Case on Under Investig
 
     Examples:
       | user                         |
-      | 0100871_tf_l2_fiuac_ho_maker |
+      | 0101800_tf_l2_fiuac_ho_maker |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
@@ -116,20 +116,21 @@ Feature: 05 TF Alert HO Workflows - 023 - Link to Current Case on Under Investig
     And I assert that "Link to Current Case" action is absent or not clickable
 
     Examples:
-      | user                                    |
-      | 0100871_tf_l1_analyst_maker             |
-      | 0100871_tf_l1_analyst_checker           |
-      | 0100871_tf_l1_supervisor                |
-      | 0100871_tf_l2_fiuac_ho_checker          |
-      | 0100871_tf_l1_local_aml_officer_maker   |
-      | 0100871_tf_l1_local_aml_officer_checker |
-      | 0100871_tf_l3_aml_function              |
-      | tf_first_level_control                  |
-      | tf_second_level_control                 |
-      | tf_third_level_control                  |
-      | tf_governance_2                         |
-      | tf_compliance_audit                     |
-      | 0100871_tf_compliance_audit             |
-      | 0100871_tf_qa_team                      |
-      | 0100871_tf_competence_center_manager    |
+      | user                                 |
+      | 0101800_tf_l1_analyst_maker          |
+      | 0101800_tf_competence_center_manager |
+      | 0101800_tf_compliance_audit          |
+      | 0101800_tf_l1_analyst_checker        |
+      | 0101800_tf_l1_supervisor             |
+      | 0101800_tf_l2_fiuac_ho_checker       |
+      | 0101800_tf_qa_team                   |
+      | isp_am                               |
+      | me_approver                          |
+      | me_creator                           |
+      | nm_governance_2                      |
+      | tf_compliance_audit                  |
+      | tf_first_level_control               |
+      | tf_governance_2                      |
+      | tf_second_level_control              |
+      | tf_third_level_control               |
 

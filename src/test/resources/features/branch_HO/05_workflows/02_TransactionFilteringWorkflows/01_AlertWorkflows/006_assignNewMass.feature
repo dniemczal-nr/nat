@@ -23,8 +23,7 @@ Feature: 05 TF Alert HO Workflows - 006 - Assign a new TF alert (mass action)
       | Organization Unit | Intesa Sanpaolo       |
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on assign alerts button on All Alerts Page
-    # TODO: Update user to match HO environment
-    And I search for "0100871TF L1 Analyst Maker" user and select it in group on the Search EIM User Page
+    And I search for "0108001TF L1 Analyst Maker" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | Investigation Needed |
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
@@ -34,8 +33,7 @@ Feature: 05 TF Alert HO Workflows - 006 - Assign a new TF alert (mass action)
     And I search for the first remembered alert on All alerts screen and open it
     Then I assert that Alert status is "Assigned"
     And I assert TF alert is last updated by "System User"
-    # TODO: Update user to match HO environment
-    And I assert TF alert is assigned to "0100871TF L1 Analyst Maker"
+    And I assert TF alert is assigned to "0100800TF L1 Analyst Maker"
     And I assert TF alert is assigned by "System User"
     And I assert audit log contains the following entries
       | Test comment         |
@@ -50,8 +48,7 @@ Feature: 05 TF Alert HO Workflows - 006 - Assign a new TF alert (mass action)
     And I search for the second remembered alert on All alerts screen and open it
     And I assert that Alert status is "Assigned"
     And I assert TF alert is last updated by "System User"
-    # TODO: Update user to match HO environment
-    And I assert TF alert is assigned to "0100871TF L1 Analyst Maker"
+    And I assert TF alert is assigned to "0100800TF L1 Analyst Maker"
     And I assert TF alert is assigned by "System User"
     And I assert audit log contains the following entries
       | Test comment         |
