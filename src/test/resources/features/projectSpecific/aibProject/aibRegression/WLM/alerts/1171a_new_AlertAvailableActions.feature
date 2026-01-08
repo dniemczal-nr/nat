@@ -2,6 +2,7 @@
 
 @AIB_WLM_Screens_Regression
 @EAUV9-1171a
+@temporaryTag_aib
 
 Feature: WLM - 1171a - Alert - "Disprove", "Match", "Refer", "Assign" actions visibility on "New" Alert Page
 

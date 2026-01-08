@@ -2,6 +2,7 @@
 
 @AIB_WLM_Screens_Regression
 @EAUV9-1171e
+@temporaryTag_aib
 
 Feature: WLM - 1171e - Alert - User can perform "Assign" action on Alert Page
 
