@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Regression @Visa_WFA_S&P&AM @Visa_WFA_MASS @Visa_B2BC
+@Visa_Demo
 Feature: Verify Alert workflow with Mass Actions
 
   Background:
@@ -25,14 +25,14 @@ Feature: Verify Alert workflow with Mass Actions
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
 
     Examples:
-      | User                  | From Status             | To Status               | Organization | Alert Type        | Action                       | Reason                                  | Comment      | Is Document Required |
-      | test_admin_wfa_all_01 | Ready                   | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required       | Test Comment | false                |
-      | test_admin_wfa_all_01 | 2nd Level Review        | RFI Raised              | B2BC         | SANCTIONS AND PEP | RFI Raised Mass              | Information Required                    | Test Comment | true                 |
-      | test_admin_wfa_all_01 | RFI Raised              | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required       | Test Comment | true                 |
-      | test_admin_wfa_all_01 | 2nd Level Review        | Enhanced Due Dilligence | B2BC         | SANCTIONS AND PEP | Enhanced Due Diligence Mass  | Match, Enhanced Due Dilligence needed   | Test Comment | true                 |
-      | test_admin_wfa_all_01 | Enhanced Due Dilligence | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required       | Test Comment | false                |
+      | User                  | From Status             | To Status               | Organization | Alert Type        | Action                      | Reason                                | Comment      | Is Document Required |
+      | test_admin_wfa_all_01 | Ready                   | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass       | Additional Investigation Required     | Test Comment | false                |
+      | test_admin_wfa_all_01 | 2nd Level Review        | RFI Raised              | B2BC         | SANCTIONS AND PEP | RFI Raised Mass             | Information Required                  | Test Comment | true                 |
+      | test_admin_wfa_all_01 | RFI Raised              | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass       | Additional Investigation Required     | Test Comment | true                 |
+      | test_admin_wfa_all_01 | 2nd Level Review        | Enhanced Due Dilligence | B2BC         | SANCTIONS AND PEP | Enhanced Due Diligence Mass | Match, Enhanced Due Dilligence needed | Test Comment | true                 |
+      | test_admin_wfa_all_01 | Enhanced Due Dilligence | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass       | Additional Investigation Required     | Test Comment | false                |
 
     @Visa_KnownIssue @VSAML-1386
     Examples:
-      | User                  | From Status             | To Status               | Organization | Alert Type        | Action                       | Reason                                  | Comment      | Is Document Required |
-      | test_admin_wfa_all_01 | 2nd Level Review        | Under Compliance Review | B2BC         | SANCTIONS AND PEP | Under Compliance Review Mass | Compliance Review needed                | Test Comment | true                 |
+      | User                  | From Status      | To Status               | Organization | Alert Type        | Action                       | Reason                   | Comment      | Is Document Required |
+      | test_admin_wfa_all_01 | 2nd Level Review | Under Compliance Review | B2BC         | SANCTIONS AND PEP | Under Compliance Review Mass | Compliance Review needed | Test Comment | true                 |

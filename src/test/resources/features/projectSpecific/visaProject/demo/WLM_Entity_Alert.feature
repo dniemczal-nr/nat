@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Sanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Sanity
+@Visa_Demo
 Feature: Verify Alert workflow
 
   Background:

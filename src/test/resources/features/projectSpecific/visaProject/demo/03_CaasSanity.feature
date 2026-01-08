@@ -1,7 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@Visa_CaaS" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Visa_CaaS
-@Visa_Sanity
+@Visa_Demo
 Feature: Test for CaaSSanity
 
   # TODO:
