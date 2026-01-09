@@ -25,6 +25,8 @@ Feature: WLM - 1180f - Alert - User can perform "Link to New Case" action on "Su
     And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
     And I continue linking to new Case action on WLM Alert Details Page
     And I continue linking to new Case action filling Due Date on WLM Alert Details Page
+    Then I check if Case has appropriate Alert with correct status "<toStatus>" in Current Alerts tab on Case Details Page
+    When I select remembered Alert on Case Details Page
     Then I assert that Alert status is "<toStatus>" on Alert Details Page
     When I click on Audit button on Alert Details Page
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
