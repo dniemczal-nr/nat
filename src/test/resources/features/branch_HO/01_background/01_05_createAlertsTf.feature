@@ -9,6 +9,8 @@ Feature: 01 Background - 05 - Create Transaction Filtering Alerts
   Background:
     Given I open NetReveal Environment
 
+  @ISPT3_branch_FR_HO_01_background_TF
+  @ISPT3_branch_FR_HO_01_background_TF_01_05
   Scenario: Store number of succesful batches
     When I check the number of successful batches and store it
 
