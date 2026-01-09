@@ -46,6 +46,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]")
     private WebElement outcomeDropdown;
 
+    @FindBy(xpath = "//select[contains(@name,'MATCH_OUTCOME')]")
+    private WebElement paymentScreenoutcomeDropdown;
+
     @FindBy(xpath = "//select[contains(@name,'OUTCOME_DETAILS')]")
     private WebElement outcomeDetailsOptions;
 
@@ -97,8 +100,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'Save')] | //a[@type='button']/span[contains(text(),'Save')]")
     private WebElement saveButton;
 
+
     @FindBy(xpath = "//span[contains(@id,'SaveOutcome')]")
     private WebElement saveOutcomeButton;
+
+    @FindBy(xpath = "//span[contains(@id,'AllMatchesOutcome_Save')]")
+    private WebElement saveOutcomeButtonpaymentScreen;
 
     @FindBy(xpath = "//span[contains(@id,'LinkCardToAlert')]")
     private WebElement linkCardToNewAlertButton;
@@ -117,6 +124,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//div[contains(@id, 'MatchResult')]//a[contains(@title,'Outcome')]")
     private WebElement outcomeButtonInAllMatchesTab;
+
+    @FindBy(xpath = "//div[contains(@id, 'AllMatches')]//a[contains(@title,'Outcome')]")
+    private WebElement outcomeButtonInAllMatchesTabPS;
 
     @FindBy(xpath = "//div[contains(@id, 'ScoreDetail')]//a[contains(@title,'Outcome')]")
     private WebElement outcomeButtonInIndividualScoreDetailsSection;
@@ -895,6 +905,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'2nd Level Review')]")
     private WebElement secondLevelReviewActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Payment Blocked')]")
+    private WebElement paymentBlockedActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Payment Rejected')]")
+    private WebElement paymentRejectedActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Payment Released')]")
+    private WebElement paymentReleasedActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Closed')]")
     private WebElement closedActionButton;
 
@@ -912,6 +931,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(css = "#WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47tab")
     private WebElement allMatchesTabOnAlertDetailsPage;
+
+    @FindBy(css = "#WLM_AlertDetailsAllMatches_EimInt_v46tab")
+    private WebElement allMatchesTabOnPaymentScreenAlertDetailsPage;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'RFI Raised')]")
     private WebElement rfiRaisedKeyActionButton;
@@ -1067,6 +1089,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTab);
     }
 
+    public void clickPaymentScreeningOutcomeInAllMatchesTab() {
+        waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTabPS);
+    }
+
     public void clickOutcomeInIndividualScoreDetailsSection() {
         waits.waitForElementToBeClickableAndClick(outcomeButtonInIndividualScoreDetailsSection);
     }
@@ -1086,6 +1112,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickSaveOutcome() {
         waits.waitForElementToBeClickableAndClick(saveOutcomeButton);
+    }
+
+    public void clickSaveOutcomeBtnPaymentScreen() {
+        waits.waitForElementToBeClickableAndClick(saveOutcomeButtonpaymentScreen);
     }
 
     public boolean isCorrectStatusPresent(String status) {
@@ -2100,6 +2130,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         File file = new File(Config.getAttachmentsTestFilesFolderPath() + File.separator + fileName);
         attachedDocumentComment.sendKeys(uniqueText);
         WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
+        waits.waitForElementVisibility((By.xpath("//div[contains(@id,'drag')]")));
         Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
     }
 
@@ -2575,6 +2606,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Enhanced Due Dilligence":
                 keyAction(enhancedDueDilligenceKeyActionButton);
                 break;
+            case "Payment Rejected":
+                keyAction(paymentRejectedActionButton);
+                break;
+            case "Payment Blocked":
+                keyAction(paymentBlockedActionButton);
+                break;
+            case "Payment Released":
+                keyAction(paymentReleasedActionButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -2722,6 +2762,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         caseNameField.sendKeys(uniqueText);
         Thread currentThread = Thread.currentThread();
         scenarioDataContainer.putValue("caseName" + currentThread.getId(), uniqueText);
+    }
+
+    public boolean isRowDisplayedInPSAllMatchesTab(String row) {
+        String rowXpath = "(//table[contains(@id, 'AllMatches')]//label[contains(@for,'listRow')])[" + row + "]";
+        waits.waitForElementVisibility(By.xpath(rowXpath));
+        return utils.isElementPresent(By.xpath(rowXpath));
+    }
+
+    public void selectSpecifiedCheckboxInPSAllMatchesTab(String row) {
+        String rowCheckboxXpath = "(//table[contains(@id, 'AllMatches')]//label[contains(@for,'listRow')])[" + row + "]";
+        waits.waitForElementVisibility(By.xpath(rowCheckboxXpath));
+        driver.findElement(By.xpath(rowCheckboxXpath)).click();
     }
 
     public void clickContinue() {
@@ -2979,9 +3031,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         sortingButton.click();
     }
 
+
     public void selectOutcomeInOutcomeWindow(String outcome) {
         waits.waitForElementToBeClickableAndClick(outcomeDropdown);
         utils.chooseValueFromSelectDropdown(outcomeDropdown, outcome);
+    }
+
+    public void selectOutcomeInpaymentScreenOutcomeWindow(String outcome) {
+        waits.waitForElementToBeClickableAndClick(paymentScreenoutcomeDropdown);
+        utils.chooseValueFromSelectDropdown(paymentScreenoutcomeDropdown, outcome);
     }
 
     public void selectOutcomeDetailsInOutcomeWindow(String outcomeDetails) {
@@ -3139,6 +3197,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickOnAllMatchesTabOnAlertDetailPage() {
         waits.waitForElementToBeClickableAndClick(allMatchesTabOnAlertDetailsPage);
+        makerCheckerPopup.click();
+    }
+
+    public void clickOnAllMatchesTabOnPaymentScreenAlertDetailPage() {
+        waits.waitForElementVisibility(allMatchesTabOnPaymentScreenAlertDetailsPage);
+        waits.waitForElementToBeClickableAndClick(allMatchesTabOnPaymentScreenAlertDetailsPage);
         makerCheckerPopup.click();
     }
 }
