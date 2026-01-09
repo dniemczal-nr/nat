@@ -973,6 +973,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillCommentField(String comment) {
+        waits.waitForElementToBeClickableAndClick(commentField);
+        commentField.clear();
         commentField.sendKeys(comment);
     }
 
