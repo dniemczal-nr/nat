@@ -361,11 +361,11 @@ public class DatabaseStepDefs {
                 where
                     alert_key in (
                         select
-                            alert_key
+                            tw.alert_key
                         from
-                            alert_header
+                            transaction_worklist tw
                         where
-                            at_txn_57_bic like '%2$s%%'
+                            tw.at_txn_57_bic like '%2$s%%'
                     )""".formatted(status, startString, statusActive);
         databaseDataHandler.executeUpdateStatementAndCommit(query1);
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
@@ -404,7 +404,7 @@ public class DatabaseStepDefs {
                                 select
                                     alert_key
                                 from
-                                    alert_header
+                                    transaction_worklist
                                 where
                                     at_txn_57_bic like '%2$s%%'
                             )
@@ -430,7 +430,7 @@ public class DatabaseStepDefs {
                                 select
                                     alert_key
                                 from
-                                    alert_header
+                                    transaction_worklist
                                 where
                                     at_txn_57_bic like '%2$s%%'
                             )
