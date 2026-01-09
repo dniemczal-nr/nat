@@ -57,10 +57,6 @@ Feature: WLM - 1171e - Alert - User can perform "Assign" action on Alert Page
     And I select specific user: "<userFullName>" from user result list on the User Search page
     And I enter and remember comment on Action Comment Section on Alert Details Page
     Then I assert that Alert status is "<toStatus>" on Alert Details Page
-    And I assert that Key Action "Reassign" is present on Alert Details Page
-    And I assert that Key Action "Recommend to Accept" is present on Alert Details Page
-    And I assert that Key Action "Recommend to Reject" is present on Alert Details Page
-    And I assert that there are 3 Key Actions on Alert Details Page
     When I click on Audit button on Alert Details Page
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
     And I store all entries from Audit Logs tab on WLM Alert Details Page

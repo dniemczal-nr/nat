@@ -542,6 +542,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickContinue();
     }
 
+    @When("I continue linking to new Case action filling Due Date on WLM Alert Details Page")
+    public void iContinueLinkingToNewCaseActionFillingDueDateOnWlmAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillDueDateWithTodayDate();
+        alertDetailsManualPage.clickSave();
+    }
+
 
     @When("I continue last action by clicking Save on Alert Details Page")
     public void iContinueLastActionByClickingSaveOnAlertDetailsPage() {
