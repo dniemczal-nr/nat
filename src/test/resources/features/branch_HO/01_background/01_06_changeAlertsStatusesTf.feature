@@ -9,6 +9,8 @@ Feature: 01 Background - 06 - Change Transaction Filtering Alert Statuses
   Background:
     Given I open NetReveal Environment
 
+  @ISPT3_branch_FR_HO_01_background_TF
+    @ISPT3_branch_FR_HO_01_background_TF_01_06
   Scenario Outline: I update the alerts statuses for workflow tests
     When I wait for the number of successful batches to increase by at least "19"
     When I update workflow statuses to "<status>" for transactions with 57_bic pointing to it
