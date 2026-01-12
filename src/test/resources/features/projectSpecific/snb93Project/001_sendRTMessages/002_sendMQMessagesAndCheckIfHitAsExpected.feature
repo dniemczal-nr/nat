@@ -198,6 +198,11 @@ Feature: 00 Sanity - 10 - Verification of MQ message processing in real-time
     And I save all WLM TF responses on queue "BESS.OUT.1"
     And I save all responses to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_IN_2ALERTS_TESTDATA.xml.out"
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_IN_2ALERTS_TESTDATA.xml.out"
+  
+  Scenario: Clearing the MQ queues used in the tests
+    When I clear the message queue "QPMG.OUT.1"
+    When I clear the message queue "BESS.OUT.1"
+    When I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MT_AML_TESTDATA.xml
     When I prepare a unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MT_AML_TESTDATA.xml"
