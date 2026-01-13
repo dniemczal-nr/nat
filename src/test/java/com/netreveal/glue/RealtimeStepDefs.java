@@ -472,6 +472,54 @@ public class RealtimeStepDefs {
         FileWriterSupport.write(arg0, responses, false); // overwrite
     }
 
+    @When("^I save selective responses to file \"(.*)\"$")
+    public void iSaveSelectiveResponsesToFile(String filePath) {
+        System.out.println("Saving responses to file: " + filePath);
+
+        // Get all unique IDs that were generated when preparing the messages
+        List<String> uniqueIds = CommonDataHolder.getInstance().getWlmTfRawMessageIds();
+        if (uniqueIds == null || uniqueIds.isEmpty()) {
+            System.out.println("No unique IDs stored in CommonDataHolder, saving all responses.");
+            // Fallback: keep old behavior
+            File file = new File(filePath);
+            if (file.exists()) {
+                if (!file.delete()) {
+                    System.out.println("Warning: failed to delete existing file: " + filePath);
+                }
+            }
+            FileWriterSupport.write(filePath, responses, false); // overwrite
+            return;
+        }
+
+        // Filter only responses that contain at least one of the unique Id values
+        List<String> filtered = new ArrayList<>();
+        for (String resp : responses) {
+            if (resp == null) {
+                continue;
+            }
+            for (String id : uniqueIds) {
+                if (resp.contains("<Id>" + id + "</Id>")) {
+                    filtered.add(resp);
+                    break; // avoid adding same response multiple times if it matches more than one id
+                }
+            }
+        }
+
+        System.out.println("Total responses: " + responses.size()
+                + ", filtered responses for unique IDs: "
+                + filtered.size());
+
+        File file = new File(filePath);
+        if (file.exists()) {
+            if (!file.delete()) {
+                System.out.println("Warning: failed to delete existing file: " + filePath);
+            }
+        }
+
+        // Save only filtered responses; if none matched, we'll write an empty list
+        FileWriterSupport.write(filePath, filtered, false); // overwrite
+    }
+
     @When("^I confirm the second response is null$")
     public void iConfirmTheSecondResponseIsNull() {
         if (response == null) {
