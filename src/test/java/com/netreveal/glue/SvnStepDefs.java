@@ -89,30 +89,43 @@ public class SvnStepDefs {
         System.out.println("Unique MessageId Values: " + uniqueIds);
     }
 
-    @When("^I prepare an unique WLM TF message from path \"(.*)\"$")
-    public void iPrepareRawAWlmTfMessageFromPath(String filePath) {
-        // Step 1: Read XML from local file
-        String rawMessage = FileReaderSupport.read(filePath);
+    @When("^I prepare an unique WLM TF messages from SVN file \"(.*)\"$")
+    public void iPrepareAnUniqueWlmTfMessagesFromSvn(String fileName) {
+        // Step 1: Read XML from SVN
+        String rawMessage = svnClient.getFileContentFromSvnRepository(
+                Config.getSvnRealTimeTestMessagesDirectory(), fileName
+        );
 
-        // Step 2: Extract original <Id> value at the top level (child of <Message>)
-        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("<Message>\\s*<Id>(.*?)</Id>").matcher(rawMessage);
-        String originalId = matcher.find() ? matcher.group(1) : "AUTOTEST";
+        // Step 2: Find all \<Id\> tags and replace with unique values
+        java.util.regex.Pattern idPattern = java.util.regex.Pattern.compile("<Id>(.*?)</Id>");
+        java.util.regex.Matcher matcher = idPattern.matcher(rawMessage);
+        StringBuffer sb = new StringBuffer();
+        java.util.List<String> uniqueIds = new java.util.ArrayList<>();
 
-        // Step 3: Generate unique 4-char alphanumeric ID
-        String uniqueSuffix = java.util.UUID.randomUUID().toString().replaceAll("[^A-Za-z0-9]", "").substring(0, 4);
+        while (matcher.find()) {
+            String originalId = matcher.group(1);
+            String uniqueSuffix = java.util.UUID.randomUUID()
+                    .toString()
+                    .replaceAll("[^A-Za-z0-9]", "")
+                    .substring(0, 4);
+            String uniqueId = originalId + "_" + uniqueSuffix;
+            matcher.appendReplacement(sb, "<Id>" + uniqueId + "</Id>");
+            uniqueIds.add(uniqueId);
+        }
+        matcher.appendTail(sb);
+        String updatedMessage = sb.toString();
 
-        // Step 4: Build new ID
-        String uniqueId = originalId + "_" + uniqueSuffix;
-
-        // Step 5: Replace only the first (top-level) <Id> value
-        rawMessage = rawMessage.replaceFirst("(<Message>\\s*<Id>)(.*?)(</Id>)", "$1" + uniqueId + "$3");
-
-        // Step 6: Store message and unique ID
-        message = rawMessage;
-        System.out.println("Prepared WLM TF Message: " + message);
+        // Step 3: Store message and all unique IDs
+        message = updatedMessage;
         CommonDataHolder.getInstance().setWlmTfRawMessage(message);
-        CommonDataHolder.getInstance().setWlmTfRawMessageId(uniqueId);
-        System.out.println("Unique MessageId Value: " + uniqueId);
+        CommonDataHolder.getInstance().setWlmTfRawMessageIds(uniqueIds);
+
+        // Generic logging only
+        System.out.printf(
+                "Prepared WLM TF message batch with %d unique Ids from file %s.%n",
+                uniqueIds.size(),
+                fileName
+        );
     }
 
 

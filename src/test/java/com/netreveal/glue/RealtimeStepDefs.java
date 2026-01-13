@@ -250,6 +250,100 @@ public class RealtimeStepDefs {
         }
     }
 
+    @When("^I send and remember the prepared WLM TF messages for IMI CIB on queue \"(.*)\"$")
+    public void iSendThePreparedWlmTFMessagesForImicibOnQueue(String queue) {
+        if (message == null) {
+            message = CommonDataHolder.getInstance().getWlmTfRawMessage();
+        }
+        if (message == null) {
+            throw new IllegalStateException("No message prepared. Please prepare a WLM TF message before sending.");
+        }
+
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, queue, userId, userPwd);
+
+        java.util.regex.Pattern messagePattern =
+                java.util.regex.Pattern.compile("<Message>.*?</Message>", java.util.regex.Pattern.DOTALL);
+        java.util.regex.Matcher messageMatcher = messagePattern.matcher(message);
+
+        java.util.List<String> messages = new java.util.ArrayList<>();
+        java.util.List<String> sentIds = new java.util.ArrayList<>();
+
+        while (messageMatcher.find()) {
+            String singleMessage = messageMatcher.group();
+            messages.add(singleMessage);
+
+            java.util.regex.Matcher idMatcher =
+                    java.util.regex.Pattern.compile("<Id>(.*?)</Id>").matcher(singleMessage);
+            if (idMatcher.find()) {
+                sentIds.add(idMatcher.group(1));
+            }
+        }
+
+        CommonDataHolder.getInstance().setWlmTfRawMessageIds(sentIds);
+
+        try {
+            mqHandler.sendMessages(messages);
+        } catch (javax.jms.JMSException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @When("^I save WLM TF responses for previously sent messages from queue \"(.*)\" to file \"(.*)\"$")
+    public void iSaveWlmTfResponsesForPreviouslySentMessages(String responseQueue, String outputPath) {
+        java.util.List<String> sentIds = CommonDataHolder.getInstance().getWlmTfRawMessageIds();
+        if (sentIds == null || sentIds.isEmpty()) {
+            throw new IllegalStateException("No sent message Ids remembered. Send messages before reading responses.");
+        }
+
+        MqHandler responseHandler =
+                new MqHandler(hostname, port, channel, queueManager, responseQueue, userId, userPwd);
+
+        java.util.List<String> matchedResponses = new java.util.ArrayList<>();
+
+        for (int attempt = 1; attempt <= 2; attempt++) {
+            java.util.List<String> allMessages;
+            try {
+                allMessages = responseHandler.getAllMessages(responseQueue);
+            } catch (javax.jms.JMSException e) {
+                throw new RuntimeException("Error while reading responses from MQ", e);
+            }
+
+            matchedResponses.clear();
+            for (String msg : allMessages) {
+                for (String id : sentIds) {
+                    if (msg.contains(id)) {
+                        matchedResponses.add(msg);
+                        break;
+                    }
+                }
+            }
+
+            if (!matchedResponses.isEmpty()) {
+                break;
+            }
+
+            if (attempt < 2) {
+                try {
+                    Thread.sleep(2000L); // 2 sekundy, dostosuj wg potrzeb
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+
+        try (java.io.PrintWriter out = new java.io.PrintWriter(
+                new java.io.OutputStreamWriter(
+                        new java.io.FileOutputStream(outputPath), java.nio.charset.StandardCharsets.UTF_8))) {
+
+            for (String resp : matchedResponses) {
+                out.println(resp);
+                out.println("-----");
+            }
+        } catch (java.io.IOException e) {
+            throw new RuntimeException("Error while writing responses to file " + outputPath, e);
+        }
+    }
+
     @When("^I save response on queue \"(.*)\"$")
     public void iSaveTheWlmResponseOnQueue(String arg0) {
         outputQueue = arg0;
@@ -472,6 +566,54 @@ public class RealtimeStepDefs {
         FileWriterSupport.write(arg0, responses, false); // overwrite
     }
 
+    @When("^I save selective responses to file \"(.*)\"$")
+    public void iSaveSelectiveResponsesToFile(String filePath) {
+        System.out.println("Saving responses to file: " + filePath);
+
+        // Get all unique IDs that were generated when preparing the messages
+        List<String> uniqueIds = CommonDataHolder.getInstance().getWlmTfRawMessageIds();
+        if (uniqueIds == null || uniqueIds.isEmpty()) {
+            System.out.println("No unique IDs stored in CommonDataHolder, saving all responses.");
+            // Fallback: keep old behavior
+            File file = new File(filePath);
+            if (file.exists()) {
+                if (!file.delete()) {
+                    System.out.println("Warning: failed to delete existing file: " + filePath);
+                }
+            }
+            FileWriterSupport.write(filePath, responses, false); // overwrite
+            return;
+        }
+
+        // Filter only responses that contain at least one of the unique Id values
+        List<String> filtered = new ArrayList<>();
+        for (String resp : responses) {
+            if (resp == null) {
+                continue;
+            }
+            for (String id : uniqueIds) {
+                if (resp.contains("<Id>" + id + "</Id>")) {
+                    filtered.add(resp);
+                    break; // avoid adding same response multiple times if it matches more than one id
+                }
+            }
+        }
+
+        System.out.println("Total responses: " + responses.size()
+                + ", filtered responses for unique IDs: "
+                + filtered.size());
+
+        File file = new File(filePath);
+        if (file.exists()) {
+            if (!file.delete()) {
+                System.out.println("Warning: failed to delete existing file: " + filePath);
+            }
+        }
+
+        // Save only filtered responses; if none matched, we'll write an empty list
+        FileWriterSupport.write(filePath, filtered, false); // overwrite
+    }
+
     @When("^I confirm the second response is null$")
     public void iConfirmTheSecondResponseIsNull() {
         if (response == null) {
@@ -658,7 +800,6 @@ public class RealtimeStepDefs {
                 }
             }
         }
-
         for (Map.Entry<String, Boolean> entry : foundMap.entrySet()) {
             if (!entry.getValue()) {
                 throw new AssertionError("No <Message> block found with Id: " + entry.getKey());

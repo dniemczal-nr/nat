@@ -28,9 +28,17 @@ Feature: SSSMP1VUIO-636-Import the list of internal BIC codes
     And I wait here for: "10" seconds
     Then I assert that I can see any element with text "Importing Lists completed successfully"
     When I click link with title: "List Name: Internal BIC Codes List"
+    Then I enter value: "SWFT01" to text field with Id: "sys_wlm_section_QueryListData__sys_wlm_field_ListColumnValue"
+    And I click button with label: "OK"
     And I assert that I can see any element with the following texts
       | SWFT01 |
+    Then I enter value: "SWFT02" to text field with Id: "sys_wlm_section_QueryListData__sys_wlm_field_ListColumnValue"
+    And I click button with label: "OK"
+    And I assert that I can see any element with the following texts
       | SWFT02 |
+    Then I enter value: "SWFT03" to text field with Id: "sys_wlm_section_QueryListData__sys_wlm_field_ListColumnValue"
+    And I click button with label: "OK"
+    And I assert that I can see any element with the following texts
       | SWFT03 |
 #    And I assert that I can see any element with text "SWFT01"
 #    And I assert that I can see any element with text "SWFT02"
