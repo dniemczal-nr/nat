@@ -272,7 +272,6 @@ public class RealtimeStepDefs {
             String singleMessage = messageMatcher.group();
             messages.add(singleMessage);
 
-            // wyciągnięcie <Id> z pojedynczego <Message>
             java.util.regex.Matcher idMatcher =
                     java.util.regex.Pattern.compile("<Id>(.*?)</Id>").matcher(singleMessage);
             if (idMatcher.find()) {
@@ -280,7 +279,6 @@ public class RealtimeStepDefs {
             }
         }
 
-        // zapamiętaj ID wysłanych wiadomości (np. w CommonDataHolder)
         CommonDataHolder.getInstance().setWlmTfRawMessageIds(sentIds);
 
         try {
@@ -302,7 +300,6 @@ public class RealtimeStepDefs {
 
         java.util.List<String> matchedResponses = new java.util.ArrayList<>();
 
-        // maksymalnie 2 podejścia do przeszukania kolejki
         for (int attempt = 1; attempt <= 2; attempt++) {
             java.util.List<String> allMessages;
             try {
@@ -321,12 +318,10 @@ public class RealtimeStepDefs {
                 }
             }
 
-            // jeżeli coś znaleźliśmy, nie ma sensu próbować drugi raz
             if (!matchedResponses.isEmpty()) {
                 break;
             }
 
-            // jeśli to nie był ostatni attempt, poczekaj chwilę na kolejne wiadomości
             if (attempt < 2) {
                 try {
                     Thread.sleep(2000L); // 2 sekundy, dostosuj wg potrzeb
