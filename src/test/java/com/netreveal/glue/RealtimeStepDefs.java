@@ -805,7 +805,6 @@ public class RealtimeStepDefs {
                 }
             }
         }
-
         for (Map.Entry<String, Boolean> entry : foundMap.entrySet()) {
             if (!entry.getValue()) {
                 throw new AssertionError("No <Message> block found with Id: " + entry.getKey());
