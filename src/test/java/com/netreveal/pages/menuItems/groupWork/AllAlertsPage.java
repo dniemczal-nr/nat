@@ -3,6 +3,7 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
+import com.util.DateUtil;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
@@ -328,6 +329,59 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//th[contains(@class,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifierSearchResultSortButton;
+
+    @FindBy(xpath = "//span[@id=\"EIM_AlertsSearchResultsEIM__AlertsList_AddNote_Popup1_spanicon\"]")
+    private WebElement addNotePopup1Button;
+
+    @FindBy(xpath = "//textarea[@id=\"EIM__AlertsList_AddNote__EIM_AlertsList_AddNote_Note\"]")
+    private WebElement commentNoteField;
+
+    @FindBy(xpath = "//a[@id=\"EIM__AlertsList_AddNoteEIM__AlertsList_AddNote_Save20\"]")
+    private WebElement saveNoteButton;
+
+    @FindBy(css = "#ab-notification-description")
+    private WebElement warningMessage;
+
+    @FindBy(css = "#ab-notification-description")
+    private WebElement warningMessageNotification;
+
+    //added for EIM Notification//
+    @FindBy(xpath = "//div[@class='sectionButtonContent']/div/div/a/span[@id='EIM_AlertsSearchResultsEIM_AlertSearchNotify_62_spanicon']")
+    private WebElement alertSendNotification;
+
+    //added for EIM Notification//
+    @FindBy(xpath = "//textarea[@id='EIM_NewNotificationDetails__EIM_Notification_1']")
+    private WebElement newNotificationText;
+
+    @FindBy(xpath = "//span[@id='Send_spanicon']")
+    private WebElement notificationSendButton;
+
+    @FindBy(xpath = "//span[@class='ab-value ab-read-only ab-text-field' and text()='%s']")
+    private WebElement userSelection;
+
+    @FindBy(xpath = "//div[@class='sectionButtonContent']/div/div/a/span[@id='EIM_AlertsSearchResultsEIM_CreateNewTask_34_spanicon']")
+    private WebElement createNewTaskButton;
+
+    @FindBy(css = "#ab-notification-description")
+    private WebElement warningForEmptyTask;
+
+    @FindBy(xpath = "//a[@id='Save']")
+    private WebElement saveTaskButton;
+
+    @FindBy(xpath = "//textarea[@id= 'EIM_CreateNewAlertTask__EIM_alertTaskDescription']")
+    private WebElement taskDescriptionField;
+
+    @FindBy(xpath = "//input[@name='DUEDATE']")
+    private WebElement dueDateInput;
+
+    @FindBy(xpath = "//select[@id='EIM_CreateNewAlertTask__REMINDER']")
+    private WebElement reminderInput;
+
+    @FindBy(xpath = "//select[@id='EIM_CreateNewAlertTask__PRIORITY']")
+    private WebElement priorityInput;
+
+    @FindBy(xpath = "//button[@class='ui-datepicker-close ui-state-default ui-priority-primary ui-corner-all']")
+    private WebElement datePickerDoneButton;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -1292,4 +1346,74 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(alertIdentifierSearchResultSortButton);
         waits.waitForProcessingToFinish(processingTable);
     }
+
+    public void sendNotification() {
+        waits.waitForElementToBeClickableAndClick(alertSendNotification);
+    }
+
+    public void clickAddNoteButton() {
+        waits.waitForElementToBeClickableAndClick(addNotePopup1Button);
+    }
+
+    public void fillRequiredToAddNoteFields() {
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test Test");
+        commentNoteField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
+    public void clickSaveNote() {
+        waits.waitForElementToBeClickableAndClick(saveNoteButton);
+    }
+
+    public void enterNotificationText(String text) {
+        waits.waitForElementToBeClickableAndClick(newNotificationText);
+        newNotificationText.sendKeys(text);
+    }
+
+    public void clickOnSendButton() {
+        waits.waitForElementToBeClickableAndClick(notificationSendButton);
+    }
+
+    public void saveTask() {
+        waits.waitForElementToBeClickableAndClick(saveTaskButton);
+    }
+
+    public void taskDescField() {
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test Test");
+        taskDescriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
+    public void createNewTask() {
+        waits.waitForElementToBeClickableAndClick(createNewTaskButton);
+    }
+
+    public void taskDueDateField() {
+        dueDateInput.sendKeys(DateUtil.getTomorrowDateTimeString());
+    }
+
+    public void selectReminder(String reminder) {
+        utils.chooseValueFromSelectDropdown(reminderInput, reminder);
+    }
+
+    public void selectPriority(String priority) {
+        utils.chooseValueFromSelectDropdown(priorityInput, priority);
+    }
+
+    public void selectDatePickerDoneButton() {
+        waits.waitForElementToBeClickableAndClick(datePickerDoneButton);
+    }
+
+    public String getTextFromWarningForNotes() {
+        return warningMessage.getText();
+    }
+
+    public String getTextFromWarningForNotification() {
+        return warningMessageNotification.getText();
+    }
+
+    public String getTextFromWarningForTask() {
+        return warningForEmptyTask.getText();
+    }
+
 }

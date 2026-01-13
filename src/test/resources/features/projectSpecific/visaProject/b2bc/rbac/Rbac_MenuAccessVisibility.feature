@@ -55,7 +55,7 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
     # | test_b2bc_sm_02 | Administration->Queuing and Routing                                      |                                          | is              | is        |
       | test_b2bc_sm_02 | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                            | is              | is        |
 
-    @123+
+
     @MenuItems_SanctionAnalystUser
     @OOTB_Permissions
     Examples:

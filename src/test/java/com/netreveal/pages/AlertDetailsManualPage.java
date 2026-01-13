@@ -3122,7 +3122,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         groupDropdown.selectByVisibleText(group);
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
         waits.waitForProcessingToFinish(processingTable);
-        waits.waitForElementToBeClickableAndClick(firstUserFromList);
+        if (!user.isEmpty()) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(String.format("//span[@class='ab-value ab-read-only ab-text-field' and text()='%s']", user)));
+        } else {
+            waits.waitForElementToBeClickableAndClick(firstUserFromList);
+        }
     }
 
     public void leaveAndSaveComment() {
