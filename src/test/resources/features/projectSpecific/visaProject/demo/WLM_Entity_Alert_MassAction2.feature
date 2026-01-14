@@ -9,11 +9,13 @@ Feature: Verify Alert workflow with Mass Actions
   Scenario Outline: Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "<User>"
     When I perform the complete alert creation for "3" alerts using adhoc lookup with the following fields:
-      | field             | value     |
-      | delta_record_flag | Y         |
-      | subject_name      | Yahya Abu |
-      | organization      | B2BC      |
-      | subject_type      | P         |
+      | field             | value                |
+      | Processing Group  | WLM Processing Group |
+      | Data Source       | Subject              |
+      | delta_record_flag | Y                    |
+      | subject_name      | Yahya Abu            |
+      | organization      | B2BC                 |
+      | subject_type      | P                    |
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -25,16 +27,16 @@ Feature: Verify Alert workflow with Mass Actions
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
 
     Examples:
-      | User                  | From Status             | To Status               | Organization | Alert Type        | Action                       | Reason                                  | Comment      | Is Document Required |
-      | test_admin_wfa_all_01 | Ready                   | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required       | Test Comment | false                |
-      | test_admin_wfa_all_01 | 2nd Level Review        | RFI Raised              | B2BC         | SANCTIONS AND PEP | RFI Raised Mass              | Information Required                    | Test Comment | true                 |
+      | User                  | From Status      | To Status        | Organization | Alert Type        | Action                | Reason                            | Comment      | Is Document Required |
+      | test_admin_wfa_all_01 | Ready            | 2nd Level Review | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass | Additional Investigation Required | Test Comment | false                |
+      | test_admin_wfa_all_01 | 2nd Level Review | RFI Raised       | B2BC         | SANCTIONS AND PEP | RFI Raised Mass       | Information Required              | Test Comment | true                 |
 
     @Visa_KnownIssue @VSAML-1382
     Examples:
-      | User                  | From Status             | To Status               | Organization | Alert Type        | Action                       | Reason                                  | Comment      | Is Document Required |
-      | test_admin_wfa_all_01 | RFI Raised              | Enhanced Due Dilligence | B2BC         | SANCTIONS AND PEP | Enhanced Due Diligence Mass  | Match, Enhanced Due Dilligence needed   | Test Comment | true                 |
+      | User                  | From Status | To Status               | Organization | Alert Type        | Action                      | Reason                                | Comment      | Is Document Required |
+      | test_admin_wfa_all_01 | RFI Raised  | Enhanced Due Dilligence | B2BC         | SANCTIONS AND PEP | Enhanced Due Diligence Mass | Match, Enhanced Due Dilligence needed | Test Comment | true                 |
 
     @Visa_KnownIssue @VSAML-1384
     Examples:
-      | User                  | From Status             | To Status               | Organization | Alert Type        | Action                       | Reason                                  | Comment      | Is Document Required |
-      | test_admin_wfa_all_01 | Enhanced Due Dilligence | Under Compliance Review | B2BC         | SANCTIONS AND PEP | Under Compliance Review Mass | Compliance Review needed                | Test Comment | false                |
+      | User                  | From Status             | To Status               | Organization | Alert Type        | Action                       | Reason                   | Comment      | Is Document Required |
+      | test_admin_wfa_all_01 | Enhanced Due Dilligence | Under Compliance Review | B2BC         | SANCTIONS AND PEP | Under Compliance Review Mass | Compliance Review needed | Test Comment | false                |
