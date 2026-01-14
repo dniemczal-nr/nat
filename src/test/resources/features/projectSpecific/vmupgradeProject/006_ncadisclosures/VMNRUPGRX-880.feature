@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.\tags="@VMNRUPGRX-880" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @VMNRUPGRX-880
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 Feature: [VMNRUPGRX-880]  Disclosures: Move Disclosure into Rejected - Overturned status
@@ -29,7 +29,7 @@ Feature: [VMNRUPGRX-880]  Disclosures: Move Disclosure into Rejected - Overturne
     And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
     And I click button with label: "Validate and Save"
     And I click on element with XPath: "//a[contains(@class,'node') and contains(text(),'Main Party') and contains(text(),'VALIDATE')]"
-    And I select value: "Overseas" from dropdown list with name: "PEPUKOROVERSEAS"
+    And I select value: "Overseas" from dropdown list with name: "LEAINTEREST_LOCATION"
     And I click button with label: "Validate and Save"
     And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
     And I click on element with XPath: "//a[normalize-space(text())='Reasons']"
@@ -143,7 +143,7 @@ Feature: [VMNRUPGRX-880]  Disclosures: Move Disclosure into Rejected - Overturne
     And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
     And I click button with label: "Validate and Save"
     And I click on element with XPath: "//a[contains(@class,'node') and contains(text(),'Main Party') and contains(text(),'VALIDATE')]"
-    And I select value: "Overseas" from dropdown list with name: "PEPUKOROVERSEAS"
+    And I select value: "Overseas" from dropdown list with name: "LEAINTEREST_LOCATION"
     And I click button with label: "Validate and Save"
     And I click on element with XPath: "//div[@id='outerSectionDISC_ReportingSource']//span[contains(@class,'minMaxButton')]"
     And I click on element with XPath: "//a[normalize-space(text())='Reporting Source']"

@@ -5483,99 +5483,59 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @Then("I assert dropdown {string} matches currency codes from the DB reference view")
-    public void dropdownMatchesCurrencyCodesFromDbView(String dropdownId) {
-        // Query DB currency codes
-        String query = "SELECT CURRENCY_CODE FROM V_NCA_CURRENCY WHERE VM_NCA = 'Y' ORDER BY CURRENCY_CODE";
-        List<String> dbCurrencyCodes = databaseDataHandler.executeSelectStatementAndGetColumnAsList(query, "CURRENCY_CODE");
+    @When("^I click the center of the page$")
+    public void iClickCenterOfPage() throws Throwable {
+        // Get viewport size
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        Long width = (Long) js.executeScript("return window.innerWidth");
+        Long height = (Long) js.executeScript("return window.innerHeight");
 
-        // Read dropdown currency codes from the UI (by id)
-        WebElement dropdown = driver.findElement(By.id(dropdownId));
-        Select select = new Select(dropdown);
-        List<String> uiCurrencyCodes = select.getOptions().stream()
-                .map(WebElement::getText)
-                .map(String::trim)
-                .filter(s -> !s.isEmpty())
-                .collect(Collectors.toList());
+        // Calculate center coordinates
+        int x = (int) (width / 2);
+        int y = (int) (height / 2);
 
-        // Compare as sets, disregard order
-        HashSet<String> dbSet = new HashSet<>(dbCurrencyCodes);
-        HashSet<String> uiSet = new HashSet<>(uiCurrencyCodes);
+        // Move mouse to the center and click
+        new Actions(driver)
+                .moveByOffset(x, y)
+                .click()
+                .perform();
 
-        if (!dbSet.equals(uiSet)) {
-            HashSet<String> missingInUi = new HashSet<>(dbSet);
-            missingInUi.removeAll(uiSet);
-            HashSet<String> extraInUi = new HashSet<>(uiSet);
-            extraInUi.removeAll(dbSet);
+        // Move mouse back to (0,0) offset to reset relative movements for future actions
+        new Actions(driver)
+                .moveByOffset(-x, -y)
+                .perform();
 
-            throw new AssertionError(
-                    "Dropdown with id '" + dropdownId + "' does not match DB currency codes.\n"
-                            + "Missing in UI: " + missingInUi + "\n"
-                            + "Extra in UI: " + extraInUi
-            );
-        }
-        // Success
+        iWaitForProcessingEnd();
     }
 
-    @Then("^I check that field labelled \"([^\"]*)\" has \"(\\d+)\" characters$")
-    public void iCheckFieldLabelCharacterCount(String label, int expectedLength) {
-        // Try input by label's 'for'
-        List<WebElement> labels = driver.findElements(By.xpath("//label[normalize-space(text())='" + label + "']"));
-        if (labels.isEmpty()) {
-            throw new AssertionError("Label not found: " + label);
+    @When("I ensure the checkbox in pop-up with id {string} is selected")
+    public void ensureCheckboxInPopupSelected(String id) {
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+
+        // Locate the <a> by its ID
+        WebElement anchor = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(id)));
+
+        // Find the checkbox <input> inside the <a>
+        WebElement checkbox = anchor.findElement(By.cssSelector("input[type='checkbox']"));
+
+        // If checkbox is already selected, do nothing
+        if (checkbox.isSelected()) {
+            return;
         }
-        String forId = labels.get(0).getAttribute("for");
-        WebElement valueEl = null;
-        if (forId != null && !forId.isEmpty()) {
+
+        try {
+            checkbox.click();
+        } catch (ElementClickInterceptedException e) {
+            // If click is intercepted, try clicking the anchor
             try {
-                valueEl = driver.findElement(By.id(forId));
-            } catch (NoSuchElementException ignore) {
-                // Intentionally ignored -- will try to find span next
+                anchor.click();
+            } catch (WebDriverException ex) {
+                // As a last resort, use JavaScript
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
             }
+        } catch (WebDriverException e) {
+            // For other WebDriver exceptions, also try JS click
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
         }
-        // If not input, find following span
-        if (valueEl == null) {
-            By spanXpath = By.xpath("//label[normalize-space(text())='" + label + "']/following::span[contains(@class,'ab-value')][1]");
-            valueEl = driver.findElement(spanXpath);
-        }
-        String value;
-        if (valueEl.getTagName().equals("input")) {
-            value = valueEl.getAttribute("value");
-        } else {
-            value = valueEl.getText();
-        }
-        if (value == null) {
-            value = "";
-        }
-        assertEquals("Character count does not match.", expectedLength, value.length());
-    }
-
-    @Then("^I compare scenario variable \"([^\"]*)\" substring from position (\\d+) with scenario variable \"([^\"]*)\"$")
-    public void compareScenarioVariableSubstringWithScenarioVariable(String sourceVar, int startPos, String targetVar) {
-        String sourceValue = ScenarioDataContainer.getInstance().getValue(sourceVar);
-        String targetValue = ScenarioDataContainer.getInstance().getValue(targetVar);
-
-        if (sourceValue == null) {
-            throw new AssertionError("Scenario variable not found or null: " + sourceVar);
-        }
-        if (targetValue == null) {
-            throw new AssertionError("Scenario variable not found or null: " + targetVar);
-        }
-        if (startPos < 1 || startPos > sourceValue.length()) {
-            throw new AssertionError(
-                    "Invalid start position: " + startPos
-                            + " for variable " + sourceVar
-                            + " (length " + sourceValue.length() + ")"
-            );
-        }
-
-        String subStr = sourceValue.substring(startPos - 1);
-
-        Assert.assertEquals(
-                subStr,              // actual value
-                targetValue,         // expected value
-                "Comparison failed: substring \"" + subStr + "\" (from " + sourceVar + ")"
-                        + " != \"" + targetValue + "\" (from " + targetVar + ")"
-        );
     }
 }

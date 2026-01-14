@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-895" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @VMNRUPGRX-895
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 Feature: [VMNRUPGRX-895] - 2 New NCA Disclosure ->2.2.5 Edit Main Party Details(Legal Entity)

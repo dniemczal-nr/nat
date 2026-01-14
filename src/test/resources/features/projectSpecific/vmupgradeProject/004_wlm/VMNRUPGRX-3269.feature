@@ -14,7 +14,7 @@ Feature: [VMNRUPGRX-3269] - WLM Full Customer List vs. Delta Watchlist Screening
   Scenario Outline: Check if WLM Full Customer List vs. Delta Watchlist Screening works correctly for specified user
     When I increment endofday by one
     And I read and store date from endofday file from BATCH server
-    Given I create a customer with "BEAST_TZ_" from template, edit it with "" and put it into the file
+    Given I create a customer with "NAT_MK_" from template, edit it with "" and put it into the file
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"

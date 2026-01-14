@@ -19,7 +19,7 @@ Feature: [VMNRUPGRX-3745] - Verify that newly added alert types can be excluded 
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is selected
     And I click button with label: "Submit"
     When I click element by id: "VMIETWLM_buttonSectionVMIETWLM_AlertType_Add_button1"
-    And I enter value: "Automation test tz" to text field with Id: "VMIETWLM_AlertType_Add__VMIETWLM_AlertType_Code"
+    And I generate random value with prefix: "Automation test tz" and enter it to the field with id: "VMIETWLM_AlertType_Add__VMIETWLM_AlertType_Code" and store as variable: "alertType"
     And I enter value: "Automation test tz" to text field with Id: "VMIETWLM_AlertType_Add__VMIETWLM_AlertType_Description"
     And I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Add__VMIETWLM_AlertType_IsActive" is deselected
     And I click button with label: "Submit"
@@ -34,7 +34,7 @@ Feature: [VMNRUPGRX-3745] - Verify that newly added alert types can be excluded 
     And I insert file "CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
     And I delete the file "CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt" from "./"
-    Then I wait until WLM Full signal for endofday is marked deleted within "900" seconds
+    Then I wait until WLM Full signal for endofday is marked deleted
     And The remembered customer is present in Customers table
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
@@ -43,8 +43,8 @@ Feature: [VMNRUPGRX-3745] - Verify that newly added alert types can be excluded 
     And I click on element with XPath: "//table[@id='VMEIM_ListCustomersMatching_interactiveListTable']//td[contains(@class, 'CUSTOMER_NAME')]/a"
     And I click on element with XPath: "//table[@id='VMEIM_CustomerAlertsList_interactiveListTable']//td[contains(@class, 'ALERT_IDENTIFIER')]/a"
     Then I ensure to see value greater than 0 in column: "IET Score" in row: "1" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
+    
 
     Examples:
       | user                |
       | test_lpe_risksysmgr |
-      #| test_lpe_fraudtech  |

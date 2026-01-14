@@ -1,7 +1,7 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-970 -Dheadless=false
 
 @VMNRUPGRX-970
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 Feature: [VMNRUPGRX-970] - Disclosure 9 Disclosures in Customer Details screen
@@ -13,7 +13,7 @@ Feature: [VMNRUPGRX-970] - Disclosure 9 Disclosures in Customer Details screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for customer with Customer ID: "NOHVM_AML_20160301_CUST_001_REF" on Customers Page
+    And I am searching for customer with Customer ID: "%NOHVM_AML_20160301_CUST_001_REF%" on Customers Page
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Disclosures"
     Then I assert that I can see any element with text "Disclosure ID"

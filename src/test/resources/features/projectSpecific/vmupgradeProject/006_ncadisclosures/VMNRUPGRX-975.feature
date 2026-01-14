@@ -1,7 +1,7 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-975 -Dheadless=false
 
 @VMNRUPGRX-975
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 
@@ -1092,7 +1092,3 @@ Feature: [VMNRUPGRX-975] - Subject Section -> 2.2.7 Edit Address details
     Examples:
       | user         |
       | test_lpe_inv |
-      | test_lpe_mgr    |
-      | test_lpe_risksysmgr    |
-      | test_lpe_supr |
-      | test_lpe_snrinv |

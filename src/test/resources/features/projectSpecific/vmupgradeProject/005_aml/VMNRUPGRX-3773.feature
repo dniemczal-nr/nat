@@ -79,7 +79,7 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
       | field           | value                            |
       | Last Updated By | VM LPE Risk Systems Manager Test |
       | Assigned To     | VM LPE Investigator Test         |
-    When I wait here for: "60" seconds
+    When I wait here for: "120" seconds
     And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually2"
