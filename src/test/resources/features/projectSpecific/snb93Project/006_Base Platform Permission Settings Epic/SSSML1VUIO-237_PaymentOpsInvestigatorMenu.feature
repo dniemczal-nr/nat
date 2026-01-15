@@ -111,5 +111,6 @@ Feature: SSSMP1VUIO-237-Payment Operation Investigator Menu permissions
       | Compliance Simulation               | False | False |
 
     Examples:
-      | users                     |
-      | payment_ops_investigator |
+      | users                      |
+      | payment_ops_investigator   |
+      | outgoing_coll_investigator |

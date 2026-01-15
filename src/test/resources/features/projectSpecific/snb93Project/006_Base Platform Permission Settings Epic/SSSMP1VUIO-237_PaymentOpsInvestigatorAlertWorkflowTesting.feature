@@ -365,9 +365,10 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
 
 
     Examples:
-      | alerts | users                    |  Domain             | GroupName                             | DataSource  |
-      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
-      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
-      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SARIE       |
-      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | MoneyGram   |
+      | alerts | users                      |  Domain             | GroupName                             | DataSource  |
+      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
+      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
+      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SARIE       |
+      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | MoneyGram   |
+      | W%     | outgoing_coll_investigator |  Outgoing Coll      | Outgoing Coll Investigator Group      | BankTrade   |
     #  | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | QuickPay    |

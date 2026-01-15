@@ -45,3 +45,4 @@ Feature:  OOTB - Notes and Files - Add Note
       | ssu_investigator         | SSU                |
       | ssu_supervisor           | SSU                |
       #| legal_supervisor         | Legal              |
+      | outgoing_coll_investigator| Outgoing Coll      |
