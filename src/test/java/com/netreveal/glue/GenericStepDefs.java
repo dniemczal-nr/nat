@@ -908,6 +908,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click on tab with text: \"([^\"]*)\"$")
+    public void iClickOnTabWithText(String label) throws Throwable {
+        String xpath = String.format("//a[(normalize-space(text())='%s') and (@data-toggle='tab' or ancestor::ul[contains(@class,'tabs')])]", label);
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+        iWaitForProcessingEnd();
+    }
+
     @When("^I click on checkbox with name: \"([^\"]*)\"$")
     public void iClickOnCheckBoxWithName(String name) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_CHECKBOX"), name);
@@ -1977,6 +1985,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I see following values in Subject Details on Alert Details screen$")
+    public void iSeeFollowingValuesInSubjectDetailsOnAlertDetailsScreen(List<Map<String, String>> valueList) throws Throwable {
+        WebElement section = driver.findElement(By.id("SNB_WLM_SubjectAlertDetails_Section"));
+        for (Map<String, String> row : valueList) {
+            String fieldName = row.get("FIELD_NAME");
+            String expectedValue = row.get("VALUE");
+            List<WebElement> inputs = section.findElements(By.xpath(".//input[@name='" + fieldName + "']"));
+            if (inputs.isEmpty()) {
+                throw new AssertionError("Field '" + fieldName + "' not found in section!");
+            }
+            String actualValue = inputs.get(0).getAttribute("value");
+            if (!expectedValue.equals(actualValue)) {
+                throw new AssertionError(
+                        "Expected value '" + expectedValue + "' for field '" + fieldName + "', but found '" + actualValue + "'.");
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
     @Then("^I see following values in fields in popup section with name: \"([^\"]*)\"$")
     public void iSeeValuesInFieldsInPopupSectionWithName(String sectionName, List<Map<String, String>> valueList) throws Throwable {
         // Wait for popup(s) to be present and visible if necessary
@@ -2910,6 +2937,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement cell = row.findElement(By.xpath("./td[" + (columnIndex + 1) + "]"));
         WebElement popupIcon = cell.findElement(By.xpath(".//a[img[contains(@class,'ab-image') and @alt='" + columnName + "']]"));
         popupIcon.click();
+    }
+
+    @Then("I see customer information: \"([^\"]*)\" in Associated Information section$")
+    public void iSeeCustomerInformationInAssociatedInformationSection(String value) {
+        WebElement section = driver.findElement(By.id("sectionContent-section3531"));
+        assertTrue(section.getText().contains(value));
     }
 
 }
