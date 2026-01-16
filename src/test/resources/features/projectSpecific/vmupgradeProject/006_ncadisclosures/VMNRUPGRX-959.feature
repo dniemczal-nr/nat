@@ -15,9 +15,9 @@ Feature: [VMNRUPGRX-959] AML Suspicious Activity Investigations->12.7. Viewing A
     And I open menu item: "Group Work->All Cases"
     And I enter value: "01/01/2016" to text field with Id: "VMEIM_SearchCase__VMEIM_SearchCreatedDate__FROM"
     And I click element by id: "Search"
-    And I click element by id: "checkedRow4041_listRow0"
+    #And I click element by id: "checkedRow4041_listRow0"
     And I click on element with XPath: "//a[normalize-space(text())='New Case']"
-    And I assert that I can see any element with the following texts
+   And I assert that I can see any element with the following texts
       | Name            |
       | Alternative Identifier |
       | Description        |
@@ -30,32 +30,31 @@ Feature: [VMNRUPGRX-959] AML Suspicious Activity Investigations->12.7. Viewing A
       | Reporting segment |
       | Reporting location  |
       | Reporting Member of Staff |
-      | Q6 Code
+      | Q6 Code                   |
       | Case Reason   |
-
-
-
-
-
-
-    And I assert that field "DISC_SearchDiscSupplementaryRegion_1" is expanded
+      | RAG Status |
+      | Type of SAR |
+      | Glossary Code |
+      | KYC Refresh |
+      | Code C Applied |
+    And I assert that field "VMAML__CaseDetails_CaseManagement_RO_v32_SAR" is expanded
     And I assert that I can see any element with the following texts
-      | Disclosure Type    |
-      | Type / Sub Type    |
-      | Subject Name       |
-      | Subject Tax Number |
-      | SAR ID             |
-      | Created By         |
-      | Assigned To        |
-      | Glossary Code      |
-      | Disclosure Status  |
-      | Org Unit           |
-      | Subject ID         |
-      | Account ID         |
-      | Filed Between      |
-      | Last Updated By    |
-      | Last Updated By    |
-      | Defence Requested  |
+      | Assigned To    |
+      | Type / Sub Type |
+      | Assigned By     |
+      | QA Flag |
+      | No of Customers  |
+      | Linked to Minor Group |
+      | Created On   |
+      | Closed On    |
+      | QA Outcome  |
+      | No of Alerts |
+      | Next Task Due |
+      | Case Age      |
+      | Cancel |
+      | Change Case Type |
+      | Update Case Details |
+    #-------stop -> step 4
     When I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
     And I select value: "TACT" from dropdown list with name: "NCA_REPORT_TYPE"
     And I select value: "Approved" from dropdown list with name: "STATUS_ID"
