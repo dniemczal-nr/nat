@@ -5,14 +5,14 @@ import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import com.netreveal.support.genai.GenAiApiOperations;
 import io.cucumber.datatable.DataTable;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.*;
+import java.util.NoSuchElementException;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
@@ -80,9 +80,26 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
 
     protected Waits waits = new Waits();
     private Utils utils = new Utils();
+    private static final Logger logger = LogManager.getLogger();
 
     public static MainMenuPage initMainMenuPage() {
-        return new MainMenuPage().get();
+        int refreshAttempts = 0;
+        int maxRefresh = 3;
+        while (true) {
+            MainMenuPage page = new MainMenuPage();
+            try {
+                return page.get();
+            } catch (org.openqa.selenium.ScriptTimeoutException e) {
+                logger.warn("ScriptTimeoutException in MainMenuPage.get(). Refreshing page (attempt {} of {}).", refreshAttempts + 1, maxRefresh);
+                if (refreshAttempts < maxRefresh) {
+                    page.driver.navigate().refresh();
+                    refreshAttempts++;
+                } else {
+                    logger.error("ScriptTimeoutException after page refresh. Rethrowing.");
+                    throw e;
+                }
+            }
+        }
     }
 
     public void goToMainMenuSection() {
