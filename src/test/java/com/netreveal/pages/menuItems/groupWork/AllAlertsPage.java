@@ -4,10 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
 import com.util.DateUtil;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -472,7 +469,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void fillWlmViewSearchCriteria(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         expandSupplementaryAttributesLabel();
-        expandAssignmentAttributesLabel();
+        //expandAssignmentAttributesLabel();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -499,6 +496,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "Type/Sub-Type":
                         waits.waitForElementVisibility(typeSubTypeDropDown);
                         utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
+                        break;
+                    case "Organization Unit":
+                        waits.waitForElementVisibility(organizationUnitDropDown);
+                        utils.chooseValueFromSelectDropdown(organizationUnitDropDown, value);
                         break;
                     case "Assignment Status":
                         System.out.println("NOT IMPLEMENTED - do it if needed");
@@ -1414,6 +1415,88 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public String getTextFromWarningForTask() {
         return warningForEmptyTask.getText();
+    }
+
+    public void verifyAvailableDomain(String type) {
+        waits.waitForElementVisibility(By.xpath("//table[@id='EIM_AlertsSearchResults_interactiveListTable']//td[contains(@class,'DOMAIN_CODE')]"));
+        List<WebElement> domainCells = driver.findElements(
+                By.xpath("//table[@id='EIM_AlertsSearchResults_interactiveListTable']//td[contains(@class,'DOMAIN_CODE')]")
+        );
+        for (WebElement cell : domainCells) {
+            String value = cell.getText().trim();
+            switch (type) {
+                case "AML":
+                    if (!(value.equals("AML") || value.equals("AML - Suspicious Activity") || value.equals("AML - Suspicious Activity B2BC")
+                            || value.equals("AML - Suspicious Activity VPL") || value.equals("AML - Suspicious Activity CC"))) {
+                        throw new AssertionError("Unexpected DOMAIN_CODE: " + value);
+                    }
+                    break;
+                case "CDD":
+                    if (!(value.startsWith("CDD") || value.startsWith("CDD - Customer Acceptance")
+                            || value.startsWith("CDD - ODD") || value.startsWith("CDD - Customer Acceptance B2BC") || value.startsWith("CDD - Customer Acceptance VPL")
+                            || value.startsWith("CDD - Customer Acceptance CC"))) {
+                        throw new AssertionError("Unexpected DOMAIN_CODE: " + value);
+                    }
+                    break;
+                case "WLM":
+                    if (!(value.startsWith("WLM") || value.startsWith("Sanctions & PEP") || value.startsWith("WLM - Sanctions)) & PEP B2BC")
+                            || value.startsWith("Transaction Filterin"))) {
+                        throw new AssertionError("Unexpected DOMAIN_CODE: " + value);
+                    }
+                    break;
+                case "Fraud":
+                    if (!(value.startsWith("Fraud") || value.startsWith("Fraud - Payment") || value.startsWith("Fraud - Payment B2BC")
+                            || value.startsWith("Fraud - Payment VPL") || value.startsWith("Fraud - Payment CC"))) {
+                        throw new AssertionError("Unexpected DOMAIN_CODE: " + value);
+                    }
+                    break;
+                default:
+                    if (!value.equals(type)) {
+                        throw new AssertionError("Unexpected DOMAIN_CODE: " + value);
+                    }
+            }
+        }
+    }
+
+    public void verifyAvailableOrgUnit(String type) {
+        waits.waitForElementVisibility(By.xpath("//table[@id='EIM_AlertsSearchResults_interactiveListTable']//td[contains(@class,' ORGUNIT')]"));
+        List<WebElement> orgUnitCells = driver.findElements(
+                By.xpath("//table[@id='EIM_AlertsSearchResults_interactiveListTable']//td[contains(@class,'DOMAIN_CODE')]")
+        );
+        for (WebElement cell : orgUnitCells) {
+            String value = cell.getText().trim();
+            switch (type) {
+                case "B2BC":
+                    if (!(value.equals("B2BC"))) {
+                        throw new AssertionError("Unexpected OrgUnit: " + value);
+                    }
+                    break;
+                case "CC":
+                    if (!(value.startsWith("CC"))) {
+                        throw new AssertionError("Unexpected OrgUnit: " + value);
+                    }
+                    break;
+                case "Group":
+                    if (!(value.startsWith("CC"))) {
+                        throw new AssertionError("Unexpected OrgUnit: " + value);
+                    }
+                    break;
+                case "Shared":
+                    if (!(value.startsWith("Shared"))) {
+                        throw new AssertionError("Unexpected OrgUnit: " + value);
+                    }
+                    break;
+                case "VPL":
+                    if (!(value.startsWith("VPL"))) {
+                        throw new AssertionError("Unexpected OrgUnit: " + value);
+                    }
+                    break;
+                default:
+                    if (!value.equals(type)) {
+                        throw new AssertionError("Unexpected OrgUnit: " + value);
+                    }
+            }
+        }
     }
 
 }
