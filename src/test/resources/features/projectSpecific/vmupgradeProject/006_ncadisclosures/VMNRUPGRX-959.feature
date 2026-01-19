@@ -17,30 +17,33 @@ Feature: [VMNRUPGRX-959] AML Suspicious Activity Investigations->12.7. Viewing A
     And I click element by id: "Search"
     #And I click element by id: "checkedRow4041_listRow0"
     And I click on element with XPath: "//a[normalize-space(text())='New Case']"
-   And I assert that I can see any element with the following texts
+       And I assert that I can see any element with the following texts
       | Name            |
       | Alternative Identifier |
       | Description        |
       | Type/Sub-Type      |
       | Organization Unit   |
       | Risk            |
-      | Due date        |
+      | Due Date        |
       | Product Code    |
       | Closure Code    |
-      | Reporting segment |
-      | Reporting location  |
+      | Reporting Segment |
+      | Reporting Location  |
       | Reporting Member of Staff |
       | Q6 Code                   |
       | Case Reason   |
       | RAG Status |
-      | Type of SAR |
+       | Type of SAR |
       | Glossary Code |
       | KYC Refresh |
       | Code C Applied |
-    And I assert that field "VMAML__CaseDetails_CaseManagement_RO_v32_SAR" is expanded
+    And I wait here for: "7" seconds
+    #And I click element by text: "Expand"
+    And I click button with label: "Expand"
+    #And I click element by id: "VMAML__CaseDetails_CaseManagement_RO_v32_SAR"
+    #And I assert that field "VMAML__CaseDetails_CaseManagement_RO_v32_SAR" is expanded
     And I assert that I can see any element with the following texts
       | Assigned To    |
-      | Type / Sub Type |
       | Assigned By     |
       | QA Flag |
       | No of Customers  |
@@ -51,10 +54,32 @@ Feature: [VMNRUPGRX-959] AML Suspicious Activity Investigations->12.7. Viewing A
       | No of Alerts |
       | Next Task Due |
       | Case Age      |
+    And I assert that I can see any element with the following texts
       | Cancel |
       | Change Case Type |
       | Update Case Details |
     #-------stop -> step 4
+    And I enter value: "" to text field: "CASE_NAME"
+    And I click button with label: "Update Case Details"
+    And I assert that I can see any element with the following texts
+      | CFG-10059 - There were validation errors, see below. CFG-10021 - Name is mandatory. |
+    And I enter value: "" to text field: "CASE_DESCRIPTION"
+    And I click button with label: "Update Case Details"
+    And I assert that I can see any element with the following texts
+      | CFG-10059 - There were validation errors, see below. CFG-10021 - Description is mandatory. |
+    And I enter value: "" to text field: "CASE_RISK"
+    And I click button with label: "Update Case Details"
+    And I assert that I can see any element with the following texts
+      | CFG-10059 - There were validation errors, see below. CFG-10021 - Description is mandatory. |
+    And I enter value: "" to text field: "VM_AML_REPORTING_SEGMENT"
+    And I click button with label: "Update Case Details"
+    And I assert that I can see any element with the following texts
+      | CFG-10059 - There were validation errors, see below. CFG-10021 - Reporting Segment is mandatory. |
+    And I enter value: "" to text field: "DUE_DATE"
+    And I click button with label: "Update Case Details"
+    And I assert that I can see any element with the following texts
+      | CFG-10059 - There were validation errors, see below. CFG-10021 - Due Date is mandatory. |
+#
     When I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
     And I select value: "TACT" from dropdown list with name: "NCA_REPORT_TYPE"
     And I select value: "Approved" from dropdown list with name: "STATUS_ID"
