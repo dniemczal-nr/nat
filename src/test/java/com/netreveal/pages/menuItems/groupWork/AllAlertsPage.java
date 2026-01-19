@@ -213,7 +213,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
     private WebElement linkAlertToCurrentCaseButton;
 
-    @FindBy(xpath = "//textarea[contains(@id,'ReasonAndComment')]")
+    @FindBy(xpath = "//textarea[contains(@id,'Mandatory_Comment')]")
     private WebElement commentField;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
@@ -601,7 +601,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void clickColumnOnPlusMinusDropdown(String column) {
         String checkboxPath = "//span[text()='" + column + "']/preceding-sibling::input";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
-        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", columnCheckbox);
     }
 
@@ -1169,7 +1169,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void validateSpecificAlertIdStatus(String xPath) {
-        waits.waitForElementVisibility(By.xpath(xPath), 5);
+        waits.waitForElementVisibility(By.xpath(xPath), 10);
         WebElement alertStatus = driver.findElement(By.xpath(xPath));
     }
 
@@ -1341,7 +1341,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void clickSortAlertIdentifierColumn() {
         resetResultView();
         waits.waitForSeconds(30);
-        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", alertIdentifierSearchResultSortButton);
         waits.waitForElementToBeClickableAndClick(alertIdentifierSearchResultSortButton);
         waits.waitForProcessingToFinish(processingTable);
