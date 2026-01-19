@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 @BP @Positive_Scenario @JIRA-VSAML-506 @Visa_Regression
-Feature: Verify availability of custom Organization Units
+Feature: Verify availability of custom Domains
 
   Background:
     Given I open NetReveal Environment
