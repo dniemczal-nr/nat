@@ -35,13 +35,14 @@ Feature:  Permissions - 175 - Tasks - Delete Task
     Then I am logging out
 
     Examples:
-      | user                    |
-      | aml_investigator        |
-      | aml_supervisor          |
-      | payment_ops_investigator|
-      | payment_ops_supervisor  |
-      | compliance_investigator |
-      | compliance_supervisor   |
-      | ssu_investigator        |
-      | ssu_supervisor          |
-      | legal_supervisor        |
+      | user                      |
+      | aml_investigator          |
+      | aml_supervisor            |
+      | payment_ops_investigator  |
+      | payment_ops_supervisor    |
+      | compliance_investigator   |
+      | compliance_supervisor     |
+      | ssu_investigator          |
+      | ssu_supervisor            |
+      | legal_supervisor          |
+      | outgoing_coll_investigator|
