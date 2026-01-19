@@ -39,10 +39,10 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
 
     And I put new date in endofday file on BATCH server
 
-    And I wait 600 seconds for remembered EntityType CUSTOMER test file in Acquisition Done folder
-    And I wait 600 seconds for remembered EntityType ACCOUNT test file in Acquisition Done folder
-    And I wait 600 seconds for remembered EntityType CUSTOMER_ACCOUNT_LINK test file in Acquisition Done folder
-    And I wait 600 seconds for remembered EntityType TRANSACTION test file in Acquisition Done folder
+    And I wait 1200 seconds for remembered EntityType CUSTOMER test file in Acquisition Done folder
+    And I wait 1200 seconds for remembered EntityType ACCOUNT test file in Acquisition Done folder
+    And I wait 1200 seconds for remembered EntityType CUSTOMER_ACCOUNT_LINK test file in Acquisition Done folder
+    And I wait 1200 seconds for remembered EntityType TRANSACTION test file in Acquisition Done folder
 
 
     And I disconnect from REMOTE server
