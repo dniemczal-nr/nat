@@ -79,8 +79,9 @@ Feature: SSSMP1VUIO-237-Payment Operation Investigator Menu permissions
 
 
     Examples:
-      | users                    |
-      | payment_ops_investigator |
+      | users                      |
+      | payment_ops_investigator   |
+      | outgoing_coll_investigator |
 
   Scenario Outline: Verify if Payment Operations Investigator does not see restricted menu items
     When I log into NetReveal as "<users>"
