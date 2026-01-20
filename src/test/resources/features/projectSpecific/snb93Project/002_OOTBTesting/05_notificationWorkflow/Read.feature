@@ -31,13 +31,14 @@ Feature:  Permissions - 181 - Notifications - Read
     Then I am logging out
 
     Examples:
-      | user                     | actionUser                                  |  search                |
-      | aml_investigator         | SNB AML Investigator Test                   |  %AML%                 |
-      | aml_supervisor           | SNB AML Supervisor Test                     |  %AML%                 |
-      | payment_ops_investigator | SNB Payment Operations Investigator         |  %Payment%             |
-      | payment_ops_supervisor   | SNB Payment Operations Supervisor Test User |  %Payment%             |
-      | compliance_investigator  | SNB Compliance Investigator Test User       |  %Compliance%          |
-      | compliance_supervisor    | SNB Compliance Supervisor Test User         |  %Compliance%          |
-      | ssu_investigator         | SSU Investigator Testing                    |  %SSU%                 |
-      | ssu_supervisor           | SSU Supervisor Test User                    |  %SSU%                 |
-      | legal_supervisor         | SNB Legal Supervisor Test                   |  %Legal%               |
+      | user                      | actionUser                                  |  search                |
+      | aml_investigator          | SNB AML Investigator Test                   |  %AML%                 |
+      | aml_supervisor            | SNB AML Supervisor Test                     |  %AML%                 |
+      | payment_ops_investigator  | SNB Payment Operations Investigator         |  %Payment%             |
+      | payment_ops_supervisor    | SNB Payment Operations Supervisor Test User |  %Payment%             |
+      | compliance_investigator   | SNB Compliance Investigator Test User       |  %Compliance%          |
+      | compliance_supervisor     | SNB Compliance Supervisor Test User         |  %Compliance%          |
+      | ssu_investigator          | SSU Investigator Testing                    |  %SSU%                 |
+      | ssu_supervisor            | SSU Supervisor Test User                    |  %SSU%                 |
+      | legal_supervisor          | SNB Legal Supervisor Test                   |  %Legal%               |
+      | outgoing_coll_investigator| Outgoing Coll Investigator Test User        |  %Outgoing%            |
