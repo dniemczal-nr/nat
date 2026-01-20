@@ -36,7 +36,7 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
     And I hove over Key Actions button
@@ -79,12 +79,12 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "No Response"
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
     And I hove over Key Actions button
@@ -114,7 +114,7 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I wait here for: "5" seconds
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Release Requested"
     And I hove over Key Actions button
@@ -157,12 +157,12 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "No Response"
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Release Requested"
     And I hove over Key Actions button
@@ -171,13 +171,13 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
 
     Examples:
-      | alerts | users                    | GroupName                             | Domain             | DataSource  |
-      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SarieMX     |
-      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SWIFT       |
-      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SARIE       |
-      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | MoneyGram   |
+      | alerts | users                      | GroupName                             | Domain             | DataSource  |
+      | W%     | payment_ops_investigator   | Payment Operations Investigator Group | Payment Operations | SarieMX     |
+      | W%     | payment_ops_investigator   | Payment Operations Investigator Group | Payment Operations | SWIFT       |
+      | W%     | payment_ops_investigator   | Payment Operations Investigator Group | Payment Operations | SARIE       |
+      | W%     | payment_ops_investigator   | Payment Operations Investigator Group | Payment Operations | MoneyGram   |
+      | W%     | outgoing_coll_investigator | Outgoing Coll Investigator Group      | Outgoing Coll      | BankTrade   |
     #  | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | QuickPay    |
-
   Scenario Outline: Verify if Payment Operations Investigator can perform Request Information from Under Investigation and No Response, and No response from Information Received.
     When I log into NetReveal as "<users>"
     #Request Information from Under Investigation
@@ -275,12 +275,13 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
 
     Examples:
-      | alerts | users                    |  Domain             | GroupName                             | DataSource  |
-      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
-      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
-      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | SARIE       |
-      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | MoneyGram   |
-    #  | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | QuickPay    |
+      | alerts | users                      |  Domain             | GroupName                             | DataSource  |
+      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
+      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
+      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SARIE       |
+      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | MoneyGram   |
+      | W%     | outgoing_coll_investigator |  Outgoing Coll      | Outgoing Coll Investigator Group      | BankTrade   |
+      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | QuickPay    |
 
 
   Scenario Outline: Verify if Payment Operations Investigator can perform Request Escalation from Under Investigation and No Response.
@@ -309,7 +310,7 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Escalation Requested"
     And I hove over Key Actions button
@@ -356,7 +357,7 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Escalation Requested"
     And I hove over Key Actions button
