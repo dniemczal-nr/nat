@@ -5538,4 +5538,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
         }
     }
+
+    @Then("^I compare scenario variable \"([^\"]*)\" is different from scenario variable \"([^\"]*)\"$")
+    public void compareScenarioVariableIsDifferentFromScenarioVariable(String var1, String var2) {
+        Object val1 = scenarioDataContainer.getValue(var1);
+        Object val2 = scenarioDataContainer.getValue(var2);
+        if (val1 == null || val2 == null) {
+            throw new AssertionError("One of the variables is null: " + var1 + "=" + val1 + ", " + var2 + "=" + val2);
+        }
+        System.out.println("Comparing scenario variables (should be different): " + var1 + "=" + val1 + ", " + var2 + "=" + val2);
+        assertThat(val1.toString()).isNotEqualTo(val2.toString());
+    }
 }
