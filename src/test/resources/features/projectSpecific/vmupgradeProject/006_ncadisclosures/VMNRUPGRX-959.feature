@@ -1,4 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-961 -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa29 -Dcucumber.filter.tags=@VMNRUPGRX-959 -Dheadless=false
 
 @VMNRUPGRX-959
 @ncadisclosures_regression
