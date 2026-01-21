@@ -118,8 +118,6 @@ public class StepDefs {
         if (isOrIsNotAvailable.startsWith("is not")) {
             assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
         } else {
-            Waits waits = new Waits();
-            waits.waitForSeconds("20");
             assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
         }
     }
