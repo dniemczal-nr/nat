@@ -40,3 +40,4 @@ Feature:  OOTB - Tasks - Create Task
       | ssu_supervisor            |
       | legal_supervisor          |
       | outgoing_coll_investigator|
+      | export_lc_investigator    |
