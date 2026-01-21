@@ -10,13 +10,14 @@ Feature: Verify the Organisation Units structure.
     And I am on Main Menu
     And I open menu item: "Administration->Authorisation->Organizational Units"
     And I click on link with text: "<Code>"
-    And I verify that the Edit Organization Unit has the following properties
+    Then I verify that the Edit Organization Unit has the following properties
       | <Name> | <Code> | <Description> | <IsChecked> |
-    Then I check for presence of the following Child OrgUnits on edit orgUnit screen
+    And I check for presence of the following Child OrgUnits on edit orgUnit screen
       | B2BC | B2BC   |
       | CC   | CC     |
       | SHA  | Shared |
-      | VPL  | VPL    |
+      | VPL  | VPL
+
     Examples:
       | Name  | Code | Description                                                   | IsChecked |
       | Group | GRO  | Highest Level of the Group of Banks (Parent for all children) | checked   |
@@ -26,13 +27,14 @@ Feature: Verify the Organisation Units structure.
     And I am on Main Menu
     And I open menu item: "Administration->Authorisation->Organizational Units"
     And I click on link with text: "<Code>"
-    And I verify that the Edit Organization Unit has the following properties
+    Then I verify that the Edit Organization Unit has the following properties
       | <Name> | <Code> | <Description> | <IsChecked> |
-    Then I check for presence of the following Parent OrgUnits on edit orgUnit screen
+    And I check for presence of the following Parent OrgUnits on edit orgUnit screen
       | B2BC | B2BC  |
       | CC   | CC    |
       | GRO  | Group |
       | VPL  | VPL   |
+
     Examples:
       | Name   | Code | Description                                                          | IsChecked |
       | Shared | SHA  | Shared organization - accessible to all orgs (child of all children) | checked   |
@@ -42,13 +44,14 @@ Feature: Verify the Organisation Units structure.
     And I am on Main Menu
     And I open menu item: "Administration->Authorisation->Organizational Units"
     And I click on link with text: "<Code>"
-    And I verify that the Edit Organization Unit has the following properties
+    Then I verify that the Edit Organization Unit has the following properties
       | <Name> | <Code> | <Description> | <IsChecked> |
-    Then I check for presence of the following Parent OrgUnits on edit orgUnit screen
+    And I check for presence of the following Parent OrgUnits on edit orgUnit screen
       | GRO | Group |
-    Then I check for presence of the following Child OrgUnits on edit orgUnit screen
+    And I check for presence of the following Child OrgUnits on edit orgUnit screen
       | SHA | Shared |
     Examples:
+
       | Name | Code | Description | IsChecked |
       | B2BC | B2BC |             | checked   |
 
@@ -57,13 +60,14 @@ Feature: Verify the Organisation Units structure.
     And I am on Main Menu
     And I open menu item: "Administration->Authorisation->Organizational Units"
     And I click on link with text: "<Code>"
-    And I verify that the Edit Organization Unit has the following properties
+    Then I verify that the Edit Organization Unit has the following properties
       | <Name> | <Code> | <Description> | <IsChecked> |
-    Then I check for presence of the following Parent OrgUnits on edit orgUnit screen
+    And I check for presence of the following Parent OrgUnits on edit orgUnit screen
       | GRO | Group |
-    Then I check for presence of the following Child OrgUnits on edit orgUnit screen
+    And I check for presence of the following Child OrgUnits on edit orgUnit screen
       | SHA | Shared |
     Examples:
+
       | Name | Code | Description | IsChecked |
       | VPL  | VPL  |             | checked   |
 
@@ -72,12 +76,13 @@ Feature: Verify the Organisation Units structure.
     And I am on Main Menu
     And I open menu item: "Administration->Authorisation->Organizational Units"
     And I click on link with text: "<Code>"
-    And I verify that the Edit Organization Unit has the following properties
+    Then I verify that the Edit Organization Unit has the following properties
       | <Name> | <Code> | <Description> | <IsChecked> |
-    Then I check for presence of the following Parent OrgUnits on edit orgUnit screen
+    And I check for presence of the following Parent OrgUnits on edit orgUnit screen
       | GRO | Group |
-    Then I check for presence of the following Child OrgUnits on edit orgUnit screen
+    And I check for presence of the following Child OrgUnits on edit orgUnit screen
       | SHA | Shared |
     Examples:
+
       | Name | Code | Description | IsChecked |
       | CC   | CC   |             | checked   |

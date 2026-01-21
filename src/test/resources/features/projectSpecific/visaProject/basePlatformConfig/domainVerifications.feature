@@ -1,4 +1,5 @@
 @BP @Positive_Scenario @JIRA-VSAML-506 @Visa_Regression
+
 Feature: Base platform - Domains configuration
 
   Background:
@@ -9,7 +10,7 @@ Feature: Base platform - Domains configuration
     And I am on Main Menu
     And I open menu item: "Administration->Authorisation->Domains"
     Then I open the expected "<Domain>"
-    Then I check for presence of the following domain with its parent on edit domain screen
+    And I check for presence of the following domain with its parent on edit domain screen
       | <ParentDomain> | <Domain> | <Code> |
 
     Examples:

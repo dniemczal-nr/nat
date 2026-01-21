@@ -23,8 +23,7 @@ public class EditOrgUnitPage extends CommonNetRevealPage<EditOrgUnitPage> {
     public static EditOrgUnitPage initEditOrgUnitPage() {
         return new EditOrgUnitPage().get();
     }
-
-
+    
     private String getSelectedDomainName() {
         return orgUnitNameTextField.getAttribute("value");
     }
