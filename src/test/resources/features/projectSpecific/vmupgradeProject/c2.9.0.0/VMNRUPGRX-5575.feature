@@ -4,7 +4,7 @@
 @2.9_regression
 @full_regression
 
-Feature: [VMNRUPGRX-5575][NU-2760]Discrepancy Between a Manual Alert and Manual Case Product Code Dropdown Value
+Feature: [VMNRUPGRX-5575][NU-2760] Discrepancy Between a Manual Alert and Manual Case Product Code Dropdown Value
 
   Background:
     Given I open NetReveal Environment
