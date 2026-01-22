@@ -35,14 +35,15 @@ Feature:  OOTB - Notes and Files - Add Note
     Then I am logging out
 
     Examples:
-      | user                     | Domain             |
-      | aml_investigator         | AML                |
-      | aml_supervisor           | AML                |
-      | payment_ops_investigator | Payment Operations |
-      | payment_ops_supervisor   | Payment Operations |
-      | compliance_investigator  | Compliance         |
-      | compliance_supervisor    | Compliance         |
-      | ssu_investigator         | SSU                |
-      | ssu_supervisor           | SSU                |
+      | user                       | Domain             |
+      | aml_investigator           | AML                |
+      | aml_supervisor             | AML                |
+      | payment_ops_investigator   | Payment Operations |
+      | payment_ops_supervisor     | Payment Operations |
+      | compliance_investigator    | Compliance         |
+      | compliance_supervisor      | Compliance         |
+      | ssu_investigator           | SSU                |
+      | ssu_supervisor             | SSU                |
       #| legal_supervisor         | Legal              |
-      | outgoing_coll_investigator| Outgoing Coll      |
+      | outgoing_coll_investigator | Outgoing Coll      |
+      | outgoing_coll_supervisor   | Outgoing Coll      |
