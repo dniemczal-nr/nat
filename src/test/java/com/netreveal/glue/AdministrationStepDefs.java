@@ -149,4 +149,22 @@ public class AdministrationStepDefs {
             assertThat(actualDomain).isEqualTo(expectedDomain);
         }
     }
+
+    @Then("I check for presence of the following Parent OrgUnits on edit orgUnit screen")
+    public void verifyParentOrgUnits(io.cucumber.datatable.DataTable dataTable) {
+        OrganisationalUnitsPage.initOrganisationalUnitsPage().verifyParentOrgUnitsTable(dataTable.asLists(String.class));
+    }
+
+    @Then("I check for presence of the following Child OrgUnits on edit orgUnit screen")
+    public void verifyChildOrgUnits(io.cucumber.datatable.DataTable dataTable) {
+        OrganisationalUnitsPage.initOrganisationalUnitsPage().verifyChildOrgUnitsTable(dataTable.asLists(String.class));
+    }
+
+    @Then("I verify that the Edit Organization Unit has the following properties")
+    public void verifyOrgUnitProperties(List<List<String>> orgUnitDefinition) {
+        Orgunit expectedOrgUnit = new Orgunit(orgUnitDefinition.get(0));
+        var editOrgUnitpage = EditOrgUnitPage.initEditOrgUnitPage();
+        Orgunit actualorgunit = editOrgUnitpage.getOrgUnitInformation();
+        assertThat(actualorgunit).isEqualTo(expectedOrgUnit);
+    }
 }

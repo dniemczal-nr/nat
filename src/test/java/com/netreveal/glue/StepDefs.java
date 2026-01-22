@@ -11,8 +11,10 @@ import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import com.netreveal.support.*;
+
 import java.util.*;
 import java.util.stream.*;
+
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
@@ -22,11 +24,11 @@ public class StepDefs {
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
-    private AdHocLookupPage  adHocLookupPage;
+    private AdHocLookupPage adHocLookupPage;
     private Utils utils = new Utils();
     private Waits waits = new Waits();
-    protected WebDriver driver ;
-    private  ScenarioDataContainer scenarioDataContainer;
+    protected WebDriver driver;
+    private ScenarioDataContainer scenarioDataContainer;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -194,9 +196,9 @@ public class StepDefs {
             for (int i = 0; i < Integer.parseInt(numberofalerts); i++) {
                 mainMenuPage.goToMainMenuSection();
                 commonNetRevealPage = mainMenuPage.goToPage("Watchlist Manager->Ad hoc Lookup");
-                adHocLookupPage.changeProcessingGroupTo("WLM Processing Group");
-                adHocLookupPage.changeDataSourceTo("Subject");
                 Map<String, String> fieldsValue = dataTable.asMap(String.class, String.class);
+                adHocLookupPage.changeProcessingGroupTo(fieldsValue.get("Processing Group"));
+                adHocLookupPage.changeDataSourceTo(fieldsValue.get("Data Source"));
                 adHocLookupPage.enterValuesToDataSourceFields(fieldsValue);
                 adHocLookupPage.selectStoreAlertOptionAndPerform("Yes");
                 adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
