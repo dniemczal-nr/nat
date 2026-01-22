@@ -79,12 +79,12 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
-    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
+    And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "No Response"
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
+    And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
     And I hove over Key Actions button
@@ -114,7 +114,7 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I wait here for: "5" seconds
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
+    And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Release Requested"
     And I hove over Key Actions button
@@ -157,12 +157,12 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
-    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
+    And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "No Response"
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
+    And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Release Requested"
     And I hove over Key Actions button
@@ -310,7 +310,7 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
+    And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Escalation Requested"
     And I hove over Key Actions button
@@ -357,7 +357,7 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in <GroupName> group on the Search EIM User Page
+    And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Escalation Requested"
     And I hove over Key Actions button
