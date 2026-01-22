@@ -16,7 +16,7 @@ Feature: Verify the Organisation Units structure.
       | B2BC | B2BC   |
       | CC   | CC     |
       | SHA  | Shared |
-      | VPL  | VPL
+      | VPL  | VPL    |
 
     Examples:
       | Name  | Code | Description                                                   | IsChecked |
@@ -50,8 +50,8 @@ Feature: Verify the Organisation Units structure.
       | GRO | Group |
     And I check for presence of the following Child OrgUnits on edit orgUnit screen
       | SHA | Shared |
+    
     Examples:
-
       | Name | Code | Description | IsChecked |
       | B2BC | B2BC |             | checked   |
 
@@ -66,8 +66,8 @@ Feature: Verify the Organisation Units structure.
       | GRO | Group |
     And I check for presence of the following Child OrgUnits on edit orgUnit screen
       | SHA | Shared |
-    Examples:
 
+    Examples:
       | Name | Code | Description | IsChecked |
       | VPL  | VPL  |             | checked   |
 
@@ -82,7 +82,7 @@ Feature: Verify the Organisation Units structure.
       | GRO | Group |
     And I check for presence of the following Child OrgUnits on edit orgUnit screen
       | SHA | Shared |
-    Examples:
 
+    Examples:
       | Name | Code | Description | IsChecked |
       | CC   | CC   |             | checked   |
