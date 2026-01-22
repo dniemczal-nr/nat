@@ -14,6 +14,9 @@ public class EditDomainPage extends CommonNetRevealPage<EditDomainPage> {
     @FindBy(id = "base_DomainEdit__base_DomainName")
     WebElement domainNameTextField;
 
+    @FindBy(id = "base_DomainEdit__base_DomainCode")
+    WebElement domainCodeTextField;
+
     public static EditDomainPage initEditDomainPage() {
         return new EditDomainPage().get();
     }
@@ -35,7 +38,11 @@ public class EditDomainPage extends CommonNetRevealPage<EditDomainPage> {
         return domainNameTextField.getAttribute("value");
     }
 
+    private String getSelectedDomainCode() {
+        return domainCodeTextField.getAttribute("value");
+    }
+
     public Domain getDomainInformation() {
-        return new Domain(getSelectedDomainParent(), getSelectedDomainName());
+        return new Domain(getSelectedDomainParent(), getSelectedDomainName(), getSelectedDomainCode());
     }
 }

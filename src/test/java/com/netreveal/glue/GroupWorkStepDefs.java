@@ -2902,4 +2902,15 @@ public class GroupWorkStepDefs {
             scenarioDataContainer.putValue("alertStatus", "RFI Raised");
         }
     }
+
+    @Then("I should see only alerts of type {string} domain on All Alerts Page")
+    public void iShouldSeeOnlyAlertsOfDomainType(String type) {
+        allAlertsPage.verifyAvailableDomain(type);
+    }
+
+    @Then("I should see only alerts of type {string} orgUnit on All Alerts Page")
+    public void iShouldSeeOnlyAlertsOforgUnitType(String type) {
+        allAlertsPage.verifyAvailableOrgUnit(type);
+    }
+
 }
