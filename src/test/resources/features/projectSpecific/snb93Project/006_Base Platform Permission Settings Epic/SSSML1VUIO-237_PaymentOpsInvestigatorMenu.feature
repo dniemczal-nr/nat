@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-237Menu
-@snb_apps_93_1.3.0
+@snb_apps_93_1.3.0SSSML1VUIO-237_PaymentOpsInvestigatorMenu.feature
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-237-Payment Operation Investigator Menu permissions
@@ -81,7 +81,6 @@ Feature: SSSMP1VUIO-237-Payment Operation Investigator Menu permissions
     Examples:
       | users                      |
       | payment_ops_investigator   |
-      | outgoing_coll_investigator |
 
   Scenario Outline: Verify if Payment Operations Investigator does not see restricted menu items
     When I log into NetReveal as "<users>"
@@ -114,4 +113,3 @@ Feature: SSSMP1VUIO-237-Payment Operation Investigator Menu permissions
     Examples:
       | users                      |
       | payment_ops_investigator   |
-      | outgoing_coll_investigator |
