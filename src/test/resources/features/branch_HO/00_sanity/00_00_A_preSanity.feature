@@ -24,7 +24,7 @@ Feature: 00 A WLM Import Internal lists
       | Bad_Guys_all_Intesasanpaolo.txt                       | Bad_Guys_all_IntesaSanpaolo@default                       |
       | Bad_Guys_custom_IntesaSanPaolo.txt                    | Bad_Guys_custom_IntesaSanPaolo@default                    |
       | Cuba non USD Intesasanpaolo.txt                       | Cuba non USD Intesasanpaolo@default                       |
-      | EEA Country.txt                                         | EEA Country@default                                         |
+      | EEA Country.txt                                       | EEA Country@default                                       |
       | EU_Frozen.txt                                         | EU_Frozen@default                                         |
       | ISF_BL_Intesa_Sanpaolo_Paris.txt                      | ISF_BL_Intesa_Sanpaolo_Paris@default                      |
       | ISO EUEMBARGO Countries.txt                           | ISO EUEMBARGO COUNTRIES@default                           |
@@ -62,6 +62,7 @@ Feature: 00 A WLM Import Internal lists
       | White List.txt                                        | White List@default                                        |
       | White List Madrid.txt                                 | White List Madrid@default                                 |
       | dowjones.txt                                          | DowJones_NR@default                                       |
+      | whitelist-bir.txt                                     | White_List_BIR@default                                    |
       # | NBU National Bank Ukraine.txt                         | NBU National Bank Ukraine@default                         |
       # | Stop descriptor Transnistria IntesaSanpolo.txt        | Stop descriptor Transnistria IntesaSanpaolo@default       |
 #      | DowJones TF MT.txt                                    |   White List@default                                                       |
