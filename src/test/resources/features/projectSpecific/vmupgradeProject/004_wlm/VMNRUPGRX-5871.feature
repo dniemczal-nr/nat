@@ -1,7 +1,7 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa29 -Dcucumber.filter.tags=@VMNRUPGRX-5871 -Dheadless=false
 
 @VMNRUPGRX-5871
-@cc_regression
+@wlm_regression
 @full_regression
 
 Feature: [VMNRUPGRX-5871] 'Add Note' button is greyed out in Notes Tab of WLM alert
