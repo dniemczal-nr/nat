@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-237 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1643 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
 @Background
 
@@ -174,11 +174,6 @@ Feature: SSSMP1VUIO-1643 - Inward LG Investigator Alert Workflow permissions
 
     Examples:
       | alerts | users                  | GroupName                    | Domain    | DataSource  |
-      #| W%     | inward_lg_investigator | Inward LG Investigator Group | Inward LG | SarieMX     |
-      #| W%     | inward_lg_investigator | Inward LG Investigator Group | Inward LG | SWIFT       |
-      #| W%     | inward_lg_investigator | Inward LG Investigator Group | Inward LG | SARIE       |
-      #| W%     | inward_lg_investigator | Inward LG Investigator Group | Inward LG | MoneyGram   |
-    #  | W%     | inward_lg_investigator | Inward LG Investigator Group | Inward LG | QuickPay    |
       | W%     | inward_lg_investigator | Inward LG Investigator Group | Inward LG | BankTrade   |
 
   Scenario Outline: Verify if Inward LG Investigator can perform Request Information from Under Investigation and No Response, and No response from Information Received.
@@ -279,11 +274,6 @@ Feature: SSSMP1VUIO-1643 - Inward LG Investigator Alert Workflow permissions
 
     Examples:
       | alerts | users                  |  Domain    | GroupName                    | DataSource  |
-      #| W%     | inward_lg_investigator |  Inward LG | Inward LG Investigator Group | SarieMX     |
-      #| W%     | inward_lg_investigator |  Inward LG | Inward LG Investigator Group | SWIFT       |
-      #| W%     | inward_lg_investigator |  Inward LG | Inward LG Investigator Group | SARIE       |
-      #| W%     | inward_lg_investigator |  Inward LG | Inward LG Investigator Group | MoneyGram   |
-    #  | W%     | inward_lg_investigator |  Inward LG | Inward LG Investigator Group | QuickPay    |
       | W%     | inward_lg_investigator |  Inward LG | Inward LG Investigator Group |  BankTrade   |
 
 
@@ -370,9 +360,4 @@ Feature: SSSMP1VUIO-1643 - Inward LG Investigator Alert Workflow permissions
 
     Examples:
       | alerts | users                  |  Domain    | GroupName                    | DataSource  |
-      #| W%     | inward_lg_investigator |  Inward LG | Inward LG Investigator Group | SarieMX     |
-      #| W%     | inward_lg_investigator |  Inward LG | Inward LG Investigator Group | SWIFT       |
-      #| W%     | inward_lg_investigator |  Inward LG | Inward LG Investigator Group | SARIE       |
-      #| W%     | inward_lg_investigator |  Inward LG | Inward LG Investigator Group | MoneyGram   |
-    #  | W%     | inward_lg_investigator |  Inward LG | Inward LG Investigator Group | QuickPay    |
       | W%     | inward_lg_investigator |  Inward LG | Inward LG Investigator Group |  BankTrade   |

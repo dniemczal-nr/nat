@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-237 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1645 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
 @Background
 
@@ -174,11 +174,6 @@ Feature: SSSMP1VUIO-1643 - Incoming Coll Investigator Alert Workflow permissions
 
     Examples:
       | alerts | users                  | GroupName                    | Domain    | DataSource  |
-      #| W%     | incoming_coll_investigator | Incoming Coll Investigator Group | Incoming Coll | SarieMX     |
-      #| W%     | incoming_coll_investigator | Incoming Coll Investigator Group | Incoming Coll | SWIFT       |
-      #| W%     | incoming_coll_investigator | Incoming Coll Investigator Group | Incoming Coll | SARIE       |
-      #| W%     | incoming_coll_investigator | Incoming Coll Investigator Group | Incoming Coll | MoneyGram   |
-    #  | W%     | incoming_coll_investigator | Incoming Coll Investigator Group | Incoming Coll | QuickPay    |
       | W%     | incoming_coll_investigator | Incoming Coll Investigator Group | Incoming Coll | BankTrade   |
 
   Scenario Outline: Verify if Incoming Coll Investigator can perform Request Information from Under Investigation and No Response, and No response from Information Received.
@@ -279,11 +274,6 @@ Feature: SSSMP1VUIO-1643 - Incoming Coll Investigator Alert Workflow permissions
 
     Examples:
       | alerts | users                  |  Domain    | GroupName                    | DataSource  |
-      #| W%     | incoming_coll_investigator |  Incoming Coll | Incoming Coll Investigator Group | SarieMX     |
-      #| W%     | incoming_coll_investigator |  Incoming Coll | Incoming Coll Investigator Group | SWIFT       |
-      #| W%     | incoming_coll_investigator |  Incoming Coll | Incoming Coll Investigator Group | SARIE       |
-      #| W%     | incoming_coll_investigator |  Incoming Coll | Incoming Coll Investigator Group | MoneyGram   |
-    #  | W%     | incoming_coll_investigator |  Incoming Coll | Incoming Coll Investigator Group | QuickPay    |
       | W%     | incoming_coll_investigator | Incoming Coll | Incoming Coll Investigator Group |  BankTrade   |
 
 
@@ -369,10 +359,5 @@ Feature: SSSMP1VUIO-1643 - Incoming Coll Investigator Alert Workflow permissions
 
 
     Examples:
-      | alerts | users                  |  Domain    | GroupName                    | DataSource  |
-      #| W%     | incoming_coll_investigator |  Incoming Coll | Incoming Coll Investigator Group | SarieMX     |
-      #| W%     | incoming_coll_investigator |  Incoming Coll | Incoming Coll Investigator Group | SWIFT       |
-      #| W%     | incoming_coll_investigator |  Incoming Coll | Incoming Coll Investigator Group | SARIE       |
-      #| W%     | incoming_coll_investigator |  Incoming Coll | Incoming Coll Investigator Group | MoneyGram   |
-    #  | W%     | incoming_coll_investigator |  Incoming Coll | Incoming Coll Investigator Group | QuickPay    |
-      | W%     | incoming_coll_investigator | Incoming Coll | Incoming Coll Investigator Group |  BankTrade   |
+      | alerts | users                      |  Domain       | GroupName                         | DataSource  |
+      | W%     | incoming_coll_investigator | Incoming Coll | Incoming Coll Investigator Group  |  BankTrade   |
