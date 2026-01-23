@@ -1,7 +1,7 @@
 <Body>
     <EimHdr>
         <CustomeValues>
-            <AssignedUnit>0306900871</AssignedUnit>
+            <AssignedUnit>0306900000</AssignedUnit>
             <CutOff>13/02/2026 12:20:13</CutOff>
         </CustomeValues>
         <MessageValues>
@@ -246,7 +246,7 @@
                                 </CtctDtls>
                             </Invcr>
                             <Invcee>
-                                <Nm>remittance_invoicee_name_msg1S_HO</Nm>
+                                <Nm>remittance_invoicee_name_msg1S</Nm>
                                 <CtctDtls>
                                     <Nm>remittance_invoicee_contact_details_name_abafgsuya</Nm>
                                 </CtctDtls>

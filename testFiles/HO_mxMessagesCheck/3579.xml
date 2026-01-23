@@ -57,7 +57,7 @@
                             </PstlAdr>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>instructing_reimbursement_agent_name_msg1S_HO</Nm>
+                            <Nm>instructing_reimbursement_agent_name_msg1S</Nm>
                             <PstlAdr>
                                 <AdrLine>instructing_reimb_branch_address_line_abafgsuya</AdrLine>
                             </PstlAdr>
@@ -107,7 +107,7 @@
                         <Id>
                             <IBAN>IR00000000000000000000</IBAN>
                         </Id>
-                        <Nm>3rd_reimbursement_agent_acc_name_msg1S_HO</Nm>
+                        <Nm>3rd_reimbursement_agent_acc_name_msg1S</Nm>
                     </ThrdRmbrsmntAgtAcct>
                 </SttlmInf>
                 <InstgAgt>

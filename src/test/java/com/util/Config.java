@@ -364,4 +364,16 @@ public class Config {
     public static String getMessageEnvelope() {
         return sMxMessageEnvelope;
     }
+
+    public static String getWlmHoInputIsoQueueName() {
+        return getProperty(sWlmHOInputIsoQueueName);
+    }
+    
+    public static String getWlmHoOutputOneIsoQueueName() {
+        return getProperty(sWlmHOOutputOneIsoQueueName);
+    }
+
+    public static String getWlmHoOutputTwoIsoQueueName() {
+        return getProperty(sWlmHOOutputTwoIsoQueueName);
+    }
 }

@@ -107,7 +107,7 @@
                         <Id>
                             <IBAN>IR00000000000000000000</IBAN>
                         </Id>
-                        <Nm>3rd_reimbursement_agent_acc_name_msg1S_HO</Nm>
+                        <Nm>3rd_reimbursement_agent_acc_name_msg1S</Nm>
                     </ThrdRmbrsmntAgtAcct>
                 </SttlmInf>
                 <InstgAgt>
@@ -425,7 +425,7 @@
                 </InstrForNxtAgt>
                 <UndrlygCstmrCdtTrf>
                     <UltmtDbtr>
-                        <Nm>under_ultimate_debtor_name_msg1S_HO</Nm>
+                        <Nm>under_ultimate_debtor_name_msg1S</Nm>
                         <PstlAdr>
                             <AdrLine>ultimate_debtor_address_line_abafgsuya</AdrLine>
                         </PstlAdr>

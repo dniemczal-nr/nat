@@ -42,7 +42,7 @@
                 <MsgRcpt>
                     <Nm>receiver_name_abafgsuya</Nm>
                     <CtctDtls>
-                        <Nm>receiver_contact_details_name_msg1S_HO</Nm>
+                        <Nm>receiver_contact_details_name_msg1S</Nm>
                     </CtctDtls>
                 </MsgRcpt>
             </GrpHdr>

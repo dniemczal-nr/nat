@@ -66,7 +66,7 @@
                     </Svcr>
                 </Acct>
                 <RltdAcct>
-                    <Nm>related_account_name_msg1S_HO</Nm>
+                    <Nm>related_account_name_msg1S</Nm>
                 </RltdAcct>
                 <Ntry>
                     <NtryRef>Entry Reference</NtryRef>

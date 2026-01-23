@@ -325,7 +325,7 @@
                             </RtrInf>
                             <SfkpgAcct>
                                 <Id>Text identification</Id>
-                                <Nm>safe_keeping_account_name_msg1S_HO</Nm>
+                                <Nm>safe_keeping_account_name_msg1S</Nm>
                             </SfkpgAcct>
                             <CardTx>
                                 <PrePdAcct>
