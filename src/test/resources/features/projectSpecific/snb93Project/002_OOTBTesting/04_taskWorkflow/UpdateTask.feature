@@ -35,14 +35,17 @@ Feature:  Permissions - 178 - Tasks - Update
     Then I am logging out
 
     Examples:
-      | user                      | actionUser                                   |
-      | aml_investigator          | SNB AML Investigator Test                    |
-      | aml_supervisor            | SNB AML Supervisor Test                      |
-      | payment_ops_investigator  | SNB Payment Operations Investigator Test     |
-      | payment_ops_supervisor    | SNB Payment Operations Supervisor Test User  |
-      | compliance_investigator   | SNB Compliance Investigator Test User        |
-      | compliance_supervisor     | SNB Compliance Supervisor Test User          |
-      | ssu_investigator          | SSU Investigator Testing                     |
-      | ssu_supervisor            | SSU Supervisor Test User                     |
-      | legal_supervisor          | SNB Legal Supervisor Test                    |
-      | outgoing_coll_investigator| Outgoing Coll Investigator Test User         |
+      | user                       | actionUser                                   |
+      | aml_investigator           | SNB AML Investigator Test                    |
+      | aml_supervisor             | SNB AML Supervisor Test                      |
+      | payment_ops_investigator   | SNB Payment Operations Investigator Test     |
+      | payment_ops_supervisor     | SNB Payment Operations Supervisor Test User  |
+      | compliance_investigator    | SNB Compliance Investigator Test User        |
+      | compliance_supervisor      | SNB Compliance Supervisor Test User          |
+      | ssu_investigator           | SSU Investigator Testing                     |
+      | ssu_supervisor             | SSU Supervisor Test User                     |
+      | legal_supervisor           | SNB Legal Supervisor Test                    |
+      | outgoing_coll_investigator | Outgoing Coll Investigator Test User         |
+      | outgoing_coll_supervisor   | Outgoing Coll Supervisor Test User           |
+      | inward_lg_investigator     | Inward LG Investigator                       |
+      | incoming_coll_investigator | Incoming Coll Investigator                   |
