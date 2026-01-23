@@ -57,3 +57,5 @@ Feature:  Permissions - 179 - Tasks - Delegate
       | legal_supervisor           |
       | outgoing_coll_investigator |
       | outgoing_coll_supervisor   |
+      | inward_lg_investigator     |
+      | incoming_coll_investigator |
