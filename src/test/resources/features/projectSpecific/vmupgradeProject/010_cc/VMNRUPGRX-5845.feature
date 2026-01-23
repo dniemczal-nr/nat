@@ -3,7 +3,6 @@
 @VMNRUPGRX-5845
 @cc_regression
 @full_regression
-  @zn_testing
 
 Feature: [VMNRUPGRX-5845] Incorrect categories spelling for AML Alerts
 
