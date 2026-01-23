@@ -1,7 +1,7 @@
 <Body>
     <EimHdr>
         <CustomeValues>
-            <AssignedUnit>0306900871</AssignedUnit>
+            <AssignedUnit>0306900000</AssignedUnit>
             <CutOff>13/02/2026 12:20:13</CutOff>
         </CustomeValues>
         <MessageValues>
@@ -100,7 +100,7 @@
                     <Id>
                         <IBAN>IR00000000000000000000</IBAN>
                     </Id>
-                    <Nm>identification_name_msg1S_HO</Nm>
+                    <Nm>identification_name_msg1S</Nm>
                 </ChrgsAcct>
                 <ChrgsAcctAgt>
                     <FinInstnId>

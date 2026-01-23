@@ -254,7 +254,7 @@
                                 <RmtLctnDtls>
                                     <Mtd>POST</Mtd>
                                     <PstlAdr>
-                                        <Nm>related_remittance_information_address_name_msg1S_HO</Nm>
+                                        <Nm>related_remittance_information_address_name_msg1S</Nm>
                                         <Adr>
                                             <AdrLine>Address random street</AdrLine>
                                         </Adr>

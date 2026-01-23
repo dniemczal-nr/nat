@@ -1,7 +1,7 @@
 <Body>
     <EimHdr>
         <CustomeValues>
-            <AssignedUnit>0306900871</AssignedUnit>
+            <AssignedUnit>0306900000</AssignedUnit>
             <CutOff>13/02/2026 12:20:13</CutOff>
         </CustomeValues>
         <MessageValues>
@@ -44,7 +44,7 @@
                         <Nm>charge_requestor_name_abafgsuya</Nm>
                     </FinInstnId>
                     <BrnchId>
-                        <Nm>charge_requestor_name_msg1P_HO</Nm>
+                        <Nm>charge_requestor_name_msg1P</Nm>
                     </BrnchId>
                 </ChrgsRqstr>
                 <ChrgsAcct>
@@ -69,7 +69,7 @@
                             <Nm>charge_requestor_name_abafgsuya</Nm>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>charge_requestor_name_msg1P_HO</Nm>
+                            <Nm>charge_requestor_name_msg1P</Nm>
                         </BrnchId>
                     </ChrgsRqstr>
                     <UndrlygTx>

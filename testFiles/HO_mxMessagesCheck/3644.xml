@@ -302,7 +302,7 @@
                                         <GrnshmtAdmstr>
                                             <Nm>remittance_garnish_adm_name_abafgsuya</Nm>
                                             <CtctDtls>
-                                                <Nm>remittance_garnish_adm_contact_details_name_msg1S_HO</Nm>
+                                                <Nm>remittance_garnish_adm_contact_details_name_msg1S</Nm>
                                             </CtctDtls>
                                         </GrnshmtAdmstr>
                                     </GrnshmtRmt>

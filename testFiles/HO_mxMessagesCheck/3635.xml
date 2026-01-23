@@ -329,7 +329,7 @@
                             </SfkpgAcct>
                             <CardTx>
                                 <PrePdAcct>
-                                    <Nm>prepaid_account_name_msg1S_HO</Nm>
+                                    <Nm>prepaid_account_name_msg1S</Nm>
                                 </PrePdAcct>
                             </CardTx>
                         </TxDtls>

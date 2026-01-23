@@ -1,7 +1,7 @@
 <Body>
     <EimHdr>
         <CustomeValues>
-            <AssignedUnit>0306900871</AssignedUnit>
+            <AssignedUnit>0306900000</AssignedUnit>
             <CutOff>13/02/2026 12:20:13</CutOff>
         </CustomeValues>
         <MessageValues>
@@ -122,7 +122,7 @@
                     </Amt>
                     <ChqInstr>
                         <ChqFr>
-                            <Nm>chequeinstruction_name_msg1P_HO</Nm>
+                            <Nm>chequeinstruction_name_msg1P</Nm>
                             <Adr>
                                 <Ctry>IR</Ctry>
                             </Adr>

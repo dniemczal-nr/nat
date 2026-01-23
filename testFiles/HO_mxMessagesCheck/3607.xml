@@ -107,7 +107,7 @@
                         <Id>
                             <IBAN>IR00000000000000000000</IBAN>
                         </Id>
-                        <Nm>3rd_reimbursement_agent_acc_name_msg1S_HO</Nm>
+                        <Nm>3rd_reimbursement_agent_acc_name_msg1S</Nm>
                     </ThrdRmbrsmntAgtAcct>
                 </SttlmInf>
                 <InstgAgt>
@@ -716,7 +716,7 @@
                                         <AdrLine>garnishee_address_line_abafgsuya</AdrLine>
                                     </PstlAdr>
                                     <CtctDtls>
-                                        <Nm>under_remittance_garnishee_contact_details_name_msg1S_HO</Nm>
+                                        <Nm>under_remittance_garnishee_contact_details_name_msg1S</Nm>
                                     </CtctDtls>
                                 </Grnshee>
                                 <GrnshmtAdmstr>

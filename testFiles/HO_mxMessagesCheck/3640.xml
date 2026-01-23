@@ -40,7 +40,7 @@
                 <MsgId>Coffee.ID</MsgId>
                 <CreDtTm>2023-07-07T09:47:05.842+08:00</CreDtTm>
                 <MsgRcpt>
-                    <Nm>receiver_name_msg1S_HO</Nm>
+                    <Nm>receiver_name_msg1S</Nm>
                     <CtctDtls>
                         <Nm>receiver_contact_details_name_abafgsuya</Nm>
                     </CtctDtls>

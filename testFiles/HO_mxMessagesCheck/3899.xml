@@ -1,7 +1,7 @@
 <Body>
     <EimHdr>
         <CustomeValues>
-            <AssignedUnit>0306900871</AssignedUnit>
+            <AssignedUnit>0306900000</AssignedUnit>
             <CutOff>13/02/2026 12:20:13</CutOff>
         </CustomeValues>
         <MessageValues>
@@ -71,7 +71,7 @@
                     <Nm>drawer_agent_acc_name_abafgsuya</Nm>
                 </DrwrAgtAcct>
                 <Pyee>
-                    <Nm>payee_name_msg1P_HO</Nm>
+                    <Nm>payee_name_msg1P</Nm>
                     <Id>
                         <OrgId>
                             <AnyBIC>HBUKGB4106W</AnyBIC>

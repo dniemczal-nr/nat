@@ -1,7 +1,7 @@
 <Body>
     <EimHdr>
         <CustomeValues>
-            <AssignedUnit>0306900871</AssignedUnit>
+            <AssignedUnit>0306900000</AssignedUnit>
             <CutOff>13/02/2026 12:20:13</CutOff>
         </CustomeValues>
         <MessageValues>
@@ -337,12 +337,12 @@
                         <AmdmntInfDtls>
                             <OrgnlCdtrAgt>
                                 <BrnchId>
-                                    <Nm>original_creditor_agent_branch_name_msg1P_HO</Nm>
+                                    <Nm>original_creditor_agent_branch_name_msg1P</Nm>
                                 </BrnchId>
                             </OrgnlCdtrAgt>
                             <OrgnlDbtrAgt>
                                 <BrnchId>
-                                    <Nm>original_debtor_agent_branch_name_msg1P_HO</Nm>
+                                    <Nm>original_debtor_agent_branch_name_msg1P</Nm>
                                 </BrnchId>
                             </OrgnlDbtrAgt>
                         </AmdmntInfDtls>

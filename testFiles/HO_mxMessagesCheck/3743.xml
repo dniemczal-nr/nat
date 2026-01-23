@@ -1,7 +1,7 @@
 <Body>
     <EimHdr>
         <CustomeValues>
-            <AssignedUnit>0306900871</AssignedUnit>
+            <AssignedUnit>0306900000</AssignedUnit>
             <CutOff>13/02/2026 12:20:13</CutOff>
         </CustomeValues>
         <MessageValues>
@@ -13,7 +13,7 @@
         <Fr>
             <FIId>
                 <FinInstnId>
-                    <Nm>sender_financial_institution_name_msg1S_HO</Nm>
+                    <Nm>sender_financial_institution_name_msg1S</Nm>
                 </FinInstnId>
             </FIId>
             <OrgId>

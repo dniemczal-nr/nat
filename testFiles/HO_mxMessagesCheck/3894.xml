@@ -1,7 +1,7 @@
 <Body>
     <EimHdr>
         <CustomeValues>
-            <AssignedUnit>0306900871</AssignedUnit>
+            <AssignedUnit>0306900000</AssignedUnit>
             <CutOff>13/02/2026 12:20:13</CutOff>
         </CustomeValues>
         <MessageValues>
@@ -171,7 +171,7 @@
                         <RmtLctnDtls>
                             <Mtd>EMAL</Mtd>
                             <PstlAdr>
-                                <Nm>remittance_information_name_msg1P_HO</Nm>
+                                <Nm>remittance_information_name_msg1P</Nm>
                                 <Adr>
                                     <TwnNm>Marcowa Wola</TwnNm>
                                 </Adr>

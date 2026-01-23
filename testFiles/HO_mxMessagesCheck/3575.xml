@@ -87,7 +87,7 @@
                         <Id>
                             <IBAN>IR00000000000000000000</IBAN>
                         </Id>
-                        <Nm>instructed_reimbursement_agent_acc_name_msg1S_HO</Nm>
+                        <Nm>instructed_reimbursement_agent_acc_name_msg1S</Nm>
                     </InstdRmbrsmntAgtAcct>
                     <ThrdRmbrsmntAgt>
                         <FinInstnId>
@@ -107,7 +107,7 @@
                         <Id>
                             <IBAN>IR00000000000000000000</IBAN>
                         </Id>
-                        <Nm>3rd_reimbursement_agent_acc_name_msg1S_HO</Nm>
+                        <Nm>3rd_reimbursement_agent_acc_name_msg1S</Nm>
                     </ThrdRmbrsmntAgtAcct>
                 </SttlmInf>
                 <InstgAgt>

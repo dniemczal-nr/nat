@@ -317,7 +317,7 @@
                             </Tax>
                             <RtrInf>
                                 <Orgtr>
-                                    <Nm>remittance_originator_name_msg1S_HO</Nm>
+                                    <Nm>remittance_originator_name_msg1S</Nm>
                                     <CtctDtls>
                                         <Nm>remittance_originator_contact_details_name_abafgsuya</Nm>
                                     </CtctDtls>

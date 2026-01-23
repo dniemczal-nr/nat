@@ -47,7 +47,7 @@
                         <Id>
                             <IBAN>IR00000000000000000000</IBAN>
                         </Id>
-                        <Nm>settlement_account_name_msg1S_HO</Nm>
+                        <Nm>settlement_account_name_msg1S</Nm>
                     </SttlmAcct>
                     <InstgRmbrsmntAgt>
                         <FinInstnId>
@@ -107,7 +107,7 @@
                         <Id>
                             <IBAN>IR00000000000000000000</IBAN>
                         </Id>
-                        <Nm>3rd_reimbursement_agent_acc_name_msg1S_HO</Nm>
+                        <Nm>3rd_reimbursement_agent_acc_name_msg1S</Nm>
                     </ThrdRmbrsmntAgtAcct>
                 </SttlmInf>
                 <InstgAgt>
