@@ -8,7 +8,6 @@ Feature: [VMNRUPGRX-5845] Incorrect categories spelling for AML Alerts
 
   Background:
     Given I open NetReveal Environment
-
   Scenario Outline: Incorrect categories spelling for AML Alerts
     When I log into NetReveal as "<user>"
     And I am on Main Menu
