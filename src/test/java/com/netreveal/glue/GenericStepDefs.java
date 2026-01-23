@@ -5549,4 +5549,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         System.out.println("Comparing scenario variables (should be different): " + var1 + "=" + val1 + ", " + var2 + "=" + val2);
         assertThat(val1.toString()).isNotEqualTo(val2.toString());
     }
+
+    @Then("^I enter remembered case id value into the field with id \"([^\"]*)\"$")
+    public void enterRememberedCaseIdValueIntoFieldWithId(String fieldId) {
+        String caseId = scenarioDataContainer.getValue("caseId");
+        if (caseId == null || caseId.isEmpty()) {
+            throw new IllegalStateException("No remembered case id is available to enter.");
+        }
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
+        inputField.clear();
+        inputField.sendKeys(caseId);
+    }
 }
