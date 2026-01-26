@@ -45,3 +45,4 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
       | outgoing_coll_supervisor   | Outgoing Coll Supervisor Test User           | %Outgoing%      |
       | inward_lg_investigator     | Inward LG Investigator                       | %Inward LG%     |
       | incoming_coll_investigator | Incoming Coll Investigator                   | %Incoming Coll% |
+      | import_lc_investigator     | Import LC Investigator                       | %Import LC%     |

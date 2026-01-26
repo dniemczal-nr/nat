@@ -49,3 +49,4 @@ Feature:  Permissions - 175 - Tasks - Delete Task
       | outgoing_coll_supervisor   |
       | inward_lg_investigator     |
       | incoming_coll_investigator |
+      | import_lc_investigator     |
