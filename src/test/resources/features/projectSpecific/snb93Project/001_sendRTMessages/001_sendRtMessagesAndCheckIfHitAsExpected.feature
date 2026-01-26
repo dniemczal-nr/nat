@@ -8,16 +8,27 @@
 @snb_apps_93_001
 
 Feature: 001 Send test messages from test-message.xml and check if HIT as expected
-
-  Scenario Outline: A test to check if RT messages sent from file: "<file>" are properly processed to generate alerts
-    When I prepare a unique WLM TF messages from SVN file "test-message.xml"
+  
+  Scenario Outline: A test to check if MX RT messages sent from file: "<file>" are properly processed to generate alerts
+    When I prepare a unique WLM TF messages from SVN file "mx_test-message.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I wait here for: "5" seconds
     And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
     And I save all responses to file "testFiles/MxMessages/sanity/messages/001sanitymxMessage.xml.out"
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/001sanitymxMessage.xml.out"
 
-
     Examples:
       | file             |
-      | test-message.xml |
+      | mx_test-message.xml |
+  
+  Scenario Outline: A test to check if BankTrade RT messages sent from file: "<file>" are properly processed to generate alerts
+    When I prepare a unique WLM TF messages from SVN file "bt_test-message.xml"
+    And I send the prepared WLM TF messages for IMI CIB on queue "BTS.TO.SSS.REQUEST"
+    And I wait here for: "5" seconds
+    And I save all WLM TF responses on queue "SSS.TO.BTS.INITIAL"
+    And I save all responses to file "testFiles/MxMessages/sanity/messages/001sanitybtMessage.xml.out"
+    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/001sanitybtMessage.xml.out"
+    
+    Examples:
+      | file             |
+      | bt_test-message.xml |
