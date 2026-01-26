@@ -13,18 +13,55 @@ Feature: [VMNRUPGRX-5871] 'Add Note' button is greyed out in Notes Tab of WLM al
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I wait for end of the processing
-    And I enter value: "01/01/2016" to text field with Id: "VMEIM_AlertsSearch__VMEIM_SearchAlertCreatedBetween__FROM"
-    #And I enter value: "01/01/2016" to text field: "CREATION_TIMESTAMP_FROM"
-    And I click element by id: "VMEIM__AllAlerts_SupplementaryAttributes"
-    And I select value: "Sanctions & PEP" from dropdown list with id: "VMEIM_AlertsSearch__DOMAIN_ID"
-    And I select value: "Active" from dropdown list with id: "VMEIM_AlertsSearch__ACTIVE_FLAG"
-    And I select first value from dropdown list with id: "VMEIM_AlertsSearch__STATUS_ID"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value                     |
+      | Date From       | 01/01/2000                |
+      | Active/Inactive | Inactive                    |
+      | Status          | Closed                    |
+      | Type/Sub-Type   | Sanctions & PEP           |
     And I click element by id: "Search"
     And I select the first available alert on All Alerts Page
+    And I click element with label: "Notes"
+    And I click button with label: "Add a note to Alert"
+    And I enter value: "VMNRUPGRX-5871" to text field: "COMMENT_TEXT"
+    And I click button with label: "Save"
+    And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Content40_spanicon"
+    And I click element by id: "EIM_AlertContentCommentarytab"
+    And I click element by id: "EIM_AlertContentCommentaryEIM__Alert_AddNote_Popup5_spanicon"
+    And I enter value: "VMNRUPGRX-5871" to text field: "COMMENT_TEXT"
+    And I click button with label: "Save"
+    And I click element by id: "EIM_View_AlertContentNotestab"
+    And I click element by id: "EIM_View_AlertContentNotesEIM__Alert_AddNote_Popup1"
+    And I enter value: "VMNRUPGRX-5871" to text field: "COMMENT_TEXT"
+    And I click button with label: "Save"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I wait for end of the processing
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value                     |
+      | Date From       | 01/01/2000                |
+      | Active/Inactive | Active                   |
+      | Status          | New                    |
+      | Type/Sub-Type   | Sanctions & PEP           |
+    And I click element by id: "Search"
+    And I select the first available alert on All Alerts Page
+    And I click element with label: "Notes"
+    And I click button with label: "Add a note to Alert"
+    And I enter value: "VMNRUPGRX-5871" to text field: "COMMENT_TEXT"
+    And I click button with label: "Save"
+    And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Content40_spanicon"
+    And I click element by id: "EIM_AlertContentCommentarytab"
+    And I click element by id: "EIM_AlertContentCommentaryEIM__Alert_AddNote_Popup5_spanicon"
+    And I enter value: "VMNRUPGRX-5871" to text field: "COMMENT_TEXT"
+    And I click button with label: "Save"
+    And I click element by id: "EIM_View_AlertContentNotestab"
+    And I click element by id: "EIM_View_AlertContentNotesEIM__Alert_AddNote_Popup1"
+    And I enter value: "VMNRUPGRX-5871" to text field: "COMMENT_TEXT"
+    And I click button with label: "Save"
     And I logout
     Examples:
       | user            |
       | test_lpe_supr   |
-     # | test_live_supr  |
-     # | test_lpe_inv |
-     # | test_live_inv   |
+      | test_live_supr  |
+      | test_lpe_inv |
+      | test_live_inv   |
