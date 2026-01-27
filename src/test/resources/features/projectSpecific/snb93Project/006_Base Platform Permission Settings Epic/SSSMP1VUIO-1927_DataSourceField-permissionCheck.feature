@@ -57,10 +57,10 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
       | W%     | ssu_supervisor             | GenericTransaction | SSU Supervisor Group                  | ssu_supervisor             | NAT_DM_SSU_1_SUP   |
       | W%     | compliance_investigator    | GenericTransaction | Compliance Investigator Group         | compliance_investigator    | NAT_DM_COMPL_1_INV |
       | W%     | compliance_supervisor      | GenericTransaction | Compliance Supervisor Group           | compliance_supervisor      | NAT_DM_COMPL_1_SUP |
-      | W%     | outgoing_coll_investigator | BankTrade          | Outgoing Coll Investigator Group      | outgoing_coll_investigator | %auto%             |
-      | W%     | outgoing_coll_supervisor   | BankTrade          | Outgoing Coll Supervisor Group        | outgoing_coll_supervisor   | %auto%             |
-      | W%     | incoming_coll_investigator | BankTrade          | Incoming Coll Investigator Group      | incoming_coll_investigator | %auto%             |
-      | W%     | inward_lg_investigator     | BankTrade          | Inward LG Investigator Group          | inward_lg_investigator     | %auto%             |
+      | W%     | outgoing_coll_investigator | BankTrade          | Outgoing Coll Investigator Group      | outgoing_coll_investigator | %%             |
+      | W%     | outgoing_coll_supervisor   | BankTrade          | Outgoing Coll Supervisor Group        | outgoing_coll_supervisor   | %%             |
+      | W%     | incoming_coll_investigator | BankTrade          | Incoming Coll Investigator Group      | incoming_coll_investigator | %%             |
+      | W%     | inward_lg_investigator     | BankTrade          | Inward LG Investigator Group          | inward_lg_investigator     | %%             |
   
   
   Scenario: Test for Query Team User
