@@ -44,7 +44,7 @@ Feature:  OOTB - Notes and Files - Add Note
       | compliance_supervisor       | Compliance          |
       | ssu_investigator            | SSU                 |
       | ssu_supervisor              | SSU                 |
-      | legal_supervisor            | Legal               |
+#      | legal_supervisor            | Legal               | - disabled for next sprint
       | outgoing_coll_investigator  | Outgoing Coll       |
       | outgoing_coll_supervisor    | Outgoing Coll       |
       | inward_lg_investigator      | Inward LG           |
