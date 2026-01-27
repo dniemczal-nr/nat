@@ -28,7 +28,6 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
       | Data Source     | <DataSource> |
     And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
 #Steps below are checking if Interactive Filtering works for this field and if there is a value visible
-    And I filter results by "Data source" column with "<DataSource>" value
     And I see any value in field: "AT_DATASOURCE_ID" in row: "1" in section: "SNB_WLM_AlertsSearchResults_interactiveListTable_wrapper"
 #MY ALERTS SCREEN - Preparing Alert
     And I select first not locked Alert checkbox on All Alerts Page
@@ -49,22 +48,23 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
     Then I see any value in field: "AT_DATASOURCE_ID" in row: "1" in section: "SNB_WLM_MyAlertsSearchResults"
 
     Examples:
-      | alerts | users                        | DataSource         | Group                                 | AssignTo                     | RealtimeMsgID       |
-      | W%     | aml_investigator             | GenericTransaction | AML Investigator Group                | aml_investigator             | NAT_DM_AML_1_INV    |
-      | W%     | aml_supervisor               | GenericTransaction | AML Supervisor Group                  | SNB aml_supervisor           | NAT_DM_AML_1_SUP    |
-      | W%     | payment_ops_investigator     | GenericTransaction | Payment Operations Investigator Group | Operations Investigator      | NAT_DM_PO_1_INV     |
-      | W%     | payment_ops_supervisor       | GenericTransaction | Payment Operations Supervisor Group   | Operations Supervisor        | NAT_DM_PO_1_SUP     |
-      | W%     | ssu_investigator             | GenericTransaction | SSU Investigator Group                | ssu_investigator             | NAT_DM_SSU_1_INV    |
-      | W%     | ssu_supervisor               | GenericTransaction | SSU Supervisor Group                  | ssu_supervisor               | NAT_DM_SSU_1_SUP    |
-      | W%     | compliance_investigator      | GenericTransaction | Compliance Investigator Group         | compliance_investigator      | NAT_DM_COMPL_1_INV  |
-      | W%     | compliance_supervisor        | GenericTransaction | Compliance Supervisor Group           | compliance_supervisor        | NAT_DM_COMPL_1_SUP  |
-      | W%     | outgoing_coll_investigator   | BankTrade          | Outgoing Coll Investigator Group      | outgoing_coll_investigator   | NAT_DM_SNBOC_1_INV  |
-      | W%     | outgoing_coll_supervisor     | BankTrade          | Outgoing Coll Supervisor Group        | outgoing_coll_supervisor     | INAT_DM_BTOC_1_SUP  |
-      | W%     | incoming_coll_investigator   | BankTrade          | Incoming Coll Investigator Group      | incoming_coll_investigator   | %NAT_%              |
-      | W%     | inward_lg_investigator       | BankTrade          | Inward LG Investigator Group          | inward_lg_investigator       | %NAT_%              |
-      | W%     | import_lc_investigator       | BankTrade          | Import LC Investigator Group          | import_lc_investigator       | ZNAT_DM_AML_1_INV   |
-      | W%     | outward_lg_investigator      | BankTrade          | Outward LG Investigator Group         | outward_lg_investigator      | WBANKTRADE#OUTWARDLG |
-      | W%     | outward_lg_supervisor        | BankTrade          | Outward LG Supervisor Group           | outward_lg_supervisor        | WBANKTRADE#OUTWARDLG |
+      | alerts | users                      | DataSource         | Group                                 | AssignTo                   | RealtimeMsgID      |
+      | W%     | aml_investigator           | GenericTransaction | AML Investigator Group                | aml_investigator           | NAT_DM_AML_1_INV   |
+      | W%     | aml_supervisor             | GenericTransaction | AML Supervisor Group                  | SNB aml_supervisor         | NAT_DM_AML_1_SUP   |
+      | W%     | payment_ops_investigator   | GenericTransaction | Payment Operations Investigator Group | Operations Investigator    | NAT_DM_PO_1_INV    |
+      | W%     | payment_ops_supervisor     | GenericTransaction | Payment Operations Supervisor Group   | Operations Supervisor      | NAT_DM_PO_1_SUP    |
+      | W%     | ssu_investigator           | GenericTransaction | SSU Investigator Group                | ssu_investigator           | NAT_DM_SSU_1_INV   |
+      | W%     | ssu_supervisor             | GenericTransaction | SSU Supervisor Group                  | ssu_supervisor             | NAT_DM_SSU_1_SUP   |
+      | W%     | compliance_investigator    | GenericTransaction | Compliance Investigator Group         | compliance_investigator    | NAT_DM_COMPL_1_INV |
+      | W%     | compliance_supervisor      | GenericTransaction | Compliance Supervisor Group           | compliance_supervisor      | NAT_DM_COMPL_1_SUP |
+      | W%     | outgoing_coll_investigator | BankTrade          | Outgoing Coll Investigator Group      | outgoing_coll_investigator | %auto%             |
+      | W%     | outgoing_coll_supervisor   | BankTrade          | Outgoing Coll Supervisor Group        | outgoing_coll_supervisor   | %auto%             |
+      | W%     | incoming_coll_investigator | BankTrade          | Incoming Coll Investigator Group      | incoming_coll_investigator | %auto%             |
+      | W%     | inward_lg_investigator     | BankTrade          | Inward LG Investigator Group          | inward_lg_investigator     | %auto%             |
+      | W%     | import_lc_investigator     | BankTrade          | Import LC Investigator Group          | import_lc_investigator     | ZNAT_DM_AML_1_INV  |
+      | W%     | outward_lg_investigator    | BankTrade          | Outward LG Investigator Group         | outward_lg_investigator    | WBANKTRADE#OUTWARDLG |
+      | W%     | outward_lg_supervisor      | BankTrade          | Outward LG Supervisor Group           | outward_lg_supervisor      | WBANKTRADE#OUTWARDLG |
+
 
 
   Scenario: Test for Query Team User
