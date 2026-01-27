@@ -2,7 +2,7 @@
 
 @SNBv8_1607_AdditionalDeliverables
 @2761_SNB_V8_AcquisitionOfHistoricalOwners
-
+@MStag
 Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
 
   Background:
@@ -67,12 +67,13 @@ Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
 
   Scenario Outline: Customer details verification in GUI - after change message
     When I log into NetReveal as "<user>"
-    And I wait here for: "30" seconds
+    #And I wait here for: "30" seconds
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
-    And I select the first available Customer on Customers Page
+
+    And I select the first available Customer on Customers Page with waits
     And I wait here for: "2" seconds
     Then I see values in customer summary section:
       | VALUE                               | FIELD                  |

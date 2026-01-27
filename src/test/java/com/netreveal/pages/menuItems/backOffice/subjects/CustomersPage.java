@@ -4,6 +4,10 @@ import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.support.FindBy;
 
 public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
@@ -174,6 +178,30 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void accessFirstAvailableCustomer() {
         waits.waitForElementToBeClickableAndClick(firstMatchingCustomerName);
+    }
+
+    public void accessFirstAvailableCustomerWithTries() {
+        By searchButtonXpath = By.xpath("//a[@id='Search']");
+        By firstCustomerNameLink = By.xpath("(//td[contains(@class,'CUSTOMER_NAME')]//a)[1]");
+
+        int maxTries = 12; // Try up to 12 times
+        for (int tries = 0; tries < maxTries; tries++) {
+            try {
+                driver.findElement(searchButtonXpath).click();
+
+                WebDriverWait wait = new WebDriverWait(driver, 3);
+                WebElement customer = wait.until(ExpectedConditions.elementToBeClickable(firstCustomerNameLink));
+                customer.click();
+                return;
+            } catch (TimeoutException | NoSuchElementException e) {
+                try {
+                    Thread.sleep(10000); // wait 10 seconds before retrying
+                } catch (InterruptedException ignored) {
+
+                }
+            }
+        }
+        throw new AssertionError("Customer was not found and clickable after " + (maxTries * 10) + " seconds.");
     }
 
     public void assureThatInOpenAMLAlertsTabHasAtLeastOneRecord() {
