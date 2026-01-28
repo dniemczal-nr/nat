@@ -47,3 +47,4 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
       | outgoing_coll_supervisor   |
       | inward_lg_investigator     |
       | incoming_coll_investigator |
+      | import_lc_investigator     |
