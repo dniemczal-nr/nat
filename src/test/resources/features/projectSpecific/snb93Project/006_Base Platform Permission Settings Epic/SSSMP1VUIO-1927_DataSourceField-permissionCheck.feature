@@ -62,7 +62,8 @@ Scenario Outline: Test for AML, PO, SSU and Compliance users
     | W%     | incoming_coll_investigator   | BankTrade          | Incoming Coll Investigator Group      | incoming_coll_investigator   | %NAT_%              |
     | W%     | inward_lg_investigator       | BankTrade          | Inward LG Investigator Group          | inward_lg_investigator       | %NAT_%              |
     | W%     | import_lc_investigator       | BankTrade          | Import LC Investigator Group          | import_lc_investigator       | ZNAT_DM_AML_1_INV   |
-
+    | W%     | outward_lg_investigator      | BankTrade          | Outward LG Investigator Group         | outward_lg_investigator      | WBANKTRADE#OUTWARDLG |
+    | W%     | outward_lg_supervisor        | BankTrade          | Outward LG Supervisor Group           | outward_lg_supervisor        | WBANKTRADE#OUTWARDLG |
 
   Scenario: Test for Query Team User
 
