@@ -115,7 +115,6 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
-    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Release Requested"
     And I hove over Key Actions button
