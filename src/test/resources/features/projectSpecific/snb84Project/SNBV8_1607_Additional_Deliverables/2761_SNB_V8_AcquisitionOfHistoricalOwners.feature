@@ -101,6 +101,7 @@ Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
     And I see value: "RETAIL" in column: "Customer Category" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
     And I see value: "Child Corporation" in column: "Parent/Child of main Subject" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
     When I click on tab with text: "Alerts"
+    And I wait here for: "5" seconds
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I see following values in Subject Details on Alert Details screen
       | FIELD_NAME         | VALUE              |
