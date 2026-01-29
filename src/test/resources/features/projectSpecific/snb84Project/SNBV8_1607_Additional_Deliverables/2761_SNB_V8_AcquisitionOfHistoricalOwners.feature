@@ -67,7 +67,6 @@ Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
 
   Scenario Outline: Customer details verification in GUI - after change message
     When I log into NetReveal as "<user>"
-    And I wait here for: "30" seconds
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
