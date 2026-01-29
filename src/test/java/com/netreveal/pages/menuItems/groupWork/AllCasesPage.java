@@ -51,6 +51,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             + "td[contains(@class,'ROW_LOCK')]/img)]/a)[1]")
     private WebElement firstAvailableCaseName;
 
+    @FindBy(xpath = "(//tr[td[contains(@class,'cell_sys_sm_field_configuration_valid') and normalize-space()='Yes']]/td[contains(@class,'cell_sys_sm_field_configuration_id')]/a)[1]")
+    private WebElement firstActiveConfiguration;
+
     @FindBy(xpath = "//input[contains(@id,'CreatedDate__FROM')]")
     private WebElement dateFrom;
 
@@ -255,6 +258,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void clickOnFirstCaseName() {
         waits.waitForElementToBeClickableAndClick(firstAvailableCaseName);
+    }
+
+    public void clickOnFirstConfiguration() {
+        waits.waitForElementToBeClickableAndClick(firstActiveConfiguration);
     }
 
     public void selectAssignment(String assignment) {

@@ -1,0 +1,421 @@
+#mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
+
+@Positive_Scenario  @PF @B2BC @static_test @LMDetectionStatic @JIRA-VSAML-2457 @JIRA-VSAML-2456 @JIRA-VSAML-2452 @JIRA-VSAML-2454 @JIRA-VSAML-2460 @JIRA-VSAML-2455 @JIRA-VSAML-2453
+
+Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
+
+  Background:
+    Given I open NetReveal Environment
+
+  @ValidateDetectionSharedListExist @Positive_Scenario
+  Scenario Outline: Validate Info List in Fraud Payment B2BC Shared Lists
+    Given I log into NetReveal as "test_b2bc_cba_01"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    #And I click on tab with label: "Production"
+    And I click on link with text: "Production"
+    And I click on link with text: "Configuration Id"
+    When I click on first production configuration to see shared list on Configuration Detail Page
+    Then I see link with text: "Shared Lists"
+    And I see link with text: "Info Lists in Fraud - Payment B2BC"
+    And I click element by id: "fInfoListsParentNode"
+    Then I see link with text: "<ListDisplayName>"
+    When I click on link with text: "<ListDisplayName>"
+    Then I assert that I can see any element with text "<ListDisplayName>"
+
+    Examples:
+      | ListDisplayName               |
+      | B2BC_Blocked_Entity_list      |
+      | B2BC_High_Focus_list          |
+      | B2BC_Highvalue_Threshold_list |
+      | B2BC_Prohibited_Industry_list |
+      | B2BC_Rejected_Entity_list     |
+      | B2BC_SanctionedCountriesList  |
+
+
+  @ValidateColumnDetailForEachectionSharedList @Positive_Scenario
+  Scenario Outline: Validate Shared Lists Dispaly a Following Columns for B2BC_Blocked_Entity_list,B2BC_High_Focus_list,B2BC_Rejected_Entity_list
+    Given I log into NetReveal as "test_b2bc_cba_01"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    And I click on link with text: "Production"
+    And I click on link with text: "Configuration Id"
+    When I click on first production configuration to see shared list on Configuration Detail Page
+    Then I see link with text: "Shared Lists"
+    And I see link with text: "Info Lists in Fraud - Payment B2BC"
+    And I click element by id: "fInfoListsParentNode"
+    Then I see link with text: "<ListDisplayName>"
+    When I click on link with text: "<ListDisplayName>"
+    Then I assert that I can see any element with text "<ListDisplayName>"
+    Then I see following values in table
+      | VALUE                                                                                                                  | FIELD NAME                     | ROW NUMBER | SECTION NAME |
+      | ORGUNIT_CODE                                                                                                           | shared_list_column_name        | 1          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 1          | Columns      |
+      | Will contain the OrgUnit defined for B2BC. This is part of the primary key, uniquely identifying a country in the list | shared_list_column_description | 1          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 1          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 1          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_key_column  | 1          | Columns      |
+      | BANK_BIC                                                                                                               | shared_list_column_name        | 2          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 2          | Columns      |
+      | Bank BIC                                                                                                               | shared_list_column_description | 2          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 2          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 2          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_key_column  | 2          | Columns      |
+      | ENTITY_ID                                                                                                              | shared_list_column_name        | 3          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 3          | Columns      |
+      | Entity ID                                                                                                              | shared_list_column_description | 3          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 3          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 3          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_key_column  | 3          | Columns      |
+      | EFFECTIVE_DATE_FROM                                                                                                    | shared_list_column_name        | 4          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 4          | Columns      |
+      | Date added                                                                                                             | shared_list_column_description | 4          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 4          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 4          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 4          | Columns      |
+      | EFFECTIVE_DATE_TO                                                                                                      | shared_list_column_name        | 5          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 5          | Columns      |
+      | Date of Expiry. Add 01-01-2200 if there is no expiry date                                                              | shared_list_column_description | 5          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 5          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 5          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 5          | Columns      |
+      | NOTES                                                                                                                  | shared_list_column_name        | 6          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 6          | Columns      |
+      | Free form notes                                                                                                        | shared_list_column_description | 6          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 6          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 6          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 6          | Columns      |
+    Examples:
+      | ListDisplayName           |
+      | B2BC_Blocked_Entity_list  |
+      | B2BC_High_Focus_list      |
+      | B2BC_Rejected_Entity_list |
+
+  @ValidateColumnDetailForEachectionSharedList @Positive_Scenario
+  Scenario Outline: Validate Shared Lists Dispaly a Following Columns for B2BC_Highvalue_Threshold_list
+    Given I log into NetReveal as "test_b2bc_cba_01"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    And I click on link with text: "Production"
+    And I click on link with text: "Configuration Id"
+    When I click on first production configuration to see shared list on Configuration Detail Page
+    Then I see link with text: "Shared Lists"
+    And I see link with text: "Info Lists in Fraud - Payment B2BC"
+    And I click element by id: "fInfoListsParentNode"
+    Then I see link with text: "<ListDisplayName>"
+    When I click on link with text: "<ListDisplayName>"
+    Then I assert that I can see any element with text "<ListDisplayName>"
+    Then I see following values in table
+      | VALUE                                                                                                                  | FIELD NAME                     | ROW NUMBER | SECTION NAME |
+      | ORGUNIT_CODE                                                                                                           | shared_list_column_name        | 1          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 1          | Columns      |
+      | Will contain the OrgUnit defined for B2BC. This is part of the primary key, uniquely identifying a country in the list | shared_list_column_description | 1          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 1          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 1          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_key_column  | 1          | Columns      |
+      | BANK_BIC                                                                                                               | shared_list_column_name        | 2          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 2          | Columns      |
+      | Bank BIC                                                                                                               | shared_list_column_description | 2          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 2          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 2          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_key_column  | 2          | Columns      |
+      | EFFECTIVE_DATE_FROM                                                                                                    | shared_list_column_name        | 3          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 3          | Columns      |
+      | Date added                                                                                                             | shared_list_column_description | 3          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 3          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 3          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 3          | Columns      |
+      | EFFECTIVE_DATE_TO                                                                                                      | shared_list_column_name        | 4          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 4          | Columns      |
+      | Date of Expiry. Add 01-01-2200 if there is no expiry date                                                              | shared_list_column_description | 4          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 4          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 4          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 4          | Columns      |
+      | NOTES                                                                                                                  | shared_list_column_name        | 5          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 5          | Columns      |
+      | Free form notes                                                                                                        | shared_list_column_description | 5          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 5          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 5          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 5          | Columns      |
+    Examples:
+      | ListDisplayName               |
+      | B2BC_Highvalue_Threshold_list |
+
+  @ValidateColumnDetailForEachectionSharedList @Positive_Scenario
+  Scenario Outline: Validate Shared Lists Dispaly a Following Columns for B2BC_Prohibited_Industry_list
+    Given I log into NetReveal as "test_b2bc_cba_01"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    And I click on link with text: "Production"
+    And I click on link with text: "Configuration Id"
+    When I click on first production configuration to see shared list on Configuration Detail Page
+    Then I see link with text: "Shared Lists"
+    And I see link with text: "Info Lists in Fraud - Payment B2BC"
+    And I click element by id: "fInfoListsParentNode"
+    Then I see link with text: "<ListDisplayName>"
+    When I click on link with text: "<ListDisplayName>"
+    Then I assert that I can see any element with text "<ListDisplayName>"
+    Then I see following values in table
+      | VALUE                                                                                                                  | FIELD NAME                     | ROW NUMBER | SECTION NAME |
+      | ORGUNIT_CODE                                                                                                           | shared_list_column_name        | 1          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 1          | Columns      |
+      | Will contain the OrgUnit defined for B2BC. This is part of the primary key, uniquely identifying a country in the list | shared_list_column_description | 1          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 1          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 1          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_key_column  | 1          | Columns      |
+      | ENTITY_NAICS_CD                                                                                                        | shared_list_column_name        | 2          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 2          | Columns      |
+      | NAICS codes for prohibited industry. Data will be matched with PaymentEntity.prmyIndustryClsfnCd.                      | shared_list_column_description | 2          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 2          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 2          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_key_column  | 2          | Columns      |
+      | EFFECTIVE_DATE_FROM                                                                                                    | shared_list_column_name        | 3          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 3          | Columns      |
+      | Date added                                                                                                             | shared_list_column_description | 3          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 3          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 3          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 3          | Columns      |
+      | EFFECTIVE_DATE_TO                                                                                                      | shared_list_column_name        | 4          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 4          | Columns      |
+      | Date of Expiry. Add 01-01-2200 if there is no expiry date                                                              | shared_list_column_description | 4          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 4          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 4          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 4          | Columns      |
+      | NOTES                                                                                                                  | shared_list_column_name        | 5          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 5          | Columns      |
+      | Free form notes                                                                                                        | shared_list_column_description | 5          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 5          | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 5          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 5          | Columns      |
+    Examples:
+      | ListDisplayName               |
+      | B2BC_Prohibited_Industry_list |
+
+  @ValidateColumnDetailForEachectionSharedList @Positive_Scenario
+  Scenario Outline: Validate Shared Lists Dispaly a Following Columns for B2BC_SanctionedCountriesList
+    Given I log into NetReveal as "test_b2bc_cba_01"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    And I click on link with text: "Production"
+    And I click on link with text: "Configuration Id"
+    When I click on first production configuration to see shared list on Configuration Detail Page
+    Then I see link with text: "Shared Lists"
+    And I see link with text: "Info Lists in Fraud - Payment B2BC"
+    And I click element by id: "fInfoListsParentNode"
+    Then I see link with text: "<ListDisplayName>"
+    When I click on link with text: "<ListDisplayName>"
+    Then I assert that I can see any element with text "<ListDisplayName>"
+    Then I see following values in table
+      | VALUE                                                                                                                  | FIELD NAME                     | ROW NUMBER | SECTION NAME |
+      | COUNTRY_CODE                                                                                                           | shared_list_column_name        | 1          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 1          | Columns      |
+      | 2 digits ISO                                                                                                           | shared_list_column_description | 1          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 1          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 1          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_key_column  | 1          | Columns      |
+      | ORGUNIT_CODE                                                                                                           | shared_list_column_name        | 2          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 2          | Columns      |
+      | Will contain the OrgUnit defined for B2BC. This is part of the primary key, uniquely identifying a country in the list | shared_list_column_description | 2          | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 2          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 2          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_key_column  | 2          | Columns      |
+      | CROOK_COUNTRY_FLAG                                                                                                     | shared_list_column_name        | 3          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 3          | Columns      |
+      | Crook Country Flag                                                                                                     | shared_list_column_description | 3          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 3          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 3          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 3          | Columns      |
+      | TAX_HAVEN_FLAG                                                                                                         | shared_list_column_name        | 4          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 4          | Columns      |
+      | Country flagged as Tax Haven                                                                                           | shared_list_column_description | 4          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 4          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 4          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 4          | Columns      |
+      | HIGHRISK_FLAG                                                                                                          | shared_list_column_name        | 5          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 5          | Columns      |
+      | High risk Country                                                                                                      | shared_list_column_description | 5          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 5          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 5          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 5          | Columns      |
+      | FATF_FLAG                                                                                                              | shared_list_column_name        | 6          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 6          | Columns      |
+      | Country in FAFT grey or black list                                                                                     | shared_list_column_description | 6          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 6          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 6          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 6          | Columns      |
+      | NARCOTIC_FLAG                                                                                                          | shared_list_column_name        | 7          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 7          | Columns      |
+      | Country flagged a promoter of Narco trafficking                                                                        | shared_list_column_description | 7          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 7          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 7          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 7          | Columns      |
+      | OFAC_FLAG                                                                                                              | shared_list_column_name        | 8          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 8          | Columns      |
+      | Country flagged as OFAC Sanctioned country                                                                             | shared_list_column_description | 8          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 8          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 8          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 8          | Columns      |
+      | SUSPICIOUS_FLAG                                                                                                        | shared_list_column_name        | 9          | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 9          | Columns      |
+      | Country marked as suspicious                                                                                           | shared_list_column_description | 9          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 9          | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 9          | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 9          | Columns      |
+      | EUROPE_FLAG                                                                                                            | shared_list_column_name        | 10         | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 10         | Columns      |
+      | If the country is in Europe                                                                                            | shared_list_column_description | 10         | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 10         | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 10         | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 10         | Columns      |
+      | TERRORISTHAVEN_FLAG                                                                                                    | shared_list_column_name        | 11         | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 11         | Columns      |
+      | Country flagged as Terrorist Haven                                                                                     | shared_list_column_description | 11         | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 11         | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 11         | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 11         | Columns      |
+      | AMLCB_RISK_FLAG                                                                                                        | shared_list_column_name        | 12         | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 12         | Columns      |
+      | Countries flagged for AMLCB                                                                                            | shared_list_column_description | 12         | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 12         | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 12         | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 12         | Columns      |
+      | HUMANTRAFFIC_FLAG                                                                                                      | shared_list_column_name        | 13         | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 13         | Columns      |
+      | Country flagged a promoter of Human trafficking                                                                        | shared_list_column_description | 13         | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 13         | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 13         | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 13         | Columns      |
+      | WILDLIFE_FLAG                                                                                                          | shared_list_column_name        | 14         | Columns      |
+      | TEXT                                                                                                                   | shared_list_column_type        | 14         | Columns      |
+      | Country flagged a promoter of Wildlife trafficking                                                                     | shared_list_column_description | 14         | Columns      |
+      | Yes                                                                                                                    | shared_list_column_allow_null  | 14         | Columns      |
+      | Yes                                                                                                                    | shared_list_column_read_only   | 14         | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 14         | Columns      |
+      | RISK_WEIGHT                                                                                                            | shared_list_column_name        | 15         | Columns      |
+      | NUMBER                                                                                                                 | shared_list_column_type        | 15         | Columns      |
+      | Risk weight for multi value scoring                                                                                    | shared_list_column_description | 15         | Columns      |
+      | No                                                                                                                     | shared_list_column_allow_null  | 15         | Columns      |
+      | No                                                                                                                     | shared_list_column_read_only   | 15         | Columns      |
+      | No                                                                                                                     | shared_list_column_key_column  | 15         | Columns      |
+
+    Examples:
+      | ListDisplayName              |
+      | B2BC_SanctionedCountriesList |
+
+  @ValidateDetectionSharedListImport @Positive_Scenario
+  Scenario Outline: Verify that the Info List data can be imported
+    Given I log into NetReveal as "test_b2bc_cba_01"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    And I click on link with text: "Production"
+    And I click on link with text: "Configuration Id"
+    When I click on first production configuration to see shared list on Configuration Detail Page
+    Then I see link with text: "Shared Lists"
+    And I see link with text: "Info Lists in Fraud - Payment B2BC"
+    And I click element by id: "fInfoListsParentNode"
+    Then I see link with text: "<ListDisplayName>"
+    When I click on link with text: "<ListDisplayName>"
+    And I click button with label: "Manage Data"
+    And I click element by id: "SharedListDataSection_NS_2491_1677_SharedListDataSectionDiv_import"
+    And I click browse button with id: "sharedListFileNameInput" and upload file: "<fileSourcePath>"
+    And I click radio button with label: "Comma"
+    Then I click button with label: "Import"
+    Examples:
+      | ListDisplayName               | fileSourcePath                                                  |
+      | B2BC_Blocked_Entity_list      | testFiles/detectionDataImport/B2BC_Blocked_Entity_list.txt      |
+      | B2BC_High_Focus_list          | testFiles/detectionDataImport/B2BC_High_Focus_list.txt          |
+      | B2BC_Highvalue_Threshold_list | testFiles/detectionDataImport/B2BC_Highvalue_Threshold_list.txt |
+      | B2BC_Prohibited_Industry_list | testFiles/detectionDataImport/B2BC_Prohibited_Industry_list.txt |
+      | B2BC_Rejected_Entity_list     | testFiles/detectionDataImport/B2BC_Rejected_Entity_list.txt     |
+      | B2BC_SanctionedCountriesList  | testFiles/detectionDataImport/B2BC_SanctionedCountriesList.txt  |
+
+  @ValidateDetectionSharedListExport @Positive_Scenario
+  Scenario Outline: Verify that the Info List data can be exported
+    Given I log into NetReveal as "test_b2bc_cba_01"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    And I click on link with text: "Production"
+    And I click on link with text: "Configuration Id"
+    When I click on first production configuration to see shared list on Configuration Detail Page
+    Then I see link with text: "Shared Lists"
+    And I see link with text: "Info Lists in Fraud - Payment B2BC"
+    And I click element by id: "fInfoListsParentNode"
+    Then I see link with text: "<ListDisplayName>"
+    When I click on link with text: "<ListDisplayName>"
+    And I click button with label: "Manage Data"
+    And I click element by id: "SharedListDataSection_NS_2491_1677_SharedListDataSectionDiv_export"
+    And I click radio button with label: "Comma"
+    Then I click button with label: "Export"
+    Examples:
+
+      | ListDisplayName               |
+      | B2BC_Blocked_Entity_list      |
+      | B2BC_High_Focus_list          |
+      | B2BC_Highvalue_Threshold_list |
+      | B2BC_Prohibited_Industry_list |
+      | B2BC_Rejected_Entity_list     |
+      | B2BC_SanctionedCountriesList  |
+
+  @ValidateColumnValueWithNull @Negative_Scenario
+  Scenario Outline: Verify message for Nullable = No columns
+    Given I log into NetReveal as "test_b2bc_cba_01"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    And I click on link with text: "Production"
+    And I click on link with text: "Configuration Id"
+    When I click on first production configuration to see shared list on Configuration Detail Page
+    Then I see link with text: "Shared Lists"
+    And I see link with text: "Info Lists in Fraud - Payment B2BC"
+    And I click element by id: "fInfoListsParentNode"
+    Then I see link with text: "<ListDisplayName>"
+    When I click on link with text: "<ListDisplayName>"
+    And I click button with label: "Manage Data"
+    And I click element by id: "SharedListDataSection_NS_2491_1677_SharedListDataSectionDiv_addrow"
+    And I click icon button with hint: "OK"
+    Then I see warning containing message: "<ExpectedMessage>"
+    Examples:
+      | ListDisplayName               | ExpectedMessage                                                                                                                                               |
+      | B2BC_Blocked_Entity_list      | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, ENTITY_ID, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO |
+      | B2BC_High_Focus_list          | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, ENTITY_ID, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO |
+      | B2BC_Highvalue_Threshold_list | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO            |
+      | B2BC_Prohibited_Industry_list | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, ENTITY_NAICS_CD, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO     |
+      | B2BC_Rejected_Entity_list     | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, ENTITY_ID, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO |
+      #| B2BC_SanctionedCountriesList  | testFiles/detectionDataImport/B2BC_SanctionedCountriesList.txt                                                                                                |
+
+  @ValidateEditSaveForColumnReadOnlyNO @Positive_Scenario
+  Scenario Outline: Verify that Read Only = No - Such columns can be edited and saved
+    Given I log into NetReveal as "test_b2bc_cba_01"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    And I click on link with text: "Production"
+    And I click on link with text: "Configuration Id"
+    When I click on first production configuration to see shared list on Configuration Detail Page
+    Then I see link with text: "Shared Lists"
+    And I see link with text: "Info Lists in Fraud - Payment B2BC"
+    And I click element by id: "fInfoListsParentNode"
+    Then I see link with text: "<ListDisplayName>"
+    When I click on link with text: "<ListDisplayName>"
+    And I click button with label: "Manage Data"
+    When I click icon button with hint: "Click to edit"
+    And I double click element by id: "SharedListDataSection_NS_2491_1677_SharedListDataSectionDiv_editing_cell_0"
+    And I double click element by id: "SharedListDataSection_NS_2491_1677_SharedListDataSectionDiv_editing_cell_1"
+    And I double click element by id: "SharedListDataSection_NS_2491_1677_SharedListDataSectionDiv_editing_cell_2"
+    And I click icon button with hint: "OK"
+    Then I see warning containing message: "<ExpectedMessage>"
+    Examples:
+      | ListDisplayName               | ExpectedMessage        |
+      | B2BC_Blocked_Entity_list      | Row saved successfully |
+      | B2BC_High_Focus_list          | Row saved successfully |
+      | B2BC_Highvalue_Threshold_list | Row saved successfully |
+      | B2BC_Prohibited_Industry_list | Row saved successfully |
+      | B2BC_Rejected_Entity_list     | Row saved successfully |
+      | B2BC_SanctionedCountriesList  | Row saved successfully |

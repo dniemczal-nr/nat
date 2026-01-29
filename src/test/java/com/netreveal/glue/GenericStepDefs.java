@@ -2598,4 +2598,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             Assert.assertTrue(actualDataList.contains(expectedData));
         }
     }
+
+    @When("^I double click element by id: \"([^\"]*)\"$")
+    public void iDoubleClickElementById(String elementId) throws Throwable {
+        waits.waitForElementVisibility(By.id(elementId));
+        Actions action = new Actions(driver);
+        action.doubleClick(driver.findElement(By.id(elementId))).perform();
+        iWaitForProcessingEnd();
+
+    }
 }
