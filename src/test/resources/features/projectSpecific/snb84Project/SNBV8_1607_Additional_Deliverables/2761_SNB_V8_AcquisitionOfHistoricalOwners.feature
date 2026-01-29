@@ -2,7 +2,7 @@
 
 @SNBv8_1607_AdditionalDeliverables
 @2761_SNB_V8_AcquisitionOfHistoricalOwners
-@MStag
+
 Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
 
   Background:
@@ -67,12 +67,11 @@ Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
 
   Scenario Outline: Customer details verification in GUI - after change message
     When I log into NetReveal as "<user>"
-    #And I wait here for: "30" seconds
+    And I wait here for: "30" seconds
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
-
     And I select the first available Customer on Customers Page with waits
     And I wait here for: "2" seconds
     Then I see values in customer summary section:
@@ -101,8 +100,14 @@ Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
     And I see value: "RETAIL" in column: "Customer Category" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
     And I see value: "Child Corporation" in column: "Parent/Child of main Subject" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
     When I click on tab with text: "Alerts"
-    And I wait here for: "5" seconds
+    And I wait here for: "2" seconds
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+    And I get Alert ID from main content on WLM Alert Details Page
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    And I click on tab with label: "Subject Details"
     Then I see following values in Subject Details on Alert Details screen
       | FIELD_NAME         | VALUE              |
       | SUBJECT_NAME       | Emily Brown        |
