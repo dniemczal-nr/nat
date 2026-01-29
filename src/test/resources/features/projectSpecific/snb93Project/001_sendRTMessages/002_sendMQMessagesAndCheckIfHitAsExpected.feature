@@ -243,14 +243,14 @@ Feature: 00 Sanity - 10 - Verification of MQ message processing in real-time
     And I wait here for: "1" seconds
     And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_SSU_TESTDATA.xml.out"
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_SSU_TESTDATA.xml.out"
-    
-#  Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_BANKTRADE_OUTGOINGCOLL_TESTDATA.xml
-#    When I prepare an unique WLM TF messages from SVN file "MULTIPLE_BANKTRADE_OUTGOINGCOLL_TESTDATA.xml"
-#    And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-#    And I wait here for: "1" seconds
-#    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_BANKTRADE_OUTGOINGCOLL_TESTDATA.xml.out"
-#    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_BANKTRADE_OUTGOINGCOLL_TESTDATA.xml.out"
-  
+
+  Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_BANKTRADE_ALL_DOMAINS_TESTDATA.xml
+    When I prepare an unique WLM TF messages from SVN file "MULTIPLE_BANKTRADE_ALL_DOMAINS_TESTDATA.xml"
+    And I send the prepared WLM TF messages for IMI CIB on queue "BTS.TO.SSS.REQUEST"
+    And I wait here for: "1" seconds
+    And I save WLM TF responses for previously sent messages from queue "SSS.TO.BTS.INITIAL" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_BANKTRADE_ALL_DOMAINS_TESTDATA.xml.out"
+    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_BANKTRADE_ALL_DOMAINS_TESTDATA.xml.out"
+
   Scenario: Second clearance the MQ queues used in the tests
     When I clear the message queue "QPMG.OUT.1"
     When I clear the message queue "BESS.OUT.1"
