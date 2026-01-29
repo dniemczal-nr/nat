@@ -2605,6 +2605,5 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         Actions action = new Actions(driver);
         action.doubleClick(driver.findElement(By.id(elementId))).perform();
         iWaitForProcessingEnd();
-
     }
 }

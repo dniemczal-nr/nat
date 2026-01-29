@@ -12,14 +12,13 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
-    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
-    #And I click on tab with label: "Production"
-    And I click on link with text: "Production"
+    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
-    When I click on first production configuration to see shared list on Configuration Detail Page
+    And I click on first production configuration to see shared list on Configuration Detail Page
     Then I see link with text: "Shared Lists"
     And I see link with text: "Info Lists in Fraud - Payment B2BC"
-    And I click element by id: "fInfoListsParentNode"
+    When I click element by id: "fInfoListsParentNode"
     Then I see link with text: "<ListDisplayName>"
     When I click on link with text: "<ListDisplayName>"
     Then I assert that I can see any element with text "<ListDisplayName>"
@@ -39,17 +38,17 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
-    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
-    And I click on link with text: "Production"
+    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
-    When I click on first production configuration to see shared list on Configuration Detail Page
+    And I click on first production configuration to see shared list on Configuration Detail Page
     Then I see link with text: "Shared Lists"
     And I see link with text: "Info Lists in Fraud - Payment B2BC"
-    And I click element by id: "fInfoListsParentNode"
+    When I click element by id: "fInfoListsParentNode"
     Then I see link with text: "<ListDisplayName>"
     When I click on link with text: "<ListDisplayName>"
     Then I assert that I can see any element with text "<ListDisplayName>"
-    Then I see following values in table
+    And I see following values in table
       | VALUE                                                                                                                  | FIELD NAME                     | ROW NUMBER | SECTION NAME |
       | ORGUNIT_CODE                                                                                                           | shared_list_column_name        | 1          | Columns      |
       | TEXT                                                                                                                   | shared_list_column_type        | 1          | Columns      |
