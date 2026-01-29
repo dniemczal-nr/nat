@@ -50,3 +50,4 @@ Feature:  OOTB - Notes and Files - Add Note
       | inward_lg_investigator      | Inward LG           |
       | incoming_coll_investigator  | Incoming Coll       |
       | import_lc_investigator      | Import LC           |
+      | outward_lg_investigator     | Outward LG          |
