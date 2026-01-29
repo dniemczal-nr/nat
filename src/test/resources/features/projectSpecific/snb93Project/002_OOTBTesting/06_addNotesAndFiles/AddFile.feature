@@ -44,14 +44,19 @@ Feature:  OOTB - Notes and Files - Add and delete files
     Then I am logging out
 
     Examples:
-      | user                      | Domain             |
-      | aml_investigator          | AML                |
-      | aml_supervisor            | AML                |
-      | payment_ops_investigator  | Payment Operations |
-      | payment_ops_supervisor    | Payment Operations |
-      | compliance_investigator   | Compliance         |
-      | compliance_supervisor     | Compliance         |
-      | ssu_investigator          | SSU                |
-      | ssu_supervisor            | SSU                |
-      #| legal_supervisor         | Legal              |
-      | outgoing_coll_investigator| Outgoing Coll      |
+      | user                        | Domain              |
+      | aml_investigator            | AML                 |
+      | aml_supervisor              | AML                 |
+      | payment_ops_investigator    | Payment Operations  |
+      | payment_ops_supervisor      | Payment Operations  |
+      | compliance_investigator     | Compliance          |
+      | compliance_supervisor       | Compliance          |
+      | ssu_investigator            | SSU                 |
+      | ssu_supervisor              | SSU                 |
+#      | legal_supervisor            | Legal               | - disabled for next sprint
+      | outgoing_coll_investigator  | Outgoing Coll       |
+      | outgoing_coll_supervisor    | Outgoing Coll       |
+      | inward_lg_investigator      | Inward LG           |
+      | incoming_coll_investigator  | Incoming Coll       |
+      | import_lc_investigator      | Import LC           |
+      | outward_lg_investigator     | Outward LG          |

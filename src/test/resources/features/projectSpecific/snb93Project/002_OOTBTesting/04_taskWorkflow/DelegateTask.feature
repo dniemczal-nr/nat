@@ -45,14 +45,19 @@ Feature:  Permissions - 179 - Tasks - Delegate
     Then I am logging out
 
     Examples:
-      | user                      |
-      | aml_investigator          |
-      | aml_supervisor            |
-      | payment_ops_investigator  |
-      | payment_ops_supervisor    |
-      | compliance_investigator   |
-      | compliance_supervisor     |
-      | ssu_investigator          |
-      | ssu_supervisor            |
-      | legal_supervisor          |
-      | outgoing_coll_investigator|
+      | user                       |
+      | aml_investigator           |
+      | aml_supervisor             |
+      | payment_ops_investigator   |
+      | payment_ops_supervisor     |
+      | compliance_investigator    |
+      | compliance_supervisor      |
+      | ssu_investigator           |
+      | ssu_supervisor             |
+      | legal_supervisor           |
+      | outgoing_coll_investigator |
+      | outgoing_coll_supervisor   |
+      | inward_lg_investigator     |
+      | incoming_coll_investigator |
+      | import_lc_investigator     |
+      | outward_lg_investigator    |
