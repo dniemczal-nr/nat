@@ -42,11 +42,17 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
       | <Domain1> | DOMAIN_ID           |
       | <Domain2> | DOMAIN_ID           |
       | <Domain3> | DOMAIN_ID           |
+      | <Domain4> | DOMAIN_ID           |
+      | <Domain5> | DOMAIN_ID           |
+      | <Domain6> | DOMAIN_ID           |
+      | <Domain7> | DOMAIN_ID           |
+      | <Domain8> | DOMAIN_ID           |
+      | <Domain9> | DOMAIN_ID           |
 
     Examples:
-      | users                   | Domain1 | Domain2    | Domain3            |
-      | compliance_supervisor   | AML     | Compliance | Payment Operations |
-      | compliance_investigator | AML     | Compliance | Payment Operations |
+      | users                   | Domain1 | Domain2    | Domain3            | Domain4   | Domain5       | Domain6   | Domain7   | Domain8       | Domain9    |
+      | compliance_supervisor   | AML     | Compliance | Payment Operations | Export LC | Incoming Coll | Import LC | Inward LG | Outgoing Coll | Outward LG |
+      | compliance_investigator | AML     | Compliance | Payment Operations | Export LC | Incoming Coll | Import LC | Inward LG | Outgoing Coll | Outward LG |
 
   Scenario: Testing Query Team group that have access to 3 domains
     When I log into NetReveal as "query_user"
