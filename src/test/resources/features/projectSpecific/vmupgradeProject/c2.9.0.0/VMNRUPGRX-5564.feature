@@ -3,6 +3,7 @@
 @VMNRUPGRX-5564
 @2.9_regression
 @full_regression
+@cdd_regression
 
 Feature: [VMNRUPGRX-5564][EE-10995] Customer CDD Risk History Pagination
 

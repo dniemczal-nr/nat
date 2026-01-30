@@ -3,6 +3,7 @@
 @VMNRUPGRX-5522
 @2.9_regression
 @full_regression
+@aml_regression
 
 Feature: [VMNRUPGRX-5522]  How do we view a list of the users in a group
 

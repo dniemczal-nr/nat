@@ -3,6 +3,7 @@
 @VMNRUPGRX-5571
 @2.9_regression
 @full_regression
+@ncadisclosures_regression
 
 Feature: [VMNRUPGRX-5571] Case Search - Supplementary Attributes: (2) Glossary Codes
 

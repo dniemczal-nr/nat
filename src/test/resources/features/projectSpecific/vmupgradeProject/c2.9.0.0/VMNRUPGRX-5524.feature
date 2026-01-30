@@ -3,6 +3,7 @@
 @VMNRUPGRX-5524
 @2.9_regression
 @full_regression
+@cdd_regression
 
 Feature: [VMNRUPGRX-5524] Customer is being rescored for the AML Alert status 'Closed as Non Suspicious'.
 
@@ -24,6 +25,8 @@ Feature: [VMNRUPGRX-5524] Customer is being rescored for the AML Alert status 'C
     And I remember value at "//*[@id='VMCDD_CDDScoreHistory__VMCDD_ScoreTimeStamp__0']" and store it as "SavedDate"
     And I navigate to "Summary" tab on Customer Details Page
     And I filter results by "Status" column with "New" value
+    And I remember variable "rescoreFlag1" after executing the following query for column "need_rescore_flag":
+      | SELECT need_rescore_flag FROM customer_dynamic WHERE customer_id = (SELECT CUSTOMER_ID FROM CUSTOMERS WHERE CUSTOMER_SOURCE_REF_ID = '[customerId]') |
     And I select the first available alert on Customer Page
     And I select key action type: "Close as Non Suspicious"
     And I add and save comment on the Reason and Comment page
@@ -32,11 +35,9 @@ Feature: [VMNRUPGRX-5524] Customer is being rescored for the AML Alert status 'C
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I navigate to "CDD Risk" tab on Customer Details Page
-    And I wait here for: "60" seconds
-    And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I remember value at "//*[@id='VMCDD_CDDScoreHistory__VMCDD_ScoreTimeStamp__0']" and store it as "SavedDate1"
-    Then I compare scenario variable "SavedDate" with scenario variable "SavedDate1"
+    And I remember variable "rescoreFlag2" after executing the following query for column "need_rescore_flag":
+      | SELECT need_rescore_flag FROM customer_dynamic WHERE customer_id = (SELECT CUSTOMER_ID FROM CUSTOMERS WHERE CUSTOMER_SOURCE_REF_ID = '[customerId]') |
+    Then I compare scenario variable "rescoreFlag1" with scenario variable "rescoreFlag2"
     When I navigate to "Summary" tab on Customer Details Page
     And I filter results by "Status" column with "Closed Non Suspicious" value
     And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
@@ -49,11 +50,9 @@ Feature: [VMNRUPGRX-5524] Customer is being rescored for the AML Alert status 'C
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I navigate to "CDD Risk" tab on Customer Details Page
-    And I wait here for: "60" seconds
-    And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I remember value at "//*[@id='VMCDD_CDDScoreHistory__VMCDD_ScoreTimeStamp__0']" and store it as "SavedDate2"
-    Then I compare scenario variable "SavedDate" with scenario variable "SavedDate2"
+    And I remember variable "rescoreFlag3" after executing the following query for column "need_rescore_flag":
+      | SELECT need_rescore_flag FROM customer_dynamic WHERE customer_id = (SELECT CUSTOMER_ID FROM CUSTOMERS WHERE CUSTOMER_SOURCE_REF_ID = '[customerId]') |
+    Then I compare scenario variable "rescoreFlag2" with scenario variable "rescoreFlag3"
     When I navigate to "Summary" tab on Customer Details Page
     And I filter results by "Status" column with "Triage" value
     And I click on element with XPath: "(//td[contains(@class, 'ALERT_IDENTIFIER')]//a)[1]"
@@ -64,11 +63,9 @@ Feature: [VMNRUPGRX-5524] Customer is being rescored for the AML Alert status 'C
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I navigate to "CDD Risk" tab on Customer Details Page
-    And I wait here for: "120" seconds
-    And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I remember value at "//*[@id='VMCDD_CDDScoreHistory__VMCDD_ScoreTimeStamp__0']" and store it as "SavedDate3"
-    Then I compare scenario variable "SavedDate" is different from scenario variable "SavedDate3"
+    And I remember variable "rescoreFlag4" after executing the following query for column "need_rescore_flag":
+      | SELECT need_rescore_flag FROM customer_dynamic WHERE customer_id = (SELECT CUSTOMER_ID FROM CUSTOMERS WHERE CUSTOMER_SOURCE_REF_ID = '[customerId]') |
+    Then I compare scenario variable "rescoreFlag3" is different from scenario variable "rescoreFlag4"
     When I navigate to "Summary" tab on Customer Details Page
     And I filter results by "Status" column with "Closed Suspicious" value
     And I click on element with XPath: "(//td[contains(@class, 'ALERT_IDENTIFIER')]//a)[1]"
@@ -79,11 +76,9 @@ Feature: [VMNRUPGRX-5524] Customer is being rescored for the AML Alert status 'C
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
-    And I navigate to "CDD Risk" tab on Customer Details Page
-    And I wait here for: "120" seconds
-    And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I remember value at "//*[@id='VMCDD_CDDScoreHistory__VMCDD_ScoreTimeStamp__0']" and store it as "SavedDate4"
-    Then I compare scenario variable "SavedDate3" is different from scenario variable "SavedDate4"
+    And I remember variable "rescoreFlag5" after executing the following query for column "need_rescore_flag":
+      | SELECT need_rescore_flag FROM customer_dynamic WHERE customer_id = (SELECT CUSTOMER_ID FROM CUSTOMERS WHERE CUSTOMER_SOURCE_REF_ID = '[customerId]') |
+    Then I compare scenario variable "rescoreFlag3" is different from scenario variable "rescoreFlag5"
     And I logout
 
     Examples:

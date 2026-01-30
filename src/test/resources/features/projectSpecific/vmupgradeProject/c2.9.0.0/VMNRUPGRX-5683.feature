@@ -2,7 +2,7 @@
 
 @VMNRUPGRX-5682
 @2.9_regression
-@ncadisclosures_regression2
+@ncadisclosures_regression
 @full_regression
 
 Feature: [VMNRUPGRX-5683] - [SAI-INT] NCA Disclosure is mapping incorrect country field for Passports and Identity Cards
