@@ -16,7 +16,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
     And I click on first production configuration to see shared list on Configuration Detail Page
-    Then I see link with text: "Shared Lists"
+    And I see link with text: "Shared Lists"
     And I see link with text: "Info Lists in Fraud - Payment B2BC"
     When I click element by id: "fInfoListsParentNode"
     Then I see link with text: "<ListDisplayName>"
@@ -97,8 +97,8 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
-    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
-    And I click on link with text: "Production"
+    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
     When I click on first production configuration to see shared list on Configuration Detail Page
     Then I see link with text: "Shared Lists"
@@ -107,7 +107,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Then I see link with text: "<ListDisplayName>"
     When I click on link with text: "<ListDisplayName>"
     Then I assert that I can see any element with text "<ListDisplayName>"
-    Then I see following values in table
+    And I see following values in table
       | VALUE                                                                                                                  | FIELD NAME                     | ROW NUMBER | SECTION NAME |
       | ORGUNIT_CODE                                                                                                           | shared_list_column_name        | 1          | Columns      |
       | TEXT                                                                                                                   | shared_list_column_type        | 1          | Columns      |
@@ -148,8 +148,8 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
-    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
-    And I click on link with text: "Production"
+    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
     When I click on first production configuration to see shared list on Configuration Detail Page
     Then I see link with text: "Shared Lists"
@@ -158,7 +158,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Then I see link with text: "<ListDisplayName>"
     When I click on link with text: "<ListDisplayName>"
     Then I assert that I can see any element with text "<ListDisplayName>"
-    Then I see following values in table
+    And I see following values in table
       | VALUE                                                                                                                  | FIELD NAME                     | ROW NUMBER | SECTION NAME |
       | ORGUNIT_CODE                                                                                                           | shared_list_column_name        | 1          | Columns      |
       | TEXT                                                                                                                   | shared_list_column_type        | 1          | Columns      |
@@ -199,8 +199,8 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
-    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
-    And I click on link with text: "Production"
+    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
     When I click on first production configuration to see shared list on Configuration Detail Page
     Then I see link with text: "Shared Lists"
@@ -209,7 +209,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Then I see link with text: "<ListDisplayName>"
     When I click on link with text: "<ListDisplayName>"
     Then I assert that I can see any element with text "<ListDisplayName>"
-    Then I see following values in table
+    And I see following values in table
       | VALUE                                                                                                                  | FIELD NAME                     | ROW NUMBER | SECTION NAME |
       | COUNTRY_CODE                                                                                                           | shared_list_column_name        | 1          | Columns      |
       | TEXT                                                                                                                   | shared_list_column_type        | 1          | Columns      |
@@ -311,8 +311,8 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
-    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
-    And I click on link with text: "Production"
+    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
     When I click on first production configuration to see shared list on Configuration Detail Page
     Then I see link with text: "Shared Lists"
@@ -321,7 +321,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Then I see link with text: "<ListDisplayName>"
     When I click on link with text: "<ListDisplayName>"
     And I click button with label: "Manage Data"
-    And I click element by id: "SharedListDataSection_NS_2491_1677_SharedListDataSectionDiv_import"
+    And I click element by id: "SharedListDataSection_NS_2493_1677_SharedListDataSectionDiv_import"
     And I click browse button with id: "sharedListFileNameInput" and upload file: "<fileSourcePath>"
     And I click radio button with label: "Comma"
     Then I click button with label: "Import"
@@ -339,8 +339,8 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
-    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
-    And I click on link with text: "Production"
+    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
     When I click on first production configuration to see shared list on Configuration Detail Page
     Then I see link with text: "Shared Lists"
@@ -349,7 +349,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Then I see link with text: "<ListDisplayName>"
     When I click on link with text: "<ListDisplayName>"
     And I click button with label: "Manage Data"
-    And I click element by id: "SharedListDataSection_NS_2491_1677_SharedListDataSectionDiv_export"
+    And I click element by id: "SharedListDataSection_NS_2493_1677_SharedListDataSectionDiv_export"
     And I click radio button with label: "Comma"
     Then I click button with label: "Export"
     Examples:
@@ -367,8 +367,8 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
-    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
-    And I click on link with text: "Production"
+    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
     When I click on first production configuration to see shared list on Configuration Detail Page
     Then I see link with text: "Shared Lists"
@@ -377,7 +377,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Then I see link with text: "<ListDisplayName>"
     When I click on link with text: "<ListDisplayName>"
     And I click button with label: "Manage Data"
-    And I click element by id: "SharedListDataSection_NS_2491_1677_SharedListDataSectionDiv_addrow"
+    And I click element by id: "SharedListDataSection_NS_2493_1677_SharedListDataSectionDiv_addrow"
     And I click icon button with hint: "OK"
     Then I see warning containing message: "<ExpectedMessage>"
     Examples:
@@ -394,8 +394,8 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
-    And I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
-    And I click on link with text: "Production"
+    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
     When I click on first production configuration to see shared list on Configuration Detail Page
     Then I see link with text: "Shared Lists"
@@ -405,9 +405,9 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     When I click on link with text: "<ListDisplayName>"
     And I click button with label: "Manage Data"
     When I click icon button with hint: "Click to edit"
-    And I double click element by id: "SharedListDataSection_NS_2491_1677_SharedListDataSectionDiv_editing_cell_0"
-    And I double click element by id: "SharedListDataSection_NS_2491_1677_SharedListDataSectionDiv_editing_cell_1"
-    And I double click element by id: "SharedListDataSection_NS_2491_1677_SharedListDataSectionDiv_editing_cell_2"
+    And I double click element by id: "SharedListDataSection_NS_2493_1677_SharedListDataSectionDiv_editing_cell_0"
+    And I double click element by id: "SharedListDataSection_NS_2493_1677_SharedListDataSectionDiv_editing_cell_1"
+    And I double click element by id: "SharedListDataSection_NS_2493_1677_SharedListDataSectionDiv_editing_cell_2"
     And I click icon button with hint: "OK"
     Then I see warning containing message: "<ExpectedMessage>"
     Examples:
