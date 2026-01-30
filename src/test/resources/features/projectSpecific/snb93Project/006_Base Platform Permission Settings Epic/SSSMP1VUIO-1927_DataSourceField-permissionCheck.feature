@@ -3,7 +3,7 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-1927Refactor
+@SSSMP1VUIO-1927
 @snb_apps_93_2.00.0
 @snb_apps_93_006
 
