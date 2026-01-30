@@ -3,65 +3,62 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-1927
+@SSSMP1VUIO-1927Refactor
 @snb_apps_93_2.00.0
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
 
-Background:
-  Given I open NetReveal Environment
+  Background:
+    Given I open NetReveal Environment
 
-Scenario Outline: Test for AML, PO, SSU and Compliance users
+  Scenario Outline: Test for AML, PO, SSU, Compliance and BankTrade users
 
 #ALL ALERTS SCREEN
-  When I log into NetReveal as "<users>"
-  And I am on Main Menu
-  And I open menu item: "Group Work->All Alerts"
-#Searching for SarieMX datasource is enough - it means that dropdown displays values
-  And I am providing and submitting a search criteria in WLM view on All Alerts:
-    | field           | value        |
-    | Date From       | 01/05/2009   |
-    | Alert ID        | <alerts>     |
-    | Active/Inactive | Active       |
-    | Status          | New          |
-    | Data Source     | <DataSource> |
-  And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
-#Steps below are checking if Interactive Filtering works for this field and if there is a value visible
-  And I see any value in field: "AT_DATASOURCE_ID" in row: "1" in section: "SNB_WLM_AlertsSearchResults_interactiveListTable_wrapper"
-#MY ALERTS SCREEN - Preparing Alert
-  And I select first not locked Alert checkbox on All Alerts Page
-  And I click button with label: "Assign"
-  And I select value: "<Group>" from dropdown list with name: "GROUP_ID"
-  And I search and select for "%<AssignTo>%" user in "<Group>" group on the Search EIM User Page
-  And I add and save comment on the Reason and Comment page
-  And I assert that Workflow completion success message is visible on Confirmation page
-#MY ALERTS SCREEN - Testing
-  And I am on Main Menu
-  And I open menu item: "My Work->My Alerts->My Active Alerts"
-  And I maximise SEARCH MY ALERTS section
-  And I am providing and submitting a search criteria on My Alerts:
-    | field       | value        |
-    | Date From   | 01/05/2009   |
-    | Alert ID    | <alerts>     |
-    | Data Source | <DataSource> |
-  Then I see any value in field: "AT_DATASOURCE_ID" in row: "1" in section: "SNB_WLM_MyAlertsSearchResults"
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I see following values in dropdown field
+      | VALUE               | DROPDOWN FIELD NAME         |
+      | BankTrade           | AT_DATASOURCE_ID            |
+      | GenericTransaction  | AT_DATASOURCE_ID            |
+      | MoneyGram           | AT_DATASOURCE_ID            |
+      | PreScreening        | AT_DATASOURCE_ID            |
+      | QuickPay            | AT_DATASOURCE_ID            |
+      | SARIE               | AT_DATASOURCE_ID            |
+      | SWIFT               | AT_DATASOURCE_ID            |
+      | SarieMX             | AT_DATASOURCE_ID            |
 
-  Examples:
-    | alerts | users                        | DataSource         | Group                                 | AssignTo                     | RealtimeMsgID       |
-    | W%     | aml_investigator             | GenericTransaction | AML Investigator Group                | aml_investigator             | NAT_DM_AML_1_INV    |
-    | W%     | aml_supervisor               | GenericTransaction | AML Supervisor Group                  | SNB aml_supervisor           | NAT_DM_AML_1_SUP    |
-    | W%     | payment_ops_investigator     | GenericTransaction | Payment Operations Investigator Group | Operations Investigator      | NAT_DM_PO_1_INV     |
-    | W%     | payment_ops_supervisor       | GenericTransaction | Payment Operations Supervisor Group   | Operations Supervisor        | NAT_DM_PO_1_SUP     |
-    | W%     | ssu_investigator             | GenericTransaction | SSU Investigator Group                | ssu_investigator             | NAT_DM_SSU_1_INV    |
-    | W%     | ssu_supervisor               | GenericTransaction | SSU Supervisor Group                  | ssu_supervisor               | NAT_DM_SSU_1_SUP    |
-    | W%     | compliance_investigator      | GenericTransaction | Compliance Investigator Group         | compliance_investigator      | NAT_DM_COMPL_1_INV  |
-    | W%     | compliance_supervisor        | GenericTransaction | Compliance Supervisor Group           | compliance_supervisor        | NAT_DM_COMPL_1_SUP  |
-    | W%     | outgoing_coll_investigator   | BankTrade          | Outgoing Coll Investigator Group      | outgoing_coll_investigator   | INAT_DA_SNBOC_1_INV |
-    | W%     | outgoing_coll_supervisor     | BankTrade          | Outgoing Coll Supervisor Group        | outgoing_coll_supervisor     | INAT_DA_SNBOC_1_SUP  |
-    | W%     | incoming_coll_investigator   | BankTrade          | Incoming Coll Investigator Group      | incoming_coll_investigator   | %NAT_%              |
-    | W%     | inward_lg_investigator       | BankTrade          | Inward LG Investigator Group          | inward_lg_investigator       | %NAT_%              |
-    | W%     | import_lc_investigator       | BankTrade          | Import LC Investigator Group          | import_lc_investigator       | ZNAT_DM_AML_1_INV   |
+#MY ALERTS SCREEN - Testing
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I maximise SEARCH MY ALERTS section
+    Then I see following values in dropdown field
+      | VALUE               | DROPDOWN FIELD NAME         |
+      | BankTrade           | AT_DATASOURCE_ID            |
+      | GenericTransaction  | AT_DATASOURCE_ID            |
+      | MoneyGram           | AT_DATASOURCE_ID            |
+      | PreScreening        | AT_DATASOURCE_ID            |
+      | QuickPay            | AT_DATASOURCE_ID            |
+      | SARIE               | AT_DATASOURCE_ID            |
+      | SWIFT               | AT_DATASOURCE_ID            |
+      | SarieMX             | AT_DATASOURCE_ID            |
+
+    Examples:
+      | users                        |
+      | aml_investigator             |
+      | aml_supervisor               |
+      | payment_ops_investigator     |
+      | payment_ops_supervisor       |
+      | ssu_investigator             |
+      | ssu_supervisor               |
+      | compliance_investigator      |
+      | compliance_supervisor        |
+      | outgoing_coll_investigator   |
+      | outgoing_coll_supervisor     |
+      | incoming_coll_investigator   |
+      | inward_lg_investigator       |
+      | import_lc_investigator       |
 
 
   Scenario: Test for Query Team User
