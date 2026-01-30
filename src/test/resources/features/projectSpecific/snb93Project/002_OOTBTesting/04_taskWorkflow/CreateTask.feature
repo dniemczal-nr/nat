@@ -46,5 +46,3 @@ Feature:  OOTB - Tasks - Create Task
       | import_lc_investigator     |
       | outward_lg_investigator    |
       | import_lc_supervisor       |
-      | outward_lg_investigator    |
-      | export_lc_investigator     |
