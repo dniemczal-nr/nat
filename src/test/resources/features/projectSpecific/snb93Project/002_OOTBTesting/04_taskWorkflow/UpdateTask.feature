@@ -50,3 +50,5 @@ Feature:  Permissions - 178 - Tasks - Update
       | inward_lg_investigator     | Inward LG Investigator                       |
       | incoming_coll_investigator | Incoming Coll Investigator                   |
       | import_lc_investigator     | Import LC Investigator                       |
+      | outward_lg_investigator    | Outward LG Investigator                      |
+      | import_lc_supervisor       | Import LC Supervisor                         |

@@ -59,6 +59,8 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
       | incoming_coll_investigator   |
       | inward_lg_investigator       |
       | import_lc_investigator       |
+      | outward_lg_investigator      |
+      | outward_lg_supervisor        |
 
 
   Scenario: Test for Query Team User
