@@ -3,17 +3,17 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-2303_BTSupOutwardLG
+@SSSMP1VUIO-2303_BTSup
 @snb_apps_93_2.02.0
 @snb_apps_93_006
 
 
-Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permissions
+Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Alert Workflow permissions
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: 1- Negative test for Bank Trade Supervisor Outward LG from Under Investigation status
+  Scenario Outline: 1- Negative test for Bank Trade Supervisor from Under Investigation status
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -31,9 +31,9 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                | DROPDOWN FIELD NAME |
-      | Outward LG Supervisor Group          | GROUP_ID            |
-    And I search and select for "%Outward%" user in "Outward LG Investigator Group" group on the Search EIM User Page
+      | VALUE                      | DROPDOWN FIELD NAME |
+      | <SupervisorGroup>          | GROUP_ID            |
+    And I search and select for "<InvestigatorUser>" user in "<InvestigatorGroup>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
@@ -41,10 +41,15 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
     And I assert that Key Action "Request Information" is not present on Alert Details Page
 
     Examples:
-      | users                 | Alerts    |  Domain        | DataSource  |
-      | outward_lg_supervisor | W%        |  Outward LG    | BankTrade   |
+      | users                    | Alerts    |  Domain        | DataSource  | SupervisorGroup                | InvestigatorGroup                | InvestigatorUser                 |
+      | export_lc_supervisor     | W%        |  Export LC     | BankTrade   | Export LC Supervisor Group     | Export LC Investigator Group     | Export LC Investigator Group     |
+      | import_lc_supervisor     | W%        |  Import LC     | BankTrade   | Import LC Supervisor Group     | Import LC Investigator Group     | Import LC Investigator Group     |
+      | incoming_coll_supervisor | W%        |  Incoming Coll | BankTrade   | Incoming Coll Supervisor Group | Incoming Coll Investigator Group | Incoming Coll Investigator Group |
+      | outgoing_coll_supervisor | W%        |  Outgoing Coll | BankTrade   | Outgoing Coll Supervisor Group | Outgoing Coll Investigator Group | Outgoing Coll Investigator Group |
+      | outward_lg_supervisor    | W%        |  Outward LG    | BankTrade   | Outward LG Supervisor Group    | Outward LG Investigator Group    | Outward LG Investigator Group    |
+      | inward_lg_supervisor     | W%        |  Inward LG     | BankTrade   | Inward LG Supervisor Group     | Inward LG Investigator Group     | Inward LG Investigator Group     |
 
-  Scenario Outline: 2 - Negative test for Bank Trade Supervisor Outward LG from Information Requested status
+  Scenario Outline: 2 - Negative test for Bank Trade Supervisor from Information Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -62,9 +67,9 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                | DROPDOWN FIELD NAME |
-      | Outward LG Supervisor Group          | GROUP_ID            |
-    And I search and select for "%Outward%" user in "Outward LG Investigator Group" group on the Search EIM User Page
+      | VALUE                | DROPDOWN FIELD NAME |
+      | <SupervisorGroup>    | GROUP_ID            |
+    And I search and select for "<InvestigatorUser>" user in "<InvestigatorGroup>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     #Request Information
@@ -89,10 +94,15 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
     And I assert that Key Action "No Response" is not present on Alert Details Page
 
     Examples:
-      | users                 | Alerts    |  Domain       | DataSource  |
-      | outward_lg_supervisor | W%        |  Outward LG   | BankTrade   |
+      | users                    | Alerts    |  Domain        | DataSource  | SupervisorGroup                | InvestigatorGroup                | InvestigatorUser                 |
+      | export_lc_supervisor     | W%        |  Export LC     | BankTrade   | Export LC Supervisor Group     | Export LC Investigator Group     | Export LC Investigator Group     |
+      | import_lc_supervisor     | W%        |  Import LC     | BankTrade   | Import LC Supervisor Group     | Import LC Investigator Group     | Import LC Investigator Group     |
+      | incoming_coll_supervisor | W%        |  Incoming Coll | BankTrade   | Incoming Coll Supervisor Group | Incoming Coll Investigator Group | Incoming Coll Investigator Group |
+      | outgoing_coll_supervisor | W%        |  Outgoing Coll | BankTrade   | Outgoing Coll Supervisor Group | Outgoing Coll Investigator Group | Outgoing Coll Investigator Group |
+      | outward_lg_supervisor    | W%        |  Outward LG    | BankTrade   | Outward LG Supervisor Group    | Outward LG Investigator Group    | Outward LG Investigator Group    |
+      | inward_lg_supervisor     | W%        |  Inward LG     | BankTrade   | Inward LG Supervisor Group     | Inward LG Investigator Group     | Inward LG Investigator Group     |
 
-  Scenario Outline: 3 - Negative test for Bank Trade Supervisor Outward LG from No Response status
+  Scenario Outline: 3 - Negative test for Bank Trade Supervisor from No Response status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -110,9 +120,9 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                               | DROPDOWN FIELD NAME |
-      | Outward LG Investigator Group    | GROUP_ID            |
-    And I search and select for "%Outward%" user in "Outward LG Investigator Group" group on the Search EIM User Page
+      | VALUE                  | DROPDOWN FIELD NAME |
+      | <InvestigatorGroup>    | GROUP_ID            |
+    And I search and select for "<InvestigatorUser>" user in "<InvestigatorGroup>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     #Request Information
@@ -134,11 +144,11 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
       | No Information Provided     | REASON_CODE                      |
     And I add and save comment on the Reason and Comment page
     And I see following values in dropdown field
-      | VALUE                               | DROPDOWN FIELD NAME              |
-      | Outward LG Investigator Group       | GROUP_ID                         |
-    And I search and select for "%Outward%" user in "Outward LG Investigator Group" group on the Search EIM User Page
+      | VALUE                     | DROPDOWN FIELD NAME              |
+      | <InvestigatorGroup>       | GROUP_ID                         |
+    And I search and select for "<InvestigatorUser>" user in "<InvestigatorGroup>" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
-    #Login as PSupervisor Outward LG
+    #Login as Supervisor
     Then I am logging out
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -151,11 +161,16 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
     And I assert that Key Action "Request Information" is not present on Alert Details Page
 
     Examples:
-      | users                 | Alerts    |  Domain        | DataSource  |
-      | outward_lg_supervisor | W%        |  Outward LG    | BankTrade   |
+      | users                    | Alerts    |  Domain        | DataSource  | InvestigatorGroup                | InvestigatorUser                 |
+      | export_lc_supervisor     | W%        |  Export LC     | BankTrade   | Export LC Investigator Group     | Export LC Investigator Group     |
+      | import_lc_supervisor     | W%        |  Import LC     | BankTrade   | Import LC Investigator Group     | Import LC Investigator Group     |
+      | incoming_coll_supervisor | W%        |  Incoming Coll | BankTrade   | Incoming Coll Investigator Group | Incoming Coll Investigator Group |
+      | outgoing_coll_supervisor | W%        |  Outgoing Coll | BankTrade   | Outgoing Coll Investigator Group | Outgoing Coll Investigator Group |
+      | outward_lg_supervisor    | W%        |  Outward LG    | BankTrade   | Outward LG Supervisor Group      | Outward LG Investigator Group    |
+      | inward_lg_supervisor     | W%        |  Inward LG     | BankTrade   | Inward LG Supervisor Group       | Inward LG Investigator Group     |
 
 
-  Scenario Outline: 4 - Positive test Investigation Required for Bank Trade Supervisor Outward LG from Reject Requested, Release Requested status
+  Scenario Outline: 4 - Positive test Investigation Required for Bank Trade Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -173,16 +188,16 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
     And I get Alert ID from main content on Alert Details Page
     #Execute Assign action
     And I select key action type: "Assign"
-    And I search and select for "%Outward%" user in "Outward LG Investigator Group" group on the Search EIM User Page
+    And I search and select for "<InvestigatorUser>" user in "<InvestigatorGroup>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
         #MAKING REQUEST RELEASE ACTION ON ALERT
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%_%" user in "Outward LG Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%_%" user in "<SupervisorGroup>" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
     Then I am logging out
-    #login as Outward LG Supervisor Group
+    #login as Supervisor Group
     And I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -192,18 +207,28 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
     #Execute Investigation Required action
     And I select key action type: "Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-#    And I select value: "Outward LG Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%Outward%" user in "Outward LG Investigator Group" group on the Search EIM User Page
+#    And I select value: "<InvestigatorGroup>" from dropdown list with name: "GROUP_ID"
+    And I search and select for "<InvestigatorUser>" user in "<InvestigatorGroup>" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     Then I assert that Alert status is "Under Investigation"
 
     Examples:
-      | users                        | Action          | Status             |  Alerts    |  Domain             | DataSource    |
-      | outward_lg_supervisor        | Request Release | Release Requested  |  W%        |  Outward LG         | BankTrade     |
-      | outward_lg_supervisor        | Request Reject  | Reject Requested   |  W%        |  Outward LG         | BankTrade     |
+      | users                       | Action          | Status             |  Alerts    |  Domain            | DataSource    | SupervisorGroup                | InvestigatorGroup                | InvestigatorUser                 |
+      | export_lc_supervisor        | Request Release | Release Requested  |  W%        |  Export LC         | BankTrade     | Export LC Supervisor Group     | Export LC Investigator Group     | Export LC Investigator Group     |
+      | export_lc_supervisor        | Request Reject  | Reject Requested   |  W%        |  Export LC         | BankTrade     | Export LC Supervisor Group     | Export LC Investigator Group     | Export LC Investigator Group     |
+      | import_lc_supervisor        | Request Release | Release Requested  |  W%        |  Import LC         | BankTrade     | Import LC Supervisor Group     | Import LC Investigator Group     | Import LC Investigator Group     |
+      | import_lc_supervisor        | Request Reject  | Reject Requested   |  W%        |  Import LC         | BankTrade     | Import LC Supervisor Group     | Import LC Investigator Group     | Import LC Investigator Group     |
+      | incoming_coll_supervisor    | Request Release | Release Requested  |  W%        |  Incoming Coll     | BankTrade     | Incoming Coll Supervisor Group | Incoming Coll Investigator Group | Incoming Coll Investigator Group |
+      | incoming_coll_supervisor    | Request Reject  | Reject Requested   |  W%        |  Incoming Coll     | BankTrade     | Incoming Coll Supervisor Group | Incoming Coll Investigator Group | Incoming Coll Investigator Group |
+      | outgoing_coll_supervisor    | Request Release | Release Requested  |  W%        |  Outgoing Coll     | BankTrade     | Outgoing Coll Supervisor Group | Outgoing Coll Investigator Group | Outgoing Coll Investigator Group |
+      | outgoing_coll_supervisor    | Request Reject  | Reject Requested   |  W%        |  Outgoing Coll     | BankTrade     | Outgoing Coll Supervisor Group | Outgoing Coll Investigator Group | Outgoing Coll Investigator Group |
+      | outward_lg_supervisor       | Request Release | Release Requested  |  W%        |  Outward LG        | BankTrade     | Outward LG Supervisor Group    | Outward LG Investigator Group    | Outward LG Investigator Group    |
+      | outward_lg_supervisor       | Request Reject  | Reject Requested   |  W%        |  Outward LG        | BankTrade     | Outward LG Supervisor Group    | Outward LG Investigator Group    | Outward LG Investigator Group    |
+      | Inward_lg_supervisor        | Request Release | Release Requested  |  W%        |  Inward LG         | BankTrade     | Inward LG Supervisor Group     | Inward LG Investigator Group     | Inward LG Investigator Group     |
+      | Inward_lg_supervisor        | Request Reject  | Reject Requested   |  W%        |  Inward LG         | BankTrade     | Inward LG Supervisor Group     | Inward LG Investigator Group     | Inward LG Investigator Group     |
 
 
-  Scenario Outline: 5 - Positive test Reject, Release for Bank Trade Supervisor Outward LG from Reject Requested, Release Requested status
+  Scenario Outline: 5 - Positive test Reject, Release for Bank Trade Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -220,17 +245,17 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
     And I get Alert ID from main content on Alert Details Page
     #Execute Assign action
     And I select key action type: "Assign"
-#    And I select value: "Outward LG Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%Outward%" user in "Outward LG Investigator Group" group on the Search EIM User Page
+#    And I select value: "<InvestigatorGroup>" from dropdown list with name: "GROUP_ID"
+    And I search and select for "<InvestigatorUser>" user in "<InvestigatorGroup>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
         #MAKING REQUEST RELEASE ACTION ON ALERT
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%Outward%" user in "Outward LG Supervisor Group" group on the Search EIM User Page
+    And I search and select for "<SupervisorUser>" user in "<SupervisorGroup>" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
     Then I am logging out
-    #login as Outward LG Supervisor Group
+    #login as Supervisor Group
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -241,12 +266,22 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
     And I assert that Key Action "<FinalAction>" is present on Alert Details Page
 
     Examples:
-      | users                 | Action          | Status            | FinalAction | Alerts | Domain        | DataSource   |
-      | outward_lg_supervisor | Request Release | Release Requested | Release     | W%     | Outward LG    | BankTrade    |
-      | outward_lg_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Outward LG    | BankTrade    |
+      | users                    | Action          | Status            | FinalAction | Alerts | Domain        | DataSource   | SupervisorGroup                | InvestigatorGroup                | InvestigatorUser                 |
+      | export_lc_supervisor     | Request Release | Release Requested | Release     | W%     | Export LC     | BankTrade    | Export LC Supervisor Group     | Export LC Investigator Group     | Export LC Investigator Group     |
+      | export_lc_supervisor     | Request Reject  | Reject Requested  | Reject      | W%     | Export LC     | BankTrade    | Export LC Supervisor Group     | Export LC Investigator Group     | Export LC Investigator Group     |
+      | import_lc_supervisor     | Request Release | Release Requested | Release     | W%     | Import LC     | BankTrade    | Import LC Supervisor Group     | Import LC Investigator Group     | Import LC Investigator Group     |
+      | import_lc_supervisor     | Request Reject  | Reject Requested  | Reject      | W%     | Import LC     | BankTrade    | Import LC Supervisor Group     | Import LC Investigator Group     | Import LC Investigator Group     |
+      | incoming_coll_supervisor | Request Release | Release Requested | Release     | W%     | Incoming Coll | BankTrade    | Incoming Coll Supervisor Group | Incoming Coll Investigator Group | Incoming Coll Investigator Group |
+      | incoming_coll_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Incoming Coll | BankTrade    | Incoming Coll Supervisor Group | Incoming Coll Investigator Group | Incoming Coll Investigator Group |
+      | outgoing_coll_supervisor | Request Release | Release Requested | Release     | W%     | Outgoing Coll | BankTrade    | Outgoing Coll Supervisor Group | Outgoing Coll Investigator Group | Outgoing Coll Investigator Group |
+      | outgoing_coll_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Outgoing Coll | BankTrade    | Outgoing Coll Supervisor Group | Outgoing Coll Investigator Group | Outgoing Coll Investigator Group |
+      | outward_lg_supervisor    | Request Release | Release Requested | Release     |  W%    | Outward LG    | BankTrade    | Outward LG Supervisor Group    | Outward LG Investigator Group    | Outward LG Investigator Group    |
+      | outward_lg_supervisor    | Request Reject  | Reject Requested  | Reject      |  W%    | Outward LG    | BankTrade    | Outward LG Supervisor Group    | Outward LG Investigator Group    | Outward LG Investigator Group    |
+      | Inward_lg_supervisor     | Request Release | Release Requested | Release     |  W%    | Inward LG     | BankTrade    | Inward LG Supervisor Group     | Inward LG Investigator Group     | Inward LG Investigator Group     |
+      | Inward_lg_supervisor     | Request Reject  | Reject Requested  | Reject      |  W%    | Inward LG     | BankTrade    | Inward LG Supervisor Group     | Inward LG Investigator Group     | Inward LG Investigator Group     |
 
 
-  Scenario Outline: 6 - Positive test Reject for Bank Trade Supervisor Outward LG from Reject Requested status
+  Scenario Outline: 6 - Positive test Reject for Bank Trade Supervisor from Reject Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -263,16 +298,16 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
     And I get Alert ID from main content on Alert Details Page
     #Execute Assign action
     And I select key action type: "Assign"
-    And I search and select for "%Outward%" user in "Outward LG Investigator Group" group on the Search EIM User Page
+    And I search and select for "<InvestigatorUsers>" user in "<InvestigatorGroup>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
     #MAKING REQUEST REJECT ACTION ON ALERT
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%Outward%" user in "Outward LG Supervisor Group" group on the Search EIM User Page
+    And I search and select for "<SupervisorUsers>" user in "<SupervisorGroup>" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
     Then I am logging out
-    #login as Outward LG Supervisor Group
+    #login as Supervisor Group
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -291,11 +326,15 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
     And I assert that Alert status is "Rejected"
 
     Examples:
-      | users                    | Action         | Status           | Alerts | Domain         | DataSource |
-      | outward_lg_supervisor | Request Reject | Reject Requested | W%     | Outward LG  | BankTrade  |
+      | users                    | Action         | Status           | Alerts | Domain        | DataSource | SupervisorGroup                | InvestigatorGroup                | InvestigatorUser                 |
+      | export_lc_supervisor     | Request Reject | Reject Requested | W%     | Export LC     | BankTrade  | Export LC Supervisor Group     | Export LC Investigator Group     | Export LC Investigator Group     |
+      | import_lc_supervisor     | Request Reject | Reject Requested | W%     | Import LC     | BankTrade  | Import LC Supervisor Group     | Import LC Investigator Group     | Import LC Investigator Group     |
+      | incoming_coll_supervisor | Request Reject | Reject Requested | W%     | Incoming Coll | BankTrade  | Incoming Coll Supervisor Group | Incoming Coll Investigator Group | Incoming Coll Investigator Group |
+      | outgoing_coll_supervisor | Request Reject | Reject Requested | W%     | Outgoing Coll | BankTrade  | Outgoing Coll Supervisor Group | Outgoing Coll Investigator Group | Outgoing Coll Investigator Group |
+      | outward_lg_supervisor    | Request Reject | Reject Requested | W%     | Outward LG    | BankTrade  | Outward LG Supervisor Group    | Outward LG Investigator Group    | Outward LG Investigator Group    |
+      | inward_lg_supervisor     | Request Reject | Reject Requested | W%     | Inward LG     | BankTrade  | Inward LG Supervisor Group     | Inward LG Investigator Group     | Inward LG Investigator Group     |
 
-
-  Scenario Outline: 7 - Positive test Release for Bank Trade Supervisor Outward LG from Release Requested status
+  Scenario Outline: 7 - Positive test Release for Bank Trade Supervisor from Release Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -312,19 +351,19 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
     And I wait here for: "5" seconds
     #Execute Assign action
     And I select key action type: "Assign"
-    And I select value: "Outward LG Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%Outward%" user in "Outward LG Investigator Group" group on the Search EIM User Page
+    And I select value: "<InvestigatorGroup>" from dropdown list with name: "GROUP_ID"
+    And I search and select for "<InvestigatorUser>" user in "<InvestigatorGroup>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
     #MAKING REQUEST RELEASE ACTION ON ALERT
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%Outward%" user in "Outward LG Supervisor Group" group on the Search EIM User Page
+    And I search and select for "<SupervisorUser>" user in "<SupervisorGroup>" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
     Then I am logging out
-    #login as Bank Trade Supervisor Outward LG
+    #login as Bank Trade Supervisor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -343,6 +382,10 @@ Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Outward LG Alert Workflow permiss
     And I assert that Alert status is "<FinalStatus>"
 
     Examples:
-      | users                 | Action          | Status            | FinalAction | Alerts | Domain     | Reason | FinalStatus | DataSource  |
-      | outward_lg_supervisor | Request Release | Release Requested | Release     | W%     | Outward LG | Others | Released    | BankTrade   |
- 
+      | users                    | Action          | Status            | FinalAction | Alerts | Domain        | Reason | FinalStatus | DataSource  | SupervisorGroup                  | InvestigatorGroup                | InvestigatorUser                 |
+      | export_lc_supervisor     | Request Release | Release Requested | Release     | W%     | Export LC     | Others | Released    | BankTrade   | Export LC Supervisor Group       | Export LC Investigator Group     | Export LC Investigator Group     |
+      | import_lc_supervisor     | Request Release | Release Requested | Release     | W%     | Import LC     | Others | Released    | BankTrade   | Import LC Supervisor Group       | Import LC Investigator Group     | Import LC Investigator Group     |
+      | incoming_coll_supervisor | Request Release | Release Requested | Release     | W%     | Incoming Coll | Others | Released    | BankTrade   | Incoming Coll Investigator Group | Incoming Coll Investigator Group | Incoming Coll Investigator Group |
+      | outgoing_coll_supervisor | Request Release | Release Requested | Release     | W%     | Outgoing Coll | Others | Released    | BankTrade   | Outgoing Coll Investigator Group | Outgoing Coll Investigator Group | Outgoing Coll Investigator Group |
+      | outward_lg_supervisor    | Request Release | Release Requested | Release     | W%     | Outward LG    | Others | Released    | BankTrade   | Outward LG Investigator Group    | Outward LG Investigator Group    | Outward LG Investigator Group    |
+      | inward_lg_supervisor     | Request Release | Release Requested | Release     | W%     | Inward LG     | Others | Released    | BankTrade   | Inward LG Investigator Group     | Inward LG Investigator Group     | Inward LG Investigator Group     |

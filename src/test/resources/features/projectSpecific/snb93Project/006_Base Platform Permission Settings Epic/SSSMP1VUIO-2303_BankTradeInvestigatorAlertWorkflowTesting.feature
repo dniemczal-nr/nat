@@ -3,17 +3,17 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-2303_BTInvImportLC
+@SSSMP1VUIO-2303_BTInv
 @snb_apps_93_2.02.0
 @snb_apps_93_006
 
 
-Feature: SSSMP1VUIO-2303-Bank Trade Investigator Import LC Alert Workflow permissions
+Feature: SSSMP1VUIO-2303-Bank Trade Investigator Alert Workflow permissions
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify if Bank Trade Investigator Import LC can perform Assign and Request Release and Request Reject from Under Investigation and does not see Investigation Required action after that
+  Scenario Outline: Verify if Bank Trade Investigator can perform Assign and Request Release and Request Reject from Under Investigation and does not see Investigation Required action after that
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -46,10 +46,15 @@ Feature: SSSMP1VUIO-2303-Bank Trade Investigator Import LC Alert Workflow permis
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
 
     Examples:
-      | alerts | users                  | GroupName                    | GroupName2                 | Domain    | Action1         | Status2           | DataSource  |
-      | W%     | Import_LC_investigator | Import LC Investigator Group | Import LC Supervisor Group | Import LC | Request Reject  | Reject Requested  | BankTrade   |
+      | alerts | users                      | GroupName                        | GroupName2                     | Domain        | Action1         | Status2           | DataSource  |
+      | W%     | Import_LC_investigator     | Import LC Investigator Group     | Import LC Supervisor Group     | Import LC     | Request Reject  | Reject Requested  | BankTrade   |
+      | W%     | Export_LC_investigator     | Export LC Investigator Group     | Export LC Supervisor Group     | Export LC     | Request Reject  | Reject Requested  | BankTrade   |
+      | W%     | Incoming_coll_investigator | Incoming Coll Investigator Group | Incoming Coll Supervisor Group | Incoming Coll | Request Reject  | Reject Requested  | BankTrade   |
+      | W%     | outgoing_coll_investigator | Outgoing Coll Investigator Group | Outgoing Coll Supervisor Group | Outgoing Coll | Request Reject  | Reject Requested  | BankTrade   |
+      | W%     | Inward_LG_investigator     | Inward LG Investigator Group     | Inward LG Supervisor Group     | Inward LG     | Request Reject  | Reject Requested  | BankTrade   |
+      | W%     | Outward_LG_investigator    | Outward LG Investigator Group    | Outward LG Supervisor Group    | Outward LG    | Request Reject  | Reject Requested  | BankTrade   |
 
-  Scenario Outline: Verify if Bank Trade Investigator Import LC can Request Release and Request Reject from No Response
+  Scenario Outline: Verify if Bank Trade Investigator can Request Release and Request Reject from No Response
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -99,8 +104,13 @@ Feature: SSSMP1VUIO-2303-Bank Trade Investigator Import LC Alert Workflow permis
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | alerts | users                  | GroupName1                   | Domain    | ActionFromNoResponse1 | GroupName3                 | Status4           | DataSource  |
-      | W%     | Import_LC_investigator | Import LC Investigator Group | Import LC | Request Release       | Import LC Supervisor Group | Release Requested | BankTrade   |
+      | alerts | users                      | GroupName1                       | Domain        | ActionFromNoResponse1 | GroupName3                     | Status4           | DataSource  |
+      | W%     | Import_LC_investigator     | Import LC Investigator Group     | Import LC     | Request Release       | Import LC Supervisor Group     | Release Requested | BankTrade   |
+      | W%     | Export_LC_investigator     | Export LC Investigator Group     | Export LC     | Request Release       | Export LC Supervisor Group     | Release Requested | BankTrade   |
+      | W%     | Incoming_coll_investigator | Incoming Coll Investigator Group | Incoming Coll | Request Release       | Incoming Coll Supervisor Group | Release Requested | BankTrade   |
+      | W%     | outgoing_coll_investigator | Outgoing Coll Investigator Group | Outgoing Coll | Request Release       | Outgoing Coll Supervisor Group | Release Requested | BankTrade   |
+      | W%     | Inward_LG_investigator     | Inward LG Investigator Group     | Inward LG     | Request Release       | Inward LG Supervisor Group     | Release Requested | BankTrade   |
+      | W%     | Outward_LG_investigator    | Outward LG Investigator Group    | Outward LG    | Request Release       | Outward LG Supervisor Group    | Release Requested | BankTrade   |
 
   Scenario Outline: Verify if Investigator can Request Information from No Response
     When I log into NetReveal as "<users>"
@@ -158,5 +168,10 @@ Feature: SSSMP1VUIO-2303-Bank Trade Investigator Import LC Alert Workflow permis
 
 
     Examples:
-      | alerts | users                  | Status | GroupName1                   | Domain    | DataSource  |
-      | W%     | Import_LC_investigator | New    | Import LC Investigator Group | Import LC | BankTrade   |
+      | alerts | users                      | Status | GroupName1                       | Domain        | DataSource  |
+      | W%     | Import_LC_investigator     | New    | Import LC Investigator Group     | Import LC     | BankTrade   |
+      | W%     | Export_LC_investigator     | New    | Export LC Investigator Group     | Export LC     | BankTrade   |
+      | W%     | Incoming_coll_investigator | New    | Incoming Coll Investigator Group | Incoming Coll | BankTrade   |
+      | W%     | outgoing_coll_investigator | New    | Outgoing Coll Investigator Group | Outgoing Coll | BankTrade   |
+      | W%     | Inward_LG_investigator     | New    | Inward LG Investigator Group     | Inward LG     | BankTrade   |
+      | W%     | Outward_LG_investigator    | New    | Outward LG Investigator Group    | Outward LG    | BankTrade   |
