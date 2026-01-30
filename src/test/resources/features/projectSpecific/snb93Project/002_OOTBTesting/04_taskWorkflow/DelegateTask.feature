@@ -6,6 +6,7 @@
 @Permission-OOTB
 @snb_apps_93_1.3.0
 @snb_apps_93_002
+@POLIGON_1
 
 Feature:  Permissions - 179 - Tasks - Delegate
 
@@ -61,3 +62,4 @@ Feature:  Permissions - 179 - Tasks - Delegate
       | incoming_coll_investigator |
       | import_lc_investigator     |
       | outward_lg_investigator    |
+      | export_lc_investigator     |
