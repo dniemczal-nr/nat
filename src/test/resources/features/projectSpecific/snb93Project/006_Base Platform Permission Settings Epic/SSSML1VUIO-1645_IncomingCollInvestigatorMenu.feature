@@ -7,7 +7,7 @@
 @snb_apps_93_2.02.0
 @snb_apps_93_006
 
-Feature: SSSMP1VUIO-1643 - Incoming Coll Investigator Menu permissions
+Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Menu permissions
 
   Background:
     Given I open NetReveal Environment
