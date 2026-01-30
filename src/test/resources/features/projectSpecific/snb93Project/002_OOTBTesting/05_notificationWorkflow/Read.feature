@@ -47,3 +47,4 @@ Feature:  Permissions - 181 - Notifications - Read
       | incoming_coll_investigator | Incoming Coll Investigator                  | %Incoming Coll%  |
       | import_lc_investigator     | Import LC Investigator                      | %Import LC%      |
       | outward_lg_investigator    | Outward LG Investigator                     | %Outward LG%     |
+      | import_lc_supervisor       | Import LC Supervisor                        | %Import LC%      |

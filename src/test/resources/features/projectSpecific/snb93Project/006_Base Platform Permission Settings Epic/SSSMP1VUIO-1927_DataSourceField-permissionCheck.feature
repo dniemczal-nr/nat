@@ -3,15 +3,15 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-1927Refactor
+@SSSMP1VUIO-1927
 @snb_apps_93_2.00.0
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
-  
-  Background:
-    Given I open NetReveal Environment
-  
+
+Background:
+  Given I open NetReveal Environment
+
   Scenario Outline: Test for AML, PO, SSU, Compliance and BankTrade users
 
 #ALL ALERTS SCREEN
@@ -43,7 +43,7 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
       | SARIE               | AT_DATASOURCE_ID            |
       | SWIFT               | AT_DATASOURCE_ID            |
       | SarieMX             | AT_DATASOURCE_ID            |
-    
+
     Examples:
       | users                        |
       | aml_investigator             |
@@ -59,8 +59,10 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
       | incoming_coll_investigator   |
       | inward_lg_investigator       |
       | import_lc_investigator       |
-  
-  
+      | outward_lg_investigator      |
+      | outward_lg_supervisor        |
+
+
   Scenario: Test for Query Team User
 
 #QUERY TEAM ALERT SEARCH
