@@ -9,8 +9,8 @@
 
 Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
 
-  Background:
-    Given I open NetReveal Environment
+Background:
+  Given I open NetReveal Environment
 
   Scenario Outline: Test for AML, PO, SSU, Compliance and BankTrade users
 
