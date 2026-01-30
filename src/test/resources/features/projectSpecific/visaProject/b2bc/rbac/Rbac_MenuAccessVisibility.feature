@@ -21,14 +21,14 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
     @OOTB_VisaPermissions
     Examples:
       | user            | page                                                       | title                                    | isItemAvailable | isStepActive |
-      | test_b2bc_sm_02 | My Work                                                    | Home Page                                | is              | is           |
+      | test_b2bc_sm_02 | My Work                                                    |                                          | is              | is           |
       | test_b2bc_sm_02 | My Work->Home                                              | Home Page                                | is              | is           |
       | test_b2bc_sm_02 | My Work->My Alerts                                         |                                          | is              | is not       |
       | test_b2bc_sm_02 | My Work->My Alerts->My Active Alerts                       | My Alerts                                | is              | is           |
       | test_b2bc_sm_02 | My Work->My Alerts->Create Alert                           | Create Alert                             | is              | is           |
-      | test_b2bc_sm_02 | My Work->Get Next Alert                                    | Alert:                                   | is              | is           |
-      | test_b2bc_sm_02 | My Work->Get Next TF Alert                                 | Alert:                                   | is              | is           |
-      | test_b2bc_sm_02 | My Work->Get Next SP Alert                                 | Alert:                                   | is              | is           |
+      | test_b2bc_sm_02 | My Work->Get Next Alert                                    |                                          | is              | is           |
+      | test_b2bc_sm_02 | My Work->Get Next TF Alert                                 |                                          | is              | is           |
+      | test_b2bc_sm_02 | My Work->Get Next SP Alert                                 |                                          | is              | is           |
       | test_b2bc_sm_02 | My Work->My Cases                                          |                                          | is              | is not       |
       | test_b2bc_sm_02 | My Work->My Cases->My Active Cases                         | My Cases                                 | is              | is           |
       | test_b2bc_sm_02 | My Work->My Cases->Create Case                             | Create Case                              | is              | is           |
@@ -75,35 +75,59 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
     @OOTB_Permissions
     Examples:
       | user            | page                                               | title               | isItemAvailable | isStepActive |
-      | test_b2bc_sa_01 | My Work->Home                                      | Home Page           | is              | is not       |
+      | test_b2bc_sa_01 | My Work                                            |                     | is              | is           |
+      | test_b2bc_sa_01 | My Work->Home                                      | Home Page           | is              | is           |
+      | test_b2bc_sa_01 | My Work->My Alerts                                 |                     | is              | is not       |
       | test_b2bc_sa_01 | My Work->My Alerts->My Active Alerts               | My Alerts           | is              | is           |
       | test_b2bc_sa_01 | My Work->My Alerts->Create Alert                   | Create Alert        | is              | is           |
+      | test_b2bc_sa_01 | My Work->Get Next Alert                            |                     | is              | is           |
+      | test_b2bc_sa_01 | My Work->Get Next TF Alert                         |                     | is              | is           |
+      | test_b2bc_sa_01 | My Work->Get Next SP Alert                         |                     | is              | is           |
+      | test_b2bc_sa_01 | My Work->My Tasks                                  |                     | is              | is not       |
       | test_b2bc_sa_01 | My Work->My Tasks->Daily View                      | My Tasks            | is              | is           |
       | test_b2bc_sa_01 | My Work->My Tasks->Weekly View                     | My Tasks            | is              | is           |
       | test_b2bc_sa_01 | My Work->My Tasks->Overdue                         | My Tasks            | is              | is           |
+      | test_b2bc_sa_01 | My Work->My Notifications                          |                     | is              | is not       |
       | test_b2bc_sa_01 | My Work->My Notifications->Inbox                   | Notifications       | is              | is           |
       | test_b2bc_sa_01 | My Work->My Notifications->Sent Items              | Notifications       | is              | is           |
       | test_b2bc_sa_01 | My Work->My Notifications->Deleted Items           | Notifications       | is              | is           |
       | test_b2bc_sa_01 | Group Work->All Alerts                             | Search Alerts       | is              | is           |
+      | test_b2bc_sa_01 | Back Office                                        |                     | is              | is not       |
+      | test_b2bc_sa_01 | Back Office->Subjects                              |                     | is              | is not       |
       | test_b2bc_sa_01 | Back Office->Subjects->Customers                   | Search Subjects     | is              | is not       |
       | test_b2bc_sa_01 | Back Office->Subjects->Associated Parties          | Search Subjects     | is              | is           |
       | test_b2bc_sa_01 | Back Office->Transactions                          | Search Transactions | is              | is           |
       | test_b2bc_sa_01 | Back Office->Cards                                 | Search Cards        | is              | is not       |
       | test_b2bc_sa_01 | Back Office->Events                                | Search Events       | is              | is           |
       | test_b2bc_sa_01 | Back Office->Accounts                              | Search Accounts     | is              | is           |
+      | test_b2bc_sa_01 | Administration->Queuing and Routing                |                     | is              | is not       |
       | test_b2bc_sa_01 | Administration->Queuing and Routing->Manage Queues | Manage Queues       | is              | is           |
 
     @MenuItems_QA/QCRole
     @OOTB_Permissions
     Examples:
-      | user            | page                                      | title               | isItemAvailable | isStepActive |
-      | test_b2bc_qa_01 | Group Work->All Alerts                    | Search Alerts       | is              | is           |
-      | test_b2bc_qa_01 | Back Office->Subjects->Customers          | Search Subjects     | is              | is           |
-      | test_b2bc_qa_01 | Back Office->Subjects->Associated Parties | Search Subjects     | is              | is not       |
-      | test_b2bc_qa_01 | Back Office->Transactions                 | Search Transactions | is              | is           |
-      | test_b2bc_qa_01 | Back Office->Cards                        | Search Cards        | is              | is           |
-      | test_b2bc_qa_01 | Back Office->Events                       | Search Events       | is              | is           |
-      | test_b2bc_qa_01 | Back Office->Accounts                     | Search Accounts     | is              | is           |
+      | user            | page                                                           | title                       | isItemAvailable | isStepActive |
+      | test_b2bc_qa_01 | Group Work                                                     |                             | is              | is not       |
+      | test_b2bc_qa_01 | Group Work->All Alerts                                         | Search Alerts               | is              | is           |
+      | test_b2bc_qa_01 | Group Work->All Cases                                          | Search All Cases            | is              | is           |
+      | test_b2bc_qa_01 | Back Office                                                    |                             | is              | is not       |
+      | test_b2bc_qa_01 | Back Office->Subjects                                          |                             | is              | is not       |
+      | test_b2bc_qa_01 | Back Office->Subjects->Customers                               | Search Subjects             | is              | is           |
+      | test_b2bc_qa_01 | Back Office->Subjects->Associated Parties                      | Search Subjects             | is              | is not       |
+      | test_b2bc_qa_01 | Back Office->Transactions                                      | Search Transactions         | is              | is           |
+      | test_b2bc_qa_01 | Back Office->Cards                                             | Search Cards                | is              | is           |
+      | test_b2bc_qa_01 | Back Office->Events                                            | Search Events               | is              | is           |
+      | test_b2bc_qa_01 | Back Office->Accounts                                          | Search Accounts             | is              | is           |
+      | test_b2bc_qa_01 | Dashboards->Alerts Dashboard                                   | Alerts Dashboard            | is              | is           |
+      | test_b2bc_qa_01 | Dashboards->Cases Dashboard                                    | Cases Dashboard             | is              | is           |
+      | test_b2bc_qa_01 | Dashboards->Detection Dashboard                                | Detection Dashboard         | is              | is           |
+      | test_b2bc_qa_01 | Dashboards->Fraud Detection Dashboard                          | Fraud Detection Dashboard   | is              | is           |
+      | test_b2bc_qa_01 | Administration                                                 |                             | is              | is not       |
+      | test_b2bc_qa_01 | Administration->Auditing                                       |                             | is              | is not       |
+      | test_b2bc_qa_01 | Administration->Auditing->Audit Log Search                     | Audit Log Search            | is              | is           |
+      | test_b2bc_qa_01 | Watchlist Manager->Administration->Detection Algorithm Manager | Detection Algorithm Manager | is              | is           |
+      | test_b2bc_qa_01 | Command And Control                                            |                             | is              | is not       |
+      | test_b2bc_qa_01 | Command And Control->Report Builder                            | Report Builder              | is              | is           |
 
     @MenuItems_VisaComplianceBusinessAdministratorUser
     @OOTB_Permissions
