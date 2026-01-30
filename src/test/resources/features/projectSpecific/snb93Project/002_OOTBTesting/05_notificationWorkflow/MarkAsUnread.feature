@@ -48,3 +48,4 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
       | import_lc_investigator     | Import LC Investigator                       | %Import LC%     |
       | outward_lg_investigator    | Outward LG Investigator                      | %Outward LG%    |
       | import_lc_supervisor       | Import LC Supervisor                         | %Import LC%     |
+      | export_lc_supervisor       | Export LC Supervisor                         | %Export LC%     |
