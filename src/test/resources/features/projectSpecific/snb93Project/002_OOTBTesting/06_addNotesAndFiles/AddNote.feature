@@ -52,4 +52,4 @@ Feature:  OOTB - Notes and Files - Add Note
       | import_lc_investigator      | Import LC           |
       | outward_lg_investigator     | Outward LG          |
       | import_lc_supervisor        | Import LC           |
-      | export_lc_supervisor        | Export LC           |
+      | export_lc_investigator      | Export LC           |
