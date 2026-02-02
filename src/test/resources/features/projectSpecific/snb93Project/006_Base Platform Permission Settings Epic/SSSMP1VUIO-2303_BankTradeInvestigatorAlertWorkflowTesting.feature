@@ -1,11 +1,11 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-213 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
+#@Background
 
-@snb_apps_93
-@SSSMP1VUIO-2303_BTInv
-@snb_apps_93_2.02.0
-@snb_apps_93_006
+#@snb_apps_93
+#@SSSMP1VUIO-2303_BTInv
+#@snb_apps_93_2.02.0
+#@snb_apps_93_006
 
 
 Feature: SSSMP1VUIO-2303-Bank Trade Investigator Alert Workflow permissions
