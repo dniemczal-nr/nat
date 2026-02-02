@@ -4,6 +4,7 @@
 @IspAmlTestsPrereq80023
 @IspAmlTestsPrereq80026
 @IspAmlTestsPrereq80030
+@IspAmlTestsPrereq80031
 @IspAmlTestsPrereq80061
 @04_parameterUpdate
 
@@ -27,6 +28,9 @@ Feature: 04 ISP_DATA_LABEL_PARAMETERS - update
       | STRUCTURING_CASHAMOUNT_MAX | 20000 | 80030   |
       | STRUCTURING_AMOUNT_MIN     | 30000 | 80030   |
       | STRUCTURING_AMOUNT_MAX     | 45000 | 80030   |
+      | STRUCTURING_CASHAMOUNT_MAX | 20000 | 80031   |
+      | STRUCTURING_AMOUNT_MIN     | 30000 | 80031   |
+      | STRUCTURING_AMOUNT_MAX     | 45000 | 80031   |
       | STRUCTURING_CASHAMOUNT_MAX | 20000 | 80061   |
       | STRUCTURING_AMOUNT_MIN     | 30000 | 80061   |
       | STRUCTURING_AMOUNT_MAX     | 45000 | 80061   |
