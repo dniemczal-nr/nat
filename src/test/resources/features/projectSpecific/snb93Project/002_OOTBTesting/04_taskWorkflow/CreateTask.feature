@@ -42,6 +42,7 @@ Feature:  OOTB - Tasks - Create Task
       | outgoing_coll_investigator |
       | outgoing_coll_supervisor   |
       | inward_lg_investigator     |
+      | inward_lg_supervisor       |
       | incoming_coll_investigator |
       | import_lc_investigator     |
       | outward_lg_investigator    |
