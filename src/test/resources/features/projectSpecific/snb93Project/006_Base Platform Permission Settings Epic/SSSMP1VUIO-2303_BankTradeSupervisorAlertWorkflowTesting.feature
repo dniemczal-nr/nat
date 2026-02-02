@@ -1,11 +1,11 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev293 -Dcucumber.filter.tags=@SSSMP1VUIO-262
 
-@Background
+#@Background
 
-@snb_apps_93
-@SSSMP1VUIO-2303_BTSup
-@snb_apps_93_2.02.0
-@snb_apps_93_006
+#@snb_apps_93
+#@SSSMP1VUIO-2303_BTSup
+#@snb_apps_93_2.02.0
+#@snb_apps_93_006
 
 
 Feature: SSSMP1VUIO-2303-Bank Trade Supervisor Alert Workflow permissions

@@ -8,7 +8,7 @@
 @snb_apps_93_006
 
 
-Feature: SSSMP1VUIO-1643 - Incoming Coll Investigator Alert Workflow permissions
+Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
 
   Background:
     Given I open NetReveal Environment
