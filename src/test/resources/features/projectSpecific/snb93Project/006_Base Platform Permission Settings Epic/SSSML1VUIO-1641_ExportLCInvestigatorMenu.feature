@@ -12,7 +12,7 @@ Feature: SSSMP1VUIO-1641- Export LC Investigator menu permission
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify if Payment Operations Investigator can navigate to all required menu items
+  Scenario Outline: Verify if Export LC Investigator can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
 #Access Group Work All Alerts
@@ -82,7 +82,7 @@ Feature: SSSMP1VUIO-1641- Export LC Investigator menu permission
       | users                      |
       | export_lc_investigator     |
 
-  Scenario Outline: Verify if Payment Operations Investigator does not see restricted menu items
+  Scenario Outline: Verify if Export LC Investigator does not see restricted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I fetch and store all of the menu items available
