@@ -1,15 +1,14 @@
 #mvn clean verify -Dtags="@VisaNetRevealMenuItemsRBAC" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
 @VisaNetReveal
-@VisaNetRevealSanity
 @VisaNetRevealMenuItemsRBAC
+@VisaB2bcMenuVisibility
 
 Feature: Test of accessibility of NetReveal menu items for B2BC users
 
   Background:
     Given I open NetReveal Environment
 
-  @VisaB2BCMenuItemsAreAvailableAsExpected
   Scenario Outline: A test for asserting that the menu item: "<page>" "<isItemAvailable>" available, as expected for user: "<user>"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -17,8 +16,7 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
     When I open menu item: "<page>" - step "<isStepActive>" active
     Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
 
-    @MenuItems_VisaSanctionManagerUser
-    @OOTB_VisaPermissions
+    @MenuItems_VisaB2bcSanctionsManagerUser
     Examples:
       | user            | page                                                       | title                                    | isItemAvailable | isStepActive |
       | test_b2bc_sm_02 | My Work                                                    |                                          | is              | is           |
@@ -71,8 +69,7 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_sm_02 | Administration->Queuing and Routing->Manage Expressions    | Manage Expressions                       | is              | is           |
       | test_b2bc_sm_02 | Administration->Queuing and Routing->Reload Configuration  |                                          | is              | is not       |
 
-    @MenuItems_SanctionAnalystUser
-    @OOTB_Permissions
+    @MenuItems_VisaB2bcSanctionsAnalystUser
     Examples:
       | user            | page                                               | title               | isItemAvailable | isStepActive |
       | test_b2bc_sa_01 | My Work                                            |                     | is              | is           |
@@ -103,8 +100,7 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_sa_01 | Administration->Queuing and Routing                |                     | is              | is not       |
       | test_b2bc_sa_01 | Administration->Queuing and Routing->Manage Queues | Manage Queues       | is              | is           |
 
-    @MenuItems_QA/QCRole
-    @OOTB_Permissions
+    @MenuItems_VisaB2bcQaQcUser
     Examples:
       | user            | page                                                           | title                       | isItemAvailable | isStepActive |
       | test_b2bc_qa_01 | Group Work                                                     |                             | is              | is not       |
@@ -129,8 +125,7 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_qa_01 | Command And Control                                            |                             | is              | is not       |
       | test_b2bc_qa_01 | Command And Control->Report Builder                            | Report Builder              | is              | is           |
 
-    @MenuItems_VisaComplianceBusinessAdministratorUser
-    @OOTB_Permissions
+    @MenuItems_VisaB2bcComplianceBusinessAdministratorUser
     Examples:
       | user             | page                                                                      | title                                        | isItemAvailable | isStepActive |
       | test_b2bc_cba_01 | Administration                                                            |                                              | is              | is not       |
@@ -287,13 +282,12 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Services Manager->Acquisition Progress                                    | Acquisition Progress                         | is              | is           |
       | test_b2bc_cba_01 | Services Manager->AMLORCH Job Run                                         | AMLORCH Job Run                              | is              | is           |
 
-    @MenuItems_VisaReadOnlyRole
-    @OOTB_Permissions
+    @MenuItems_VisaB2bcReadOnlyUser
     Examples:
-      | user            | page                                  | title                     | isItemAvailable | isStepActive |
-      | test_b2bc_ro_01 | Group Work->All Cases                 | Search All Cases          | is              | is           |
-      | test_b2bc_ro_01 | Group Work->All Alerts                | Search Alerts             | is              | is           |
-      | test_b2bc_ro_01 | Dashboards->Alerts Dashboard          | Alerts Dashboard          | is              | is           |
-      | test_b2bc_ro_01 | Dashboards->Cases Dashboard           | Cases Dashboard           | is              | is           |
-      | test_b2bc_ro_01 | Dashboards->Detection Dashboard       | Detection Dashboard       | is              | is           |
-      | test_b2bc_ro_01 | Dashboards->Fraud Detection Dashboard | Fraud Detection Dashboard | is              | is           |
+      | user            | page                                 | title                    | isItemAvailable | isStepActive |
+      | test_b2bc_ro_01 | Group Work->All Cases                | Search All Cases         | is              | is           |
+      | test_b2bc_ro_01 | Group Work->All Alerts               | Search Alerts            | is              | is           |
+      | test_b2bc_ro_01 | Dashboards->Alerts Dashboard         | Alerts Dashboard         | is              | is           |
+      | test_b2bc_ro_01 | Dashboards->Cases Dashboard          | Cases Dashboard          | is              | is           |
+      | test_b2bc_ro_01 | Dashboards->Detection Dashboard      | Detection Dashboard      | is              | is           |
+      | test_b2bc_ro_01 | Dashboards->Fraud Payments Dashboard | Fraud Payments Dashboard | is              | is           |
