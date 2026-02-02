@@ -58,6 +58,7 @@ Background:
       | outgoing_coll_supervisor     |
       | incoming_coll_investigator   |
       | inward_lg_investigator       |
+      | inward_lg_supervisor         |
       | import_lc_investigator       |
       | import_lc_supervisor         |
       | outward_lg_investigator      |
