@@ -285,6 +285,7 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
     @MenuItems_VisaB2bcReadOnlyUser
     Examples:
       | user            | page                                 | title                    | isItemAvailable | isStepActive |
+      | test_b2bc_ro_01 | Group Work                           |                          | is              | is not       |
       | test_b2bc_ro_01 | Group Work->All Cases                | Search All Cases         | is              | is           |
       | test_b2bc_ro_01 | Group Work->All Alerts               | Search Alerts            | is              | is           |
       | test_b2bc_ro_01 | Dashboards->Alerts Dashboard         | Alerts Dashboard         | is              | is           |
