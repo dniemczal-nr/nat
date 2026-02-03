@@ -32,6 +32,7 @@ public class Constants {
     public static final String sSvnTestDataDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/aib__compliance_v9jboss/trunk/ConfigRepository/installer/bin/resources/testData";
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
+    public static final String sNdsInstallerPackagePath = "ndsInstallerPackagePath";
     public static final String sSvnTestUsersDirectory = sSvnTestDataDirectory + "/QA/TestUsers";
     public static final String sSvnRealTimeTestMessagesDirectory = "svnRepositoryTestData";
     public static final String sSvnCustomersFileDirectory = sSvnTestDataDirectory + "/QA/WLM/ZIC-329";

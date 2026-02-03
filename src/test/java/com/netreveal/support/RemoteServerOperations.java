@@ -478,10 +478,22 @@ public class RemoteServerOperations {
         return null;
     }
 
-    public Boolean checkifConfigIsDeployed() throws JSchException {
-        tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
-                Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
-                Config.getAppHostUserPassword(), 2);
+    public Boolean checkIfConfigIsDeployed() throws JSchException {
+        int batchServerNo = 1;
+        String connectionMethod = Config.getServerConnectingMethod();
+        if (connectionMethod.equals("password")) {
+            setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
+                    Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                    Config.getBatchServerPassword(batchServerNo));
+        }
+        if (connectionMethod.equals("key")) {
+            setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
+                    Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                    Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+        } else {
+            logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                    + " in <this_environment>.properties file to specify this.");
+        }
         try {
             sftpChannel = (ChannelSftp) session.openChannel("sftp");
             sftpChannel.connect();
@@ -492,7 +504,7 @@ public class RemoteServerOperations {
         ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
         try {
             String version = scenarioDataContainer.getValue("version");
-            channelExec.setCommand("ls /home/netreveal_user/nds_installer/workspace/AIBV9JBOSS/ftp/STG/package | grep -E 'APP_CENTRAL_jboss7__.*__a9.5.0.0__enone__v" + version + ".ear' | wc -l\n");
+            channelExec.setCommand("ls " + Config.getNdsInstallerPackagePath() + " | grep -E 'APP_CENTRAL_jboss7__.*__a9.5.0.0__enone__v" + version + ".ear' | wc -l\n");
             BufferedReader reader = new BufferedReader(new InputStreamReader(channelExec.getInputStream()));
             channelExec.connect();
             String line = reader.readLine();

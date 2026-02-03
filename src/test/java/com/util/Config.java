@@ -301,6 +301,10 @@ public class Config {
         return getProperty(sSVNPassword, false);
     }
 
+    public static String getNdsInstallerPackagePath() {
+        return getProperty(sNdsInstallerPackagePath, false);
+    }
+
     public static String getSvnBatchwatchCustomersFileDirectory() {
         return sSvnBatchwatchCustomersFileDirectory;
     }

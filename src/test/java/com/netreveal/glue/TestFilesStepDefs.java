@@ -55,7 +55,7 @@ public class TestFilesStepDefs {
 
     @Then("I check if configuration is deployed$")
     public void iCheckifConfigIsDeployed() throws JSchException {
-        remoteServerOperations.checkifConfigIsDeployed();
+        remoteServerOperations.checkIfConfigIsDeployed();
     }
 
     @Then("I check Application.Log on \\\"([^\\\"]*)\\\" for errors$")
