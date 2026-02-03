@@ -3,6 +3,7 @@
 @VMNRUPGRX-910
 @2.9_regression
 @full_regression
+@aml_regression
 
 Feature: [VMNRUPGRX-910] 15.Maintenance Screens -> 15.4 Countries
 

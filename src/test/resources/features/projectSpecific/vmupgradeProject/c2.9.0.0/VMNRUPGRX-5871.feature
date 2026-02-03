@@ -3,6 +3,7 @@
 @VMNRUPGRX-5871
 @2.9_regression
 @full_regression
+@wlm_regression
 
 Feature: [VMNRUPGRX-5871] [EE-11863]'Add Note' button is greyed out in Notes Tab of WLM alert
 

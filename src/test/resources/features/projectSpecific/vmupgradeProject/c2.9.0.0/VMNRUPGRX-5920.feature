@@ -3,6 +3,7 @@
 @VMNRUPGRX-5920
 @2.9_regression
 @full_regression
+@aml_regression
 
 Feature: [VMNRUPGRX-5920] [NU-2791]Prod BV - Error when trying to update case name
 
