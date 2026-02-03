@@ -3,7 +3,8 @@
 
 @Background
 @SSSMP1VUIO-1359
-@snb_apps_93@snb_apps_93_2.02.0
+@snb_apps_93
+@snb_apps_93_2.02.0
 @snb_apps_93_005
 
   #SNB 1: Workflow for AML BankTrade(New > Under Investigation > Release Requested > Released)
