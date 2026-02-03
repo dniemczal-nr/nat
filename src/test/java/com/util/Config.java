@@ -395,6 +395,10 @@ public class Config {
         return getProperty(sSmbdServerUserName, false);
     }
 
+    public static String getBatchServerConnectingMethod() {
+        return getProperty(sBatchServerConnectingMethod, false);
+    }
+
     public static String getBatchServerHost(int batchServerNo) {
         switch (batchServerNo) {
             case 2:

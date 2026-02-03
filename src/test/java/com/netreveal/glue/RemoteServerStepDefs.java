@@ -8,6 +8,8 @@ import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 
@@ -21,6 +23,7 @@ public class RemoteServerStepDefs {
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
     private Utils utils = new Utils();
     private Waits waits = new Waits();
+    private static final Logger logger = LogManager.getLogger();
     private RemoteServerOperations remoteServerOperations = RemoteServerOperations.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
@@ -38,6 +41,24 @@ public class RemoteServerStepDefs {
         remoteServerOperations.setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
                 Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
                 Config.getBatchServerPassword(batchServerNo));
+    }
+
+    @Given("I set connection with {int} BATCH server using proper method according to environment")
+    public void iSetConnectionWithBatchServerUsingMethodAccordingToEnvironment(int batchServerNo) {
+        String connectionMethod = Config.getBatchServerConnectingMethod();
+        if (connectionMethod.equals("password")) {
+            remoteServerOperations.setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
+                    Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                    Config.getBatchServerPassword(batchServerNo));
+        }
+        if (connectionMethod.equals("key")) {
+            remoteServerOperations.setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
+                    Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                    Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+        } else {
+            logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                    + " in <this_environment>.properties file to specify this.");
+        }
     }
 
     @Given("I set connection with SMBD server")
