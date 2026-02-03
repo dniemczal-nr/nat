@@ -10,6 +10,7 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
   Scenario Outline: Put CUSTOMERS files to be processed by BatchBridge Data Acquisition
     Given I set connection with 1 BATCH server using proper method according to environment
     And I set SFTP Channel connection with connected REMOTE server
+    And I check CURRENTDAY date in NetReveal DB & store it
 
     And I disconnect from REMOTE server
 
