@@ -3,7 +3,7 @@
 @AIB_SmokeTests
 @wlmShared
 
-Feature: 03 - Smoke - Check if WLM-Shared is available
+Feature: 03 - Smoke - Check if "/opt/wlm24_7_shared" is available on all servers
 
   Background:
     Given I open NetReveal Environment
