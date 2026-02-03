@@ -229,6 +229,7 @@ Feature: SSSMP1VUIO-1636-Import LC Supervisor Alert Workflow permissions
     Examples:
       | users                  | Action          | Status            | Alerts | Domain             | DataSource  |
       | import_lc_supervisor   | Request Release | Release Requested | W%     | Import LC          | BankTrade     |
+      | import_lc_supervisor   | Request Reject  | Reject Requested  | W%     | Import LC          | BankTrade     |
 
   Scenario Outline: 5 - Positive test Reject,Release for Import LC Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
@@ -279,7 +280,7 @@ Feature: SSSMP1VUIO-1636-Import LC Supervisor Alert Workflow permissions
     Examples:
       | users                  | Action          | Status            | FinalAction | Alerts | Domain             | DataSource  |
       | import_lc_supervisor   | Request Release | Release Requested | Release     | W%     | Import LC          | BankTrade   |
-
+      | import_lc_supervisor   | Request Reject  | Reject Requested  | Reject      | W%     | Import LC          | BankTrade   |
   Scenario Outline: 6 - Positive test for Import LC Supervisor execute Investigation Required from Escalation Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu

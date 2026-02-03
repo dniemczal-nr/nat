@@ -52,6 +52,7 @@ Feature:  OOTB - Mass Actions - Add Note, Task, Email, Notification and Export C
       | inward_lg_investigator      |
       | inward_lg_supervisor        |
       | incoming_coll_investigator  |
+      | incoming_coll_supervisor    |
       | import_lc_investigator      |
       | outward_lg_investigator     |
       | import_lc_supervisor        |

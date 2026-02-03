@@ -45,8 +45,9 @@ Feature:  Permissions - 180 - Notifications - Send
       | outgoing_coll_supervisor   | Outgoing Coll Supervisor Test User          | %Outgoing%         |
       | inward_lg_investigator     | Inward LG Investigator                      | %Inward LG%        |
       | inward_lg_supervisor       | Inward LG Supervisor                        | %Inward LG%        |
-      | incoming_coll_investigator | Incoming Coll Investigator                  |  %Incoming Coll%   |
-      | import_lc_investigator     | Import LC Investigator                      |  %Import LC%       |
+      | incoming_coll_investigator | Incoming Coll Investigator                  | %Incoming Coll%    |
+      | incoming_coll_supervisor   | Incoming Coll Supervisor                    | %Incoming Coll%    |
+      | import_lc_investigator     | Import LC Investigator                      | %Import LC%        |
       | outward_lg_investigator    | Outward LG Investigator                     | %Outward LG%       |
       | import_lc_supervisor       | Import LC Supervisor                        | %Import LC%        |
       | export_lc_investigator     | Export LC Investigator                      | %Export LC%        |
