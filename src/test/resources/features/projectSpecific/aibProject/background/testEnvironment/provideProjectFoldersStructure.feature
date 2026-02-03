@@ -12,7 +12,6 @@ Feature: Provide AutoTest Folder Structure in SVN and locally
     #And I create new directory with "errorsScreenshots" as name in SVN "Automation Tests Environment Workspace" folder if it does not exist
     #And I create new directory with "rtAlertsHistory" as name in SVN "Automation Tests Environment Workspace" folder if it does not exist
 
-
     #And I create test file "lastBatchwatchCustomersPutDate.txt" with content "1999-09-09 00:00" in "Temporary data" test files directory
     #And I create test file "lastCatPutDate.txt" with content "1999-09-09 00:00" in "Temporary data" test files directory
     #And I create test file "lastImportedDeltaWorldcheckListName.txt" with content "" in "Temporary data" test files directory

@@ -55,7 +55,7 @@ public class Constants {
     public static final String sProjectName = "projectName";
     public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
 
-    public static final String sBatchServerConnectingMethod = "batchServerConnectingMethod";
+    public static final String sServerConnectingMethod = "serverConnectingMethod";
     public static final String sBatchServerUserName = "batchServerUserName";
     public static final String sBatchServerHost = "batchServerHost";
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";

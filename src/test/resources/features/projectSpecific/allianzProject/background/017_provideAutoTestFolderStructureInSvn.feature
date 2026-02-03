@@ -14,7 +14,7 @@ Feature: Provide AutoTest Folder Structure In SVN
     #And I create new directory with "rtAlertsHistory" as name in SVN "Automation Tests Environment Workspace" folder if it does not exist
 
     #And I create test file "lastBatchwatchCustomersPutDate.txt" with content "1999-09-09 00:00" in "Temporary data" test files directory
-    And I create test file "lastCatPutDate.txt" with content "1999-09-09 00:00" in "Temporary data" test files directory
+    #And I create test file "lastCatPutDate.txt" with content "1999-09-09 00:00" in "Temporary data" test files directory
     #And I create test file "lastImportedDeltaWorldcheckListName.txt" with content "" in "Temporary data" test files directory
     #And I create test file "lastSetCronScheduleDatetime.txt" with content "1999-09-09 00:00" in "Temporary data" test files directory
     #And I create test file "subjectsIdsAlreadyEnteredByBatch.txt" with content "" in "Temporary data" test files directory
@@ -26,8 +26,8 @@ Feature: Provide AutoTest Folder Structure In SVN
     And I put file "CUSTOMER_ACCOUNT_LINK_20160201.txt" from "CUSTOMER_ACCOUNT_LINKS" local test files to SVN "Batch Acquisition" folder if it does not exist there
     And I put file "TRANSACTIONS_20160201.txt" from "TRANSACTIONS" local test files to SVN "Batch Acquisition" folder if it does not exist there
 
-    And I put file "lastCatPutDate.txt" from "Temporary data" local test files to SVN "Batch Acquisition" folder if it does not exist there
-    And I delete "lastCustomersPutDate.txt" file or folder from SVN "Automation Tests Environment Workspace" folder
+    #And I put file "lastCatPutDate.txt" from "Temporary data" local test files to SVN "Batch Acquisition" folder if it does not exist there
+    #And I delete "lastCustomersPutDate.txt" file or folder from SVN "Automation Tests Environment Workspace" folder
     #And I delete "BatchAcquisition" file or folder from SVN "Automation Tests Environment Workspace" folder
     #And I put file "lastImportedDeltaWorldcheckListName.txt" from "Temporary data" local test files to SVN "Automation Tests Environment Workspace" folder if it does not exist there
     #And I put file "lastSetCronScheduleDatetime.txt" from "Temporary data" local test files to SVN "Automation Tests Environment Workspace" folder if it does not exist there

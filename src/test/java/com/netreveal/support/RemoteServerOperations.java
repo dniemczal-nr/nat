@@ -315,32 +315,74 @@ public class RemoteServerOperations {
         return false;
     }
 
-    public Boolean checkWlmShared(String nodename) throws JSchException {
+    public Boolean checkWlmShared(String nodename, int batchServerNo) throws JSchException {
+        String connectionMethod = Config.getServerConnectingMethod();
         switch (nodename) {
             case "UI":
-                tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
-                        Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
-                        Config.getAppHostUserPassword(), 2);
+                if (connectionMethod.equals("password")) {
+                    setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
+                            Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                            Config.getBatchServerPassword(batchServerNo));
+                }
+                if (connectionMethod.equals("key")) {
+                    setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
+                            Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                            Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                } else {
+                    logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                            + " in <this_environment>.properties file to specify this.");
+                }
                 break;
             case "RT":
-                tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
-                        Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
-                        Config.getAppHostUserPassword(), 2);
+                if (connectionMethod.equals("password")) {
+                    setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
+                            Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                            Config.getBatchServerPassword(batchServerNo));
+                }
+                if (connectionMethod.equals("key")) {
+                    setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
+                            Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                            Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                } else {
+                    logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                            + " in <this_environment>.properties file to specify this.");
+                }
                 break;
             case "BATCH":
-                tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
-                        Config.getBatchServerHost(1), Integer.parseInt(Config.getBatchServerPort(1)),
-                        Config.getAppHostUserPassword(), 2);
+                if (connectionMethod.equals("password")) {
+                    setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
+                            Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                            Config.getBatchServerPassword(batchServerNo));
+                }
+                if (connectionMethod.equals("key")) {
+                    setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
+                            Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                            Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                } else {
+                    logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                            + " in <this_environment>.properties file to specify this.");
+                }
                 break;
             case "SMBD":
-                tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
-                        Config.getSmbdServerHost(), Integer.parseInt(Config.getBatchServerPort(1)),
-                        Config.getAppHostUserPassword(), 2);
+                if (connectionMethod.equals("password")) {
+                    setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
+                            Config.getSmbdServerHost(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                            Config.getBatchServerPassword(batchServerNo));
+                }
+                if (connectionMethod.equals("key")) {
+                    setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
+                            Config.getSmbdServerHost(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                            Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                } else {
+                    logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                            + " in <this_environment>.properties file to specify this.");
+                }
                 break;
             default:
                 logger.error("No host specified");
                 break;
         }
+
         try {
             sftpChannel = (ChannelSftp) session.openChannel("sftp");
             sftpChannel.connect();
@@ -502,7 +544,8 @@ public class RemoteServerOperations {
         return false;
     }
 
-    public boolean tryToConnectWithRemoteServerWithPasswordInAttempts(String username, String host, int port, String password,
+    public boolean tryToConnectWithRemoteServerWithPasswordInAttempts(String username, String host, int port, String
+            password,
                                                                       int maxAttempts) {
         for (int count = 0; count <= maxAttempts; count++) {
             try {

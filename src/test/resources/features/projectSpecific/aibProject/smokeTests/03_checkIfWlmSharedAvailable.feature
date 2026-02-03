@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@AIB_SmokeTests" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AIB_SmokeTests
+@wlmShared
 
 Feature: 03 - Smoke - Check if WLM-Shared is available
 

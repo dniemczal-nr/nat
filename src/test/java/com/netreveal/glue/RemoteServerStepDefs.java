@@ -45,7 +45,7 @@ public class RemoteServerStepDefs {
 
     @Given("I set connection with {int} BATCH server using proper method according to environment")
     public void iSetConnectionWithBatchServerUsingMethodAccordingToEnvironment(int batchServerNo) {
-        String connectionMethod = Config.getBatchServerConnectingMethod();
+        String connectionMethod = Config.getServerConnectingMethod();
         if (connectionMethod.equals("password")) {
             remoteServerOperations.setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
                     Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),

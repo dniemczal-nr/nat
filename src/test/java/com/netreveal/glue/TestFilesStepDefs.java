@@ -50,7 +50,7 @@ public class TestFilesStepDefs {
 
     @Then("I check WLM Shared mount on \\\"([^\\\"]*)\\\" host$")
     public void iCheckWlmSharedMountOnHost(String host) throws JSchException {
-        remoteServerOperations.checkWlmShared(host);
+        remoteServerOperations.checkWlmShared(host, 1);
     }
 
     @Then("I check if configuration is deployed$")
