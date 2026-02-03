@@ -13,13 +13,13 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
 
     Examples:
       | customer                  | checkName                                                 | value   |
-      | P_BADNEWS_P01_00038       | Bad News Risk                                             | 55000   |
-      | P_BADNEWS_P02_00038       | Bad News Risk                                             | 55000   |
-      | P_BADNEWS_P03_00038       | Bad News Risk                                             | 5000    |
+      | P_BADNEWS_P01_00038       | Bad News Risk                                             | 150000   |
+      | P_BADNEWS_P02_00038       | Bad News Risk                                             | 150000   |
+      | P_BADNEWS_P03_00038       | Bad News Risk                                             | 150000    |
       | P_BADNEWS_N01_00038       | Bad News Risk                                             | 0       |
-      | C_BADNEWS_P01_00038       | Bad News Risk                                             | 55000   |
-      | C_BADNEWS_P02_00038       | Bad News Risk                                             | 55000   |
-      | C_BADNEWS_P03_00038       | Bad News Risk                                             | 5000    |
+      | C_BADNEWS_P01_00038       | Bad News Risk                                             | 150000   |
+      | C_BADNEWS_P02_00038       | Bad News Risk                                             | 150000   |
+      | C_BADNEWS_P03_00038       | Bad News Risk                                             | 150000    |
       | C_BADNEWS_N01_00038       | Bad News Risk                                             | 0       |
       | P_BUS_RELAT_P01_00038     | Business relations with main customers and providers Risk | 3       |
       | P_BUS_RELAT_P02_00038     | Business relations with main customers and providers Risk | 5000    |
@@ -39,30 +39,30 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | C_CHANNEL_P01_00038       | Delivery Channel Risk                                     | 1       |
       | C_CHANNEL_P02_00038       | Delivery Channel Risk                                     | 2       |
       | P_CHANNEL_N01_00038       | Delivery Channel Risk                                     | 0       |
-      | P_UNWANTED_P01_00038      | Unwanted Flag Risk                                        | 1000000 |
-      | C_UNWANTED_P01_00038      | Unwanted Flag Risk                                        | 1000000 |
+      | P_UNWANTED_P01_00038      | Unwanted Flag Risk                                        | 5000000 |
+      | C_UNWANTED_P01_00038      | Unwanted Flag Risk                                        | 5000000 |
       | P_UNWANTED_N01_00038      | Unwanted Flag Risk                                        | 0       |
-      | P_MAINPLACE_P01_00038     | Main place of Business risk                               | 55000   |
-      | C_MAINPLACE_P01_00038     | Main place of Business risk                               | 55000   |
+      | P_MAINPLACE_P01_00038     | Main place of Business risk                               | 150000   |
+      | C_MAINPLACE_P01_00038     | Main place of Business risk                               | 150000   |
       | P_MAINPLACE_N01_00038     | Main place of Business risk                               | 0       |
-      | P_PEP_INGESTED_P01_00038  | PEP Ingested Status Risk                                  | 55000   |
+      | P_PEP_INGESTED_P01_00038  | PEP Ingested Status Risk                                  | 150000   |
       | P_PEP_INGESTED_N01_00038  | PEP Ingested Status Risk                                  | 0       |
-      | P_RCA_P01_00038           | RCA Status Risk                                           | 55000   |
-      | C_RCA_P01_00038           | RCA Status Risk                                           | 55000   |
+      | P_RCA_P01_00038           | RCA Status Risk                                           | 150000   |
+      | C_RCA_P01_00038           | RCA Status Risk                                           | 150000   |
       | P_RCA_N01_00038           | RCA Status Risk                                           | 0       |
-      | P_RELEVANT_P01_00038      | Relevant Links Risk                                       | 55000   |
-      | C_RELEVANT_P01_00038      | Relevant Links Risk                                       | 55000   |
+      | P_RELEVANT_P01_00038      | Relevant Links Risk                                       | 150000   |
+      | C_RELEVANT_P01_00038      | Relevant Links Risk                                       | 150000   |
       | P_RELEVANT_N01_00038      | Relevant Links Risk                                       | 0       |
       | P_SOURCEFUNDS_P01_00038   | Source Of Funds Risk                                      | 1       |
       | P_SOURCEFUNDS_P02_00038   | Source Of Funds Risk                                      | 2       |
       | C_SOURCEFUNDS_P01_00038   | Source Of Funds Risk                                      | 1       |
       | C_SOURCEFUNDS_P02_00038   | Source Of Funds Risk                                      | 2       |
       | P_SOURCEFUNDS_N01_00038   | Source Of Funds Risk                                      | 0       |
-      | P_POSITION_HELD_P01_00038 | Position Held Risk                                        | 1500    |
+      | P_POSITION_HELD_P01_00038 | Position Held Risk                                        | 150    |
       | P_POSITION_HELD_P02_00038 | Position Held Risk                                        | 1       |
       | P_POSITION_HELD_N01_00038 | Position Held Risk                                        | 0       |
-      | P_SECOND_SAR_P01_00038    | Second Level SAR Risk                                     | 55100   |
-      | C_SECOND_SAR_P01_00038    | Second Level SAR Risk                                     | 55100   |
+      | P_SECOND_SAR_P01_00038    | Second Level SAR Risk                                     | 150100   |
+      | C_SECOND_SAR_P01_00038    | Second Level SAR Risk                                     | 150100   |
       | P_SECOND_SAR_N01_00038    | Second Level SAR Risk                                     | 0       |
       | P_SECOND_SAR_N02_00038    | Second Level SAR Risk                                     | 0       |
       | P_PREPAID_P01_00038       | Number of prepaid cards Risk                              | 3       |
@@ -75,14 +75,14 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | C_SAFEDEPOSIT_P01_00038   | Number of safe deposit boxes Risk                         | 1       |
       | C_SAFEDEPOSIT_P02_00038   | Number of safe deposit boxes Risk                         | 2       |
       | P_SAFEDEPOSIT_N01_00038   | Number of safe deposit boxes Risk                         | 0       |
-      | C_COUNTRYINCORP_P01_00038 | Country of incorporation  Risk                            | 1500    |
+      | C_COUNTRYINCORP_P01_00038 | Country of incorporation  Risk                            | 150    |
       | C_COUNTRYINCORP_N01_00038 | Country of incorporation  Risk                            | 0       |
-      | C_LEGALADRESS_P01_00038   | Country of legal address Risk                             | 55000   |
+      | C_LEGALADRESS_P01_00038   | Country of legal address Risk                             | 150000   |
       | C_LEGALADRESS_N01_00038   | Country of legal address Risk                             | 0       |
-      | P_ORIGIN_P01_00038        | Country of Origin Risk                                    | 1500    |
+      | P_ORIGIN_P01_00038        | Country of Origin Risk                                    | 150    |
       | P_ORIGIN_N01_00038        | Country of Origin Risk                                    | 0       |
-      | P_CRIMTERROR_P01_00038    | Criminal Terrorism Allegation Risk                        | 55000   |
-      | C_CRIMTERROR_P01_00038    | Criminal Terrorism Allegation Risk                        | 55000   |
+      | P_CRIMTERROR_P01_00038    | Criminal Terrorism Allegation Risk                        | 150000   |
+      | C_CRIMTERROR_P01_00038    | Criminal Terrorism Allegation Risk                        | 150000   |
       | P_CRIMTERROR_N01_00038    | Criminal Terrorism Allegation Risk                        | 0       |
       | P_EMPLOYMENT_P01_00038    | Employment Status Risk                                    | 2       |
       | C_EMPLOYMENT_P01_00038    | Employment Status Risk                                    | 2       |
@@ -103,12 +103,12 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | P_SOURCEWEALTH_P01_00038  | Source of Wealth Risk                                     | 5000    |
       | C_SOURCEWEALTH_P01_00038  | Source of Wealth Risk                                     | 5000    |
       | P_SOURCEWEALTH_N01_00038  | Source of Wealth Risk                                     | 0       |
-      | C_BEARER_P01_00038        | Companies issuing bearer shares risk                      | 55000   |
+      | C_BEARER_P01_00038        | Companies issuing bearer shares risk                      | 150000   |
       | C_BEARER_N01_00038        | Companies issuing bearer shares risk                      | 0       |
       | C_ARMAMENTS_P01_00038     | Armaments Flag Risk                                       | 5000    |
       | C_ARMAMENTS_N01_00038     | Armaments Flag Risk                                       | 0       |
-      | P_TRUSTEE_P01_00038       | Trustee Risk                                              | 55000   |
-      | C_TRUSTEE_P01_00038       | Trustee Risk                                              | 55000   |
+      | P_TRUSTEE_P01_00038       | Trustee Risk                                              | 5000   |
+      | C_TRUSTEE_P01_00038       | Trustee Risk                                              | 5000   |
       | P_TRUSTEE_N01_00038       | Trustee Risk                                              | 0       |
       | C_COMPANYFORM_P01_00038   | Company Form Risk                                         | 5000    |
       | C_COMPANYFORM_N01_00038   | Company Form Risk                                         | 0       |
@@ -127,8 +127,8 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | C_BREL_NUMBER_P01_00038   | Business Relationship Number Risk                         | 2       |
       | P_BREL_NUMBER_N01_00038   | Business Relationship Number Risk                         | 0       |
       | C_BREL_NUMBER_N02_00038   | Business Relationship Number Risk                         | 0       |
-      | P_FACE2FACE_P01_00038     | Face-To-Face Risk                                         | 55000   |
-      | C_FACE2FACE_P01_00038     | Face-To-Face Risk                                         | 55000   |
+      | P_FACE2FACE_P01_00038     | Face-To-Face Risk                                         | 150000   |
+      | C_FACE2FACE_P01_00038     | Face-To-Face Risk                                         | 150000   |
       | P_FACE2FACE_N01_00038     | Face-To-Face Risk                                         | 0       |
       | C_FACE2FACE_N02_00038     | Face-To-Face Risk                                         | 0       |
       | P_CUSTSEGMENT_P01_00038   | Customer Segment Risk                                     | 3       |
@@ -136,8 +136,8 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | P_CUSTSEGMENT_N01_00038   | Customer Segment Risk                                     | 0       |
       | P_RESIDENCYFLAG_P01_00038 | Residency Flag Risk                                       | 5000    |
       | P_RESIDENCYFLAG_N01_00038 | Residency Flag Risk                                       | 0       |
-      | P_ECONOMIC_P01_00038      | Economic Group Risk                                       | 55100   |
-      | C_ECONOMIC_P01_00038      | Economic Group Risk                                       | 55100   |
+      | P_ECONOMIC_P01_00038      | Economic Group Risk                                       | 150100   |
+      | C_ECONOMIC_P01_00038      | Economic Group Risk                                       | 150100   |
       | P_ECONOMIC_N01_00038      | Economic Group Risk                                       | 0       |
       | P_ACTIVEWLM_P01_00038     | Active WLM Alert Risk                                     | 0       |
       | C_ACTIVEWLM_P01_00038     | Active WLM Alert Risk                                     | 0       |
@@ -160,9 +160,9 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
 #      | C_OFFSHORELEG_P01_00038   | Offshore legal Person Risk                                | 55000   |
 #      | C_OFFSHORELEG_N01_00038   | Offshore legal Person Risk                                | 0       |
 #      | P_OFFSHORELEG_N02_00038   | Offshore legal Person Risk                                | 0       |
-      | P_NATANDRESI_P01_00038    | Nationality and Residence Risk                            | 55000   |
-      | P_NATANDRESI_P02_00038    | Nationality and Residence Risk                            | 55000   |
-      | P_NATANDRESI_P03_00038    | Nationality and Residence Risk                            | 55000   |
+      | P_NATANDRESI_P01_00038    | Nationality and Residence Risk                            | 5000   |
+      | P_NATANDRESI_P02_00038    | Nationality and Residence Risk                            | 5000   |
+      | P_NATANDRESI_P03_00038    | Nationality and Residence Risk                            | 5000   |
       | P_NATANDRESI_N01_00038    | Nationality and Residence Risk                            | 0       |
 #70. Multiple Cash Transactions, 71. Length of customer relationship, 72. Adverse Media Risk are off for 00038
 #      | P_MUTLIPLECASH_P01_00038  | Multiple Cash Transactions Risk                           | 0       |
