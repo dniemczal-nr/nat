@@ -3,12 +3,10 @@
 
 @Background
 @SSSMP1VUIO-1359
-@snb_apps_93
-@snb_apps_93_2.02.0
-#Moving for the time saving to snb_apps_93_005
+@snb_apps_93@snb_apps_93_2.02.0
 @snb_apps_93_005
 
-  #SNB 1: Workflow for AML BankTrade (New > Under Investigation > Release Requested > Released)
+  #SNB 1: Workflow for AML BankTrade(New > Under Investigation > Release Requested > Released)
   #SNB 2: Workflow for SSU BankTrade (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
   #SNB 3: Workflow for Compliance BankTrade (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
 
