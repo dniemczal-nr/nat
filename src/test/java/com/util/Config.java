@@ -179,7 +179,7 @@ public class Config {
     }
 
     public static String getHomePath() {
-        return sHomeDir;
+        return sHomeDir + File.separator + Config.getAppHostUserName();
     }
 
 
