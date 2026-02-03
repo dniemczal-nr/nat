@@ -48,6 +48,9 @@ Feature:  Permissions - 178 - Tasks - Update
       | outgoing_coll_investigator | Outgoing Coll Investigator Test User         |
       | outgoing_coll_supervisor   | Outgoing Coll Supervisor Test User           |
       | inward_lg_investigator     | Inward LG Investigator                       |
+      | inward_lg_supervisor       | Inward LG Supervisor                         |
       | incoming_coll_investigator | Incoming Coll Investigator                   |
       | import_lc_investigator     | Import LC Investigator                       |
       | outward_lg_investigator    | Outward LG Investigator                      |
+      | import_lc_supervisor       | Import LC Supervisor                         |
+      | export_lc_investigator     | Export LC Investigator                       |

@@ -57,6 +57,9 @@ Feature:  OOTB - Notes and Files - Add and delete files
       | outgoing_coll_investigator  | Outgoing Coll       |
       | outgoing_coll_supervisor    | Outgoing Coll       |
       | inward_lg_investigator      | Inward LG           |
+      | inward_lg_supervisor        | Inward LG           |
       | incoming_coll_investigator  | Incoming Coll       |
       | import_lc_investigator      | Import LC           |
       | outward_lg_investigator     | Outward LG          |
+      | import_lc_supervisor        | Import LC           |
+      | export_lc_investigator      | Export LC           |
