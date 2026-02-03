@@ -423,17 +423,39 @@ public class RemoteServerOperations {
 
     public Boolean checkApplicationLogErrors(String nodeName, String fileName) throws JSchException {
         String nodeLoc = "";
+        String connectionMethod = Config.getServerConnectingMethod();
+        int batchServerNo = 1;
         switch (nodeName) {
             case "RT":
-                tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
-                        Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(1)),
-                        Config.getAppHostUserPassword(), 2);
+                if (connectionMethod.equals("password")) {
+                    setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
+                            Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                            Config.getBatchServerPassword(batchServerNo));
+                }
+                if (connectionMethod.equals("key")) {
+                    setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
+                            Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                            Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                } else {
+                    logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                            + " in <this_environment>.properties file to specify this.");
+                }
                 nodeLoc = "NetReveal_RT_PROC_1";
                 break;
             case "BATCH":
-                tryToConnectWithRemoteServerWithPasswordInAttempts(Config.getAppHostUserName(),
-                        Config.getBatchServerHost(1), Integer.parseInt(Config.getBatchServerPort(1)),
-                        Config.getAppHostUserPassword(), 2);
+                if (connectionMethod.equals("password")) {
+                    setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
+                            Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                            Config.getBatchServerPassword(batchServerNo));
+                }
+                if (connectionMethod.equals("key")) {
+                    setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
+                            Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                            Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                } else {
+                    logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                            + " in <this_environment>.properties file to specify this.");
+                }
                 nodeLoc = "NetReveal_BATCH_1";
                 break;
             default:
