@@ -40,7 +40,7 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_sm_02 | My Work->My Delegated Tasks                                |                                          | is              | is not       |
       | test_b2bc_sm_02 | My Work->My Delegated Tasks->Daily View                    | My Delegated Tasks - Daily View          | is              | is           |
       | test_b2bc_sm_02 | My Work->My Delegated Tasks->Weekly View                   | My Delegated Tasks - Weekly View         | is              | is           |
-      | test_b2bc_sm_02 | My Work->My Delegated Tasks->Overdue                       | My Delegated Tasks - Overdue  View       | is              | is           |
+      | test_b2bc_sm_02 | My Work->My Delegated Tasks->Overdue                       | My Delegated Tasks - Overdue View        | is              | is           |
       | test_b2bc_sm_02 | My Work->My Notifications                                  |                                          | is              | is not       |
       | test_b2bc_sm_02 | My Work->My Notifications->Inbox                           | Notifications - Inbox                    | is              | is           |
       | test_b2bc_sm_02 | My Work->My Notifications->Sent Items                      | Notifications - Sent Items               | is              | is           |
@@ -60,7 +60,7 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_sm_02 | Dashboards                                                 |                                          | is              | is not       |
       | test_b2bc_sm_02 | Dashboards->Alerts Dashboard                               | Alerts Dashboard                         | is              | is           |
       | test_b2bc_sm_02 | Dashboards->Cases Dashboard                                | Cases Dashboard                          | is              | is           |
-      | test_b2bc_sm_02 | Dashboards->Customer Risk Dashboard                        | Customer Risk  Dashboard                 | is              | is           |
+      | test_b2bc_sm_02 | Dashboards->Customer Risk Dashboard                        | Customer Risk Dashboard                  | is              | is           |
       | test_b2bc_sm_02 | Dashboards->ML Dashboard                                   | Model Results Comparison - Mode: PASSIVE | is              | is           |
       | test_b2bc_sm_02 | Administration->Queuing and Routing                        |                                          | is              | is not       |
       | test_b2bc_sm_02 | Administration->Queuing and Routing->Manage Queues         | Manage Queues                            | is              | is           |
@@ -167,7 +167,7 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Administration->Queuing and Routing->Manage Expressions                   | Manage Expressions                           | is              | is           |
       | test_b2bc_cba_01 | Administration->Queuing and Routing->Import Configuration                 | Import Workflow Rules Configuration          | is              | is           |
       | test_b2bc_cba_01 | Administration->Queuing and Routing->Export Configuration                 | Export Configuration                         | is              | is           |
-      | test_b2bc_cba_01 | Administration->Queuing and Routing->Reload Configuration                 |                                              | is              | is           |
+      | test_b2bc_cba_01 | Administration->Queuing and Routing->Reload Configuration                 |                                              | is              | is not       |
       | test_b2bc_cba_01 | Workflow Configurator                                                     |                                              | is              | is not       |
       | test_b2bc_cba_01 | Workflow Configurator->Workflows                                          | Workflow List                                | is              | is           |
       | test_b2bc_cba_01 | Workflow Configurator->Import Workflows                                   | Workflow Import/Export                       | is              | is           |
@@ -205,7 +205,7 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Watchlist Manager->Processing                                             |                                              | is              | is not       |
       | test_b2bc_cba_01 | Watchlist Manager->Processing->Single Lookup                              | Single Lookup                                | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->Processing->Batch Processing                           | Batch Processing                             | is              | is           |
-      | test_b2bc_cba_01 | Watchlist Manager->Processing->Business Area processing                   | Business Area processing                     | is              | is           |
+      | test_b2bc_cba_01 | Watchlist Manager->Processing->Business Area processing                   | Business Area Processing                     | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->WLM Validation                                         |                                              | is              | is not       |
       | test_b2bc_cba_01 | Watchlist Manager->WLM Validation->WLM Validation Processing              | WLM Validation processing                    | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->WLM Validation->WLM Validation Results                 | WLM Validation processing results            | is              | is           |
@@ -273,7 +273,7 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Services Manager->Services Configuration                                  | Services Manager - Sequence List             | is              | is           |
       | test_b2bc_cba_01 | Services Manager->Import Configuration                                    | Import Configuration                         | is              | is           |
       | test_b2bc_cba_01 | Services Manager->Export Configuration                                    | Services Manager - Export                    | is              | is           |
-      | test_b2bc_cba_01 | Services Manager->Reload Configuration                                    |                                              | is              | is           |
+      | test_b2bc_cba_01 | Services Manager->Reload Configuration                                    |                                              | is              | is not       |
       | test_b2bc_cba_01 | Services Manager->Send Test Message                                       | Send Real-Time Message                       | is              | is           |
       | test_b2bc_cba_01 | Services Manager->Error Log                                               | Services Manager Error Log - List            | is              | is           |
       | test_b2bc_cba_01 | Services Manager->Operations                                              |                                              | is              | is not       |
