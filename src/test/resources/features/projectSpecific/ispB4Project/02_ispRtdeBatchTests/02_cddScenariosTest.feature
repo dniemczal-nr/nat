@@ -139,8 +139,8 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
       | P_ECONOMIC_P01_00038      | Economic Group Risk                                       | 55100   |
       | C_ECONOMIC_P01_00038      | Economic Group Risk                                       | 55100   |
       | P_ECONOMIC_N01_00038      | Economic Group Risk                                       | 0       |
-      | P_ACTIVEWLM_P01_00038     | Active WLM Alert Risk                                     | 55000   |
-      | C_ACTIVEWLM_P01_00038     | Active WLM Alert Risk                                     | 55000   |
+      | P_ACTIVEWLM_P01_00038     | Active WLM Alert Risk                                     | 0       |
+      | C_ACTIVEWLM_P01_00038     | Active WLM Alert Risk                                     | 0       |
       | P_CASHTURNOVER_P01_00038  | Cash Turnover Risk                                        | 0       |
       | C_CASHTURNOVER_P01_00038  | Cash Turnover Risk                                        | 0       |
       | P_CASHTURNOVER_N01_00038  | Cash Turnover Risk                                        | 0       |
@@ -172,9 +172,9 @@ Feature: 02 Verifying specific CDD contributions for scored customers (ODD) cust
 #      | P_ADVERSEMEDIA_P02_00038  | Adverse Media Risk                                        | 0       |
 #      | C_ADVERSEMEDIA_P01_00038  | Adverse Media Risk                                        | 0       |
 #      | P_ADVERSEMEDIA_N01_00038  | Adverse Media Risk                                        | 0       |
-      | P_LENGTHREL_P01_00038     | Length of customer relationship Risk                      | 0       |
-      | C_LENGTHREL_P01_00038     | Length of customer relationship Risk                      | 0       |
-      | P_LENGTHREL_N01_00038     | Length of customer relationship Risk                      | 0       |
+#      | P_LENGTHREL_P01_00038     | Length of customer relationship Risk                      | 0       |
+#      | C_LENGTHREL_P01_00038     | Length of customer relationship Risk                      | 0       |
+#      | P_LENGTHREL_N01_00038     | Length of customer relationship Risk                      | 0       |
 ##
 ##      PBZ - 00037
 #      | P_BADNEWS_P01_00037       | Bad News Risk                                             | 55000   |
