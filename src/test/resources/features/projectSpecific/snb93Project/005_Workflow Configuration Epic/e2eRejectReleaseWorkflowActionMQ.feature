@@ -16,7 +16,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
   Background:
     Given I open NetReveal Environment
   
-  Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts, send to final status and send 2nd Response message
+  Scenario Outline: A test to check if RT messages sent from MQ are properly processed to generate alerts, send to final status and send 2nd Response message
     When I clear the message queue "<1st Response Queue>"
     And I prepare an unique WLM TF message from SVN file "<XML File>"
     And I send the prepared WLM TF message for IMI CIB on queue "<Incoming Queue>"
