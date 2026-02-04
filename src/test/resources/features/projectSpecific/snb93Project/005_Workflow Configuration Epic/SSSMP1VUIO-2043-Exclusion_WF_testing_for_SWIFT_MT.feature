@@ -53,7 +53,7 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for SWIFT-MT
     And I set today date for field with name: "WC_UPDATED"
     And I set today date for field with name: "DATE_ADDED_TO_WATCHLIST"
     And I click button with label: "Save"
-    And I wait here for: "3" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I assert that I can see any element with the following field names and values
       | Excluded By | <name> |

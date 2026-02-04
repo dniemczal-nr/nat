@@ -50,7 +50,7 @@
        | Others                                                  | REASON_CODE         |
      And I select value: "Others" from dropdown list with name: "REASON_CODE"
      And I add and save comment on the Reason and Comment page staying on the current Alert
-     And I wait here for: "5" seconds
+     And I wait for end of the processing
      And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
        #Audit log verification
@@ -97,7 +97,7 @@
      And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
      And I click radio button with label: "Stay on this alert"
      And I click button with label: "Save"
-     And I wait here for: "2" seconds
+     And I wait for end of the processing
      And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
     # Ensure transaction status is updated to Failed this transaction
@@ -112,7 +112,7 @@
      And I filter results by "Realtime Message ID" column with "<realtimeMessageId>" value
      And I see value: "Passed" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
     # Check second response after alert is Released
-     And I wait here for: "5" seconds
+     And I wait for end of the processing
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
      And I save the response to file "testFiles/MxMessages/secondResponse.xml.out"
      And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/secondResponse.xml.out"

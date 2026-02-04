@@ -59,7 +59,7 @@ Feature: SSSMP1VUIO-2274 Second Response From New to Rejected on two alerts from
     And I confirm there is no second response on queue "<SecondResponseQueue>"
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID number <TransactionNumber> in the Message Id field
     And I should see "Open" in the "Response" column
@@ -102,20 +102,20 @@ Feature: SSSMP1VUIO-2274 Second Response From New to Rejected on two alerts from
     And I assert that Alert status is "Released"
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID number <TransactionNumber> in the Message Id field
-    And I wait here for: "8" seconds
+    And I wait for end of the processing
     And I assert that I can see any element with the following texts
       | No records found |
 
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "9" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
     And I search for the remembered transaction ID number <TransactionNumber> in the Message Id field
   #  And I should see "Failed" in the "Response" column
-    And I wait here for: "9" seconds
+    And I wait for end of the processing
     And I save the WLM TF response on queue "<SecondResponseQueue>"
     And I save the response to file "<OutputPath>"
     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "<OutputPath>"

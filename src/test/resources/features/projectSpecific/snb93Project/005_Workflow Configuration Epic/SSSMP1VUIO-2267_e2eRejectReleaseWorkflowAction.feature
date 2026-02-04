@@ -17,7 +17,7 @@ Feature: SSSMP1VUIO-2267 e2e NAT TC (Reject + Release Use Case) 2nd resp for MG 
       When I clear the message queue "<2nd Response Queue>"
       And I prepare a raw WLM TF message from SVN file "<XML File>"
       And I send the prepared WLM TF message for IMI CIB on queue "<Incoming Queue>"
-      And I wait here for: "5" seconds
+      And I wait here for: "1" seconds
       And I save the WLM TF response on queue "<1st Response Queue>"
       And I save the response to file "<Output Path>"
       And I read the checks from the response file and confirm HIT for first <value> tags "<Output Path>"
@@ -62,7 +62,7 @@ Feature: SSSMP1VUIO-2267 e2e NAT TC (Reject + Release Use Case) 2nd resp for MG 
          #Check Transaction status not updated
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+      And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID in the Message Id field
     And I should see "Open" in the "Response" column
@@ -105,23 +105,23 @@ Feature: SSSMP1VUIO-2267 e2e NAT TC (Reject + Release Use Case) 2nd resp for MG 
    #Check transaction deleted from Active Transactions
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+      And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID in the Message Id field
-    And I wait here for: "5" seconds
+      And I wait for end of the processing
     And I assert that I can see any element with the following texts
       | No records found |
 
      #Check Transaction status updated to Failed  <---Existing block
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
     And I search for the remembered transaction ID in the Message Id field
     And I should see "Failed" in the "Response" column
 
      #Check second response after alert is Released
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I save the WLM TF response on queue "<2nd Response Queue>"
     And I save the response to file "<Output Path>"
     And I read the checks from the response file and confirm APPROVED for second <value> tags "<Output Path>"

@@ -19,7 +19,7 @@ Feature: SSSMP1VUIO-1359 Testing - Workflow - BankTrade New to Released status
   Scenario: Sending a data message using MQ, and checking the WLM response for SSSMP1VUIO-1359-BankTradeNewToReleased.xml
     When I prepare an unique WLM TF messages from SVN file "SSSMP1VUIO-1359-BankTradeNewToReleased.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BTS.TO.SSS.REQUEST"
-    And I wait here for: "1" seconds
+    And I wait for end of the processing
     And I save WLM TF responses for previously sent messages from queue "SSS.TO.BTS.INITIAL" to file "testFiles/MxMessages/sanity/messages/SSSMP1VUIO-1359-BankTradeNewToReleased.xml.out"
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/SSSMP1VUIO-1359-BankTradeNewToReleased.xml.out"
 
