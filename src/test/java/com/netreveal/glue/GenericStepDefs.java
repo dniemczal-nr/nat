@@ -246,10 +246,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I enter value: \"([^\"]*)\" to text field with Id: \"([^\"]*)\"$")
     public void iEnterValueToTextFieldWithId(String value, String fieldId) throws Throwable {
-        waits.waitForElementVisibility(By.id(fieldId));
+        // waits.waitForElementVisibility(By.id(fieldId));
         driver.findElement(By.id(fieldId)).clear();
         driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(value));
-        iWaitForProcessingEnd();
+        // iWaitForProcessingEnd();
     }
 
     @When("^I enter random value to text field with Id: \"([^\"]*)\" and store it$")
@@ -688,7 +688,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             driver.findElement(By.xpath(xpath)).click();
             driver.switchTo();
         }
-        iWaitForProcessingEnd();
+        // iWaitForProcessingEnd();
     }
 
     @When("I check if Workflow Action Name Hidden Attribute is marked as: \"([^\"]*)\"$")

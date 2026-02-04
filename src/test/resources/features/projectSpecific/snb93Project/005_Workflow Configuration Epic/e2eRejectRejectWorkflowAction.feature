@@ -60,7 +60,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
          #Check Transaction status not updated
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
+    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
     And I search for the remembered transaction ID number 1 in the Message Id field
     And I should see "Open" in the "Response" column
     
