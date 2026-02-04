@@ -247,7 +247,7 @@
                                 <Grnshee>
                                     <Nm>remittance_garnishee_name_abafgsuya</Nm>
                                     <CtctDtls>
-                                        <Nm>garnishee_name_abafgsuya</Nm>
+                                        <Nm>garnishee_name</Nm>
                                     </CtctDtls>
                                 </Grnshee>
                                 <GrnshmtAdmstr>
