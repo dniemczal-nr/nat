@@ -28,8 +28,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -57,8 +57,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I wait here for: "5" seconds
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I wait here for: "5" seconds
     And I add and save comment on the Reason and Comment page
@@ -68,8 +68,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME              |
-      | Query Team Group              | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I wait here for: "5" seconds
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
@@ -107,8 +107,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I wait here for: "5" seconds
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -137,8 +137,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I wait here for: "5" seconds
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -146,8 +146,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME              |
-      | Query Team Group              | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I wait here for: "5" seconds
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
@@ -173,8 +173,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
 
     Examples:
-      | alerts | users                  | GroupName                    | Domain    | DataSource  |
-      | W%     | incoming_coll_investigator | Incoming Coll Investigator Group | Incoming Coll | BankTrade   |
+      | alerts | users                      | GroupName                        | Domain        | DataSource |
+      | W%     | incoming_coll_investigator | Incoming Coll Investigator Group | Incoming Coll | BankTrade  |
 
   Scenario Outline: Verify if Incoming Coll Investigator can perform Request Information from Under Investigation and No Response, and No response from Information Received.
     When I log into NetReveal as "<users>"
@@ -192,8 +192,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I wait here for: "5" seconds
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -201,8 +201,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME              |
-      | Query Team Group              | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I wait here for: "5" seconds
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
@@ -232,8 +232,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I wait here for: "5" seconds
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -241,8 +241,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME              |
-      | Query Team Group              | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I wait here for: "5" seconds
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
@@ -260,8 +260,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME              |
-      | Query Team Group              | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I wait here for: "5" seconds
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
@@ -273,8 +273,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
 
     Examples:
-      | alerts | users                  |  Domain    | GroupName                    | DataSource  |
-      | W%     | incoming_coll_investigator | Incoming Coll | Incoming Coll Investigator Group |  BankTrade   |
+      | alerts | users                      | Domain        | GroupName                        | DataSource |
+      | W%     | incoming_coll_investigator | Incoming Coll | Incoming Coll Investigator Group | BankTrade  |
 
 
   Scenario Outline: Verify if Incoming Coll Investigator can perform Request Escalation from Under Investigation and No Response.
@@ -293,8 +293,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I wait here for: "5" seconds
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -322,8 +322,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -331,8 +331,8 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME              |
-      | Query Team Group              | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I wait here for: "5" seconds
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
@@ -359,5 +359,5 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
 
 
     Examples:
-      | alerts | users                      |  Domain       | GroupName                         | DataSource  |
-      | W%     | incoming_coll_investigator | Incoming Coll | Incoming Coll Investigator Group  |  BankTrade   |
+      | alerts | users                      | Domain        | GroupName                        | DataSource |
+      | W%     | incoming_coll_investigator | Incoming Coll | Incoming Coll Investigator Group | BankTrade  |

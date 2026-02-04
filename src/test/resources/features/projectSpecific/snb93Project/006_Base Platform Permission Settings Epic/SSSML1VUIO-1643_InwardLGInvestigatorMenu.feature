@@ -22,10 +22,10 @@ Feature: SSSMP1VUIO-1643 - Inward LG Investigator Menu permissions
     And I see page with title: "Search Alerts - WLM View"
 #Home button, My Alerts button, My Tasks button and My Notification buttons
     And I assert that I can see any element with the following ids
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1689_button10_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1689_button10_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon |
 #Access Group Work All Alerts
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"

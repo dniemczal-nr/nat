@@ -30,7 +30,7 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
+      | VALUE                        | DROPDOWN FIELD NAME |
       | Inward LG Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Inward LG Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
@@ -41,8 +41,8 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
 
     Examples:
-      | users                  | Alerts | Domain             | DataSource  |
-      | inward_lg_supervisor   | W%     | Inward LG          | BankTrade   |
+      | users                | Alerts | Domain    | DataSource |
+      | inward_lg_supervisor | W%     | Inward LG | BankTrade  |
 
 
   Scenario Outline: 2 - Negative test for Inward LG Supervisor from Information Requested status
@@ -63,8 +63,8 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | Inward LG Investigator Group          | GROUP_ID            |
+      | VALUE                        | DROPDOWN FIELD NAME |
+      | Inward LG Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Inward LG Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I wait here for: "5" seconds
@@ -100,8 +100,8 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
     And I assert that Key Action "No Response" is not present on Alert Details Page
 
     Examples:
-      | users                  | Alerts | Domain             | DataSource  |
-      | inward_lg_supervisor   | W%     | Inward LG          | BankTrade     |
+      | users                | Alerts | Domain    | DataSource |
+      | inward_lg_supervisor | W%     | Inward LG | BankTrade  |
 
   Scenario Outline: 3 - Negative test for Inward LG Supervisor from No Response status
     When I log into NetReveal as "admin"
@@ -121,7 +121,7 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
+      | VALUE                        | DROPDOWN FIELD NAME |
       | Inward LG Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Inward LG Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
@@ -145,7 +145,7 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | No Information Provided | REASON_CODE         |
     And I add and save comment on the Reason and Comment page
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
+      | VALUE                        | DROPDOWN FIELD NAME |
       | Inward LG Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Inward LG Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
@@ -171,9 +171,8 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Information" is not present on Alert Details Page
 
     Examples:
-      | users                  | Alerts | Domain             | DataSource  |
-      | inward_lg_supervisor   | W%     | Inward LG          | BankTrade     |
-
+      | users                | Alerts | Domain    | DataSource |
+      | inward_lg_supervisor | W%     | Inward LG | BankTrade  |
 
 
   Scenario Outline: 4 - Positive test Investigation Required for Inward LG Supervisor from Reject Requested, Release Requested status
@@ -228,9 +227,9 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
     Then I assert that Alert status is "Under Investigation"
 
     Examples:
-      | users                  | Action          | Status            | Alerts | Domain             | DataSource  |
-      | inward_lg_supervisor   | Request Release | Release Requested | W%     | Inward LG          | BankTrade   |
-      | inward_lg_supervisor   | Request Reject  | Reject Requested  | W%     | Inward LG          | BankTrade   |
+      | users                | Action          | Status            | Alerts | Domain    | DataSource |
+      | inward_lg_supervisor | Request Release | Release Requested | W%     | Inward LG | BankTrade  |
+      | inward_lg_supervisor | Request Reject  | Reject Requested  | W%     | Inward LG | BankTrade  |
 
   Scenario Outline: 5 - Positive test Reject,Release for Inward LG Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
@@ -279,9 +278,9 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
     And I assert that Key Action "<FinalAction>" is present on Alert Details Page
 
     Examples:
-      | users                  | Action          | Status            | FinalAction | Alerts | Domain             | DataSource  |
-      | inward_lg_supervisor   | Request Release | Release Requested | Release     | W%     | Inward LG          | BankTrade   |
-      | inward_lg_supervisor   | Request Reject  | Reject Requested  | Rejected    | W%     | Inward LG          | BankTrade   |
+      | users                | Action          | Status            | FinalAction | Alerts | Domain    | DataSource |
+      | inward_lg_supervisor | Request Release | Release Requested | Release     | W%     | Inward LG | BankTrade  |
+      | inward_lg_supervisor | Request Reject  | Reject Requested  | Rejected    | W%     | Inward LG | BankTrade  |
 
   Scenario Outline: 6 - Positive test for Inward LG Supervisor execute Investigation Required from Escalation Requested status
     When I log into NetReveal as "admin"
@@ -337,8 +336,8 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
 
 
     Examples:
-      | users                  | Alerts | Domain             | DataSource  |
-      | inward_lg_supervisor   | W%     | Inward LG          | BankTrade     |
+      | users                | Alerts | Domain    | DataSource |
+      | inward_lg_supervisor | W%     | Inward LG | BankTrade  |
 
 
   Scenario Outline: 7 - Positive test Reject for Inward LG Supervisor from Reject Requested status
@@ -396,9 +395,8 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
     And I assert that Alert status is "Rejected"
 
     Examples:
-      | users                  | Action         | Status           | Alerts | Domain             | DataSource  |
-      | inward_lg_supervisor   | Request Reject | Reject Requested | W%     | Inward LG          | BankTrade   |
-
+      | users                | Action         | Status           | Alerts | Domain    | DataSource |
+      | inward_lg_supervisor | Request Reject | Reject Requested | W%     | Inward LG | BankTrade  |
 
 
   Scenario Outline: 8 - Positive test Release for Inward LG Supervisor from Release Requested status
@@ -451,8 +449,8 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
     And I assert that Alert status is "Released"
 
     Examples:
-      | users                  | Action          | Status            | Domain             | DataSource  |
-      | inward_lg_supervisor   | Request Release | Release Requested | Inward LG          | BankTrade   |
+      | users                | Action          | Status            | Domain    | DataSource |
+      | inward_lg_supervisor | Request Release | Release Requested | Inward LG | BankTrade  |
 
 
   Scenario Outline: 9 - Escalated Alert - Positive test for Inward LG Supervisor to perform Escalate to Compliance
@@ -461,12 +459,12 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
     And I open menu item: "Group Work->All Alerts"
     And I am clearing search criteria on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value              |
-      | Date From       | 26/01/2026         |
-      | Active/Inactive | Active             |
-      | Status          | New                |
-      | Type/Sub-Type   | Inward LG |
-      | Data Source     | <DataSource>       |
+      | field           | value        |
+      | Date From       | 26/01/2026   |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Type/Sub-Type   | Inward LG    |
+      | Data Source     | <DataSource> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
@@ -492,18 +490,18 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Date From       | 26/01/2026           |
       | Active/Inactive | Active               |
       | Status          | Escalation Requested |
-      | Type/Sub-Type   | Inward LG   |
+      | Type/Sub-Type   | Inward LG            |
       | Data Source     | <DataSource>         |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I select key action type: "Escalate to Compliance"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                                    | DROPDOWN FIELD NAME              |
-      | Compliance Investigator Group            | GROUP_ID                         |
+      | VALUE                         | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Alert status is "Compliance Confirmation"
 
     Examples:
-      | users                     | DataSource  |
-      | inward_lg_supervisor      | BankTrade     |
+      | users                | DataSource |
+      | inward_lg_supervisor | BankTrade  |
