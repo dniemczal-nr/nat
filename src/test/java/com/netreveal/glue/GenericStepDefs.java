@@ -313,37 +313,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\" Faster$")
-    public void iSelectValueFromDropdownListWithNameFaster(String value, String listName) throws Throwable {
-        WebElement dropdown = null;
-        List<By> locators = Arrays.asList(
-                By.name(listName),
-                By.id(listName),
-                By.xpath("//select[@name='" + listName + "']")
-        );
-        for (By locator : locators) {
-            try {
-                dropdown = driver.findElement(locator);
-                break;
-            } catch (java.util.NoSuchElementException ignored) {
-            }
-        }
-        if (dropdown == null) {
-            throw new java.util.NoSuchElementException("Dropdown with name '" + listName + "' not found.");
-        }
-        boolean jsSet = false;
-        try {
-            String script = "var sel=arguments[0],val=arguments[1];"
-                    + "for(var i=0;i<sel.options.length;i++){"
-                    + " if(sel.options[i].text.trim()===val.trim()){"
-                    + "  sel.selectedIndex=i;"
-                    + "  sel.dispatchEvent(new Event('change', {bubbles:true}));"
-                    + "  return true;"
-                    + " }"
-                    + "} return false;";
-            jsSet = (Boolean) ((JavascriptExecutor) driver).executeScript(script, dropdown, value);
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to execute JavaScript for selecting value in dropdown.", e);
-        }
+    public void iSelectValueFromDropdownListWithNameFaster(String value, String listName) {
+        Utils utils = new Utils();
+        WebElement dropdown = utils.findDropdownByNameOrId(listName);
+        boolean jsSet = utils.selectDropdownValueByJs(dropdown, value);
         if (!jsSet) {
             try {
                 new Select(dropdown).selectByVisibleText(value);
@@ -352,7 +325,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
         if (Optional.ofNullable(dropdown.getAttribute("class")).orElse("").contains("reload")) {
-            new Utils().waitForTableProcessingToFinish();
+            utils.waitForTableProcessingToFinish();
         }
     }
 
