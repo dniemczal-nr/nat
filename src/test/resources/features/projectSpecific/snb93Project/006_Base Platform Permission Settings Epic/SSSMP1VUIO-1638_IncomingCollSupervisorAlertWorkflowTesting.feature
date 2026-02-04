@@ -228,8 +228,9 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     Then I assert that Alert status is "Under Investigation"
 
     Examples:
-      | users                  | Action          | Status            | Alerts | Domain             | DataSource  |
-      | incoming_coll_supervisor   | Request Release | Release Requested | W%     | Incoming Coll          | BankTrade     |
+      | users                       | Action          | Status            | Alerts | Domain            | DataSource    |
+      | incoming_coll_supervisor    | Request Release | Release Requested | W%     | Incoming Coll     | BankTrade     |
+      | incoming_coll_supervisor    | Request Reject  | Reject Requested  | W%     | Incoming Coll     | BankTrade     |
 
   Scenario Outline: 5 - Positive test Reject,Release for Incoming Coll Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
@@ -278,8 +279,9 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I assert that Key Action "<FinalAction>" is present on Alert Details Page
 
     Examples:
-      | users                  | Action          | Status            | FinalAction | Alerts | Domain             | DataSource  |
-      | incoming_coll_supervisor   | Request Release | Release Requested | Release     | W%     | Incoming Coll          | BankTrade   |
+      | users                       | Action          | Status            | FinalAction | Alerts | Domain             | DataSource  |
+      | incoming_coll_supervisor    | Request Release | Release Requested | Release     | W%     | Incoming Coll      | BankTrade   |
+      | incoming_coll_supervisor    | Request Reject  | Reject Requested  | Reject      | W%     | Incoming Coll      | BankTrade   |
 
   Scenario Outline: 6 - Positive test for Incoming Coll Supervisor execute Investigation Required from Escalation Requested status
     When I log into NetReveal as "admin"
