@@ -59,9 +59,9 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
       | test_vpl_sm_01 | Back Office->Events                                        | Search Events                            | is              | is           |
       | test_vpl_sm_01 | Back Office->Applications                                  |                                          | is              | is           |
       | test_vpl_sm_01 | Dashboards                                                 |                                          | is              | is not       |
+      | test_vpl_sm_01 | Dashboards->Customer Risk Dashboard                        | Customer Risk Dashboard                  | is              | is           |
       | test_vpl_sm_01 | Dashboards->Alerts Dashboard                               | Alerts Dashboard                         | is              | is           |
       | test_vpl_sm_01 | Dashboards->Cases Dashboard                                | Cases Dashboard                          | is              | is           |
-      | test_vpl_sm_01 | Dashboards->Customer Risk Dashboard                        | Customer Risk Dashboard                  | is              | is           |
       | test_vpl_sm_01 | Dashboards->ML Dashboard                                   | Model Results Comparison - Mode: PASSIVE | is              | is           |
       | test_vpl_sm_01 | Administration->Queuing and Routing                        |                                          | is              | is not       |
       | test_vpl_sm_01 | Administration->Queuing and Routing->Manage Queues         | Manage Queues                            | is              | is           |
@@ -99,10 +99,10 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
       | test_vpl_sa_01 | Back Office->Subjects                              |                              | is              | is not       |
       | test_vpl_sa_01 | Back Office->Subjects->Customers                   | Search Subjects              | is              | is not       |
       | test_vpl_sa_01 | Back Office->Subjects->Associated Parties          | Search Subjects              | is              | is           |
+      | test_vpl_sa_01 | Back Office->Accounts                              | Search Accounts              | is              | is           |
       | test_vpl_sa_01 | Back Office->Transactions                          | Search Transactions          | is              | is           |
       | test_vpl_sa_01 | Back Office->Cards                                 | Search Cards                 | is              | is not       |
       | test_vpl_sa_01 | Back Office->Events                                | Search Events                | is              | is           |
-      | test_vpl_sa_01 | Back Office->Accounts                              | Search Accounts              | is              | is           |
       | test_vpl_sa_01 | Administration->Queuing and Routing                |                              | is              | is not       |
       | test_vpl_sa_01 | Administration->Queuing and Routing->Manage Queues | Manage Queues                | is              | is           |
 
@@ -294,8 +294,8 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
     Examples:
       | user           | page                                 | title                        | isItemAvailable | isStepActive |
       | test_vpl_ro_01 | Group Work                           |                              | is              | is not       |
-      | test_vpl_ro_01 | Group Work->All Cases                | Search All Cases             | is              | is           |
       | test_vpl_ro_01 | Group Work->All Alerts               | Search Alerts - Generic View | is              | is           |
+      | test_vpl_ro_01 | Group Work->All Cases                | Search All Cases             | is              | is           |
       | test_vpl_ro_01 | Dashboards->Alerts Dashboard         | Alerts Dashboard             | is              | is           |
       | test_vpl_ro_01 | Dashboards->Cases Dashboard          | Cases Dashboard              | is              | is           |
       | test_vpl_ro_01 | Dashboards->Detection Dashboard      | Detection Dashboard          | is              | is           |

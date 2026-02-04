@@ -53,14 +53,15 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_sm_02 | Back Office->Subjects                                      |                                          | is              | is not       |
       | test_b2bc_sm_02 | Back Office->Subjects->Customers                           | Search Subjects                          | is              | is           |
       | test_b2bc_sm_02 | Back Office->Subjects->Associated Parties                  | Search Subjects                          | is              | is           |
+      | test_b2bc_sm_02 | Back Office->Accounts                                      | Search Accounts                          | is              | is           |
       | test_b2bc_sm_02 | Back Office->Transactions                                  | Search Transactions                      | is              | is           |
       | test_b2bc_sm_02 | Back Office->Cards                                         | Search Cards                             | is              | is           |
       | test_b2bc_sm_02 | Back Office->Events                                        | Search Events                            | is              | is           |
-      | test_b2bc_sm_02 | Back Office->Accounts                                      | Search Accounts                          | is              | is           |
+      | test_b2bc_sm_02 | Back Office->Applications                                  |                                          | is              | is           |
       | test_b2bc_sm_02 | Dashboards                                                 |                                          | is              | is not       |
+      | test_b2bc_sm_02 | Dashboards->Customer Risk Dashboard                        | Customer Risk Dashboard                  | is              | is           |
       | test_b2bc_sm_02 | Dashboards->Alerts Dashboard                               | Alerts Dashboard                         | is              | is           |
       | test_b2bc_sm_02 | Dashboards->Cases Dashboard                                | Cases Dashboard                          | is              | is           |
-      | test_b2bc_sm_02 | Dashboards->Customer Risk Dashboard                        | Customer Risk Dashboard                  | is              | is           |
       | test_b2bc_sm_02 | Dashboards->ML Dashboard                                   | Model Results Comparison - Mode: PASSIVE | is              | is           |
       | test_b2bc_sm_02 | Administration->Queuing and Routing                        |                                          | is              | is not       |
       | test_b2bc_sm_02 | Administration->Queuing and Routing->Manage Queues         | Manage Queues                            | is              | is           |
@@ -89,14 +90,15 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_sa_01 | My Work->My Notifications->Sent Items              | Notifications       | is              | is           |
       | test_b2bc_sa_01 | My Work->My Notifications->Deleted Items           | Notifications       | is              | is           |
       | test_b2bc_sa_01 | Group Work->All Alerts                             | Search Alerts       | is              | is           |
+      | test_b2bc_sa_01 | Group Work->All Cases                              | Search All Cases    | is              | is           |
       | test_b2bc_sa_01 | Back Office                                        |                     | is              | is not       |
       | test_b2bc_sa_01 | Back Office->Subjects                              |                     | is              | is not       |
       | test_b2bc_sa_01 | Back Office->Subjects->Customers                   | Search Subjects     | is              | is not       |
       | test_b2bc_sa_01 | Back Office->Subjects->Associated Parties          | Search Subjects     | is              | is           |
+      | test_b2bc_sa_01 | Back Office->Accounts                              | Search Accounts     | is              | is           |
       | test_b2bc_sa_01 | Back Office->Transactions                          | Search Transactions | is              | is           |
       | test_b2bc_sa_01 | Back Office->Cards                                 | Search Cards        | is              | is not       |
       | test_b2bc_sa_01 | Back Office->Events                                | Search Events       | is              | is           |
-      | test_b2bc_sa_01 | Back Office->Accounts                              | Search Accounts     | is              | is           |
       | test_b2bc_sa_01 | Administration->Queuing and Routing                |                     | is              | is not       |
       | test_b2bc_sa_01 | Administration->Queuing and Routing->Manage Queues | Manage Queues       | is              | is           |
 
@@ -110,10 +112,11 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_qa_01 | Back Office->Subjects                                          |                             | is              | is not       |
       | test_b2bc_qa_01 | Back Office->Subjects->Customers                               | Search Subjects             | is              | is           |
       | test_b2bc_qa_01 | Back Office->Subjects->Associated Parties                      | Search Subjects             | is              | is not       |
+      | test_b2bc_qa_01 | Back Office->Accounts                                          | Search Accounts             | is              | is           |
       | test_b2bc_qa_01 | Back Office->Transactions                                      | Search Transactions         | is              | is           |
       | test_b2bc_qa_01 | Back Office->Cards                                             | Search Cards                | is              | is           |
       | test_b2bc_qa_01 | Back Office->Events                                            | Search Events               | is              | is           |
-      | test_b2bc_qa_01 | Back Office->Accounts                                          | Search Accounts             | is              | is           |
+      | test_b2bc_qa_01 | Back Office->Applications                                      |                             | is              | is           |
       | test_b2bc_qa_01 | Dashboards->Alerts Dashboard                                   | Alerts Dashboard            | is              | is           |
       | test_b2bc_qa_01 | Dashboards->Cases Dashboard                                    | Cases Dashboard             | is              | is           |
       | test_b2bc_qa_01 | Dashboards->Detection Dashboard                                | Detection Dashboard         | is              | is           |
@@ -208,9 +211,9 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Watchlist Manager->Processing->Single Lookup                              | Single Lookup                                | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->Processing->Batch Processing                           | Batch Processing                             | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->Processing->Business Area processing                   | Business Area Processing                     | is              | is           |
-      | test_b2bc_cba_01 | Watchlist Manager->WLM Validation                                         |                                              | is              | is not       |
-      | test_b2bc_cba_01 | Watchlist Manager->WLM Validation->WLM Validation Processing              | WLM Validation processing                    | is              | is           |
-      | test_b2bc_cba_01 | Watchlist Manager->WLM Validation->WLM Validation Results                 | WLM Validation processing results            | is              | is           |
+      | test_b2bc_cba_01 | Watchlist Manager->Processing->WLM Validation                             |                                              | is              | is not       |
+      | test_b2bc_cba_01 | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing  | WLM Validation processing                    | is              | is           |
+      | test_b2bc_cba_01 | Watchlist Manager->Processing->WLM Validation->WLM Validation Results     | WLM Validation processing results            | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->Match Exclusion                                        |                                              | is              | is not       |
       | test_b2bc_cba_01 | Watchlist Manager->Match Exclusion->Match Exclusion Rules                 | Match Exclusion Rules                        | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->Match Exclusion->Recorded Match Exclusions             | Recorded Match Exclusions                    | is              | is           |
@@ -220,9 +223,12 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration  | Import Match Exclusion Configuration         | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker          | Match Exclusion Rule Checker                 | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->Synonyms                                               |                                              | is              | is not       |
-      | test_b2bc_cba_01 | Watchlist Manager->Synonyms->Ad hoc Lookup                                |                                              | is              | is           |
-      | test_b2bc_cba_01 | Watchlist Manager->Synonyms->Email Admin Table                            |                                              | is              | is           |
-      | test_b2bc_cba_01 | Watchlist Manager->Synonyms->Test Message                                 |                                              | is              | is           |
+      | test_b2bc_cba_01 | Watchlist Manager->Synonyms->Synonym Rules Manager                        | Synonym Rules                                | is              | is           |
+      | test_b2bc_cba_01 | Watchlist Manager->Synonyms->Import Synonyms                              | Import Synonyms Configuration                | is              | is           |
+      | test_b2bc_cba_01 | Watchlist Manager->Synonyms->Export Synonyms                              | Export Synonyms Configuration                | is              | is           |
+      | test_b2bc_cba_01 | Watchlist Manager->Ad hoc Lookup                                          |                                              | is              | is           |
+      | test_b2bc_cba_01 | Watchlist Manager->Email Admin Table                                      | Email Request Admin Table                    | is              | is           |
+      | test_b2bc_cba_01 | Watchlist Manager->Test Message                                           | Test Message                                 | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager                                                          |                                              | is              | is not       |
       | test_b2bc_cba_01 | Scenario Manager->Scenario Manager                                        | Configurations                               | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager->Scenario Manager Lists                                  | Top Level Configurations                     | is              | is           |
@@ -288,8 +294,8 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
     Examples:
       | user            | page                                 | title                    | isItemAvailable | isStepActive |
       | test_b2bc_ro_01 | Group Work                           |                          | is              | is not       |
-      | test_b2bc_ro_01 | Group Work->All Cases                | Search All Cases         | is              | is           |
       | test_b2bc_ro_01 | Group Work->All Alerts               | Search Alerts            | is              | is           |
+      | test_b2bc_ro_01 | Group Work->All Cases                | Search All Cases         | is              | is           |
       | test_b2bc_ro_01 | Dashboards->Alerts Dashboard         | Alerts Dashboard         | is              | is           |
       | test_b2bc_ro_01 | Dashboards->Cases Dashboard          | Cases Dashboard          | is              | is           |
       | test_b2bc_ro_01 | Dashboards->Detection Dashboard      | Detection Dashboard      | is              | is           |
