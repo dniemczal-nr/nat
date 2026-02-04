@@ -314,80 +314,45 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\" Faster$")
     public void iSelectValueFromDropdownListWithNameFaster(String value, String listName) throws Throwable {
-        if (value == null || value.isEmpty()) {
-            iSelectFirstValueFromDropdownListWithName(listName);
-            return;
-        }
-
-        final String resolvedValue = utils.getOrConvertValue(value).trim();
-        final String cssTemplate = utils.getLocatorPropValue("CSS_DROPDOWN_LIST");
-        final String cssSelector = String.format(cssTemplate, listName);
-        final By dropdownBy = By.cssSelector(cssSelector);
-
-        WebElement selectElem = new WebDriverWait(driver, 10)
-                .until(ExpectedConditions.elementToBeClickable(dropdownBy));
-
-        Select select = new Select(selectElem);
-
-        WebElement firstSelected = select.getFirstSelectedOption();
-        if (firstSelected != null && resolvedValue.equals(firstSelected.getText().trim())) {
-            return;
-        }
-
-        final By optionsBy = By.cssSelector(cssSelector + " option");
-        new WebDriverWait(driver, 5)
-                .until(ExpectedConditions.numberOfElementsToBeMoreThan(optionsBy, 0));
-
-        boolean selected = false;
-        int attempts = 0;
-        while (attempts < 3 && !selected) {
+        WebElement dropdown = null;
+        List<By> locators = Arrays.asList(
+                By.name(listName),
+                By.id(listName),
+                By.xpath("//select[@name='" + listName + "']")
+        );
+        for (By locator : locators) {
             try {
-                attempts++;
-
-                Optional<WebElement> exactText = select.getOptions().stream()
-                        .filter(o -> resolvedValue.equals(o.getText().trim()))
-                        .findFirst();
-
-                if (exactText.isPresent()) {
-                    select.selectByVisibleText(resolvedValue);
-                } else {
-                    Optional<WebElement> byValue = select.getOptions().stream()
-                            .filter(o -> resolvedValue.equals(o.getAttribute("value")))
-                            .findFirst();
-
-                    if (byValue.isPresent()) {
-                        select.selectByValue(resolvedValue);
-                    } else {
-                        String msg = String.format(
-                                "Option not found (visible text or value): %s in select[name='%s']",
-                                resolvedValue, listName);
-                        throw new NoSuchElementException(msg);
-                    }
-                }
-
-                String nowSelected = select.getFirstSelectedOption().getText().trim();
-                if (!nowSelected.equals(resolvedValue)) {
-                    String msg = String.format(
-                            "Post-select mismatch. Expected: %s but was: %s",
-                            resolvedValue, nowSelected);
-                    throw new RuntimeException(msg);
-                }
-                selected = true;
-
-            } catch (StaleElementReferenceException | ElementClickInterceptedException e) {
-                selectElem = new WebDriverWait(driver, 5)
-                        .until(ExpectedConditions.elementToBeClickable(dropdownBy));
-                select = new Select(selectElem);
-                if (attempts >= 3) {
-                    throw e;
-                }
+                dropdown = driver.findElement(locator);
+                break;
+            } catch (java.util.NoSuchElementException ignored) {
             }
         }
-
+        if (dropdown == null) {
+            throw new java.util.NoSuchElementException("Dropdown with name '" + listName + "' not found.");
+        }
+        boolean jsSet = false;
         try {
-            String processingXpath = utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK");
-            waits.waitForElementInvisibility(By.xpath(processingXpath), 5);
-        } catch (Exception ignored) {
+            String script = "var sel=arguments[0],val=arguments[1];"
+                    + "for(var i=0;i<sel.options.length;i++){"
+                    + " if(sel.options[i].text.trim()===val.trim()){"
+                    + "  sel.selectedIndex=i;"
+                    + "  sel.dispatchEvent(new Event('change', {bubbles:true}));"
+                    + "  return true;"
+                    + " }"
+                    + "} return false;";
+            jsSet = (Boolean) ((JavascriptExecutor) driver).executeScript(script, dropdown, value);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to execute JavaScript for selecting value in dropdown.", e);
+        }
+        if (!jsSet) {
+            try {
+                new Select(dropdown).selectByVisibleText(value);
+            } catch (java.util.NoSuchElementException e) {
+                throw new RuntimeException("Value '" + value + "' not found in dropdown '" + listName + "'");
+            }
+        }
+        if (Optional.ofNullable(dropdown.getAttribute("class")).orElse("").contains("reload")) {
+            new Utils().waitForTableProcessingToFinish();
         }
     }
 

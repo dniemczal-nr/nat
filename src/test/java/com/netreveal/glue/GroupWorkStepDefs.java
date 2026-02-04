@@ -2014,7 +2014,6 @@ public class GroupWorkStepDefs {
     @When("^I get Alert ID from main content on Alert Details Page$")
     public void iGetAlertIdFromMainContentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        //alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
