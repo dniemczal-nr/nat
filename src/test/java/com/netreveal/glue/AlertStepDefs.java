@@ -327,6 +327,22 @@ public class AlertStepDefs {
         assertThat(assignedByUser.trim().toLowerCase()).contains(expectedAssigner.toLowerCase());
     }
 
+    @Then("^I assert that Alert is Rejected by the \"(.*)\"$")
+    public void iAssertThatAlertIsRejectedByThe(String expectedRejector) {
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickTabOnAlertDetailsTabPage();
+        String rejectedByUser = page.getRejectedByUser();
+        assertThat(rejectedByUser.trim().toLowerCase()).contains(expectedRejector.toLowerCase());
+    }
+
+    @Then("^I assert that Alert is Released by the \"(.*)\"$")
+    public void iAssertThatAlertIsReleasedByThe(String expectedReleaser) {
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickTabOnAlertDetailsTabPage();
+        String releasedByUser = page.getReleasedByUser();
+        assertThat(releasedByUser.trim().toLowerCase()).contains(expectedReleaser.toLowerCase());
+    }
+
     @Then("^I assert that the last updated by field is filled with \"(.*)\"$")
     public void iAssertThatTheLastUpdatedByFieldIsFilledWith(String expectedLastUpdated) {
         AlertDetailsManualPage.initAlertDetailsManualPage().clickOnAlertManagementTabPage();

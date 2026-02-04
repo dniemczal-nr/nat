@@ -255,6 +255,7 @@ Feature: 00 Sanity - 10 - Verification of MQ message processing in real-time
     When I clear the message queue "QPMG.OUT.1"
     When I clear the message queue "BESS.OUT.1"
     When I clear the message queue "SNB.FROM.NETREVEAL.1"
+    When I clear the message queue "SSS.TO.BTS.INITIAL"
   
   Scenario: Sending an MT message using SOAP, and checking the WLM response
     When I send messages via SOAP API from files and return with "HIT"
