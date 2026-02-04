@@ -32,18 +32,27 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I put remembered test file with TRANSACTION Entity Type into waiting folder if it does not exist in Done folder
     And I store current datetime in file "lastTransactionPutDate.txt" in "TRANSACTIONS" test files directory
 
-    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN "Batch Acquisition" folder replacing it if exists
-    And I put file "lastAccountsPutDate.txt" from "ACCOUNTS" local test files to SVN "Batch Acquisition" folder replacing it if exists
-    And I put file "lastCustomerAccountLinksPutDate.txt" from "CUSTOMER_ACCOUNT_LINKS" local test files to SVN "Batch Acquisition" folder replacing it if exists
-    And I put file "lastTransactionPutDate.txt" from "TRANSACTIONS" local test files to SVN "Batch Acquisition" folder replacing it if exists
-
     And I put new date in endofday file on BATCH server
 
     And I wait 1200 seconds for remembered EntityType CUSTOMER test file in Acquisition Done folder
     And I wait 1200 seconds for remembered EntityType ACCOUNT test file in Acquisition Done folder
     And I wait 1200 seconds for remembered EntityType CUSTOMER_ACCOUNT_LINK test file in Acquisition Done folder
     And I wait 1200 seconds for remembered EntityType TRANSACTION test file in Acquisition Done folder
+    #remove files if were not processed after assumed time
+    And I remove remembered test file with TRANSACTION Entity Type from Waiting folder
+    And I remove remembered test file with CUSTOMER_ACCOUNT_LINK Entity Type from Waiting folder
+    And I remove remembered test file with ACCOUNT Entity Type from Waiting folder
+    And I remove remembered test file with CUSTOMER Entity Type from Waiting folder
 
+    And If batch acquisition failed set file "lastCustomersPutDate.txt" with content "1999-09-09 00:00" in "CUSTOMERS" test files directory
+    And If batch acquisition failed set file "lastAccountsPutDate.txt" with content "1999-09-09 00:00" in "ACCOUNTS" test files directory
+    And If batch acquisition failed set file "lastCustomerAccountLinksPutDate.txt" with content "1999-09-09 00:00" in "CUSTOMER_ACCOUNT_LINKS" test files directory
+    And If batch acquisition failed set file "lastTransactionPutDate.txt" with content "1999-09-09 00:00" in "TRANSACTIONS" test files directory
+
+    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+    And I put file "lastAccountsPutDate.txt" from "ACCOUNTS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+    And I put file "lastCustomerAccountLinksPutDate.txt" from "CUSTOMER_ACCOUNT_LINKS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+    And I put file "lastTransactionPutDate.txt" from "TRANSACTIONS" local test files to SVN "Batch Acquisition" folder replacing it if exists
 
     And I disconnect from REMOTE server
     And I delete file "initialCATBatchAcquisitionDONE.txt" from "Temporary data" test files directory

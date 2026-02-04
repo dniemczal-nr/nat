@@ -109,13 +109,10 @@ public class RemoteServerStepDefs {
 
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
-        System.out.print("step 1");
         if (!remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 scenarioDataContainer.getValue(entityType.getGenericFileDescription()), 1)) {
-            System.out.print("step 2");
             String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
                     scenarioDataContainer.getValue(entityType.getGenericFileDescription())).getPath();
-            System.out.print("step 3");
             remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
             scenarioDataContainer.putValue("filePutWithSuccess", "true");
@@ -167,6 +164,33 @@ public class RemoteServerStepDefs {
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
         remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionWaitingFolderOnBatchServerPath(),
                 fileName, 3);
+    }
+
+    @When("I remove test file {string} from Acquisition Waiting folder if exists")
+    public void iRemoveTestFileFromAcquisitionWaitingFolderIfExists(String fileName) {
+        if (remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                fileName, 1)) {
+            remoteServerOperations.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                    fileName);
+            logger.info("'" + fileName + "' file deleted from waiting folder.");
+        } else {
+            logger.info("There is no '" + fileName + "' file in waiting folder anymore.");
+        }
+    }
+
+    @When("I remove remembered test file with {} Entity Type from Waiting folder")
+    public void iRemoveRememberedTestFileWithEntityTypeFromWaitingFolder(EntityType entityType) {
+        String fileName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
+        if (remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionWaitingFolderOnBatchServerPath(),
+                fileName, 1)) {
+            remoteServerOperations.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                    fileName);
+            scenarioDataContainer.putValue("fileExistedSoWasDeleted", "true");
+            logger.info("'" + fileName + "' file deleted from waiting folder.");
+        } else {
+            scenarioDataContainer.putValue("fileExistedSoWasDeleted", "false");
+            logger.info("There is no '" + fileName + "' file in waiting folder anymore.");
+        }
     }
 
     @When("I create flag test file in directory {string}")

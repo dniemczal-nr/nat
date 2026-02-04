@@ -60,7 +60,7 @@ public class TestFilesStepDefs {
 
     @Then("I check Application.Log on \\\"([^\\\"]*)\\\" for errors$")
     public void iCheckApplicationLog(String node) throws JSchException {
-        remoteServerOperations.checkApplicationLogErrors(node ,"check_swiftmt_error.sh");
+        remoteServerOperations.checkApplicationLogErrors(node, "check_swiftmt_error.sh");
     }
 
     @When("I pack all files in {string} local batch directory into Envelope Zip File")
@@ -384,6 +384,21 @@ public class TestFilesStepDefs {
         testDataHandler.createNewTextFile(localTestFilesPath, fileName, content);
     }
 
+    @When("If batch acquisition failed set file {string} with content {string} in {string} test files directory")
+    public void ifBatchAcqFailedSetTestFileWithContentInTestFilesDirectory(String fileName, String content,
+                                                                           String destination) {
+        if (scenarioDataContainer.getValue("fileExistedSoWasDeleted").equals("true")) {
+            String now = utils.getCurrentDateFormatted("yyyy-MM-dd HH:mm");
+            content = content.equals("CURRENT LOCAL TIME") ? now : content;
+            content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentTimeFromDb() : content;
+            String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+            testDataHandler.createNewTextFile(localTestFilesPath, fileName, content);
+            logger.warn("Batch Acquisition FAILED - file " + fileName + "is set to value: " + content);
+        } else {
+            logger.warn("Batch Acquisition SUCCEEDED - file value " + fileName + " has not been changed.");
+        }
+    }
+
     @When("I create flag file {string} with content {string} in {string} test files directory if scenarioDataContainer "
             + "value {string} is {string}")
     public void iCreateTestFileWithContentInTestFilesDirectoryIfScenarioDataContainerValueIs(String fileName,
@@ -574,7 +589,7 @@ public class TestFilesStepDefs {
     }
 
     @Given("I check if flag file exists in {string} local files directory and write info: {string} "
-             + "to be shown as step in Allure Report")
+            + "to be shown as step in Allure Report")
     public void iCheckIfFlag() {
         //todo
     }

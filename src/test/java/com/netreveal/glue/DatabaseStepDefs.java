@@ -110,15 +110,26 @@ public class DatabaseStepDefs {
         }
     }
 
-    @Then("I check if any WLM alerts from DB are stored")
-    public void iCheckIfAnyAlertsAssociatedWithCustomersFileAndGeneratedAfterLastBatchAcquisitionExistInDb() {
-        if (scenarioDataContainer.getAlertCheckEntries().size() > 0) {
-            logger.info("There are " + scenarioDataContainer.getAlertCheckEntries().size()
-                    + " Alert Check Entries stored. \n"
-                    + " Example SubjectId: " + scenarioDataContainer.getAlertCheckEntries().get(0).getSubjectId()
-                    + "\n Example AlertId: " + scenarioDataContainer.getAlertCheckEntries().get(1).getAlertId());
+    @Then("I check if any WLM alerts from DB are stored - if initial Batch Acquisition is done")
+    public void iCheckIfAnyWlmAlertsFromDbAreStoredIfInitialBatchAcquisitionIsDone() {
+        if (scenarioDataContainer.getValue("acquisitionDone").equals("true")) {
+            boolean moreThanZeroEntries = scenarioDataContainer.getAlertCheckEntries().size() > 0;
+            if (moreThanZeroEntries) {
+                String info = "There are " + scenarioDataContainer.getAlertCheckEntries().size()
+                        + " Alert Check Entries stored. \n"
+                        + " Example SubjectId: " + scenarioDataContainer.getAlertCheckEntries().get(0).getSubjectId()
+                        + "\n Example AlertId: " + scenarioDataContainer.getAlertCheckEntries().get(1).getAlertId();
+                logger.info(info);
+                assertWithMessage(info).that(true).isTrue();
+            } else {
+                String info = "No Alert Check Entries were found";
+                logger.error(info);
+                assertWithMessage(info).that(false).isTrue();
+            }
         } else {
-            logger.warn("No Alert Check Entries were found");
+            String info = "Initial batch acquisition probably has not been done.";
+            logger.error(info);
+            assertWithMessage(info).that(false).isTrue();
         }
     }
 

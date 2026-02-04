@@ -5,7 +5,7 @@
 @NetRevealSanity
 @CheckBatchAcquisitionAib
 
-Feature: Check if initial CAT files Batch Acquisition is done and if WLM alerts associated with it exist in DB
+Feature: Check if initial CAT files Batch Acquisition was done after last NetReveal environment built
 
   Scenario Outline: Check if initial CAT files Batch Acquisition is done and if WLM alerts associated with file ""<customersFileName>" taken from SVN exist in DB
     When I delete file "initialCATBatchAcquisitionDONE.txt" from "Temporary data" test files directory
@@ -21,10 +21,6 @@ Feature: Check if initial CAT files Batch Acquisition is done and if WLM alerts 
     Then I check if the initial CUSTOMER_ACCOUNT_LINK Batch Acquisition with date saved in "lastCustomerAccountLinksPutDate.txt" has already been done after the last QA build
     When I create flag file "initialCATBatchAcquisitionDONE.txt" with content "CURRENT DB TIME" in "Temporary data" test files directory if scenarioDataContainer value "acquisitionDone" is "true"
     And I create flag file "initialCATBatchAcquisitionUNDONE.txt" with content "CURRENT DB TIME" in "Temporary data" test files directory if scenarioDataContainer value "acquisitionDone" is "false"
-    When I get file "<customersFileName>" from SVN "Batch Acquisition" folder, put it locally in "CUSTOMERS" test files and store its name
-    And I replace "" with "|" in file "<customersFileName>" from local "CUSTOMERS" test files directory
-    And I get from DB and store "full" WLM alerts generated from remembered CUSTOMERS file after date from "lastCustomersPutDate.txt" file located in "CUSTOMERS" test files directory - if initial Batch Acquisition is done
-    Then I check if any WLM alerts from DB are stored
 
     Examples:
       | customersFileName      |
