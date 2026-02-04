@@ -148,6 +148,8 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Administration->Session Management                                        |                                              | is              | is not       |
       | test_b2bc_cba_01 | Administration->Session Management->Active Sessions                       | Active Sessions                              | is              | is           |
       | test_b2bc_cba_01 | Administration->Session Management->Session Parameters                    | Session Parameters                           | is              | is           |
+      | test_b2bc_cba_01 | Administration->Scheduler                                                 |                                              | is              | is not       |
+      | test_b2bc_cba_01 | Administration->Scheduler->Job Schedules                                  | Job Schedules                                | is              | is           |
       | test_b2bc_cba_01 | Administration->Maintenance                                               |                                              | is              | is not       |
       | test_b2bc_cba_01 | Administration->Maintenance->Account Statuses                             | Account Statuses                             | is              | is           |
       | test_b2bc_cba_01 | Administration->Maintenance->Product Source Types                         | Product Source Types                         | is              | is           |
