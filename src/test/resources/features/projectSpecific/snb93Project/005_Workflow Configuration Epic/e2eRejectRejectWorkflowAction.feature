@@ -41,9 +41,9 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
    And I assert that Workflow completion success message is visible on Alert Details Page
   #MAKING Request Reject ON ALERT
    And I select key action type: "Request Reject"
-   And I select value: "Others" from dropdown list with name: "REASON_CODE"
+   And I select value: "Others" from dropdown list with name: "REASON_CODE" Faster
    And I add and save comment on the Reason and Comment page staying on the current Alert
-   And I select value: "<1st Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
+   And I select value: "<1st Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID" Faster
    And I click button with label: "Search"
    And I search and select for "%System%" user in "<1st Alert Domain Supervisor Group>" group on the Search EIM User Page
    And I assert that Alert status is "Reject Requested"
@@ -61,7 +61,6 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
         #Check Transaction status not updated
    And I am on Main Menu
    And I open menu item: "Group Work->Transaction Worklist"
-   And I wait here for: "5" seconds
    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
    And I search for the remembered transaction ID number 1 in the Message Id field
    And I should see "Open" in the "Response" column
@@ -85,9 +84,9 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
    And I assert that Workflow completion success message is visible on Alert Details Page
   #MAKING Request Reject ON ALERT
    And I select key action type: "Request Reject"
-   And I select value: "Others" from dropdown list with name: "REASON_CODE"
+   And I select value: "Others" from dropdown list with name: "REASON_CODE" Faster
    And I add and save comment on the Reason and Comment page staying on the current Alert
-   And I select value: "<2nd Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
+   And I select value: "<2nd Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID" Faster
    And I click button with label: "Search"
    And I search and select for "%System%" user in "<2nd Alert Domain Supervisor Group>" group on the Search EIM User Page
    And I assert that Alert status is "Reject Requested"
@@ -102,21 +101,17 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
   #Check transaction deleted from Active Transactions
    And I am on Main Menu
    And I open menu item: "Group Work->Transaction Worklist"
-   And I wait here for: "5" seconds
    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
    And I search for the remembered transaction ID number 1 in the Message Id field
-   And I wait here for: "5" seconds
    And I assert that I can see any element with the following texts
      | No records found |
     #Check Transaction status updated to Failed  <---Existing block
    And I am on Main Menu
    And I open menu item: "Group Work->Transaction Worklist"
-   And I wait here for: "5" seconds
    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
    And I search for the remembered transaction ID number 1 in the Message Id field
    And I should see "Failed" in the "Response" column
-    #Check second response after alert is Rejectd
-   And I wait here for: "5" seconds
+    #Check second response after alert is Rejected
    And I save the WLM TF response on queue "<2nd Response Queue>"
    And I save the response to file "<Output Path>"
    And I read the checks from the response file and confirm APPROVED for second <value> tags "<Output Path>"
@@ -149,7 +144,6 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
       | Date From       | 01/05/2009 |
       | Message ID      | remembered |
     And I filter results by "Type/Sub-Type" column with "<1st Alert Domain>" value
-    And I wait here for: "5" seconds
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I clear the message queue "<2nd Response Queue>"
     #MAKING ASSIGN ACTION ON ALERT
@@ -159,9 +153,9 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
     Then I assert that Workflow completion success message is visible on Alert Details Page
     #MAKING Request Reject ON ALERT
     When I select key action type: "Request Reject"
-    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE" Faster
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "<1st Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
+    And I select value: "<1st Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID" Faster
     And I click button with label: "Search"
     And I search and select for "%System%" user in "<1st Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
@@ -180,11 +174,9 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
          #Check Transaction status not updated
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID in the Message Id field
     And I should see "Open" in the "Response" column
-
 
   #Reject SECOND ALERT
     When I clear the message queue "<2nd Response Queue>"
@@ -206,9 +198,9 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
     And I assert that Workflow completion success message is visible on Alert Details Page
    #MAKING Request Reject ON ALERT
     And I select key action type: "Request Reject"
-    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE" Faster
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "<2nd Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
+    And I select value: "<2nd Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID" Faster
     And I click button with label: "Search"
     And I search and select for "%System%" user in "<2nd Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
@@ -224,23 +216,19 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
    #Check transaction deleted from Active Transactions
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID in the Message Id field
-    And I wait here for: "5" seconds
     And I assert that I can see any element with the following texts
       | No records found |
 
      #Check Transaction status updated to Failed  <---Existing block
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
     And I search for the remembered transaction ID in the Message Id field
     And I should see "Failed" in the "Response" column
 
      #Check second response after alert is Rejected
-    And I wait here for: "5" seconds
     And I save the WLM TF response on queue "<2nd Response Queue>"
     And I save the response to file "<Output Path>"
     And I read the checks from the response file and confirm APPROVED for second <value> tags "<Output Path>"
