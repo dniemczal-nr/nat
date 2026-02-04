@@ -127,7 +127,6 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
     And I should see "Failed" in the "Response" column
 
      #Check second response after alert is Released
-    And I wait here for: "5" seconds
     And I save the WLM TF response on queue "<2nd Response Queue>"
     And I save the response to file "<Output Path>"
     And I read the checks from the response file and confirm APPROVED for second <value> tags "<Output Path>"
