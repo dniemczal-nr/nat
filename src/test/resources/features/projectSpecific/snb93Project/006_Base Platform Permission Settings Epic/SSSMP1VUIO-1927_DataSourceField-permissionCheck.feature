@@ -64,6 +64,7 @@ Background:
       | import_lc_supervisor         |
       | outward_lg_investigator      |
       | outward_lg_supervisor        |
+      | export_lc_investigator       |
 
 
   Scenario: Test for Query Team User
