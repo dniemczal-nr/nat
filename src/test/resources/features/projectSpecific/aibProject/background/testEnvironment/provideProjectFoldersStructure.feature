@@ -12,18 +12,22 @@ Feature: Provide AutoTest Folder Structure in SVN and locally
     #And I create new directory with "errorsScreenshots" as name in SVN "Automation Tests Environment Workspace" folder if it does not exist
     #And I create new directory with "rtAlertsHistory" as name in SVN "Automation Tests Environment Workspace" folder if it does not exist
 
-    #And I create test file "lastBatchwatchCustomersPutDate.txt" with content "1999-09-09 00:00" in "Temporary data" test files directory
-    #And I create test file "lastCatPutDate.txt" with content "1999-09-09 00:00" in "Temporary data" test files directory
-    #And I create test file "lastImportedDeltaWorldcheckListName.txt" with content "" in "Temporary data" test files directory
-    #And I create test file "lastSetCronScheduleDatetime.txt" with content "1999-09-09 00:00" in "Temporary data" test files directory
+    And I create test file "lastAccountsPutDate.txt" with content "1999-09-09 00:00" in "Temporary data" test files directory
+    And I create test file "lastCustomerAccountLinksPutDate.txt" with content "1999-09-09 00:00" in "Temporary data" test files directory
+    And I create test file "lastCustomersPutDate.txt" with content "1999-09-09 00:00" in "Temporary data" test files directory
+    And I create test file "lastTransactionPutDate.txt" with content "1999-09-09 00:00" in "Temporary data" test files directory
     #And I create test file "subjectsIdsAlreadyEnteredByBatch.txt" with content "" in "Temporary data" test files directory
-
     #And I put file "lastBatchwatchCustomersPutDate.txt" from "Temporary data" local test files to SVN "Automation Tests Environment Workspace" folder if it does not exist there
 
     And I put file "CUSTOMERS_20160201.txt" from "CUSTOMERS" local test files to SVN "Batch Acquisition" folder if it does not exist there
     And I put file "ACCOUNTS_20160201.txt" from "ACCOUNTS" local test files to SVN "Batch Acquisition" folder if it does not exist there
     And I put file "CUSTOMER_ACCOUNT_LINK_20160201.txt" from "CUSTOMER_ACCOUNT_LINKS" local test files to SVN "Batch Acquisition" folder if it does not exist there
     And I put file "TRANSACTIONS_20160201.txt" from "TRANSACTIONS" local test files to SVN "Batch Acquisition" folder if it does not exist there
+    And I put file "CUSTOMERS_11111111.txt" from "CUSTOMERS" local test files to SVN "Batch Acquisition" folder if it does not exist there
+    And I put file "lastAccountsPutDate.txt" from "Temporary data" local test files to SVN "Batch Acquisition" folder if it does not exist there
+    And I put file "lastCustomerAccountLinksPutDate.txt" from "Temporary data" local test files to SVN "Batch Acquisition" folder if it does not exist there
+    And I put file "lastCustomersPutDate.txt" from "Temporary data" local test files to SVN "Batch Acquisition" folder if it does not exist there
+    And I put file "lastTransactionPutDate.txt" from "Temporary data" local test files to SVN "Batch Acquisition" folder if it does not exist there
 
     #And I put file "lastCatPutDate.txt" from "Temporary data" local test files to SVN "Batch Acquisition" folder if it does not exist there
     #And I delete "lastCustomersPutDate.txt" file or folder from SVN "Automation Tests Environment Workspace" folder
