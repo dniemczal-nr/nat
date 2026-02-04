@@ -116,7 +116,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that menu item: \"(.*)\" \"(.*)\" available$")
-    public void iAssertThatMenuItemAvailable(String menuItem, String isOrIsNotAvailable) {
+    public void iAssertThatMenuItemAvailable(String menuItem, String isOrIsNotAvailable) throws InterruptedException {
         if (isOrIsNotAvailable.startsWith("is not")) {
             assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
         } else {

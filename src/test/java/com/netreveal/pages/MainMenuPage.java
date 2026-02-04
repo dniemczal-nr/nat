@@ -109,13 +109,15 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
-    public boolean isMenuItemPresent(String menuOption) {
+    public boolean isMenuItemPresent(String menuOption) throws InterruptedException {
         List<String> extractedMenuItemLevels = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         Deque<String> stackOfMenuLevels = new ArrayDeque<>(extractedMenuItemLevels);
         String popValue = stackOfMenuLevels.pop();
         String lowestStackLevelXpath = "//nav//a[text()='" + popValue + "']//parent::li"
                 + " | //nav//span[text()='" + popValue + "']//parent::li";
         By lowestStackLevel = By.xpath(lowestStackLevelXpath);
+        Waits waits = new Waits();
+        waits.waitForSeconds("10");
         boolean isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel)
                 ? driver.findElement(lowestStackLevel).isDisplayed() : false;
 
@@ -158,7 +160,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return findChild(nextElement, stack);
     }
 
-    public boolean areMenuItemsPresent(DataTable dataTable) {
+    public boolean areMenuItemsPresent(DataTable dataTable) throws InterruptedException {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         for (Map<String, String> aList : list) {
             String menuItem = aList.get("menuItem");
