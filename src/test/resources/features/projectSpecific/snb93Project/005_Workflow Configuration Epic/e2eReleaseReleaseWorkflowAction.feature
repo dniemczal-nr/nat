@@ -60,7 +60,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     #Check Transaction status not updated
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID number 1 in the Message Id field
     And I should see "Open" in the "Response" column
@@ -100,17 +100,17 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     #Check transaction deleted from Active Transactions
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID number 1 in the Message Id field
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I assert that I can see any element with the following texts
       | No records found |
 
     #Check Transaction status updated to Passed  <---Existing block
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
     And I search for the remembered transaction ID number 1 in the Message Id field
     And I should see "Passed" in the "Response" column
@@ -148,7 +148,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
       | Date From       | 01/05/2009 |
       | Message ID      | remembered |
     And I filter results by "Type/Sub-Type" column with "<1st Alert Domain>" value
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I clear the message queue "<2nd Response Queue>"
     #MAKING ASSIGN ACTION ON ALERT
@@ -179,7 +179,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
          #Check Transaction status not updated
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID in the Message Id field
     And I should see "Open" in the "Response" column
@@ -223,23 +223,23 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
    #Check transaction deleted from Active Transactions
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID in the Message Id field
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I assert that I can see any element with the following texts
       | No records found |
 
      #Check Transaction status updated to Passed  <---Existing block
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
     And I search for the remembered transaction ID in the Message Id field
     And I should see "Passed" in the "Response" column
 
      #Check second response after alert is Released
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I save the WLM TF response on queue "<2nd Response Queue>"
     And I save the response to file "<Output Path>"
     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "<Output Path>"

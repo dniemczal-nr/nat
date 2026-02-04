@@ -44,13 +44,13 @@ Feature: SSSMP1VUIO-1061 New action Reject: From Reject Requested to Rejected
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
-    And I wait here for: "2" seconds
+    And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
     # Ensure transaction status is updated to Failed this transaction
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I wait here for: "2" seconds
+    And I wait for end of the processing
     And I am clearing search criteria on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field      | value         |
@@ -80,7 +80,7 @@ Feature: SSSMP1VUIO-1061 New action Reject: From Reject Requested to Rejected
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
-    And I wait here for: "2" seconds
+    And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
     # Ensure transaction status is updated to Failed this transaction
@@ -94,7 +94,7 @@ Feature: SSSMP1VUIO-1061 New action Reject: From Reject Requested to Rejected
       | Message ID      | <messageId> |
     And I see value: "Failed" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
         # Check second response after alert is Rejected
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/1061secondResponse.xml.out"
     And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/1061secondResponse.xml.out"
@@ -134,7 +134,7 @@ Feature: SSSMP1VUIO-1061 New action Reject: From Reject Requested to Rejected
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
-    And I wait here for: "2" seconds
+    And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
     # Ensure transaction status is updated to Failed this transaction
@@ -149,7 +149,7 @@ Feature: SSSMP1VUIO-1061 New action Reject: From Reject Requested to Rejected
     And I filter results by "Realtime Message ID" column with "<realtimeMessageId>" value
     And I see value: "Failed" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
     # Check second response after alert is Rejected
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/secondResponse.xml.out"
     And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/secondResponse.xml.out"

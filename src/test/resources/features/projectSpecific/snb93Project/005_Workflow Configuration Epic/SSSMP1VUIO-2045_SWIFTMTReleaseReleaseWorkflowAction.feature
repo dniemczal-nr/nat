@@ -111,7 +111,7 @@
      And I assert that Alert status is "Released"
 
      #Check second response after alert is Released
-     And I wait here for: "5" seconds
+     And I wait for end of the processing
      And I save the WLM TF response on queue "BESS.OUT.2"
      And I save the response to file "testFiles/MxMessages/2045secondResponse.xml.out"
      And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/2045secondResponse.xml.out"
