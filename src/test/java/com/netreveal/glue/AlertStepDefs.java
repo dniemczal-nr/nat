@@ -320,19 +320,19 @@ public class AlertStepDefs {
     }
 
     @Then("^I assert that Alert is Assigned by the \"(.*)\"$")
-    public void iAssertThatAlertIsByThe(String expectedAssigned) {
+    public void iAssertThatAlertIsByThe(String expectedAssigner) {
         var page = AlertDetailsManualPage.initAlertDetailsManualPage();
         page.clickTabOnAlertDetailsTabPage();
         String assignedByUser = page.getAssignedByUser();
-        assertThat(assignedByUser.trim().toLowerCase()).contains(expectedAssigned.toLowerCase());
+        assertThat(assignedByUser.trim().toLowerCase()).contains(expectedAssigner.toLowerCase());
     }
 
     @Then("^I assert that Alert is Assigned to the \"(.*)\"$")
-    public void iAssertThatAlertIsToThe(String expectedAssigner) {
+    public void iAssertThatAlertIsToThe(String expectedAssigned) {
         var page = AlertDetailsManualPage.initAlertDetailsManualPage();
         page.clickTabOnAlertDetailsTabPage();
         String assignedToUser = page.getAssignedToUser();
-        assertThat(assignedToUser.trim().toLowerCase()).contains(expectedAssigner.toLowerCase());
+        assertThat(assignedToUser.trim().toLowerCase()).contains(expectedAssigned.toLowerCase());
     }
 
     @Then("^I assert that Alert is Rejected by the \"(.*)\"$")
