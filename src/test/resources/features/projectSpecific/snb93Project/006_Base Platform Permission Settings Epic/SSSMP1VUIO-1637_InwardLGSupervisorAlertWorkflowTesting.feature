@@ -1,4 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev293 -Dcucumber.filter.tags=@SSSMP1VUIO-1636
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev293 -Dcucumber.filter.tags=@SSSMP1VUIO-1637
 
 @Background
 
@@ -229,7 +229,8 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
 
     Examples:
       | users                  | Action          | Status            | Alerts | Domain             | DataSource  |
-      | inward_lg_supervisor   | Request Release | Release Requested | W%     | Inward LG          | BankTrade     |
+      | inward_lg_supervisor   | Request Release | Release Requested | W%     | Inward LG          | BankTrade   |
+      | inward_lg_supervisor   | Request Reject  | Reject Requested  | W%     | Inward LG          | BankTrade   |
 
   Scenario Outline: 5 - Positive test Reject,Release for Inward LG Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
@@ -280,6 +281,7 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
     Examples:
       | users                  | Action          | Status            | FinalAction | Alerts | Domain             | DataSource  |
       | inward_lg_supervisor   | Request Release | Release Requested | Release     | W%     | Inward LG          | BankTrade   |
+      | inward_lg_supervisor   | Request Reject  | Reject Requested  | Rejected    | W%     | Inward LG          | BankTrade   |
 
   Scenario Outline: 6 - Positive test for Inward LG Supervisor execute Investigation Required from Escalation Requested status
     When I log into NetReveal as "admin"
