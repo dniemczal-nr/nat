@@ -246,10 +246,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I enter value: \"([^\"]*)\" to text field with Id: \"([^\"]*)\"$")
     public void iEnterValueToTextFieldWithId(String value, String fieldId) throws Throwable {
-        waits.waitForElementVisibility(By.id(fieldId));
+        // waits.waitForElementVisibility(By.id(fieldId));
         driver.findElement(By.id(fieldId)).clear();
         driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(value));
-        iWaitForProcessingEnd();
+        // iWaitForProcessingEnd();
     }
 
     @When("^I enter random value to text field with Id: \"([^\"]*)\" and store it$")
@@ -299,8 +299,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\"$")
-    public void iSelectValueFromDropdownListWithName(String value, String listName) throws Throwable {
+    @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\" slower$")
+    public void iSelectValueFromDropdownListWithNameOld(String value, String listName) throws Throwable {
         if (value.isEmpty()) {
             iSelectFirstValueFromDropdownListWithName(listName);
         } else {
@@ -312,82 +312,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\" Faster$")
-    public void iSelectValueFromDropdownListWithNameFaster(String value, String listName) throws Throwable {
-        if (value == null || value.isEmpty()) {
-            iSelectFirstValueFromDropdownListWithName(listName);
-            return;
-        }
-
-        final String resolvedValue = utils.getOrConvertValue(value).trim();
-        final String cssTemplate = utils.getLocatorPropValue("CSS_DROPDOWN_LIST");
-        final String cssSelector = String.format(cssTemplate, listName);
-        final By dropdownBy = By.cssSelector(cssSelector);
-
-        WebElement selectElem = new WebDriverWait(driver, 10)
-                .until(ExpectedConditions.elementToBeClickable(dropdownBy));
-
-        Select select = new Select(selectElem);
-
-        WebElement firstSelected = select.getFirstSelectedOption();
-        if (firstSelected != null && resolvedValue.equals(firstSelected.getText().trim())) {
-            return;
-        }
-
-        final By optionsBy = By.cssSelector(cssSelector + " option");
-        new WebDriverWait(driver, 5)
-                .until(ExpectedConditions.numberOfElementsToBeMoreThan(optionsBy, 0));
-
-        boolean selected = false;
-        int attempts = 0;
-        while (attempts < 3 && !selected) {
+    @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\"$")
+    public void iSelectValueFromDropdownListWithName(String value, String listName) {
+        Utils utils = new Utils();
+        WebElement dropdown = utils.findDropdownByNameOrId(listName);
+        boolean jsSet = utils.selectDropdownValueByJs(dropdown, value);
+        if (!jsSet) {
             try {
-                attempts++;
-
-                Optional<WebElement> exactText = select.getOptions().stream()
-                        .filter(o -> resolvedValue.equals(o.getText().trim()))
-                        .findFirst();
-
-                if (exactText.isPresent()) {
-                    select.selectByVisibleText(resolvedValue);
-                } else {
-                    Optional<WebElement> byValue = select.getOptions().stream()
-                            .filter(o -> resolvedValue.equals(o.getAttribute("value")))
-                            .findFirst();
-
-                    if (byValue.isPresent()) {
-                        select.selectByValue(resolvedValue);
-                    } else {
-                        String msg = String.format(
-                                "Option not found (visible text or value): %s in select[name='%s']",
-                                resolvedValue, listName);
-                        throw new NoSuchElementException(msg);
-                    }
-                }
-
-                String nowSelected = select.getFirstSelectedOption().getText().trim();
-                if (!nowSelected.equals(resolvedValue)) {
-                    String msg = String.format(
-                            "Post-select mismatch. Expected: %s but was: %s",
-                            resolvedValue, nowSelected);
-                    throw new RuntimeException(msg);
-                }
-                selected = true;
-
-            } catch (StaleElementReferenceException | ElementClickInterceptedException e) {
-                selectElem = new WebDriverWait(driver, 5)
-                        .until(ExpectedConditions.elementToBeClickable(dropdownBy));
-                select = new Select(selectElem);
-                if (attempts >= 3) {
-                    throw e;
-                }
+                new Select(dropdown).selectByVisibleText(value);
+            } catch (java.util.NoSuchElementException e) {
+                throw new RuntimeException("Value '" + value + "' not found in dropdown '" + listName + "'");
             }
         }
-
-        try {
-            String processingXpath = utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK");
-            waits.waitForElementInvisibility(By.xpath(processingXpath), 5);
-        } catch (Exception ignored) {
+        if (Optional.ofNullable(dropdown.getAttribute("class")).orElse("").contains("reload")) {
+            utils.waitForTableProcessingToFinish();
         }
     }
 
@@ -723,7 +661,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             driver.findElement(By.xpath(xpath)).click();
             driver.switchTo();
         }
-        iWaitForProcessingEnd();
+        // iWaitForProcessingEnd();
     }
 
     @When("I check if Workflow Action Name Hidden Attribute is marked as: \"([^\"]*)\"$")

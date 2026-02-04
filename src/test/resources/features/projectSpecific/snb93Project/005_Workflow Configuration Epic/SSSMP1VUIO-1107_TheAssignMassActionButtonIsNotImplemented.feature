@@ -44,7 +44,6 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-#    And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
     #2nd alert
@@ -103,7 +102,6 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-#    And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
      #2nd alert
@@ -128,7 +126,6 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-#    And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
     Then I am logging out
@@ -210,7 +207,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I search and select for "System User" user in "<Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Workflow completion success message is visible on Confirmation page
-    And I wait here for: "3" seconds
+    And I wait for end of the processing
     And I search remembered Alert number 1 on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
     When I go to the the Audit Log on Alert Details Page
@@ -222,7 +219,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I wait here for: "3" seconds
+    And I wait for end of the processing
     And I search remembered Alert number 2 on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
     Then I go to the the Audit Log on Alert Details Page
@@ -400,7 +397,6 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
     Then I am logging out
     
-    
     Examples:
       | users                    | Action               | Comment          | AuditFromStatus1    | AuditToStatus1      | Reason                    | domain             | Group                                 | Status              | RealtimeMsgID        |
       | compliance_investigator  | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Investigator Group         | Under Investigation | BEAST_DM_COMPL_2_INV |
@@ -439,7 +435,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I assert that Alert status is "Information Requested"
     And I click button with label: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
-    And I wait here for: "3" seconds
+    And I wait for end of the processing
     And I select value: "Yes" from dropdown list name: "SNB_PRIORITY_FLAG" in the popup with id: "SNB_WLM_Priority_Popup"
     And I click element by id: "SNB_WLM_Priority_PopupSNB_WLM_Priority_Popup_Save0"
     #Preparation of alert in the New status, that will be easily visible on Alert Search screen
@@ -455,7 +451,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I click button with label: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
-    And I wait here for: "3" seconds
+    And I wait for end of the processing
     And I select value: "Yes" from dropdown list name: "SNB_PRIORITY_FLAG" in the popup with id: "SNB_WLM_Priority_Popup"
     And I click element by id: "SNB_WLM_Priority_PopupSNB_WLM_Priority_Popup_Save0"
    #Searching, selecting those 2 alerts on Group Alerts search screen and performing Mass Assign action
@@ -500,4 +496,3 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I assert that following reason: "Investigation Initial Assignment" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     Then I am logging out
-
