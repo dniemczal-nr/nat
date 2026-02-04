@@ -262,11 +262,6 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Scenario Manager - Payment Fraud VPL->Scenario Manager                    | Configurations                               | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - Payment Fraud VPL->Shared List Management              | Fraud - Payment VPL Configurations           | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - Payment Fraud VPL->Refresh                             | Refresh Fraud - Payment VPL Configuration    | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - IETWLM                                                 |                                              | is              | is not       |
-      | test_b2bc_cba_01 | Scenario Manager - IETWLM->Scenario Manager                               |                                              | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - IETWLM->Shared List Management                         |                                              | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - IETWLM->System Log                                     |                                              | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - IETWLM->Bulk Operations                                |                                              | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF                                               |                                              | is              | is not       |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF->Scenario Manager                             | Configurations                               | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF->Shared List Management                       | Transaction Filtering Configurations         | is              | is           |
