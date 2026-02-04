@@ -13,7 +13,7 @@
     # 2281: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for QP msg (QUICKPAY-RMT-IN-SNB sequence) for transactions with multiple alerts
     # 2296: MVP Create e2e NAT TC 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts (Reject + Reject Use Case)
 
-Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the same transaction (SOAP API)
+Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the same transaction
   
   Background:
     Given I open NetReveal Environment
@@ -61,6 +61,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
         #Check Transaction status not updated
    And I am on Main Menu
    And I open menu item: "Group Work->Transaction Worklist"
+   And I wait for end of the processing
    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
    And I search for the remembered transaction ID number 1 in the Message Id field
    And I should see "Open" in the "Response" column
@@ -101,13 +102,16 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
   #Check transaction deleted from Active Transactions
    And I am on Main Menu
    And I open menu item: "Group Work->Transaction Worklist"
+   And I wait for end of the processing
    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
    And I search for the remembered transaction ID number 1 in the Message Id field
+   And I wait here for: "5" seconds
    And I assert that I can see any element with the following texts
      | No records found |
     #Check Transaction status updated to Failed  <---Existing block
    And I am on Main Menu
    And I open menu item: "Group Work->Transaction Worklist"
+   And I wait for end of the processing
    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
    And I search for the remembered transaction ID number 1 in the Message Id field
    And I should see "Failed" in the "Response" column
@@ -123,7 +127,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | QPMG.OUT.2         | testFiles/MxMessages/QuickPayINMessage.xml.out    | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/QuickPayINMessage.xml.out    |
      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml | QPMG.OUT.2         | testFiles/MxMessages/QuickPayRMBINMessage.xml.out | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/QuickPayRMBINMessage.xml.out |
 
-  Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts, send to final status and send 2nd Response message
+  Scenario Outline: A test to check if RT messages sent from MQ are properly processed to generate alerts, send to final status and send 2nd Response message
     When I clear the message queue "<1st Response Queue>"
     And I prepare an unique WLM TF message from SVN file "<XML File>"
     And I send the prepared WLM TF message for IMI CIB on queue "<Incoming Queue>"
@@ -216,14 +220,17 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
    #Check transaction deleted from Active Transactions
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID in the Message Id field
+    And I wait for end of the processing
     And I assert that I can see any element with the following texts
       | No records found |
 
      #Check Transaction status updated to Failed  <---Existing block
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
     And I search for the remembered transaction ID in the Message Id field
     And I should see "Failed" in the "Response" column
