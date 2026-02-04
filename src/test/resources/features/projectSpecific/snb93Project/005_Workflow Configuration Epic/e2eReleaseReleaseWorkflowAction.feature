@@ -8,6 +8,7 @@
 
   #THIS FEATURES COVERS TICKETS:
   # 2045/2090: MVP Create e2e NAT TC (Release + Release Use Case) 2nd resp for SwiftMT message (SWIFT-IN sequence) for transactions with multiple alerts
+  # 2259: MVP Create e2e NAT TC (Release + Release Use Case) 2nd resp for BT msg (BANKTRADE-UF-IN-SNB sequence) for transactions with multiple alerts
   # 2266: MVP Create e2e NAT TC (Release + Release Use Case) 2nd resp for MG message (MONEYGRAM-IN-SNB sequence) for transactions with multiple alerts
   # 2274: MVP Create e2e NAT TC (Release + Release Use Case) 2nd resp for QP msg (QUICKPAY-IN-SNB sequence) for transactions with multiple alerts
   # 2275: MVP Create e2e NAT TC (Release + Release Use Case) 2nd resp for QP msg (QUICKPAY-RMT-IN-SNB sequence) for transactions with multiple alerts
