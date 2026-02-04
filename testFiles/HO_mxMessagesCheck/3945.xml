@@ -617,7 +617,7 @@
                     <CdtrAgt>
                         <FinInstnId>
                             <BICFI>AB12CD34XYZ</BICFI>
-                            <Nm>under_creditor_agent_name_abafgsuya</Nm>
+                            <Nm>under_creditor_agent_name</Nm>
                             <PstlAdr>
                                 <AdrLine>creditor_agent_address_line_abafgsuya</AdrLine>
                             </PstlAdr>
