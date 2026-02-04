@@ -875,10 +875,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
     private WebElement massAssignButton;
 
-    @FindBy(xpath = "//span[contains(@class,'assignedToName') and contains(@class,'Right')]")
+    @FindBy(xpath = "//span[contains(@class,'fieldspan_WLM_AlertDetails_AssignedTo') and contains(@class,'pairRight')]")
     private WebElement assignedToUser;
 
-    @FindBy(xpath = "//span[contains(@class,'assignedBy_Name') and contains(@class,'Right')]")
+    @FindBy(xpath = "//span[contains(@class,'fieldspan_WLM_AlertDetails_AssignedBy') and contains(@class,'pairRight')]")
     private WebElement assignedByUser;
 
     @FindBy(xpath = "//span[contains(@class,'fieldspan_SNB_WLM_AlertDetails_RejectedBy') and contains(@class,'pairRight')]")
