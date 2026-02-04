@@ -7,6 +7,7 @@
 @snb_apps_93_005
 
     #THIS FEATURES COVERS TICKETS:
+    # 2265: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for BT msg (BANKTRADE-UF-IN-SNB sequence) for transactions with multiple alerts
     # 2269: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for MG message (MONEYGRAM-IN-SNB sequence) for transactions with multiple alerts
     # 2280: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for QP msg (QUICKPAY-IN-SNB sequence) for transactions with multiple alerts
     # 2281: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for QP msg (QUICKPAY-RMT-IN-SNB sequence) for transactions with multiple alerts
@@ -129,3 +130,4 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
       | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA_SOAP.xml    | QPMG.OUT.2         | testFiles/MxMessages/MONEYGRAMINMessage.xml.out   | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/MONEYGRAMINMessage.xml.out   |
       | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | QPMG.OUT.2         | testFiles/MxMessages/QuickPayINMessage.xml.out    | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/QuickPayINMessage.xml.out    |
       | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml | QPMG.OUT.2         | testFiles/MxMessages/QuickPayRMBINMessage.xml.out | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/QuickPayRMBINMessage.xml.out |
+      | BANKTRADE_UF_IN_SNB_2ALERTS_TESTDATA_SOAP.xml | SSS.TO.BTS.FINAL   | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out | AML                | AML Investigator Group                | AML Supervisor Group                | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out |
