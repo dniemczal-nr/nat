@@ -928,7 +928,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void getAlertIdFromMainContent() {
-        //waits.waitForElementVisibility(getHeader());
         waits.waitForProcessingToFinish(processingTable);
         String alertId = alertIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("alertId", alertId);
@@ -937,9 +936,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void getMessageIdFromMainContent() {
         waits.waitForElementVisibility(getHeader());
         waits.waitForProcessingToFinish(processingTable);
-        // Clear existing messageId value first
         scenarioDataContainer.removeValue("messageId");
-        // Get and set new messageId
         String messageId = messageIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("messageId", messageId);
     }

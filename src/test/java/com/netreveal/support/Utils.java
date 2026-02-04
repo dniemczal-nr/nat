@@ -684,7 +684,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
-        WebDriverWait wait = new WebDriverWait(driver, 5);
+        WebDriverWait wait = new WebDriverWait(driver, 2);
         int retries = 3;
         while (retries-- > 0) {
             try {
@@ -1222,5 +1222,31 @@ public class Utils extends BasePage<Utils> {
         }
         sb.append(")");
         return sb.toString();
+    }
+
+    public WebElement findDropdownByNameOrId(String listName) {
+        List<By> locators = Arrays.asList(
+                By.name(listName),
+                By.id(listName),
+                By.xpath("//select[@name='" + listName + "']")
+        );
+        for (By locator : locators) {
+            try {
+                return driver.findElement(locator);
+            } catch (java.util.NoSuchElementException ignored) { }
+        }
+        throw new java.util.NoSuchElementException("Dropdown with name '" + listName + "' not found.");
+    }
+
+    public boolean selectDropdownValueByJs(WebElement dropdown, String value) {
+        String script = "var sel=arguments[0],val=arguments[1];"
+                + "for(var i=0;i<sel.options.length;i++){"
+                + " if(sel.options[i].text.trim()===val.trim()){"
+                + "  sel.selectedIndex=i;"
+                + "  sel.dispatchEvent(new Event('change', {bubbles:true}));"
+                + "  return true;"
+                + " }"
+                + "} return false;";
+        return (Boolean) ((JavascriptExecutor) driver).executeScript(script, dropdown, value);
     }
 }
