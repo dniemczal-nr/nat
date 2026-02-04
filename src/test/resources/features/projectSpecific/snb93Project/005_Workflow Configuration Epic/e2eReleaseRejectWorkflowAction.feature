@@ -105,7 +105,7 @@ Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the sa
    #Check transaction deleted from Active Transactions
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID number 1 in the Message Id field
     And I wait here for: "5" seconds
@@ -115,7 +115,7 @@ Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the sa
      #Check Transaction status updated to Failed
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
     And I search for the remembered transaction ID number 1 in the Message Id field
     And I should see "Failed" in the "Response" column
