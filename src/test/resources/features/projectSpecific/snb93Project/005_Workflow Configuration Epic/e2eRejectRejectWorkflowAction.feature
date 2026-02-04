@@ -41,9 +41,9 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
    And I assert that Workflow completion success message is visible on Alert Details Page
   #MAKING Request Reject ON ALERT
    And I select key action type: "Request Reject"
-   And I select value: "Others" from dropdown list with name: "REASON_CODE" Faster
+   And I select value: "Others" from dropdown list with name: "REASON_CODE"
    And I add and save comment on the Reason and Comment page staying on the current Alert
-   And I select value: "<1st Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID" Faster
+   And I select value: "<1st Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
    And I click button with label: "Search"
    And I search and select for "%System%" user in "<1st Alert Domain Supervisor Group>" group on the Search EIM User Page
    And I assert that Alert status is "Reject Requested"
@@ -84,9 +84,9 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
    And I assert that Workflow completion success message is visible on Alert Details Page
   #MAKING Request Reject ON ALERT
    And I select key action type: "Request Reject"
-   And I select value: "Others" from dropdown list with name: "REASON_CODE" Faster
+   And I select value: "Others" from dropdown list with name: "REASON_CODE"
    And I add and save comment on the Reason and Comment page staying on the current Alert
-   And I select value: "<2nd Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID" Faster
+   And I select value: "<2nd Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
    And I click button with label: "Search"
    And I search and select for "%System%" user in "<2nd Alert Domain Supervisor Group>" group on the Search EIM User Page
    And I assert that Alert status is "Reject Requested"
@@ -153,9 +153,9 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
     Then I assert that Workflow completion success message is visible on Alert Details Page
     #MAKING Request Reject ON ALERT
     When I select key action type: "Request Reject"
-    And I select value: "Others" from dropdown list with name: "REASON_CODE" Faster
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "<1st Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID" Faster
+    And I select value: "<1st Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I search and select for "%System%" user in "<1st Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
@@ -198,9 +198,9 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
     And I assert that Workflow completion success message is visible on Alert Details Page
    #MAKING Request Reject ON ALERT
     And I select key action type: "Request Reject"
-    And I select value: "Others" from dropdown list with name: "REASON_CODE" Faster
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "<2nd Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID" Faster
+    And I select value: "<2nd Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I search and select for "%System%" user in "<2nd Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"

@@ -299,8 +299,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\"$")
-    public void iSelectValueFromDropdownListWithName(String value, String listName) throws Throwable {
+    @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\" slower$")
+    public void iSelectValueFromDropdownListWithNameOld(String value, String listName) throws Throwable {
         if (value.isEmpty()) {
             iSelectFirstValueFromDropdownListWithName(listName);
         } else {
@@ -312,8 +312,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\" Faster$")
-    public void iSelectValueFromDropdownListWithNameFaster(String value, String listName) {
+    @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\"$")
+    public void iSelectValueFromDropdownListWithName(String value, String listName) {
         Utils utils = new Utils();
         WebElement dropdown = utils.findDropdownByNameOrId(listName);
         boolean jsSet = utils.selectDropdownValueByJs(dropdown, value);
