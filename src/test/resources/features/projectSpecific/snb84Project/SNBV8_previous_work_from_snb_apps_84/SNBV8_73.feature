@@ -129,7 +129,7 @@ And I change search view to "Watch List Manager" on All Alerts Page
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     And I click element with label: "Detailed"
     And I click element by id: "WLM_SubjectAlertDetails_Section_EimInt_v47tab"
     And I click element by id: "popup_null__EIM_AlertSubjectDetailsTaxNumber__EIM_CustomerTaxNumbersRO"

@@ -18,7 +18,7 @@ Feature: SSSMP1VUIO-739-Generate MX message and check the response properties
     And I select value: "GenericTransaction" from dropdown list with name: "DATA_SOURCE"
     And I enter test file: "testFiles/MxMessages/SSSMP1VUIO-739_Pain001.xml" to text field with Id: "SYSWLMAP_TestMessage__SYSWLMAP_TestMessage_MessageInput"
     And I click element by id: "Submit"
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     And I see the following values in field-value pairs in "[class*='fieldspan_SYSWLMAP_TestMessage_ParsedMessage']"
       | Expected Key                 | Expected Value   |
       | charges_account_acc_currency | USD              |

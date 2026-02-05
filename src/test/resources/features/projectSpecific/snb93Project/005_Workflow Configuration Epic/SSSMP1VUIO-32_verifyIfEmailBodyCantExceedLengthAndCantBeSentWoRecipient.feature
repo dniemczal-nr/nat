@@ -26,7 +26,7 @@ Feature: SSSMP1VUIO-32- Confirm if the email message body cannot exceed a length
       | Type/Sub-Type   | Payment Operations |
     And I wait for end of the processing
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "<Action>"
     And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page

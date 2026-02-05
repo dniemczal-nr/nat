@@ -20,7 +20,7 @@ Feature: SSSMP1VUIO-209-Verify that Query Team Alert Details screen is configure
       | Information Requested?          | No            |
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I open first Alert on Query Team Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     #CHECK IF ALL SECTIONS ARE PRESENT
     And I assert that I can see any element with the following texts
       | Alert Details         |

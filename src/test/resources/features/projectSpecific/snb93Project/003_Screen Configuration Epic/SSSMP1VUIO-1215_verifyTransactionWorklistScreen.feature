@@ -78,7 +78,7 @@ Feature: SSSMP1VUIO-1215-Verify Fields on Transaction worklist screen
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I get Message ID from main content on Alert Details Page
     And I am on Main Menu
@@ -87,7 +87,7 @@ Feature: SSSMP1VUIO-1215-Verify Fields on Transaction worklist screen
     And I apply the following search criteria on Transaction Worklist Page:
       | field           | value               |
       | Date From       | 01/05/2009          |
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     And I add the "Message Id" column to the result section on Transaction Worklist if not visible
     And I apply the following filters on Transaction Worklist Page:
     | field               | value                |

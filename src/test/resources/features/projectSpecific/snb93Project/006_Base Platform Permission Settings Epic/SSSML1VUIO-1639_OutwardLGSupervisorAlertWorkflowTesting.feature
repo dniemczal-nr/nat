@@ -26,7 +26,7 @@ Feature: SSSMP1VUIO-1639-Outward LG Supervisor Alert Workflow permissions
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field

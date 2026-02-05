@@ -24,7 +24,7 @@ Feature: SSSMP1VUIO-92 New action: Compliance No Response
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
   #Execute Assign action
     And I select key action type: "Assign"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page

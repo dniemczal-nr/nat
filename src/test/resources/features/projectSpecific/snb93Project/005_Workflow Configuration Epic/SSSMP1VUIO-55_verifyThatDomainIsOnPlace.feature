@@ -24,9 +24,9 @@ Feature: SSSMP1VUIO-55-Verify that the domain is in place and corresponds to the
       | Status          | <Status>      |
       | Type/Sub-Type   | <TypeSubType> |
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     And I wait for end of the processing
     And I select key action type: "<Action>"
     And I search and select for "%_%" user in "<Group>" group on the Search EIM User Page

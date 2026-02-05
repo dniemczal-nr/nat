@@ -105,7 +105,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
    And I wait for end of the processing
    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
    And I search for the remembered transaction ID number 1 in the Message Id field
-   And I wait for end of the processing
+   And I wait here for: "5" seconds
    And I assert that I can see any element with the following texts
      | No records found |
     #Check Transaction status updated to Failed  <---Existing block

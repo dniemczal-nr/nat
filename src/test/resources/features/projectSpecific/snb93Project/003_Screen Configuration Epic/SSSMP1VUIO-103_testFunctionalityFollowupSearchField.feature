@@ -25,7 +25,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
 #    And I filter results by "Status" column with "New" value
     And I open first Alert on Query Team Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -87,7 +87,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
 #    And I filter results by "Status" column with "New" value
     And I open first Alert on Query Team Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -149,7 +149,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
 #    And I filter results by "Status" column with "New" value
     And I open first Alert on Query Team Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -234,7 +234,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
       | Date From | 01/05/2009 |
       | Follow-up | Yes        |
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
   #Verify Alert Details screen
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I assert that I can see any element with text "Follow-up?"
@@ -246,7 +246,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
       | Date From | 01/05/2009 |
       | Follow-up | Yes        |
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
    #Verify Query Team Alert Details screen
     And I assert that I can see any element with text "Follow-up?"
     And I click element by id: "popup_null__SNB_WLM_AlertDetails_FollowUpFlag__SNB_WLM_FollowUp_Popup"

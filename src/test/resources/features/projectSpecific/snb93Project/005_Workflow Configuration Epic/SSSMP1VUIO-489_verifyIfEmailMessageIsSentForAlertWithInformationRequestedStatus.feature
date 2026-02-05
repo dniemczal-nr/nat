@@ -25,7 +25,7 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I filter results by "Realtime Message ID" column with "<RT>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "<Action>"
     And I search and select for "%_%" user in "<Group>" group on the Search EIM User Page
@@ -70,7 +70,7 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I filter results by "Realtime Message ID" column with "<RT>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     And I hove over Key Actions button
     #Execute No Response action
     And I select key action type: "<Action>"

@@ -32,7 +32,7 @@ Feature: SNBV8-380 - WLM S&P Screen Changes - Search criteria section / Result s
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_38"
     Then I see value: "Subject CIF" in field: "DataTables_sort_wrapper"
     And I do not see field: "Subject ID"
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     When I click icon button with hint: "Other Details"
     Then I see value: "Main Customer CIF" in field: "pairLeft captionspan_EIM_AlertListOtherDetails_MainCustId"
 
