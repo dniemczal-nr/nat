@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.CommonDataHolder;
@@ -755,7 +756,7 @@ public class CaseStepDefs {
     public void iLinkAlertToCurrentCaseInCurrentAlertsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickLinkAlertToCaseButton();
-        caseDetailsPage.fillSearchAlertIdField("%A%");
+        caseDetailsPage.fillSearchAlertIdField("%W%");
         caseDetailsPage.clickSearch();
         caseDetailsPage.selectFirstNotLockedAlert();
         caseDetailsPage.selectReason("Doubt Present");
@@ -870,4 +871,19 @@ public class CaseStepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.editRecordIsPresent()).isTrue();
     }
+
+    @When("^I fill the comment, reason and hit save on Case \"(.*)\" and Comment screen$")
+    public void iFillTheCommentReasonAndHitSaveOnCaseReasonAndCommentScreen(String reason) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initCaseDetailsPage();
+        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
+    }
+
+    @When("I assert that case {string} action record is present in the Audit Log on Case Log page")
+    public void iAssertThatCaseActionRecordIsPresentInTheAuditLogOnCaseLogPage(String value) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isActionRecordPresent(value)).isTrue();
+        System.out.println("Checked value: " + value);
+    }
+
+
 }

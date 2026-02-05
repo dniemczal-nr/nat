@@ -12,7 +12,7 @@ public class SearchEimUserToAssignAlertPage extends CommonNetRevealPage<SearchEi
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement search;
 
-    @FindBy(xpath = "(//td[contains(@class,'AlertUserNameResults')]/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
     private WebElement firstUserOnList;
 
     @FindBy(xpath = "//input[contains(@id,'userName')]")

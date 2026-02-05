@@ -3,10 +3,7 @@ package com.netreveal.support;
 import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ScenarioDataContainer {
     private static ScenarioDataContainer instance;

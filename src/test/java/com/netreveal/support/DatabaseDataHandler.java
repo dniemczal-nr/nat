@@ -444,4 +444,40 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     public void closeConnectionResources() {
         netRevealDatabase.closeConnection();
     }
+
+
+
+    public ArrayList<String> getTwoEntityKeyNumForSpecificStatusCode() {
+        String query = """
+            SELECT c.CASE_IDENTIFIER
+            FROM CASES c
+            JOIN WORKFLOW_WORKITEM w ON w.ENTITY_KEY_NUM = c.CASE_KEY
+            JOIN WORKFLOW_STATUSES ws ON w.STATUS_ID = ws.ID AND w.STATUS_CODE = 'S_WLM_CA_059'
+            LEFT JOIN WORKFLOW_WORKITEM_FLAG f ON f.WORKFLOW_WORKITEM_ID = w.ID
+            WHERE f.WORKFLOW_WORKITEM_ID IS NULL
+              AND ROWNUM <= 3
+            """;
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("CASE_IDENTIFIER");
+    }
+
+
+    public ArrayList<String> getLatestCaseIdentifierWithFlag() {
+        String query = """
+        SELECT c.CASE_IDENTIFIER
+        FROM CASES c
+        JOIN WORKFLOW_WORKITEM w ON w.ENTITY_KEY_NUM = c.CASE_KEY
+        JOIN WORKFLOW_STATUSES ws ON w.STATUS_ID = ws.ID
+        LEFT JOIN WORKFLOW_WORKITEM_FLAG f ON f.WORKFLOW_WORKITEM_ID = w.ID
+        WHERE f.WORKFLOW_WORKITEM_ID IS NOT NULL
+        ORDER BY w.STATUS_TIMESTAMP DESC
+        FETCH FIRST ROW ONLY
+        """;
+        netRevealDatabase.loadQueryResultSet(query);
+        ArrayList<String> CaseIdResult = netRevealDatabase.getSingleColumnValuesFromResultSet("CASE_IDENTIFIER");
+        return CaseIdResult.isEmpty() ? null : CaseIdResult;
+    }
 }
+
+
+

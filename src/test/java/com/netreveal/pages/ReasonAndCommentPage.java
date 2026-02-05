@@ -49,6 +49,9 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
         return new ReasonAndCommentPage().get();
     }
 
+    public static ReasonAndCommentPage initCaseDetailsPage() {return new ReasonAndCommentPage().get();
+    }
+
     public ReasonAndCommentPage selectReason(String reason) {
         try {
             // Try to select by visible text first
