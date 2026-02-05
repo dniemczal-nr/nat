@@ -215,7 +215,7 @@ public class DatabaseStepDefs {
                             case_description LIKE '%%%1$s%%'
                 )
                 """.formatted(statusName);
-        logger.info("Update query: " + updateQuery);
+        System.out.println(updateQuery);
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.executeUpdateStatementAndCommit(updateQuery);
     }
