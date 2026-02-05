@@ -9,6 +9,7 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -20,6 +21,8 @@ public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataHandler databaseDataHandler;
     private TestDataHandler testDataHandler;
+    private ArrayList<String> entityKeyNumList;
+    private ArrayList<String> statusCodes;
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {
@@ -109,10 +112,10 @@ public class DatabaseStepDefs {
     public void iWaitToHaveIncreasedNumberOfDeletedFullScreeningSignalsThanStoredForSeconds(String sSeconds) throws Exception {
         Waits waits = new Waits();
         int seconds = Integer.parseInt(sSeconds);
-        
+
         boolean isFinished = false;
         int completedBatches = 0;
-        
+
         for (int i = 0; i < seconds && !isFinished; i += 30) {
             waits.waitForSeconds("30");
             databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
@@ -120,10 +123,10 @@ public class DatabaseStepDefs {
             isFinished = completedBatches > 0;
             logger.debug("Checking completed batches - Current: {}", completedBatches);
         }
-        
+
         if (isFinished) {
             logger.info("Full screening batch completed successfully. Number of completed batches: {}",
-                completedBatches);
+                    completedBatches);
         } else {
             logger.warn("No completed full screening batches found after {} seconds", seconds);
             throw new Exception("No completed full screening batches found after " + seconds + " seconds");
@@ -135,10 +138,10 @@ public class DatabaseStepDefs {
         Waits waits = new Waits();
         int seconds = Integer.parseInt(sSeconds);
         String query = """
-                        select count(1) as SIGNALS from calendar_signal
-                        where signal_group_name = 'WLM Delta'
-                        and update_timestamp > current_timestamp - 0.5
-                        and deleted = 'Y'""";
+                select count(1) as SIGNALS from calendar_signal
+                where signal_group_name = 'WLM Delta'
+                and update_timestamp > current_timestamp - 0.5
+                and deleted = 'Y'""";
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
         final int signalsIncrement = Integer.parseInt(numberOfSignals);
@@ -170,11 +173,12 @@ public class DatabaseStepDefs {
     }
 
     /**
-     * Updates case statuses based on the status name (which is a param). 
+     * Updates case statuses based on the status name (which is a param).
      * This functionality is simpler than for alerts because only one table is affected.
      * Unit tested on 24th January 2025, Netreveal version 9.3
-     * In order to use in different projects, codes need to be changed. Also, one may need to ensure that 
+     * In order to use in different projects, codes need to be changed. Also, one may need to ensure that
      * workflow workflow_status code contains unique names for given code prefix.
+     *
      * @author konrad.dynowski
      */
     @When("^I update case workflow statuses to \"([^\"]*)\" based on case description$")
@@ -188,7 +192,7 @@ public class DatabaseStepDefs {
                         FROM
                             workflow_statuses
                         WHERE
-                                name = '%%%1$s%%'
+                                name LIKE '%%%1$s'
                             AND code LIKE 'S_WLM_CA%%'
                     ),
                     status_code = (
@@ -197,7 +201,7 @@ public class DatabaseStepDefs {
                         FROM
                             workflow_statuses
                         WHERE
-                                name = '%%%1$s%%'
+                                name LIKE '%%%1$s'
                             AND code LIKE 'S_WLM_CA%%'
                     ), --status_code from status information query,
                     latest_action_reason_id = '1280'
@@ -211,10 +215,11 @@ public class DatabaseStepDefs {
                             case_description LIKE '%%%1$s%%'
                 )
                 """.formatted(statusName);
+        System.out.println(updateQuery);
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.executeUpdateStatementAndCommit(updateQuery);
     }
-    
+
     @When("^I update workflow statuses to \"([^\"]*)\" for customers of \"([^\"]*)\" orgunit$")
     public void iUpdateWorkflowStatusesToForCustomersOfOrgunit(String status, String ignored) {
         String statusPrefix;
@@ -334,7 +339,7 @@ public class DatabaseStepDefs {
     public void iUpdateWorkflowStatusesToForTransactionsWith57bicPointingToIt(String status) {
         String startString = status.substring(status.length() - 3);
         String statusActive = StatusInformationHelper.getStatusActiveFlag(status);
-        databaseDataHandler =  DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query1 = """
                 UPDATE
                     alert_header

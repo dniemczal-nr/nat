@@ -226,3 +226,4 @@ ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|
 517||Y||||||||||||||||||||||||||||||||||INGBNL2A111|
 518||Y||||||||||||||||||||||||||||||||||BNPAFRPP |
 519||Y||||||||||||||||||||||||||||||||||DEUTDEFF111|
+520||Y|Ala|Dudek|||Kura||||||33||||||||||||||||||||||||
