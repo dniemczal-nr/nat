@@ -10,7 +10,7 @@ Feature: 05 TF Alert HO Workflows - 039 - Send back on Block Investigation L2 TF
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_03
   Scenario: Testing Send back on Block Investigation L2 alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -49,7 +49,7 @@ Feature: 05 TF Alert HO Workflows - 039 - Send back on Block Investigation L2 TF
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_03
   Scenario Outline: Testing Send back action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -78,7 +78,7 @@ Feature: 05 TF Alert HO Workflows - 039 - Send back on Block Investigation L2 TF
       | 0101800_tf_l2_fiuac_ho_checker |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_03
   Scenario Outline: Checking if user without enough permissions cannot perform alert Send back on a Block Investigation L2 Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

@@ -10,7 +10,7 @@ Feature: 05 TF Alert HO Workflows - 020 - Release L1 (S) on Under Investigation 
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario: Testing Release L1 (S) on Under Investigation L1 alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -49,7 +49,7 @@ Feature: 05 TF Alert HO Workflows - 020 - Release L1 (S) on Under Investigation 
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario Outline: Testing Release L1 (S) action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -78,7 +78,7 @@ Feature: 05 TF Alert HO Workflows - 020 - Release L1 (S) on Under Investigation 
       | 0101800_tf_l1_supervisor |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform alert Release L1 (S) on an Under Investigation L1 Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

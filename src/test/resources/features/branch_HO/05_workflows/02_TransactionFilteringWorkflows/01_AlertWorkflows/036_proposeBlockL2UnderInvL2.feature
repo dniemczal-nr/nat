@@ -10,7 +10,7 @@ Feature: 05 TF Alert HO Workflows - 036 - Propose block L2 on Under Investigatio
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_03
   Scenario: Testing Propose Block L2 on Assigned alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -46,7 +46,7 @@ Feature: 05 TF Alert HO Workflows - 036 - Propose block L2 on Under Investigatio
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_03
   Scenario Outline: Testing Propose Block L2 action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -75,7 +75,7 @@ Feature: 05 TF Alert HO Workflows - 036 - Propose block L2 on Under Investigatio
       | 0101800_tf_l2_fiuac_ho_maker |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_03
   Scenario Outline: Checking if user without enough permissions cannot perform alert Propose Block L2 on an Under Investigation L2 Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

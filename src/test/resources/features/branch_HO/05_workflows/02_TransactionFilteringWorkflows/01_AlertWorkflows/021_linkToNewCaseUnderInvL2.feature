@@ -10,7 +10,7 @@ Feature: 05 TF Alert HO Workflows - 021 - Link to New Case on Under Investigatio
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario: Testing Link to New Case on Under Investigation L2 alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -54,7 +54,7 @@ Feature: 05 TF Alert HO Workflows - 021 - Link to New Case on Under Investigatio
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario Outline: Testing Link to new Case action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -90,7 +90,7 @@ Feature: 05 TF Alert HO Workflows - 021 - Link to New Case on Under Investigatio
       | 0101800_tf_l2_fiuac_ho_maker |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform alert Link to New Case on an Under Investigation L2 Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

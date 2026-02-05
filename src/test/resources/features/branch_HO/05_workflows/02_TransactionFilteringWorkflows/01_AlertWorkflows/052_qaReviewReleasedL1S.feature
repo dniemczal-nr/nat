@@ -10,7 +10,7 @@ Feature: 05 TF Alert HO Workflows - 052 - QA Review on Released L1 (S) TF alert
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_04
   Scenario: Testing QA Review on Released L1 (S) alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -48,7 +48,7 @@ Feature: 05 TF Alert HO Workflows - 052 - QA Review on Released L1 (S) TF alert
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_04
   Scenario Outline: Testing QA Review action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -77,7 +77,7 @@ Feature: 05 TF Alert HO Workflows - 052 - QA Review on Released L1 (S) TF alert
       | 0101800_tf_qa_team |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_04
   Scenario Outline: Checking if user without enough permissions cannot perform alert QA Review on an Released L1 (S) Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

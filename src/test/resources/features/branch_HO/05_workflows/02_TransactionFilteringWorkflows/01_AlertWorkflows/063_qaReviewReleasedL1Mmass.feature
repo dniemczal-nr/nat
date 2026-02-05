@@ -10,7 +10,7 @@ Feature: 05 TF Alert HO Workflows - 063 - QA Review (mass) on Released L1 (M) TF
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_05
   Scenario: Testing the QA Review (mass action) workflow as a user that has the access to it
     When I log in as "0100800_tf_qa_team" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
