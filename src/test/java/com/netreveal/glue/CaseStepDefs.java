@@ -884,6 +884,4 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.isActionRecordPresent(value)).isTrue();
         System.out.println("Checked value: " + value);
     }
-
-
 }

@@ -2572,9 +2572,8 @@ public class GroupWorkStepDefs {
         } else {
             System.out.println("No flagged case identifiers fetched!");
         }
-
-
     }
+
     @When("I search for remembered available open for qa case")
     public void iSearchForRememberedCase() {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -2589,5 +2588,5 @@ public class GroupWorkStepDefs {
             System.out.println("Entity key number list is empty or not found!");
         }
     }
-        }
+}
 
