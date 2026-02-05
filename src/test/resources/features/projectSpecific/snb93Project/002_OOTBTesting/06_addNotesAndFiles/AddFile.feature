@@ -62,5 +62,6 @@ And I change search view to "Watch List Manager" on All Alerts Page
       | incoming_coll_supervisor    | Incoming Coll       |
       | import_lc_investigator      | Import LC           |
       | outward_lg_investigator     | Outward LG          |
+      | outward_lg_supervisor       | Outward LG          |
       | import_lc_supervisor        | Import LC           |
       | export_lc_investigator      | Export LC           |

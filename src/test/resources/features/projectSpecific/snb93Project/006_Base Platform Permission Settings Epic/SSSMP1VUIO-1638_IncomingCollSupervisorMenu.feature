@@ -9,16 +9,17 @@
 @list_permission_1
 
 Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Menu permissions
-  
+
   Background:
     Given I open NetReveal Environment
-  
+
   Scenario Outline: Verify if Incoming Coll Supervisor can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
 #Access Group Work All Alerts
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
     And I see page with title: "Search Alerts - WLM View"
 #Home button, My Alerts button, My Tasks button and My Notification buttons
     And I assert that I can see any element with the following ids
@@ -33,7 +34,8 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Menu permissions
 #Access My Work > My Active Alerts
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
     And I see page with title: "My Alerts - WLM View"
 #Access My Tasks
     And I am on Main Menu
@@ -112,11 +114,11 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next TF Alert"
-    
+
     Examples:
       | users                    |
       | incoming_coll_supervisor |
-  
+
   Scenario Outline: Verify if Incoming Coll Supervisor does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -143,8 +145,8 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Menu permissions
       | Services Manager                    | False | False |
       | Command And Control                 | False | False |
       | Compliance Simulation               | False | False |
-    
-    
+
+
     Examples:
       | users                    |
       | incoming_coll_supervisor |
