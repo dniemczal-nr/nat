@@ -493,6 +493,14 @@ public class TestFilesStepDefs {
         scenarioDataContainer.putValue(rememberAs, finalFileName);
     }
 
+    @Then("I assert that the CAT files batch acquisition process worked successfully")
+    public void iAssertThatCatFilesBatchAcquisitionProcessWorkedSuccessfully() {
+        boolean result = scenarioDataContainer.getValue("fileExistedSoWasDeleted").equals("false");
+        assertWithMessage("CAT files were put into waiting folder, but was not processed in " +
+                scenarioDataContainer.getValue("waitingTime") + "so were removed from waiting folder. "
+                + "You can try again").that(result).isTrue();
+    }
+
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML messages file")
     public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent() {
         boolean result = Boolean.parseBoolean(scenarioDataContainer.getValue("rtAlertsResult"));

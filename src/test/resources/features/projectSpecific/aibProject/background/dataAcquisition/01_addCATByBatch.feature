@@ -55,6 +55,8 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I delete file "initialCATBatchAcquisitionDONE.txt" from "Temporary data" test files directory
     And I delete file "initialCATBatchAcquisitionUNDONE.txt" from "Temporary data" test files directory
 
+    Then I assert that the CAT files batch acquisition process worked successfully
+
     Examples:
       | user  |
       | admin |
