@@ -510,7 +510,7 @@ Feature: SSSMP1VUIO-1639-Outward LG Supervisor Alert Workflow permissions
       | Date From       | 01/05/2009         |
       | Active/Inactive | Active             |
       | Status          | New                |
-      | Type/Sub-Type   | Outward LG         |ZX
+      | Type/Sub-Type   | Outward LG         |
       | Data Source     | <DataSource>       |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
