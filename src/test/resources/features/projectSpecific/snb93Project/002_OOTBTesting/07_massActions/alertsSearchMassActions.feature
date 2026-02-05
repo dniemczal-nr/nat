@@ -16,8 +16,7 @@ Feature:  OOTB - Mass Actions - Add Note, Task, Email, Notification and Export C
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+And I change search view to "Watch List Manager" on All Alerts Page
     And I assert that I can see any element with the following ids
       | SNB_WLM_AlertsSearchResultsEIM__AlertsList_AddNote_Popup1_spanicon          |
       | SNB_WLM_AlertsSearchResultsEIM_AlertSearchNotify_62_spanicon                |
@@ -26,8 +25,7 @@ Feature:  OOTB - Mass Actions - Add Note, Task, Email, Notification and Export C
       | SNB_WLM_AlertsSearchResultsSNB_WLM_AlertsSearchResultsExpToExcel10_spanicon |
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+And I change search view to "Watch List Manager" on All Alerts Page
     And I assert that I can see any element with the following ids
       | SNB_WLM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup10_spanicon  |
       | SNB_WLM_MyAlertsSearchResultsEIM_SendNotificationLinkAlerts20_spanicon |

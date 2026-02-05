@@ -14,8 +14,7 @@ Feature: Check if Operation Supervisor is able to perform workflow action SNB_WL
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I am providing and submitting a search criteria on All Alerts:
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field             | value          |
       | Type/Sub-Type     | Operations WLM |
       | Date From         | 01/01/2000     |

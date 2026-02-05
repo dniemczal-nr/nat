@@ -11,8 +11,7 @@ Feature: SNBV8-1143 Verifying Fields on All Alert Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+And I change search view to "Watch List Manager" on All Alerts Page
     Then I see value: "Alert ID" in field: "pairLeft captionspan_WLM_AlertsSearch_AlertID"
     And I see value: "Assigned To" in field: "pairLeft captionspan_WLM_AlertsSearch_AssignedTo"
     And I see value: "Last Updated Between" in field: "pairLeft captionspan_WLM_AlertsSearch_LastUpdatedBetween"

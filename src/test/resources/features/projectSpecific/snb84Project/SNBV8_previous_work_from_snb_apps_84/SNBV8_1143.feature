@@ -13,8 +13,7 @@ Feature: SNBV8-1143 - Verifying Data Source Dropdown List
     When I log into NetReveal as "<Users>"
     And I am on Main Menu
     And I open menu item: "<Menu>"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+And I change search view to "Watch List Manager" on All Alerts Page
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     Then I see following values in dropdown field
       | VALUE   | DROPDOWN FIELD NAME |

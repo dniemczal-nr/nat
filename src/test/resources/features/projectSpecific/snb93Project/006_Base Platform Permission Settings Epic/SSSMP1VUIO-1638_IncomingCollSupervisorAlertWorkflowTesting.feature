@@ -9,10 +9,10 @@
 
 
 Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
-
+  
   Background:
     Given I open NetReveal Environment
-
+  
   Scenario Outline: 1- Negative test for Incoming Coll Supervisor from Under Investigation status
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -26,11 +26,11 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
+      | VALUE                            | DROPDOWN FIELD NAME |
       | Incoming Coll Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Incoming Coll Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
@@ -39,12 +39,12 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Information" is not present on Alert Details Page
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
-
+    
     Examples:
-      | users                  | Alerts | Domain             | DataSource  |
-      | incoming_coll_supervisor   | W%     | Incoming Coll          | BankTrade   |
-
-
+      | users                    | Alerts | Domain        | DataSource |
+      | incoming_coll_supervisor | W%     | Incoming Coll | BankTrade  |
+  
+  
   Scenario Outline: 2 - Negative test for Incoming Coll Supervisor from Information Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -59,15 +59,15 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | Incoming Coll Investigator Group          | GROUP_ID            |
+      | VALUE                            | DROPDOWN FIELD NAME |
+      | Incoming Coll Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Incoming Coll Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I assert that Alert status is "Under Investigation"
     #Request Information
     And I select key action type: "Request Information"
@@ -95,14 +95,14 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "Information Requested" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "No Response" is not present on Alert Details Page
-
+    
     Examples:
-      | users                  | Alerts | Domain             | DataSource  |
-      | incoming_coll_supervisor   | W%     | Incoming Coll          | BankTrade     |
-
+      | users                    | Alerts | Domain        | DataSource |
+      | incoming_coll_supervisor | W%     | Incoming Coll | BankTrade  |
+  
   Scenario Outline: 3 - Negative test for Incoming Coll Supervisor from No Response status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -117,11 +117,11 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
+      | VALUE                            | DROPDOWN FIELD NAME |
       | Incoming Coll Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Incoming Coll Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
@@ -145,7 +145,7 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
       | No Information Provided | REASON_CODE         |
     And I add and save comment on the Reason and Comment page
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
+      | VALUE                            | DROPDOWN FIELD NAME |
       | Incoming Coll Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Incoming Coll Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
@@ -165,17 +165,16 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "No Response" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Information" is not present on Alert Details Page
-
+    
     Examples:
-      | users                  | Alerts | Domain             | DataSource  |
-      | incoming_coll_supervisor   | W%     | Incoming Coll          | BankTrade     |
-
-
-
+      | users                    | Alerts | Domain        | DataSource |
+      | incoming_coll_supervisor | W%     | Incoming Coll | BankTrade  |
+  
+  
   Scenario Outline: 4 - Positive test Investigation Required for Incoming Coll Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -191,7 +190,7 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Incoming Coll Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -218,7 +217,7 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Investigation Required action
     And I select key action type: "Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -226,12 +225,12 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I search and select for "%System%" user in "Incoming Coll Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     Then I assert that Alert status is "Under Investigation"
-
+    
     Examples:
-      | users                       | Action          | Status            | Alerts | Domain            | DataSource    |
-      | incoming_coll_supervisor    | Request Release | Release Requested | W%     | Incoming Coll     | BankTrade     |
-      | incoming_coll_supervisor    | Request Reject  | Reject Requested  | W%     | Incoming Coll     | BankTrade     |
-
+      | users                    | Action          | Status            | Alerts | Domain        | DataSource |
+      | incoming_coll_supervisor | Request Release | Release Requested | W%     | Incoming Coll | BankTrade  |
+      | incoming_coll_supervisor | Request Reject  | Reject Requested  | W%     | Incoming Coll | BankTrade  |
+  
   Scenario Outline: 5 - Positive test Reject,Release for Incoming Coll Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -247,7 +246,7 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Incoming Coll Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -274,15 +273,15 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Assert
     And I assert that Key Action "<FinalAction>" is present on Alert Details Page
-
+    
     Examples:
-      | users                       | Action          | Status            | FinalAction | Alerts | Domain             | DataSource  |
-      | incoming_coll_supervisor    | Request Release | Release Requested | Release     | W%     | Incoming Coll      | BankTrade   |
-      | incoming_coll_supervisor    | Request Reject  | Reject Requested  | Reject      | W%     | Incoming Coll      | BankTrade   |
-
+      | users                    | Action          | Status            | FinalAction | Alerts | Domain        | DataSource |
+      | incoming_coll_supervisor | Request Release | Release Requested | Release     | W%     | Incoming Coll | BankTrade  |
+      | incoming_coll_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Incoming Coll | BankTrade  |
+  
   Scenario Outline: 6 - Positive test for Incoming Coll Supervisor execute Investigation Required from Escalation Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -297,7 +296,7 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Incoming Coll Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -326,7 +325,7 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "Escalation Requested" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Investigation Required action
     And I select key action type: "Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -334,13 +333,13 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I search and select for "%System%" user in "Incoming Coll Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     Then I assert that Alert status is "Under Investigation"
-
-
+    
+    
     Examples:
-      | users                  | Alerts | Domain             | DataSource  |
-      | incoming_coll_supervisor   | W%     | Incoming Coll          | BankTrade     |
-
-
+      | users                    | Alerts | Domain        | DataSource |
+      | incoming_coll_supervisor | W%     | Incoming Coll | BankTrade  |
+  
+  
   Scenario Outline: 7 - Positive test Reject for Incoming Coll Supervisor from Reject Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -355,7 +354,7 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Incoming Coll Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -383,7 +382,7 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
 #    #execute Reject action
     And I hove over Key Actions button
     And I select key action type: "Reject"
@@ -391,16 +390,15 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
-
+    
     Examples:
-      | users                  | Action         | Status           | Alerts | Domain             | DataSource  |
-      | incoming_coll_supervisor   | Request Reject | Reject Requested | W%     | Incoming Coll          | BankTrade   |
-
-
-
+      | users                    | Action         | Status           | Alerts | Domain        | DataSource |
+      | incoming_coll_supervisor | Request Reject | Reject Requested | W%     | Incoming Coll | BankTrade  |
+  
+  
   Scenario Outline: 8 - Positive test Release for Incoming Coll Supervisor from Release Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -440,35 +438,35 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #execute Release action
     And I hove over Key Actions button
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
-
+    
     Examples:
-      | users                  | Action          | Status            | Domain             | DataSource  |
-      | incoming_coll_supervisor   | Request Release | Release Requested | Incoming Coll          | BankTrade   |
-
-
+      | users                    | Action          | Status            | Domain        | DataSource |
+      | incoming_coll_supervisor | Request Release | Release Requested | Incoming Coll | BankTrade  |
+  
+  
   Scenario Outline: 9 - Escalated Alert - Positive test for Incoming Coll Supervisor to perform Escalate to Compliance
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am clearing search criteria on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value              |
-      | Date From       | 26/01/2026         |
-      | Active/Inactive | Active             |
-      | Status          | New                |
+      | field           | value         |
+      | Date From       | 26/01/2026    |
+      | Active/Inactive | Active        |
+      | Status          | New           |
       | Type/Sub-Type   | Incoming Coll |
-      | Data Source     | <DataSource>       |
+      | Data Source     | <DataSource>  |
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Incoming Coll Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -492,18 +490,18 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Alert Workflow permissions
       | Date From       | 26/01/2026           |
       | Active/Inactive | Active               |
       | Status          | Escalation Requested |
-      | Type/Sub-Type   | Incoming Coll   |
+      | Type/Sub-Type   | Incoming Coll        |
       | Data Source     | <DataSource>         |
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Escalate to Compliance"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                                    | DROPDOWN FIELD NAME              |
-      | Compliance Investigator Group            | GROUP_ID                         |
+      | VALUE                         | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Alert status is "Compliance Confirmation"
-
+    
     Examples:
-      | users                     | DataSource  |
-      | incoming_coll_supervisor      | BankTrade     |
+      | users                    | DataSource |
+      | incoming_coll_supervisor | BankTrade  |

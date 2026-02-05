@@ -13,8 +13,7 @@ Feature: SNB Workflow Actions - Sanctions WLM
     When I log into NetReveal as "opsinvestigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+And I change search view to "Watch List Manager" on All Alerts Page
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
@@ -38,8 +37,7 @@ Feature: SNB Workflow Actions - Sanctions WLM
     And I log into NetReveal as "opssupervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+And I change search view to "Watch List Manager" on All Alerts Page
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"

@@ -9,24 +9,23 @@
 @list_permission_1
 
 Feature: SSSMP1VUIO-1636-Import LC Supervisor Menu permissions
-
+  
   Background:
     Given I open NetReveal Environment
-
+  
   Scenario Outline: Verify if Import LC Supervisor can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
 #Access Group Work All Alerts
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I see page with title: "Search Alerts - WLM View"
 #Home button, My Alerts button, My Tasks button and My Notification buttons
     And I assert that I can see any element with the following ids
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1689_button10_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1689_button10_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon |
 #Access Group Work All Alerts
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
@@ -34,8 +33,7 @@ Feature: SSSMP1VUIO-1636-Import LC Supervisor Menu permissions
 #Access My Work > My Active Alerts
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I see page with title: "My Alerts - WLM View"
 #Access My Tasks
     And I am on Main Menu
@@ -114,39 +112,39 @@ Feature: SSSMP1VUIO-1636-Import LC Supervisor Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next TF Alert"
-
+    
     Examples:
-      | users                  |
-      | import_lc_supervisor   |
-
+      | users                |
+      | import_lc_supervisor |
+  
   Scenario Outline: Verify if Import LC Supervisor does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
     #    | path to menu item | is path expected | is submenu |
-      | My Work->Get Next Alert                             | False    | False    |
-      | My Work->Get Next SP Alert                          | False    | False    |
-      | My Work->My Cases                                   | False    | False    |
-      | My Work->My Minor Groups                            | False    | False    |
-      | Group Work->All Cases                               | False    | False    |
-      | Group Work->Query Team Alert Search                 | False    | False    |
-      | Group Work->Hibernated Alerts                       | False    | False    |
-      | Group Work->Alerting Subjects                       | False    | False    |
-      | Group Work->All Minor Groups                        | False    | False    |
-      | Group Work->All E-Files                             | False    | False    |
-      | Group Work->All Screening Batches                   | False    | False    |
-      | Back Office                                         | False    | False    |
-      | Administration                                      | False    | False    |
-      | Application Builder                                 | False    | False    |
-      | Workflow Configurator                               | False    | False    |
-      | Scenario Manager - IETWLMTF                         | False    | False    |
-      | Scenario Manager - IETWLMSP                         | False    | False    |
-      | Services Manager                                    | False    | False    |
-      | Command And Control                                 | False    | False    |
-      | Compliance Simulation                               | False    | False    |
-
-
+      | My Work->Get Next Alert             | False | False |
+      | My Work->Get Next SP Alert          | False | False |
+      | My Work->My Cases                   | False | False |
+      | My Work->My Minor Groups            | False | False |
+      | Group Work->All Cases               | False | False |
+      | Group Work->Query Team Alert Search | False | False |
+      | Group Work->Hibernated Alerts       | False | False |
+      | Group Work->Alerting Subjects       | False | False |
+      | Group Work->All Minor Groups        | False | False |
+      | Group Work->All E-Files             | False | False |
+      | Group Work->All Screening Batches   | False | False |
+      | Back Office                         | False | False |
+      | Administration                      | False | False |
+      | Application Builder                 | False | False |
+      | Workflow Configurator               | False | False |
+      | Scenario Manager - IETWLMTF         | False | False |
+      | Scenario Manager - IETWLMSP         | False | False |
+      | Services Manager                    | False | False |
+      | Command And Control                 | False | False |
+      | Compliance Simulation               | False | False |
+    
+    
     Examples:
-      | users                  |
-      | import_lc_supervisor   |
+      | users                |
+      | import_lc_supervisor |

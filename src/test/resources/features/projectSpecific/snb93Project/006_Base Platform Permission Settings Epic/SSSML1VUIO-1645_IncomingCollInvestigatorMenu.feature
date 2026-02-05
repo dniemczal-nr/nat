@@ -8,24 +8,23 @@
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Menu permissions
-
+  
   Background:
     Given I open NetReveal Environment
-
+  
   Scenario Outline: Verify if Incoming Coll Investigator can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
 #Access Group Work All Alerts
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I see page with title: "Search Alerts - WLM View"
 #Home button, My Alerts button, My Tasks button and My Notification buttons
     And I assert that I can see any element with the following ids
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1689_button10_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1689_button10_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon |
 #Access Group Work All Alerts
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
@@ -33,8 +32,7 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Menu permissions
 #Access My Work > My Active Alerts
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I see page with title: "My Alerts - WLM View"
 #Access My Tasks
     And I am on Main Menu
@@ -75,11 +73,11 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next TF Alert"
-
+    
     Examples:
-      | users                       |
-      | incoming_coll_investigator  |
-
+      | users                      |
+      | incoming_coll_investigator |
+  
   Scenario Outline: Verify if Incoming Coll Investigator does not see restricted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -107,7 +105,7 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Menu permissions
       | Services Manager                    | False | False |
       | Command And Control                 | False | False |
       | Compliance Simulation               | False | False |
-
+    
     Examples:
       | users                      |
       | incoming_coll_investigator |

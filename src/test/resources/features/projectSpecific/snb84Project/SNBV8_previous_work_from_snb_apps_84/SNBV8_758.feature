@@ -36,8 +36,7 @@ Feature: SNBV8-758 - Base Platform Configuration - Validating WLM Domain Structu
     Then I see value: "SAMA WLM" in field: "DOMAIN_NAME"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+And I change search view to "Watch List Manager" on All Alerts Page
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     Then I see following values in dropdown field
       | VALUE           | DROPDOWN FIELD NAME |
@@ -53,8 +52,7 @@ Feature: SNBV8-758 - Base Platform Configuration - Validating WLM Domain Structu
       | SAMA WLM        | DOMAIN_ID           |
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+And I change search view to "Watch List Manager" on All Alerts Page
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     Then I see following values in dropdown field
       | VALUE           | DROPDOWN FIELD NAME |

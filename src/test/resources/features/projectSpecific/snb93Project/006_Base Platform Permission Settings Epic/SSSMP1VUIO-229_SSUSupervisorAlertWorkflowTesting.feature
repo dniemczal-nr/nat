@@ -9,10 +9,10 @@
 
 
 Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
-
+  
   Background:
     Given I open NetReveal Environment
-
+  
   Scenario Outline: 1- Negative test for SSU Supervisor from Under Investigation status
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -31,23 +31,23 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                   | DROPDOWN FIELD NAME |
-      | SSU Investigator Group                  | GROUP_ID            |
+      | VALUE                  | DROPDOWN FIELD NAME |
+      | SSU Investigator Group | GROUP_ID            |
     And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Information" is not present on Alert Details Page
-
+    
     Examples:
-      | users          | Alerts    |  Domain                | DataSource  |
-      | ssu_supervisor | W%        |  SSU                   | SarieMX     |
-      | ssu_supervisor | W%        |  SSU                   | SWIFT       |
-      | ssu_supervisor | W%        |  SSU                   | SARIE       |
-      | ssu_supervisor | W%        |  SSU                   | MoneyGram   |
+      | users          | Alerts | Domain | DataSource |
+      | ssu_supervisor | W%     | SSU    | SarieMX    |
+      | ssu_supervisor | W%     | SSU    | SWIFT      |
+      | ssu_supervisor | W%     | SSU    | SARIE      |
+      | ssu_supervisor | W%     | SSU    | MoneyGram  |
     #  | ssu_supervisor | W%        |  SSU                   | QuickPay    |
-
+  
   Scenario Outline: 2 - Negative test for SSU Supervisor from Information Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -66,8 +66,8 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                   | DROPDOWN FIELD NAME |
-      | SSU Investigator Group                  | GROUP_ID            |
+      | VALUE                  | DROPDOWN FIELD NAME |
+      | SSU Investigator Group | GROUP_ID            |
     And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -75,8 +75,8 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                     | DROPDOWN FIELD NAME              |
-      | Query Team Group          | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "System User" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
@@ -88,18 +88,18 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I open menu item: "Group Work->All Alerts"
     And I search remembered Alert on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "No Response" is not present on Alert Details Page
-
+    
     Examples:
-      | users          | Alerts    |  Domain                | DataSource  |
-      | ssu_supervisor | W%        |  SSU                   | SarieMX     |
-      | ssu_supervisor | W%        |  SSU                   | SWIFT       |
-      | ssu_supervisor | W%        |  SSU                   | SARIE       |
-      | ssu_supervisor | W%        |  SSU                   | MoneyGram   |
+      | users          | Alerts | Domain | DataSource |
+      | ssu_supervisor | W%     | SSU    | SarieMX    |
+      | ssu_supervisor | W%     | SSU    | SWIFT      |
+      | ssu_supervisor | W%     | SSU    | SARIE      |
+      | ssu_supervisor | W%     | SSU    | MoneyGram  |
     #  | ssu_supervisor | W%        |  SSU                   | QuickPay    |
-
+  
   Scenario Outline: 3 - Negative test for SSU Supervisor from No Response status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -118,8 +118,8 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                   | DROPDOWN FIELD NAME |
-      | SSU Investigator Group                  | GROUP_ID            |
+      | VALUE                  | DROPDOWN FIELD NAME |
+      | SSU Investigator Group | GROUP_ID            |
     And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -127,8 +127,8 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                     | DROPDOWN FIELD NAME              |
-      | Query Team Group          | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "System User" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
@@ -138,12 +138,12 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I hove over Key Actions button
     And I click button with label: "No Response"
     And I see following values in dropdown field
-      | VALUE                       | DROPDOWN FIELD NAME              |
-      | No Information Provided     | REASON_CODE                      |
+      | VALUE                   | DROPDOWN FIELD NAME |
+      | No Information Provided | REASON_CODE         |
     And I add and save comment on the Reason and Comment page
     And I see following values in dropdown field
-      | VALUE                                      | DROPDOWN FIELD NAME              |
-      | SSU Investigator Group                     | GROUP_ID                         |
+      | VALUE                  | DROPDOWN FIELD NAME |
+      | SSU Investigator Group | GROUP_ID            |
     And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     #Login as Payment Ops Supervisor
@@ -153,20 +153,20 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I open menu item: "Group Work->All Alerts"
     And I search remembered Alert on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Information" is not present on Alert Details Page
-
+    
     Examples:
-      | users          | Alerts    |  Domain                | DataSource  |
-      | ssu_supervisor | W%        |  SSU                   | SarieMX     |
-      | ssu_supervisor | W%        |  SSU                   | SWIFT       |
-      | ssu_supervisor | W%        |  SSU                   | SARIE       |
-      | ssu_supervisor | W%        |  SSU                   | MoneyGram   |
+      | users          | Alerts | Domain | DataSource |
+      | ssu_supervisor | W%     | SSU    | SarieMX    |
+      | ssu_supervisor | W%     | SSU    | SWIFT      |
+      | ssu_supervisor | W%     | SSU    | SARIE      |
+      | ssu_supervisor | W%     | SSU    | MoneyGram  |
     #  | ssu_supervisor | W%        |  SSU                   | QuickPay    |
-
-
+  
+  
   Scenario Outline: 4 - Positive test Investigation Required for SSU Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -201,7 +201,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I open menu item: "Group Work->All Alerts"
     And I search remembered Alert on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Investigation Required action
     And I select key action type: "Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -209,21 +209,21 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     Then I assert that Alert status is "Under Investigation"
-
+    
     Examples:
-      | users           | Action          | Status             |  Alerts    |  Domain                | DataSource  |
-      | ssu_supervisor  | Request Release | Release Requested  |  W%        |  SSU                   | SarieMX     |
-      | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | SarieMX     |
-      | ssu_supervisor  | Request Release | Release Requested  |  W%        |  SSU                   | SWIFT       |
-      | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | SWIFT       |
-      | ssu_supervisor  | Request Release | Release Requested  |  W%        |  SSU                   | SARIE       |
-      | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | SARIE       |
-      | ssu_supervisor  | Request Release | Release Requested  |  W%        |  SSU                   | MoneyGram   |
-      | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | MoneyGram   |
+      | users          | Action          | Status            | Alerts | Domain | DataSource |
+      | ssu_supervisor | Request Release | Release Requested | W%     | SSU    | SarieMX    |
+      | ssu_supervisor | Request Reject  | Reject Requested  | W%     | SSU    | SarieMX    |
+      | ssu_supervisor | Request Release | Release Requested | W%     | SSU    | SWIFT      |
+      | ssu_supervisor | Request Reject  | Reject Requested  | W%     | SSU    | SWIFT      |
+      | ssu_supervisor | Request Release | Release Requested | W%     | SSU    | SARIE      |
+      | ssu_supervisor | Request Reject  | Reject Requested  | W%     | SSU    | SARIE      |
+      | ssu_supervisor | Request Release | Release Requested | W%     | SSU    | MoneyGram  |
+      | ssu_supervisor | Request Reject  | Reject Requested  | W%     | SSU    | MoneyGram  |
     #  | ssu_supervisor  | Request Release | Release Requested  |  W%        |  SSU                   | QuickPay    |
     #  | ssu_supervisor  | Request Reject  | Reject Requested   |  W%        |  SSU                   | QuickPay    |
-
-
+  
+  
   Scenario Outline: 5 - Positive test Reject,Release for SSU Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -257,10 +257,10 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I open menu item: "Group Work->All Alerts"
     And I search remembered Alert on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Assert
     And I assert that Key Action "<FinalAction>" is present on Alert Details Page
-
+    
     Examples:
       | users          | Action          | Status            | FinalAction | Alerts | Domain | DataSource |
       | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU    | SarieMX    |
@@ -273,8 +273,8 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | ssu_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | SSU    | MoneyGram  |
     #  | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU    | QuickPay   |
     #  | ssu_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | SSU    | QuickPay   |
-
-
+  
+  
   Scenario Outline: 6 - Positive test Reject for SSU Supervisor from Reject Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -309,7 +309,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I open menu item: "Group Work->All Alerts"
     And I search remembered Alert on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #execute Reject action
     And I hove over Key Actions button
     And I select key action type: "Reject"
@@ -317,10 +317,10 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
-
+    
     Examples:
       | users          | Action         | Status           | Alerts | Domain | DataSource |
       | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | SarieMX    |
@@ -328,8 +328,8 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
       | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | SARIE      |
       | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | MoneyGram  |
     #  | ssu_supervisor | Request Reject | Reject Requested | W%     | SSU    | QuickPay   |
-
-
+  
+  
   Scenario Outline: 7 - Positive test Release for SSU Supervisor from Release Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -346,7 +346,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -369,20 +369,20 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Release Action
     And I hove over Key Actions button
     And I select key action type: "<FinalAction>"
     And I select value: "<Reason>" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "<FinalStatus>"
-
+    
     Examples:
-      | users          | Action          | Status            | FinalAction | Alerts | Domain  | Reason | FinalStatus | DataSource |
-      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | SarieMX    |
-      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | SWIFT      |
-      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | SARIE      |
-      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | MoneyGram  |
+      | users          | Action          | Status            | FinalAction | Alerts | Domain | Reason | FinalStatus | DataSource |
+      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU    | Others | Released    | SarieMX    |
+      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU    | Others | Released    | SWIFT      |
+      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU    | Others | Released    | SARIE      |
+      | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU    | Others | Released    | MoneyGram  |
     #  | ssu_supervisor | Request Release | Release Requested | Release     | W%     | SSU     | Others | Released    | QuickPay   |
