@@ -1249,4 +1249,36 @@ public class Utils extends BasePage<Utils> {
                 + "} return false;";
         return (Boolean) ((JavascriptExecutor) driver).executeScript(script, dropdown, value);
     }
+
+    public static String resolveText(String rawText) {
+        if ("REMEMBERED".equals(rawText)) {
+            String remembered = ScenarioDataContainer.getInstance().getValue("REMEMBERED");
+            return remembered != null ? remembered.trim() : "";
+        }
+        try {
+            String resolved = new Utils().getOrConvertValueNew(rawText);
+            return resolved != null ? resolved.trim() : (rawText != null ? rawText.trim() : "");
+        } catch (NoSuchFieldException e) {
+            return rawText != null ? rawText.trim() : "";
+        }
+    }
+
+    public static String buildRowXpath(String first, String second) {
+        String firstLitLower = xpathLiteral(first.toLowerCase(Locale.ROOT));
+        String secondLitLower = xpathLiteral(second.toLowerCase(Locale.ROOT));
+        String strictPredicate =
+                ".//td[translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz') = "
+                        + firstLitLower + "] and .//td[translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz') = "
+                        + secondLitLower + "]";
+        String relaxedPredicate =
+                "contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), "
+                        + firstLitLower + ") and contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), "
+                        + secondLitLower + ")";
+        return "//tr[" + strictPredicate + "] | //tr[" + relaxedPredicate + "]";
+    }
+
+    public static List<WebElement> findRowsWithBothTexts(WebDriver driver, String first, String second) {
+        String rowXpath = buildRowXpath(first, second);
+        return driver.findElements(By.xpath(rowXpath));
+    }
 }
