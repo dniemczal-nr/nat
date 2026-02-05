@@ -59,7 +59,7 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
 
             listOfMaps.add(map);
         }
-        System.out.println("All Audit Log Entries: " + listOfMaps);
+        logger.info("All Audit Log Entries: " + listOfMaps);
         return listOfMaps;
     }
 }
