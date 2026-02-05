@@ -1,5 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
-@b2bc @Positive_Scenario @WFA_MASS @WFA_S&P&AM @JIRA-VSAML-39 @JIRA-VSAML-900 @Visa_Regression @WIN-1
+@WIN-1
+@b2bc @Positive_Scenario @WFA_MASS @WFA_S&P&AM @JIRA-VSAML-39 @JIRA-VSAML-900 @Visa_Regression
 Feature: Verify Alert workflow with Mass Actions
 
   Background:
