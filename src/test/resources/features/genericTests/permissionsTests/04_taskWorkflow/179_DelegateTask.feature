@@ -8,6 +8,7 @@
 @OOTB_EIM
 @GEN_179_DelegateTask
 @ignore
+@mxmessage_testdata
 
 Feature:  Permissions - 179 - Tasks - Delegate
 
