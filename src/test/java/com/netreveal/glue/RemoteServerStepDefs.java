@@ -203,6 +203,15 @@ public class RemoteServerStepDefs {
         assertThat(remoteServerOperations.isEnvelopeZipLogFilePresentOnBatchServer()).isTrue();
     }
 
+    @Then("I assert that there is at least {long} MB of free space on the root of the last connected server")
+    public void iAssertThatThereIsAtLeastMbOfFreeSpaceOnTheRootOfTheLastConnectedServer(long limitValue) {
+        String serverResponse = scenarioDataContainer.getValue("response").trim();
+        boolean result = utils.hasEnoughFreeSpaceMb(serverResponse, limitValue);
+        assertWithMessage("There is not enough free space on the server. It is expected "
+                + limitValue + " MB of free space. Current free space: " + utils.parseMbValueFromConsole(serverResponse)
+                + " MB.").that(result).isTrue();
+    }
+
     @Then("I assert that envelope_.zip.flag.log file is created on waiting folder")
     public void iAssertThatEnvelopeFlagZipLogFileIsCreatedOnWaitingFolder() throws SftpException {
         assertThat(remoteServerOperations.isEnvelopeZipFlagLogFilePresentOnBatchServer()).isTrue();

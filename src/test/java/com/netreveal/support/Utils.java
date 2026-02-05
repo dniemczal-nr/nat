@@ -113,6 +113,20 @@ public class Utils extends BasePage<Utils> {
         return newDate.format(formatter);
     }
 
+    public long parseMbValueFromConsole(String value) {
+        value = value.trim().toUpperCase();
+
+        if (value.endsWith("M")) {
+            value = value.substring(0, value.length() - 1);
+        }
+        return Long.parseLong(value);
+    }
+
+    public boolean hasEnoughFreeSpaceMb(String freeSpaceMb, long requiredMb) {
+        long freeMb = parseMbValueFromConsole(freeSpaceMb);
+        return freeMb >= requiredMb;
+    }
+
     public String incrementLastTwoDigits(String input) {
         if (input == null || input.length() < 2) {
             throw new IllegalArgumentException("Input must have at least 2 characters");

@@ -1,8 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealAlertFromBatch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
-@NetReveal
-@NetRevealSanity
 @AIB_GenerateAlerts
 
 Feature: Put data to be processed by BatchBridge Data Acquisition

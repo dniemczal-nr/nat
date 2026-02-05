@@ -42,7 +42,7 @@ public class SshStepDefs {
      */
     @Given("I send ssh command: {string} and store response as: {string}")
     public void iSendSshCommandAndStoreResponseAs(String command, String responseName) {
-        String response = remoteServerOperations.sendCommandToRemoteServer(command, false, null);
+        String response = remoteServerOperations.sendCommandToRemoteServer(command, true, null);
         scenarioDataContainer.putValue(responseName, response);
     }
 

@@ -1,8 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealAlertFromBatch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
-@NetReveal
-@NetRevealSanity
 @CheckBatchAcquisitionAib
 
 Feature: Check if initial CAT files Batch Acquisition was done after last NetReveal environment built

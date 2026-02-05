@@ -1,8 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealAlertFromBatch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
-@NetReveal
-@NetRevealSanity
 @TestAlertsExistCheckAib
 
 Feature: Check if initial CAT files Batch Acquisition is done and if WLM alerts associated with it exist in DB
