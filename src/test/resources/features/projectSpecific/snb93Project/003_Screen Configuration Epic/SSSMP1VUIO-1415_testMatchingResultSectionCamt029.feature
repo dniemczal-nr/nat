@@ -46,7 +46,7 @@ Feature: SSSMP1VUIO-1415-Ensure Camt 029 details alert in mathcing result sectio
     And I see value: "AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" in column: "Beneficiary Name" in row: "1" in section name: "Matching Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
     And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page

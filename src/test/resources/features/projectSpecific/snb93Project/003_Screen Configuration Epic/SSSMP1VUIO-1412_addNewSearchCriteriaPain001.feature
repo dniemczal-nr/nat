@@ -50,7 +50,7 @@ Feature: SSSMP1VUIO-1412-Ensure Pain 001 search criteria are added and mapped co
       | Requester BIC                     |
       | Receiver BIC                      |
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
     And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page

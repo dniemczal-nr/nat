@@ -24,7 +24,7 @@ Feature: SSSMP1VUIO-924-Test Customized Workflow Action Request Reject from No R
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute ASSIGN ACTION
     And I select key action type: "<Action>"
     And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page

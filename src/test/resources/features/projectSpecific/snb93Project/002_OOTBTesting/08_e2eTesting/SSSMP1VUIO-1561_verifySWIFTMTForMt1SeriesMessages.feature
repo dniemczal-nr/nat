@@ -205,7 +205,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
        #Audit log verification
@@ -404,7 +404,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
 
@@ -420,7 +420,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
 
     # Check second response after alert is Released
 
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
     And I save all responses to file "testFiles/MxMessages/1561secondResponse.xml.out"
     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/1561secondResponse.xml.out"

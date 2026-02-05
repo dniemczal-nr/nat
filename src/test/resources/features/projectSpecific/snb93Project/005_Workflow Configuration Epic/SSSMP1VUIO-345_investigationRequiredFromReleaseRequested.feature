@@ -21,7 +21,7 @@ Feature: SSSMP1VUIO-345-Action Investigation Required change status from 'Releas
       | Type/Sub-Type   | Payment Operations |
     And I wait for end of the processing
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
