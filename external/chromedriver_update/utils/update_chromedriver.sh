@@ -13,6 +13,7 @@ else
     chmod +x chromedriver-mac-arm64/chromedriver
     mv chromedriver-mac-arm64/chromedriver ../../../
     echo "$pwd" >> update_chromedriver.log
+
+    rm ./chromedriver.zip
 fi
 
-rm ./chromedriver.zip

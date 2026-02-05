@@ -8,16 +8,16 @@ import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.pages.other.SearchForCaseWorkflow;
-import com.netreveal.support.CommonDataHolder;
-import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.PendingException;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.testng.Assert;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -33,6 +33,11 @@ public class GroupWorkStepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
     private Utils utils;
+    private List<String> entityKeyNumList;
+    private String entityKeyNum;
+    private DatabaseDataHandler databaseDataHandler;
+
+
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -1891,12 +1896,12 @@ public class GroupWorkStepDefs {
     public void iSelectKeyActionOnAlertDetailsPageWithoutRememberingTheAlertId(String keyAction) {
         AlertDetailsManualPage.initAlertDetailsManualPage().selectAlertKeyActionWlm(keyAction);
     }
-    
+
     @When("I select key action {string} on Alert Details Page TF without remembering the alert ID")
     public void iSelectKeyActionOnAlertDetailsPageTfWithoutRememberingTheAlertId(String keyAction) {
         WlmRtAlertKeyActions.initAlertDetailsManualPage().clickKeyAction(keyAction);
     }
-    
+
     @When("I select key action {string} on Alert Details Page TF")
     public void iSelectKeyActionOnAlertDetailsPageTf(String keyAction) {
         String alertIdentifier = WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage().getAlertId();
@@ -2025,7 +2030,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSearch();
         alertDetailsManualPage.selectFirstNotLockedCase();
     }
-    
+
     @When("I continue linking to existing Case by selecting first case")
     public void iContinueLinkingToExistingCaseBySelectingFirstCase() {
         if (alertDetailsManualPage == null) {
@@ -2264,7 +2269,7 @@ public class GroupWorkStepDefs {
             LogManager.getLogger().info("Skipping adding comment on outcome page");
         }
     }
-    
+
     @When("I fill and remember Comment on Alert Details Page TF")
     public void iFillAndRememberCommentOnAlertDetailsPageTf() {
         LogManager.getLogger().info("Skip outcome: {}", CommonDataHolder.getInstance().isSkipOutcome());
@@ -2527,4 +2532,54 @@ public class GroupWorkStepDefs {
                 alertDetailsManualPage.isKeyActionAbsentOrNotClickable(keyAction)
         ).isTrue();
     }
+
+    @When("^I click on Open for QA on All Cases Page\\(Mass Action\\)$")
+    public void iClickOnOpenForQaMassAction() throws InterruptedException {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickOpenForQAIcon();
+    }
+
+    @When("I fetch and store available open for qa cases from the DB")
+    public void iFetchAndStoreAvailableOpenForQaCasesFromTheDB() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        entityKeyNumList = databaseDataHandler.getTwoEntityKeyNumForSpecificStatusCode();
+        AllCasesPage.scenarioDataContainer.putList("entityKeyNumList", entityKeyNumList);
+        System.out.println("Fetched entity key numbers: " + entityKeyNumList);
+        if (!entityKeyNumList.isEmpty()) {
+            Object entityKeyNum = entityKeyNumList.get(0);
+            System.out.println("Selected entity key number: " + entityKeyNum);
+        } else {
+            System.out.println("No entity key numbers fetched!");
+        }
+    }
+
+    @When("I fetch and store the newest flagged case identifier from the DB")
+    public void iFetchAndStoreNewestFlaggedCaseIdentifierFromTheDB() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        ArrayList<String> flaggedCaseIdentifierList = databaseDataHandler.getLatestCaseIdentifierWithFlag();
+        AllCasesPage.scenarioDataContainer.putList("flaggedCaseIdentifierList", flaggedCaseIdentifierList);
+        System.out.println("Fetched flagged case identifiers: " + flaggedCaseIdentifierList);
+        if (!flaggedCaseIdentifierList.isEmpty()) {
+            Object flaggedCaseIdentifier = flaggedCaseIdentifierList.get(0);
+            System.out.println("Selected flagged case identifier: " + flaggedCaseIdentifier);
+        } else {
+            System.out.println("No flagged case identifiers fetched!");
+        }
+    }
+
+    @When("I search for remembered available open for qa case")
+    public void iSearchForRememberedCase() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+
+        if (entityKeyNumList != null && !entityKeyNumList.isEmpty()) {
+            Object entityKeyNum = entityKeyNumList.get(0);
+            System.out.println("Searching for entity key number: " + entityKeyNum);
+
+            allCasesPage.fillCaseIdField(entityKeyNum.toString());
+            allCasesPage.clickSearch();
+        } else {
+            System.out.println("Entity key number list is empty or not found!");
+        }
+    }
 }
+

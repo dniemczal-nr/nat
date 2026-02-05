@@ -16,7 +16,7 @@ import java.util.List;
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
     private static final String sHeaderPath = "//h1";
     private static final String sAlternativeHeaderId = "content";
-    public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    public static ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
     @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")

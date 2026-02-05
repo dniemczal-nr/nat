@@ -1,13 +1,14 @@
 package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.Utils;
 import com.netreveal.support.pages.AllCases;
-import org.openqa.selenium.By;
-import org.openqa.selenium.NotFoundException;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -16,6 +17,15 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public static AllCasesPage initAllCasesPage() {
         return new AllCasesPage().get();
     }
+
+    @FindBy(xpath = "//input[@name='checkedRow2996']")
+    private List<WebElement> caseCheckbox;
+
+    @FindBy(xpath = "//p[@id='ab-notification-description' and contains(text(), 'ISPEM-033')]")
+    private List<WebElement> messageWithError;
+
+    @FindBy(xpath = "//h1[contains(., 'Reason and Comment')]")
+    private WebElement reasonAndCommentPage;
 
     @FindBy(xpath = "//a[contains(@id,'SearchOtherAttributes')]")
     private WebElement supplementaryAttributesLabel;
@@ -47,8 +57,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//a[contains(text(),'Assign to me')]")
     private WebElement assignToMe;
 
-    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
-            + "td[contains(@class,'ROW_LOCK')]/img)]/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class, 'CASE_NAME')]/a)[1]" )
     private WebElement firstAvailableCaseName;
 
     @FindBy(xpath = "//input[contains(@id,'CreatedDate__FROM')]")
@@ -135,6 +144,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//img[contains(@alt,'Link selected cases to current case')]")
     private WebElement linkCaseToCurrentCaseButton;
+
+    @FindBy(xpath = "//span[text()='Open for QA']")
+    private WebElement openForQaButton;
 
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstEntitiesRow;
@@ -278,6 +290,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void clickLinkCaseToNewMinorGroupButton() {
         waits.waitForElementToBeClickableAndClick(linkCaseToNewMinorGroupButton);
+    }
+
+    public void clickOpenForQAIcon() {
+        waits.waitForElementToBeClickableAndClick(openForQaButton);
     }
 
     public void clickClearButton() {
@@ -557,4 +573,13 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             driver.findElement(By.xpath(collapsed)).click();
         }
     }
-}
+
+    public void iselectCheckboxesForEntities(String entityKeyNum) {
+            WebElement checkbox = driver.findElement(By.xpath("//tr[@id='" + entityKeyNum + "']//input[@type='checkbox']"));
+            if (!checkbox.isSelected()) {
+                checkbox.click();
+            }
+        }
+    }
+
+

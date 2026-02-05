@@ -46,7 +46,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement noRecordsFoundLabel;
     @FindBy(xpath = "//div[contains(text(),'no rows found')]")
     private WebElement noRowsFoundLabel;
-    @FindBy(xpath = "//a[contains(@id,'CaseManagemen')]")
+    @FindBy(xpath = "//a[contains(@id,'CaseDetailstab')]")
     private WebElement caseManagementLabel;
     @FindBy(xpath = "//span[contains(@class,'AssignedTo')]/input")
     private WebElement assignedTo;
@@ -1703,6 +1703,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean editRecordIsPresent() {
         return utils.isElementPresent(editCaseActionRecord);
+    }
+
+    public boolean isActionRecordPresent(String value) {
+        waits.waitForProcessingToFinish(processingTable);
+        String xpath = String.format("//td[contains(@class, 'ACTION_RESOURCE_KEY') and text()='%s']", value);
+        List<WebElement> elements = driver.findElements(By.xpath(xpath));
+        return !elements.isEmpty();
     }
 
     public boolean isFirstCurrentAlertStatusCorrect(String status) {
