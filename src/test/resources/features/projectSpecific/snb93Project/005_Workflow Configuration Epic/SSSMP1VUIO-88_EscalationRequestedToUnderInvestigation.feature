@@ -23,7 +23,7 @@ Feature: SSSMP1VUIO-88-Action Escalation Requested change status from 'Under Inv
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"

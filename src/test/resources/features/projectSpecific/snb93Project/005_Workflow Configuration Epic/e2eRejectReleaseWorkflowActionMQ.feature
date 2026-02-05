@@ -114,7 +114,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
     And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID in the Message Id field
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I assert that I can see any element with the following texts
       | No records found |
 

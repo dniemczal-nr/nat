@@ -24,7 +24,7 @@
        | Data Source     | SarieMX    |
        | Detection Check | <check>    |
      And I filter results by "Type/Sub-Type" column with "<domain>" value
-#     And I wait here for: "5" seconds
+#     And I wait for end of the processing
      Then I select the first not locked Wlm Alert on the All Alerts Page
      And I select the Alert Details subpage on the Alert Details page
      And I get Alert ID from main content on Alert Details Page

@@ -25,7 +25,7 @@ Feature: SSSMP1VUIO-207-Verify that Alert Details section is configured properly
       | Status          | <Status>      |
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I assert that I can see any element with the following texts
       | Alert ID              |

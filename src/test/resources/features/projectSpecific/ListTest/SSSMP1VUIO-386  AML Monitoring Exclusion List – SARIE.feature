@@ -23,7 +23,7 @@ Feature: SSSMP1VUIO-386 Testing AML Monitoring Exclusion List – SARIE
     And I upload Standard List with name "AML Monitoring Exclusion List-SARIE.txt" and choose load method "Refresh" on Lists Page
     And I wait here for: "1" seconds
     And I click button with label: "Import"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click button with label: "Refresh Import"
     Then I assert that I can see any element with text "Importing Lists completed successfully"
     When I click link with title: "List Name: AML Monitoring Exclusion List-SARIE"

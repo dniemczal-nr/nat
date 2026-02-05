@@ -54,15 +54,15 @@ Feature: SSSMP1VUIO-1645 - Incoming Coll Investigator Alert Workflow permissions
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Assign"
     And I see following values in dropdown field
       | VALUE       | DROPDOWN FIELD NAME |
       | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I add and save comment on the Reason and Comment page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I assert that Alert status is "Under Investigation"
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I select key action type: "Request Information"

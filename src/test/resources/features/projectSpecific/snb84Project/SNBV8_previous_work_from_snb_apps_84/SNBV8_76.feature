@@ -92,7 +92,7 @@ And I change search view to "Watch List Manager" on All Alerts Page
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
@@ -110,7 +110,7 @@ And I change search view to "Watch List Manager" on All Alerts Page
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
@@ -119,11 +119,11 @@ And I change search view to "Watch List Manager" on All Alerts Page
     And I click button with label: "Close"
     And I click radio button with label: "Stay on this alert"
     And I click on Save button in Outcome popup on Alert Details Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     When I click element by id: "WLM__uSPReOpen(Disproved)"
     And I click button with label: "Save"
     And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Status | Close Requested |
     When I go to previous page "1" in Audit Log tab on Alert Details Page
